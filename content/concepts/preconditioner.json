@@ -1,0 +1,61 @@
+{
+  "id": "concept-preconditioner",
+  "slug": "preconditioner",
+  "name": "Preconditioner",
+  "aliases": [
+    "Preconditioning"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-numerical-linear-algebra",
+    "discipline-scientific-computing"
+  ],
+  "plainDefinition": "A helper transformation that makes a hard system of equations easier for an iterative solver, like straightening a winding road so you can drive faster.",
+  "scientificDefinition": "A preconditioner is an operator M ≈ A whose inverse is cheap to apply, used to solve the equivalent system M⁻¹Ax = M⁻¹b (or right/split variants) whose spectrum is clustered or better conditioned, so Krylov methods converge in fewer iterations.",
+  "purpose": "Preconditioning is usually what makes iterative solvers practical for large, ill-conditioned problems from PDEs, optimization and statistics.",
+  "howItWorks": "Options range from simple diagonal (Jacobi) scaling, through incomplete LU or Cholesky factorizations that drop fill-in, to algebraic and geometric multigrid, domain decomposition (additive Schwarz) and physics-based block preconditioners for coupled systems. The ideal balances cost of construction and application against reduction in iterations, ideally giving iteration counts independent of mesh size.",
+  "whyItMatters": "The difference between a good and poor preconditioner can be thousands of iterations versus tens, determining whether a simulation is feasible at all.",
+  "example": "For a 3D Poisson problem, unpreconditioned CG iteration counts grow as the mesh is refined, whereas an algebraic multigrid preconditioner keeps them nearly constant at around 10–20 iterations.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-oil-and-gas",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-conjugate-gradient-method",
+    "concept-krylov-subspace-method",
+    "concept-multigrid-method",
+    "concept-domain-decomposition-method"
+  ],
+  "methodIds": [
+    "method-linear-algebra",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Left-preconditioned system",
+    "latex": "M^{-1} A x = M^{-1} b, \\qquad \\kappa(M^{-1}A) \\ll \\kappa(A)",
+    "description": "A good preconditioner makes the preconditioned operator much better conditioned than the original.",
+    "variables": [
+      {
+        "symbol": "M",
+        "meaning": "preconditioner approximating A"
+      },
+      {
+        "symbol": "\\kappa",
+        "meaning": "condition number"
+      }
+    ]
+  },
+  "limitations": "There is no universal preconditioner; effective choices are problem-specific, setup costs can be large, incomplete factorizations may break down, and some preconditioners parallelize poorly.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "incomplete LU",
+    "multigrid",
+    "iterative solvers",
+    "conditioning"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

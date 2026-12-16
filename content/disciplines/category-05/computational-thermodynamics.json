@@ -1,0 +1,289 @@
+{
+  "id": "discipline-computational-thermodynamics",
+  "slug": "computational-thermodynamics",
+  "name": "Computational thermodynamics",
+  "aliases": [
+    "CALPHAD modeling",
+    "Computational phase equilibria"
+  ],
+  "primaryCategoryId": "category-05",
+  "categoryIds": [
+    "category-05",
+    "category-23"
+  ],
+  "summary": "Computational thermodynamics builds and solves free-energy models of substances and mixtures to predict phase equilibria, phase diagrams and thermophysical properties for materials and process design.",
+  "beginnerExplanation": "Why does salt lower the freezing point of water, and why does a steel turn brittle if it is cooled the wrong way? The answers lie in which phases — solid, liquid, gas or different crystal structures — are most stable at a given temperature, pressure and composition. Computational thermodynamics stores mathematical descriptions of each phase's energy and lets a computer find the combination with the lowest overall energy. The output is a phase diagram or a table of properties that metallurgists and chemical engineers use to choose alloy recipes, heat treatments and operating conditions.",
+  "technicalExplanation": "Equilibrium at fixed temperature, pressure and overall composition corresponds to the global minimum of the Gibbs free energy, G = Σ_φ n_φ G_φ, subject to mass balance; equivalently, chemical potentials of each component are equal in all coexisting phases. In the CALPHAD method, each phase is described by a parametrized Gibbs-energy model — compound-energy (sublattice) formalism with Redlich–Kister excess terms for solutions, magnetic and ordering contributions — whose parameters are assessed against calorimetric, phase-boundary and first-principles data. Fluid systems use cubic equations of state (Peng–Robinson, Soave–Redlich–Kwong), SAFT-type models or activity-coefficient models (NRTL, UNIQUAC, UNIFAC) with flash algorithms based on successive substitution, Newton methods and stability analysis via tangent-plane distance. Global minimization must avoid metastable local minima, usually through grid sampling followed by Newton refinement. Modern workflows feed density functional theory formation energies and phonon free energies into assessments, link equilibrium databases to diffusion (DICTRA-type) and phase-field kinetics, and quantify parameter uncertainty with Bayesian calibration.",
+  "studies": "Free energies, chemical potentials and equilibria of pure substances and multicomponent mixtures, including phase diagrams, transformation temperatures, solubilities and derived properties such as heat capacity and enthalpy of mixing.",
+  "uses": [
+    "Computing multicomponent phase diagrams for alloys, ceramics and salts",
+    "Predicting vapor–liquid equilibria and flash behavior in chemical processes",
+    "Selecting heat-treatment and solidification paths for metals",
+    "Estimating solubility limits and precipitation of secondary phases"
+  ],
+  "problemsSolved": [
+    "Predicting stable phases in systems with too many components to map experimentally",
+    "Avoiding unwanted brittle intermetallic phases in alloy design",
+    "Designing distillation and separation processes from mixture equilibria",
+    "Reconciling inconsistent experimental thermodynamic data into one consistent model"
+  ],
+  "buildIdeas": [
+    "A binary regular-solution model that draws a miscibility gap with the common-tangent construction",
+    "A Peng–Robinson flash calculator for natural-gas mixtures",
+    "A Scheil solidification simulation for a ternary aluminum alloy using an open database",
+    "A Bayesian fit of Redlich–Kister parameters to synthetic phase-boundary data"
+  ],
+  "inputs": [
+    "Thermodynamic databases of Gibbs-energy model parameters",
+    "Calorimetric and phase-equilibrium measurements",
+    "First-principles formation energies",
+    "Composition, temperature and pressure conditions"
+  ],
+  "outputs": [
+    "Equilibrium phase fractions and compositions",
+    "Phase diagrams and property diagrams",
+    "Chemical potentials, activities and driving forces",
+    "Thermophysical properties such as enthalpy and heat capacity"
+  ],
+  "howItWorks": {
+    "inputs": "Thermodynamic data and model parameters for each phase, plus the conditions of interest, define the system.",
+    "model": "Gibbs-energy functions for each phase (sublattice and solution models or equations of state) that together describe the system's total free energy.",
+    "processing": "A constrained minimization finds the phase assemblage with minimum total Gibbs energy, using stability tests to escape metastable solutions.",
+    "outputs": "Equilibrium phases, compositions and derived properties are mapped across temperature and composition into diagrams."
+  },
+  "conceptIds": [
+    "concept-gibbs-free-energy",
+    "concept-calphad-method",
+    "concept-equation-of-state",
+    "concept-chemical-potential",
+    "concept-phase-diagram",
+    "concept-partition-function"
+  ],
+  "mathematicalFoundationIds": [
+    "math-thermodynamics",
+    "math-optimization-theory",
+    "math-convex-analysis",
+    "math-statistical-mechanics",
+    "math-numerical-analysis"
+  ],
+  "algorithms": [
+    "Constrained Gibbs-energy minimization",
+    "Rachford–Rice flash solver",
+    "Tangent-plane-distance stability analysis",
+    "Newton–Raphson equilibrium refinement",
+    "Scheil–Gulliver solidification simulation"
+  ],
+  "models": [
+    "Compound-energy (sublattice) formalism",
+    "Redlich–Kister polynomial excess model",
+    "Cubic equations of state (Peng–Robinson, SRK)",
+    "Activity-coefficient models (NRTL, UNIQUAC, UNIFAC)"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-numerical-methods",
+    "method-statistical-inference",
+    "method-uncertainty-quantification"
+  ],
+  "industries": [
+    {
+      "id": "industry-materials-science",
+      "explanation": "Alloy and ceramic developers use CALPHAD databases to predict which phases form during casting and heat treatment, cutting costly trial melts."
+    },
+    {
+      "id": "industry-chemicals",
+      "explanation": "Process simulators depend on phase-equilibrium models to size distillation columns, separators and reactors correctly."
+    },
+    {
+      "id": "industry-oil-and-gas",
+      "explanation": "Reservoir and pipeline engineers use equation-of-state flash calculations to predict condensate dropout, hydrate and wax formation."
+    },
+    {
+      "id": "industry-aerospace",
+      "explanation": "Nickel superalloy and titanium alloy design for engines relies on thermodynamic predictions of strengthening precipitates and harmful phases."
+    }
+  ],
+  "applications": [
+    "Alloy design and heat-treatment optimization",
+    "Process simulation of separation units",
+    "Solidification and casting defect prediction",
+    "Hydrate and wax formation risk assessment in pipelines"
+  ],
+  "toolIds": [
+    "tool-thermo-calc",
+    "tool-cantera",
+    "tool-dwsim",
+    "tool-aspen-plus",
+    "tool-scipy",
+    "tool-pymatgen"
+  ],
+  "datasets": [
+    "SGTE unary database of pure-element Gibbs energies",
+    "NIST Chemistry WebBook thermophysical data",
+    "Open CALPHAD databases from published assessments"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-statistical-mechanics",
+      "explanation": "Statistical mechanics derives free energies from microscopic models, supplying physically based inputs to thermodynamic assessments."
+    },
+    {
+      "id": "discipline-computational-materials-science",
+      "explanation": "Materials design workflows combine thermodynamic databases with kinetics and microstructure models."
+    },
+    {
+      "id": "discipline-computational-chemical-engineering",
+      "explanation": "Process engineering uses equations of state and activity models to simulate unit operations."
+    },
+    {
+      "id": "discipline-computational-condensed-matter-physics",
+      "explanation": "First-principles calculations provide formation energies and phonon contributions for phases with scarce data."
+    },
+    {
+      "id": "discipline-computational-fluid-dynamics",
+      "explanation": "Equations of state close the energy equation in compressible and reacting flow solvers."
+    }
+  ],
+  "prerequisites": [
+    "Classical thermodynamics including Gibbs energy and phase rule",
+    "Multivariable calculus and constrained optimization",
+    "Basic materials science or chemical engineering"
+  ],
+  "prerequisiteIds": [
+    "math-thermodynamics",
+    "math-optimization-theory"
+  ],
+  "limitations": [
+    "Predictions outside the composition and temperature ranges used in the assessment are extrapolations and can be badly wrong.",
+    "Equilibrium calculations ignore kinetics, so metastable phases seen in practice may be missed.",
+    "Database quality varies and proprietary databases limit transparency and reproducibility.",
+    "Equation-of-state models struggle near critical points and for strongly associating fluids without specialized terms."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Materials thermodynamics engineer",
+    "Process simulation engineer",
+    "Metallurgist",
+    "Reservoir fluids engineer"
+  ],
+  "computationalRequirements": "Single equilibrium calculations take milliseconds; mapping multicomponent diagrams or coupling to kinetic simulations needs a workstation and efficient solvers.",
+  "learningResources": [
+    {
+      "title": "Computational Thermodynamics: The Calphad Method",
+      "type": "book",
+      "authors": [
+        "Hans Lukas",
+        "Suzana G. Fries",
+        "Bo Sundman"
+      ]
+    },
+    {
+      "title": "Introduction to Chemical Engineering Thermodynamics",
+      "type": "book",
+      "authors": [
+        "J. M. Smith",
+        "H. C. Van Ness",
+        "M. M. Abbott"
+      ]
+    },
+    {
+      "title": "Thermodynamics in Materials Science",
+      "type": "book",
+      "authors": [
+        "Robert DeHoff"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Computational Thermodynamics: The Calphad Method",
+      "authors": [
+        "Hans Lukas",
+        "Suzana G. Fries",
+        "Bo Sundman"
+      ],
+      "year": 2007,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "A New Two-Constant Equation of State",
+      "authors": [
+        "Ding-Yu Peng",
+        "Donald B. Robinson"
+      ],
+      "year": 1976,
+      "type": "article",
+      "venue": "Industrial & Engineering Chemistry Fundamentals",
+      "doi": "10.1021/i160057a011",
+      "peerReviewed": true
+    },
+    {
+      "title": "Computer Coupling of Phase Diagrams and Thermochemistry",
+      "authors": [
+        "Larry Kaufman",
+        "Harold Bernstein"
+      ],
+      "year": 1970,
+      "type": "book",
+      "publisher": "Academic Press"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Gibbs energy minimization",
+      "latex": "\\min_{\\{n_\\varphi, \\mathbf{x}_\\varphi\\}} G = \\sum_\\varphi n_\\varphi\\, G_\\varphi(T,P,\\mathbf{x}_\\varphi) \\quad \\text{s.t.}\\quad \\sum_\\varphi n_\\varphi x_{\\varphi,i} = N_i",
+      "description": "Equilibrium is the phase assemblage that minimizes total Gibbs energy subject to conservation of each component.",
+      "variables": [
+        {
+          "symbol": "n_\\varphi",
+          "meaning": "amount of phase φ"
+        },
+        {
+          "symbol": "G_\\varphi",
+          "meaning": "molar Gibbs energy of phase φ"
+        },
+        {
+          "symbol": "x_{\\varphi,i}",
+          "meaning": "mole fraction of component i in phase φ"
+        },
+        {
+          "symbol": "N_i",
+          "meaning": "total amount of component i"
+        }
+      ]
+    },
+    {
+      "name": "Redlich–Kister excess Gibbs energy",
+      "latex": "G^{\\mathrm{ex}} = x_A x_B \\sum_{k=0}^{n} L_k\\,(x_A - x_B)^k",
+      "description": "Polynomial description of non-ideal mixing in a binary solution phase, with temperature-dependent interaction parameters fitted in CALPHAD assessments.",
+      "variables": [
+        {
+          "symbol": "x_A, x_B",
+          "meaning": "mole fractions"
+        },
+        {
+          "symbol": "L_k",
+          "meaning": "interaction parameters"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-optimization",
+    "engine-numerical",
+    "engine-uncertainty-quantification"
+  ],
+  "keywords": [
+    "phase diagram",
+    "CALPHAD",
+    "Gibbs energy",
+    "equation of state",
+    "phase equilibrium",
+    "alloy design",
+    "flash calculation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

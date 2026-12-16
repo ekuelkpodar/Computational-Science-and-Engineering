@@ -1,0 +1,84 @@
+{
+  "id": "concept-cellular-potts-model",
+  "slug": "cellular-potts-model",
+  "name": "Cellular Potts model",
+  "aliases": [
+    "Glazier–Graner–Hogeweg model",
+    "GGH model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-cellular-biology",
+    "discipline-computational-morphogenesis"
+  ],
+  "plainDefinition": "A way of simulating cells as blobs on a grid that grow, shrink and slide past each other as the computer repeatedly tries small boundary changes and keeps the ones that lower an energy.",
+  "scientificDefinition": "The cellular Potts (Glazier–Graner–Hogeweg) model represents each cell as a connected domain of lattice sites sharing an index; the configuration evolves by Monte Carlo copy attempts accepted with Metropolis probability based on a Hamiltonian including adhesion energies between neighboring cells and volume and surface constraints.",
+  "purpose": "It simulates cell sorting, migration, tissue patterning, tumor growth and angiogenesis while representing realistic, deformable cell shapes.",
+  "howItWorks": "At each step a random lattice site attempts to copy the index of a neighbor. The change in energy—adhesion contacts, deviation from target volume and perimeter, plus optional chemotaxis terms—is computed, and the copy is accepted if energy decreases or with probability exp(−ΔH/T) otherwise. Coupled PDEs can model secreted chemicals.",
+  "whyItMatters": "It bridges single-cell behavior and tissue organization and is widely used through CompuCell3D and Morpheus.",
+  "example": "Two cell types with stronger like-to-like adhesion, initially mixed, spontaneously sort into an inner and outer layer, reproducing Steinberg's differential adhesion experiments.",
+  "industryIds": [
+    "industry-biotechnology",
+    "industry-pharmaceuticals"
+  ],
+  "relatedConceptIds": [
+    "concept-vertex-model",
+    "concept-reaction-diffusion-equation"
+  ],
+  "methodIds": [
+    "method-agent-based-modeling",
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Cellular Potts Hamiltonian",
+    "latex": "H = \\sum_{\\langle i,j\\rangle} J\\big(\\tau(\\sigma_i),\\tau(\\sigma_j)\\big)\\left(1-\\delta_{\\sigma_i\\sigma_j}\\right) + \\lambda_V\\sum_{\\sigma}\\left(V_\\sigma - V_\\sigma^{T}\\right)^2",
+    "description": "Adhesion energy between neighboring sites of different cells plus a penalty for deviations of cell volume from its target.",
+    "variables": [
+      {
+        "symbol": "\\sigma_i",
+        "meaning": "cell index at lattice site i"
+      },
+      {
+        "symbol": "\\tau",
+        "meaning": "cell type"
+      },
+      {
+        "symbol": "J",
+        "meaning": "contact energy between cell types"
+      },
+      {
+        "symbol": "V_\\sigma, V_\\sigma^T",
+        "meaning": "actual and target cell volume"
+      },
+      {
+        "symbol": "\\lambda_V",
+        "meaning": "volume constraint strength"
+      }
+    ]
+  },
+  "limitations": "Monte Carlo time is not physical time without calibration, lattice artifacts can affect shapes, and mechanical parameters lack direct experimental counterparts.",
+  "references": [
+    {
+      "title": "Simulation of biological cell sorting using a two-dimensional extended Potts model",
+      "authors": [
+        "François Graner",
+        "James A. Glazier"
+      ],
+      "year": 1992,
+      "type": "article",
+      "venue": "Physical Review Letters",
+      "peerReviewed": true,
+      "doi": "10.1103/PhysRevLett.69.2013"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "cell sorting",
+    "Metropolis",
+    "multicellular simulation",
+    "CompuCell3D"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

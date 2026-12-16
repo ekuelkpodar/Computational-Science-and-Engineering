@@ -1,0 +1,70 @@
+{
+  "id": "concept-linear-quadratic-regulator",
+  "slug": "linear-quadratic-regulator",
+  "name": "Linear–quadratic regulator",
+  "aliases": [
+    "LQR"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-control-theory"
+  ],
+  "plainDefinition": "A recipe for computing the best feedback controller for a linear system, where 'best' means balancing how far the system strays from its target against how much control effort is used.",
+  "scientificDefinition": "The linear–quadratic regulator (LQR) is the optimal state-feedback law u = −Kx minimizing the quadratic cost J = ∫(xᵀQx + uᵀRu)dt for a linear system ẋ = Ax + Bu; K = R⁻¹BᵀP where P solves the continuous algebraic Riccati equation, guaranteeing closed-loop stability with gain margin of at least one half to infinity and 60° phase margin for each input in the continuous case.",
+  "purpose": "LQR gives a systematic, multivariable design method with tunable trade-offs and strong robustness margins.",
+  "howItWorks": "Choose weighting matrices Q (penalizing state deviation) and R (penalizing control effort). Solve the algebraic Riccati equation numerically, typically by Schur decomposition of the Hamiltonian matrix, to obtain P and then K. Implement u = −Kx with states measured or estimated; combined with a Kalman filter it becomes LQG control.",
+  "whyItMatters": "It is a foundation of modern control and the unconstrained limit of model predictive control.",
+  "example": "An inverted pendulum on a cart is stabilized by LQR with Q emphasizing pendulum angle; raising R produces gentler cart motion at the cost of larger angle excursions.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-robotics",
+    "industry-automotive",
+    "industry-space-exploration"
+  ],
+  "relatedConceptIds": [
+    "concept-state-space-representation",
+    "concept-kalman-filter",
+    "concept-model-predictive-control",
+    "concept-controllability"
+  ],
+  "methodIds": [
+    "method-control-theory",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "LQR cost and optimal gain",
+    "latex": "J = \\int_0^{\\infty} \\big(\\mathbf{x}^{\\top} Q \\mathbf{x} + \\mathbf{u}^{\\top} R \\mathbf{u}\\big)\\, dt,\\qquad \\mathbf{u} = -R^{-1}B^{\\top}P\\,\\mathbf{x}",
+    "description": "Quadratic cost minimized by state feedback with P from the algebraic Riccati equation.",
+    "variables": [
+      {
+        "symbol": "Q",
+        "meaning": "state weighting (positive semidefinite)"
+      },
+      {
+        "symbol": "R",
+        "meaning": "input weighting (positive definite)"
+      },
+      {
+        "symbol": "P",
+        "meaning": "Riccati solution"
+      },
+      {
+        "symbol": "\\mathbf{x}, \\mathbf{u}",
+        "meaning": "state and input"
+      }
+    ]
+  },
+  "limitations": "LQR requires full state feedback and an accurate linear model; it ignores input and state constraints; and Q and R weights must still be tuned by judgment. LQG loses LQR's guaranteed margins.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "LQR",
+    "Riccati equation",
+    "optimal control",
+    "LQG",
+    "state feedback"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

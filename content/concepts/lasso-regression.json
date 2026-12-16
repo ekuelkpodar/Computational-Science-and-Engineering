@@ -1,0 +1,78 @@
+{
+  "id": "concept-lasso-regression",
+  "slug": "lasso-regression",
+  "name": "Lasso regression",
+  "aliases": [
+    "Lasso",
+    "L1-regularized regression"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-statistical-learning"
+  ],
+  "plainDefinition": "A version of linear regression that automatically switches off unimportant input variables by shrinking their coefficients exactly to zero.",
+  "scientificDefinition": "The lasso (least absolute shrinkage and selection operator) estimates β̂ = argmin_β (1/2n)‖y − Xβ‖²₂ + λ‖β‖₁; the ℓ¹ penalty produces sparse solutions, performing variable selection and shrinkage simultaneously, with consistency guarantees under conditions such as restricted eigenvalue or irrepresentability.",
+  "purpose": "It builds interpretable sparse predictive models and handles settings with more variables than observations.",
+  "howItWorks": "For each λ on a decreasing grid, coordinate descent cycles through coefficients, applying the soft-thresholding update βⱼ ← S(zⱼ, λ) to partial residual correlations; warm starts make computing the whole regularization path cheap. λ is chosen by cross-validation; the elastic net adds an ℓ² term to stabilize selection among correlated variables.",
+  "whyItMatters": "It made high-dimensional regression practical and connects statistics with compressed sensing and convex optimization.",
+  "example": "With 20,000 gene-expression measurements on 200 patients, a cross-validated lasso logistic regression might select a few dozen genes that predict treatment response.",
+  "industryIds": [
+    "industry-biotechnology",
+    "industry-financial-services",
+    "industry-healthcare",
+    "industry-digital-commerce"
+  ],
+  "relatedConceptIds": [
+    "concept-regularization",
+    "concept-cross-validation",
+    "concept-compressed-sensing",
+    "concept-bias-variance-tradeoff"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Lasso objective",
+    "latex": "\\hat\\beta = \\arg\\min_{\\beta} \\frac{1}{2n}\\lVert y - X\\beta \\rVert_2^2 + \\lambda \\lVert \\beta \\rVert_1",
+    "description": "Least squares with an ℓ¹ penalty that drives some coefficients exactly to zero.",
+    "variables": [
+      {
+        "symbol": "X",
+        "meaning": "design matrix"
+      },
+      {
+        "symbol": "y",
+        "meaning": "response vector"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "regularization parameter"
+      }
+    ]
+  },
+  "limitations": "Selection is unstable among highly correlated predictors, estimates are biased toward zero, and standard confidence intervals are invalid after selection without post-selection inference methods.",
+  "references": [
+    {
+      "title": "Regression shrinkage and selection via the lasso",
+      "authors": [
+        "Robert Tibshirani"
+      ],
+      "year": 1996,
+      "type": "article",
+      "venue": "Journal of the Royal Statistical Society: Series B",
+      "peerReviewed": true,
+      "doi": "10.1111/j.2517-6161.1996.tb02080.x"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "sparsity",
+    "variable selection",
+    "L1 penalty",
+    "elastic net"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

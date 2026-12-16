@@ -1,0 +1,117 @@
+{
+  "id": "discipline-computational-wind-engineering",
+  "slug": "computational-wind-engineering",
+  "name": "Computational wind engineering",
+  "acronym": "CWE",
+  "aliases": ["CWE", "Computational wind effects on structures", "Urban wind simulation"],
+  "primaryCategoryId": "category-21",
+  "categoryIds": ["category-21"],
+  "summary": "Computational wind engineering simulates atmospheric wind around buildings, bridges and cities to predict wind loads, structural vibrations, pedestrian comfort and pollutant dispersion.",
+  "beginnerExplanation": "Wind near the ground is gusty and swirling, and it gets squeezed and sped up between tall buildings. It can make skyscrapers sway, rip cladding off roofs, shake long bridges and make a plaza so windy that people avoid it. Computational wind engineering recreates this wind inside a computer, flowing over a digital model of buildings or a bridge. The simulation shows where pressures are strongest, how much a tower will move, and which sidewalks will be uncomfortable, helping designers shape buildings that cope with the wind.",
+  "technicalExplanation": "CWE applies CFD to the turbulent atmospheric boundary layer (ABL), whose mean velocity follows a logarithmic or power-law profile with roughness length z_0 and whose turbulence intensity and integral scales must be reproduced at the inflow. Steady RANS with modified k–ε or k–ω SST models, with consistent inflow profiles and wall functions to maintain a horizontally homogeneous ABL, is used for pedestrian-level wind and mean pressures, following best-practice guidelines (COST 732, AIJ). Peak pressures, cross-wind response and vortex shedding require large-eddy simulation with synthetic inflow turbulence (digital filter, divergence-free synthetic eddy or precursor methods), since RANS cannot predict fluctuating loads. Structural response is obtained from spectral buffeting analysis (Davenport's gust loading factor approach), high-frequency force-balance-style modal force integration, or two-way fluid–structure interaction. Long-span bridge flutter is analyzed with flutter derivatives identified from wind-tunnel tests or CFD forced-vibration simulations. Pedestrian comfort combines simulated speed-up ratios with local wind climate statistics (Weibull fits per direction) to compute exceedance probabilities against comfort criteria. Validation against boundary-layer wind-tunnel data is essential because results depend strongly on mesh, inflow and turbulence-model choices.",
+  "studies": "Wind flow in the atmospheric boundary layer around buildings, bridges, towers and urban areas, and the resulting pressures, aeroelastic responses, pedestrian wind conditions and dispersion.",
+  "uses": [
+    "Predicting cladding and roof design pressures for buildings",
+    "Assessing pedestrian-level wind comfort and safety around new developments",
+    "Estimating wind-induced accelerations of tall buildings for occupant comfort",
+    "Analyzing vortex shedding, galloping and flutter of slender structures",
+    "Simulating natural ventilation and pollutant dispersion in urban areas"
+  ],
+  "problemsSolved": [
+    "Facade and roof failures from underestimated local suction peaks",
+    "Uncomfortable or dangerous wind at building entrances and public spaces",
+    "Excessive sway and motion sickness in tall buildings",
+    "Large-amplitude vibrations of chimneys, cables, masts and bridge decks",
+    "Poor dispersion of exhaust and pollutants in street canyons"
+  ],
+  "buildIdeas": [
+    "A RANS simulation of an empty ABL domain in OpenFOAM demonstrating horizontally homogeneous inflow profiles",
+    "A pedestrian wind comfort map for a block of simplified buildings combined with local wind statistics",
+    "A 2D LES of flow past a square cylinder that measures the Strouhal number of vortex shedding",
+    "A spectral buffeting calculator for a tall building using a von Kármán wind spectrum"
+  ],
+  "inputs": ["Building or bridge geometry and surroundings", "Terrain roughness and upstream exposure", "Atmospheric boundary-layer profiles and turbulence spectra", "Local wind climate statistics by direction", "Structural modal properties for response analysis"],
+  "outputs": ["Mean and peak surface pressure coefficients", "Wind speed-up ratios at pedestrian level", "Comfort and safety exceedance maps", "Wind-induced displacements and accelerations", "Critical flutter and vortex-lock-in wind speeds"],
+  "howItWorks": {
+    "inputs": "Detailed geometry of the target and its surroundings is placed in a large computational domain with an inflow reproducing the site's boundary-layer profile and turbulence.",
+    "model": "RANS or LES of the incompressible Navier–Stokes equations with ABL-consistent boundary conditions, coupled where needed to structural dynamic models.",
+    "processing": "Simulations are run for multiple wind directions; pressure and velocity time series are statistically processed into peak loads, spectra and exceedance probabilities.",
+    "outputs": "Design pressures, response predictions and comfort maps are compared with criteria and validated against wind-tunnel measurements."
+  },
+  "conceptIds": [
+    "concept-log-wind-profile",
+    "concept-vortex-induced-vibration",
+    "concept-galloping",
+    "concept-synthetic-turbulence-inflow",
+    "concept-navier-stokes-equations",
+    "concept-reynolds-number"
+  ],
+  "mathematicalFoundationIds": ["math-partial-differential-equations", "math-stochastic-processes", "math-fourier-analysis", "math-numerical-analysis", "math-probability-theory"],
+  "algorithms": ["Finite volume RANS with ABL-consistent wall functions", "Large-eddy simulation with dynamic subgrid models", "Synthetic eddy and digital-filter inflow generators", "Spectral buffeting and modal response analysis", "Extreme-value peak estimation from pressure time series"],
+  "models": ["Logarithmic and power-law wind profiles", "Modified k–ε turbulence models for ABL", "Smagorinsky and WALE subgrid-scale models", "Davenport gust loading factor model", "Scanlan flutter-derivative model"],
+  "methodIds": ["method-numerical-methods", "method-differential-equations", "method-multiphysics-modeling", "method-signal-processing", "method-verification-and-validation"],
+  "industries": [
+    { "id": "industry-construction", "explanation": "Tall-building and stadium projects need wind loads and occupant-comfort predictions that code formulas cannot provide for unusual shapes." },
+    { "id": "industry-urban-development", "explanation": "Many planning authorities require pedestrian wind comfort assessments before approving high-rise developments." },
+    { "id": "industry-civil-engineering", "explanation": "Long-span bridges, towers and masts are checked against vortex shedding, galloping and flutter during design." },
+    { "id": "industry-renewable-energy", "explanation": "Site assessment for small and urban wind turbines and wind loads on solar arrays rely on ABL flow simulation." },
+    { "id": "industry-insurance", "explanation": "Windstorm vulnerability of buildings depends on roof and cladding pressures estimated with wind-engineering methods." }
+  ],
+  "applications": [
+    "Pedestrian wind comfort studies for urban masterplans",
+    "Cladding pressure prediction for complex facades",
+    "Tall-building wind-induced response and damping design",
+    "Long-span bridge deck aerodynamic shaping",
+    "Urban ventilation and pollutant dispersion"
+  ],
+  "toolIds": ["tool-openfoam", "tool-ansys", "tool-su2", "tool-paraview", "tool-ladybug-tools", "tool-python"],
+  "datasets": ["Tokyo Polytechnic University aerodynamic database", "AIJ benchmark cases for pedestrian wind CFD", "Meteorological station wind records (e.g. NOAA Integrated Surface Database)"],
+  "relatedDisciplines": [
+    { "id": "discipline-computational-fluid-dynamics", "explanation": "CWE is CFD specialized to the turbulent atmospheric boundary layer and bluff-body flows around structures." },
+    { "id": "discipline-computational-structural-engineering", "explanation": "Wind loads and response predictions feed directly into structural design of buildings and towers." },
+    { "id": "discipline-computational-bridge-engineering", "explanation": "Long-span bridges are among the most wind-sensitive structures, requiring aeroelastic analysis." },
+    { "id": "discipline-computational-atmospheric-physics", "explanation": "Atmospheric physics describes the boundary-layer turbulence and stability that set the wind inflow." },
+    { "id": "discipline-computational-urban-design", "explanation": "Urban designers use wind simulations to shape building massing for comfortable public spaces." },
+    { "id": "discipline-computational-aeroelasticity", "explanation": "Galloping and flutter are aeroelastic instabilities analyzed with the same theory as aircraft structures." }
+  ],
+  "prerequisites": ["Fluid mechanics and turbulence", "Structural dynamics", "Random vibrations and spectral analysis", "CFD fundamentals"],
+  "prerequisiteIds": ["math-partial-differential-equations", "math-stochastic-processes", "discipline-computational-fluid-dynamics"],
+  "limitations": [
+    "RANS models systematically mispredict separation and recirculation around sharp-edged buildings and cannot give peak pressures.",
+    "LES with realistic inflow turbulence is expensive, and results are sensitive to inflow generation and grid resolution.",
+    "Atmospheric stability, thermal effects and non-synoptic winds such as thunderstorm downbursts are usually neglected.",
+    "Validation still depends on wind-tunnel tests, which have their own scaling limitations."
+  ],
+  "difficulty": "advanced",
+  "careers": ["Wind engineer", "CFD consultant for the built environment", "Microclimate specialist", "Bridge aerodynamics engineer"],
+  "computationalRequirements": "Steady RANS urban models need several million cells and hours on multicore workstations; LES for peak pressures can require millions of core-hours on clusters.",
+  "learningResources": [
+    { "title": "Wind Effects on Structures: Modern Structural Design for Wind", "type": "book", "authors": ["Emil Simiu", "DongHun Yeo"] },
+    { "title": "Wind Loading of Structures", "type": "book", "authors": ["John D. Holmes"] },
+    { "title": "OpenFOAM documentation and tutorials", "type": "documentation", "provider": "OpenFOAM", "url": "https://www.openfoam.com/documentation" }
+  ],
+  "references": [
+    { "title": "Wind Effects on Structures: Fundamentals and Applications to Design", "authors": ["Emil Simiu", "Robert H. Scanlan"], "year": 1996, "type": "book", "publisher": "Wiley" },
+    { "title": "Wind Loading of Structures", "authors": ["John D. Holmes"], "year": 2015, "type": "book", "publisher": "CRC Press" },
+    { "title": "50 years of Computational Wind Engineering: Past, present and future", "authors": ["Bert Blocken"], "year": 2014, "type": "review", "venue": "Journal of Wind Engineering and Industrial Aerodynamics", "peerReviewed": true }
+  ],
+  "equations": [
+    {
+      "name": "Logarithmic mean wind profile",
+      "latex": "\\bar{U}(z) = \\frac{u_*}{\\kappa} \\ln\\!\\left(\\frac{z - d}{z_0}\\right)",
+      "description": "Mean wind speed in a neutrally stratified atmospheric surface layer grows logarithmically with height above the displacement height, scaled by friction velocity and terrain roughness.",
+      "variables": [
+        { "symbol": "\\bar{U}(z)", "meaning": "mean wind speed at height z" },
+        { "symbol": "u_*", "meaning": "friction velocity" },
+        { "symbol": "\\kappa", "meaning": "von Kármán constant (about 0.40–0.41)" },
+        { "symbol": "z_0", "meaning": "aerodynamic roughness length" },
+        { "symbol": "d", "meaning": "zero-plane displacement height" }
+      ]
+    }
+  ],
+  "engineIds": ["engine-simulation", "engine-numerical", "engine-visualization"],
+  "keywords": ["wind loads", "atmospheric boundary layer", "pedestrian wind comfort", "vortex shedding", "LES", "tall buildings", "flutter"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

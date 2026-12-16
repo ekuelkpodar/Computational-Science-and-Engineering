@@ -1,0 +1,47 @@
+{
+  "id": "concept-co-simulation",
+  "slug": "co-simulation",
+  "name": "Co-simulation",
+  "aliases": [
+    "Cosimulation",
+    "Coupled simulation"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-systems-integration",
+    "discipline-digital-twin-engineering"
+  ],
+  "plainDefinition": "Running several separate simulation programs together, each modeling its own part of a system, while they swap results at regular moments so the whole system can be simulated.",
+  "scientificDefinition": "Co-simulation is the coupled time-integration of a system by multiple subsystem simulators, each with its own solver and step size, that exchange input and output variables only at discrete communication points under the control of a master (orchestration) algorithm.",
+  "purpose": "It allows models from different tools, disciplines and suppliers to be combined without rewriting them in one language and while protecting proprietary internals.",
+  "howItWorks": "Each subsystem simulator advances from one communication point to the next using inputs extrapolated or held from the last exchange. The master then collects outputs, routes them to connected inputs and continues. Jacobi schemes advance all subsystems in parallel; Gauss–Seidel schemes run them in sequence using fresh outputs; iterative schemes repeat steps until coupling variables converge. Step-size control and energy-conserving corrections limit coupling errors.",
+  "whyItMatters": "Modern products mix mechanics, electronics, hydraulics and software from many sources, and co-simulation is the practical way to simulate them as a whole.",
+  "example": "A virtual vehicle couples a Modelica powertrain, a multibody chassis model and a compiled battery-management software model, exchanging torques, speeds and currents every millisecond.",
+  "industryIds": [
+    "industry-automotive",
+    "industry-aerospace",
+    "industry-energy",
+    "industry-robotics"
+  ],
+  "relatedConceptIds": [
+    "concept-functional-mock-up-interface",
+    "concept-hardware-in-the-loop-simulation",
+    "concept-interface-control-document"
+  ],
+  "methodIds": [
+    "method-multiphysics-modeling",
+    "method-differential-equations"
+  ],
+  "limitations": "Coupling introduces errors and can destabilize stiff or algebraically coupled systems; choosing communication step sizes is non-trivial and many simulators cannot roll back to retry a step.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "co-simulation",
+    "FMI",
+    "master algorithm",
+    "coupled simulation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

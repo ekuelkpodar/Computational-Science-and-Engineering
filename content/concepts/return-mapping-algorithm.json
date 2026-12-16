@@ -1,0 +1,80 @@
+{
+  "id": "concept-return-mapping-algorithm",
+  "slug": "return-mapping-algorithm",
+  "name": "Return mapping algorithm",
+  "aliases": [
+    "Radial return",
+    "Closest point projection"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-plasticity",
+    "discipline-computational-solid-mechanics"
+  ],
+  "plainDefinition": "A computational step used in plasticity simulations: first pretend the material stayed elastic, then, if that gives an impossible stress, pull the stress back onto the allowed yield limit.",
+  "scientificDefinition": "The return mapping algorithm is an implicit (usually backward-Euler) stress-update scheme for elastoplastic constitutive equations, consisting of an elastic predictor (trial stress) followed by a plastic corrector that projects the trial stress onto the updated yield surface while integrating the flow rule and hardening law; for J₂ plasticity it reduces to the radial return method.",
+  "purpose": "It integrates plasticity equations at every integration point in finite element codes robustly and accurately even for large strain increments.",
+  "howItWorks": "Given a strain increment, the trial stress assumes purely elastic behavior. If the yield function evaluated at the trial state is non-positive, the step is elastic. Otherwise a nonlinear (often scalar) equation for the plastic multiplier is solved by local Newton iterations, the stress is returned to the yield surface along the flow direction, and internal variables such as equivalent plastic strain are updated. Its linearization yields the consistent tangent.",
+  "whyItMatters": "Accurate, stable stress updates determine whether metal forming, crash and pipeline simulations reproduce measured forces and residual stresses.",
+  "example": "In radial return for von Mises plasticity with linear hardening, the trial deviatoric stress is simply scaled down along its own direction, giving a closed-form plastic multiplier Δγ = f_trial / (3G + H).",
+  "industryIds": [
+    "industry-automotive",
+    "industry-industrial-manufacturing",
+    "industry-aerospace"
+  ],
+  "relatedConceptIds": [
+    "concept-von-mises-yield-criterion",
+    "concept-consistent-tangent-modulus",
+    "concept-strain-hardening",
+    "concept-newton-raphson-method"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Elastic predictor and plastic corrector",
+    "latex": "\\boldsymbol{\\sigma}^{tr}=\\boldsymbol{\\sigma}_n+\\mathbf{C}:\\Delta\\boldsymbol{\\varepsilon},\\qquad \\boldsymbol{\\sigma}_{n+1}=\\boldsymbol{\\sigma}^{tr}-\\Delta\\gamma\\,\\mathbf{C}:\\frac{\\partial f}{\\partial\\boldsymbol{\\sigma}}\\Big|_{n+1}",
+    "description": "Trial stress followed by a backward-Euler projection with plastic multiplier Δγ.",
+    "variables": [
+      {
+        "symbol": "\\boldsymbol{\\sigma}^{tr}",
+        "meaning": "trial stress"
+      },
+      {
+        "symbol": "\\mathbf{C}",
+        "meaning": "elasticity tensor"
+      },
+      {
+        "symbol": "\\Delta\\gamma",
+        "meaning": "plastic multiplier increment"
+      },
+      {
+        "symbol": "f",
+        "meaning": "yield function"
+      }
+    ]
+  },
+  "limitations": "For non-smooth yield surfaces (Tresca, Mohr–Coulomb corners) or complex hardening, the local problem can fail to converge; large increments introduce integration error even though the scheme is stable.",
+  "references": [
+    {
+      "title": "Computational Inelasticity",
+      "authors": [
+        "Juan C. Simo",
+        "Thomas J. R. Hughes"
+      ],
+      "year": 1998,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "radial return",
+    "stress update",
+    "elastic predictor",
+    "plastic corrector"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

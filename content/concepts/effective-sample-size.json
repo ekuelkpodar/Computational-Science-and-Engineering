@@ -1,0 +1,82 @@
+{
+  "id": "concept-effective-sample-size",
+  "slug": "effective-sample-size",
+  "name": "Effective sample size",
+  "aliases": [],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-probabilistic-programming"
+  ],
+  "plainDefinition": "An estimate of how many truly independent samples a set of correlated simulation draws is worth.",
+  "scientificDefinition": "For a stationary MCMC chain with autocorrelations ρ_t, the effective sample size is ESS = N / (1 + 2Σ_{t≥1} ρ_t); the Monte Carlo standard error of a posterior mean estimate is approximately σ/√ESS. Modern estimators combine multiple chains and rank-normalization, alongside the R̂ convergence diagnostic.",
+  "purpose": "It tells analysts whether posterior summaries are precise enough and lets them compare the efficiency of samplers and parameterizations.",
+  "howItWorks": "Compute the autocorrelation of each parameter's draws at increasing lags, sum the positive-lag correlations until they become negligible (e.g. Geyer's initial positive sequence), and divide the number of draws by the resulting inflation factor. Tail-ESS uses quantile indicators to assess precision of interval estimates.",
+  "whyItMatters": "Reporting ESS prevents overconfidence in MCMC results: 10,000 highly correlated draws may contain information equivalent to only a few dozen independent samples.",
+  "example": "A chain of 4,000 draws with lag-1 autocorrelation 0.9 and geometric decay has ESS ≈ 4000 × (1 − 0.9)/(1 + 0.9) ≈ 210, so the Monte Carlo error of the posterior mean is about σ/14.5 rather than σ/63.",
+  "industryIds": [],
+  "relatedConceptIds": [
+    "concept-markov-chain-monte-carlo",
+    "concept-hamiltonian-monte-carlo",
+    "concept-posterior-predictive-check"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Effective sample size",
+    "latex": "\\mathrm{ESS} = \\frac{N}{1 + 2\\sum_{t=1}^{\\infty}\\rho_t}",
+    "description": "Number of draws divided by the integrated autocorrelation time.",
+    "variables": [
+      {
+        "symbol": "N",
+        "meaning": "number of correlated draws"
+      },
+      {
+        "symbol": "\\rho_t",
+        "meaning": "autocorrelation at lag t"
+      }
+    ]
+  },
+  "limitations": "Estimates are noisy for short chains, can be badly wrong if the chain has not reached stationarity or misses a mode, and a large ESS does not guarantee the sampler explored the whole posterior.",
+  "references": [
+    {
+      "title": "Bayesian Data Analysis",
+      "authors": [
+        "Andrew Gelman",
+        "John B. Carlin",
+        "Hal S. Stern",
+        "David B. Dunson",
+        "Aki Vehtari",
+        "Donald B. Rubin"
+      ],
+      "year": 2013,
+      "type": "book",
+      "publisher": "CRC Press"
+    },
+    {
+      "title": "Rank-normalization, folding, and localization: An improved R-hat for assessing convergence of MCMC",
+      "authors": [
+        "Aki Vehtari",
+        "Andrew Gelman",
+        "Daniel Simpson",
+        "Bob Carpenter",
+        "Paul-Christian Bürkner"
+      ],
+      "year": 2021,
+      "type": "article",
+      "venue": "Bayesian Analysis",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "ESS",
+    "autocorrelation",
+    "MCMC diagnostics",
+    "R-hat"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

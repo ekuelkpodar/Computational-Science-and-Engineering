@@ -1,0 +1,930 @@
+[
+  {
+    "id": "project-delivery-route-optimizer",
+    "slug": "delivery-route-optimizer",
+    "title": "Delivery Route Optimizer (Vehicle Routing with Time Windows)",
+    "description": "Build a route planner that assigns parcels to a fleet of capacity-limited vans and sequences their stops to minimize distance while respecting customer time windows, using real street-network travel times.",
+    "problemStatement": "A local courier must serve dozens of customers each day with a few vans. Which customers should each van serve, in what order, so that capacity and delivery windows are met and total driving is minimized?",
+    "learningOutcomes": [
+      "Formulate the capacitated vehicle routing problem with time windows (VRPTW)",
+      "Build travel-time matrices from a real road network",
+      "Solve VRPTW with constraint-programming–based local search and metaheuristics",
+      "Compare heuristic solutions with known best solutions on benchmarks",
+      "Visualize routes and explain trade-offs between fleet size and distance"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-logistics",
+      "discipline-computational-operations-research",
+      "discipline-computational-optimization"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-constraint-programming",
+      "method-evolutionary-computation"
+    ],
+    "mathPrerequisiteIds": [
+      "math-graph-theory",
+      "math-combinatorics",
+      "math-optimization-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-or-tools",
+      "tool-osmnx",
+      "tool-networkx",
+      "tool-pandas",
+      "tool-plotly"
+    ],
+    "datasets": [
+      "Solomon VRPTW benchmark instances (C1, R1, RC1 series) with published best-known solutions",
+      "OpenStreetMap road network for a chosen city via OSMnx, with synthetic customer locations, demands and time windows"
+    ],
+    "steps": [
+      "Implement a clean data model: depot, customers, demands, service times, time windows and vehicle capacities",
+      "Solve Solomon instances with OR-Tools routing (savings initial solution plus guided local search) and compare with best-known values",
+      "Download a city road graph with OSMnx and compute a shortest-travel-time matrix between generated customer points",
+      "Solve the city instance and plot the routes on an interactive map",
+      "Study the effect of fleet size, time-window tightness and search time limit on cost",
+      "Implement a simple nearest-neighbor heuristic as a baseline and quantify improvement",
+      "Package the planner as a function that reads a CSV of orders and returns route sheets"
+    ],
+    "expectedResults": "Solutions within a few percent of best-known values on Solomon instances in short run times, substantial distance savings over the nearest-neighbor baseline, and clear trade-off curves between vehicles used and total distance.",
+    "metrics": [
+      "Total distance or travel time",
+      "Gap to best-known solution",
+      "Number of vehicles",
+      "Time-window violations",
+      "Solve time"
+    ],
+    "extensions": [
+      "Add stochastic travel times and evaluate robustness with simulation",
+      "Handle dynamic orders arriving during the day with re-optimization",
+      "Add electric-vehicle range and charging constraints"
+    ],
+    "industryRelevance": "Vehicle routing is central to parcel delivery, grocery and meal delivery, field-service scheduling and waste collection, where route quality directly affects fuel use and service levels.",
+    "industryIds": [
+      "industry-logistics",
+      "industry-retail",
+      "industry-digital-commerce"
+    ],
+    "effort": "15–25 hours",
+    "keywords": [
+      "vehicle routing",
+      "VRPTW",
+      "OR-Tools",
+      "last-mile delivery",
+      "metaheuristics"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-queueing-system-simulation",
+    "slug": "queueing-system-simulation",
+    "title": "Queueing System Simulation and Validation Against Theory",
+    "description": "Simulate single- and multi-server queues with discrete-event simulation, validate the results against analytic M/M/1 and M/M/c formulas, and then use the simulator to size staffing for a service counter with realistic arrival patterns.",
+    "problemStatement": "How many servers does a help desk or coffee shop need so that customers rarely wait more than a few minutes? Simple formulas exist for idealized queues; simulation handles everything else.",
+    "learningOutcomes": [
+      "Model arrivals and services as stochastic processes",
+      "Build a discrete-event simulation with SimPy",
+      "Validate simulation output against M/M/1 and Erlang-C results",
+      "Use warm-up removal, replications and confidence intervals",
+      "Apply the model to a staffing decision"
+    ],
+    "difficulty": "beginner",
+    "disciplineIds": [
+      "discipline-computational-operations-research",
+      "discipline-stochastic-simulation",
+      "discipline-computational-operations-management"
+    ],
+    "methodIds": [
+      "method-discrete-event-simulation",
+      "method-stochastic-modeling",
+      "method-statistical-inference"
+    ],
+    "mathPrerequisiteIds": [
+      "math-probability-theory",
+      "math-queueing-theory",
+      "math-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-simpy",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic arrivals from Poisson and time-varying (non-homogeneous) Poisson processes with exponential and lognormal service times"
+    ],
+    "steps": [
+      "Implement an M/M/1 queue in SimPy and record waiting times and queue lengths",
+      "Compare mean waiting time with the analytic W_q = ρ/(μ−λ) across utilizations",
+      "Extend to M/M/c and compare probability of waiting with the Erlang-C formula",
+      "Add warm-up deletion and independent replications to compute confidence intervals",
+      "Replace exponential service with lognormal service and show how variability increases waiting (Kingman's approximation)",
+      "Model a lunchtime arrival peak and find the minimum staffing schedule that meets a service-level target"
+    ],
+    "expectedResults": "Simulation means within confidence intervals of analytic values, waiting times rising steeply as utilization approaches 1, and a staffing plan that varies through the day rather than a single fixed number.",
+    "metrics": [
+      "Mean waiting time and 90th percentile",
+      "Server utilization",
+      "Fraction of customers waiting longer than a target",
+      "Confidence interval half-width"
+    ],
+    "extensions": [
+      "Add customer abandonment (balking and reneging)",
+      "Model a multi-stage network such as order then pickup",
+      "Optimize staffing cost subject to service level with simulation optimization"
+    ],
+    "industryRelevance": "Queueing simulation is used to staff call centers, hospital emergency departments, airport security lanes, bank branches and cloud server pools.",
+    "industryIds": [
+      "industry-hospitals",
+      "industry-retail",
+      "industry-airlines",
+      "industry-cloud-computing"
+    ],
+    "effort": "8–12 hours",
+    "keywords": [
+      "queueing",
+      "discrete-event simulation",
+      "SimPy",
+      "Erlang C",
+      "staffing"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-inventory-management-simulation",
+    "slug": "inventory-management-simulation",
+    "title": "Inventory Management Simulation Under Uncertain Demand",
+    "description": "Simulate a retailer's inventory under stochastic demand and lead times, compare (s, Q) and (s, S) reorder policies with the classical EOQ model, and optimize policy parameters to balance holding cost against stockouts.",
+    "problemStatement": "Order too much and capital sits on shelves; order too little and customers leave empty-handed. Which reorder policy and parameters minimize total cost while meeting a target fill rate?",
+    "learningOutcomes": [
+      "Derive the economic order quantity and safety-stock formulas",
+      "Build a period-based inventory simulation with lead times and backorders or lost sales",
+      "Compute cycle service level and fill rate",
+      "Optimize policy parameters with simulation-based search",
+      "Explain the bullwhip effect in a multi-echelon extension"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-inventory-management",
+      "discipline-computational-supply-chain-engineering",
+      "discipline-computational-operations-research"
+    ],
+    "methodIds": [
+      "method-discrete-event-simulation",
+      "method-mathematical-optimization",
+      "method-stochastic-modeling"
+    ],
+    "mathPrerequisiteIds": [
+      "math-probability-theory",
+      "math-calculus",
+      "math-optimization-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-pandas",
+      "tool-simpy",
+      "tool-optuna",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic daily demand with seasonality and negative-binomial noise",
+      "Optional: product-level daily sales from the public M5 forecasting competition (Walmart) data to drive demand"
+    ],
+    "steps": [
+      "Implement the EOQ and reorder-point formulas for normally distributed lead-time demand",
+      "Build a daily simulation with on-hand, on-order and backorder tracking and stochastic lead times",
+      "Implement (s, Q) and (s, S) policies and evaluate costs over many replications",
+      "Search policy parameters with grid search and Optuna to minimize cost subject to a fill-rate constraint",
+      "Compare simulated optimum with EOQ-based analytic parameters",
+      "Build a three-echelon (retailer–distributor–factory) version and measure order variance amplification"
+    ],
+    "expectedResults": "Analytic EOQ parameters perform well for stable demand but simulation-optimized parameters reduce cost when demand is seasonal or lead times are variable; upstream order variance exceeds downstream demand variance in the multi-echelon model.",
+    "metrics": [
+      "Total cost (holding, ordering, shortage)",
+      "Fill rate",
+      "Cycle service level",
+      "Average inventory",
+      "Bullwhip ratio"
+    ],
+    "extensions": [
+      "Couple with a demand forecast model and evaluate forecast-driven ordering",
+      "Learn a reorder policy with reinforcement learning and compare",
+      "Add perishability with shelf-life constraints"
+    ],
+    "industryRelevance": "Inventory policies drive working capital and service levels in retail, e-commerce, spare-parts logistics, pharmaceuticals and manufacturing.",
+    "industryIds": [
+      "industry-retail",
+      "industry-supply-chains",
+      "industry-consumer-goods",
+      "industry-pharmaceuticals"
+    ],
+    "effort": "12–18 hours",
+    "keywords": [
+      "inventory",
+      "EOQ",
+      "reorder point",
+      "safety stock",
+      "bullwhip effect"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-semiconductor-production-scheduling",
+    "slug": "semiconductor-production-scheduling",
+    "title": "Semiconductor Wafer Fab Production Scheduling",
+    "description": "Model a simplified wafer fabrication facility with re-entrant flows, batch furnaces and sequence-dependent setups, then compare dispatching rules with a constraint-programming scheduler for cycle time and on-time delivery.",
+    "problemStatement": "Wafers revisit the same tool groups many times as layers are built up, creating complex queues. How should lots be dispatched at bottleneck tools to shorten cycle time and meet due dates?",
+    "learningOutcomes": [
+      "Model re-entrant flow shops, batching machines and setup times",
+      "Implement dispatching rules such as FIFO, earliest due date, critical ratio and shortest processing time",
+      "Formulate a job-shop scheduling subproblem with interval variables in CP-SAT",
+      "Combine a rolling-horizon optimizer with discrete-event simulation",
+      "Evaluate schedules with fab metrics such as cycle time, throughput and on-time delivery"
+    ],
+    "difficulty": "expert",
+    "disciplineIds": [
+      "discipline-computational-scheduling",
+      "discipline-computational-semiconductor-engineering",
+      "discipline-computational-factory-simulation"
+    ],
+    "methodIds": [
+      "method-constraint-programming",
+      "method-discrete-event-simulation",
+      "method-mathematical-optimization"
+    ],
+    "mathPrerequisiteIds": [
+      "math-combinatorics",
+      "math-queueing-theory",
+      "math-optimization-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-or-tools",
+      "tool-simpy",
+      "tool-pandas",
+      "tool-plotly"
+    ],
+    "datasets": [
+      "Synthetic fab model with tool groups, re-entrant routes, batch sizes and setup families, designed in the spirit of published academic minifab test cases",
+      "Synthetic lot release and due-date streams at several fab loading levels"
+    ],
+    "steps": [
+      "Define a reduced fab: about 10 tool groups, 2 product routes with repeated visits, batch furnaces and setup families",
+      "Build the discrete-event simulation of lots moving through the route with SimPy",
+      "Implement and evaluate dispatching rules over long simulation runs at 70–95% bottleneck utilization",
+      "Formulate the bottleneck-area scheduling problem with CP-SAT interval and optional interval variables, including batching and setups",
+      "Embed the CP-SAT scheduler in a rolling horizon that re-solves as the simulation advances",
+      "Compare cycle time, throughput and tardiness against the best dispatching rule",
+      "Draw operating curves (cycle time vs. utilization) for each approach"
+    ],
+    "expectedResults": "Operating curves where cycle time grows sharply at high utilization; batch-aware and setup-aware scheduling reduce cycle time and tardiness at the bottleneck relative to FIFO, with diminishing returns as solve-time limits shrink.",
+    "metrics": [
+      "Average and 95th-percentile cycle time",
+      "Throughput (wafers per day)",
+      "On-time delivery rate",
+      "Tool utilization",
+      "Optimizer solve time"
+    ],
+    "extensions": [
+      "Add stochastic tool breakdowns and preventive maintenance",
+      "Learn dispatching policies with reinforcement learning",
+      "Add hot lots with priority and quantify their impact on regular lots"
+    ],
+    "industryRelevance": "Semiconductor fabs are among the most complex manufacturing systems; scheduling and dispatching improvements translate directly into shorter cycle times and better delivery performance.",
+    "industryIds": [
+      "industry-semiconductor-manufacturing",
+      "industry-electronics",
+      "industry-industrial-manufacturing"
+    ],
+    "effort": "40–60 hours",
+    "keywords": [
+      "wafer fab",
+      "scheduling",
+      "re-entrant flow",
+      "CP-SAT",
+      "dispatching rules"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-nurse-rostering-constraint-programming",
+    "slug": "nurse-rostering-constraint-programming",
+    "title": "Nurse Rostering with Constraint Programming",
+    "description": "Create fair, legal monthly shift rosters for a hospital ward with hard coverage and rest rules and soft preferences, using CP-SAT, and analyze trade-offs between coverage, fairness and individual preferences.",
+    "problemStatement": "Ward managers spend hours building rosters by hand. Can a solver satisfy minimum staffing per shift, legal rest periods and skill mix while respecting as many staff preferences as possible, and distributing night and weekend shifts fairly?",
+    "learningOutcomes": [
+      "Model rostering with Boolean decision variables and linear constraints",
+      "Distinguish hard constraints from soft constraints with penalties",
+      "Encode sequence rules (no early shift after night shift, maximum consecutive days)",
+      "Measure and optimize fairness across staff",
+      "Interpret infeasibility and provide explanations to users"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-scheduling",
+      "discipline-healthcare-operations-research",
+      "discipline-computational-operations-research"
+    ],
+    "methodIds": [
+      "method-constraint-programming",
+      "method-mathematical-optimization"
+    ],
+    "mathPrerequisiteIds": [
+      "math-discrete-mathematics",
+      "math-combinatorics",
+      "math-mathematical-logic"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-or-tools",
+      "tool-pandas",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic ward: 20–30 nurses with skill levels, contracts and preference requests over 28 days",
+      "Published academic nurse-rostering benchmark instances (e.g., from the International Nurse Rostering Competition) if available to the student"
+    ],
+    "steps": [
+      "Define shifts, skills, coverage requirements and contract rules",
+      "Create Boolean variables x[n, d, s] and add one-shift-per-day and coverage constraints",
+      "Add forbidden sequences, maximum consecutive working days and minimum rest days",
+      "Add soft preference requests and fairness terms (spread of nights and weekends) to the objective",
+      "Solve with CP-SAT, render the roster as a heat map and audit constraint satisfaction",
+      "Explore the Pareto trade-off between preference satisfaction and fairness by varying weights",
+      "Create deliberately infeasible scenarios and report which constraints conflict"
+    ],
+    "expectedResults": "Feasible rosters that meet all hard rules, satisfy most preference requests and reduce the spread of night shifts across staff compared with a greedy baseline.",
+    "metrics": [
+      "Hard-constraint violations (should be zero)",
+      "Preference satisfaction rate",
+      "Standard deviation of nights and weekends per nurse",
+      "Solve time"
+    ],
+    "extensions": [
+      "Handle last-minute absences with minimal-change re-rostering",
+      "Learn staffing requirements from historical patient-acuity data",
+      "Build a simple web front end for preference entry"
+    ],
+    "industryRelevance": "Workforce rostering is used in hospitals, airlines, call centers and retail, where better schedules improve staff well-being, retention and service coverage.",
+    "industryIds": [
+      "industry-hospitals",
+      "industry-healthcare",
+      "industry-airlines",
+      "industry-retail"
+    ],
+    "effort": "12–20 hours",
+    "keywords": [
+      "nurse rostering",
+      "constraint programming",
+      "CP-SAT",
+      "scheduling",
+      "fairness"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-facility-location-optimization",
+    "slug": "facility-location-optimization",
+    "title": "Warehouse Facility Location with Mixed-Integer Programming",
+    "description": "Choose where to open distribution centers and how to assign customer regions to them by solving capacitated facility-location models, comparing exact MIP solutions with greedy heuristics on realistic geographic data.",
+    "problemStatement": "A company must decide where to put a handful of warehouses to serve demand across a country. Which sites minimize the sum of fixed opening costs and transportation costs while respecting capacities?",
+    "learningOutcomes": [
+      "Formulate uncapacitated and capacitated facility-location models as MIPs",
+      "Use an algebraic modeling language and open-source solvers",
+      "Interpret LP relaxations, integrality gaps and solver logs",
+      "Compare exact and heuristic solutions",
+      "Perform sensitivity analysis on costs and demand"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-operations-research",
+      "discipline-computational-logistics",
+      "discipline-computational-optimization"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-spatial-modeling"
+    ],
+    "mathPrerequisiteIds": [
+      "math-linear-algebra",
+      "math-optimization-theory",
+      "math-combinatorics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-pyomo",
+      "tool-highs",
+      "tool-pulp",
+      "tool-geopandas",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "US Census county or ZIP-code population as a demand proxy with public county shapefiles",
+      "Synthetic candidate sites, fixed costs and capacities"
+    ],
+    "steps": [
+      "Aggregate population to demand points and compute great-circle or road-distance cost matrices",
+      "Formulate the uncapacitated model in Pyomo and solve with HiGHS",
+      "Add capacities and single-sourcing constraints and observe solve-time changes",
+      "Implement a greedy add/drop heuristic and compare cost and runtime",
+      "Run sensitivity analysis on transport cost per mile and fixed costs",
+      "Map selected sites and assignments with GeoPandas"
+    ],
+    "expectedResults": "Optimal site sets that shift as transport-to-fixed-cost ratios change; the greedy heuristic is fast but a few percent worse; capacitated single-source models are markedly harder to solve.",
+    "metrics": [
+      "Total cost",
+      "Optimality gap",
+      "Solve time",
+      "Average customer distance",
+      "Capacity utilization"
+    ],
+    "extensions": [
+      "Add demand uncertainty with scenario-based stochastic programming",
+      "Include service-level (maximum distance) constraints",
+      "Model multi-echelon networks with plants, warehouses and stores"
+    ],
+    "industryRelevance": "Network design studies decide locations of warehouses, retail stores, emergency services and EV charging stations, locking in costs for years.",
+    "industryIds": [
+      "industry-logistics",
+      "industry-retail",
+      "industry-supply-chains",
+      "industry-government"
+    ],
+    "effort": "12–18 hours",
+    "keywords": [
+      "facility location",
+      "mixed-integer programming",
+      "Pyomo",
+      "network design",
+      "HiGHS"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-bin-packing-truck-loading",
+    "slug": "bin-packing-truck-loading",
+    "title": "Bin Packing for Truck and Container Loading",
+    "description": "Pack boxes of different sizes into the fewest trucks or containers by implementing classic bin-packing heuristics, comparing them with an exact integer-programming solution and with theoretical lower bounds.",
+    "problemStatement": "A shipper has hundreds of boxes and wants to use as few trucks as possible. How good are simple rules such as first-fit decreasing compared with the true optimum?",
+    "learningOutcomes": [
+      "Understand the bin-packing problem and why it is NP-hard",
+      "Implement next-fit, first-fit and first-fit decreasing heuristics",
+      "Compute simple lower bounds on the number of bins",
+      "Solve small instances exactly with integer programming",
+      "Measure heuristic quality empirically"
+    ],
+    "difficulty": "beginner",
+    "disciplineIds": [
+      "discipline-computational-optimization",
+      "discipline-computational-logistics",
+      "discipline-algorithm-engineering"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-constraint-programming"
+    ],
+    "mathPrerequisiteIds": [
+      "math-discrete-mathematics",
+      "math-combinatorics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-or-tools",
+      "tool-pulp",
+      "tool-numpy",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic item sizes drawn from uniform and skewed distributions; classic OR-Library bin-packing instances (Falkenauer sets)"
+    ],
+    "steps": [
+      "Implement next-fit, first-fit and first-fit decreasing for 1D items",
+      "Compute the continuous lower bound ⌈Σ sizes / capacity⌉",
+      "Formulate the exact model with assignment and bin-usage binaries and solve small instances with PuLP or CP-SAT",
+      "Compare heuristic bins with optimal and lower-bound values across many random instances",
+      "Extend to 2D rectangles with a shelf heuristic and visualize the packing",
+      "Write a recommendation on when a heuristic is good enough"
+    ],
+    "expectedResults": "First-fit decreasing usually matches or comes within one bin of the optimum on random instances, while next-fit is noticeably worse; exact models become slow as item counts grow.",
+    "metrics": [
+      "Number of bins used",
+      "Gap to lower bound and optimum",
+      "Runtime",
+      "Average fill rate"
+    ],
+    "extensions": [
+      "Add weight limits and fragile-item stacking rules",
+      "Try 3D container loading with a constructive heuristic",
+      "Use a genetic algorithm on item order"
+    ],
+    "industryRelevance": "Packing algorithms reduce trips and empty space in freight transport, warehouse cartonization, cloud virtual-machine placement and cutting-stock problems in manufacturing.",
+    "industryIds": [
+      "industry-logistics",
+      "industry-cloud-computing",
+      "industry-industrial-manufacturing"
+    ],
+    "effort": "6–10 hours",
+    "keywords": [
+      "bin packing",
+      "first-fit decreasing",
+      "integer programming",
+      "heuristics",
+      "loading"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-genetic-algorithm-traveling-salesman",
+    "slug": "genetic-algorithm-traveling-salesman",
+    "title": "Genetic Algorithms and Local Search for the Traveling Salesman Problem",
+    "description": "Implement a genetic algorithm with permutation crossover operators and compare it with 2-opt local search and simulated annealing on standard TSP benchmark instances with known optimal tours.",
+    "problemStatement": "Finding the shortest tour through many cities becomes intractable for exact methods as size grows. How close do evolutionary and local-search heuristics get to the optimum, and which design choices matter most?",
+    "learningOutcomes": [
+      "Represent tours as permutations and implement order and edge-recombination crossover",
+      "Implement 2-opt and Or-opt local search",
+      "Implement simulated annealing with a cooling schedule",
+      "Tune metaheuristic parameters fairly with equal compute budgets",
+      "Report results with multiple seeds and statistical comparison"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-intelligence",
+      "discipline-evolutionary-artificial-intelligence",
+      "discipline-computational-optimization"
+    ],
+    "methodIds": [
+      "method-evolutionary-computation",
+      "method-mathematical-optimization",
+      "method-monte-carlo-simulation"
+    ],
+    "mathPrerequisiteIds": [
+      "math-graph-theory",
+      "math-combinatorics",
+      "math-probability-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-numba",
+      "tool-deap",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "TSPLIB instances such as berlin52, eil101 and kroA100 with known optimal tour lengths"
+    ],
+    "steps": [
+      "Parse TSPLIB files and compute Euclidean distance matrices",
+      "Implement nearest-neighbor construction and 2-opt improvement as baselines",
+      "Implement a genetic algorithm in DEAP with order crossover, swap/inversion mutation and tournament selection",
+      "Hybridize the GA with 2-opt (memetic algorithm)",
+      "Implement simulated annealing and tune its cooling schedule",
+      "Run each method for 20 seeds under equal time budgets and compare gaps to optimal"
+    ],
+    "expectedResults": "Pure GAs converge slowly; adding 2-opt local search dramatically improves results, typically reaching small gaps to optimal on 100-city instances; simulated annealing is competitive with careful tuning.",
+    "metrics": [
+      "Percentage gap to optimal tour",
+      "Time to reach a target gap",
+      "Variance across seeds"
+    ],
+    "extensions": [
+      "Implement Lin–Kernighan-style moves",
+      "Compare with OR-Tools routing on the same instances",
+      "Apply to a real drilling-path or pick-path problem"
+    ],
+    "industryRelevance": "TSP-like sequencing appears in PCB drilling, warehouse order picking, delivery routing and genome assembly, and metaheuristic design skills transfer to many scheduling problems.",
+    "industryIds": [
+      "industry-logistics",
+      "industry-electronics",
+      "industry-industrial-manufacturing"
+    ],
+    "effort": "10–15 hours",
+    "keywords": [
+      "traveling salesman",
+      "genetic algorithm",
+      "2-opt",
+      "simulated annealing",
+      "TSPLIB"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-diet-linear-programming",
+    "slug": "diet-linear-programming",
+    "title": "The Diet Problem: A First Linear Program",
+    "description": "Formulate and solve the classic diet problem — choose foods to meet nutritional requirements at minimum cost — and use dual values and sensitivity analysis to explain which nutrient constraints drive the cost.",
+    "problemStatement": "What is the cheapest combination of foods that meets daily nutrient requirements, and how much would the cost change if a requirement were relaxed or a food price rose?",
+    "learningOutcomes": [
+      "Translate a word problem into decision variables, an objective and linear constraints",
+      "Solve a linear program with an open-source solver",
+      "Interpret shadow prices and reduced costs",
+      "Add realism constraints and observe how solutions change",
+      "Recognize the limits of a purely cost-minimizing model"
+    ],
+    "difficulty": "beginner",
+    "disciplineIds": [
+      "discipline-computational-optimization",
+      "discipline-computational-operations-research",
+      "discipline-computational-nutritional-science"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization"
+    ],
+    "mathPrerequisiteIds": [
+      "math-linear-algebra",
+      "math-optimization-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-pulp",
+      "tool-cvxpy",
+      "tool-pandas"
+    ],
+    "datasets": [
+      "USDA FoodData Central nutrient profiles for a selected list of foods",
+      "Synthetic or locally collected food prices"
+    ],
+    "steps": [
+      "Select 20–40 foods and extract nutrients per serving from FoodData Central",
+      "Set minimum and maximum nutrient bounds using published dietary reference intakes",
+      "Formulate and solve the LP in PuLP and inspect the solution",
+      "Read shadow prices to identify binding nutrients and reduced costs to see how much cheaper an unused food would need to be",
+      "Add palatability constraints (serving limits, variety) and compare costs",
+      "Reformulate in CVXPY and verify identical results"
+    ],
+    "expectedResults": "A minimum-cost solution that is technically adequate but monotonous; a few binding constraints explain most of the cost, and realism constraints raise cost modestly while greatly improving variety.",
+    "metrics": [
+      "Daily cost",
+      "Number of binding constraints",
+      "Shadow prices",
+      "Number of distinct foods selected"
+    ],
+    "extensions": [
+      "Add environmental footprint as a second objective",
+      "Turn it into a weekly meal plan with integer servings",
+      "Study robustness to price uncertainty"
+    ],
+    "industryRelevance": "The same linear-programming techniques are used for feed formulation in agriculture, blending in refineries and food processing, and production planning.",
+    "industryIds": [
+      "industry-food-and-beverage",
+      "industry-agriculture",
+      "industry-education"
+    ],
+    "effort": "4–8 hours",
+    "keywords": [
+      "linear programming",
+      "diet problem",
+      "shadow price",
+      "sensitivity analysis",
+      "PuLP"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-multi-objective-design-nsga2",
+    "slug": "multi-objective-design-nsga2",
+    "title": "Multi-Objective Engineering Design with NSGA-II",
+    "description": "Optimize competing design objectives — for example the weight and deflection of a welded beam or the cost and efficiency of a heat exchanger — with NSGA-II, approximate the Pareto front and evaluate it with hypervolume.",
+    "problemStatement": "Engineers rarely optimize one objective: lighter usually means weaker or more expensive. How can we compute the full set of best trade-offs and help a decision-maker pick one?",
+    "learningOutcomes": [
+      "Define Pareto dominance and Pareto-optimal sets",
+      "Run NSGA-II and NSGA-III on constrained benchmark and engineering problems",
+      "Handle constraints with feasibility-first selection",
+      "Evaluate fronts with hypervolume and inverted generational distance",
+      "Apply multi-criteria decision-making to select a design"
+    ],
+    "difficulty": "advanced",
+    "disciplineIds": [
+      "discipline-computational-optimization",
+      "discipline-computational-design",
+      "discipline-computational-decision-engineering"
+    ],
+    "methodIds": [
+      "method-evolutionary-computation",
+      "method-mathematical-optimization"
+    ],
+    "mathPrerequisiteIds": [
+      "math-optimization-theory",
+      "math-multivariable-calculus",
+      "math-probability-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-pymoo",
+      "tool-numpy",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic: analytic benchmark suites (ZDT, DTLZ) and closed-form engineering design problems such as the welded beam"
+    ],
+    "steps": [
+      "Run NSGA-II on ZDT1–ZDT3 and compare the obtained fronts with the known true fronts",
+      "Compute hypervolume and IGD over generations",
+      "Formulate a constrained two-objective welded-beam (cost vs. deflection) problem",
+      "Solve with NSGA-II and inspect constraint handling",
+      "Run a three-objective version with NSGA-III",
+      "Pick a compromise design with a knee-point or weighted-preference method and justify it"
+    ],
+    "expectedResults": "Well-spread fronts that converge to the true ZDT fronts, a clear cost–deflection trade-off curve for the welded beam, and a justified compromise design.",
+    "metrics": [
+      "Hypervolume",
+      "Inverted generational distance",
+      "Number of non-dominated solutions",
+      "Function evaluations"
+    ],
+    "extensions": [
+      "Replace analytic objectives with a finite-element model",
+      "Use a Gaussian-process surrogate to reduce expensive evaluations",
+      "Add uncertainty and seek robust Pareto designs"
+    ],
+    "industryRelevance": "Multi-objective optimization is used in aircraft and automotive design, building energy design, and portfolio and process trade-off studies.",
+    "industryIds": [
+      "industry-aerospace",
+      "industry-automotive",
+      "industry-construction"
+    ],
+    "effort": "15–20 hours",
+    "keywords": [
+      "multi-objective optimization",
+      "NSGA-II",
+      "Pareto front",
+      "hypervolume",
+      "pymoo"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-two-stage-stochastic-capacity-planning",
+    "slug": "two-stage-stochastic-capacity-planning",
+    "title": "Two-Stage Stochastic Programming for Capacity Planning",
+    "description": "Plan production capacity before demand is known using two-stage stochastic programming, compare the solution with deterministic and robust alternatives, and compute the value of the stochastic solution.",
+    "problemStatement": "A manufacturer must commit to plant capacities now but learns demand only later. How much better is a plan that explicitly considers demand scenarios than one built on a single forecast?",
+    "learningOutcomes": [
+      "Formulate two-stage stochastic linear programs with recourse",
+      "Build scenario sets and the extensive form",
+      "Compute the expected value of perfect information (EVPI) and the value of the stochastic solution (VSS)",
+      "Implement Benders decomposition (L-shaped method)",
+      "Assess solution quality with out-of-sample evaluation"
+    ],
+    "difficulty": "expert",
+    "disciplineIds": [
+      "discipline-computational-operations-research",
+      "discipline-computational-process-optimization",
+      "discipline-uncertainty-quantification"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-uncertainty-quantification",
+      "method-monte-carlo-simulation"
+    ],
+    "mathPrerequisiteIds": [
+      "math-optimization-theory",
+      "math-probability-theory",
+      "math-convex-analysis"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-pyomo",
+      "tool-highs",
+      "tool-numpy",
+      "tool-pandas"
+    ],
+    "datasets": [
+      "Synthetic multi-product demand scenarios sampled from correlated lognormal distributions"
+    ],
+    "steps": [
+      "Formulate a deterministic capacity model using mean demand",
+      "Formulate the two-stage model: first-stage capacities, second-stage production and shortage per scenario",
+      "Solve the extensive form for increasing scenario counts and study convergence",
+      "Compute EVPI and VSS",
+      "Implement the L-shaped method and compare runtime with the extensive form",
+      "Evaluate first-stage decisions out-of-sample on a large independent scenario set",
+      "Add a CVaR term to the objective and examine risk-averse plans"
+    ],
+    "expectedResults": "The stochastic solution builds more flexible capacity than the deterministic plan, giving a positive VSS; Benders decomposition scales better with many scenarios; risk-averse plans trade a little expected cost for reduced tail cost.",
+    "metrics": [
+      "Expected total cost (out-of-sample)",
+      "VSS and EVPI",
+      "CVaR of cost",
+      "Solve time versus scenario count"
+    ],
+    "extensions": [
+      "Add multi-stage decisions with scenario trees",
+      "Use sample average approximation with statistical optimality bounds",
+      "Compare with distributionally robust optimization"
+    ],
+    "industryRelevance": "Stochastic programming supports capacity and investment planning in energy, manufacturing, telecommunications and supply chains where commitments precede uncertain demand.",
+    "industryIds": [
+      "industry-energy",
+      "industry-industrial-manufacturing",
+      "industry-supply-chains"
+    ],
+    "effort": "25–40 hours",
+    "keywords": [
+      "stochastic programming",
+      "Benders decomposition",
+      "value of stochastic solution",
+      "capacity planning",
+      "CVaR"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-particle-swarm-benchmark-study",
+    "slug": "particle-swarm-benchmark-study",
+    "title": "Particle Swarm Optimization on Benchmark Functions",
+    "description": "Implement particle swarm optimization from scratch, visualize the swarm on two-dimensional test landscapes, and compare it with random search and a gradient-based method on smooth and multimodal benchmark functions.",
+    "problemStatement": "When a function has many local minima and no gradient, how can a population of simple agents find good solutions, and how do the swarm's parameters change its behavior?",
+    "learningOutcomes": [
+      "Implement PSO velocity and position updates with inertia and acceleration coefficients",
+      "Visualize exploration versus exploitation on 2D landscapes",
+      "Benchmark optimizers fairly using function-evaluation budgets",
+      "Understand why gradient methods fail on multimodal functions",
+      "Tune hyperparameters and observe premature convergence"
+    ],
+    "difficulty": "beginner",
+    "disciplineIds": [
+      "discipline-computational-intelligence",
+      "discipline-computational-optimization"
+    ],
+    "methodIds": [
+      "method-swarm-intelligence",
+      "method-mathematical-optimization"
+    ],
+    "mathPrerequisiteIds": [
+      "math-multivariable-calculus",
+      "math-probability-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic benchmark functions: sphere, Rosenbrock, Rastrigin and Ackley in 2 to 30 dimensions"
+    ],
+    "steps": [
+      "Implement the benchmark functions and plot 2D contour maps",
+      "Implement global-best PSO with inertia weight and velocity clamping",
+      "Animate the swarm on Rastrigin and Rosenbrock",
+      "Compare with random search and scipy L-BFGS-B from random starts at equal evaluation budgets",
+      "Sweep inertia and acceleration coefficients and record success rate",
+      "Repeat in 10 and 30 dimensions and summarize scaling"
+    ],
+    "expectedResults": "L-BFGS-B wins on smooth unimodal functions, PSO outperforms it on multimodal Rastrigin and Ackley, and poor parameter choices lead to premature convergence or swarm explosion.",
+    "metrics": [
+      "Best objective value found",
+      "Success rate (reaching a tolerance)",
+      "Function evaluations to success"
+    ],
+    "extensions": [
+      "Implement local-best (ring topology) PSO",
+      "Apply PSO to tune PID controller gains in a simulated plant",
+      "Compare with CMA-ES or differential evolution"
+    ],
+    "industryRelevance": "Population-based optimizers are used for antenna design, controller tuning, scheduling and hyperparameter search where gradients are unavailable.",
+    "industryIds": [
+      "industry-telecommunications",
+      "industry-robotics",
+      "industry-education"
+    ],
+    "effort": "6–10 hours",
+    "keywords": [
+      "particle swarm optimization",
+      "metaheuristic",
+      "benchmark functions",
+      "Rastrigin",
+      "swarm intelligence"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  }
+]

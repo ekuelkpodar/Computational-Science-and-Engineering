@@ -1,0 +1,80 @@
+{
+  "id": "concept-compressed-sensing",
+  "slug": "compressed-sensing",
+  "name": "Compressed sensing",
+  "aliases": [
+    "Compressive sensing",
+    "Compressive sampling",
+    "Sparse recovery"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-biomedical-imaging"
+  ],
+  "plainDefinition": "A trick for rebuilding a full signal or image from far fewer measurements than normally required, by relying on the fact that most real images can be described with only a few important pieces.",
+  "scientificDefinition": "Compressed sensing recovers a signal x that is sparse (or compressible) in some transform Ψ from underdetermined linear measurements y = Ax by solving a convex ℓ1-regularized problem; recovery guarantees hold when A satisfies incoherence or the restricted isometry property, typically achieved by randomized sampling.",
+  "purpose": "In medical imaging it shortens acquisitions — especially MRI — or reduces dose while preserving diagnostic image quality.",
+  "howItWorks": "Data are sampled pseudo-randomly so that undersampling artifacts look like incoherent noise rather than structured aliasing. Reconstruction minimizes data mismatch plus λ times the ℓ1 norm of the image's wavelet coefficients or its total variation. Iterative algorithms — iterative soft thresholding, FISTA, ADMM or primal–dual methods — alternate between enforcing data consistency and promoting sparsity.",
+  "whyItMatters": "It turned sparse-sampling theory into commercially deployed MRI acceleration, enabling faster pediatric, cardiac and dynamic scans.",
+  "example": "A knee MRI acquired with a variable-density random undersampling of one-quarter of k-space lines can be reconstructed by wavelet-ℓ1 compressed sensing with image quality close to the fully sampled scan.",
+  "industryIds": [
+    "industry-medical-devices",
+    "industry-hospitals",
+    "industry-telecommunications"
+  ],
+  "relatedConceptIds": [
+    "concept-k-space",
+    "concept-point-spread-function"
+  ],
+  "methodIds": [
+    "method-inverse-problems",
+    "method-mathematical-optimization",
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "ℓ1-regularized sparse reconstruction",
+    "latex": "\\hat{\\mathbf{x}} = \\arg\\min_{\\mathbf{x}} \\ \\lVert A\\mathbf{x} - \\mathbf{y}\\rVert_2^2 + \\lambda \\lVert \\Psi \\mathbf{x} \\rVert_1",
+    "description": "Balance agreement with undersampled measurements against sparsity of the image in transform Ψ.",
+    "variables": [
+      {
+        "symbol": "A",
+        "meaning": "undersampled measurement operator"
+      },
+      {
+        "symbol": "\\Psi",
+        "meaning": "sparsifying transform (wavelets, finite differences)"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "regularization parameter"
+      }
+    ]
+  },
+  "limitations": "Choosing λ is difficult; over-regularization produces blocky or smoothed images and can erase small features; theoretical guarantees rarely hold exactly for practical sampling patterns; iterative reconstruction adds computing time.",
+  "references": [
+    {
+      "title": "Sparse MRI: The application of compressed sensing for rapid MR imaging",
+      "authors": [
+        "Michael Lustig",
+        "David Donoho",
+        "John M. Pauly"
+      ],
+      "year": 2007,
+      "type": "article",
+      "venue": "Magnetic Resonance in Medicine",
+      "doi": "10.1002/mrm.21391",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "sparsity",
+    "undersampling",
+    "l1 minimization",
+    "MRI acceleration",
+    "total variation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

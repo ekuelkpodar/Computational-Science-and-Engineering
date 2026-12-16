@@ -1,0 +1,65 @@
+{
+  "id": "concept-qr-decomposition",
+  "slug": "qr-decomposition",
+  "name": "QR decomposition",
+  "aliases": [
+    "QR factorization"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-numerical-linear-algebra",
+    "discipline-statistical-learning"
+  ],
+  "plainDefinition": "Writing a matrix as a product of a 'rotation' matrix that preserves lengths and an upper-triangular matrix, which makes fitting data stable and accurate.",
+  "scientificDefinition": "QR decomposition factors A ∈ ℝ^{m×n} (m ≥ n) as A = QR with Q orthogonal (QᵀQ = I) and R upper triangular; it is computed stably by Householder reflections, Givens rotations or (modified) Gram–Schmidt, and solves least squares via Rx = Qᵀb.",
+  "purpose": "It solves least-squares problems without squaring the condition number, orthonormalizes bases and forms the core step of the QR eigenvalue algorithm.",
+  "howItWorks": "Householder QR applies a sequence of reflections, each zeroing the entries below the diagonal in one column. Givens rotations zero entries one at a time and suit sparse or updating problems. Column pivoting reveals numerical rank. Communication-avoiding TSQR handles tall-skinny matrices on parallel machines.",
+  "whyItMatters": "Using QR instead of the normal equations AᵀAx = Aᵀb preserves accuracy when A is ill-conditioned, since κ(AᵀA) = κ(A)².",
+  "example": "Fitting a degree-10 polynomial to data on [0, 1] with the normal equations can lose nearly all digits, whereas Householder QR on the Vandermonde matrix retains about as many digits as the conditioning allows.",
+  "industryIds": [
+    "industry-financial-services",
+    "industry-scientific-research",
+    "industry-telecommunications"
+  ],
+  "relatedConceptIds": [
+    "concept-lu-decomposition",
+    "concept-singular-value-decomposition",
+    "concept-condition-number",
+    "concept-krylov-subspace-method"
+  ],
+  "methodIds": [
+    "method-linear-algebra",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Least squares via QR",
+    "latex": "A = QR,\\qquad \\min_x \\lVert Ax - b \\rVert_2 \\;\\Rightarrow\\; R x = Q^{\\top} b",
+    "description": "With the thin QR factorization, the least-squares solution follows from a triangular solve.",
+    "variables": [
+      {
+        "symbol": "Q",
+        "meaning": "matrix with orthonormal columns"
+      },
+      {
+        "symbol": "R",
+        "meaning": "upper triangular matrix"
+      },
+      {
+        "symbol": "b",
+        "meaning": "observation vector"
+      }
+    ]
+  },
+  "limitations": "Classical Gram–Schmidt loses orthogonality in floating point; QR costs about twice as much as normal equations for tall matrices, and rank-deficient problems require pivoting or the SVD.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "Householder",
+    "least squares",
+    "Gram–Schmidt",
+    "orthogonalization"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

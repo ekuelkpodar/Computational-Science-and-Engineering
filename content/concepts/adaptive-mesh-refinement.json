@@ -1,0 +1,59 @@
+{
+  "id": "concept-adaptive-mesh-refinement",
+  "slug": "adaptive-mesh-refinement",
+  "name": "Adaptive mesh refinement",
+  "aliases": [
+    "AMR",
+    "Structured adaptive mesh refinement"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-astrophysics",
+    "discipline-computational-relativity"
+  ],
+  "plainDefinition": "A trick for saving computing power: the simulation grid is made fine only where interesting things happen, such as shocks or collapsing stars, and kept coarse elsewhere, with the fine regions moving as the action moves.",
+  "scientificDefinition": "Adaptive mesh refinement (AMR) dynamically refines and coarsens a hierarchy of grids according to error estimators or physical criteria (gradients, Jeans length, density thresholds); block-structured (Berger–Oliger/Berger–Colella) and octree variants subcycle in time on finer levels and enforce conservation at coarse–fine boundaries via flux correction ('refluxing').",
+  "purpose": "It allows PDE simulations to span many orders of magnitude in scale at a fraction of the uniform-grid cost.",
+  "howItWorks": "After each coarse step, cells are flagged by refinement criteria, grouped into patches or octs, and new finer levels are created with interpolated data. Finer levels take smaller time steps; fluxes at level interfaces are corrected for conservation; load balancing redistributes patches across processors.",
+  "whyItMatters": "AMR is essential in astrophysics, numerical relativity, combustion and multiphase flows where small regions control the physics.",
+  "example": "A star-formation simulation refines a collapsing cloud core by 20 levels, resolving from parsec scales down to a few astronomical units while keeping the Jeans length resolved by at least four cells.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-aerospace",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-riemann-solver",
+    "concept-smoothed-particle-hydrodynamics",
+    "concept-bssn-formulation"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-multiscale-modeling"
+  ],
+  "limitations": "AMR adds algorithmic and parallel complexity, can introduce artifacts at refinement boundaries, and its benefit depends on good refinement criteria.",
+  "references": [
+    {
+      "title": "Local adaptive mesh refinement for shock hydrodynamics",
+      "authors": [
+        "M. J. Berger",
+        "P. Colella"
+      ],
+      "year": 1989,
+      "type": "article",
+      "venue": "Journal of Computational Physics",
+      "doi": "10.1016/0021-9991(89)90035-1",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "mesh refinement",
+    "multiscale",
+    "Berger–Oliger",
+    "octree"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,159 @@
+{
+  "id": "industry-food-and-beverage",
+  "number": 23,
+  "slug": "food-and-beverage",
+  "name": "Food and beverage",
+  "icon": "UtensilsCrossed",
+  "overview": "Food and beverage companies process agricultural raw materials into safe, shelf-stable, appealing products and move them through temperature-controlled supply chains. Computation supports this in ways specific to the sector: thermal process calculations prove that pasteurization and sterilization achieve required microbial reductions, predictive microbiology models forecast spoilage and pathogen growth as a function of temperature and water activity, fluid and heat-transfer simulation designs equipment that handles complex non-Newtonian products, and planning models schedule perishable production and distribution with shelf life as a hard constraint.",
+  "problems": [
+    "Proving thermal processes deliver required microbial lethality without overcooking product",
+    "Predicting shelf life and spoilage risk across the cold chain",
+    "Designing mixing, heating and drying equipment for non-Newtonian and particulate foods",
+    "Scheduling perishable production with changeovers, cleaning and shelf-life constraints",
+    "Tracing ingredients and finished lots quickly during a recall",
+    "Formulating for taste, nutrition, cost and clean labels simultaneously"
+  ],
+  "datasets": [
+    "Thermal process validation data: time-temperature profiles at the cold spot",
+    "Microbial challenge-test growth and inactivation data",
+    "Cold chain temperature logger records from distribution",
+    "Rheological measurements of product viscosity versus shear and temperature",
+    "Production line sensor and quality-check histories",
+    "Lot genealogy and traceability records"
+  ],
+  "models": [
+    "Thermal death kinetics models (D and z values, Arrhenius and Weibull inactivation)",
+    "Predictive microbiology growth models (Baranyi, Gompertz) with secondary environmental models",
+    "Heat and mass transfer models of thermal processing and drying",
+    "Non-Newtonian computational fluid dynamics models of mixing and flow",
+    "Shelf-life and quality kinetics models for sensory and nutrient degradation",
+    "Lot-sizing and perishable inventory optimization models"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods",
+    "method-statistical-inference",
+    "method-mathematical-optimization",
+    "method-monte-carlo-simulation",
+    "method-multiphysics-modeling",
+    "method-network-modeling"
+  ],
+  "toolIds": [
+    "tool-scipy",
+    "tool-openfoam",
+    "tool-comsol-multiphysics",
+    "tool-r",
+    "tool-pyomo",
+    "tool-statsmodels",
+    "tool-pandas",
+    "tool-networkx"
+  ],
+  "implementationIdeas": [
+    "Compute process lethality from a measured time-temperature profile and compare with target values for a given organism",
+    "Fit a Baranyi growth model to challenge-test data and predict shelf life under a measured cold chain profile",
+    "Simulate heat penetration in a canned product with a conduction model and locate the slowest heating point",
+    "Build a perishable lot-sizing model that balances changeover cost against waste from expiry"
+  ],
+  "researchOpportunities": [
+    "Probabilistic process validation that quantifies uncertainty in lethality rather than relying on worst-case assumptions",
+    "Coupling predictive microbiology with real cold-chain temperature data for dynamic shelf-life labeling",
+    "Digital twins of continuous food processes that infer unmeasured quality attributes from sensors",
+    "Reformulation optimization that jointly accounts for nutrition, sensory response and environmental footprint"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-agriculture",
+      "explanation": "Raw material quality, volume and seasonality from farms determine what food processors can make and when."
+    },
+    {
+      "id": "industry-consumer-goods",
+      "explanation": "Packaged food competes on the same shelves with shared forecasting, promotion and distribution analytics."
+    },
+    {
+      "id": "industry-public-health",
+      "explanation": "Foodborne illness surveillance and risk assessment connect processor controls to population health outcomes."
+    },
+    {
+      "id": "industry-logistics",
+      "explanation": "Temperature-controlled transport and short shelf life make distribution routing and cold-chain monitoring critical."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-food-and-beverage-thermal-process-validation",
+      "title": "Thermal process design and validation",
+      "disciplineId": "discipline-computational-food-science",
+      "explanation": "Food safety regulations require demonstrating a target log reduction of specific organisms, which food science computes by integrating inactivation kinetics over the measured or simulated temperature history at the slowest-heating point.",
+      "description": "Simulates heat penetration into the product package, integrates lethality over the process, and determines the minimum hold time that achieves the required reduction with the least quality loss.",
+      "method": "Heat conduction simulation with integration of thermal death kinetics",
+      "methodIds": ["method-differential-equations", "method-numerical-methods", "method-uncertainty-quantification"],
+      "inputs": ["Product thermophysical properties", "Package geometry and fill", "Retort or pasteurizer temperature profile", "Organism D and z values"],
+      "outputs": ["Cold-spot temperature history", "Accumulated lethality", "Validated process schedule and quality retention estimates"],
+      "toolIds": ["tool-scipy", "tool-comsol-multiphysics", "tool-numpy"]
+    },
+    {
+      "id": "application-food-and-beverage-shelf-life",
+      "title": "Predictive microbiology and shelf-life prediction",
+      "disciplineId": "discipline-computational-microbiology",
+      "explanation": "Spoilage and pathogen growth depend quantitatively on temperature, pH and water activity, and microbiology models turn those conditions into growth predictions that set shelf life.",
+      "description": "Fits primary growth models to challenge-test data and secondary models to environmental factors, then applies them to real distribution temperature records to predict remaining shelf life and risk.",
+      "method": "Primary and secondary predictive microbiology modeling with dynamic temperature integration",
+      "methodIds": ["method-differential-equations", "method-statistical-inference", "method-monte-carlo-simulation"],
+      "inputs": ["Challenge-test growth curves", "Product pH, water activity and preservatives", "Cold chain temperature logs", "Initial contamination estimates"],
+      "outputs": ["Predicted growth curves", "Shelf-life estimates with uncertainty", "Risk of exceeding microbial limits"],
+      "toolIds": ["tool-r", "tool-scipy", "tool-pymc"]
+    },
+    {
+      "id": "application-food-and-beverage-process-equipment",
+      "title": "Processing equipment design for complex fluids",
+      "disciplineId": "discipline-computational-rheology",
+      "explanation": "Many foods are shear-thinning, viscoelastic or particulate, so mixing, pumping and heat-exchange equipment must be designed with rheology-aware flow simulation rather than Newtonian correlations.",
+      "description": "Simulates flow and heat transfer of non-Newtonian products in mixers, scraped-surface exchangers and fillers to ensure uniform treatment, avoid dead zones and limit shear damage.",
+      "method": "Non-Newtonian CFD with conjugate heat transfer and residence-time distribution analysis",
+      "methodIds": ["method-numerical-methods", "method-multiphysics-modeling", "method-differential-equations"],
+      "inputs": ["Rheological parameters versus shear and temperature", "Equipment geometry and operating speeds", "Flow rates and inlet temperatures"],
+      "outputs": ["Velocity and temperature fields", "Residence-time distributions", "Design changes to improve uniformity"],
+      "toolIds": ["tool-openfoam", "tool-comsol-multiphysics", "tool-paraview"]
+    },
+    {
+      "id": "application-food-and-beverage-production-scheduling",
+      "title": "Perishable production scheduling",
+      "disciplineId": "discipline-computational-operations-management",
+      "explanation": "Food plants run many products on shared lines with allergen cleaning and finite shelf life, making sequencing decisions that operations management models as a constrained lot-sizing problem.",
+      "description": "Determines production sequence and lot sizes that satisfy demand and shelf-life constraints while minimizing changeover, cleaning and expiry waste across lines.",
+      "method": "Mixed-integer lot-sizing and sequencing with changeover and shelf-life constraints",
+      "methodIds": ["method-mathematical-optimization", "method-constraint-programming", "method-discrete-event-simulation"],
+      "inputs": ["Demand forecasts by SKU", "Line capacities and rates", "Changeover and cleaning matrices", "Shelf-life limits"],
+      "outputs": ["Production sequence and lot sizes", "Projected waste and service levels", "Cleaning schedule"],
+      "toolIds": ["tool-pyomo", "tool-or-tools", "tool-simpy"]
+    },
+    {
+      "id": "application-food-and-beverage-traceability",
+      "title": "Lot traceability and recall scope analysis",
+      "disciplineId": "discipline-computational-supply-chain-engineering",
+      "explanation": "When contamination is found, the affected lots must be identified across mixing and splitting steps, which supply-chain engineering represents as a genealogy graph to traverse quickly.",
+      "description": "Builds a directed graph of ingredient lots, production batches and shipments, and computes forward and backward traces to bound recall scope and customer notification lists.",
+      "method": "Graph traversal over lot genealogy with scope and quantity reconciliation",
+      "methodIds": ["method-network-modeling", "method-knowledge-representation"],
+      "inputs": ["Ingredient receipt and lot records", "Batch production records", "Shipment and customer records"],
+      "outputs": ["Affected lot and shipment lists", "Recall quantity estimates", "Trace completeness diagnostics"],
+      "toolIds": ["tool-networkx", "tool-neo4j", "tool-duckdb"]
+    },
+    {
+      "id": "application-food-and-beverage-quality-control",
+      "title": "Statistical process control and quality analytics",
+      "disciplineId": "discipline-computational-quality-engineering",
+      "explanation": "Continuous food processes drift, and quality engineering detects shifts in fill weight, moisture or composition early enough to correct before out-of-specification product is made.",
+      "description": "Applies control charts and multivariate monitoring to inline sensor and laboratory measurements, estimates process capability and diagnoses which variables drive out-of-control signals.",
+      "method": "Statistical process control with multivariate monitoring and capability analysis",
+      "methodIds": ["method-statistical-inference", "method-machine-learning", "method-time-series-modeling"],
+      "inputs": ["Inline sensor measurements", "Laboratory quality results", "Specification limits", "Process event logs"],
+      "outputs": ["Control charts and alarm signals", "Process capability indices", "Variable contribution diagnostics"],
+      "toolIds": ["tool-statsmodels", "tool-scikit-learn", "tool-pandas"]
+    }
+  ],
+  "keywords": ["thermal processing", "predictive microbiology", "shelf life", "food rheology", "traceability", "quality control"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

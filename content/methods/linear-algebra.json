@@ -1,0 +1,220 @@
+{
+  "id": "method-linear-algebra",
+  "number": 3,
+  "slug": "linear-algebra",
+  "name": "Linear algebra",
+  "icon": "Grid3x3",
+  "definition": "Computational linear algebra comprises algorithms for solving linear systems, least-squares problems and eigenvalue or singular value problems with matrices, which form the computational core of nearly every simulation, optimization and data-analysis code.",
+  "whatItDoes": "It provides direct factorizations (LU, Cholesky, QR), iterative Krylov solvers (conjugate gradients, GMRES) with preconditioners, and eigen/singular value algorithms (QR algorithm, Lanczos, Arnoldi, randomized SVD). These routines exploit structure—symmetry, sparsity, bandedness, low rank—and are implemented in highly tuned libraries (BLAS, LAPACK, PETSc) so that higher-level methods can reduce their problems to a few matrix operations.",
+  "whenToUse": [
+    "A discretized PDE, network or optimization problem reduces to solving Ax = b",
+    "You need principal directions, modes or low-rank structure in data (PCA, SVD, modal analysis)",
+    "Overdetermined measurements must be fit in a least-squares sense",
+    "Performance-critical code must exploit dense or sparse matrix kernels on CPUs or GPUs"
+  ],
+  "whenNotToUse": [
+    "The relationship between variables is strongly nonlinear and cannot be usefully linearized",
+    "The matrix is so ill-conditioned that the solution is dominated by noise without regularization",
+    "Problems are combinatorial (integer decisions) where linear relaxation loses essential structure"
+  ],
+  "requiredData": [
+    "Matrix entries or an operator that applies the matrix to a vector",
+    "Right-hand side vectors",
+    "Structural information (symmetry, sparsity pattern, definiteness)"
+  ],
+  "assumptions": [
+    "The model is linear, or has been linearized around an operating point",
+    "Finite-precision arithmetic errors are controlled by backward-stable algorithms and moderate condition numbers",
+    "For iterative solvers, an effective preconditioner exists or the spectrum is favorable"
+  ],
+  "mathematicalFoundationIds": [
+    "math-linear-algebra",
+    "math-numerical-analysis",
+    "math-functional-analysis",
+    "math-graph-theory"
+  ],
+  "costConsiderations": "Dense LU or eigendecomposition costs O(n^3) flops and O(n^2) memory, practical up to roughly tens of thousands of unknowns per node. Sparse direct solvers suffer fill-in; Krylov methods cost O(nnz) per iteration, so total cost depends on conditioning and preconditioning. On modern hardware, memory bandwidth and communication rather than flops usually limit performance.",
+  "outputs": [
+    "Solution vectors",
+    "Matrix factorizations",
+    "Eigenvalues and eigenvectors",
+    "Singular values and low-rank approximations",
+    "Residual norms and condition estimates"
+  ],
+  "applications": [
+    "Solving sparse systems from finite element structural analysis",
+    "Principal component analysis of gene expression or financial returns",
+    "Google PageRank as the dominant eigenvector of a stochastic matrix",
+    "Vibration mode analysis of bridges and aircraft",
+    "Least-squares orbit determination and GPS positioning"
+  ],
+  "industryIds": [
+    "industry-aerospace",
+    "industry-scientific-research",
+    "industry-artificial-intelligence",
+    "industry-financial-services",
+    "industry-civil-engineering",
+    "industry-oil-and-gas"
+  ],
+  "toolIds": [
+    "tool-numpy",
+    "tool-scipy",
+    "tool-petsc",
+    "tool-trilinos",
+    "tool-cupy",
+    "tool-jax",
+    "tool-julia",
+    "tool-matlab"
+  ],
+  "educationalExamples": [
+    "Compress a grayscale image with a truncated SVD and plot reconstruction error versus rank",
+    "Compare Jacobi, Gauss–Seidel and conjugate gradient iterations on a 2D Poisson matrix",
+    "Compute PageRank of a small web graph with the power method"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-lu-decomposition",
+      "name": "LU decomposition with partial pivoting",
+      "description": "Factors A = PLU by Gaussian elimination with row pivoting, enabling fast repeated solves; the default dense solver in LAPACK.",
+      "useCase": "Dense, general square systems of moderate size",
+      "complexity": "O(n^3) factorization, O(n^2) per solve"
+    },
+    {
+      "id": "algorithm-cholesky-decomposition",
+      "name": "Cholesky decomposition",
+      "description": "Factors a symmetric positive-definite matrix as LL^T at half the cost of LU and without pivoting.",
+      "useCase": "Covariance matrices, normal equations and SPD stiffness matrices",
+      "complexity": "n^3/3 flops"
+    },
+    {
+      "id": "algorithm-qr-decomposition",
+      "name": "QR decomposition",
+      "description": "Orthogonal-triangular factorization via Householder reflections or Givens rotations; numerically stable basis for least squares.",
+      "useCase": "Least-squares regression and orthogonalization",
+      "complexity": "O(mn^2) for an m×n matrix"
+    },
+    {
+      "id": "algorithm-conjugate-gradient-method",
+      "name": "Conjugate gradient method",
+      "description": "Krylov method for SPD systems that minimizes the energy norm of the error over growing subspaces using only matrix–vector products.",
+      "useCase": "Large sparse SPD systems from diffusion and elasticity discretizations",
+      "complexity": "O(nnz) per iteration; iterations scale with sqrt of condition number"
+    },
+    {
+      "id": "algorithm-gmres",
+      "name": "GMRES",
+      "description": "Generalized minimal residual method that builds an orthonormal Krylov basis with Arnoldi and minimizes the residual; usually restarted and preconditioned.",
+      "useCase": "Large sparse nonsymmetric systems such as convection-dominated flows",
+      "complexity": "Memory grows linearly with iterations between restarts"
+    },
+    {
+      "id": "algorithm-multigrid-method",
+      "name": "Multigrid method",
+      "description": "Accelerates relaxation by correcting smooth error components on coarser grids; algebraic multigrid builds the hierarchy from the matrix alone.",
+      "useCase": "Elliptic PDEs with millions to billions of unknowns",
+      "complexity": "Optimal O(n) for many elliptic problems"
+    },
+    {
+      "id": "algorithm-qr-algorithm-eigenvalues",
+      "name": "QR algorithm for eigenvalues",
+      "description": "Reduces a matrix to Hessenberg or tridiagonal form and applies shifted QR iterations to converge to Schur form, yielding all eigenvalues.",
+      "useCase": "Full spectra of dense matrices",
+      "complexity": "O(n^3)"
+    },
+    {
+      "id": "algorithm-lanczos-arnoldi-iteration",
+      "name": "Lanczos and Arnoldi iterations",
+      "description": "Project a large matrix onto a Krylov subspace to approximate a few extreme eigenvalues; implemented in ARPACK.",
+      "useCase": "A few modes of huge sparse matrices in structural dynamics or quantum mechanics"
+    },
+    {
+      "id": "algorithm-randomized-svd",
+      "name": "Randomized SVD",
+      "description": "Uses random projections to capture the range of a matrix, then computes an SVD of a small sketch to obtain a near-optimal low-rank approximation.",
+      "useCase": "Low-rank approximation of very large data matrices",
+      "complexity": "O(mnk) for rank k"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-numerical-methods",
+    "method-differential-equations",
+    "method-mathematical-optimization",
+    "method-model-reduction",
+    "method-machine-learning"
+  ],
+  "equations": [
+    {
+      "name": "Singular value decomposition",
+      "latex": "A = U \\Sigma V^{\\top}",
+      "description": "Every real matrix factors into orthogonal matrices and a diagonal matrix of nonnegative singular values; truncating it gives the best low-rank approximation (Eckart–Young).",
+      "variables": [
+        {
+          "symbol": "U, V",
+          "meaning": "orthogonal matrices of left and right singular vectors"
+        },
+        {
+          "symbol": "\\Sigma",
+          "meaning": "diagonal matrix of singular values"
+        }
+      ]
+    },
+    {
+      "name": "Relative error bound",
+      "latex": "\\frac{\\|\\delta x\\|}{\\|x\\|} \\le \\kappa(A) \\frac{\\|\\delta b\\|}{\\|b\\|}, \\quad \\kappa(A) = \\|A\\|\\,\\|A^{-1}\\|",
+      "description": "The condition number bounds how much relative perturbations in the data can be amplified in the solution of Ax = b.",
+      "variables": [
+        {
+          "symbol": "\\kappa(A)",
+          "meaning": "condition number"
+        },
+        {
+          "symbol": "\\delta b",
+          "meaning": "perturbation in the right-hand side"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Matrix Computations",
+      "authors": [
+        "Gene H. Golub",
+        "Charles F. Van Loan"
+      ],
+      "year": 2013,
+      "type": "book",
+      "publisher": "Johns Hopkins University Press"
+    },
+    {
+      "title": "Numerical Linear Algebra",
+      "authors": [
+        "Lloyd N. Trefethen",
+        "David Bau III"
+      ],
+      "year": 1997,
+      "type": "book",
+      "publisher": "SIAM"
+    },
+    {
+      "title": "Iterative Methods for Sparse Linear Systems",
+      "authors": [
+        "Yousef Saad"
+      ],
+      "year": 2003,
+      "type": "book",
+      "publisher": "SIAM"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "matrix factorization",
+    "Krylov methods",
+    "eigenvalues",
+    "SVD",
+    "sparse matrices",
+    "preconditioning"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

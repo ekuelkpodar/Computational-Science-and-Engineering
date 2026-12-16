@@ -1,0 +1,78 @@
+{
+  "id": "concept-inverse-kinematics",
+  "slug": "inverse-kinematics",
+  "name": "Inverse kinematics",
+  "aliases": [
+    "IK"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-kinematics",
+    "discipline-computational-robotics",
+    "discipline-computational-ergonomics"
+  ],
+  "plainDefinition": "Working backward to find the joint angles that put a robot's (or a virtual human's) hand exactly where you want it.",
+  "scientificDefinition": "Inverse kinematics (IK) solves f(q) = T_d for joint coordinates q given a desired end-effector pose T_d; solutions may be zero, finite or infinite (redundant robots), obtained analytically for special geometries or numerically by Newton–Raphson, Jacobian pseudoinverse, damped least squares or constrained optimization.",
+  "purpose": "It converts task-space goals into joint commands for robots and posture predictions for digital humans and animated characters.",
+  "howItWorks": "Analytic methods exploit geometry (e.g. a spherical wrist decouples position and orientation). Numerical methods iterate Δq = J⁺e on the pose error e until convergence, adding damping near singularities, joint-limit penalties and null-space objectives for redundancy.",
+  "whyItMatters": "Without IK, robots could only be programmed joint by joint; IK makes Cartesian programming and teleoperation possible.",
+  "example": "To place a welding torch on a seam, a 6-DOF robot's IK returns up to eight joint solutions; the controller picks the one closest to the current configuration that avoids joint limits.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-industrial-manufacturing",
+    "industry-media-and-entertainment",
+    "industry-healthcare"
+  ],
+  "relatedConceptIds": [
+    "concept-forward-kinematics",
+    "concept-manipulator-jacobian",
+    "concept-kinematic-singularity",
+    "concept-newton-raphson-method"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Damped least-squares IK iteration",
+    "latex": "q_{k+1} = q_k + J^{\\top}(JJ^{\\top} + \\lambda^{2}I)^{-1}\\,e(q_k)",
+    "description": "Iterative joint update that reduces pose error while remaining stable near singularities.",
+    "variables": [
+      {
+        "symbol": "J",
+        "meaning": "manipulator Jacobian at q_k"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "damping factor"
+      },
+      {
+        "symbol": "e",
+        "meaning": "pose error between desired and current end-effector pose"
+      }
+    ]
+  },
+  "limitations": "Numerical solvers may converge to local minima or fail near singularities and joint limits; multiple solutions require selection criteria, and real-time constraints limit iteration counts.",
+  "references": [
+    {
+      "title": "Modern Robotics: Mechanics, Planning, and Control",
+      "authors": [
+        "Kevin M. Lynch",
+        "Frank C. Park"
+      ],
+      "year": 2017,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "joint solutions",
+    "redundancy",
+    "pseudoinverse",
+    "Cartesian control"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

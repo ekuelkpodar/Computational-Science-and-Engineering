@@ -1,0 +1,81 @@
+{
+  "id": "concept-building-energy-model-calibration",
+  "slug": "building-energy-model-calibration",
+  "name": "Building energy model calibration",
+  "aliases": [
+    "Energy model calibration"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-building-performance"
+  ],
+  "plainDefinition": "Tuning the uncertain inputs of a building simulation until its predictions match the energy the real building actually used.",
+  "scientificDefinition": "Building energy model calibration adjusts uncertain parameters θ (infiltration, schedules, equipment loads, efficiencies) of a simulation so that predicted consumption matches metered data, using manual iteration, optimization or Bayesian inference, and judging fit with statistics such as normalized mean bias error (NMBE) and coefficient of variation of RMSE (CV(RMSE)) per ASHRAE Guideline 14.",
+  "purpose": "Calibrated models provide credible baselines for estimating retrofit savings and support measurement and verification.",
+  "howItWorks": "Sensitivity analysis first identifies the parameters that most influence outputs. These are then adjusted — by hand, by minimizing an error function, or by Bayesian calibration that yields posterior distributions — until monthly or hourly predictions fit meter data within acceptance thresholds. The calibrated model is then used to simulate retrofit scenarios.",
+  "whyItMatters": "Uncalibrated models often differ greatly from reality (the performance gap); calibration makes investment decisions on retrofits more reliable.",
+  "example": "A school's model overpredicts winter gas use by 30%; calibration reveals actual infiltration and thermostat setbacks differ from design assumptions, bringing monthly CV(RMSE) within Guideline 14 limits.",
+  "industryIds": [
+    "industry-energy",
+    "industry-commercial-real-estate",
+    "industry-government"
+  ],
+  "relatedConceptIds": [
+    "concept-heat-balance-method",
+    "concept-degree-day",
+    "concept-surrogate-model"
+  ],
+  "methodIds": [
+    "method-inverse-problems",
+    "method-uncertainty-quantification",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "CV(RMSE)",
+    "latex": "\\mathrm{CV(RMSE)} = \\frac{1}{\\bar{y}}\\sqrt{\\frac{\\sum_{i=1}^{n}(y_i-\\hat{y}_i)^2}{n-p}}",
+    "description": "Root-mean-square error of predictions normalized by the mean measured value; ASHRAE Guideline 14 sets maximum values for monthly and hourly calibration.",
+    "variables": [
+      {
+        "symbol": "y_i",
+        "meaning": "measured energy use in period i"
+      },
+      {
+        "symbol": "\\hat{y}_i",
+        "meaning": "simulated energy use"
+      },
+      {
+        "symbol": "\\bar{y}",
+        "meaning": "mean of measurements"
+      },
+      {
+        "symbol": "p",
+        "meaning": "number of adjustable parameters (often taken as 1)"
+      }
+    ]
+  },
+  "limitations": "The problem is often ill-posed: many parameter sets fit the meter data equally well, so a calibrated model may still predict retrofit effects poorly.",
+  "references": [
+    {
+      "title": "Bayesian calibration of computer models",
+      "authors": [
+        "Marc C. Kennedy",
+        "Anthony O'Hagan"
+      ],
+      "year": 2001,
+      "type": "article",
+      "venue": "Journal of the Royal Statistical Society: Series B",
+      "doi": "10.1111/1467-9868.00294",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "ASHRAE Guideline 14",
+    "CV(RMSE)",
+    "performance gap",
+    "Bayesian calibration"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

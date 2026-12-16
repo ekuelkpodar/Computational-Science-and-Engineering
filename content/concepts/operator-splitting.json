@@ -1,0 +1,72 @@
+{
+  "id": "concept-operator-splitting",
+  "slug": "operator-splitting",
+  "name": "Operator splitting",
+  "aliases": [
+    "Fractional-step method",
+    "Strang splitting"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-atmospheric-chemistry",
+    "discipline-earth-system-modeling",
+    "discipline-computational-geochemistry"
+  ],
+  "plainDefinition": "Solving a complicated model by breaking it into simpler pieces—such as moving pollutants with the wind, then letting them react—and applying the pieces one after another each time step.",
+  "scientificDefinition": "Operator splitting approximates the solution of du/dt = (A + B)u by sequentially applying solution operators for A and B (Lie–Trotter, first order) or symmetrically (Strang, second order), allowing specialized solvers for transport, chemistry, diffusion and physics processes with different stiffness and timescales.",
+  "purpose": "It lets atmospheric-chemistry, reactive-transport and Earth system models use the best numerical method for each process, such as explicit advection and implicit stiff chemistry.",
+  "howItWorks": "Within each time step, transport is advanced with a conservative advection scheme, vertical mixing with an implicit diffusion solver, and chemistry with a stiff Rosenbrock or backward-differentiation solver in each grid cell independently; Strang splitting arranges half steps symmetrically to reduce splitting error.",
+  "whyItMatters": "Chemistry in each grid cell can be solved independently and in parallel, which makes 3D chemical-transport models with hundreds of species tractable.",
+  "example": "A chemical-transport model alternates 15-minute advection steps with chemistry integrated by an adaptive Rosenbrock solver in each of a million grid cells.",
+  "industryIds": [
+    "industry-environmental-services",
+    "industry-weather-forecasting",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-chemical-transport-model",
+    "concept-stiff-differential-equation",
+    "concept-reactive-transport-modeling"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Strang splitting",
+    "latex": "u(t + \\Delta t) \\approx e^{\\frac{\\Delta t}{2}A}\\, e^{\\Delta t B}\\, e^{\\frac{\\Delta t}{2}A}\\, u(t)",
+    "description": "Second-order symmetric splitting of operators A and B.",
+    "variables": [
+      {
+        "symbol": "A,B",
+        "meaning": "sub-operators (e.g. transport, chemistry)"
+      },
+      {
+        "symbol": "\\Delta t",
+        "meaning": "time step"
+      }
+    ]
+  },
+  "limitations": "Splitting errors can be large when processes are strongly coupled or fast relative to the step, and boundary conditions or steady states may not be preserved.",
+  "references": [
+    {
+      "title": "Modeling of Atmospheric Chemistry",
+      "authors": [
+        "Guy P. Brasseur",
+        "Daniel J. Jacob"
+      ],
+      "year": 2017,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "time integration",
+    "stiff chemistry",
+    "fractional step"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

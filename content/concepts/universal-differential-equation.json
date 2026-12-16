@@ -1,0 +1,84 @@
+{
+  "id": "concept-universal-differential-equation",
+  "slug": "universal-differential-equation",
+  "name": "Universal differential equation",
+  "aliases": [
+    "UDE",
+    "Hybrid neural-mechanistic model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-physics-informed-machine-learning",
+    "discipline-automated-scientific-discovery",
+    "discipline-ai-assisted-simulation"
+  ],
+  "plainDefinition": "A model that keeps the parts of a physical equation we already trust and uses a small neural network to learn only the missing piece from data.",
+  "scientificDefinition": "A universal differential equation (UDE) is a differential equation, possibly stochastic or partial, in which known mechanistic terms are combined with embedded universal approximators: du/dt = f_known(u, p, t) + NN_θ(u, t); parameters are fitted through differentiable solvers with adjoint sensitivities, and the learned term can then be distilled into closed form with sparse regression.",
+  "purpose": "UDEs combine interpretability and extrapolation ability of mechanistic models with the flexibility of machine learning to discover missing physics.",
+  "howItWorks": "Modelers write the parts of the dynamics they know — conservation laws, known reactions — and insert a neural network where a mechanism is unknown, such as a nonlinear interaction or closure. The hybrid model is solved numerically and trained against data by differentiating through the solver. Once trained, the network's input–output map can be analyzed or replaced by a symbolic formula identified with SINDy, completing a cycle of 'learning missing physics'.",
+  "whyItMatters": "They require far less data than black-box models and produce models scientists can inspect and trust.",
+  "example": "In a Lotka–Volterra predator–prey model with an unknown interaction term, a UDE learns the interaction from a short time series, and sparse regression then recovers the bilinear term, allowing accurate extrapolation beyond the training window.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-environmental-services",
+    "industry-energy",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-neural-ordinary-differential-equation",
+    "concept-sparse-identification-of-nonlinear-dynamics",
+    "concept-symbolic-regression",
+    "concept-learned-closure-model"
+  ],
+  "methodIds": [
+    "method-scientific-machine-learning",
+    "method-differential-equations",
+    "method-inverse-problems"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Hybrid mechanistic–neural dynamics",
+    "latex": "\\frac{d\\mathbf u}{dt}= f_{\\text{known}}(\\mathbf u,\\mathbf p,t) + \\mathrm{NN}_\\theta(\\mathbf u,t)",
+    "description": "Known physics plus a neural network representing missing mechanisms.",
+    "variables": [
+      {
+        "symbol": "f_{\\text{known}}",
+        "meaning": "mechanistic part with parameters p"
+      },
+      {
+        "symbol": "\\mathrm{NN}_\\theta",
+        "meaning": "neural correction term"
+      }
+    ]
+  },
+  "limitations": "The split between known and unknown terms is not always identifiable from data, training through stiff solvers is expensive, and learned corrections may not extrapolate outside observed regimes.",
+  "references": [
+    {
+      "title": "Universal differential equations for scientific machine learning",
+      "authors": [
+        "Christopher Rackauckas",
+        "Yingbo Ma",
+        "Julius Martensen",
+        "Collin Warner",
+        "Kirill Zubov",
+        "Rohit Supekar",
+        "Dominic Skinner",
+        "Ali Ramadhan",
+        "Alan Edelman"
+      ],
+      "year": 2020,
+      "type": "preprint",
+      "venue": "arXiv"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "UDE",
+    "hybrid modeling",
+    "grey-box model",
+    "missing physics",
+    "SciML"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

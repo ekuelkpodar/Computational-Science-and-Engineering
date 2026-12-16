@@ -1,0 +1,80 @@
+{
+  "id": "concept-gaussian-process",
+  "slug": "gaussian-process",
+  "name": "Gaussian process",
+  "aliases": [
+    "GP",
+    "Gaussian process regression"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-probabilistic-artificial-intelligence",
+    "discipline-automated-scientific-discovery",
+    "discipline-ai-assisted-simulation"
+  ],
+  "plainDefinition": "A flexible way of learning an unknown function from a few data points that gives not only a best guess at every input but also an honest error bar showing how uncertain the guess is.",
+  "scientificDefinition": "A Gaussian process (GP) is a collection of random variables, any finite subset of which is jointly Gaussian, defining a distribution over functions f ∼ GP(m(x), k(x,x')) with mean m and positive-definite covariance kernel k; with Gaussian noise, the posterior predictive at x* is Gaussian with mean k*ᵀ(K + σ²I)⁻¹y and variance k(x*,x*) − k*ᵀ(K + σ²I)⁻¹k*.",
+  "purpose": "GPs provide nonparametric regression with calibrated uncertainty, ideal for small datasets, surrogate modeling of expensive simulations and Bayesian optimization.",
+  "howItWorks": "The kernel encodes assumptions about smoothness and length scales (e.g. squared exponential or Matérn). Conditioning the prior on observed data yields a closed-form posterior. Kernel hyperparameters are fitted by maximizing the marginal likelihood. Because exact inference requires inverting an n×n matrix (O(n³)), sparse inducing-point approximations and structured kernels are used for larger datasets.",
+  "whyItMatters": "GPs are the standard surrogate for expensive computer experiments and the engine behind most Bayesian optimization and active learning.",
+  "example": "With only 15 runs of a costly CFD simulation of a wing at different angles of attack, a GP predicts lift at untested angles and shows large uncertainty near stall, telling engineers where to run the next simulation.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-energy",
+    "industry-materials-science",
+    "industry-oil-and-gas"
+  ],
+  "relatedConceptIds": [
+    "concept-bayesian-optimization",
+    "concept-active-learning",
+    "concept-surrogate-model"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-uncertainty-quantification",
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "GP posterior predictive mean and variance",
+    "latex": "\\mu_*=\\mathbf k_*^{\\top}(\\mathbf K+\\sigma_n^2\\mathbf I)^{-1}\\mathbf y,\\qquad \\sigma_*^2 = k(\\mathbf x_*,\\mathbf x_*)-\\mathbf k_*^{\\top}(\\mathbf K+\\sigma_n^2\\mathbf I)^{-1}\\mathbf k_*",
+    "description": "Closed-form prediction at a new input x* given training data.",
+    "variables": [
+      {
+        "symbol": "\\mathbf K",
+        "meaning": "kernel matrix of training inputs"
+      },
+      {
+        "symbol": "\\mathbf k_*",
+        "meaning": "kernel vector between x* and training inputs"
+      },
+      {
+        "symbol": "\\sigma_n^2",
+        "meaning": "observation noise variance"
+      }
+    ]
+  },
+  "limitations": "Exact GPs scale cubically with data size, standard kernels struggle in high dimensions and with non-stationary behavior, and uncertainty is only as good as the kernel assumptions.",
+  "references": [
+    {
+      "title": "Gaussian Processes for Machine Learning",
+      "authors": [
+        "Carl Edward Rasmussen",
+        "Christopher K. I. Williams"
+      ],
+      "year": 2006,
+      "type": "book",
+      "publisher": "MIT Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "GP regression",
+    "kernel",
+    "kriging",
+    "uncertainty",
+    "nonparametric Bayes"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

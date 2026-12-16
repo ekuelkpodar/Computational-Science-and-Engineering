@@ -1,0 +1,68 @@
+{
+  "id": "concept-conflict-driven-clause-learning",
+  "slug": "conflict-driven-clause-learning",
+  "name": "Conflict-driven clause learning",
+  "aliases": [],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-automated-reasoning",
+    "discipline-formal-verification"
+  ],
+  "plainDefinition": "The key trick inside modern SAT solvers: whenever the search hits a dead end, the solver works out why and writes down a new rule so it never makes the same mistake again.",
+  "scientificDefinition": "Conflict-driven clause learning (CDCL) extends the DPLL backtracking procedure with conflict analysis on the implication graph: on a conflict it derives a learned clause (typically at the first unique implication point) by resolution, backjumps non-chronologically to the asserting level, and adds the clause to the database; it is combined with activity-based branching, restarts and clause deletion.",
+  "purpose": "CDCL turns exhaustive search into a learning process, enabling solvers to handle industrial formulas with millions of variables and clauses.",
+  "howItWorks": "The solver alternates decisions (assigning a variable) and unit propagation (forcing literals implied by clauses with one unassigned literal). When a clause becomes false, it traces the implication graph backward to find a small set of assignments responsible, resolves the involved clauses into a new clause that blocks this combination, and jumps back to the earliest level where that clause becomes unit.",
+  "whyItMatters": "Every leading SAT solver (MiniSat, Glucose, CaDiCaL, Kissat) and the propositional core of SMT solvers rely on CDCL, which made bounded model checking, equivalence checking of circuits and package-dependency resolution practical.",
+  "example": "In hardware equivalence checking a CDCL solver that discovers that two particular gate values cannot simultaneously be 1 learns that fact as a two-literal clause, pruning large parts of the search space for the remaining millions of gates.",
+  "industryIds": [
+    "industry-semiconductor-manufacturing",
+    "industry-software-engineering"
+  ],
+  "relatedConceptIds": [
+    "concept-boolean-satisfiability",
+    "concept-resolution-refutation",
+    "concept-satisfiability-modulo-theories"
+  ],
+  "methodIds": [
+    "method-constraint-programming"
+  ],
+  "limitations": "Learned-clause databases can grow very large and must be pruned heuristically; CDCL is no more powerful than resolution as a proof system, so formulas requiring exponential resolution proofs remain hard, and performance varies sharply with heuristics and restarts.",
+  "references": [
+    {
+      "title": "GRASP: A search algorithm for propositional satisfiability",
+      "authors": [
+        "João P. Marques-Silva",
+        "Karem A. Sakallah"
+      ],
+      "year": 1999,
+      "type": "article",
+      "venue": "IEEE Transactions on Computers",
+      "peerReviewed": true
+    },
+    {
+      "title": "Chaff: Engineering an efficient SAT solver",
+      "authors": [
+        "Matthew W. Moskewicz",
+        "Conor F. Madigan",
+        "Ying Zhao",
+        "Lintao Zhang",
+        "Sharad Malik"
+      ],
+      "year": 2001,
+      "type": "article",
+      "venue": "Proceedings of the 38th Design Automation Conference",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "CDCL",
+    "DPLL",
+    "backjumping",
+    "SAT solver",
+    "implication graph"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

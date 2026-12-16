@@ -1,0 +1,72 @@
+{
+  "id": "concept-cryptographic-hash-function",
+  "slug": "cryptographic-hash-function",
+  "name": "Cryptographic hash function",
+  "aliases": [
+    "Secure hash function",
+    "SHA-256",
+    "Message digest"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-cryptography",
+    "discipline-computational-digital-forensics"
+  ],
+  "plainDefinition": "A function that turns any data into a short fixed-length fingerprint, so that changing even one bit of the data gives a completely different fingerprint and nobody can find two inputs with the same one.",
+  "scientificDefinition": "A cryptographic hash function H maps arbitrary-length inputs to fixed-length digests and is designed to be preimage resistant, second-preimage resistant and collision resistant; generic collision attacks require about 2^(n/2) evaluations for an n-bit digest (birthday bound).",
+  "purpose": "Hashes provide integrity checking, digital-signature efficiency, password storage (with salting and slow key-derivation functions) and commitment schemes.",
+  "howItWorks": "Constructions such as SHA-256 use a Merkle–Damgård iteration of a compression function over padded message blocks, while SHA-3 uses a sponge construction over the Keccak permutation. Each round mixes bits with nonlinear functions so outputs appear random. Applications include HMAC for message authentication and Merkle trees for efficiently verifying large datasets.",
+  "whyItMatters": "Integrity verification of software, evidence and transactions relies on the infeasibility of forging inputs with a given hash.",
+  "example": "A digital forensic examiner records the SHA-256 hash of a disk image at acquisition; recomputing it later demonstrates the evidence has not been altered.",
+  "industryIds": [
+    "industry-cybersecurity",
+    "industry-software-engineering",
+    "industry-legal-services"
+  ],
+  "relatedConceptIds": [
+    "concept-public-key-cryptography",
+    "concept-fuzzy-hashing"
+  ],
+  "methodIds": [
+    "method-information-theory"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Birthday bound for collisions",
+    "latex": "\\Pr[\\text{collision among } q \\text{ hashes}] \\approx 1 - e^{-q^2 / 2^{n+1}}",
+    "description": "Probability of at least one collision among q random n-bit digests; becomes significant near q ≈ 2^{n/2}.",
+    "variables": [
+      {
+        "symbol": "q",
+        "meaning": "number of hash evaluations"
+      },
+      {
+        "symbol": "n",
+        "meaning": "digest length in bits"
+      }
+    ]
+  },
+  "limitations": "Older functions such as MD5 and SHA-1 have practical collision attacks and must not be used for security; fast hashes alone are unsuitable for password storage.",
+  "references": [
+    {
+      "title": "Secure Hash Standard (SHS), FIPS PUB 180-4",
+      "authors": [
+        "National Institute of Standards and Technology"
+      ],
+      "year": 2015,
+      "type": "standard",
+      "publisher": "NIST",
+      "doi": "10.6028/NIST.FIPS.180-4"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "SHA-256",
+    "SHA-3",
+    "integrity",
+    "collision resistance",
+    "HMAC"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

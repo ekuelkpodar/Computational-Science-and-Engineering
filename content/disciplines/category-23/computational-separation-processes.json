@@ -1,0 +1,275 @@
+{
+  "id": "discipline-computational-separation-processes",
+  "slug": "computational-separation-processes",
+  "name": "Computational separation processes",
+  "aliases": [
+    "Separation process modeling",
+    "Computational unit operations"
+  ],
+  "summary": "Computational separation processes models distillation, absorption, extraction, adsorption, crystallization and membrane units to predict how mixtures are split into purified products at minimum energy cost.",
+  "beginnerExplanation": "Most of the cost of making a chemical is not in making it but in purifying it — removing water from ethanol, carbon dioxide from flue gas or salt from seawater. Separation equipment exploits differences between molecules: some boil more easily, some dissolve better in a solvent, some stick to a surface or slip through a membrane. Computational separation processes uses equilibrium data and transfer rates to calculate how many trays a column needs, how much solvent to circulate or how large a membrane must be, before the equipment is built.",
+  "technicalExplanation": "Staged separations are modeled by the MESH equations — Material balances, Equilibrium relations, Summation constraints and Heat balances — written for each tray or theoretical stage and solved simultaneously with tridiagonal (Thomas), bubble-point, sum-rates, inside-out or Newton–Raphson algorithms. Phase equilibrium comes from activity-coefficient models or equations of state, and azeotropes, liquid–liquid splits and reactive equilibria require careful thermodynamic initialization; residue-curve maps classify distillation boundaries for azeotropic sequences. Rate-based (non-equilibrium) models replace the equilibrium assumption with Maxwell–Stefan interfacial mass transfer and packing correlations, essential for absorption with chemical reaction such as amine CO2 capture. Cyclic adsorption processes (pressure- or temperature-swing) yield stiff PDE systems in space and time solved by method of lines until cyclic steady state; membranes require solution–diffusion or pore-flow permeation models with module flow patterns. Crystallization couples supersaturation-driven nucleation and growth with population balances. Design searches for minimum reflux, optimal feed stage and separation sequence through shortcut (Fenske–Underwood–Gilliland) methods and rigorous optimization.",
+  "studies": "How differences in volatility, solubility, adsorption affinity, permeability and crystallizability are exploited in staged and continuous-contact equipment to purify mixtures.",
+  "uses": [
+    "Determining the number of stages and reflux ratio for distillation columns",
+    "Designing solvent-based carbon capture absorbers and strippers",
+    "Sizing pressure-swing adsorption units for hydrogen or oxygen purification",
+    "Selecting membrane area and staging for gas and water separations",
+    "Planning separation sequences for multicomponent product streams"
+  ],
+  "problemsSolved": [
+    "Excessive reboiler energy consumption in distillation trains",
+    "Azeotropes that prevent purification by ordinary distillation",
+    "Breakthrough and product-purity loss in adsorption beds",
+    "Solvent losses and degradation in absorption systems"
+  ],
+  "buildIdeas": [
+    "A McCabe–Thiele stage-stepping tool with a user-supplied equilibrium curve",
+    "A rigorous MESH column solver using the Thomas algorithm and bubble-point iteration",
+    "A method-of-lines model of a two-bed pressure-swing adsorption cycle reaching cyclic steady state"
+  ],
+  "inputs": [
+    "Feed composition, flow and thermal condition",
+    "Phase-equilibrium model and parameters",
+    "Column internals, packing or membrane properties",
+    "Product purity and recovery specifications"
+  ],
+  "outputs": [
+    "Stage-by-stage composition and temperature profiles",
+    "Reflux ratio, reboiler and condenser duties",
+    "Breakthrough curves and cycle performance",
+    "Equipment dimensions and energy consumption"
+  ],
+  "howItWorks": {
+    "inputs": "Feed conditions, equilibrium or permeation data and product specifications define the separation task.",
+    "model": "MESH equations for staged equilibrium units, rate-based Maxwell–Stefan models, or PDE models for adsorption beds and membranes.",
+    "processing": "Tridiagonal, inside-out or Newton algorithms converge column profiles; method-of-lines integration drives cyclic processes to steady state.",
+    "outputs": "Profiles, duties and sizes are evaluated for purity, recovery and cost, and fed to sequence or design optimization."
+  },
+  "conceptIds": [
+    "concept-equilibrium-stage-model",
+    "concept-mesh-equations",
+    "concept-mccabe-thiele-method",
+    "concept-adsorption-isotherm",
+    "concept-vapor-liquid-equilibrium",
+    "concept-activity-coefficient"
+  ],
+  "mathematicalFoundationIds": [
+    "math-thermodynamics",
+    "math-linear-algebra",
+    "math-numerical-analysis",
+    "math-partial-differential-equations",
+    "math-optimization-theory"
+  ],
+  "algorithms": [
+    "Thomas tridiagonal algorithm with bubble-point iteration",
+    "Inside-out (Boston–Britt) column algorithm",
+    "Naphtali–Sandholm simultaneous Newton correction",
+    "Fenske–Underwood–Gilliland shortcut design",
+    "Method of lines for adsorption bed PDEs"
+  ],
+  "models": [
+    "Equilibrium-stage MESH models",
+    "Rate-based non-equilibrium stage models",
+    "Linear driving force adsorption models",
+    "Solution–diffusion membrane permeation model"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations",
+    "method-mathematical-optimization",
+    "method-verification-and-validation"
+  ],
+  "industries": [
+    {
+      "id": "industry-chemicals",
+      "explanation": "Separations account for a large share of plant capital and energy, so accurate column and extractor models directly reduce operating cost."
+    },
+    {
+      "id": "industry-oil-and-gas",
+      "explanation": "Crude fractionation, gas sweetening and natural-gas liquids recovery are designed with rigorous column simulation."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Crystallization and chromatography models control purity and polymorph of active ingredients."
+    },
+    {
+      "id": "industry-water-and-wastewater",
+      "explanation": "Reverse-osmosis and nanofiltration plants are sized with membrane transport models to meet salt-rejection targets."
+    },
+    {
+      "id": "industry-climate-technology",
+      "explanation": "Carbon-capture absorbers and direct-air-capture sorbent cycles are evaluated by their simulated energy penalty per tonne of CO2."
+    }
+  ],
+  "applications": [
+    "Amine absorber–stripper design for post-combustion CO2 capture",
+    "Extractive distillation of ethanol–water mixtures",
+    "Hydrogen purification by pressure-swing adsorption",
+    "Seawater reverse-osmosis train design"
+  ],
+  "toolIds": [
+    "tool-aspen-plus",
+    "tool-dwsim",
+    "tool-scipy",
+    "tool-pyomo",
+    "tool-casadi"
+  ],
+  "datasets": [
+    "Dortmund Data Bank vapor–liquid and liquid–liquid equilibrium data",
+    "NIST adsorption isotherm database",
+    "DECHEMA Chemistry Data Series"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-chemical-engineering",
+      "explanation": "Separation models rely on the thermodynamic property methods of chemical engineering."
+    },
+    {
+      "id": "discipline-computational-transport-phenomena",
+      "explanation": "Rate-based and membrane models use interfacial mass-transfer theory from transport phenomena."
+    },
+    {
+      "id": "discipline-computational-process-optimization",
+      "explanation": "Choosing separation sequences and reflux ratios is a classic mixed-integer optimization problem."
+    },
+    {
+      "id": "discipline-computational-thermodynamics",
+      "explanation": "Phase-equilibrium prediction determines feasibility of every equilibrium-based separation."
+    },
+    {
+      "id": "discipline-computational-materials-discovery",
+      "explanation": "Screening porous materials such as MOFs and zeolites for adsorption and membrane separations is a major target of materials discovery."
+    }
+  ],
+  "prerequisites": [
+    "Phase equilibrium thermodynamics",
+    "Material and energy balances",
+    "Linear algebra",
+    "Numerical solution of nonlinear equations"
+  ],
+  "prerequisiteIds": [
+    "discipline-computational-chemical-engineering",
+    "math-thermodynamics",
+    "math-linear-algebra"
+  ],
+  "limitations": [
+    "Equilibrium-stage models need tray or packing efficiencies that are uncertain for new systems.",
+    "Equilibrium data for multicomponent and electrolyte systems are often incomplete, limiting predictive design.",
+    "Cyclic adsorption simulations can require thousands of cycles to reach steady state, making optimization slow.",
+    "Fouling, foaming and solvent degradation are hard to model but frequently limit real equipment."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Separations engineer",
+    "Distillation specialist",
+    "Carbon capture process engineer",
+    "Membrane process developer"
+  ],
+  "computationalRequirements": "Rigorous columns solve in seconds; rate-based absorbers, cyclic adsorption simulations and sequence optimization may take minutes to hours on a workstation.",
+  "learningResources": [
+    {
+      "title": "Separation Process Principles",
+      "type": "book",
+      "authors": [
+        "J. D. Seader",
+        "Ernest J. Henley",
+        "D. Keith Roper"
+      ]
+    },
+    {
+      "title": "Distillation Design",
+      "type": "book",
+      "authors": [
+        "Henry Z. Kister"
+      ]
+    },
+    {
+      "title": "Principles of Adsorption and Adsorption Processes",
+      "type": "book",
+      "authors": [
+        "Douglas M. Ruthven"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Separation Process Principles",
+      "authors": [
+        "J. D. Seader",
+        "Ernest J. Henley",
+        "D. Keith Roper"
+      ],
+      "type": "book",
+      "year": 2011,
+      "publisher": "Wiley"
+    },
+    {
+      "title": "Principles of Adsorption and Adsorption Processes",
+      "authors": [
+        "Douglas M. Ruthven"
+      ],
+      "type": "book",
+      "year": 1984,
+      "publisher": "Wiley"
+    },
+    {
+      "title": "A new algorithm for solving multicomponent distillation problems",
+      "authors": [
+        "L. M. Naphtali",
+        "D. P. Sandholm"
+      ],
+      "year": 1971,
+      "type": "article",
+      "venue": "AIChE Journal",
+      "peerReviewed": true,
+      "doi": "10.1002/aic.690170125"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Fenske equation for minimum stages",
+      "latex": "N_{\\min} = \\frac{\\ln\\!\\left[\\left(\\frac{x_{LK}}{x_{HK}}\\right)_D \\left(\\frac{x_{HK}}{x_{LK}}\\right)_B\\right]}{\\ln \\alpha_{LK,HK}}",
+      "description": "Minimum number of equilibrium stages at total reflux needed to split light and heavy key components with constant relative volatility.",
+      "variables": [
+        {
+          "symbol": "N_{\\min}",
+          "meaning": "minimum number of theoretical stages"
+        },
+        {
+          "symbol": "x_{LK}, x_{HK}",
+          "meaning": "mole fractions of light and heavy key"
+        },
+        {
+          "symbol": "D, B",
+          "meaning": "distillate and bottoms"
+        },
+        {
+          "symbol": "\\alpha_{LK,HK}",
+          "meaning": "relative volatility of light to heavy key"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-numerical",
+    "engine-simulation",
+    "engine-optimization"
+  ],
+  "keywords": [
+    "distillation",
+    "absorption",
+    "adsorption",
+    "membranes",
+    "crystallization",
+    "MESH equations",
+    "carbon capture"
+  ],
+  "primaryCategoryId": "category-23",
+  "categoryIds": [
+    "category-23"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,84 @@
+{
+  "id": "concept-risk-neutral-valuation",
+  "slug": "risk-neutral-valuation",
+  "name": "Risk-neutral valuation",
+  "aliases": [
+    "martingale pricing",
+    "risk-neutral pricing"
+  ],
+  "conceptType": "principle",
+  "parentDisciplineIds": [
+    "discipline-quantitative-finance",
+    "discipline-computational-finance",
+    "discipline-computational-asset-pricing"
+  ],
+  "plainDefinition": "The idea that, when a contract can be replicated by trading other assets, you can price it as if every investor were indifferent to risk: average its payoff under adjusted probabilities and discount at the safe interest rate.",
+  "scientificDefinition": "By the fundamental theorem of asset pricing, absence of arbitrage is equivalent to existence of an equivalent martingale measure Q under which discounted traded asset prices are martingales; the price of any attainable claim H is then V_0 = E^Q[D_T H], with D_T the discount factor. In complete markets Q is unique.",
+  "purpose": "It turns derivative pricing into a computable expectation, which can be evaluated by closed forms, PDEs, trees, Fourier transforms or Monte Carlo.",
+  "howItWorks": "Change measure (via Girsanov's theorem) so that each asset's drift becomes the risk-free rate; simulate or integrate the payoff under these risk-neutral dynamics; discount. Q is not a forecast of real-world probabilities: it embeds risk premia, which is why risk-neutral default probabilities from credit spreads usually exceed historical default frequencies.",
+  "whyItMatters": "It separates pricing (which needs Q, calibrated to market prices) from risk management and forecasting (which need the real-world measure P), a distinction at the heart of every trading-desk model.",
+  "example": "In a one-step binomial model with up/down factors u and d, the risk-neutral up probability is q = (e^{rΔt} − d)/(u − d), regardless of how likely investors actually think an up-move is.",
+  "industryIds": [
+    "industry-banking",
+    "industry-investment-management",
+    "industry-insurance"
+  ],
+  "relatedConceptIds": [
+    "concept-monte-carlo-option-pricing",
+    "concept-black-scholes-equation",
+    "concept-binomial-option-pricing-model",
+    "concept-stochastic-discount-factor"
+  ],
+  "methodIds": [
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Risk-neutral pricing formula",
+    "latex": "V_0 = \\mathbb{E}^{\\mathbb Q}\\!\\left[e^{-\\int_0^T r_s\\,ds}\\,H\\right]",
+    "description": "Arbitrage-free price as the discounted expectation of the payoff under the martingale measure.",
+    "variables": [
+      {
+        "symbol": "\\mathbb Q",
+        "meaning": "equivalent martingale (risk-neutral) measure"
+      },
+      {
+        "symbol": "r_s",
+        "meaning": "short rate"
+      },
+      {
+        "symbol": "H",
+        "meaning": "payoff at maturity T"
+      }
+    ]
+  },
+  "limitations": "In incomplete markets — with jumps, stochastic volatility or untradeable risks — many measures Q are consistent with no-arbitrage, so prices depend on a calibration choice; mixing up Q and P (e.g. using risk-neutral simulations to estimate real-world VaR) is a common modeling error.",
+  "references": [
+    {
+      "title": "Stochastic Calculus for Finance II: Continuous-Time Models",
+      "authors": [
+        "Steven E. Shreve"
+      ],
+      "type": "book",
+      "year": 2004,
+      "publisher": "Springer"
+    },
+    {
+      "title": "Options, Futures, and Other Derivatives",
+      "authors": [
+        "John C. Hull"
+      ],
+      "type": "book",
+      "year": 2018,
+      "publisher": "Pearson"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "martingale measure",
+    "no arbitrage",
+    "fundamental theorem of asset pricing"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

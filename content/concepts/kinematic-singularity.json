@@ -1,0 +1,53 @@
+{
+  "id": "concept-kinematic-singularity",
+  "slug": "kinematic-singularity",
+  "name": "Kinematic singularity",
+  "aliases": [
+    "Singular configuration"
+  ],
+  "conceptType": "phenomenon",
+  "parentDisciplineIds": [
+    "discipline-computational-kinematics",
+    "discipline-computational-robotics"
+  ],
+  "plainDefinition": "A pose in which a robot loses the ability to move its hand in some direction, and small hand motions would need huge joint speeds.",
+  "scientificDefinition": "A kinematic singularity is a configuration q where the manipulator Jacobian loses rank, so some end-effector twists are unattainable and the inverse velocity mapping is undefined; manipulability w = √det(JJᵀ) vanishes there. Common types are boundary (fully stretched), wrist (aligned wrist axes) and elbow singularities.",
+  "purpose": "Identifying singularities lets planners and controllers avoid dangerous joint-speed spikes and loss of control.",
+  "howItWorks": "Compute the Jacobian's singular values or determinant along a path; small values indicate proximity. Controllers use damped least squares, singularity-robust inverses or path re-timing; designers place tasks away from singular regions.",
+  "whyItMatters": "Singularities cause sudden fast wrist flips on industrial robots, which can damage tools or harm people nearby.",
+  "example": "When a six-axis robot's joints 4 and 6 align (wrist singularity), rotating the tool about that axis can be done by infinitely many joint combinations, and Cartesian motions nearby demand very high joint 4 and 6 speeds.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-industrial-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-manipulator-jacobian",
+    "concept-inverse-kinematics"
+  ],
+  "methodIds": [
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Manipulability measure",
+    "latex": "w(q) = \\sqrt{\\det\\!\\left(J(q)J(q)^{\\top}\\right)}",
+    "description": "Yoshikawa's manipulability, zero exactly at singular configurations.",
+    "variables": [
+      {
+        "symbol": "J(q)",
+        "meaning": "manipulator Jacobian"
+      }
+    ]
+  },
+  "limitations": "Manipulability depends on units and task-space scaling; proximity thresholds are application-specific.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "Jacobian rank",
+    "manipulability",
+    "wrist flip",
+    "damped least squares"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

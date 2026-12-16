@@ -1,0 +1,290 @@
+{
+  "id": "industry-retail",
+  "number": 42,
+  "slug": "retail",
+  "name": "Retail",
+  "icon": "Store",
+  "overview": "Retail sells goods to consumers through physical stores, online channels and combinations of both. Margins are thin and assortments contain tens of thousands of products, so decisions about what to stock, how much, where and at what price are made at enormous scale. Computation underpins demand forecasting, replenishment, pricing and markdowns, assortment and space planning, store location, workforce scheduling, loss prevention and customer analytics. Point-of-sale and loyalty data make retail one of the oldest large-scale applications of statistical learning.",
+  "problems": [
+    "Forecasting demand for every product in every store",
+    "Setting order quantities that balance stockouts against waste",
+    "Pricing and markdown decisions for seasonal and perishable goods",
+    "Choosing assortments and shelf space allocations",
+    "Scheduling store staff to match traffic",
+    "Reducing shrink from theft and errors"
+  ],
+  "datasets": [
+    "Point-of-sale transactions",
+    "Loyalty card and customer profile data",
+    "Inventory positions and supplier lead times",
+    "Promotion and price histories",
+    "Store foot traffic counts",
+    "Planograms and store layouts"
+  ],
+  "models": [
+    "Hierarchical demand forecasting models",
+    "Newsvendor and (s,S) inventory models",
+    "Price elasticity and demand response models",
+    "Market basket association models",
+    "Customer lifetime value and churn models",
+    "Gravity and Huff models for store location"
+  ],
+  "methodIds": [
+    "method-time-series-modeling",
+    "method-machine-learning",
+    "method-mathematical-optimization",
+    "method-stochastic-modeling",
+    "method-causal-inference",
+    "method-statistical-inference",
+    "method-spatial-modeling"
+  ],
+  "toolIds": [
+    "tool-pandas",
+    "tool-lightgbm",
+    "tool-prophet",
+    "tool-statsmodels",
+    "tool-pyomo",
+    "tool-scikit-learn",
+    "tool-econml",
+    "tool-geopandas",
+    "tool-duckdb",
+    "tool-pymc"
+  ],
+  "implementationIdeas": [
+    "Forecast weekly sales for a public retail dataset with LightGBM and compare to a seasonal naive baseline",
+    "Compute optimal order quantities for perishable products using the newsvendor critical ratio",
+    "Run association-rule mining on basket data to find frequently co-purchased items",
+    "Estimate price elasticity from promotion history with a log-log regression and discuss confounding"
+  ],
+  "researchOpportunities": [
+    "Probabilistic forecasting that propagates uncertainty into replenishment decisions",
+    "Causal estimation of promotion effects that accounts for cannibalization and halo effects",
+    "Joint pricing and inventory optimization for omnichannel fulfillment",
+    "Fair and transparent personalization of offers"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-digital-commerce",
+      "explanation": "Online channels and marketplaces extend retail, sharing recommendation, pricing and fulfillment analytics."
+    },
+    {
+      "id": "industry-supply-chains",
+      "explanation": "Retail replenishment decisions drive upstream supply-chain orders and are affected by supplier reliability."
+    },
+    {
+      "id": "industry-consumer-goods",
+      "explanation": "Consumer-goods manufacturers and retailers collaborate on forecasting, promotions and shelf placement."
+    },
+    {
+      "id": "industry-logistics",
+      "explanation": "Store replenishment and home delivery depend on distribution centers and routing."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-retail-demand-forecasting",
+      "title": "Store-level demand forecasting",
+      "disciplineId": "discipline-computational-business-analytics",
+      "explanation": "Every replenishment, staffing and promotion decision rests on predicted demand, and the scale of products times stores makes automated analytics the only feasible approach.",
+      "description": "Forecasts daily or weekly sales for each product–store combination, accounting for seasonality, promotions, prices, holidays and weather.",
+      "method": "Global gradient-boosted models and hierarchical time-series reconciliation",
+      "methodIds": [
+        "method-time-series-modeling",
+        "method-machine-learning"
+      ],
+      "inputs": [
+        "Historical point-of-sale data",
+        "Price and promotion calendars",
+        "Holidays and weather"
+      ],
+      "outputs": [
+        "Demand forecasts with intervals",
+        "Forecast accuracy reports",
+        "Demand drivers"
+      ],
+      "toolIds": [
+        "tool-lightgbm",
+        "tool-prophet",
+        "tool-pandas",
+        "tool-sktime"
+      ]
+    },
+    {
+      "id": "application-retail-replenishment",
+      "title": "Inventory replenishment and waste reduction",
+      "disciplineId": "discipline-computational-inventory-management",
+      "explanation": "Ordering too little loses sales and ordering too much ties up cash or spoils perishables, and inventory theory turns forecast uncertainty into order quantities that balance those costs.",
+      "description": "Computes order quantities and safety stocks for each product and store from forecast distributions, lead times and shelf life.",
+      "method": "Stochastic inventory models (newsvendor, periodic review) with simulation-based policy tuning",
+      "methodIds": [
+        "method-stochastic-modeling",
+        "method-mathematical-optimization",
+        "method-monte-carlo-simulation"
+      ],
+      "inputs": [
+        "Demand forecast distributions",
+        "Supplier lead times and pack sizes",
+        "Shelf life and holding costs"
+      ],
+      "outputs": [
+        "Order quantities",
+        "Safety stock levels",
+        "Projected service level and waste"
+      ],
+      "toolIds": [
+        "tool-scipy",
+        "tool-numpy",
+        "tool-pyomo"
+      ]
+    },
+    {
+      "id": "application-retail-markdown-pricing",
+      "title": "Pricing and markdown optimization",
+      "disciplineId": "discipline-computational-microeconomics",
+      "explanation": "Price changes affect demand for a product and its substitutes, and microeconomic demand models are needed to set prices that clear seasonal stock profitably.",
+      "description": "Estimates price elasticities and recommends regular prices and markdown schedules that maximize margin and sell-through before season end.",
+      "method": "Demand-response estimation with dynamic programming over the selling season",
+      "methodIds": [
+        "method-statistical-inference",
+        "method-mathematical-optimization",
+        "method-causal-inference"
+      ],
+      "inputs": [
+        "Price and sales history",
+        "Remaining inventory",
+        "Season end dates and competitor prices"
+      ],
+      "outputs": [
+        "Elasticity estimates",
+        "Markdown schedule",
+        "Expected revenue and leftover stock"
+      ],
+      "toolIds": [
+        "tool-statsmodels",
+        "tool-pyomo",
+        "tool-pymc"
+      ]
+    },
+    {
+      "id": "application-retail-promotion-uplift",
+      "title": "Promotion effect measurement",
+      "disciplineId": "discipline-computational-econometrics",
+      "explanation": "Promotions often coincide with seasonal peaks and other marketing, so naive comparisons overstate their effect; econometric methods isolate the incremental sales actually caused.",
+      "description": "Estimates incremental lift, cannibalization of related products and post-promotion dips to evaluate which promotions to repeat.",
+      "method": "Panel regression and causal machine learning (double machine learning, uplift models)",
+      "methodIds": [
+        "method-causal-inference",
+        "method-statistical-inference",
+        "method-machine-learning"
+      ],
+      "inputs": [
+        "Sales by product, store and week",
+        "Promotion attributes",
+        "Control stores and products"
+      ],
+      "outputs": [
+        "Incremental lift estimates",
+        "Cannibalization and halo effects",
+        "Promotion ROI rankings"
+      ],
+      "toolIds": [
+        "tool-econml",
+        "tool-dowhy",
+        "tool-statsmodels"
+      ]
+    },
+    {
+      "id": "application-retail-assortment-space",
+      "title": "Assortment and shelf-space planning",
+      "disciplineId": "discipline-computational-operations-management",
+      "explanation": "Shelf space is limited and customers substitute when items are missing, so choosing which products to carry and how many facings each gets is a constrained optimization problem.",
+      "description": "Selects product assortments per store cluster and allocates shelf facings to maximize sales or margin, considering substitution behavior and space constraints.",
+      "method": "Choice-model-based integer programming",
+      "methodIds": [
+        "method-mathematical-optimization",
+        "method-statistical-inference"
+      ],
+      "inputs": [
+        "Sales and substitution data",
+        "Shelf dimensions and product sizes",
+        "Store cluster profiles"
+      ],
+      "outputs": [
+        "Assortment per store cluster",
+        "Facing allocations",
+        "Expected sales impact"
+      ],
+      "toolIds": [
+        "tool-pyomo",
+        "tool-gurobi",
+        "tool-scikit-learn"
+      ]
+    },
+    {
+      "id": "application-retail-customer-segmentation",
+      "title": "Customer segmentation and lifetime value",
+      "disciplineId": "discipline-computational-marketing",
+      "explanation": "Customers differ greatly in how often and what they buy, and marketing models identify segments and predict future value so that offers and communications can be targeted.",
+      "description": "Groups customers by purchasing behavior and predicts churn risk and lifetime value to guide loyalty offers and retention campaigns.",
+      "method": "Clustering on recency–frequency–monetary features and probabilistic buy-till-you-die models",
+      "methodIds": [
+        "method-machine-learning",
+        "method-statistical-inference"
+      ],
+      "inputs": [
+        "Loyalty transactions",
+        "Customer demographics",
+        "Campaign response history"
+      ],
+      "outputs": [
+        "Customer segments",
+        "Churn probabilities",
+        "Lifetime value estimates"
+      ],
+      "toolIds": [
+        "tool-scikit-learn",
+        "tool-pymc",
+        "tool-pandas"
+      ]
+    },
+    {
+      "id": "application-retail-store-location",
+      "title": "Store network and location analysis",
+      "disciplineId": "discipline-computational-economic-geography",
+      "explanation": "A store's sales depend on nearby population, competitors and accessibility, and spatial-interaction models capture how customers choose between locations.",
+      "description": "Estimates sales potential of candidate sites and the cannibalization of existing stores to guide openings, closures and relocations.",
+      "method": "Huff gravity models and spatial regression with drive-time catchments",
+      "methodIds": [
+        "method-spatial-modeling",
+        "method-statistical-inference",
+        "method-mathematical-optimization"
+      ],
+      "inputs": [
+        "Population and income by area",
+        "Competitor locations",
+        "Road network travel times"
+      ],
+      "outputs": [
+        "Predicted sales by site",
+        "Catchment maps",
+        "Cannibalization estimates"
+      ],
+      "toolIds": [
+        "tool-geopandas",
+        "tool-osmnx",
+        "tool-pysal"
+      ]
+    }
+  ],
+  "keywords": [
+    "demand forecasting",
+    "inventory",
+    "pricing",
+    "assortment",
+    "customer analytics",
+    "store operations"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

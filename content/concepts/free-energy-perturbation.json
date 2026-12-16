@@ -1,0 +1,80 @@
+{
+  "id": "concept-free-energy-perturbation",
+  "slug": "free-energy-perturbation",
+  "name": "Free energy perturbation",
+  "aliases": [
+    "FEP",
+    "alchemical free energy calculation"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-physical-chemistry",
+    "discipline-computational-biochemistry",
+    "discipline-molecular-dynamics"
+  ],
+  "plainDefinition": "A simulation trick that gradually 'morphs' one molecule into another in the computer to calculate exactly how much their free energies differ, for example how much tighter one drug binds than another.",
+  "scientificDefinition": "Free energy perturbation (FEP) computes the free-energy difference between two states from the ensemble average of the Boltzmann-weighted energy difference (Zwanzig's equation); in practice an alchemical coupling parameter λ connects the states through intermediate Hamiltonians, and estimators such as Bennett's acceptance ratio (BAR/MBAR) combine data from all windows.",
+  "purpose": "It is the most rigorous practical route to relative binding affinities, solvation free energies and mutation effects in proteins, used routinely in lead optimization.",
+  "howItWorks": "The Hamiltonian is interpolated, H(λ) = (1−λ)H_A + λH_B, often with soft-core potentials to avoid singularities when atoms appear or vanish. Molecular dynamics or Monte Carlo is run at each λ window; energy differences between neighboring windows are evaluated and combined. A thermodynamic cycle transforms ligand A into B both in the protein and in water, and the difference gives ΔΔG_bind.",
+  "whyItMatters": "Relative binding free energies accurate to about 1 kcal/mol let medicinal chemists prioritize which compounds to synthesize.",
+  "example": "Transforming a hydrogen into a chlorine substituent on a kinase inhibitor in both the bound and solvated states predicts whether the chloro analog binds more strongly.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-biotechnology",
+    "industry-chemicals"
+  ],
+  "relatedConceptIds": [
+    "concept-gibbs-free-energy",
+    "concept-binding-free-energy",
+    "concept-force-field",
+    "concept-umbrella-sampling"
+  ],
+  "methodIds": [
+    "method-molecular-simulation",
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Zwanzig free-energy perturbation",
+    "latex": "\\Delta A_{A\\to B} = -k_B T\\,\\ln\\left\\langle e^{-(U_B - U_A)/k_B T}\\right\\rangle_A",
+    "description": "The free-energy difference equals an exponential average of the energy difference over configurations sampled in state A.",
+    "variables": [
+      {
+        "symbol": "\\Delta A",
+        "meaning": "Helmholtz free-energy difference"
+      },
+      {
+        "symbol": "U_A,U_B",
+        "meaning": "potential energies of the two states"
+      },
+      {
+        "symbol": "\\langle\\cdot\\rangle_A",
+        "meaning": "ensemble average in state A"
+      }
+    ]
+  },
+  "limitations": "Convergence requires good phase-space overlap between neighboring states; slow protein or ligand conformational changes, changes in net charge and protonation, and force-field errors limit accuracy.",
+  "references": [
+    {
+      "title": "High-temperature equation of state by a perturbation method. I. Nonpolar gases",
+      "authors": [
+        "Robert W. Zwanzig"
+      ],
+      "year": 1954,
+      "type": "article",
+      "venue": "The Journal of Chemical Physics",
+      "doi": "10.1063/1.1740409",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "FEP",
+    "alchemical free energy",
+    "thermodynamic integration",
+    "BAR",
+    "MBAR"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,70 @@
+{
+  "id": "concept-target-decoy-approach",
+  "slug": "target-decoy-approach",
+  "name": "Target–decoy approach",
+  "aliases": [
+    "Decoy database search"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-proteomics"
+  ],
+  "plainDefinition": "A trick for estimating how many identifications are wrong: search the data against fake, scrambled protein sequences too, and count how often the fake ones 'match'.",
+  "scientificDefinition": "The target–decoy approach estimates false discovery rates in database search by concatenating the target database with decoy sequences (reversed or shuffled) that cannot be present; under the assumption that incorrect matches are equally likely to hit targets or decoys, decoy hits above a score threshold estimate false target hits.",
+  "purpose": "It provides an empirical, assumption-light error estimate for millions of peptide identifications.",
+  "howItWorks": "Search spectra against targets plus decoys; rank PSMs by score; at each threshold compute decoys/targets above it; convert to q-values; keep PSMs with q ≤ 0.01. Semi-supervised tools such as Percolator learn a better discriminant between top target and decoy matches before estimating FDR.",
+  "whyItMatters": "Target–decoy FDR is the community standard that made proteomics identifications comparable and reproducible across labs.",
+  "example": "Above a score of 2.8, a search yields 20,000 target and 200 decoy PSMs, giving an estimated FDR of 1%.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-biotechnology"
+  ],
+  "relatedConceptIds": [
+    "concept-peptide-spectrum-matching",
+    "concept-false-discovery-rate",
+    "concept-protein-inference"
+  ],
+  "methodIds": [
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Target–decoy FDR estimate",
+    "latex": "\\widehat{\\mathrm{FDR}}(s)=\\frac{N_{\\mathrm{decoy}}(\\ge s)}{N_{\\mathrm{target}}(\\ge s)}",
+    "description": "Ratio of decoy to target matches above score s in a concatenated search.",
+    "variables": [
+      {
+        "symbol": "N_{\\mathrm{decoy}}",
+        "meaning": "decoy hits above threshold"
+      },
+      {
+        "symbol": "N_{\\mathrm{target}}",
+        "meaning": "target hits above threshold"
+      }
+    ]
+  },
+  "limitations": "Decoys must mimic incorrect target matches; poor decoy construction, protein-level aggregation and very small search spaces can bias FDR estimates.",
+  "references": [
+    {
+      "title": "Target-decoy search strategy for increased confidence in large-scale protein identifications by mass spectrometry",
+      "authors": [
+        "Joshua E. Elias",
+        "Steven P. Gygi"
+      ],
+      "year": 2007,
+      "type": "article",
+      "venue": "Nature Methods",
+      "doi": "10.1038/nmeth1019",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "decoy",
+    "FDR",
+    "Percolator",
+    "q-value"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

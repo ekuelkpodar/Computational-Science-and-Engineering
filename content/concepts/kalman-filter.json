@@ -1,0 +1,88 @@
+{
+  "id": "concept-kalman-filter",
+  "slug": "kalman-filter",
+  "name": "Kalman filter",
+  "aliases": [
+    "Linear quadratic estimator",
+    "KF"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-control-theory",
+    "discipline-digital-twin-engineering"
+  ],
+  "plainDefinition": "A method that combines a model's prediction with noisy sensor readings to get the best possible estimate of what a system is really doing, updating itself every time a new measurement arrives.",
+  "scientificDefinition": "The Kalman filter is the recursive minimum-mean-square-error (and, for Gaussian noise, exact Bayesian) state estimator for linear stochastic systems x_{k+1} = F x_k + w_k, y_k = H x_k + v_k; it alternates a prediction step propagating the mean and covariance and an update step weighting the measurement innovation by the Kalman gain. Extended, unscented and ensemble variants handle nonlinear and high-dimensional systems.",
+  "purpose": "It estimates unmeasured states and filters noise in navigation, tracking, control and data assimilation.",
+  "howItWorks": "Predict: propagate the state estimate through the model and grow its covariance by process noise. Update: compare the new measurement with the predicted measurement; the Kalman gain, computed from predicted and measurement covariances, determines how much to trust the measurement versus the model; correct the estimate and shrink its covariance. Repeat each time step.",
+  "whyItMatters": "It is foundational to GPS/inertial navigation, spacecraft guidance, weather forecasting and digital twins.",
+  "example": "A smartphone fuses accelerometer integration, which drifts, with intermittent GPS fixes, which are noisy, using a Kalman filter to produce a smooth, accurate position track.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-automotive",
+    "industry-weather-forecasting",
+    "industry-robotics"
+  ],
+  "relatedConceptIds": [
+    "concept-state-space-representation",
+    "concept-linear-quadratic-regulator",
+    "concept-bayesian-model-updating"
+  ],
+  "methodIds": [
+    "method-data-assimilation",
+    "method-control-theory",
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Kalman update",
+    "latex": "\\mathbf{K}_k = P_k^{-}H^{\\top}\\big(HP_k^{-}H^{\\top} + R\\big)^{-1},\\quad \\hat{\\mathbf{x}}_k = \\hat{\\mathbf{x}}_k^{-} + \\mathbf{K}_k\\big(\\mathbf{y}_k - H\\hat{\\mathbf{x}}_k^{-}\\big),\\quad P_k = (I - \\mathbf{K}_kH)P_k^{-}",
+    "description": "Gain computation and correction of the predicted state and covariance with a new measurement.",
+    "variables": [
+      {
+        "symbol": "P_k^{-}",
+        "meaning": "predicted error covariance"
+      },
+      {
+        "symbol": "H",
+        "meaning": "measurement matrix"
+      },
+      {
+        "symbol": "R",
+        "meaning": "measurement-noise covariance"
+      },
+      {
+        "symbol": "\\mathbf{K}_k",
+        "meaning": "Kalman gain"
+      },
+      {
+        "symbol": "\\mathbf{y}_k",
+        "meaning": "measurement"
+      }
+    ]
+  },
+  "limitations": "Optimality requires linear dynamics, Gaussian noise and known covariances; poor noise tuning or model errors cause divergence; nonlinear variants are approximations without guarantees.",
+  "references": [
+    {
+      "title": "A New Approach to Linear Filtering and Prediction Problems",
+      "authors": [
+        "Rudolf E. Kalman"
+      ],
+      "year": 1960,
+      "type": "article",
+      "venue": "Journal of Basic Engineering",
+      "doi": "10.1115/1.3662552",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "state estimation",
+    "sensor fusion",
+    "EKF",
+    "UKF",
+    "EnKF"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,78 @@
+{
+  "id": "concept-symplectic-integrator",
+  "slug": "symplectic-integrator",
+  "name": "Symplectic integrator",
+  "aliases": [
+    "Geometric integrator",
+    "Symplectic scheme"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-celestial-mechanics",
+    "discipline-computational-classical-mechanics"
+  ],
+  "plainDefinition": "A way of stepping a simulation forward in time that respects the hidden geometric structure of frictionless motion, so energy errors stay small and bounded even over millions of steps.",
+  "scientificDefinition": "A symplectic integrator is a one-step numerical map for a Hamiltonian system whose Jacobian preserves the canonical symplectic two-form; equivalently it is the exact flow of a nearby 'shadow' Hamiltonian, which yields bounded energy error and preservation of phase-space volume over exponentially long times.",
+  "purpose": "It is used to integrate conservative systems — planetary orbits, molecular dynamics, particle accelerators — over very long times without the artificial heating or cooling produced by generic ODE solvers.",
+  "howItWorks": "The Hamiltonian is split into parts that can each be integrated exactly, typically kinetic and potential energy, and the exact sub-flows are composed (e.g. half kick, drift, half kick). Each sub-step is itself a canonical transformation, so the composition is symplectic. Higher-order methods are built by symmetric compositions with carefully chosen coefficients (Yoshida, Forest–Ruth).",
+  "whyItMatters": "Backward error analysis shows the numerical trajectory exactly follows a slightly perturbed Hamiltonian, which is why qualitative behavior such as orbit stability and resonances is reproduced faithfully.",
+  "example": "Integrating Earth's orbit for a million years with fourth-order Runge–Kutta gives a steady drift in energy and orbital radius, while a leapfrog integrator with a larger step keeps the energy error oscillating within a fixed small band.",
+  "industryIds": [
+    "industry-space-exploration",
+    "industry-pharmaceuticals",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-velocity-verlet-algorithm",
+    "concept-hamiltonian",
+    "concept-wisdom-holman-integrator",
+    "concept-gravitational-n-body-problem"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Symplecticity condition",
+    "latex": "\\left(\\frac{\\partial \\Phi_h}{\\partial z}\\right)^{\\!T} J \\left(\\frac{\\partial \\Phi_h}{\\partial z}\\right) = J, \\qquad J = \\begin{pmatrix} 0 & I \\\\ -I & 0 \\end{pmatrix}",
+    "description": "A numerical map Φ_h on phase-space coordinates z = (q, p) is symplectic if its Jacobian preserves the canonical structure matrix J.",
+    "variables": [
+      {
+        "symbol": "\\Phi_h",
+        "meaning": "one-step numerical map with step h"
+      },
+      {
+        "symbol": "z",
+        "meaning": "phase-space vector (q, p)"
+      },
+      {
+        "symbol": "J",
+        "meaning": "canonical symplectic matrix"
+      }
+    ]
+  },
+  "limitations": "Symplecticity is lost with naive adaptive time stepping, dissipative forces or non-smooth collisions; bounded energy error does not mean accurate phase, so trajectories still diverge in chaotic systems.",
+  "references": [
+    {
+      "title": "Geometric Numerical Integration",
+      "authors": [
+        "Ernst Hairer",
+        "Christian Lubich",
+        "Gerhard Wanner"
+      ],
+      "year": 2006,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "geometric integration",
+    "energy conservation",
+    "leapfrog",
+    "shadow Hamiltonian"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

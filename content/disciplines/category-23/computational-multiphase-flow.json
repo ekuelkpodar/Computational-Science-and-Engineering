@@ -1,0 +1,265 @@
+{
+  "id": "discipline-computational-multiphase-flow",
+  "slug": "computational-multiphase-flow",
+  "name": "Computational multiphase flow",
+  "aliases": [
+    "Multiphase CFD",
+    "Two-phase flow simulation"
+  ],
+  "summary": "Computational multiphase flow simulates mixtures of gases, liquids and solids moving together — bubbles, droplets, sprays, slurries and free surfaces — and the interfaces and exchanges between them.",
+  "beginnerExplanation": "Boiling water, a fizzy drink, waves breaking on a beach and fuel sprayed into an engine all involve more than one phase moving at once. The bubbles, drops or grains push and pull on the surrounding fluid, and the boundary between them keeps changing shape. Computational multiphase flow gives computers ways to follow these moving boundaries, or to average over millions of bubbles when following each one is impossible. Engineers use it to design bubble columns, oil pipelines, cooling systems and inkjet printers that behave reliably.",
+  "technicalExplanation": "Two families of approaches exist. Interface-resolving methods track deformable interfaces explicitly or implicitly: volume-of-fluid (VOF) advects a phase-fraction field with geometric reconstruction or compressive schemes, level-set methods evolve a signed-distance function with reinitialization, front-tracking uses Lagrangian marker meshes, and phase-field methods diffuse the interface via the Cahn–Hilliard equation; surface tension is imposed through the continuum-surface-force model, where curvature errors produce parasitic currents. Dispersed-flow methods instead average the equations: Euler–Euler two-fluid models solve interpenetrating continua with interphase closures for drag, lift, virtual mass, wall lubrication and turbulent dispersion, while Euler–Lagrange methods track point particles or droplets in a continuous carrier phase. Polydispersity is handled by coupling population balance equations solved by classes or quadrature method of moments. Phase change adds interfacial mass and energy jump conditions and nucleation models. Numerical challenges include large density ratios, stiff interphase coupling, hyperbolicity loss in two-fluid models and the need for experimental closure validation.",
+  "studies": "Flows with two or more interacting phases, the dynamics of interfaces, and the momentum, heat and mass exchange between dispersed and continuous phases.",
+  "uses": [
+    "Designing bubble-column and stirred gas–liquid reactors",
+    "Predicting flow regimes and pressure drop in oil and gas pipelines",
+    "Modeling fuel sprays and atomization in engines",
+    "Simulating boiling and condensation in power-plant and electronics cooling",
+    "Predicting sloshing and free-surface motion in tanks and ships"
+  ],
+  "problemsSolved": [
+    "Slug flow that causes vibration and separator flooding in pipelines",
+    "Poor gas dispersion limiting mass transfer in bioreactors and oxidizers",
+    "Critical heat flux and dry-out in boiling heat exchangers",
+    "Erosion and settling in slurry transport"
+  ],
+  "buildIdeas": [
+    "A 2D VOF dam-break simulation in OpenFOAM's interFoam compared with published experiments",
+    "A Lagrangian droplet-tracking code with Stokes drag and evaporation",
+    "A bubble-column Euler–Euler model with a population balance for bubble size"
+  ],
+  "inputs": [
+    "Phase properties (densities, viscosities, surface tension)",
+    "Geometry and inlet phase fractions",
+    "Interphase closure models and particle or bubble size",
+    "Boundary and initial conditions"
+  ],
+  "outputs": [
+    "Phase-fraction and velocity fields of each phase",
+    "Interface shape and position over time",
+    "Bubble or droplet size distributions",
+    "Pressure drop, holdup and interfacial area"
+  ],
+  "howItWorks": {
+    "inputs": "Phase properties, geometry and inflow conditions describe which phases are present and how they enter.",
+    "model": "Interface-capturing equations (VOF, level set) or averaged two-fluid and Lagrangian models with interphase closures.",
+    "processing": "Coupled phase equations are discretized on a mesh, interfaces are advected or particles tracked, and pressure–velocity coupling handles large density ratios.",
+    "outputs": "Holdup, interfacial area, pressure drop and flow-regime maps inform equipment design and scale-up."
+  },
+  "conceptIds": [
+    "concept-volume-of-fluid-method",
+    "concept-two-fluid-model",
+    "concept-level-set-method",
+    "concept-population-balance-equation",
+    "concept-navier-stokes-equations",
+    "concept-reynolds-number"
+  ],
+  "mathematicalFoundationIds": [
+    "math-partial-differential-equations",
+    "math-continuum-mechanics",
+    "math-vector-calculus",
+    "math-numerical-analysis",
+    "math-differential-geometry"
+  ],
+  "algorithms": [
+    "Piecewise linear interface calculation (PLIC) reconstruction",
+    "Level-set reinitialization by fast marching",
+    "Continuum-surface-force surface tension",
+    "Partial-elimination algorithm for interphase drag coupling",
+    "Quadrature method of moments (QMOM)"
+  ],
+  "models": [
+    "Volume-of-fluid and level-set interface models",
+    "Euler–Euler two-fluid model",
+    "Euler–Lagrange discrete particle or droplet model",
+    "Drift-flux and mixture models"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods",
+    "method-multiphysics-modeling",
+    "method-verification-and-validation"
+  ],
+  "industries": [
+    {
+      "id": "industry-oil-and-gas",
+      "explanation": "Multiphase pipelines and separators must be designed to avoid slugging and hydrate blockage, which requires flow-regime prediction."
+    },
+    {
+      "id": "industry-chemicals",
+      "explanation": "Gas–liquid and liquid–liquid reactors depend on interfacial area and holdup that multiphase models predict."
+    },
+    {
+      "id": "industry-energy",
+      "explanation": "Boiling, condensation and two-phase coolant flows govern the safety margins of nuclear and thermal power plants."
+    },
+    {
+      "id": "industry-automotive",
+      "explanation": "Fuel injection sprays and their evaporation control combustion efficiency and emissions."
+    },
+    {
+      "id": "industry-maritime-transportation",
+      "explanation": "Free-surface simulation predicts ship resistance, slamming and tank sloshing loads."
+    }
+  ],
+  "applications": [
+    "Bubble-column reactor scale-up",
+    "Subsea pipeline slug prediction",
+    "Inkjet droplet formation",
+    "Nuclear reactor subchannel boiling analysis"
+  ],
+  "toolIds": [
+    "tool-openfoam",
+    "tool-ansys",
+    "tool-comsol-multiphysics",
+    "tool-paraview"
+  ],
+  "datasets": [
+    "Bubble-column holdup and velocity measurements from particle image velocimetry studies",
+    "Taylor bubble and slug-flow experimental benchmarks",
+    "Dam-break free-surface benchmark data"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-fluid-dynamics",
+      "explanation": "Multiphase flow extends single-phase CFD with interfaces and interphase exchange terms."
+    },
+    {
+      "id": "discipline-computational-particle-technology",
+      "explanation": "Particle technology models granular and gas–solid flows that overlap with dispersed multiphase methods."
+    },
+    {
+      "id": "discipline-computational-reaction-engineering",
+      "explanation": "Multiphase reactors need multiphase hydrodynamics to predict contacting and conversion."
+    },
+    {
+      "id": "discipline-computational-heat-transfer",
+      "explanation": "Boiling and condensation couple multiphase dynamics with heat transfer and phase change."
+    },
+    {
+      "id": "discipline-computational-petroleum-engineering",
+      "explanation": "Wellbore and pipeline flow assurance rely on multiphase flow predictions."
+    }
+  ],
+  "prerequisites": [
+    "Fluid mechanics",
+    "Computational fluid dynamics fundamentals",
+    "Partial differential equations",
+    "Programming in C++ or Python"
+  ],
+  "prerequisiteIds": [
+    "discipline-computational-fluid-dynamics",
+    "math-partial-differential-equations"
+  ],
+  "limitations": [
+    "Interphase closures for drag, lift and breakup are empirical and often fail outside the regimes where they were calibrated.",
+    "Interface-resolving simulations are too expensive for industrial-scale equipment with millions of bubbles.",
+    "Surface-tension-dominated flows suffer from spurious currents and mass-conservation errors in some interface methods.",
+    "Validation data inside dense multiphase flows are hard to measure, leaving many models weakly validated."
+  ],
+  "difficulty": "expert",
+  "careers": [
+    "Multiphase CFD engineer",
+    "Flow assurance engineer",
+    "Reactor hydrodynamics specialist",
+    "Thermal-hydraulics analyst"
+  ],
+  "computationalRequirements": "Interface-resolving 3D simulations typically need clusters and days of runtime; averaged Euler–Euler models of industrial vessels run on multicore servers in hours.",
+  "learningResources": [
+    {
+      "title": "Multiphase Flow Handbook",
+      "type": "book",
+      "authors": [
+        "Efstathios E. Michaelides",
+        "Clayton T. Crowe",
+        "John D. Schwarzkopf"
+      ]
+    },
+    {
+      "title": "Computational Methods for Multiphase Flow",
+      "type": "book",
+      "authors": [
+        "Andrea Prosperetti",
+        "Grétar Tryggvason"
+      ]
+    },
+    {
+      "title": "OpenFOAM documentation and tutorials",
+      "type": "documentation",
+      "provider": "OpenFOAM",
+      "url": "https://www.openfoam.com/documentation"
+    }
+  ],
+  "references": [
+    {
+      "title": "Computational Methods for Multiphase Flow",
+      "authors": [
+        "Andrea Prosperetti",
+        "Grétar Tryggvason"
+      ],
+      "type": "book",
+      "year": 2007,
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "Volume of fluid (VOF) method for the dynamics of free boundaries",
+      "authors": [
+        "C. W. Hirt",
+        "B. D. Nichols"
+      ],
+      "year": 1981,
+      "type": "article",
+      "venue": "Journal of Computational Physics",
+      "peerReviewed": true,
+      "doi": "10.1016/0021-9991(81)90145-5"
+    },
+    {
+      "title": "Thermo-Fluid Dynamics of Two-Phase Flow",
+      "authors": [
+        "Mamoru Ishii",
+        "Takashi Hibiki"
+      ],
+      "type": "book",
+      "year": 2011,
+      "publisher": "Springer"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Volume-of-fluid phase-fraction transport",
+      "latex": "\\frac{\\partial \\alpha}{\\partial t} + \\nabla\\cdot(\\alpha\\,\\mathbf{u}) = 0",
+      "description": "The liquid volume fraction is advected by the mixture velocity; cells with 0 < α < 1 contain the interface.",
+      "variables": [
+        {
+          "symbol": "\\alpha",
+          "meaning": "volume fraction of one phase in a cell"
+        },
+        {
+          "symbol": "\\mathbf{u}",
+          "meaning": "mixture velocity field"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-simulation",
+    "engine-numerical",
+    "engine-visualization"
+  ],
+  "keywords": [
+    "bubbles",
+    "droplets",
+    "free surface",
+    "VOF",
+    "two-fluid model",
+    "sprays",
+    "slurries"
+  ],
+  "primaryCategoryId": "category-23",
+  "categoryIds": [
+    "category-23"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

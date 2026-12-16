@@ -1,0 +1,87 @@
+{
+  "id": "concept-combinatorial-auction",
+  "slug": "combinatorial-auction",
+  "name": "Combinatorial auction",
+  "aliases": [
+    "package auction"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-mechanism-design",
+    "discipline-computational-industrial-organization"
+  ],
+  "plainDefinition": "An auction where bidders can bid on packages of items — such as several neighboring radio licenses together — because they may value a bundle more than the sum of its parts.",
+  "scientificDefinition": "A combinatorial auction lets bidders submit values for bundles S ⊆ M of items, expressing complementarities and substitutabilities. Winner determination — choosing disjoint bundles maximizing total bids — is a weighted set-packing problem, NP-hard and inapproximable in general; designs include sealed-bid VCG, combinatorial clock auctions with core-selecting payments, and iterative package bidding.",
+  "purpose": "It allocates spectrum, transportation routes, procurement contracts and advertising slots efficiently when bidders' values are non-additive.",
+  "howItWorks": "Represent bids in a bidding language (XOR/OR of atomic bids); solve winner determination with integer programming (branch-and-cut) or specialized search; compute payments (VCG or core-selecting via quadratic programs closest to VCG); in iterative clock formats, run demand queries at rising prices with activity rules. Preference elicitation methods, including machine-learning-guided query selection, reduce the bundles bidders must value.",
+  "whyItMatters": "Without package bidding, bidders face 'exposure risk' of winning only part of a needed set, which leads to inefficient outcomes and cautious bidding.",
+  "example": "Several spectrum regulators have used combinatorial clock auctions so that operators can win contiguous frequency blocks across regions without exposure risk.",
+  "industryIds": [
+    "industry-telecommunications",
+    "industry-government",
+    "industry-logistics",
+    "industry-digital-commerce"
+  ],
+  "relatedConceptIds": [
+    "concept-vcg-mechanism",
+    "concept-incentive-compatibility",
+    "concept-mixed-complementarity-problem"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-game-theory",
+    "method-constraint-programming"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Winner determination problem",
+    "latex": "\\max_{x}\\sum_{i}\\sum_{S\\subseteq M}b_i(S)\\,x_{i,S}\\quad\\text{s.t.}\\;\\sum_{i}\\sum_{S\\ni j}x_{i,S}\\le 1\\;\\forall j,\\;\\;\\sum_S x_{i,S}\\le 1\\;\\forall i,\\;\\;x\\in\\{0,1\\}",
+    "description": "Choose at most one bundle per bidder so that each item is sold at most once and total accepted bids are maximal.",
+    "variables": [
+      {
+        "symbol": "b_i(S)",
+        "meaning": "bid of bidder i for bundle S"
+      },
+      {
+        "symbol": "x_{i,S}",
+        "meaning": "1 if bidder i wins bundle S"
+      },
+      {
+        "symbol": "M",
+        "meaning": "set of items"
+      }
+    ]
+  },
+  "limitations": "Exponentially many bundles make elicitation hard; winner determination can be computationally challenging at scale; VCG payments can be low and non-core; and complex rules may confuse participants and enable strategic manipulation.",
+  "references": [
+    {
+      "title": "Combinatorial Auctions",
+      "authors": [
+        "Peter Cramton",
+        "Yoav Shoham",
+        "Richard Steinberg"
+      ],
+      "type": "book",
+      "year": 2006,
+      "publisher": "MIT Press"
+    },
+    {
+      "title": "Putting Auction Theory to Work",
+      "authors": [
+        "Paul Milgrom"
+      ],
+      "type": "book",
+      "year": 2004,
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "package bidding",
+    "winner determination",
+    "spectrum auction",
+    "integer programming"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

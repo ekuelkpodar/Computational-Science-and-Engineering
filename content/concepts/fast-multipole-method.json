@@ -1,0 +1,74 @@
+{
+  "id": "concept-fast-multipole-method",
+  "slug": "fast-multipole-method",
+  "name": "Fast multipole method",
+  "aliases": [
+    "FMM"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-harmonic-analysis",
+    "discipline-scientific-computing"
+  ],
+  "plainDefinition": "A clever shortcut for computing how millions of particles pull or push on each other by lumping distant groups together, instead of computing every pair.",
+  "scientificDefinition": "The fast multipole method evaluates sums of the form φ(xᵢ) = Σⱼ K(xᵢ, yⱼ)qⱼ for N sources and targets in O(N) or O(N log N) time to prescribed accuracy, by hierarchically partitioning space (quadtree/octree), representing far-field influence of source clusters with multipole expansions, translating them to local expansions, and computing near-field interactions directly.",
+  "purpose": "It accelerates gravitational and electrostatic N-body simulations, boundary integral equation solvers, and kernel summations in statistics and machine learning.",
+  "howItWorks": "Build a tree over the particles. In the upward pass, form multipole expansions for leaf boxes and merge them into parents (M2M). In the downward pass, convert well-separated boxes' multipole expansions into local expansions (M2L) and pass them to children (L2L). Finally evaluate local expansions at targets and add direct near-neighbor interactions. Truncation order p controls accuracy, with error decaying geometrically in p.",
+  "whyItMatters": "It turned O(N²) long-range interaction problems into linear-time computations and is regarded as one of the most important algorithms of the 20th century.",
+  "example": "Simulating the electrostatics of a large biomolecule with a million charges, an FMM evaluates all pairwise Coulomb potentials in seconds where direct summation would require about 10¹² interactions.",
+  "industryIds": [
+    "industry-electronics",
+    "industry-pharmaceuticals",
+    "industry-space-exploration",
+    "industry-telecommunications"
+  ],
+  "relatedConceptIds": [
+    "concept-fast-fourier-transform",
+    "concept-kd-tree",
+    "concept-singular-value-decomposition"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-molecular-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Kernel summation",
+    "latex": "\\phi(\\mathbf{x}_i) = \\sum_{j=1}^{N} K(\\mathbf{x}_i, \\mathbf{y}_j)\\, q_j, \\qquad K(\\mathbf{x}, \\mathbf{y}) = \\frac{1}{\\lVert \\mathbf{x} - \\mathbf{y} \\rVert}",
+    "description": "The N-body sum the FMM accelerates, shown for the 3D Laplace (Coulomb/Newton) kernel.",
+    "variables": [
+      {
+        "symbol": "q_j",
+        "meaning": "source strengths (charges or masses)"
+      },
+      {
+        "symbol": "K",
+        "meaning": "interaction kernel"
+      }
+    ]
+  },
+  "limitations": "Implementations are complex, kernel-specific expansions are needed (though kernel-independent variants exist), constants can make it slower than direct or FFT methods for moderate N or uniform grids, and highly oscillatory kernels require special treatment.",
+  "references": [
+    {
+      "title": "A fast algorithm for particle simulations",
+      "authors": [
+        "Leslie Greengard",
+        "Vladimir Rokhlin"
+      ],
+      "year": 1987,
+      "type": "article",
+      "venue": "Journal of Computational Physics",
+      "peerReviewed": true,
+      "doi": "10.1016/0021-9991(87)90140-9"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "N-body",
+    "multipole expansion",
+    "octree",
+    "integral equations"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,103 @@
+{
+  "id": "discipline-computational-accounting",
+  "slug": "computational-accounting",
+  "name": "Computational accounting",
+  "aliases": ["Accounting analytics", "Audit analytics", "Computational auditing", "Accounting information processing"],
+  "primaryCategoryId": "category-34",
+  "categoryIds": ["category-34"],
+  "summary": "Computational accounting applies data analytics, statistics, machine learning and text mining to ledgers, financial statements and filings for auditing, fraud detection, cost measurement and financial analysis.",
+  "beginnerExplanation": "Every sale, salary payment and invoice ends up as an entry in a company's books, and large firms record millions of entries a year. Auditors used to check a small sample by hand. Computational accounting lets software examine every entry, flagging odd ones: payments just under an approval limit, invoices posted on a Sunday night, or numbers whose digits do not follow normal patterns. It also reads annual reports automatically, links costs to the activities that cause them and helps predict whether a company's reported earnings are trustworthy.",
+  "technicalExplanation": "Computational accounting operates on structured ledgers, tagged financial statements and narrative disclosures. Audit analytics tests full populations of journal entries with rule-based filters, digit-frequency tests based on Benford's law, duplicate and gap detection, and unsupervised anomaly detection (isolation forests, autoencoders) on entry attributes and posting behavior; process mining of ERP event logs checks conformance of purchase-to-pay and order-to-cash flows. Financial-statement analysis uses ratio models such as the Beneish M-score and Altman Z-score, and machine-learning classifiers trained on enforcement actions to predict misstatement or distress, with severe class imbalance and label scarcity. XBRL tagging makes statements machine-readable so that thousands of filings can be compared, and textual analysis of 10-K narratives uses domain-specific sentiment dictionaries, readability and similarity measures. Cost accounting employs activity-based costing models and allocation algorithms. Central concerns include explainability for auditors and regulators, evidential standards, data extraction from heterogeneous ERP systems, and the risk that flagged anomalies are overwhelmingly false positives.",
+  "studies": "How financial transactions and disclosures can be represented, tested, measured and interpreted computationally for assurance, cost management and financial analysis.",
+  "uses": [
+    "Testing entire journal-entry populations during audits",
+    "Detecting potential financial-statement manipulation",
+    "Assigning overhead costs to products and customers",
+    "Comparing companies through machine-readable XBRL filings",
+    "Analyzing tone and readability of annual-report narratives"
+  ],
+  "problemsSolved": [
+    "Sampling-based audits that miss rare but material errors or fraud",
+    "Distorted product costs from simplistic overhead allocation",
+    "Manual extraction of figures from thousands of financial reports",
+    "Late detection of accounting irregularities"
+  ],
+  "buildIdeas": [
+    "A Benford first-digit test with chi-square and MAD statistics on a public expense dataset",
+    "A journal-entry anomaly detector using isolation forests on synthetic ledger data",
+    "An XBRL parser that builds a panel of financial ratios from SEC filings",
+    "A Beneish M-score screener for a set of listed companies"
+  ],
+  "inputs": ["General-ledger and journal-entry data", "ERP event logs", "XBRL-tagged financial statements", "Annual-report text and notes", "Cost-driver and activity data"],
+  "outputs": ["Flagged anomalous transactions", "Misstatement and distress risk scores", "Activity-based product and customer costs", "Financial ratio panels", "Disclosure tone and readability measures"],
+  "howItWorks": {
+    "inputs": "Ledgers, filings and process logs are extracted from accounting systems and regulators' databases.",
+    "model": "Digit-distribution tests, ratio-based scoring models, anomaly detectors, classifiers and cost-allocation models represent expected accounting patterns.",
+    "processing": "Full-population tests and models score each transaction or filing, and results are triaged by auditors using risk thresholds.",
+    "outputs": "Exceptions, risk scores and cost reports guide audit procedures, investigations and management decisions."
+  },
+  "conceptIds": ["concept-benfords-law", "concept-beneish-m-score", "concept-activity-based-costing", "concept-xbrl-taxonomy", "concept-isolation-forest", "concept-double-entry-bookkeeping"],
+  "mathematicalFoundationIds": ["math-statistics", "math-probability-theory", "math-linear-algebra", "math-number-theory"],
+  "algorithms": ["Benford first-digit and first-two-digit tests", "Isolation forest", "Logistic regression and gradient boosting for misstatement prediction", "Process-mining conformance checking", "Dictionary-based textual sentiment scoring"],
+  "models": ["Beneish M-score", "Altman Z-score", "Activity-based costing models", "Anomaly-detection models for journal entries"],
+  "methodIds": ["method-statistical-inference", "method-machine-learning", "method-process-mining", "method-knowledge-representation"],
+  "industries": [
+    { "id": "industry-financial-services", "explanation": "Audit firms and financial institutions test full transaction populations and score filings for misstatement risk, which sampling cannot achieve." },
+    { "id": "industry-government", "explanation": "Securities regulators and tax authorities analyze XBRL filings and returns at scale to target enforcement and audits." },
+    { "id": "industry-investment-management", "explanation": "Investors screen companies with accounting-quality scores and textual signals from filings." },
+    { "id": "industry-industrial-manufacturing", "explanation": "Manufacturers use activity-based costing to understand true product and customer profitability." }
+  ],
+  "applications": [
+    "Continuous auditing and monitoring",
+    "Forensic accounting investigations",
+    "Product and customer profitability analysis",
+    "Regulatory filing analytics",
+    "Earnings-quality screening"
+  ],
+  "toolIds": ["tool-pandas", "tool-scikit-learn", "tool-pyod", "tool-pm4py", "tool-duckdb", "tool-statsmodels", "tool-spacy"],
+  "datasets": ["SEC EDGAR XBRL financial statement datasets", "SEC Accounting and Auditing Enforcement Releases (AAER)", "BPI Challenge purchase-to-pay event logs"],
+  "relatedDisciplines": [
+    { "id": "discipline-computational-fraud-detection", "explanation": "Fraud detection supplies anomaly-detection and classification methods used in forensic accounting." },
+    { "id": "discipline-computational-financial-economics", "explanation": "Financial economics uses accounting data to study valuation and market reactions to disclosures." },
+    { "id": "discipline-computational-management-information-systems", "explanation": "Accounting data live in enterprise information systems whose design determines what can be analyzed." },
+    { "id": "discipline-computational-compliance", "explanation": "Regulatory compliance monitoring overlaps with continuous auditing of controls and transactions." },
+    { "id": "discipline-computational-anomaly-detection", "explanation": "Anomaly-detection research provides the unsupervised methods applied to ledgers." }
+  ],
+  "prerequisites": ["Financial accounting principles", "Statistics", "SQL and Python", "Auditing standards basics"],
+  "prerequisiteIds": ["math-statistics", "method-machine-learning", "method-process-mining"],
+  "limitations": [
+    "Confirmed fraud labels are rare and biased toward detected cases, so supervised models learn only known schemes.",
+    "Benford's law does not apply to assigned numbers, prices with thresholds or small populations, producing false alarms.",
+    "Most flagged anomalies are legitimate, and investigating them consumes auditor time.",
+    "Models must be explainable enough to meet audit evidence and regulatory standards."
+  ],
+  "difficulty": "intermediate",
+  "careers": ["Audit data analyst", "Forensic accountant", "Financial reporting analyst", "Accounting data scientist"],
+  "computationalRequirements": "Most audit tests run on a laptop or database server; full-population analysis of very large ERP systems needs scalable SQL engines.",
+  "learningResources": [
+    { "title": "Benford's Law: Applications for Forensic Accounting, Auditing, and Fraud Detection", "type": "book", "authors": ["Mark J. Nigrini"] },
+    { "title": "Data Analytics for Accounting", "type": "book", "authors": ["Vernon J. Richardson", "Ryan A. Teeter", "Katie L. Terrell"] },
+    { "title": "SEC EDGAR financial statement data sets documentation", "type": "documentation", "provider": "U.S. Securities and Exchange Commission" }
+  ],
+  "references": [
+    { "title": "The detection of earnings manipulation", "authors": ["Messod D. Beneish"], "year": 1999, "type": "article", "venue": "Financial Analysts Journal", "doi": "10.2469/faj.v55.n5.2296", "peerReviewed": true },
+    { "title": "When is a liability not a liability? Textual analysis, dictionaries, and 10-Ks", "authors": ["Tim Loughran", "Bill McDonald"], "year": 2011, "type": "article", "venue": "The Journal of Finance", "doi": "10.1111/j.1540-6261.2010.01625.x", "peerReviewed": true },
+    { "title": "Benford's Law: Applications for Forensic Accounting, Auditing, and Fraud Detection", "authors": ["Mark J. Nigrini"], "year": 2012, "type": "book", "publisher": "Wiley" }
+  ],
+  "equations": [
+    {
+      "name": "Benford first-digit distribution",
+      "latex": "P(d) = \\log_{10}\\!\\left(1 + \\frac{1}{d}\\right), \\qquad d = 1,\\dots,9",
+      "description": "Expected frequency of leading digit d in many naturally occurring multi-scale datasets; deviations can indicate fabricated or manipulated numbers.",
+      "variables": [
+        { "symbol": "d", "meaning": "leading (first significant) digit" },
+        { "symbol": "P(d)", "meaning": "expected proportion of values with leading digit d" }
+      ]
+    }
+  ],
+  "engineIds": ["engine-statistical", "engine-machine-learning", "engine-pattern-discovery"],
+  "keywords": ["audit analytics", "Benford's law", "forensic accounting", "XBRL", "activity-based costing", "earnings manipulation"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,218 @@
+{
+  "id": "method-cellular-automata",
+  "number": 29,
+  "slug": "cellular-automata",
+  "name": "Cellular automata",
+  "icon": "LayoutGrid",
+  "definition": "Cellular automata (CA) are discrete models in which a lattice of cells, each in one of a finite set of states, updates synchronously according to a local rule depending on neighboring cells, generating complex global patterns from simple local interactions.",
+  "whatItDoes": "A cellular automaton defines space, time and state as discrete and applies the same local rule everywhere. Despite this simplicity, CA reproduce phenomena such as self-organization, pattern formation, wave propagation, fluid flow (lattice gases), forest fires, traffic jams and urban growth, and some rules (Conway's Game of Life, Rule 110) are computationally universal. CA are efficient on parallel hardware and serve both as scientific models of spatially extended systems and as teaching tools for emergence.",
+  "whenToUse": [
+    "Spatially extended systems with local interactions, such as fire spread, crystal growth or tumor invasion",
+    "Exploring how simple local rules generate complex global patterns",
+    "Fast, massively parallel simulation on GPUs where discrete approximation is acceptable",
+    "Land-use and urban growth scenario modeling on raster maps"
+  ],
+  "whenNotToUse": [
+    "Precise continuum physics with quantitative accuracy is required and lattice artifacts (anisotropy) are unacceptable",
+    "Interactions are long-range or networked rather than local on a lattice",
+    "Heterogeneous agents with memory and complex decisions (agent-based models are more expressive)"
+  ],
+  "requiredData": [
+    "Lattice geometry and boundary conditions",
+    "Set of cell states",
+    "Local transition rules (deterministic or stochastic)",
+    "Initial configuration, often from raster data"
+  ],
+  "assumptions": [
+    "Interactions are local and the neighborhood definition captures them",
+    "Discretization of space, time and state does not distort the phenomenon of interest",
+    "Synchronous updating is appropriate, or asynchronous variants are tested"
+  ],
+  "mathematicalFoundationIds": [
+    "math-discrete-mathematics",
+    "math-dynamical-systems-theory",
+    "math-computability-theory",
+    "math-formal-languages-and-automata",
+    "math-statistical-mechanics",
+    "math-probability-theory"
+  ],
+  "costConsiderations": "Each step costs O(number of cells × neighborhood size) and is perfectly data-parallel, so CA scale extremely well on GPUs and SIMD hardware. Hashlife-style memoization (Golly) can simulate certain patterns for astronomically many generations. Stochastic CA need replicate runs; lattice Boltzmann simulations require fine lattices and many steps for high-Reynolds flows.",
+  "outputs": [
+    "Spatial pattern evolution and snapshots",
+    "Statistics such as cluster sizes, densities and front speeds",
+    "Classification of rule behavior (fixed, periodic, chaotic, complex)",
+    "Scenario maps of land use or spread"
+  ],
+  "applications": [
+    "Forest fire and wildfire spread scenario modeling",
+    "Lattice Boltzmann simulation of porous-media and microfluidic flows",
+    "Nagel–Schreckenberg traffic flow and jam formation",
+    "Urban growth models such as SLEUTH",
+    "Tumor growth and tissue pattern formation models",
+    "Self-organized criticality in sandpile models"
+  ],
+  "industryIds": [
+    "industry-urban-development",
+    "industry-environmental-services",
+    "industry-transportation",
+    "industry-scientific-research",
+    "industry-oil-and-gas",
+    "industry-education"
+  ],
+  "toolIds": [
+    "tool-golly",
+    "tool-netlogo",
+    "tool-numpy",
+    "tool-mesa",
+    "tool-python",
+    "tool-cupy"
+  ],
+  "educationalExamples": [
+    "Implement Conway's Game of Life and find a glider, a blinker and a glider gun",
+    "Explore Wolfram's elementary rules 30, 90 and 110 and classify their behavior",
+    "Simulate a forest fire CA and find the tree density at which fires percolate across the grid"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-elementary-cellular-automata",
+      "name": "Elementary cellular automata",
+      "description": "One-dimensional, two-state automata with nearest-neighbor rules, numbered 0–255 by Wolfram; Rule 30 is chaotic and Rule 110 is Turing complete.",
+      "useCase": "Studying complexity classes and pseudo-random generation",
+      "complexity": "O(n) per step"
+    },
+    {
+      "id": "algorithm-game-of-life",
+      "name": "Conway's Game of Life",
+      "description": "Two-dimensional, two-state CA with birth on exactly three live neighbors and survival on two or three, supporting gliders, oscillators and universal computation.",
+      "useCase": "Teaching emergence and exploring computation in CA"
+    },
+    {
+      "id": "algorithm-lattice-gas-automata",
+      "name": "Lattice gas automata",
+      "description": "Particles move and collide on a hexagonal lattice with conserving rules (FHP model), recovering Navier–Stokes behavior at large scales.",
+      "useCase": "Historical basis for lattice-based fluid simulation"
+    },
+    {
+      "id": "algorithm-lattice-boltzmann-method",
+      "name": "Lattice Boltzmann method",
+      "description": "Evolves particle distribution functions on a lattice with streaming and collision (BGK) steps, recovering incompressible flow; descended from lattice gas automata.",
+      "useCase": "Porous media, multiphase and microfluidic flows",
+      "complexity": "O(cells × velocities) per step, highly parallel"
+    },
+    {
+      "id": "algorithm-nagel-schreckenberg-traffic",
+      "name": "Nagel–Schreckenberg traffic model",
+      "description": "A stochastic CA on a road lattice with acceleration, braking, random slowdown and movement rules that produces spontaneous traffic jams.",
+      "useCase": "Traffic flow research and highway capacity studies"
+    },
+    {
+      "id": "algorithm-sandpile-self-organized-criticality",
+      "name": "Abelian sandpile model",
+      "description": "Grains are added to cells that topple when exceeding a threshold, producing power-law avalanche distributions without tuning.",
+      "useCase": "Studying self-organized criticality"
+    },
+    {
+      "id": "algorithm-stochastic-cellular-automata",
+      "name": "Probabilistic cellular automata",
+      "description": "Transition rules are applied with probabilities, modeling processes such as fire spread, epidemics and land-use change.",
+      "useCase": "Wildfire and land-use scenario modeling"
+    },
+    {
+      "id": "algorithm-hashlife",
+      "name": "Hashlife algorithm",
+      "description": "Memoizes quadtree blocks of a CA and their future states so repeated structures are computed once, enabling exponential speed-ups for regular patterns.",
+      "useCase": "Long-horizon simulation of Game of Life patterns in Golly"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-agent-based-modeling",
+    "method-dynamical-systems",
+    "method-differential-equations",
+    "method-spatial-modeling",
+    "method-stochastic-modeling"
+  ],
+  "equations": [
+    {
+      "name": "Local update rule",
+      "latex": "s_i^{t+1} = \\phi\\big(s_{i-r}^{t}, \\dots, s_i^{t}, \\dots, s_{i+r}^{t}\\big)",
+      "description": "Each cell's next state is a fixed function of its own state and those of neighbors within radius r.",
+      "variables": [
+        {
+          "symbol": "s_i^t",
+          "meaning": "state of cell i at step t"
+        },
+        {
+          "symbol": "r",
+          "meaning": "neighborhood radius"
+        },
+        {
+          "symbol": "\\phi",
+          "meaning": "local transition rule"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Statistical mechanics of cellular automata",
+      "authors": [
+        "Stephen Wolfram"
+      ],
+      "year": 1983,
+      "type": "article",
+      "venue": "Reviews of Modern Physics",
+      "peerReviewed": true,
+      "doi": "10.1103/RevModPhys.55.601"
+    },
+    {
+      "title": "Lattice-gas automata for the Navier–Stokes equation",
+      "authors": [
+        "U. Frisch",
+        "B. Hasslacher",
+        "Y. Pomeau"
+      ],
+      "year": 1986,
+      "type": "article",
+      "venue": "Physical Review Letters",
+      "peerReviewed": true,
+      "doi": "10.1103/PhysRevLett.56.1505"
+    },
+    {
+      "title": "Self-organized criticality: An explanation of the 1/f noise",
+      "authors": [
+        "Per Bak",
+        "Chao Tang",
+        "Kurt Wiesenfeld"
+      ],
+      "year": 1987,
+      "type": "article",
+      "venue": "Physical Review Letters",
+      "peerReviewed": true,
+      "doi": "10.1103/PhysRevLett.59.381"
+    },
+    {
+      "title": "Lattice Boltzmann method for fluid flows",
+      "authors": [
+        "Shiyi Chen",
+        "Gary D. Doolen"
+      ],
+      "year": 1998,
+      "type": "review",
+      "venue": "Annual Review of Fluid Mechanics",
+      "peerReviewed": true,
+      "doi": "10.1146/annurev.fluid.30.1.329"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "cellular automaton",
+    "Game of Life",
+    "local rules",
+    "emergence",
+    "lattice Boltzmann",
+    "self-organization"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

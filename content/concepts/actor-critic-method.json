@@ -1,0 +1,87 @@
+{
+  "id": "concept-actor-critic-method",
+  "slug": "actor-critic-method",
+  "name": "Actor–critic method",
+  "aliases": [
+    "Actor-critic"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-reinforcement-learning",
+    "discipline-multi-agent-artificial-intelligence"
+  ],
+  "plainDefinition": "A reinforcement learning setup with two parts: an 'actor' that chooses actions and a 'critic' that judges how good those actions were, so the actor can improve faster.",
+  "scientificDefinition": "Actor–critic methods combine a parameterized policy (actor) π_θ updated by policy gradients with a learned value function (critic) V_w or Q_w that supplies low-variance advantage estimates, e.g. the TD error δ_t = r_t + γV_w(s_{t+1}) − V_w(s_t); examples include A2C/A3C, DDPG, TD3 and soft actor-critic.",
+  "purpose": "They reduce the variance of pure policy-gradient methods while retaining the ability to handle continuous actions.",
+  "howItWorks": "The critic is trained by temporal-difference learning to predict returns. The actor is updated in the direction ∇ log π(a|s) times the critic's advantage estimate, so actions that turned out better than the critic expected become more likely. Off-policy variants such as SAC learn from a replay buffer and add an entropy bonus to encourage exploration.",
+  "whyItMatters": "Most state-of-the-art continuous-control and multi-agent RL algorithms are actor–critic designs.",
+  "example": "Soft actor-critic trains a robotic arm to open doors in simulation: the critic learns which joint configurations lead to success, and the actor uses those estimates to refine its continuous torque commands.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-automotive",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-policy-gradient",
+    "concept-temporal-difference-learning",
+    "concept-proximal-policy-optimization"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-control-theory"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Advantage actor–critic update",
+    "latex": "\\theta \\leftarrow \\theta + \\alpha_\\theta\\,\\delta_t\\,\\nabla_\\theta\\log\\pi_\\theta(a_t\\mid s_t),\\qquad \\delta_t = r_t + \\gamma V_w(s_{t+1}) - V_w(s_t)",
+    "description": "Actor step weighted by the critic's TD error as an advantage estimate.",
+    "variables": [
+      {
+        "symbol": "\\delta_t",
+        "meaning": "TD error used as advantage"
+      },
+      {
+        "symbol": "V_w",
+        "meaning": "critic's value function"
+      },
+      {
+        "symbol": "\\alpha_\\theta",
+        "meaning": "actor learning rate"
+      }
+    ]
+  },
+  "limitations": "Two interacting learners make training sensitive to hyperparameters and prone to instability, and critic bias can mislead the actor.",
+  "references": [
+    {
+      "title": "Actor-critic algorithms",
+      "authors": [
+        "Vijay R. Konda",
+        "John N. Tsitsiklis"
+      ],
+      "year": 2000,
+      "type": "article",
+      "venue": "Advances in Neural Information Processing Systems 12",
+      "peerReviewed": true
+    },
+    {
+      "title": "Reinforcement Learning: An Introduction",
+      "authors": [
+        "Richard S. Sutton",
+        "Andrew G. Barto"
+      ],
+      "year": 2018,
+      "type": "book",
+      "publisher": "MIT Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "A2C",
+    "SAC",
+    "DDPG",
+    "critic",
+    "advantage"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

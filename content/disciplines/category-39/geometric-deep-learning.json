@@ -1,0 +1,301 @@
+{
+  "id": "discipline-geometric-deep-learning",
+  "slug": "geometric-deep-learning",
+  "name": "Geometric deep learning",
+  "acronym": "GDL",
+  "aliases": [
+    "Equivariant deep learning",
+    "Symmetry-aware deep learning"
+  ],
+  "primaryCategoryId": "category-39",
+  "categoryIds": [
+    "category-39"
+  ],
+  "summary": "Geometric deep learning designs neural networks around the symmetries and geometry of their data — grids, sets, graphs, groups and manifolds — so that models respect invariances such as rotation and permutation.",
+  "beginnerExplanation": "If you rotate a photo of a molecule, it is still the same molecule; if you list the atoms in a different order, nothing changes physically. Ordinary neural networks do not know this and must learn it from many examples. Geometric deep learning builds such facts directly into the network's design. The result needs less data, makes physically consistent predictions and works on shapes like 3D meshes, point clouds, molecules and the surface of the Earth. It also explains why familiar networks, such as image CNNs, work so well.",
+  "technicalExplanation": "Geometric deep learning (GDL) unifies neural architectures through the lens of symmetry: given a domain Ω with a symmetry group G acting on signals over Ω, layers should be G-equivariant and pooling G-invariant, combined with scale separation through coarsening. This 'blueprint' recovers CNNs (translations on grids), Deep Sets and transformers (permutations of sets), GNNs (permutations of graph nodes), group-equivariant and steerable CNNs (rotations, reflections), spherical CNNs (SO(3) on the sphere), and gauge-equivariant networks on manifolds and meshes. For 3D physical data, E(3)/SE(3)-equivariant networks — tensor-field networks, NequIP, MACE, EGNN, SE(3)-transformers — represent features as irreducible representations combined by Clebsch–Gordan tensor products, yielding rotation-equivariant vector and tensor outputs such as forces and dipoles. Spectral methods use graph and manifold Laplacian eigenbases; intrinsic mesh methods use geodesic patches. Theoretical work characterizes expressivity (universality of invariant networks, WL tests), the cost–accuracy tradeoff of high-order tensor features, and when approximate or learned symmetry is preferable to exact constraints.",
+  "studies": "Neural network architectures and theory grounded in symmetry groups, invariance, equivariance and non-Euclidean domains such as graphs, meshes, point clouds and manifolds.",
+  "uses": [
+    "Machine-learned interatomic potentials and molecular property prediction",
+    "Protein structure prediction and design",
+    "3D point-cloud and mesh analysis for robotics and graphics",
+    "Climate and astrophysical data on the sphere",
+    "Learning physical simulations on unstructured meshes"
+  ],
+  "problemsSolved": [
+    "Unconstrained networks waste data learning symmetries that physics guarantees",
+    "Non-Euclidean data (graphs, meshes, spheres) do not fit grid-based architectures",
+    "Predictions must transform consistently under rotation and relabeling",
+    "Scientific data are scarce relative to the needs of generic deep models"
+  ],
+  "buildIdeas": [
+    "Compare a plain MLP and an E(3)-equivariant GNN for predicting energies of rotated small molecules",
+    "Implement Deep Sets for classifying point clouds of simple shapes",
+    "Test a CNN's translation equivariance and a group CNN's rotation equivariance numerically",
+    "Train a spherical CNN on global temperature fields"
+  ],
+  "inputs": [
+    "Data on structured domains (molecules, point clouds, meshes, spheres, graphs)",
+    "Specification of the relevant symmetry group",
+    "Geometric features such as coordinates and distances",
+    "Target quantities with known transformation behavior"
+  ],
+  "outputs": [
+    "Equivariant/invariant predictions (energies, forces, labels)",
+    "Symmetry-respecting learned representations",
+    "Generated geometric structures",
+    "Expressivity and generalization analyses"
+  ],
+  "howItWorks": {
+    "inputs": "Data are represented on their natural domain along with how symmetry transformations act on them.",
+    "model": "Layers are constructed (by group convolution, irreducible representations or message passing) to commute with the symmetry group.",
+    "processing": "Networks are trained with standard losses; equivariance holds by construction, so no augmentation over the group is needed.",
+    "outputs": "Predictions transform correctly under symmetry operations and generalize from fewer examples."
+  },
+  "conceptIds": [
+    "concept-equivariant-neural-network",
+    "concept-deep-sets",
+    "concept-convolutional-neural-network",
+    "concept-graph-neural-network",
+    "concept-message-passing-neural-network",
+    "concept-machine-learned-interatomic-potential",
+    "concept-attention-mechanism",
+    "concept-universal-approximation-theorem"
+  ],
+  "mathematicalFoundationIds": [
+    "math-group-theory",
+    "math-differential-geometry",
+    "math-linear-algebra",
+    "math-graph-theory",
+    "math-fourier-analysis",
+    "math-tensor-analysis"
+  ],
+  "algorithms": [
+    "Group-equivariant convolution",
+    "Clebsch–Gordan tensor-product layers",
+    "E(n)-equivariant message passing",
+    "Spherical harmonic transforms",
+    "Spectral graph convolution"
+  ],
+  "models": [
+    "Group-equivariant CNNs",
+    "E(3)-equivariant GNNs (NequIP, MACE, EGNN)",
+    "Deep Sets and set transformers",
+    "Spherical CNNs",
+    "Gauge-equivariant mesh CNNs"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-computational-geometry",
+    "method-scientific-machine-learning",
+    "method-molecular-simulation"
+  ],
+  "industries": [
+    {
+      "id": "industry-materials-science",
+      "explanation": "Equivariant interatomic potentials let researchers run near-quantum-accuracy molecular dynamics of new materials at scale."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Structure-based drug design uses equivariant models to predict binding poses and generate molecules in 3D."
+    },
+    {
+      "id": "industry-automotive",
+      "explanation": "Autonomous-driving perception processes lidar point clouds with permutation-invariant architectures."
+    },
+    {
+      "id": "industry-weather-forecasting",
+      "explanation": "Global forecasting models use spherical or mesh-based geometric networks to respect Earth's geometry."
+    },
+    {
+      "id": "industry-chemicals",
+      "explanation": "Chemists predict reaction energies and molecular properties with rotation-invariant networks trained on quantum data."
+    }
+  ],
+  "applications": [
+    "Equivariant interatomic potentials",
+    "3D molecular generation",
+    "Point-cloud perception",
+    "Global weather on spherical meshes",
+    "Protein structure modeling"
+  ],
+  "toolIds": [
+    "tool-pytorch",
+    "tool-pytorch-geometric",
+    "tool-jax",
+    "tool-dgl",
+    "tool-ase",
+    "tool-rdkit"
+  ],
+  "datasets": [
+    "QM9 and MD17 molecular datasets",
+    "ModelNet40 point clouds",
+    "Open Catalyst Project datasets",
+    "Protein Data Bank"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-graph-machine-learning",
+      "explanation": "Graph learning is the permutation-symmetry instance of the geometric deep learning blueprint."
+    },
+    {
+      "id": "discipline-deep-learning",
+      "explanation": "GDL explains and generalizes mainstream deep architectures through symmetry."
+    },
+    {
+      "id": "discipline-computational-differential-geometry",
+      "explanation": "Differential geometry provides manifolds, connections and gauges for networks on curved domains."
+    },
+    {
+      "id": "discipline-physics-informed-machine-learning",
+      "explanation": "Built-in physical symmetries are a key form of physics-informed inductive bias."
+    },
+    {
+      "id": "discipline-computational-materials-discovery",
+      "explanation": "Equivariant potentials and generative models are central tools in AI-driven materials discovery."
+    }
+  ],
+  "prerequisites": [
+    "Deep learning",
+    "Linear algebra and representation theory basics",
+    "Group theory",
+    "Graph theory"
+  ],
+  "prerequisiteIds": [
+    "math-group-theory",
+    "math-linear-algebra",
+    "discipline-deep-learning"
+  ],
+  "limitations": [
+    "High-order equivariant tensor operations are computationally expensive.",
+    "Exact symmetry constraints can hurt when data only approximately obey the symmetry.",
+    "Implementations require advanced mathematics and specialized libraries, raising the barrier to entry.",
+    "Expressivity limits of invariant models can prevent distinguishing some structures."
+  ],
+  "difficulty": "expert",
+  "careers": [
+    "ML scientist for molecules and materials",
+    "3D vision engineer",
+    "Computational chemist",
+    "AI research scientist"
+  ],
+  "computationalRequirements": "Training equivariant models on molecular datasets typically needs one to several GPUs; large-scale foundation potentials and protein models require GPU clusters.",
+  "learningResources": [
+    {
+      "title": "Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges",
+      "type": "book",
+      "authors": [
+        "Michael M. Bronstein",
+        "Joan Bruna",
+        "Taco Cohen",
+        "Petar Veličković"
+      ]
+    },
+    {
+      "title": "e3nn documentation and tutorials",
+      "type": "documentation",
+      "provider": "e3nn"
+    },
+    {
+      "title": "Graph Representation Learning",
+      "type": "book",
+      "authors": [
+        "William L. Hamilton"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Geometric deep learning: going beyond Euclidean data",
+      "authors": [
+        "Michael M. Bronstein",
+        "Joan Bruna",
+        "Yann LeCun",
+        "Arthur Szlam",
+        "Pierre Vandergheynst"
+      ],
+      "year": 2017,
+      "type": "article",
+      "venue": "IEEE Signal Processing Magazine",
+      "doi": "10.1109/MSP.2017.2693418",
+      "peerReviewed": true
+    },
+    {
+      "title": "Geometric deep learning: grids, groups, graphs, geodesics, and gauges",
+      "authors": [
+        "Michael M. Bronstein",
+        "Joan Bruna",
+        "Taco Cohen",
+        "Petar Veličković"
+      ],
+      "year": 2021,
+      "type": "preprint",
+      "venue": "arXiv"
+    },
+    {
+      "title": "Group equivariant convolutional networks",
+      "authors": [
+        "Taco Cohen",
+        "Max Welling"
+      ],
+      "year": 2016,
+      "type": "article",
+      "venue": "Proceedings of the 33rd International Conference on Machine Learning (ICML)",
+      "peerReviewed": true
+    },
+    {
+      "title": "E(3)-equivariant graph neural networks for data-efficient and accurate interatomic potentials",
+      "authors": [
+        "Simon Batzner",
+        "Albert Musaelian",
+        "Lixin Sun",
+        "Mario Geiger",
+        "Jonathan P. Mailoa",
+        "Mordechai Kornbluth",
+        "Nicola Molinari",
+        "Tess E. Smidt",
+        "Boris Kozinsky"
+      ],
+      "year": 2022,
+      "type": "article",
+      "venue": "Nature Communications",
+      "doi": "10.1038/s41467-022-29939-5",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Equivariance constraint",
+      "latex": "f\\big(\\rho_{\\text{in}}(g)\\,\\mathbf x\\big)=\\rho_{\\text{out}}(g)\\,f(\\mathbf x)\\quad\\forall g\\in G",
+      "description": "A layer commutes with the action of the symmetry group G.",
+      "variables": [
+        {
+          "symbol": "G",
+          "meaning": "symmetry group"
+        },
+        {
+          "symbol": "\\rho_{\\text{in}},\\rho_{\\text{out}}",
+          "meaning": "group representations on input and output feature spaces"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-machine-learning",
+    "engine-scientific-machine-learning",
+    "engine-graph",
+    "engine-mathematical"
+  ],
+  "keywords": [
+    "equivariance",
+    "symmetry",
+    "group theory",
+    "E(3)",
+    "point clouds",
+    "manifolds",
+    "geometric deep learning"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

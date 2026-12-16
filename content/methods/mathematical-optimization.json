@@ -1,0 +1,243 @@
+{
+  "id": "method-mathematical-optimization",
+  "number": 11,
+  "slug": "mathematical-optimization",
+  "name": "Mathematical optimization",
+  "icon": "Target",
+  "definition": "Mathematical optimization formulates decisions as choosing variables that minimize or maximize an objective function subject to constraints, and solves the resulting linear, nonlinear, convex, integer or stochastic programs with algorithms that certify optimality or bound the remaining gap.",
+  "whatItDoes": "Optimization converts design, planning and estimation problems into a precise model—decision variables, objective, constraints—and hands it to specialized solvers: simplex and interior-point methods for linear programs, branch-and-bound and cutting planes for mixed-integer programs, gradient, quasi-Newton and sequential quadratic programming methods for smooth nonlinear programs, and conic solvers for convex problems. Duality theory provides bounds, sensitivity information (shadow prices) and optimality certificates, and the same machinery underlies model fitting, optimal control and machine-learning training.",
+  "whenToUse": [
+    "Decisions involve allocating limited resources, scheduling or routing under explicit constraints",
+    "A design must be the best possible with respect to a measurable objective (weight, cost, energy, error)",
+    "Parameters of a model must be fit to data by minimizing a loss",
+    "You need optimality guarantees or bounds, not just good solutions"
+  ],
+  "whenNotToUse": [
+    "The objective is unknown, contested or not quantifiable; optimizing a proxy can produce harmful solutions",
+    "The problem is a black box with expensive, noisy evaluations and no structure; Bayesian optimization or metaheuristics may be more practical",
+    "Uncertainty dominates and a deterministic optimum would be brittle unless robust or stochastic formulations are used"
+  ],
+  "requiredData": [
+    "Decision variables and their domains",
+    "Objective function",
+    "Constraints (capacities, physics, budgets, logic)",
+    "Problem data such as costs, demands and coefficients",
+    "Gradients or Hessians for nonlinear problems, when available"
+  ],
+  "assumptions": [
+    "The model captures the real objective and constraints accurately enough that its optimum is meaningful",
+    "For gradient-based local methods, functions are smooth and a local optimum is acceptable unless the problem is convex",
+    "Input data are reliable or uncertainty is handled explicitly"
+  ],
+  "mathematicalFoundationIds": [
+    "math-optimization-theory",
+    "math-convex-analysis",
+    "math-linear-algebra",
+    "math-multivariable-calculus",
+    "math-combinatorics",
+    "math-calculus-of-variations"
+  ],
+  "costConsiderations": "Linear and convex programs are solved in polynomial time by interior-point methods and scale to millions of variables with sparsity. Mixed-integer programs are NP-hard; commercial and open solvers use presolve, cutting planes, heuristics and branch-and-bound, and runtime can vary by orders of magnitude between formulations. Large nonlinear programs are dominated by sparse KKT system factorizations; automatic differentiation reduces derivative cost.",
+  "outputs": [
+    "Optimal decision variables",
+    "Objective value and optimality gap",
+    "Dual variables and shadow prices",
+    "Sensitivity and Pareto trade-off information",
+    "Infeasibility certificates"
+  ],
+  "applications": [
+    "Airline crew scheduling and fleet assignment with integer programming",
+    "Vehicle routing and last-mile delivery planning",
+    "Unit commitment and economic dispatch of electric power plants",
+    "Portfolio optimization with risk constraints",
+    "Structural topology optimization of lightweight components",
+    "Training machine-learning models by minimizing loss functions"
+  ],
+  "industryIds": [
+    "industry-airlines",
+    "industry-logistics",
+    "industry-electricity",
+    "industry-investment-management",
+    "industry-industrial-manufacturing",
+    "industry-supply-chains",
+    "industry-oil-and-gas",
+    "industry-artificial-intelligence"
+  ],
+  "toolIds": [
+    "tool-or-tools",
+    "tool-pyomo",
+    "tool-cvxpy",
+    "tool-pulp",
+    "tool-gurobi",
+    "tool-cplex",
+    "tool-highs",
+    "tool-ipopt",
+    "tool-casadi",
+    "tool-jump",
+    "tool-scipy"
+  ],
+  "educationalExamples": [
+    "Formulate the diet problem as a linear program and solve it with PuLP; interpret the shadow prices",
+    "Solve a small traveling salesman instance with OR-Tools and compare with a nearest-neighbor heuristic",
+    "Fit a logistic regression by gradient descent and by Newton's method and compare iteration counts"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-simplex-method",
+      "name": "Simplex method",
+      "description": "Moves between adjacent vertices of the feasible polytope, improving the objective at each pivot; exponential in the worst case but fast in practice and ideal for warm starts.",
+      "useCase": "Linear programs, especially re-solves inside branch-and-bound"
+    },
+    {
+      "id": "algorithm-interior-point-methods",
+      "name": "Interior-point methods",
+      "description": "Follow a central path inside the feasible region by applying Newton's method to barrier-augmented KKT conditions; polynomial complexity for LP and conic programs.",
+      "useCase": "Large sparse linear, quadratic and conic programs",
+      "complexity": "O(sqrt(n) log(1/eps)) Newton iterations"
+    },
+    {
+      "id": "algorithm-branch-and-bound",
+      "name": "Branch-and-bound and branch-and-cut",
+      "description": "Recursively splits integer variable domains, solving LP relaxations for bounds, pruning dominated subtrees and adding cutting planes to tighten relaxations.",
+      "useCase": "Mixed-integer programs for scheduling, routing and network design",
+      "complexity": "Worst-case exponential"
+    },
+    {
+      "id": "algorithm-gradient-descent",
+      "name": "Gradient descent and stochastic gradient descent",
+      "description": "Iteratively steps opposite the gradient; stochastic variants use mini-batch gradients and adaptive step sizes (Adam) for very large data sets.",
+      "useCase": "Training machine-learning models and large smooth problems",
+      "complexity": "O(n) per iteration"
+    },
+    {
+      "id": "algorithm-quasi-newton-bfgs",
+      "name": "Quasi-Newton methods (BFGS, L-BFGS)",
+      "description": "Build curvature approximations from gradient differences, achieving superlinear convergence without Hessians; L-BFGS stores only a few vector pairs.",
+      "useCase": "Smooth unconstrained or bound-constrained problems with many variables"
+    },
+    {
+      "id": "algorithm-sequential-quadratic-programming",
+      "name": "Sequential quadratic programming",
+      "description": "Solves a sequence of quadratic subproblems that model the Lagrangian with linearized constraints.",
+      "useCase": "Nonlinear constrained engineering design and trajectory optimization"
+    },
+    {
+      "id": "algorithm-lagrangian-relaxation-decomposition",
+      "name": "Lagrangian relaxation and decomposition",
+      "description": "Dualizes complicating constraints or splits problems into master and subproblems (Benders, Dantzig–Wolfe, column generation) to exploit structure.",
+      "useCase": "Large-scale planning such as crew pairing and stochastic capacity expansion"
+    },
+    {
+      "id": "algorithm-stochastic-programming",
+      "name": "Stochastic and robust optimization",
+      "description": "Optimizes expected performance over uncertainty scenarios (two-stage stochastic programs) or worst-case performance over uncertainty sets (robust optimization).",
+      "useCase": "Energy planning, supply chain design under demand uncertainty"
+    },
+    {
+      "id": "algorithm-bayesian-optimization",
+      "name": "Bayesian optimization",
+      "description": "Fits a Gaussian-process or tree-based surrogate to expensive evaluations and selects new points by maximizing an acquisition function such as expected improvement.",
+      "useCase": "Hyperparameter tuning and expensive experiment or simulation design"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-linear-algebra",
+    "method-evolutionary-computation",
+    "method-swarm-intelligence",
+    "method-constraint-programming",
+    "method-control-theory",
+    "method-machine-learning"
+  ],
+  "equations": [
+    {
+      "name": "General nonlinear program",
+      "latex": "\\min_{x \\in \\mathbb{R}^n} f(x) \\quad \\text{s.t.} \\quad g_i(x) \\le 0,\\; h_j(x) = 0",
+      "description": "Find decision variables minimizing the objective while satisfying inequality and equality constraints.",
+      "variables": [
+        {
+          "symbol": "x",
+          "meaning": "decision variables"
+        },
+        {
+          "symbol": "f",
+          "meaning": "objective"
+        },
+        {
+          "symbol": "g_i",
+          "meaning": "inequality constraints"
+        },
+        {
+          "symbol": "h_j",
+          "meaning": "equality constraints"
+        }
+      ]
+    },
+    {
+      "name": "KKT stationarity condition",
+      "latex": "\\nabla f(x^*) + \\sum_i \\mu_i \\nabla g_i(x^*) + \\sum_j \\lambda_j \\nabla h_j(x^*) = 0, \\quad \\mu_i \\ge 0,\\; \\mu_i g_i(x^*) = 0",
+      "description": "At a regular local optimum the objective gradient is balanced by constraint gradients weighted by Lagrange multipliers, with complementary slackness for inequalities.",
+      "variables": [
+        {
+          "symbol": "\\mu_i, \\lambda_j",
+          "meaning": "Lagrange multipliers"
+        },
+        {
+          "symbol": "x^*",
+          "meaning": "optimal point"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Numerical Optimization",
+      "authors": [
+        "Jorge Nocedal",
+        "Stephen J. Wright"
+      ],
+      "year": 2006,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Convex Optimization",
+      "authors": [
+        "Stephen Boyd",
+        "Lieven Vandenberghe"
+      ],
+      "year": 2004,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "Integer Programming",
+      "authors": [
+        "Laurence A. Wolsey"
+      ],
+      "year": 1998,
+      "type": "book",
+      "publisher": "Wiley"
+    },
+    {
+      "title": "Linear Programming and Extensions",
+      "authors": [
+        "George B. Dantzig"
+      ],
+      "year": 1963,
+      "type": "book",
+      "publisher": "Princeton University Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "linear programming",
+    "integer programming",
+    "convex optimization",
+    "nonlinear programming",
+    "duality",
+    "operations research"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

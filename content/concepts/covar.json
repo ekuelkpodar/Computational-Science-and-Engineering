@@ -1,0 +1,75 @@
+{
+  "id": "concept-covar",
+  "slug": "covar",
+  "name": "CoVaR",
+  "aliases": [
+    "Conditional value at risk (systemic)",
+    "ΔCoVaR"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-systemic-risk",
+    "discipline-computational-financial-stability"
+  ],
+  "plainDefinition": "A measure of how much the whole financial system's risk rises when one particular bank is in trouble, used to spot institutions whose distress could hurt everyone else.",
+  "scientificDefinition": "CoVaR, introduced by Adrian and Brunnermeier, is the value at risk of the financial system conditional on an institution being at a specified distress quantile; ΔCoVaR is the difference between system VaR when the institution is in distress and when it is at its median state, estimated by quantile regression on market-valued returns and state variables.",
+  "purpose": "It quantifies an institution's contribution to systemic risk for macroprudential supervision.",
+  "howItWorks": "Weekly returns of the system and each institution are computed from market data. Quantile regressions of system returns on institution returns and lagged state variables (volatility, spreads, yield-curve slope) at the q-th quantile are estimated. Plugging in the institution's q-quantile and median returns gives CoVaR in distress and normal states; their difference is ΔCoVaR, often forecast from balance-sheet characteristics.",
+  "whyItMatters": "Individual VaR captures an institution's own risk but not its spillover to others; CoVaR targets the externality regulators care about.",
+  "example": "Studies found that institutions with high leverage, maturity mismatch and size tended to have larger ΔCoVaR before the 2008 crisis.",
+  "industryIds": [
+    "industry-banking",
+    "industry-financial-services",
+    "industry-government"
+  ],
+  "relatedConceptIds": [
+    "concept-value-at-risk",
+    "concept-srisk",
+    "concept-financial-contagion",
+    "concept-debtrank"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-time-series-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Definition of CoVaR and ΔCoVaR",
+    "latex": "\\Pr\\left(X^{sys} \\le \\mathrm{CoVaR}_q^{sys|i} \\,\\middle|\\, X^i = \\mathrm{VaR}_q^i\\right) = q, \\qquad \\Delta\\mathrm{CoVaR}_q^i = \\mathrm{CoVaR}_q^{sys|X^i=\\mathrm{VaR}_q^i} - \\mathrm{CoVaR}_q^{sys|X^i=\\mathrm{median}}",
+    "description": "System VaR conditional on institution i being at its VaR, and the change relative to its median state.",
+    "variables": [
+      {
+        "symbol": "X^{sys}, X^i",
+        "meaning": "returns of the system and of institution i"
+      },
+      {
+        "symbol": "q",
+        "meaning": "tail quantile (e.g. 1% or 5%)"
+      }
+    ]
+  },
+  "limitations": "It relies on market prices that may be unavailable or distorted, captures co-movement rather than causation, and estimates are sensitive to the quantile and state variables chosen.",
+  "references": [
+    {
+      "title": "CoVaR",
+      "authors": [
+        "Tobias Adrian",
+        "Markus K. Brunnermeier"
+      ],
+      "year": 2016,
+      "type": "article",
+      "venue": "American Economic Review",
+      "doi": "10.1257/aer.20120555",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "systemic risk",
+    "quantile regression",
+    "macroprudential",
+    "spillover"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

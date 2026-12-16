@@ -1,0 +1,159 @@
+{
+  "id": "industry-biotechnology",
+  "number": 7,
+  "slug": "biotechnology",
+  "name": "Biotechnology",
+  "icon": "Dna",
+  "overview": "Biotechnology engineers living systems and biomolecules to make therapeutics, enzymes, materials, diagnostics and agricultural traits. The field runs on computation: sequencing produces terabytes of reads that must be assembled and interpreted, protein structure prediction and design propose molecules before any wet-lab work, metabolic models predict which gene edits increase product yield, and bioprocess models scale fermentation from a shake flask to a production bioreactor. Design–build–test–learn cycles are increasingly closed by machine learning models trained on each round of experiments.",
+  "problems": [
+    "Interpreting genome, transcriptome and proteome data to identify targets and mechanisms",
+    "Designing proteins and enzymes with desired activity, stability and specificity",
+    "Choosing gene knockouts and overexpressions that raise product yield in microbial strains",
+    "Scaling fermentation while controlling oxygen transfer, mixing and shear",
+    "Designing guide RNAs with high on-target and low off-target activity",
+    "Making sense of noisy, small-sample, high-dimensional omics experiments"
+  ],
+  "datasets": [
+    "Next-generation sequencing reads (genomes, RNA-seq, single-cell)",
+    "Protein structure databases and multiple sequence alignments",
+    "Genome-scale metabolic reconstructions and flux measurements",
+    "High-throughput screening and directed-evolution assay results",
+    "Bioreactor process histories (pH, dissolved oxygen, feed rates, titer)",
+    "Mass-spectrometry proteomics and metabolomics spectra"
+  ],
+  "models": [
+    "Sequence alignment and variant-calling pipelines",
+    "Deep learning protein structure and function predictors",
+    "Flux balance analysis of genome-scale metabolic networks",
+    "Ordinary differential equation models of gene regulatory and signaling networks",
+    "Unstructured and structured kinetic models of fermentation",
+    "Gaussian-process and sequence-to-function models for protein engineering"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-mathematical-optimization",
+    "method-differential-equations",
+    "method-statistical-inference",
+    "method-network-modeling",
+    "method-molecular-simulation",
+    "method-stochastic-modeling"
+  ],
+  "toolIds": [
+    "tool-biopython",
+    "tool-bioconductor",
+    "tool-alphafold",
+    "tool-rosetta",
+    "tool-scanpy",
+    "tool-nextflow",
+    "tool-copasi",
+    "tool-gromacs"
+  ],
+  "implementationIdeas": [
+    "Build a reproducible RNA-seq pipeline in Nextflow from read QC to differential expression",
+    "Use flux balance analysis on a published E. coli model to rank single-gene knockouts for a target metabolite",
+    "Fit a Monod-type fermentation model to batch data and use it to design a fed-batch feed profile",
+    "Train a sequence-to-activity regressor on a mutational scanning dataset and propose new variants"
+  ],
+  "researchOpportunities": [
+    "Active-learning loops that choose the next round of protein variants to assay under tight budgets",
+    "Integrating multi-omics layers into mechanistic models rather than correlative signatures",
+    "Predicting off-target genome-editing effects across diverse genetic backgrounds",
+    "Hybrid mechanistic–machine-learning soft sensors for bioprocess monitoring and control"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Biologic drugs originate in biotechnology, and target discovery, protein engineering and bioprocess methods feed directly into pharmaceutical development."
+    },
+    {
+      "id": "industry-agriculture",
+      "explanation": "Seed trait development and microbial soil products use the same genomics, gene editing and prediction pipelines as industrial biotechnology."
+    },
+    {
+      "id": "industry-healthcare",
+      "explanation": "Diagnostics and cell and gene therapies connect biotechnology pipelines to clinical decision making and patient data."
+    },
+    {
+      "id": "industry-chemicals",
+      "explanation": "Fermentation-derived chemicals and enzymes compete with and complement petrochemical routes, sharing process modeling and techno-economic analysis."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-biotechnology-variant-interpretation",
+      "title": "Genomic variant discovery and interpretation",
+      "disciplineId": "discipline-computational-genomics",
+      "explanation": "Raw sequencing reads are noisy and enormous; computational genomics turns them into reliable variant calls and functional annotations that drive target discovery and diagnostics.",
+      "description": "Aligns reads to a reference genome, calls and filters variants, annotates their predicted consequences and prioritizes candidates against population frequency databases.",
+      "method": "Read alignment, probabilistic variant calling and annotation-based prioritization",
+      "methodIds": ["method-statistical-inference", "method-machine-learning"],
+      "inputs": ["FASTQ sequencing reads", "Reference genome and annotation", "Population allele frequencies"],
+      "outputs": ["Variant call files", "Annotated candidate variants", "Quality control reports"],
+      "toolIds": ["tool-gatk", "tool-samtools", "tool-nextflow", "tool-biopython"]
+    },
+    {
+      "id": "application-biotechnology-protein-design",
+      "title": "Computational protein and enzyme design",
+      "disciplineId": "discipline-computational-structural-biology",
+      "explanation": "Function depends on three-dimensional structure and dynamics, so structural modeling is needed to propose mutations that stabilize a fold or reshape an active site before synthesis.",
+      "description": "Predicts structures of candidate sequences, redesigns binding or catalytic sites with physics-based energy functions, and ranks designs by predicted stability and affinity.",
+      "method": "Structure prediction with deep networks plus physics-based design and folding energy scoring",
+      "methodIds": ["method-molecular-simulation", "method-mathematical-optimization", "method-machine-learning"],
+      "inputs": ["Target sequence or scaffold structure", "Multiple sequence alignments", "Desired binding or catalytic geometry"],
+      "outputs": ["Designed sequences", "Predicted structures and confidence scores", "Ranked experimental candidates"],
+      "toolIds": ["tool-alphafold", "tool-rosetta", "tool-pymol", "tool-gromacs"]
+    },
+    {
+      "id": "application-biotechnology-strain-engineering",
+      "title": "Metabolic engineering of production strains",
+      "disciplineId": "discipline-computational-systems-biology",
+      "explanation": "Cell metabolism is a network with thousands of coupled reactions, so predicting which edits raise product flux requires a whole-network model rather than pathway intuition.",
+      "description": "Uses a genome-scale stoichiometric model to compute flux distributions under growth and production objectives and to search for gene deletions and overexpressions that couple product formation to growth.",
+      "method": "Flux balance analysis with bilevel strain-design optimization",
+      "methodIds": ["method-mathematical-optimization", "method-network-modeling"],
+      "inputs": ["Genome-scale metabolic reconstruction", "Medium composition and uptake rates", "Target product reaction", "Measured growth and secretion rates"],
+      "outputs": ["Predicted flux distributions", "Ranked gene knockout and overexpression targets", "Theoretical yield limits"],
+      "toolIds": ["tool-pyomo", "tool-copasi", "tool-python"]
+    },
+    {
+      "id": "application-biotechnology-bioprocess-scaleup",
+      "title": "Bioreactor modeling and fed-batch scale-up",
+      "disciplineId": "discipline-computational-biochemical-engineering",
+      "explanation": "Cells behave differently in a 10,000 liter tank than in a flask because mixing, oxygen transfer and shear change; biochemical engineering models link kinetics to reactor physics.",
+      "description": "Couples cell-growth and product-formation kinetics with oxygen mass transfer and mixing models to design feed profiles and aeration strategies that maintain titer at production scale.",
+      "method": "Kinetic ODE modeling coupled to mass-transfer correlations and CFD mixing analysis",
+      "methodIds": ["method-differential-equations", "method-multiphysics-modeling", "method-mathematical-optimization"],
+      "inputs": ["Batch and fed-batch process data", "Reactor geometry and impeller configuration", "Gas flow and agitation settings", "Kinetic parameters"],
+      "outputs": ["Optimized feed and aeration profiles", "Predicted titer and oxygen limitation zones", "Scale-up criteria"],
+      "toolIds": ["tool-copasi", "tool-openfoam", "tool-scipy"]
+    },
+    {
+      "id": "application-biotechnology-single-cell-analysis",
+      "title": "Single-cell transcriptomic analysis",
+      "disciplineId": "discipline-computational-cellular-biology",
+      "explanation": "Single-cell data reveal cell types and states that bulk measurements average away, but the counts are sparse and noisy, so specialized statistical and dimensionality-reduction methods are required.",
+      "description": "Normalizes and integrates single-cell count matrices, clusters cells into types, identifies marker genes and infers differentiation trajectories across conditions.",
+      "method": "Normalization, graph-based clustering, dimensionality reduction and trajectory inference",
+      "methodIds": ["method-statistical-inference", "method-machine-learning", "method-topological-data-analysis"],
+      "inputs": ["Single-cell count matrices", "Sample and batch metadata", "Reference cell-type markers"],
+      "outputs": ["Cell-type annotations", "Differentially expressed genes", "Inferred trajectories"],
+      "toolIds": ["tool-scanpy", "tool-seurat", "tool-bioconductor"]
+    },
+    {
+      "id": "application-biotechnology-guide-rna-design",
+      "title": "CRISPR guide RNA design and off-target prediction",
+      "disciplineId": "discipline-computational-synthetic-biology",
+      "explanation": "Editing efficiency and specificity depend on sequence context in ways learned from large screens, making computational guide design essential before expensive editing experiments.",
+      "description": "Enumerates candidate guides for a target locus, scores predicted cutting efficiency and searches the genome for mismatched sites to estimate off-target risk.",
+      "method": "Sequence-based machine-learning efficiency scoring with genome-wide mismatch search",
+      "methodIds": ["method-machine-learning", "method-knowledge-representation"],
+      "inputs": ["Target gene sequence", "Reference genome", "Nuclease PAM requirements", "Screening data for model training"],
+      "outputs": ["Ranked guide RNA sequences", "Predicted on-target efficiency", "Off-target site lists"],
+      "toolIds": ["tool-biopython", "tool-blast", "tool-scikit-learn"]
+    }
+  ],
+  "keywords": ["bioinformatics", "protein design", "metabolic engineering", "bioprocess", "single-cell", "gene editing"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

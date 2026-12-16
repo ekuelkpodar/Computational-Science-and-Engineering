@@ -1,0 +1,96 @@
+{
+  "id": "concept-modularity",
+  "slug": "modularity",
+  "name": "Modularity",
+  "aliases": [
+    "Newman–Girvan modularity",
+    "Q"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-network-science"
+  ],
+  "plainDefinition": "Modularity is a score that tells you how much more connected the groups in a network are internally than you would expect by chance.",
+  "scientificDefinition": "For a partition of an undirected network into groups, modularity Q = (1/2m) Σ_ij [A_ij − k_i k_j/(2m)] δ(c_i, c_j), where m is the number of edges and k_i k_j/2m is the expected number of edges between i and j in a degree-preserving random (configuration) null model. Q ranges up to 1; values above roughly 0.3 typically indicate clear structure, though significance must be tested.",
+  "purpose": "It provides an objective function for community detection and a way to compare partitions.",
+  "howItWorks": "For each pair of nodes in the same group, compare the actual adjacency with the null-model expectation and sum the differences. Exact maximization is NP-hard, so heuristics (Louvain, Leiden, simulated annealing, spectral methods) are used. A resolution parameter γ multiplying the null-model term lets analysts scan from large to small communities; multilayer generalizations couple partitions across layers or time slices.",
+  "whyItMatters": "It made community detection practical at scale and remains the most widely used quality function for partitions in social, biological and infrastructure networks.",
+  "example": "In a network of email exchanges inside a company, a partition matching departments might give Q ≈ 0.5, while a random partition gives Q near 0, confirming that departments structure communication.",
+  "industryIds": [
+    "industry-social-media",
+    "industry-biotechnology",
+    "industry-telecommunications"
+  ],
+  "relatedConceptIds": [
+    "concept-community-detection",
+    "concept-louvain-method",
+    "concept-configuration-model",
+    "concept-stochastic-block-model"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Newman–Girvan modularity",
+    "latex": "Q = \\frac{1}{2m}\\sum_{i,j}\\left[A_{ij} - \\gamma\\frac{k_i k_j}{2m}\\right]\\delta(c_i, c_j)",
+    "description": "Fraction of edges inside communities minus the fraction expected under a degree-preserving null model.",
+    "variables": [
+      {
+        "symbol": "A_{ij}",
+        "meaning": "adjacency matrix"
+      },
+      {
+        "symbol": "k_i",
+        "meaning": "degree of node i"
+      },
+      {
+        "symbol": "m",
+        "meaning": "number of edges"
+      },
+      {
+        "symbol": "c_i",
+        "meaning": "community of node i"
+      },
+      {
+        "symbol": "\\gamma",
+        "meaning": "resolution parameter (1 in the original definition)"
+      }
+    ]
+  },
+  "limitations": "Modularity suffers from a resolution limit — it cannot resolve communities smaller than about √(2m) edges — and has a rugged landscape with many degenerate near-optima. High modularity can arise in random graphs, so it is not a significance test.",
+  "references": [
+    {
+      "title": "Finding and evaluating community structure in networks",
+      "authors": [
+        "M. E. J. Newman",
+        "M. Girvan"
+      ],
+      "year": 2004,
+      "type": "article",
+      "venue": "Physical Review E",
+      "doi": "10.1103/PhysRevE.69.026113",
+      "peerReviewed": true
+    },
+    {
+      "title": "Community detection in graphs",
+      "authors": [
+        "Santo Fortunato"
+      ],
+      "year": 2010,
+      "type": "review",
+      "venue": "Physics Reports",
+      "doi": "10.1016/j.physrep.2009.11.002",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "community quality",
+    "null model",
+    "resolution limit"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

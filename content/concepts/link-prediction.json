@@ -1,0 +1,78 @@
+{
+  "id": "concept-link-prediction",
+  "slug": "link-prediction",
+  "name": "Link prediction",
+  "aliases": [
+    "Edge prediction"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-graph-machine-learning",
+    "discipline-neuro-symbolic-artificial-intelligence"
+  ],
+  "plainDefinition": "Guessing which connections are missing from a network or will appear in the future, such as which two people are likely to become friends or which drug might affect which protein.",
+  "scientificDefinition": "Link prediction estimates a score s(u, v) for unobserved node pairs indicating the likelihood of an edge, using heuristics (common neighbors, Adamic–Adar, Katz index), latent-factor and embedding models, or GNN encoders with edge decoders; evaluation uses held-out edges with ranking metrics such as AUC, MRR and Hits@k.",
+  "purpose": "It powers recommendation, knowledge-graph completion, drug repurposing and the discovery of unmeasured interactions in biological networks.",
+  "howItWorks": "Some existing edges are hidden as positives and random non-edges sampled as negatives. A model computes embeddings for nodes and a score for each pair, e.g. a dot product, and is trained to rank true edges above negatives. At inference, high-scoring absent pairs become predictions. Temporal link prediction respects time ordering to avoid leakage.",
+  "whyItMatters": "Measuring every possible interaction experimentally is infeasible, so ranked predictions focus expensive validation efforts.",
+  "example": "In a drug–target interaction graph, a GNN link predictor ranks an approved anti-inflammatory drug highly for a kinase target, suggesting a repurposing hypothesis to test in vitro.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-social-media",
+    "industry-digital-commerce"
+  ],
+  "relatedConceptIds": [
+    "concept-node-embedding",
+    "concept-graph-neural-network",
+    "concept-knowledge-graph-embedding"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-network-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Adamic–Adar index",
+    "latex": "s_{\\mathrm{AA}}(u,v) = \\sum_{w\\in\\mathcal N(u)\\cap\\mathcal N(v)} \\frac{1}{\\log|\\mathcal N(w)|}",
+    "description": "Common neighbors weighted inversely by the log of their degree.",
+    "variables": [
+      {
+        "symbol": "\\mathcal N(u)",
+        "meaning": "neighbors of node u"
+      }
+    ]
+  },
+  "limitations": "Negative sampling and evaluation protocols strongly affect reported accuracy, missing edges are not the same as negative edges, and predictions reflect biases in which interactions were studied.",
+  "references": [
+    {
+      "title": "The link-prediction problem for social networks",
+      "authors": [
+        "David Liben-Nowell",
+        "Jon Kleinberg"
+      ],
+      "year": 2007,
+      "type": "article",
+      "venue": "Journal of the American Society for Information Science and Technology",
+      "doi": "10.1002/asi.20591",
+      "peerReviewed": true
+    },
+    {
+      "title": "Graph Representation Learning",
+      "authors": [
+        "William L. Hamilton"
+      ],
+      "year": 2020,
+      "type": "book",
+      "publisher": "Morgan & Claypool"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "edge prediction",
+    "knowledge graph completion",
+    "recommendation",
+    "Adamic-Adar"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

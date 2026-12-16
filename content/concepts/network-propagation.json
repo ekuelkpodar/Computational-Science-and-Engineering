@@ -1,0 +1,80 @@
+{
+  "id": "concept-network-propagation",
+  "slug": "network-propagation",
+  "name": "Network propagation",
+  "aliases": [
+    "Random walk with restart",
+    "Network diffusion"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-interactomics",
+    "discipline-computational-multi-omics-integration"
+  ],
+  "plainDefinition": "Spreading a signal, such as 'known disease gene', from a few starting points through a network to see which other nodes are close to them.",
+  "scientificDefinition": "Network propagation diffuses initial node scores over a graph via random walk with restart, personalized PageRank or heat-kernel diffusion, producing smoothed scores that reflect both a node's own evidence and its network proximity to other high-scoring nodes.",
+  "purpose": "It amplifies weak genetic or omics signals by exploiting the tendency of functionally related genes to be connected.",
+  "howItWorks": "Initial scores (e.g. GWAS gene p-values or mutation frequencies) form a vector p₀; the walk repeatedly moves along normalized edges and restarts at p₀ with probability r until convergence, or a closed-form diffusion kernel is applied. Scores are compared with degree-preserving randomized networks to correct for hub bias.",
+  "whyItMatters": "Propagation helps prioritize candidate disease genes and identify mutated subnetworks in cancer when individual genes lack significance.",
+  "example": "Seeding the network with ten known epilepsy genes and propagating ranks an ion-channel gene with no prior association in the top 1%, later supported by patient variants.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-healthcare"
+  ],
+  "relatedConceptIds": [
+    "concept-protein-protein-interaction-network",
+    "concept-guilt-by-association",
+    "concept-pagerank",
+    "concept-disease-module"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Random walk with restart",
+    "latex": "\\mathbf{p}_{t+1}=(1-r)\\mathbf{W}\\mathbf{p}_t+r\\,\\mathbf{p}_0,\\qquad \\mathbf{p}_\\infty=r\\big(\\mathbf{I}-(1-r)\\mathbf{W}\\big)^{-1}\\mathbf{p}_0",
+    "description": "Iterative and closed-form propagation of seed scores over a column-normalized adjacency matrix.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{W}",
+        "meaning": "normalized adjacency matrix"
+      },
+      {
+        "symbol": "r",
+        "meaning": "restart probability"
+      },
+      {
+        "symbol": "\\mathbf{p}_0",
+        "meaning": "seed score vector"
+      }
+    ]
+  },
+  "limitations": "High-degree hubs accumulate scores regardless of biology unless corrected, results depend on network quality and the restart parameter, and circularity arises when seeds informed network construction.",
+  "references": [
+    {
+      "title": "Network propagation: a universal amplifier of genetic associations",
+      "authors": [
+        "Lenore Cowen",
+        "Trey Ideker",
+        "Benjamin J. Raphael",
+        "Roded Sharan"
+      ],
+      "year": 2017,
+      "type": "review",
+      "venue": "Nature Reviews Genetics",
+      "doi": "10.1038/nrg.2017.38",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "random walk with restart",
+    "heat diffusion",
+    "gene prioritization",
+    "PageRank"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

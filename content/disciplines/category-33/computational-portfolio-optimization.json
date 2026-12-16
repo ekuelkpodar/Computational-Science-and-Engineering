@@ -1,0 +1,293 @@
+{
+  "id": "discipline-computational-portfolio-optimization",
+  "slug": "computational-portfolio-optimization",
+  "name": "Computational portfolio optimization",
+  "aliases": [],
+  "primaryCategoryId": "category-33",
+  "categoryIds": [
+    "category-33"
+  ],
+  "summary": "Computational portfolio optimization uses convex, robust and mixed-integer optimization with statistical estimation to decide how to allocate capital across assets under risk, cost and regulatory constraints.",
+  "beginnerExplanation": "If you have money to invest in many different assets, how much should go into each? Putting everything in the asset with the highest expected return is risky; spreading money widely lowers risk but may lower return. Portfolio optimization uses mathematics and computers to find the best balance, taking into account how assets move together, trading costs and rules such as 'no more than 5% in one company'. Because future returns can only be estimated, a large part of the field is about making choices that stay sensible even when estimates are wrong.",
+  "technicalExplanation": "The canonical problem is Markowitz mean–variance optimization, a convex quadratic program over weights with linear constraints. Practical formulations add transaction costs (linear, piecewise-linear or power-law market-impact terms), turnover and tracking-error limits, sector and factor exposure bounds, and cardinality or minimum-lot constraints that make the problem mixed-integer (solved by branch-and-bound in MIQP solvers). Alternative risk measures — expected shortfall via the Rockafellar–Uryasev linear program, drawdown, downside deviation — are optimized on scenarios. Because outputs are hypersensitive to estimated means and covariances, estimation and optimization are coupled: covariance shrinkage (Ledoit–Wolf), factor-model covariances, random-matrix denoising, Bayesian blending (Black–Litterman), resampled efficiency and robust optimization over ellipsoidal uncertainty sets (second-order cone programs) stabilize solutions. Risk-parity and hierarchical risk parity avoid return forecasts. Multi-period problems with stochastic returns and costs are posed as stochastic control or model-predictive control and solved by dynamic programming approximations or sequential convex programs. Performance is judged out of sample, net of costs.",
+  "studies": "Optimal allocation of wealth across assets given uncertain returns, estimation error, risk measures, transaction costs and institutional constraints, in single- and multi-period settings.",
+  "uses": [
+    "Strategic and tactical asset allocation for pension funds and endowments",
+    "Constructing factor-tilted and index-tracking equity portfolios",
+    "Rebalancing with transaction-cost-aware optimization",
+    "Liability-driven investment for insurers and pension plans",
+    "Building robo-adviser model portfolios"
+  ],
+  "problemsSolved": [
+    "Unstable, concentrated portfolios caused by noisy return and covariance estimates",
+    "Balancing expected return against tail risk rather than variance alone",
+    "Honoring complex constraints like position limits and minimum lot sizes",
+    "Avoiding excessive turnover that destroys returns through trading costs"
+  ],
+  "buildIdeas": [
+    "Compare out-of-sample performance of sample-covariance, Ledoit–Wolf and factor-model minimum-variance portfolios",
+    "Implement a CVaR-minimizing portfolio as a linear program with CVXPY on historical scenarios",
+    "Build a Black–Litterman allocator with user-specified views and visualize weight changes",
+    "Solve a cardinality-constrained index-tracking problem as a mixed-integer program"
+  ],
+  "inputs": [
+    "Expected-return estimates or views",
+    "Covariance or factor risk model",
+    "Current holdings and transaction-cost model",
+    "Constraints and benchmark",
+    "Return scenarios for tail-risk objectives"
+  ],
+  "outputs": [
+    "Optimal portfolio weights",
+    "Efficient frontiers",
+    "Trade lists",
+    "Ex-ante risk and attribution reports",
+    "Backtested performance net of costs"
+  ],
+  "howItWorks": {
+    "inputs": "Return forecasts, risk models, holdings and constraints describe the investment problem.",
+    "model": "A risk–return objective (variance, CVaR, tracking error) with constraints is formulated as a convex or mixed-integer program.",
+    "processing": "Solvers compute optimal weights; robust or Bayesian estimators and regularization stabilize the solution.",
+    "outputs": "Trades are generated and portfolios are evaluated out of sample with realistic costs."
+  },
+  "conceptIds": [
+    "concept-mean-variance-optimization",
+    "concept-efficient-frontier",
+    "concept-sharpe-ratio",
+    "concept-covariance-shrinkage",
+    "concept-black-litterman-model",
+    "concept-risk-parity",
+    "concept-expected-shortfall",
+    "concept-correlation-matrix",
+    "concept-factor-model"
+  ],
+  "mathematicalFoundationIds": [
+    "math-convex-analysis",
+    "math-optimization-theory",
+    "math-linear-algebra",
+    "math-statistics",
+    "math-probability-theory"
+  ],
+  "algorithms": [
+    "Interior-point quadratic and second-order cone programming",
+    "Critical-line algorithm",
+    "Branch-and-bound for mixed-integer QP",
+    "Rockafellar–Uryasev CVaR linear program",
+    "Ledoit–Wolf shrinkage estimation",
+    "Hierarchical risk parity clustering"
+  ],
+  "models": [
+    "Markowitz mean–variance model",
+    "Black–Litterman model",
+    "Multifactor risk models",
+    "Robust portfolio optimization with ellipsoidal uncertainty sets",
+    "Merton continuous-time portfolio model"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-statistical-inference",
+    "method-monte-carlo-simulation",
+    "method-uncertainty-quantification"
+  ],
+  "industries": [
+    {
+      "id": "industry-investment-management",
+      "explanation": "Asset managers construct and rebalance client portfolios with optimizers that balance alpha, risk and costs."
+    },
+    {
+      "id": "industry-insurance",
+      "explanation": "Insurers optimize asset allocations against liabilities under solvency-capital constraints."
+    },
+    {
+      "id": "industry-financial-services",
+      "explanation": "Wealth platforms and robo-advisers generate personalized allocations automatically at scale."
+    },
+    {
+      "id": "industry-banking",
+      "explanation": "Banks optimize treasury and liquidity portfolios subject to regulatory ratios."
+    }
+  ],
+  "applications": [
+    "Pension and endowment asset allocation",
+    "Quantitative equity portfolio construction",
+    "Index tracking and direct indexing",
+    "Liability-driven investment",
+    "Robo-advisory model portfolios"
+  ],
+  "toolIds": [
+    "tool-cvxpy",
+    "tool-pyportfolioopt",
+    "tool-gurobi",
+    "tool-cplex",
+    "tool-pyomo",
+    "tool-numpy",
+    "tool-pandas",
+    "tool-scikit-learn"
+  ],
+  "datasets": [
+    "Historical asset and index returns",
+    "Kenneth French Data Library factor and portfolio returns",
+    "Commercial risk-model factor exposures",
+    "Transaction-cost and volume data"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-asset-pricing",
+      "explanation": "Asset-pricing models supply the expected-return and factor-risk estimates that optimizers consume."
+    },
+    {
+      "id": "discipline-computational-risk-management",
+      "explanation": "Risk measures and stress tests constrain and evaluate optimized portfolios."
+    },
+    {
+      "id": "discipline-computational-optimization",
+      "explanation": "Portfolio problems are canonical applications of convex and mixed-integer optimization."
+    },
+    {
+      "id": "discipline-computational-market-microstructure",
+      "explanation": "Market-impact models determine the transaction-cost terms in rebalancing problems."
+    },
+    {
+      "id": "discipline-computational-statistics",
+      "explanation": "Shrinkage, Bayesian and resampling methods address estimation error in inputs."
+    }
+  ],
+  "prerequisites": [
+    "Linear algebra",
+    "Convex optimization",
+    "Probability and statistics",
+    "Basic finance and portfolio theory"
+  ],
+  "prerequisiteIds": [
+    "math-convex-analysis",
+    "math-linear-algebra",
+    "math-statistics"
+  ],
+  "limitations": [
+    "Optimizers amplify estimation errors in expected returns, producing extreme weights unless inputs are shrunk or constrained.",
+    "Correlations rise in crises, so diversification benefits computed in normal times overstate protection.",
+    "Single-period models ignore path dependence, liabilities and changing opportunities unless extended at significant computational cost.",
+    "Out-of-sample performance of optimized portfolios often fails to beat simple equal-weight or capitalization-weight benchmarks."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Portfolio manager",
+    "Quantitative portfolio analyst",
+    "Asset allocation strategist",
+    "Risk and optimization engineer"
+  ],
+  "computationalRequirements": "Most problems solve in seconds on a laptop; large universes with integer constraints or scenario-based CVaR may need commercial MIP solvers and multi-core machines.",
+  "learningResources": [
+    {
+      "title": "Convex Optimization",
+      "type": "book",
+      "authors": [
+        "Stephen Boyd",
+        "Lieven Vandenberghe"
+      ]
+    },
+    {
+      "title": "Robust Portfolio Optimization and Management",
+      "type": "book",
+      "authors": [
+        "Frank J. Fabozzi",
+        "Petter N. Kolm",
+        "Dessislava A. Pachamanova",
+        "Sergio M. Focardi"
+      ]
+    },
+    {
+      "title": "CVXPY documentation",
+      "type": "documentation",
+      "provider": "CVXPY"
+    }
+  ],
+  "references": [
+    {
+      "title": "Portfolio Selection",
+      "authors": [
+        "Harry Markowitz"
+      ],
+      "type": "article",
+      "year": 1952,
+      "venue": "Journal of Finance",
+      "doi": "10.1111/j.1540-6261.1952.tb01525.x",
+      "peerReviewed": true
+    },
+    {
+      "title": "A Well-Conditioned Estimator for Large-Dimensional Covariance Matrices",
+      "authors": [
+        "Olivier Ledoit",
+        "Michael Wolf"
+      ],
+      "type": "article",
+      "year": 2004,
+      "venue": "Journal of Multivariate Analysis",
+      "doi": "10.1016/S0047-259X(03)00096-4",
+      "peerReviewed": true
+    },
+    {
+      "title": "Optimization of Conditional Value-at-Risk",
+      "authors": [
+        "R. Tyrrell Rockafellar",
+        "Stanislav Uryasev"
+      ],
+      "type": "article",
+      "year": 2000,
+      "venue": "Journal of Risk",
+      "peerReviewed": true
+    },
+    {
+      "title": "Convex Optimization",
+      "authors": [
+        "Stephen Boyd",
+        "Lieven Vandenberghe"
+      ],
+      "type": "book",
+      "year": 2004,
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Mean–variance problem",
+      "latex": "\\max_{\\mathbf w}\\;\\boldsymbol\\mu^{\\top}\\mathbf w - \\frac{\\lambda}{2}\\mathbf w^{\\top}\\Sigma\\mathbf w \\quad\\text{s.t.}\\quad \\mathbf 1^{\\top}\\mathbf w = 1,\\; A\\mathbf w\\le\\mathbf b",
+      "description": "Trade off expected return against variance with risk aversion λ under linear constraints.",
+      "variables": [
+        {
+          "symbol": "\\mathbf w",
+          "meaning": "weights"
+        },
+        {
+          "symbol": "\\boldsymbol\\mu",
+          "meaning": "expected returns"
+        },
+        {
+          "symbol": "\\Sigma",
+          "meaning": "covariance"
+        },
+        {
+          "symbol": "\\lambda",
+          "meaning": "risk aversion"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-optimization",
+    "engine-statistical",
+    "engine-decision-intelligence",
+    "engine-uncertainty-quantification"
+  ],
+  "keywords": [
+    "asset allocation",
+    "Markowitz",
+    "convex optimization",
+    "risk parity",
+    "estimation error",
+    "rebalancing"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

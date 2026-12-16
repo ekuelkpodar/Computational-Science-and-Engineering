@@ -1,0 +1,273 @@
+{
+  "id": "discipline-distributed-computing",
+  "slug": "distributed-computing",
+  "name": "Distributed computing",
+  "aliases": [
+    "Distributed systems"
+  ],
+  "primaryCategoryId": "category-03",
+  "categoryIds": [
+    "category-03"
+  ],
+  "summary": "Distributed computing studies systems of networked computers that cooperate without shared memory or a global clock, tolerating failures while keeping data consistent and services available.",
+  "beginnerExplanation": "When you send a message, stream a film or buy something online, your request is handled by many computers in different buildings, sometimes on different continents. Distributed computing is about making such groups of machines act like one dependable system even though messages get delayed, computers crash and networks split. It answers questions like: how can servers agree on the order of bank transactions, and how can a database stay online when a data center loses power?",
+  "technicalExplanation": "Distributed computing models a system as processes communicating by message passing over networks with bounded or unbounded delays, under crash, omission or Byzantine failure models. Foundational results include the FLP impossibility of deterministic asynchronous consensus with one crash, the CAP theorem relating consistency, availability and partition tolerance, and lower bounds such as n ≥ 3f + 1 for Byzantine agreement. Core mechanisms are logical and vector clocks for causal ordering, consensus and atomic broadcast (Paxos, Raft, PBFT) for state-machine replication, quorum systems, distributed transactions (two-phase commit), consistency models ranging from linearizability to causal and eventual consistency, and conflict-free replicated data types. At data scale, MapReduce, Spark and dataflow engines partition computation across clusters, while peer-to-peer systems use distributed hash tables. Engineering concerns include membership, failure detection, tail latency, geo-replication and observability; correctness is increasingly checked with TLA+ specifications, model checking and deterministic simulation testing because subtle interleavings defeat conventional testing.",
+  "studies": "Algorithms, protocols and architectures for collections of autonomous, networked computers — their coordination, consistency, fault tolerance, communication cost and scalability.",
+  "uses": [
+    "Replicating databases and configuration stores across servers and data centers",
+    "Processing large data sets on clusters with MapReduce- and Spark-style engines",
+    "Building fault-tolerant cloud services and microservice architectures",
+    "Running blockchains and other decentralized ledgers",
+    "Coordinating sensors, edge devices and vehicles in networked systems"
+  ],
+  "problemsSolved": [
+    "Data loss or inconsistency when servers crash or networks partition",
+    "Services that cannot scale beyond a single machine",
+    "Ordering of events and updates without synchronized clocks",
+    "Malicious or arbitrarily faulty participants in open systems"
+  ],
+  "buildIdeas": [
+    "A Raft implementation tested with randomized network partitions",
+    "A word-count and inverted-index pipeline on a local Spark or Dask cluster",
+    "A TLA+ specification of a simple replication protocol checked with the TLC model checker",
+    "A key–value store using consistent hashing and vector clocks"
+  ],
+  "inputs": [
+    "System and failure models (synchrony, crash or Byzantine faults)",
+    "Workloads and request patterns",
+    "Network topology, latency and bandwidth",
+    "Consistency and availability requirements"
+  ],
+  "outputs": [
+    "Protocols and replicated services with stated guarantees",
+    "Correctness proofs or model-checked specifications",
+    "Throughput, latency and availability measurements",
+    "Fault-injection and resilience test results"
+  ],
+  "howItWorks": {
+    "inputs": "Requirements specify the service, the failure model and desired consistency guarantees.",
+    "model": "Processes exchange messages under asynchronous or partially synchronous network models with defined failure behaviors.",
+    "processing": "Protocols for clocks, consensus, replication and partitioning are designed, verified and deployed across nodes.",
+    "outputs": "The system delivers consistent, available results and is evaluated through measurement and fault injection."
+  },
+  "conceptIds": [
+    "concept-distributed-consensus",
+    "concept-cap-theorem",
+    "concept-byzantine-fault-tolerance",
+    "concept-lamport-clock",
+    "concept-mapreduce",
+    "concept-load-balancing",
+    "concept-checkpoint-restart"
+  ],
+  "mathematicalFoundationIds": [
+    "math-discrete-mathematics",
+    "math-graph-theory",
+    "math-probability-theory",
+    "math-mathematical-logic",
+    "math-queueing-theory"
+  ],
+  "algorithms": [
+    "Paxos and Multi-Paxos",
+    "Raft",
+    "Practical Byzantine Fault Tolerance (PBFT)",
+    "Two-phase commit",
+    "Consistent hashing",
+    "Gossip-based dissemination"
+  ],
+  "models": [
+    "Asynchronous and partially synchronous message-passing models",
+    "Crash-stop and Byzantine failure models",
+    "Linearizability, causal and eventual consistency models"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-verification-and-validation",
+    "method-discrete-event-simulation",
+    "method-stochastic-modeling"
+  ],
+  "industries": [
+    {
+      "id": "industry-cloud-computing",
+      "explanation": "Cloud platforms are distributed systems; consensus, replication and partitioning determine their availability and correctness guarantees."
+    },
+    {
+      "id": "industry-financial-services",
+      "explanation": "Payment and trading systems need replicated, strongly consistent ledgers that survive data-center failures."
+    },
+    {
+      "id": "industry-telecommunications",
+      "explanation": "Network control planes and subscriber databases are geo-distributed services that must stay available during outages."
+    },
+    {
+      "id": "industry-digital-commerce",
+      "explanation": "Online stores trade consistency for availability in carts and catalogs to keep serving customers under network failures."
+    },
+    {
+      "id": "industry-data-centers",
+      "explanation": "Cluster schedulers and storage systems coordinate thousands of machines and must handle routine hardware failure."
+    }
+  ],
+  "applications": [
+    "Geo-replicated databases",
+    "Container orchestration and configuration stores",
+    "Large-scale batch and stream data processing",
+    "Permissioned and public blockchains",
+    "Content delivery networks"
+  ],
+  "toolIds": [
+    "tool-apache-spark",
+    "tool-dask",
+    "tool-ray",
+    "tool-tla-plus",
+    "tool-python"
+  ],
+  "datasets": [
+    "Google cluster workload traces",
+    "Jepsen consistency-test reports for databases"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-parallel-computing",
+      "explanation": "Parallel computing shares the goal of using many processors but usually assumes tightly coupled, reliable hardware, whereas distributed computing centers on partial failure and asynchrony."
+    },
+    {
+      "id": "discipline-high-performance-computing",
+      "explanation": "HPC clusters are distributed-memory systems that borrow fault-tolerance and communication ideas from distributed computing."
+    },
+    {
+      "id": "discipline-formal-verification",
+      "explanation": "Model checking and proof are used to validate subtle distributed protocols."
+    },
+    {
+      "id": "discipline-computational-cybersecurity",
+      "explanation": "Byzantine-resilient and authenticated protocols defend distributed systems against attackers."
+    },
+    {
+      "id": "discipline-computational-network-science",
+      "explanation": "Network topology and dynamics influence gossip, overlay and peer-to-peer system performance."
+    }
+  ],
+  "prerequisites": [
+    "Operating systems and networking fundamentals",
+    "Concurrent programming",
+    "Discrete mathematics and logic",
+    "Probability"
+  ],
+  "prerequisiteIds": [
+    "math-discrete-mathematics",
+    "math-probability-theory",
+    "discipline-parallel-computing"
+  ],
+  "limitations": [
+    "Impossibility results force trade-offs between consistency, availability and latency that no design can avoid.",
+    "Bugs arise from rare interleavings and failures that are hard to reproduce or test exhaustively.",
+    "Strong consistency across wide-area networks incurs round-trip latency that limits throughput.",
+    "Formal models often abstract away real-world issues such as clock skew, gray failures and misconfiguration."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Distributed systems engineer",
+    "Site reliability engineer",
+    "Database engineer",
+    "Blockchain protocol engineer"
+  ],
+  "computationalRequirements": "Development uses local multi-process or container clusters; production systems span many servers, and testing uses fault-injection frameworks and model checkers.",
+  "learningResources": [
+    {
+      "title": "Designing Data-Intensive Applications",
+      "type": "book",
+      "authors": [
+        "Martin Kleppmann"
+      ]
+    },
+    {
+      "title": "Distributed Systems",
+      "type": "book",
+      "authors": [
+        "Maarten van Steen",
+        "Andrew S. Tanenbaum"
+      ]
+    },
+    {
+      "title": "MIT 6.824 Distributed Systems",
+      "type": "course",
+      "provider": "MIT"
+    }
+  ],
+  "references": [
+    {
+      "title": "Time, clocks, and the ordering of events in a distributed system",
+      "authors": [
+        "Leslie Lamport"
+      ],
+      "year": 1978,
+      "type": "article",
+      "venue": "Communications of the ACM",
+      "peerReviewed": true
+    },
+    {
+      "title": "Impossibility of distributed consensus with one faulty process",
+      "authors": [
+        "Michael J. Fischer",
+        "Nancy A. Lynch",
+        "Michael S. Paterson"
+      ],
+      "year": 1985,
+      "type": "article",
+      "venue": "Journal of the ACM",
+      "peerReviewed": true
+    },
+    {
+      "title": "Distributed Algorithms",
+      "authors": [
+        "Nancy A. Lynch"
+      ],
+      "year": 1996,
+      "type": "book",
+      "publisher": "Morgan Kaufmann"
+    },
+    {
+      "title": "In search of an understandable consensus algorithm",
+      "authors": [
+        "Diego Ongaro",
+        "John Ousterhout"
+      ],
+      "year": 2014,
+      "type": "article",
+      "venue": "USENIX Annual Technical Conference",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Byzantine agreement bound",
+      "latex": "n \\ge 3f + 1",
+      "description": "Agreement among n processes is achievable with up to f arbitrarily faulty processes only if n is at least 3f + 1.",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "number of processes"
+        },
+        {
+          "symbol": "f",
+          "meaning": "number of Byzantine faults"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-network-dynamics",
+    "engine-simulation",
+    "engine-model-validation"
+  ],
+  "keywords": [
+    "consensus",
+    "replication",
+    "fault tolerance",
+    "CAP theorem",
+    "cloud systems"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,292 @@
+{
+  "id": "discipline-computational-microbiomics",
+  "slug": "computational-microbiomics",
+  "name": "Computational microbiomics",
+  "aliases": [
+    "Microbiome informatics",
+    "Microbiome data science"
+  ],
+  "primaryCategoryId": "category-12",
+  "categoryIds": [
+    "category-12"
+  ],
+  "summary": "Computational microbiomics characterizes the composition, diversity and host associations of microbial communities, mainly from marker-gene and profiling data, using ecological and compositional statistics.",
+  "beginnerExplanation": "Your gut, skin and mouth are home to trillions of bacteria, and soil and oceans hold even more. Most cannot be grown in a lab, so scientists sequence a barcode gene, such as the 16S ribosomal RNA gene, from everything in a sample. Computational microbiomics counts which microbes are present and how many, measures how diverse each community is, and compares communities — for example, the gut microbes of people with and without a disease — while avoiding statistical traps hidden in this kind of data.",
+  "technicalExplanation": "Microbiomics focuses on community-level questions: who is there, in what proportions, and how communities relate to hosts and environments. Amplicon pipelines denoise 16S/18S/ITS reads into exact amplicon sequence variants (DADA2, Deblur) instead of clustering into 97% OTUs, assign taxonomy with naive Bayes classifiers trained on SILVA or GTDB, and build phylogenies for phylogeny-aware metrics. Alpha diversity (Shannon, Faith's PD) and beta diversity (Bray–Curtis, weighted and unweighted UniFrac) are analyzed with ordination (PCoA) and PERMANOVA. Because sequencing yields relative rather than absolute abundances, the data are compositional: log-ratio transforms (CLR, ILR), ANCOM-BC, ALDEx2 or Songbird-style multinomial regression avoid spurious correlations, and network inference uses compositionally aware methods such as SparCC or SPIEC-EASI. Zero inflation, rarefaction debates, contamination in low-biomass samples (decontam) and batch effects are major concerns. Functional potential can be predicted from marker genes (PICRUSt2) or measured directly by shotgun metagenomics, and longitudinal studies use generalized Lotka–Volterra models to describe community dynamics.",
+  "studies": "The membership, relative abundance, diversity, dynamics and host or environmental associations of microbial communities in the human body, animals, plants, soils, water and built environments.",
+  "uses": [
+    "Comparing gut microbiome composition between patient groups",
+    "Tracking community changes after antibiotics, diet or transplantation",
+    "Monitoring soil and rhizosphere microbial communities",
+    "Assessing microbial communities in water treatment and food fermentation",
+    "Designing defined microbial consortia"
+  ],
+  "problemsSolved": [
+    "Removing sequencing errors to resolve exact microbial variants",
+    "Comparing community structure across many samples",
+    "Avoiding spurious correlations caused by relative abundance data",
+    "Detecting contaminant taxa in low-biomass samples"
+  ],
+  "buildIdeas": [
+    "A DADA2 and QIIME 2 pipeline on a public 16S gut dataset with diversity plots",
+    "A comparison of naive correlation versus SparCC on simulated compositional data",
+    "A generalized Lotka–Volterra fit to a time series of gut community abundances",
+    "A dashboard showing PCoA of Bray–Curtis distances by metadata variable"
+  ],
+  "inputs": [
+    "16S, 18S or ITS amplicon reads",
+    "Taxonomic reference databases (SILVA, GTDB, UNITE)",
+    "Sample and host metadata",
+    "Negative and positive control samples",
+    "Time series of community profiles"
+  ],
+  "outputs": [
+    "Amplicon sequence variant tables",
+    "Taxonomic profiles",
+    "Alpha and beta diversity estimates",
+    "Differentially abundant taxa",
+    "Microbial association networks"
+  ],
+  "howItWorks": {
+    "inputs": "Marker-gene reads or taxonomic profiles from many samples with host or environmental metadata.",
+    "model": "Error models for denoising, ecological diversity indices and compositional log-ratio statistics.",
+    "processing": "Denoising, taxonomic classification, phylogeny building, diversity analysis, ordination and differential-abundance testing.",
+    "outputs": "Community profiles and statistically supported links between microbes and host or environmental variables."
+  },
+  "conceptIds": [
+    "concept-amplicon-sequence-variant",
+    "concept-alpha-diversity",
+    "concept-beta-diversity",
+    "concept-compositional-data-analysis",
+    "concept-generalized-lotka-volterra-model",
+    "concept-principal-coordinates-analysis"
+  ],
+  "mathematicalFoundationIds": [
+    "math-statistics",
+    "math-probability-theory",
+    "math-linear-algebra",
+    "math-ordinary-differential-equations"
+  ],
+  "algorithms": [
+    "DADA2 divisive amplicon denoising",
+    "Naive Bayes taxonomic classification",
+    "UniFrac distance computation",
+    "PERMANOVA",
+    "SparCC and SPIEC-EASI network inference"
+  ],
+  "models": [
+    "Amplicon error model",
+    "Dirichlet-multinomial community model",
+    "Centered log-ratio linear models",
+    "Generalized Lotka–Volterra dynamics"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-machine-learning",
+    "method-network-modeling",
+    "method-dynamical-systems"
+  ],
+  "industries": [
+    {
+      "id": "industry-healthcare",
+      "explanation": "Fecal microbiota transplantation and microbiome therapeutics are evaluated by tracking donor and recipient community changes."
+    },
+    {
+      "id": "industry-food-and-beverage",
+      "explanation": "Fermented food producers monitor starter cultures and spoilage communities to control flavor and safety."
+    },
+    {
+      "id": "industry-agriculture",
+      "explanation": "Rhizosphere microbiome profiling guides development of biofertilizers and disease-suppressive soils."
+    },
+    {
+      "id": "industry-water-and-wastewater",
+      "explanation": "Treatment plants profile activated-sludge communities to understand nutrient removal performance and process upsets."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Drug developers study how gut microbes metabolize drugs and influence immunotherapy response."
+    }
+  ],
+  "applications": [
+    "Gut microbiome studies of inflammatory bowel disease",
+    "Infant microbiome development cohorts",
+    "Soil microbial diversity mapping",
+    "Built-environment microbiome surveys"
+  ],
+  "toolIds": [
+    "tool-r",
+    "tool-bioconductor",
+    "tool-python",
+    "tool-scikit-learn",
+    "tool-pandas"
+  ],
+  "datasets": [
+    "Earth Microbiome Project",
+    "Human Microbiome Project",
+    "American Gut Project",
+    "SILVA ribosomal RNA database",
+    "GTDB taxonomy"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-metagenomics",
+      "explanation": "Shotgun metagenomics provides strain- and gene-level resolution that marker-gene microbiomics cannot."
+    },
+    {
+      "id": "discipline-computational-community-ecology",
+      "explanation": "Diversity indices, ordination and assembly theory come from community ecology."
+    },
+    {
+      "id": "discipline-computational-microbiology",
+      "explanation": "Microbiology provides the physiology needed to interpret community composition changes."
+    },
+    {
+      "id": "discipline-computational-multi-omics-integration",
+      "explanation": "Microbiome profiles are integrated with host metabolomics and transcriptomics to infer mechanisms."
+    },
+    {
+      "id": "discipline-computational-statistics",
+      "explanation": "Compositional and zero-inflated count models are specialized statistical tools central to microbiome analysis."
+    }
+  ],
+  "prerequisites": [
+    "Microbial ecology basics",
+    "Statistics including multivariate methods",
+    "Programming in R or Python",
+    "Sequence analysis fundamentals"
+  ],
+  "prerequisiteIds": [
+    "math-statistics",
+    "discipline-bioinformatics"
+  ],
+  "limitations": [
+    "Amplicon data give relative abundances, so an increase in one taxon can appear as a decrease in others.",
+    "Marker genes such as 16S rarely resolve species or strains and say little about function directly.",
+    "PCR amplification and primer choice bias which taxa are detected and how abundant they appear.",
+    "Most associations are correlational; establishing causal roles of microbes requires experiments."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Microbiome bioinformatician",
+    "Microbial ecologist",
+    "Microbiome therapeutics data scientist"
+  ],
+  "computationalRequirements": "Amplicon studies of hundreds of samples run on a laptop or workstation; large cohorts and phylogenetic placement benefit from multicore servers.",
+  "learningResources": [
+    {
+      "title": "QIIME 2 documentation and tutorials",
+      "type": "documentation",
+      "provider": "QIIME 2 development team"
+    },
+    {
+      "title": "phyloseq and microbiome Bioconductor workflows",
+      "type": "documentation",
+      "provider": "Bioconductor"
+    }
+  ],
+  "references": [
+    {
+      "title": "DADA2: High-resolution sample inference from Illumina amplicon data",
+      "authors": [
+        "Benjamin J. Callahan",
+        "Paul J. McMurdie",
+        "Michael J. Rosen",
+        "Susan P. Holmes"
+      ],
+      "year": 2016,
+      "type": "article",
+      "venue": "Nature Methods",
+      "doi": "10.1038/nmeth.3869",
+      "peerReviewed": true
+    },
+    {
+      "title": "Reproducible, interactive, scalable and extensible microbiome data science using QIIME 2",
+      "authors": [
+        "Evan Bolyen",
+        "Jai Ram Rideout",
+        "J. Gregory Caporaso"
+      ],
+      "year": 2019,
+      "type": "article",
+      "venue": "Nature Biotechnology",
+      "doi": "10.1038/s41587-019-0209-9",
+      "peerReviewed": true
+    },
+    {
+      "title": "Microbiome datasets are compositional: and this is not optional",
+      "authors": [
+        "Gregory B. Gloor",
+        "Jean M. Macklaim",
+        "Vera Pawlowsky-Glahn",
+        "Juan J. Egozcue"
+      ],
+      "year": 2017,
+      "type": "article",
+      "venue": "Frontiers in Microbiology",
+      "doi": "10.3389/fmicb.2017.02224",
+      "peerReviewed": true
+    },
+    {
+      "title": "UniFrac: a new phylogenetic method for comparing microbial communities",
+      "authors": [
+        "Catherine Lozupone",
+        "Rob Knight"
+      ],
+      "year": 2005,
+      "type": "article",
+      "venue": "Applied and Environmental Microbiology",
+      "doi": "10.1128/AEM.71.12.8228-8235.2005",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Shannon diversity index",
+      "latex": "H' = -\\sum_{i=1}^{S} p_i \\ln p_i",
+      "description": "Alpha-diversity measure combining richness and evenness from the relative abundances of S taxa in a sample.",
+      "variables": [
+        {
+          "symbol": "H'",
+          "meaning": "Shannon diversity"
+        },
+        {
+          "symbol": "S",
+          "meaning": "number of observed taxa"
+        },
+        {
+          "symbol": "p_i",
+          "meaning": "relative abundance of taxon i"
+        }
+      ]
+    },
+    {
+      "name": "Bray–Curtis dissimilarity",
+      "latex": "BC_{jk} = 1 - \\frac{2\\sum_i \\min(x_{ij},x_{ik})}{\\sum_i x_{ij} + \\sum_i x_{ik}}",
+      "description": "Beta-diversity measure between samples j and k based on shared abundance; 0 means identical communities and 1 means no shared taxa.",
+      "variables": [
+        {
+          "symbol": "x_{ij}",
+          "meaning": "abundance of taxon i in sample j"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-statistical",
+    "engine-network-dynamics",
+    "engine-pattern-discovery"
+  ],
+  "keywords": [
+    "microbiome",
+    "16S rRNA",
+    "amplicon sequencing",
+    "diversity",
+    "compositional data",
+    "QIIME 2",
+    "gut microbiota"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

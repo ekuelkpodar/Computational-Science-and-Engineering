@@ -1,0 +1,75 @@
+{
+  "id": "concept-backdoor-criterion",
+  "slug": "backdoor-criterion",
+  "name": "Back-door criterion",
+  "aliases": [
+    "Backdoor adjustment"
+  ],
+  "conceptType": "theorem",
+  "parentDisciplineIds": [
+    "discipline-causal-artificial-intelligence"
+  ],
+  "plainDefinition": "A rule for choosing which background variables to adjust for so that a measured association between a cause and an effect reflects the true causal influence rather than confounding.",
+  "scientificDefinition": "A set of variables Z satisfies the back-door criterion relative to an ordered pair (X, Y) in a causal DAG if no node in Z is a descendant of X and Z blocks every path between X and Y that contains an arrow into X; then P(y | do(x)) = Σ_z P(y | x, z) P(z).",
+  "purpose": "It gives a graphical, checkable condition for selecting adjustment sets in observational studies and causal machine learning.",
+  "howItWorks": "Draw the causal diagram. List all paths from treatment X to outcome Y that start with an arrow pointing into X — these 'back-door' paths carry confounding. Choose covariates that block all of them (by conditioning on non-colliders) without conditioning on descendants of X, which could introduce bias or block part of the effect. Adjust for the chosen set by stratification, regression, matching or inverse probability weighting.",
+  "whyItMatters": "Choosing the wrong covariates — including colliders or mediators — is a common source of biased causal estimates, and the criterion prevents this.",
+  "example": "To estimate the effect of a drug on recovery when age influences both prescription and recovery, adjusting for age blocks the back-door path Drug ← Age → Recovery; adjusting for a post-treatment blood marker would wrongly block part of the drug's effect.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-pharmaceuticals",
+    "industry-public-health"
+  ],
+  "relatedConceptIds": [
+    "concept-do-calculus",
+    "concept-structural-causal-model",
+    "concept-counterfactual-reasoning"
+  ],
+  "methodIds": [
+    "method-causal-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Adjustment formula",
+    "latex": "P\\big(Y=y\\mid do(X=x)\\big) = \\sum_{\\mathbf z} P\\big(Y=y\\mid X=x,\\mathbf Z=\\mathbf z\\big)\\,P(\\mathbf Z=\\mathbf z)",
+    "description": "Valid whenever Z satisfies the back-door criterion relative to (X, Y).",
+    "variables": [
+      {
+        "symbol": "\\mathbf Z",
+        "meaning": "adjustment set"
+      }
+    ]
+  },
+  "limitations": "It is only sufficient, not necessary, for identification; it assumes the DAG is correct and that all variables in the adjustment set are measured without error.",
+  "references": [
+    {
+      "title": "Causality: Models, Reasoning, and Inference",
+      "authors": [
+        "Judea Pearl"
+      ],
+      "year": 2009,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "Causal Inference in Statistics: A Primer",
+      "authors": [
+        "Judea Pearl",
+        "Madelyn Glymour",
+        "Nicholas P. Jewell"
+      ],
+      "year": 2016,
+      "type": "book",
+      "publisher": "Wiley"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "confounding",
+    "adjustment set",
+    "d-separation",
+    "collider"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

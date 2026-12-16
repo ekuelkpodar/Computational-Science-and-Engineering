@@ -1,0 +1,88 @@
+{
+  "id": "concept-hamiltonian-monte-carlo",
+  "slug": "hamiltonian-monte-carlo",
+  "name": "Hamiltonian Monte Carlo",
+  "aliases": [],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-probabilistic-programming"
+  ],
+  "plainDefinition": "A sampling method that treats the probability landscape like a physical surface and lets a simulated particle glide across it, so it can travel far in one step and explore complex distributions efficiently.",
+  "scientificDefinition": "Hamiltonian Monte Carlo (HMC) augments parameters q with auxiliary momenta p and simulates Hamiltonian dynamics for H(q, p) = −log π(q) + ½pᵀM⁻¹p using the volume-preserving, reversible leapfrog integrator, followed by a Metropolis correction for discretization error; the No-U-Turn Sampler (NUTS) adapts trajectory length automatically.",
+  "purpose": "It samples high-dimensional, correlated posteriors far more efficiently than random-walk Metropolis, making it the default algorithm of Stan, PyMC and NumPyro.",
+  "howItWorks": "Draw a random momentum, then alternate half-steps of momentum updates using the gradient of the log density with full steps of position updates for L steps. Accept the endpoint with probability min(1, exp(−ΔH)). Step size and mass matrix are tuned during warm-up; divergent transitions flag regions of high curvature that the sampler cannot explore reliably.",
+  "whyItMatters": "Gradient information computed by automatic differentiation lets HMC make long, coherent moves, and its diagnostics (divergences, energy plots) provide unusually informative warnings about model problems.",
+  "example": "In a hierarchical model of test scores across hundreds of schools, NUTS produces thousands of effectively independent posterior draws in minutes, whereas random-walk Metropolis would mix extremely slowly in the same correlated space.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-scientific-research",
+    "industry-public-health"
+  ],
+  "relatedConceptIds": [
+    "concept-markov-chain-monte-carlo",
+    "concept-effective-sample-size",
+    "concept-automatic-differentiation",
+    "concept-bayes-theorem"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Hamiltonian and leapfrog step",
+    "latex": "H(q,p) = -\\log\\pi(q) + \\tfrac12 p^{\\top}M^{-1}p; \\quad p_{1/2} = p + \\tfrac{\\epsilon}{2}\\nabla\\log\\pi(q),\\ q' = q + \\epsilon M^{-1}p_{1/2},\\ p' = p_{1/2} + \\tfrac{\\epsilon}{2}\\nabla\\log\\pi(q')",
+    "description": "Potential energy is the negative log target density; the leapfrog integrator advances position and momentum with step size ε.",
+    "variables": [
+      {
+        "symbol": "q",
+        "meaning": "model parameters (position)"
+      },
+      {
+        "symbol": "p",
+        "meaning": "auxiliary momentum"
+      },
+      {
+        "symbol": "M",
+        "meaning": "mass matrix"
+      },
+      {
+        "symbol": "\\epsilon",
+        "meaning": "step size"
+      }
+    ]
+  },
+  "limitations": "HMC requires differentiable log densities, so discrete parameters must be marginalized out; strongly varying curvature (e.g. funnel geometries in hierarchical models) causes divergences that need reparameterization, and each step needs gradient evaluations.",
+  "references": [
+    {
+      "title": "MCMC using Hamiltonian dynamics",
+      "authors": [
+        "Radford M. Neal"
+      ],
+      "year": 2011,
+      "type": "article",
+      "venue": "Handbook of Markov Chain Monte Carlo",
+      "publisher": "Chapman & Hall/CRC"
+    },
+    {
+      "title": "The No-U-Turn Sampler: Adaptively setting path lengths in Hamiltonian Monte Carlo",
+      "authors": [
+        "Matthew D. Hoffman",
+        "Andrew Gelman"
+      ],
+      "year": 2014,
+      "type": "article",
+      "venue": "Journal of Machine Learning Research",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "HMC",
+    "NUTS",
+    "leapfrog integrator",
+    "Stan"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

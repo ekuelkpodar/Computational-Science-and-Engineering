@@ -1,0 +1,267 @@
+{
+  "id": "discipline-computational-neural-engineering",
+  "slug": "computational-neural-engineering",
+  "name": "Computational neural engineering",
+  "aliases": [
+    "Computational neuroengineering",
+    "Neural interface engineering"
+  ],
+  "primaryCategoryId": "category-25",
+  "categoryIds": [
+    "category-25"
+  ],
+  "summary": "Computational neural engineering models and designs devices that record from or stimulate the nervous system, including brain–computer interfaces, neuroprostheses and neuromodulation therapies.",
+  "beginnerExplanation": "Some people with paralysis can now move a robotic arm or type on a screen just by thinking. Others have deep-brain stimulators that calm Parkinson's tremors. Making these devices work means answering engineering questions: which electrical signals in the brain mean 'move left', and how much current should an electrode send to affect the right nerve cells but not their neighbors? Computational neural engineering uses computer models of neurons, electrodes and signals to answer these questions and design better neural devices.",
+  "technicalExplanation": "Two directions define the field. For recording, extracellular voltages from microelectrode arrays, ECoG or EEG are filtered, spike-sorted (detection, feature extraction by PCA or wavelets, clustering or template matching as in Kilosort) and decoded into intended movement with linear filters, Kalman filters, point-process models or recurrent neural networks; closed-loop decoder adaptation compensates for nonstationarity. For stimulation, volume-conductor models solve the quasi-static Poisson equation ∇·(σ∇V) = −I in anatomically realistic, often anisotropic tissue (from MRI and diffusion tensor imaging) to obtain the extracellular potential, which drives multicompartment cable or Hodgkin–Huxley-type axon models; the activating function (second spatial difference of potential along an axon) and volume of tissue activated summarize which fibers fire. Electrode–tissue interface models (double-layer capacitance, charge injection limits) and safety criteria such as the Shannon limit constrain waveforms. Neural engineering differs from computational neuroscience in being device-oriented: models serve the design, programming and control of implants.",
+  "studies": "The electrical interaction between engineered devices and neural tissue, and the algorithms that read out intent or deliver therapeutic stimulation through those devices.",
+  "uses": [
+    "Decoding movement intention for brain–computer interfaces",
+    "Programming deep brain stimulation contacts and amplitudes",
+    "Designing cochlear implant and retinal prosthesis stimulation strategies",
+    "Optimizing spinal cord and peripheral nerve stimulation for pain or motor recovery",
+    "Detecting seizures from intracranial recordings for responsive neurostimulation"
+  ],
+  "problemsSolved": [
+    "Trial-and-error programming of stimulators that takes many clinic visits",
+    "Unintended side effects from stimulating fibers outside the target",
+    "Decoder performance that degrades as recorded neurons drift",
+    "Limited insight into how electrode geometry affects selectivity"
+  ],
+  "buildIdeas": [
+    "A Kalman-filter cursor decoder trained on public motor cortex recordings",
+    "A finite element model of a cylindrical DBS lead coupled to axon models to estimate activation thresholds",
+    "A spike-sorting pipeline comparing PCA and wavelet features on simulated tetrode data"
+  ],
+  "inputs": [
+    "Extracellular and intracranial neural recordings",
+    "MRI and diffusion tensor images of the patient",
+    "Electrode geometry and material properties",
+    "Behavioral or kinematic labels for decoder training",
+    "Tissue conductivity values"
+  ],
+  "outputs": [
+    "Decoded movement or communication commands",
+    "Sorted spike trains and firing rates",
+    "Electric potential and activation maps",
+    "Recommended stimulation settings",
+    "Closed-loop controller policies"
+  ],
+  "howItWorks": {
+    "inputs": "Neural signals, imaging-derived anatomy, electrode designs and behavioral data.",
+    "model": "Volume-conductor field models coupled with cable or Hodgkin–Huxley neuron models for stimulation, and statistical state-space or neural-network decoders for recording.",
+    "processing": "Finite element field solutions drive neuron simulations to predict activation; recordings are filtered, sorted and decoded in real time with adaptive algorithms.",
+    "outputs": "Stimulation parameters and predicted tissue activation, or decoded commands that control prostheses and computers."
+  },
+  "conceptIds": [
+    "concept-spike-sorting",
+    "concept-neural-decoding",
+    "concept-activating-function",
+    "concept-volume-of-tissue-activated",
+    "concept-functional-electrical-stimulation"
+  ],
+  "mathematicalFoundationIds": [
+    "math-electromagnetic-theory",
+    "math-partial-differential-equations",
+    "math-ordinary-differential-equations",
+    "math-stochastic-processes",
+    "math-bayesian-statistics"
+  ],
+  "algorithms": [
+    "Kalman and point-process filter decoders",
+    "PCA/wavelet feature extraction with clustering for spike sorting",
+    "Finite element solution of the quasi-static Poisson equation",
+    "Multicompartment cable model integration",
+    "Recurrent neural network decoders"
+  ],
+  "models": [
+    "Hodgkin–Huxley and MRG myelinated axon models",
+    "Anisotropic volume-conductor head and spinal models",
+    "Linear and Kalman state-space decoders",
+    "Electrode–electrolyte double-layer interface model"
+  ],
+  "methodIds": [
+    "method-signal-processing",
+    "method-differential-equations",
+    "method-machine-learning",
+    "method-control-theory",
+    "method-statistical-inference"
+  ],
+  "industries": [
+    {
+      "id": "industry-medical-devices",
+      "explanation": "Neuromodulation and BCI companies use field and neuron models to design electrodes and to support regulatory safety arguments on charge density."
+    },
+    {
+      "id": "industry-hospitals",
+      "explanation": "Neurosurgery and neurology teams use patient-specific activation models to target and program deep brain stimulation."
+    },
+    {
+      "id": "industry-robotics",
+      "explanation": "Neuroprosthetic arms and exoskeletons need decoders that map neural or muscle signals into robot commands."
+    },
+    {
+      "id": "industry-healthcare",
+      "explanation": "Cochlear implants and pain stimulators depend on stimulation strategies derived from models of nerve activation."
+    }
+  ],
+  "applications": [
+    "Intracortical brain–computer interfaces",
+    "Deep brain stimulation for Parkinson's disease",
+    "Cochlear implant coding strategies",
+    "Closed-loop responsive neurostimulation for epilepsy",
+    "Peripheral nerve interfaces for prosthetic sensation"
+  ],
+  "toolIds": [
+    "tool-neuron",
+    "tool-mne-python",
+    "tool-comsol-multiphysics",
+    "tool-scikit-learn",
+    "tool-pytorch",
+    "tool-fenicsx"
+  ],
+  "datasets": [
+    "Neural Latents Benchmark datasets",
+    "BCI Competition EEG datasets",
+    "DANDI Archive neurophysiology data"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-neuroscience",
+      "explanation": "Neuroscience supplies the neuron and network models that neural engineering embeds in device design."
+    },
+    {
+      "id": "discipline-computational-rehabilitation-engineering",
+      "explanation": "Rehabilitation engineering uses neural decoders and stimulation to restore movement after injury."
+    },
+    {
+      "id": "discipline-computational-biomedical-instrumentation",
+      "explanation": "Instrumentation provides the amplifiers, electrodes and filtering hardware that neural interfaces depend on."
+    },
+    {
+      "id": "discipline-computational-electromagnetics",
+      "explanation": "Stimulation fields are computed with quasi-static electromagnetic methods applied to conductive tissue."
+    },
+    {
+      "id": "discipline-computational-neurology",
+      "explanation": "Neurology defines the clinical targets and outcomes that neural engineering devices aim to improve."
+    }
+  ],
+  "prerequisites": [
+    "Neurophysiology basics",
+    "Circuits and electromagnetism",
+    "Signal processing and estimation",
+    "Differential equations"
+  ],
+  "prerequisiteIds": [
+    "math-electromagnetic-theory",
+    "method-signal-processing",
+    "discipline-computational-neuroscience"
+  ],
+  "limitations": [
+    "Tissue conductivity, electrode position and fiber orientation are uncertain in individual patients, limiting predictive accuracy of activation models.",
+    "Recorded signals drift over days as electrodes move and tissue reacts, requiring frequent decoder recalibration.",
+    "Neuron models capture direct electrical activation but not the network and plasticity effects that produce therapeutic benefit.",
+    "Human intracranial data are scarce and ethically constrained, so many models are calibrated in animals."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Neural engineer",
+    "BCI decoding scientist",
+    "Neuromodulation modeling engineer",
+    "Neurotechnology algorithm developer"
+  ],
+  "computationalRequirements": "Real-time decoders must run with millisecond latency on embedded hardware; patient-specific field and neuron population models need workstations or clusters for hours.",
+  "learningResources": [
+    {
+      "title": "Neural Engineering",
+      "type": "book",
+      "authors": [
+        "Bin He"
+      ]
+    },
+    {
+      "title": "NEURON simulator documentation",
+      "type": "documentation",
+      "provider": "NEURON project"
+    },
+    {
+      "title": "MNE-Python tutorials",
+      "type": "tutorial",
+      "provider": "MNE developers"
+    }
+  ],
+  "references": [
+    {
+      "title": "Analysis of models for external stimulation of axons",
+      "authors": [
+        "Frank Rattay"
+      ],
+      "year": 1986,
+      "type": "article",
+      "venue": "IEEE Transactions on Biomedical Engineering",
+      "peerReviewed": true
+    },
+    {
+      "title": "A quantitative description of membrane current and its application to conduction and excitation in nerve",
+      "authors": [
+        "A. L. Hodgkin",
+        "A. F. Huxley"
+      ],
+      "year": 1952,
+      "type": "article",
+      "venue": "The Journal of Physiology",
+      "doi": "10.1113/jphysiol.1952.sp004764",
+      "peerReviewed": true
+    },
+    {
+      "title": "Neuronal population coding of movement direction",
+      "authors": [
+        "Apostolos P. Georgopoulos",
+        "Andrew B. Schwartz",
+        "Ronald E. Kettner"
+      ],
+      "year": 1986,
+      "type": "article",
+      "venue": "Science",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Quasi-static volume-conductor equation",
+      "latex": "\\nabla \\cdot \\left( \\boldsymbol{\\sigma}\\, \\nabla V \\right) = -I_s",
+      "description": "Electric potential generated in conductive tissue by electrode current sources, used to compute stimulation fields.",
+      "variables": [
+        {
+          "symbol": "V",
+          "meaning": "extracellular electric potential"
+        },
+        {
+          "symbol": "\\boldsymbol{\\sigma}",
+          "meaning": "tissue conductivity tensor"
+        },
+        {
+          "symbol": "I_s",
+          "meaning": "current source density"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-simulation",
+    "engine-machine-learning",
+    "engine-dynamical-systems",
+    "engine-statistical"
+  ],
+  "keywords": [
+    "brain–computer interface",
+    "deep brain stimulation",
+    "neuroprosthesis",
+    "spike sorting",
+    "neuromodulation",
+    "decoding"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

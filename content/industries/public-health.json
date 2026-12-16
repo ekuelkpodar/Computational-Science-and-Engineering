@@ -1,0 +1,292 @@
+{
+  "id": "industry-public-health",
+  "number": 39,
+  "slug": "public-health",
+  "name": "Public health",
+  "icon": "HeartPulse",
+  "overview": "Public health protects and improves the health of whole populations through surveillance, prevention, vaccination, health promotion and policy. Unlike clinical care, its decisions concern communities: where to allocate vaccines, how to detect an outbreak early, which interventions reduce chronic disease, and how environmental and social conditions shape health. Computational epidemiology models transmission and intervention effects, surveillance analytics turn case reports, wastewater and syndromic data into early warnings, and causal and spatial methods identify inequities and the policies most likely to reduce them.",
+  "problems": [
+    "Detecting outbreaks early from noisy and delayed surveillance data",
+    "Projecting epidemic trajectories under alternative interventions",
+    "Allocating vaccines, tests and staff to where they prevent the most harm",
+    "Estimating the effect of policies from observational data",
+    "Identifying geographic and social inequalities in health outcomes",
+    "Assessing health impacts of air pollution and heat"
+  ],
+  "datasets": [
+    "Notifiable disease case reports",
+    "Syndromic surveillance from emergency departments",
+    "Wastewater pathogen concentration measurements",
+    "Vital statistics and population census data",
+    "Health surveys and immunization registries",
+    "Air quality and temperature records"
+  ],
+  "models": [
+    "Compartmental SIR/SEIR transmission models",
+    "Agent-based and network epidemic models",
+    "Renewal-equation estimates of the reproduction number",
+    "Nowcasting models for reporting delays",
+    "Bayesian spatial disease-mapping models",
+    "Difference-in-differences and synthetic control models"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-agent-based-modeling",
+    "method-network-modeling",
+    "method-statistical-inference",
+    "method-causal-inference",
+    "method-spatial-modeling",
+    "method-time-series-modeling"
+  ],
+  "toolIds": [
+    "tool-epimodel",
+    "tool-r",
+    "tool-stan",
+    "tool-pymc",
+    "tool-statsmodels",
+    "tool-geopandas",
+    "tool-mesa",
+    "tool-networkx",
+    "tool-pandas",
+    "tool-dowhy"
+  ],
+  "implementationIdeas": [
+    "Fit an SEIR model to a historical influenza season with SciPy and explore how earlier vaccination changes the peak",
+    "Estimate a time-varying reproduction number from daily case counts using a renewal equation in PyMC",
+    "Map age-standardized mortality by county with GeoPandas and test for spatial clustering",
+    "Use a synthetic control analysis to estimate the effect of a historical tobacco tax on smoking prevalence"
+  ],
+  "researchOpportunities": [
+    "Integrating wastewater, genomic and clinical data streams for robust nowcasting",
+    "Calibrated ensemble forecasting across multiple epidemic models",
+    "Equity-aware optimization of resource allocation",
+    "Modeling behavior change and misinformation as part of epidemic dynamics"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-healthcare",
+      "explanation": "Clinical care generates the case and hospitalization data used in surveillance, and public health programs reduce demand on care systems."
+    },
+    {
+      "id": "industry-government",
+      "explanation": "Health departments are government agencies, and public health models directly inform legislation and emergency policy."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Vaccine and treatment availability shape intervention options, and public health programs drive their deployment."
+    },
+    {
+      "id": "industry-water-and-wastewater",
+      "explanation": "Safe water and sanitation are foundational to public health, and wastewater monitoring provides community-level disease signals."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-public-health-epidemic-forecasting",
+      "title": "Epidemic scenario modeling",
+      "disciplineId": "discipline-computational-epidemiology",
+      "explanation": "Decision makers must act before an epidemic peaks, and transmission models translate contact patterns and intervention assumptions into projections of cases, hospitalizations and the value of acting early.",
+      "description": "Projects infections and hospital demand under alternative intervention scenarios such as vaccination campaigns, school closures or testing strategies.",
+      "method": "Age-structured compartmental ODE models calibrated with Bayesian inference",
+      "methodIds": [
+        "method-differential-equations",
+        "method-statistical-inference",
+        "method-uncertainty-quantification"
+      ],
+      "inputs": [
+        "Case, hospitalization and death counts",
+        "Contact matrices by age",
+        "Vaccination coverage and intervention timelines"
+      ],
+      "outputs": [
+        "Scenario projections with credible intervals",
+        "Estimated reproduction number",
+        "Hospital demand forecasts"
+      ],
+      "toolIds": [
+        "tool-stan",
+        "tool-pymc",
+        "tool-scipy",
+        "tool-epimodel"
+      ]
+    },
+    {
+      "id": "application-public-health-outbreak-detection",
+      "title": "Syndromic and wastewater outbreak detection",
+      "disciplineId": "discipline-public-health-informatics",
+      "explanation": "Outbreaks are easiest to contain when found early, and informatics pipelines are needed to combine fast but noisy data streams into reliable alerts without overwhelming staff with false alarms.",
+      "description": "Integrates emergency-department visits, laboratory reports and wastewater measurements, and flags unusual increases by location and syndrome.",
+      "method": "Statistical aberration detection (CUSUM, EWMA, Farrington) with nowcasting for reporting delays",
+      "methodIds": [
+        "method-time-series-modeling",
+        "method-statistical-inference",
+        "method-spatial-modeling"
+      ],
+      "inputs": [
+        "Daily syndromic visit counts",
+        "Wastewater concentration series",
+        "Laboratory test results"
+      ],
+      "outputs": [
+        "Outbreak alerts by area",
+        "Nowcast of recent case counts",
+        "Trend dashboards"
+      ],
+      "toolIds": [
+        "tool-r",
+        "tool-statsmodels",
+        "tool-pandas"
+      ]
+    },
+    {
+      "id": "application-public-health-contact-network",
+      "title": "Network models of transmission and targeted vaccination",
+      "disciplineId": "discipline-computational-contagion-dynamics",
+      "explanation": "Infections spread along contacts that are highly heterogeneous, and network models show how targeting well-connected settings or groups can reduce transmission more than uniform strategies.",
+      "description": "Simulates spread on household, school and workplace contact networks to compare vaccination and testing strategies.",
+      "method": "Stochastic network epidemic simulation and agent-based models",
+      "methodIds": [
+        "method-network-modeling",
+        "method-agent-based-modeling",
+        "method-monte-carlo-simulation"
+      ],
+      "inputs": [
+        "Synthetic population and contact networks",
+        "Disease natural-history parameters",
+        "Candidate intervention strategies"
+      ],
+      "outputs": [
+        "Distribution of outbreak sizes",
+        "Infections averted per strategy",
+        "Most influential settings"
+      ],
+      "toolIds": [
+        "tool-epimodel",
+        "tool-networkx",
+        "tool-mesa"
+      ]
+    },
+    {
+      "id": "application-public-health-policy-evaluation",
+      "title": "Evaluating public health policy effects",
+      "disciplineId": "discipline-computational-causal-inference",
+      "explanation": "Most health policies cannot be randomized, and causal-inference methods are needed to estimate what would have happened without the policy from observational data.",
+      "description": "Estimates the effect of interventions such as taxes, smoke-free laws or screening programs on health outcomes using comparison regions and time trends.",
+      "method": "Difference-in-differences, synthetic control and interrupted time-series analysis",
+      "methodIds": [
+        "method-causal-inference",
+        "method-statistical-inference",
+        "method-time-series-modeling"
+      ],
+      "inputs": [
+        "Outcome time series by region",
+        "Policy implementation dates",
+        "Demographic and economic covariates"
+      ],
+      "outputs": [
+        "Estimated policy effect with uncertainty",
+        "Counterfactual trajectories",
+        "Robustness checks"
+      ],
+      "toolIds": [
+        "tool-dowhy",
+        "tool-r",
+        "tool-statsmodels"
+      ]
+    },
+    {
+      "id": "application-public-health-disease-mapping",
+      "title": "Small-area disease mapping and inequality analysis",
+      "disciplineId": "discipline-spatial-statistics",
+      "explanation": "Rates in small areas are unstable because of few cases, and spatial statistical models borrow strength from neighbors to reveal genuine geographic inequalities for targeting services.",
+      "description": "Produces smoothed maps of disease rates and risk factors by neighborhood and identifies clusters where outcomes are worse than expected.",
+      "method": "Bayesian hierarchical spatial models (BYM/CAR) and cluster detection statistics",
+      "methodIds": [
+        "method-spatial-modeling",
+        "method-statistical-inference"
+      ],
+      "inputs": [
+        "Case counts by small area",
+        "Population denominators",
+        "Deprivation indices"
+      ],
+      "outputs": [
+        "Smoothed relative-risk maps",
+        "Exceedance probabilities",
+        "Priority areas for programs"
+      ],
+      "toolIds": [
+        "tool-pysal",
+        "tool-geopandas",
+        "tool-pymc",
+        "tool-r"
+      ]
+    },
+    {
+      "id": "application-public-health-heat-health",
+      "title": "Heat and air-pollution health impact assessment",
+      "disciplineId": "discipline-computational-environmental-health",
+      "explanation": "Environmental exposures cause large but diffuse health burdens, and exposure–response models are needed to quantify them and design warnings and mitigation.",
+      "description": "Estimates excess deaths and hospitalizations attributable to heat waves or air pollution and evaluates warning thresholds and clean-air measures.",
+      "method": "Distributed-lag nonlinear time-series models with exposure fields from monitoring and models",
+      "methodIds": [
+        "method-time-series-modeling",
+        "method-statistical-inference",
+        "method-spatial-modeling"
+      ],
+      "inputs": [
+        "Daily mortality and hospital admissions",
+        "Temperature and pollutant concentrations",
+        "Population vulnerability data"
+      ],
+      "outputs": [
+        "Exposure–response curves",
+        "Attributable burden estimates",
+        "Recommended alert thresholds"
+      ],
+      "toolIds": [
+        "tool-r",
+        "tool-statsmodels",
+        "tool-xarray"
+      ]
+    },
+    {
+      "id": "application-public-health-resource-allocation",
+      "title": "Vaccine and testing resource allocation",
+      "disciplineId": "discipline-healthcare-operations-research",
+      "explanation": "Limited doses, tests and staff must be distributed across regions and clinics, and operations research finds allocations that maximize health benefit while meeting equity and logistic constraints.",
+      "description": "Optimizes how supplies and clinic capacity are distributed across sites and populations over time, accounting for cold-chain, staffing and access constraints.",
+      "method": "Linear and integer programming coupled with transmission model outputs",
+      "methodIds": [
+        "method-mathematical-optimization",
+        "method-spatial-modeling"
+      ],
+      "inputs": [
+        "Supply forecasts",
+        "Population needs and risk by area",
+        "Clinic capacities and travel times"
+      ],
+      "outputs": [
+        "Allocation plan by site and week",
+        "Projected coverage by group",
+        "Equity metrics"
+      ],
+      "toolIds": [
+        "tool-pulp",
+        "tool-pyomo",
+        "tool-geopandas"
+      ]
+    }
+  ],
+  "keywords": [
+    "epidemiology",
+    "surveillance",
+    "disease modeling",
+    "vaccination",
+    "health equity",
+    "nowcasting"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

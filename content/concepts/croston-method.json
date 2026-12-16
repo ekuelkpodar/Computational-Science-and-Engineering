@@ -1,0 +1,75 @@
+{
+  "id": "concept-croston-method",
+  "slug": "croston-method",
+  "name": "Croston's method",
+  "aliases": [
+    "Croston forecasting",
+    "Intermittent demand forecasting"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-inventory-management"
+  ],
+  "plainDefinition": "A forecasting method for items that sell only occasionally, like spare parts, that predicts both how big orders are and how often they come.",
+  "scientificDefinition": "Croston's method forecasts intermittent demand by separately applying simple exponential smoothing to non-zero demand sizes and to inter-demand intervals, forecasting the demand rate as their ratio; the Syntetos–Boylan approximation multiplies by (1 − α/2) to correct its positive bias.",
+  "purpose": "It provides better forecasts than ordinary smoothing for slow-moving and lumpy items, which dominate spare-parts inventories.",
+  "howItWorks": "Updates occur only in periods with non-zero demand: size estimate z and interval estimate p are smoothed with parameter α; the per-period forecast is z/p. The forecast feeds compound-distribution safety-stock calculations.",
+  "whyItMatters": "Spare parts and long-tail products represent many SKUs where stockouts are costly but demand is sporadic.",
+  "example": "A pump seal sells 0, 0, 3, 0, 0, 0, 2 units; Croston estimates a size near 2.5 and interval near 3.5 periods, forecasting about 0.7 units per period.",
+  "industryIds": [
+    "industry-airlines",
+    "industry-industrial-manufacturing",
+    "industry-retail",
+    "industry-automotive"
+  ],
+  "relatedConceptIds": [
+    "concept-safety-stock",
+    "concept-reorder-point-policy"
+  ],
+  "methodIds": [
+    "method-time-series-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Croston forecast",
+    "latex": "\\hat{y}_t = \\frac{\\hat{z}_t}{\\hat{p}_t},\\quad \\hat{z}_t = \\alpha z_t + (1-\\alpha)\\hat{z}_{t-1},\\ \\hat{p}_t = \\alpha q_t + (1-\\alpha)\\hat{p}_{t-1}",
+    "description": "Demand rate as the ratio of smoothed size to smoothed interval, updated when demand occurs.",
+    "variables": [
+      {
+        "symbol": "z_t",
+        "meaning": "observed demand size"
+      },
+      {
+        "symbol": "q_t",
+        "meaning": "observed interval since last demand"
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "smoothing parameter"
+      }
+    ]
+  },
+  "limitations": "Biased without correction, does not model obsolescence or trends, and gives point forecasts rather than full distributions.",
+  "references": [
+    {
+      "title": "Forecasting and stock control for intermittent demands",
+      "authors": [
+        "J. D. Croston"
+      ],
+      "year": 1972,
+      "type": "article",
+      "venue": "Operational Research Quarterly",
+      "doi": "10.1057/jors.1972.50",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "intermittent demand",
+    "spare parts",
+    "exponential smoothing",
+    "SBA"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

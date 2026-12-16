@@ -1,0 +1,315 @@
+{
+  "id": "discipline-information-retrieval",
+  "slug": "information-retrieval",
+  "name": "Information retrieval",
+  "acronym": "IR",
+  "aliases": [
+    "Search engine science",
+    "Information access"
+  ],
+  "primaryCategoryId": "category-04",
+  "categoryIds": [
+    "category-04"
+  ],
+  "summary": "Information retrieval designs and evaluates systems that find relevant documents, passages or items in large collections in response to user queries, from inverted indexes to neural rankers.",
+  "beginnerExplanation": "Typing a few words into a search box and getting useful pages back in a fraction of a second seems effortless, but it relies on clever science. Information retrieval studies how to organize huge collections — the web, scientific papers, products, emails — so the right items can be found fast, and how to rank results so the most useful appear first. It also asks how to measure whether a search system is actually good, using careful tests with real questions and judged answers.",
+  "technicalExplanation": "Information retrieval combines indexing, ranking, evaluation and user modeling. Inverted indexes with compressed postings support efficient Boolean and ranked retrieval with dynamic pruning (WAND, block-max WAND). Classical ranking models include the vector space model with TF–IDF weighting, probabilistic models culminating in BM25, and language-modeling approaches with Dirichlet smoothing; link analysis (PageRank, HITS) and click models add query-independent and behavioral signals. Learning-to-rank (pointwise, pairwise and listwise, e.g. LambdaMART) combines features into rankers optimized for metrics such as nDCG. Neural IR introduced dense bi-encoder retrieval with approximate nearest-neighbor search (HNSW, product quantization), late-interaction models (ColBERT), learned sparse representations (SPLADE) and cross-encoder rerankers, and now powers retrieval-augmented generation for language models. Evaluation follows the Cranfield paradigm with test collections and pooled relevance judgments (TREC, BEIR, MS MARCO), metrics such as precision, recall, MAP and nDCG, and online A/B tests and interleaving. Other topics include query understanding and expansion, conversational and multimodal search, recommendation, fairness of exposure and efficiency at web scale.",
+  "studies": "Representation, indexing, matching, ranking and evaluation methods for retrieving relevant information from large collections, and the behavior of users seeking information.",
+  "uses": [
+    "Web and enterprise search engines",
+    "Retrieval-augmented generation for question answering with language models",
+    "Systematic literature search and e-discovery in law",
+    "Product search and recommendation in e-commerce",
+    "Searching code, logs, patents and scientific literature"
+  ],
+  "problemsSolved": [
+    "Finding relevant information among billions of documents within milliseconds",
+    "Vocabulary mismatch between how users ask and how documents are written",
+    "Measuring search quality objectively and reproducibly",
+    "Language models producing unsupported answers without retrieved evidence"
+  ],
+  "buildIdeas": [
+    "A BM25 search engine over a Wikipedia subset with an inverted index written from scratch",
+    "A dense retriever fine-tuned on MS MARCO compared with BM25 on BEIR datasets",
+    "An evaluation script computing precision@10, MAP and nDCG@10 from TREC-style qrels",
+    "A hybrid lexical-plus-vector retrieval pipeline for a retrieval-augmented chatbot over course notes"
+  ],
+  "inputs": [
+    "Document collections and metadata",
+    "User queries and interaction logs",
+    "Relevance judgments for evaluation",
+    "Pretrained language models for neural ranking"
+  ],
+  "outputs": [
+    "Ranked result lists with scores",
+    "Indexes and vector stores",
+    "Evaluation metrics and significance tests",
+    "Query suggestions and snippets"
+  ],
+  "howItWorks": {
+    "inputs": "Documents are parsed, tokenized and indexed in inverted and/or vector indexes.",
+    "model": "Ranking functions — BM25, language models, learning-to-rank and neural encoders — estimate relevance.",
+    "processing": "Queries retrieve candidates efficiently, rerankers reorder them, and results are evaluated offline and online.",
+    "outputs": "Users receive ranked results or grounded answers, and logs feed back into ranking improvements."
+  },
+  "conceptIds": [
+    "concept-inverted-index",
+    "concept-tf-idf",
+    "concept-bm25",
+    "concept-dense-retrieval",
+    "concept-precision-and-recall",
+    "concept-normalized-discounted-cumulative-gain",
+    "concept-pagerank",
+    "concept-word-embedding"
+  ],
+  "mathematicalFoundationIds": [
+    "math-probability-theory",
+    "math-linear-algebra",
+    "math-statistics",
+    "math-graph-theory",
+    "math-information-theory"
+  ],
+  "algorithms": [
+    "BM25 ranking",
+    "WAND/block-max WAND dynamic pruning",
+    "PageRank",
+    "LambdaMART learning-to-rank",
+    "HNSW approximate nearest-neighbor search",
+    "Cross-encoder reranking"
+  ],
+  "models": [
+    "Vector space model",
+    "Probabilistic relevance framework",
+    "Query-likelihood language models",
+    "Dense bi-encoder and late-interaction neural rankers"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-statistical-inference",
+    "method-network-modeling",
+    "method-information-theory"
+  ],
+  "industries": [
+    {
+      "id": "industry-digital-commerce",
+      "explanation": "Product search and ranking directly affect conversion, so retailers invest heavily in relevance tuning and learning-to-rank."
+    },
+    {
+      "id": "industry-legal-services",
+      "explanation": "E-discovery and legal research depend on high-recall retrieval over millions of documents."
+    },
+    {
+      "id": "industry-healthcare",
+      "explanation": "Clinicians and researchers search literature and records for evidence, where missing relevant studies can bias conclusions."
+    },
+    {
+      "id": "industry-artificial-intelligence",
+      "explanation": "Retrieval-augmented generation grounds language-model answers in retrieved evidence to reduce hallucinations."
+    },
+    {
+      "id": "industry-media-and-entertainment",
+      "explanation": "Streaming and news platforms use retrieval and ranking to surface content from large catalogs."
+    }
+  ],
+  "applications": [
+    "Web search",
+    "Retrieval-augmented generation",
+    "Systematic review screening",
+    "E-commerce product search",
+    "Patent prior-art search"
+  ],
+  "toolIds": [
+    "tool-python",
+    "tool-scikit-learn",
+    "tool-hugging-face-transformers",
+    "tool-pytorch",
+    "tool-duckdb",
+    "tool-postgresql"
+  ],
+  "datasets": [
+    "TREC test collections",
+    "MS MARCO passage and document ranking",
+    "BEIR benchmark",
+    "Cranfield collection"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-semantics",
+      "explanation": "Semantic representations help match queries and documents beyond exact words."
+    },
+    {
+      "id": "discipline-knowledge-graph-computation",
+      "explanation": "Entity-centric search and knowledge panels use knowledge graphs alongside document retrieval."
+    },
+    {
+      "id": "discipline-computational-bibliometrics",
+      "explanation": "Citation-based ranking ideas such as PageRank trace back to bibliometric citation analysis, and IR supports literature search."
+    },
+    {
+      "id": "discipline-machine-learning",
+      "explanation": "Learning-to-rank and neural retrieval are machine-learning applications."
+    },
+    {
+      "id": "discipline-computational-linguistics",
+      "explanation": "Tokenization, stemming and language models from NLP are core IR components."
+    },
+    {
+      "id": "discipline-computational-advertising",
+      "explanation": "Sponsored search combines retrieval, ranking and auctions."
+    }
+  ],
+  "prerequisites": [
+    "Probability and statistics",
+    "Linear algebra",
+    "Data structures and algorithms",
+    "Python programming"
+  ],
+  "prerequisiteIds": [
+    "math-probability-theory",
+    "math-linear-algebra",
+    "discipline-machine-learning"
+  ],
+  "limitations": [
+    "Relevance is subjective and context-dependent, so test-collection judgments are incomplete approximations.",
+    "Neural rankers can fail on out-of-domain queries, rare entities and adversarial content.",
+    "Offline metrics do not always predict online user satisfaction.",
+    "Ranking systems can amplify bias and create unfair exposure for content producers."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Search engineer",
+    "Relevance engineer",
+    "Machine-learning engineer for ranking",
+    "Information scientist"
+  ],
+  "computationalRequirements": "Small collections index on a laptop; web-scale indexes require distributed clusters, and neural retrieval needs GPUs for encoding and training.",
+  "learningResources": [
+    {
+      "title": "Introduction to Information Retrieval",
+      "type": "book",
+      "authors": [
+        "Christopher D. Manning",
+        "Prabhakar Raghavan",
+        "Hinrich Schütze"
+      ]
+    },
+    {
+      "title": "Search Engines: Information Retrieval in Practice",
+      "type": "book",
+      "authors": [
+        "W. Bruce Croft",
+        "Donald Metzler",
+        "Trevor Strohman"
+      ]
+    },
+    {
+      "title": "Pretrained Transformers for Text Ranking: BERT and Beyond",
+      "type": "book",
+      "authors": [
+        "Jimmy Lin",
+        "Rodrigo Nogueira",
+        "Andrew Yates"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Introduction to Information Retrieval",
+      "authors": [
+        "Christopher D. Manning",
+        "Prabhakar Raghavan",
+        "Hinrich Schütze"
+      ],
+      "year": 2008,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "The probabilistic relevance framework: BM25 and beyond",
+      "authors": [
+        "Stephen Robertson",
+        "Hugo Zaragoza"
+      ],
+      "year": 2009,
+      "type": "review",
+      "venue": "Foundations and Trends in Information Retrieval",
+      "peerReviewed": true
+    },
+    {
+      "title": "Cumulated gain-based evaluation of IR techniques",
+      "authors": [
+        "Kalervo Järvelin",
+        "Jaana Kekäläinen"
+      ],
+      "year": 2002,
+      "type": "article",
+      "venue": "ACM Transactions on Information Systems",
+      "peerReviewed": true
+    },
+    {
+      "title": "Dense passage retrieval for open-domain question answering",
+      "authors": [
+        "Vladimir Karpukhin",
+        "Barlas Oğuz",
+        "Sewon Min",
+        "Patrick Lewis",
+        "Ledell Wu",
+        "Sergey Edunov",
+        "Danqi Chen",
+        "Wen-tau Yih"
+      ],
+      "year": 2020,
+      "type": "article",
+      "venue": "Proceedings of EMNLP",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Okapi BM25",
+      "latex": "\\mathrm{score}(D,Q)=\\sum_{q\\in Q}\\mathrm{IDF}(q)\\frac{f(q,D)(k_1+1)}{f(q,D)+k_1\\left(1-b+b\\frac{|D|}{\\mathrm{avgdl}}\\right)}",
+      "description": "Probabilistic lexical relevance score with term-frequency saturation and length normalization.",
+      "variables": [
+        {
+          "symbol": "f(q,D)",
+          "meaning": "term frequency"
+        },
+        {
+          "symbol": "|D|",
+          "meaning": "document length"
+        },
+        {
+          "symbol": "k_1, b",
+          "meaning": "parameters"
+        }
+      ]
+    },
+    {
+      "name": "nDCG@k",
+      "latex": "\\mathrm{nDCG@}k = \\frac{1}{\\mathrm{IDCG@}k}\\sum_{i=1}^{k}\\frac{2^{rel_i}-1}{\\log_2(i+1)}",
+      "description": "Rank-discounted graded relevance normalized by the ideal ranking.",
+      "variables": [
+        {
+          "symbol": "rel_i",
+          "meaning": "graded relevance at rank i"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-machine-learning",
+    "engine-statistical",
+    "engine-knowledge-representation"
+  ],
+  "keywords": [
+    "search engines",
+    "ranking",
+    "BM25",
+    "dense retrieval",
+    "evaluation",
+    "RAG"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

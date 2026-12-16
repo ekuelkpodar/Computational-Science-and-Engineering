@@ -1,0 +1,81 @@
+{
+  "id": "concept-smoothed-particle-hydrodynamics",
+  "slug": "smoothed-particle-hydrodynamics",
+  "name": "Smoothed-particle hydrodynamics",
+  "aliases": [
+    "SPH"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-hydrodynamics"
+  ],
+  "plainDefinition": "A way of simulating splashing water by representing it as many small moving particles that carry mass and velocity and push on their neighbors, rather than using a fixed grid.",
+  "scientificDefinition": "Smoothed-particle hydrodynamics (SPH) is a meshless Lagrangian method that approximates field quantities and their gradients by kernel-weighted sums over neighboring particles within a smoothing length h; for free-surface flows the weakly compressible variant (WCSPH) closes the momentum equation with a stiff equation of state, while incompressible SPH solves a pressure Poisson equation; density diffusion, artificial viscosity and particle shifting stabilize the scheme.",
+  "purpose": "SPH handles violent free-surface flows with fragmentation, splashing and large deformations that are difficult for grid methods.",
+  "howItWorks": "Represent the fluid by particles with mass, velocity and density. At each step, find neighbors within the kernel radius, compute density and pressure gradients and viscous forces by kernel sums, update velocities and positions explicitly, and enforce boundaries with dummy or ghost particles. GPU parallelization makes millions of particles feasible.",
+  "whyItMatters": "It is widely used for slamming, green water on deck, sloshing, dam breaks and wave impacts on coastal structures.",
+  "example": "A WCSPH simulation of a dam break reproduces the surge front position measured by Martin and Moyce and the impact pressure on a downstream wall.",
+  "industryIds": [
+    "industry-maritime-transportation",
+    "industry-oil-and-gas",
+    "industry-civil-engineering",
+    "industry-renewable-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-volume-of-fluid-method",
+    "concept-navier-stokes-equations",
+    "concept-discrete-element-method"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-multiphysics-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "SPH kernel interpolation",
+    "latex": "A(\\mathbf{r}_i) \\approx \\sum_{j} \\frac{m_j}{\\rho_j} A_j\\, W(|\\mathbf{r}_i - \\mathbf{r}_j|, h)",
+    "description": "Field value at particle i approximated by a kernel-weighted sum over neighbors.",
+    "variables": [
+      {
+        "symbol": "m_j, \\rho_j",
+        "meaning": "mass and density of particle j"
+      },
+      {
+        "symbol": "A_j",
+        "meaning": "field value at particle j"
+      },
+      {
+        "symbol": "W",
+        "meaning": "smoothing kernel"
+      },
+      {
+        "symbol": "h",
+        "meaning": "smoothing length"
+      }
+    ]
+  },
+  "limitations": "SPH pressures are noisy, convergence is slower than grid methods, boundary conditions are difficult, and weakly compressible versions need small time steps.",
+  "references": [
+    {
+      "title": "Smoothed particle hydrodynamics",
+      "authors": [
+        "J. J. Monaghan"
+      ],
+      "year": 1992,
+      "type": "review",
+      "venue": "Annual Review of Astronomy and Astrophysics",
+      "doi": "10.1146/annurev.aa.30.090192.002551",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "SPH",
+    "meshless method",
+    "Lagrangian particles",
+    "WCSPH",
+    "DualSPHysics"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

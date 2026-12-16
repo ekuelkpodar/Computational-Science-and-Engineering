@@ -1,0 +1,71 @@
+{
+  "id": "concept-amdahls-law",
+  "slug": "amdahls-law",
+  "name": "Amdahl's law",
+  "aliases": [],
+  "conceptType": "law",
+  "parentDisciplineIds": [
+    "discipline-parallel-computing",
+    "discipline-high-performance-computing"
+  ],
+  "plainDefinition": "A formula showing that the part of a program that cannot be parallelized limits how much faster the whole program can get, no matter how many processors you add.",
+  "scientificDefinition": "Amdahl's law gives the speed-up of a fixed-size workload with serial fraction s = 1 − p on N processors as S(N) = 1/(s + p/N), bounded above by 1/s as N → ∞. It models strong scaling under the assumption that the parallel part divides perfectly.",
+  "purpose": "It tells developers where optimization effort pays off and warns that serial bottlenecks — I/O, initialization, reductions, synchronization — cap achievable speed-up.",
+  "howItWorks": "Split the run time into a part that must run sequentially and a part that can be divided among processors. With N processors the parallel part shrinks by a factor N while the serial part does not, so the total time approaches the serial time and the speed-up saturates.",
+  "whyItMatters": "Amdahl's law is the first sanity check for any parallelization project and explains why scalable HPC codes eliminate even tiny serial sections.",
+  "example": "If 5% of a simulation is serial, the maximum speed-up is 20×; with 64 cores the speed-up is 1/(0.05 + 0.95/64) ≈ 15.4×.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-data-centers"
+  ],
+  "relatedConceptIds": [
+    "concept-gustafsons-law",
+    "concept-strong-and-weak-scaling",
+    "concept-load-balancing"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Amdahl's law",
+    "latex": "S(N) = \\frac{1}{(1-p) + \\dfrac{p}{N}} \\;\\le\\; \\frac{1}{1-p}",
+    "description": "Speed-up of a fixed workload when a fraction p is perfectly parallelized over N processors.",
+    "variables": [
+      {
+        "symbol": "S(N)",
+        "meaning": "speed-up on N processors"
+      },
+      {
+        "symbol": "p",
+        "meaning": "parallelizable fraction of the run time"
+      },
+      {
+        "symbol": "N",
+        "meaning": "number of processors"
+      }
+    ]
+  },
+  "limitations": "It ignores communication and synchronization overheads that can make speed-up decrease, assumes the serial fraction is fixed, and does not account for larger problems being solved on bigger machines (addressed by Gustafson's law) or for superlinear cache effects.",
+  "references": [
+    {
+      "title": "Validity of the single processor approach to achieving large scale computing capabilities",
+      "authors": [
+        "Gene M. Amdahl"
+      ],
+      "year": 1967,
+      "type": "article",
+      "venue": "AFIPS Spring Joint Computer Conference Proceedings",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "speedup",
+    "serial fraction",
+    "strong scaling",
+    "parallel efficiency"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

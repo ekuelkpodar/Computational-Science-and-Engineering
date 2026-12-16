@@ -1,0 +1,67 @@
+{
+  "id": "concept-quaternion",
+  "slug": "quaternion",
+  "name": "Quaternion (attitude representation)",
+  "aliases": [
+    "Euler parameters",
+    "Attitude quaternion"
+  ],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-computational-spacecraft-dynamics",
+    "discipline-computational-flight-dynamics",
+    "discipline-computational-astronautics"
+  ],
+  "plainDefinition": "A set of four numbers used to describe which way a spacecraft or aircraft is pointing, which avoids the mathematical glitches that happen with ordinary angles when the vehicle points straight up.",
+  "scientificDefinition": "A unit quaternion q = (q₀, q₁, q₂, q₃) with ‖q‖ = 1 represents a 3D rotation as cos(θ/2) + sin(θ/2) ê, composing rotations by quaternion multiplication; its kinematic equation q̇ = ½ q ⊗ (0, ω) is free of the singularities (gimbal lock) of three-parameter representations such as Euler angles.",
+  "purpose": "Quaternions are the standard attitude parameterization in spacecraft attitude determination and control, flight simulators, inertial navigation and robotics.",
+  "howItWorks": "Attitude is propagated by integrating the quaternion kinematic equation with measured or simulated angular rates, renormalizing to unit length to counter numerical drift. Rotations of vectors use q ⊗ v ⊗ q*. In estimation (multiplicative extended Kalman filters), attitude errors are represented by small three-parameter error quaternions to respect the unit-norm constraint. Conversion to Euler angles is used only for display.",
+  "whyItMatters": "Singularity-free attitude handling is essential for vehicles that tumble, point anywhere in the sky or perform aerobatic maneuvers.",
+  "example": "A star-tracker on a satellite outputs its orientation as a quaternion, which the onboard attitude controller compares with a target quaternion to compute reaction-wheel commands.",
+  "industryIds": [
+    "industry-space-exploration",
+    "industry-aerospace",
+    "industry-robotics",
+    "industry-media-and-entertainment"
+  ],
+  "relatedConceptIds": [
+    "concept-eulers-rotational-equations",
+    "concept-rigid-body-equations-of-motion",
+    "concept-kalman-filter"
+  ],
+  "methodIds": [
+    "method-linear-algebra",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Quaternion kinematics",
+    "latex": "\\dot{\\mathbf{q}}=\\tfrac{1}{2}\\,\\mathbf{q}\\otimes\\begin{pmatrix}0\\\\ \\boldsymbol{\\omega}\\end{pmatrix}",
+    "description": "Time derivative of the attitude quaternion driven by body angular velocity.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{q}",
+        "meaning": "unit attitude quaternion"
+      },
+      {
+        "symbol": "\\boldsymbol{\\omega}",
+        "meaning": "body angular velocity"
+      },
+      {
+        "symbol": "\\otimes",
+        "meaning": "quaternion product"
+      }
+    ]
+  },
+  "limitations": "Quaternions double-cover rotations (q and −q represent the same attitude), require normalization and are less intuitive for humans than Euler angles.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "attitude",
+    "gimbal lock",
+    "rotation",
+    "Euler parameters"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

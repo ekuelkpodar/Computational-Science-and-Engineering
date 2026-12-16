@@ -1,0 +1,76 @@
+{
+  "id": "concept-boundary-element-method",
+  "slug": "boundary-element-method",
+  "name": "Boundary element method",
+  "aliases": [
+    "BEM",
+    "Boundary integral method"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-acoustics",
+    "discipline-computational-fracture-mechanics",
+    "discipline-computational-aeroacoustics"
+  ],
+  "plainDefinition": "A simulation method that only needs a mesh on the surface of an object, not the space around it, which is handy for problems like sound radiating into open air.",
+  "scientificDefinition": "The boundary element method reformulates a linear PDE with known fundamental solution (Green's function) as a boundary integral equation, discretizes only the boundary into elements and solves for surface unknowns; field values elsewhere follow from the integral representation. It yields dense, often non-symmetric systems accelerated by fast multipole or hierarchical matrix methods.",
+  "purpose": "BEM excels for unbounded-domain problems (acoustic radiation and scattering, electrostatics, potential flow) and for problems where surface data dominate, such as crack analysis.",
+  "howItWorks": "Using Green's identity, the solution inside the domain is expressed in terms of boundary pressure and normal velocity. Collocation or Galerkin discretization gives a dense matrix equation. The Sommerfeld radiation condition is satisfied automatically. Special treatments (Burton–Miller, CHIEF) remove spurious irregular frequencies in exterior acoustics, and singular integrals require careful quadrature.",
+  "whyItMatters": "Reducing dimensionality by one simplifies meshing and naturally handles infinite domains, making BEM the standard for loudspeaker radiation and sonar target strength.",
+  "example": "Predicting the sound radiated by a vibrating engine block uses BEM on the block's surface mesh, with surface velocities taken from a structural finite element analysis.",
+  "industryIds": [
+    "industry-automotive",
+    "industry-consumer-goods",
+    "industry-maritime-transportation",
+    "industry-aerospace"
+  ],
+  "relatedConceptIds": [
+    "concept-helmholtz-equation",
+    "concept-finite-element-method",
+    "concept-panel-method"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Boundary integral equation (Helmholtz)",
+    "latex": "c(\\mathbf{x})p(\\mathbf{x})=\\int_{\\Gamma}\\left(G\\frac{\\partial p}{\\partial n}-p\\frac{\\partial G}{\\partial n}\\right)d\\Gamma,\\qquad G=\\frac{e^{-ik r}}{4\\pi r}",
+    "description": "Pressure at a point from boundary pressure and normal derivative weighted by the free-space Green's function.",
+    "variables": [
+      {
+        "symbol": "p",
+        "meaning": "acoustic pressure"
+      },
+      {
+        "symbol": "G",
+        "meaning": "free-space Green's function"
+      },
+      {
+        "symbol": "c(\\mathbf{x})",
+        "meaning": "geometry coefficient (1/2 on smooth boundary)"
+      },
+      {
+        "symbol": "k",
+        "meaning": "wavenumber"
+      },
+      {
+        "symbol": "r",
+        "meaning": "distance"
+      }
+    ]
+  },
+  "limitations": "Requires a known fundamental solution, so it suits linear homogeneous media; dense matrices scale poorly without fast methods, and nonlinear or heterogeneous problems are awkward.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "BEM",
+    "boundary integral",
+    "Green's function",
+    "fast multipole",
+    "exterior acoustics"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

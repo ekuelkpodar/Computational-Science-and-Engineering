@@ -1,0 +1,80 @@
+{
+  "id": "concept-geographically-weighted-regression",
+  "slug": "geographically-weighted-regression",
+  "name": "Geographically weighted regression",
+  "aliases": [
+    "GWR",
+    "Multiscale GWR",
+    "MGWR"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-geography",
+    "discipline-computational-spatial-science"
+  ],
+  "plainDefinition": "A version of regression that fits a separate, locally weighted model at every location so that the effect of a variable can be stronger in one area and weaker in another.",
+  "scientificDefinition": "Geographically weighted regression estimates location-specific coefficients β(u_i, v_i) by weighted least squares, where observations are weighted by a distance-decay kernel centered on each regression point; the kernel bandwidth is chosen by cross-validation or AIC.",
+  "purpose": "It explores spatial nonstationarity — places where the relationship between variables differs — that a single global regression would average away.",
+  "howItWorks": "For each location, nearby observations receive high weights and distant ones low weights according to a Gaussian or bisquare kernel. A weighted least-squares regression is solved with these weights, producing local coefficients and local R². The bandwidth controls smoothness; multiscale GWR allows each covariate its own bandwidth. Coefficient surfaces are then mapped.",
+  "whyItMatters": "Policies based on a global average effect can be wrong in many places; GWR reveals where relationships are strong, weak or even reversed.",
+  "example": "A GWR of house prices might show that an extra bedroom adds much more value in suburban areas with families than in the city center where floor space per room is constrained.",
+  "industryIds": [
+    "industry-commercial-real-estate",
+    "industry-public-health",
+    "industry-government"
+  ],
+  "relatedConceptIds": [
+    "concept-spatial-autocorrelation",
+    "concept-spatial-lag-model",
+    "concept-hedonic-pricing-model"
+  ],
+  "methodIds": [
+    "method-spatial-modeling",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Local GWR estimator",
+    "latex": "\\hat{\\boldsymbol{\\beta}}(u_i,v_i) = \\left(\\mathbf{X}^{\\top}\\mathbf{W}_i\\mathbf{X}\\right)^{-1}\\mathbf{X}^{\\top}\\mathbf{W}_i\\mathbf{y}",
+    "description": "Weighted least squares with a diagonal weight matrix W_i built from a distance-decay kernel around location i.",
+    "variables": [
+      {
+        "symbol": "(u_i, v_i)",
+        "meaning": "coordinates of regression point i"
+      },
+      {
+        "symbol": "\\mathbf{W}_i",
+        "meaning": "diagonal matrix of kernel weights for location i"
+      },
+      {
+        "symbol": "\\mathbf{X}, \\mathbf{y}",
+        "meaning": "covariates and response"
+      }
+    ]
+  },
+  "limitations": "Local coefficients are correlated and can show spurious variation, especially with multicollinearity; GWR is best treated as exploratory rather than as proof of causal spatial variation.",
+  "references": [
+    {
+      "title": "Geographically weighted regression: a method for exploring spatial nonstationarity",
+      "authors": [
+        "Chris Brunsdon",
+        "A. Stewart Fotheringham",
+        "Martin E. Charlton"
+      ],
+      "year": 1996,
+      "type": "article",
+      "venue": "Geographical Analysis",
+      "doi": "10.1111/j.1538-4632.1996.tb00936.x",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "GWR",
+    "spatial nonstationarity",
+    "local regression",
+    "kernel bandwidth"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

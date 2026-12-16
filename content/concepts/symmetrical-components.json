@@ -1,0 +1,61 @@
+{
+  "id": "concept-symmetrical-components",
+  "slug": "symmetrical-components",
+  "name": "Symmetrical components",
+  "aliases": [
+    "Fortescue transformation",
+    "Sequence components"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-power-engineering"
+  ],
+  "plainDefinition": "A mathematical trick that breaks an unbalanced set of three-phase voltages or currents into three balanced sets, making faults and unbalanced conditions much easier to calculate.",
+  "scientificDefinition": "Symmetrical components, introduced by C. L. Fortescue in 1918, decompose any set of three phasors into positive-, negative- and zero-sequence sets via the transformation with operator a = e^{j2π/3}; for symmetric networks the sequence networks decouple, so unbalanced faults are analyzed by interconnecting them at the fault point.",
+  "purpose": "It is the standard method for computing currents and voltages during unbalanced faults (single line-to-ground, line-to-line) and for analyzing unbalance in machines and networks.",
+  "howItWorks": "Phase quantities are transformed to sequence quantities. Each component has its own network: positive-sequence (normal operation), negative-sequence (reverse rotation) and zero-sequence (in-phase, depending on grounding and transformer connections). A fault type determines how the sequence networks connect — for a single line-to-ground fault they are in series — and solving the combined circuit yields fault currents, which are transformed back to phases.",
+  "whyItMatters": "Breaker ratings, protective relay settings and grounding design all rely on fault currents computed with sequence networks.",
+  "example": "For a bolted single line-to-ground fault, the fault current equals 3V/(Z1 + Z2 + Z0), so a transformer grounded through a resistor greatly limits ground-fault current by increasing Z0.",
+  "industryIds": [
+    "industry-electricity",
+    "industry-industrial-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-per-unit-system",
+    "concept-swing-equation"
+  ],
+  "methodIds": [
+    "method-linear-algebra",
+    "method-network-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Fortescue transformation",
+    "latex": "\\begin{bmatrix} V_a \\\\ V_b \\\\ V_c \\end{bmatrix} = \\begin{bmatrix} 1 & 1 & 1 \\\\ 1 & a^2 & a \\\\ 1 & a & a^2 \\end{bmatrix} \\begin{bmatrix} V_0 \\\\ V_1 \\\\ V_2 \\end{bmatrix}, \\qquad a = e^{j2\\pi/3}",
+    "description": "Phase voltages expressed as sums of zero-, positive- and negative-sequence components.",
+    "variables": [
+      {
+        "symbol": "V_a, V_b, V_c",
+        "meaning": "phase voltage phasors"
+      },
+      {
+        "symbol": "V_0, V_1, V_2",
+        "meaning": "zero-, positive- and negative-sequence components"
+      },
+      {
+        "symbol": "a",
+        "meaning": "120-degree rotation operator"
+      }
+    ]
+  },
+  "limitations": "Decoupling requires symmetric (transposed, balanced) network parameters; untransposed lines and unbalanced distribution feeders, as well as converter-interfaced sources with current limits, require full phase-domain models.",
+  "difficulty": "intermediate",
+  "keywords": [
+    "fault analysis",
+    "unbalanced systems",
+    "sequence networks",
+    "protection"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

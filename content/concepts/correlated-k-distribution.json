@@ -1,0 +1,82 @@
+{
+  "id": "concept-correlated-k-distribution",
+  "slug": "correlated-k-distribution",
+  "name": "Correlated-k distribution",
+  "aliases": [
+    "k-distribution method",
+    "CKD"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-atmospheric-physics",
+    "discipline-computational-climatology"
+  ],
+  "plainDefinition": "A clever reordering trick that lets climate models handle the millions of jagged absorption lines of gases like water vapor and CO₂ with just a few calculations.",
+  "scientificDefinition": "The correlated-k method replaces integration over wavenumber within a spectral band by integration over the cumulative probability g of the absorption coefficient k, giving a smooth, monotonic k(g) that can be sampled with a few quadrature points; it assumes spectral correlation of k across pressure and temperature levels, and is the basis of schemes such as RRTMG.",
+  "purpose": "It provides near line-by-line accuracy for atmospheric heating rates at a tiny fraction of the cost.",
+  "howItWorks": "For each band, absorption coefficients from line-by-line calculations are sorted to form k(g) and tabulated as functions of pressure, temperature and gas amounts. At run time, radiative transfer is solved for each g-point as if it were monochromatic, and results are weighted and summed. Overlapping gases are handled with binary-parameter or random-overlap approaches.",
+  "whyItMatters": "Without it, accurate longwave and shortwave calculations in climate models would be computationally prohibitive.",
+  "example": "RRTMG's longwave scheme uses 16 bands with a total of 140 g-points to reproduce line-by-line fluxes within about 1 W/m².",
+  "industryIds": [
+    "industry-weather-forecasting",
+    "industry-climate-technology",
+    "industry-aerospace"
+  ],
+  "relatedConceptIds": [
+    "concept-radiative-transfer-equation",
+    "concept-two-stream-approximation",
+    "concept-radiative-forcing"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-model-reduction"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Band transmission via k-distribution",
+    "latex": "\\bar{T}(u) = \\frac{1}{\\Delta\\nu}\\int_{\\Delta\\nu} e^{-k_\\nu u}\\,d\\nu = \\int_0^1 e^{-k(g) u}\\,dg \\approx \\sum_j w_j\\, e^{-k(g_j) u}",
+    "description": "Band-mean transmission computed by quadrature over cumulative probability g.",
+    "variables": [
+      {
+        "symbol": "u",
+        "meaning": "absorber amount"
+      },
+      {
+        "symbol": "k_\\nu",
+        "meaning": "absorption coefficient"
+      },
+      {
+        "symbol": "g",
+        "meaning": "cumulative probability"
+      },
+      {
+        "symbol": "w_j",
+        "meaning": "quadrature weights"
+      }
+    ]
+  },
+  "limitations": "The correlation assumption breaks down in inhomogeneous paths where line shapes change with pressure, and treating overlapping gases adds error.",
+  "references": [
+    {
+      "title": "A description of the correlated k distribution method for modeling nongray gaseous absorption, thermal emission, and multiple scattering in vertically inhomogeneous atmospheres",
+      "authors": [
+        "Andrew A. Lacis",
+        "Valdar Oinas"
+      ],
+      "year": 1991,
+      "type": "article",
+      "venue": "Journal of Geophysical Research: Atmospheres",
+      "doi": "10.1029/90JD01945",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "expert",
+  "keywords": [
+    "gaseous absorption",
+    "RRTMG",
+    "spectral integration",
+    "radiation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

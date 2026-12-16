@@ -1,0 +1,85 @@
+{
+  "id": "concept-lee-carter-model",
+  "slug": "lee-carter-model",
+  "name": "Lee–Carter model",
+  "aliases": [
+    "Lee-Carter mortality model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-actuarial-science",
+    "discipline-computational-econometrics"
+  ],
+  "plainDefinition": "A model that forecasts how death rates at every age will fall in future years by finding one common time trend and how strongly each age follows it.",
+  "scientificDefinition": "The Lee–Carter model represents log central death rates as ln m_{x,t} = a_x + b_x k_t + ε_{x,t}, where a_x is the average age profile, k_t a time-varying mortality index and b_x age-specific sensitivities, identified by Σb_x = 1 and Σk_t = 0. Parameters are estimated by singular value decomposition (or Poisson maximum likelihood), and k_t is forecast as a random walk with drift.",
+  "purpose": "It projects mortality and life expectancy for pension funding, annuity pricing, longevity-risk management and social-security planning.",
+  "howItWorks": "Arrange log death rates in an age × year matrix, subtract age means, take the first SVD component to get b_x and k_t, re-estimate k_t to match observed deaths, fit an ARIMA (usually random walk with drift) to k_t, and simulate future paths to obtain fan charts for life expectancy and annuity values. Extensions add cohort effects (Renshaw–Haberman), multiple factors, or Bayesian estimation; the Cairns–Blake–Dowd model targets older ages.",
+  "whyItMatters": "Longevity improvements drive the cost of pensions and annuities; a transparent, stochastic forecast allows insurers and governments to price and hedge longevity risk.",
+  "example": "Fitted to U.S. data 1933–1987, the original Lee–Carter study found a steady linear decline in k_t, implying continued gains in life expectancy that were then projected with uncertainty bands.",
+  "industryIds": [
+    "industry-insurance",
+    "industry-government",
+    "industry-investment-management"
+  ],
+  "relatedConceptIds": [
+    "concept-vector-autoregression",
+    "concept-solvency-capital-requirement"
+  ],
+  "methodIds": [
+    "method-time-series-modeling",
+    "method-statistical-inference",
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Lee–Carter specification",
+    "latex": "\\ln m_{x,t} = a_x + b_x\\,k_t + \\varepsilon_{x,t},\\qquad k_t = k_{t-1} + d + e_t",
+    "description": "Log mortality decomposed into an age profile and an age-weighted time index that follows a random walk with drift.",
+    "variables": [
+      {
+        "symbol": "m_{x,t}",
+        "meaning": "central death rate at age x in year t"
+      },
+      {
+        "symbol": "a_x",
+        "meaning": "average log mortality by age"
+      },
+      {
+        "symbol": "b_x",
+        "meaning": "age sensitivity"
+      },
+      {
+        "symbol": "k_t",
+        "meaning": "mortality index"
+      },
+      {
+        "symbol": "d",
+        "meaning": "drift"
+      }
+    ]
+  },
+  "limitations": "A single factor implies perfectly correlated improvements across ages; age patterns of improvement change over time; forecasts are sensitive to the fitting period; and shocks like pandemics are not captured.",
+  "references": [
+    {
+      "title": "Modeling and Forecasting U.S. Mortality",
+      "authors": [
+        "Ronald D. Lee",
+        "Lawrence R. Carter"
+      ],
+      "type": "article",
+      "year": 1992,
+      "venue": "Journal of the American Statistical Association",
+      "doi": "10.1080/01621459.1992.10475265",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "mortality forecasting",
+    "longevity risk",
+    "SVD",
+    "life tables"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

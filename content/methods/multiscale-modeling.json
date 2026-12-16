@@ -1,0 +1,210 @@
+{
+  "id": "method-multiscale-modeling",
+  "number": 26,
+  "slug": "multiscale-modeling",
+  "name": "Multiscale modeling",
+  "icon": "Layers",
+  "definition": "Multiscale modeling couples models that operate at different length and time scales—quantum, atomistic, mesoscale and continuum—so that macroscopic predictions inherit accuracy from fine-scale physics without simulating everything at the finest resolution.",
+  "whatItDoes": "Many properties are decided at small scales but observed at large ones: fracture starts at crack-tip atoms, battery degradation at electrode particles, and drug action at binding sites. Multiscale methods either pass parameters upward (sequential or hierarchical coupling, e.g. computing elastic constants or reaction rates with atomistic simulation and feeding them to continuum models) or run scales concurrently, embedding a fine model only where needed (QM/MM, quasicontinuum, FE²). Homogenization and averaging theory derive effective equations rigorously when scales are separated, and heterogeneous multiscale methods compute missing constitutive data on the fly.",
+  "whenToUse": [
+    "Macroscale behavior depends on microstructure or atomistic mechanisms that continuum constitutive laws cannot capture",
+    "Fine-scale simulation of the whole system is computationally impossible but is needed locally (crack tips, active sites, interfaces)",
+    "Effective properties of composites, porous media or polycrystals must be derived from their microstructure",
+    "Physics-based constitutive laws are needed where experimental data are lacking"
+  ],
+  "whenNotToUse": [
+    "Scales are not separated and no coupling strategy is validated; naive coupling can create spurious artifacts at interfaces",
+    "A single-scale model with calibrated parameters already predicts the quantity of interest adequately",
+    "Fine-scale models are themselves too uncertain to add predictive value"
+  ],
+  "requiredData": [
+    "Fine-scale models and parameters (interatomic potentials, electronic structure settings)",
+    "Microstructure descriptions (grain maps, porosity, fiber layouts)",
+    "Macroscale geometry, loads and boundary conditions",
+    "Data at each scale for validation"
+  ],
+  "assumptions": [
+    "Sufficient scale separation exists for averaging or homogenization, or concurrent coupling handles regions where it fails",
+    "Information transferred between scales (stresses, rates, fluxes) is consistent and conserves key quantities",
+    "Representative volume elements are large enough to be statistically representative"
+  ],
+  "mathematicalFoundationIds": [
+    "math-partial-differential-equations",
+    "math-statistical-mechanics",
+    "math-continuum-mechanics",
+    "math-quantum-mechanics",
+    "math-functional-analysis",
+    "math-stochastic-processes"
+  ],
+  "costConsiderations": "Cost depends on how often fine-scale models are called: sequential approaches precompute a few fine-scale simulations, while concurrent FE² runs a microscale simulation at every macroscale integration point and time step, multiplying cost enormously unless surrogates or reduced-order models replace the fine scale. QM/MM cost is dominated by the quantum region (DFT scales roughly as O(N^3)). Load balancing across scales on HPC systems is a practical challenge.",
+  "outputs": [
+    "Effective material properties and constitutive laws",
+    "Coupled macroscale fields informed by microscale physics",
+    "Localized fine-scale detail in critical regions",
+    "Scale-bridging parameters (rates, moduli, diffusivities)"
+  ],
+  "applications": [
+    "Predicting composite laminate strength from fiber–matrix micromechanics",
+    "Enzyme reaction mechanisms with QM/MM",
+    "Battery electrode degradation linking particle-level chemistry to cell performance",
+    "Crystal plasticity models informed by dislocation dynamics",
+    "Blood flow models coupling vessel-scale hemodynamics with cell-scale mechanics",
+    "Atmospheric models with parameterized cloud microphysics"
+  ],
+  "industryIds": [
+    "industry-materials-science",
+    "industry-aerospace",
+    "industry-energy",
+    "industry-pharmaceuticals",
+    "industry-semiconductor-manufacturing",
+    "industry-automotive"
+  ],
+  "toolIds": [
+    "tool-lammps",
+    "tool-quantum-espresso",
+    "tool-moose",
+    "tool-fenicsx",
+    "tool-openmm",
+    "tool-ase",
+    "tool-comsol-multiphysics",
+    "tool-pymor"
+  ],
+  "educationalExamples": [
+    "Compute the effective conductivity of a two-phase laminate numerically and compare with the arithmetic and harmonic averages",
+    "Use molecular dynamics in LAMMPS to estimate a diffusion coefficient and feed it into a continuum diffusion model",
+    "Homogenize a 1D periodic elasticity problem and compare the full and homogenized solutions as the period shrinks"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-homogenization",
+      "name": "Asymptotic and numerical homogenization",
+      "description": "Derives effective coefficients of PDEs with rapidly oscillating coefficients by solving cell problems on a periodic or representative volume element.",
+      "useCase": "Composites, porous media and periodic metamaterials"
+    },
+    {
+      "id": "algorithm-fe-squared",
+      "name": "FE² concurrent multiscale method",
+      "description": "Solves a microscale boundary value problem on a representative volume element at each macroscale integration point to supply the local stress–strain response.",
+      "useCase": "Nonlinear composites and polycrystals without closed-form constitutive laws",
+      "complexity": "Product of macro and micro problem sizes"
+    },
+    {
+      "id": "algorithm-heterogeneous-multiscale-method",
+      "name": "Heterogeneous multiscale method",
+      "description": "A macroscale solver with missing data estimates it on the fly by running short, small microscale simulations constrained by the macro state.",
+      "useCase": "Complex fluids and materials with unknown constitutive relations"
+    },
+    {
+      "id": "algorithm-qm-mm",
+      "name": "QM/MM",
+      "description": "Treats a chemically active region with quantum mechanics and the surroundings with molecular mechanics force fields, coupled through electrostatic embedding.",
+      "useCase": "Enzyme catalysis, photochemistry in proteins and solvated reactions"
+    },
+    {
+      "id": "algorithm-quasicontinuum-method",
+      "name": "Quasicontinuum method",
+      "description": "Retains full atomistic resolution near defects and coarse-grains elsewhere using the Cauchy–Born rule for representative atoms.",
+      "useCase": "Dislocation nucleation, nanoindentation and fracture"
+    },
+    {
+      "id": "algorithm-coarse-grained-molecular-models",
+      "name": "Coarse-graining",
+      "description": "Groups atoms into beads with effective interactions derived by force matching, iterative Boltzmann inversion or relative entropy minimization.",
+      "useCase": "Membranes, polymers and large biomolecular assemblies (e.g. Martini force field)"
+    },
+    {
+      "id": "algorithm-equation-free-multiscale",
+      "name": "Equation-free projective integration",
+      "description": "Uses short bursts of microscopic simulation to estimate coarse time derivatives and then takes large projective steps.",
+      "useCase": "Systems where macroscopic equations are unknown"
+    },
+    {
+      "id": "algorithm-sequential-parameter-passing",
+      "name": "Hierarchical (sequential) parameter passing",
+      "description": "Computes properties such as elastic constants, activation energies or diffusion coefficients at a fine scale and uses them as parameters at the next scale.",
+      "useCase": "Building physics-based materials databases and constitutive models"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-multiphysics-modeling",
+    "method-molecular-simulation",
+    "method-differential-equations",
+    "method-model-reduction",
+    "method-uncertainty-quantification"
+  ],
+  "equations": [
+    {
+      "name": "Homogenized effective coefficient (1D)",
+      "latex": "a^{*} = \\left( \\frac{1}{|Y|}\\int_{Y} \\frac{1}{a(y)}\\, dy \\right)^{-1}",
+      "description": "For a 1D diffusion or elasticity problem with periodic coefficient a(x/epsilon), the effective coefficient is the harmonic mean over the periodic cell.",
+      "variables": [
+        {
+          "symbol": "a(y)",
+          "meaning": "periodic fine-scale coefficient"
+        },
+        {
+          "symbol": "Y",
+          "meaning": "unit cell"
+        },
+        {
+          "symbol": "a^*",
+          "meaning": "effective coefficient"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Principles of Multiscale Modeling",
+      "authors": [
+        "Weinan E"
+      ],
+      "year": 2011,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "Multiscale Methods: Averaging and Homogenization",
+      "authors": [
+        "Grigorios A. Pavliotis",
+        "Andrew M. Stuart"
+      ],
+      "year": 2008,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Theoretical studies of enzymic reactions: Dielectric, electrostatic and steric stabilization of the carbonium ion in the reaction of lysozyme",
+      "authors": [
+        "A. Warshel",
+        "M. Levitt"
+      ],
+      "year": 1976,
+      "type": "article",
+      "venue": "Journal of Molecular Biology",
+      "peerReviewed": true,
+      "doi": "10.1016/0022-2836(76)90311-9"
+    },
+    {
+      "title": "Multiscale Methods: Bridging the Scales in Science and Engineering",
+      "authors": [
+        "Jacob Fish"
+      ],
+      "year": 2009,
+      "type": "book",
+      "publisher": "Oxford University Press"
+    }
+  ],
+  "difficulty": "expert",
+  "keywords": [
+    "scale bridging",
+    "homogenization",
+    "QM/MM",
+    "coarse-graining",
+    "FE2",
+    "representative volume element"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

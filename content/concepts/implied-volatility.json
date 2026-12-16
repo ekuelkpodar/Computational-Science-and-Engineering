@@ -1,0 +1,82 @@
+{
+  "id": "concept-implied-volatility",
+  "slug": "implied-volatility",
+  "name": "Implied volatility",
+  "aliases": [],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-quantitative-finance",
+    "discipline-computational-finance",
+    "discipline-computational-financial-engineering"
+  ],
+  "plainDefinition": "The volatility number you have to plug into the Black–Scholes formula to reproduce an option's actual market price — the market's price of uncertainty expressed as a percentage.",
+  "scientificDefinition": "Implied volatility σ_imp(K, T) is the unique σ ≥ 0 such that the Black–Scholes price equals the observed option price; because the Black–Scholes price is strictly increasing in σ for vanilla options, the inverse is well defined when the price lies within no-arbitrage bounds.",
+  "purpose": "Option markets quote prices in implied-volatility units, which makes options with different strikes and maturities comparable and serves as input to calibration of richer models.",
+  "howItWorks": "Solve BS(σ) − P_market = 0 numerically with Newton–Raphson using vega as the derivative, safeguarded by bisection or Brent's method, or with rational-approximation algorithms designed for machine-precision speed. Repeating across strikes and maturities builds the implied-volatility surface, which is then interpolated in an arbitrage-free way (e.g. SVI parametrization) and used to calibrate local- or stochastic-volatility models.",
+  "whyItMatters": "It is the lingua franca of derivatives trading and the basis of volatility indices such as the VIX (computed from a model-free variance formula rather than one Black–Scholes inversion).",
+  "example": "If a one-month at-the-money index option trades at a price that Black–Scholes reproduces only with σ = 25%, traders say the option is 'trading at 25 vol', regardless of the realized volatility of the past month.",
+  "industryIds": [
+    "industry-investment-management",
+    "industry-banking"
+  ],
+  "relatedConceptIds": [
+    "concept-black-scholes-equation",
+    "concept-volatility-smile",
+    "concept-local-volatility-model",
+    "concept-stochastic-volatility-model"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-inverse-problems"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Defining equation",
+    "latex": "C_{BS}\\big(S, K, T, r, \\sigma_{\\mathrm{imp}}\\big) = C_{\\mathrm{mkt}}(K,T)",
+    "description": "Implied volatility is the root of the Black–Scholes price equation for an observed market price.",
+    "variables": [
+      {
+        "symbol": "C_{BS}",
+        "meaning": "Black–Scholes price"
+      },
+      {
+        "symbol": "C_{mkt}",
+        "meaning": "observed market price"
+      },
+      {
+        "symbol": "\\sigma_{imp}",
+        "meaning": "implied volatility"
+      }
+    ]
+  },
+  "limitations": "It is a model-dependent transformation of price, not a forecast; numerically, inversion is ill-conditioned for deep in- or out-of-the-money and very short-dated options, where vega is tiny and bid–ask noise dominates.",
+  "references": [
+    {
+      "title": "The Volatility Surface: A Practitioner's Guide",
+      "authors": [
+        "Jim Gatheral"
+      ],
+      "type": "book",
+      "year": 2006,
+      "publisher": "Wiley"
+    },
+    {
+      "title": "Options, Futures, and Other Derivatives",
+      "authors": [
+        "John C. Hull"
+      ],
+      "type": "book",
+      "year": 2018,
+      "publisher": "Pearson"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "volatility surface",
+    "VIX",
+    "calibration",
+    "option quotes"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

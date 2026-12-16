@@ -1,0 +1,293 @@
+{
+  "id": "discipline-computational-quantum-field-theory",
+  "slug": "computational-quantum-field-theory",
+  "name": "Computational quantum field theory",
+  "aliases": [
+    "Lattice field theory",
+    "Lattice gauge theory",
+    "Numerical quantum field theory"
+  ],
+  "primaryCategoryId": "category-05",
+  "categoryIds": [
+    "category-05"
+  ],
+  "summary": "Computational quantum field theory evaluates quantum field theories numerically — above all lattice QCD — to compute non-perturbative quantities such as hadron masses, confinement and the properties of hot quark matter.",
+  "beginnerExplanation": "Protons and neutrons are made of quarks glued together by the strong force, described by a theory called quantum chromodynamics. The glue is so strong that the usual pen-and-paper approximations fail, so nobody can calculate a proton's mass by hand. Computational quantum field theory replaces continuous space and time with a four-dimensional grid of points and lets a supercomputer randomly sample the quantum fields living on that grid. Averaging over many samples reveals the masses of particles, how quarks are confined, and how matter behaved microseconds after the Big Bang.",
+  "technicalExplanation": "Lattice field theory works in Euclidean spacetime, where the path integral becomes a statistical-mechanics problem with weight e^{−S_E}. Gauge fields live on links as SU(3) matrices with the Wilson plaquette action or improved Symanzik/Iwasaki actions; fermions are integrated out analytically, leaving the determinant of the Dirac operator. Discretizing fermions encounters the doubling problem (Nielsen–Ninomiya theorem), addressed by Wilson, staggered, domain-wall or overlap fermions with different chiral-symmetry trade-offs. Configurations are generated with hybrid Monte Carlo — molecular dynamics in a fictitious time with a Metropolis accept/reject step — enhanced by multiple time scales, Hasenbusch mass preconditioning and rational HMC. Most cost lies in solving the Dirac equation with Krylov solvers (CG, BiCGStab) accelerated by multigrid and mixed precision on GPUs. Observables come from correlation functions fitted to exponential decays, with smearing, variational GEVP analysis, and renormalization. Results require extrapolations to the continuum (a → 0), infinite volume and physical quark masses, with scale setting and topological-freezing control. The sign problem blocks finite baryon density, prompting complex Langevin, Taylor expansion and quantum-simulation approaches.",
+  "studies": "Non-perturbative properties of quantum field theories — confinement, chiral symmetry breaking, hadron spectra, matrix elements, phase transitions of gauge theories — through numerical evaluation of discretized path integrals.",
+  "uses": [
+    "Computing hadron masses and decay constants from QCD",
+    "Determining quark masses and the strong coupling constant",
+    "Providing form factors and matrix elements needed for flavor-physics tests of the Standard Model",
+    "Mapping the QCD phase diagram and quark–gluon plasma properties",
+    "Exploring strongly coupled theories beyond the Standard Model"
+  ],
+  "problemsSolved": [
+    "Calculating quantities where perturbation theory fails at strong coupling",
+    "Reducing theoretical uncertainty in precision tests such as the muon anomalous magnetic moment",
+    "Predicting the QCD crossover temperature relevant to the early universe and heavy-ion collisions",
+    "Providing first-principles inputs to nuclear physics"
+  ],
+  "buildIdeas": [
+    "A Metropolis simulation of 2D U(1) lattice gauge theory measuring Wilson loops",
+    "A hybrid Monte Carlo code for a free scalar field checking reversibility and acceptance",
+    "A fit of a synthetic two-point correlator to extract an effective mass plateau",
+    "A conjugate-gradient Dirac-operator solver for 2D Wilson fermions"
+  ],
+  "inputs": [
+    "Lattice action and fermion discretization",
+    "Bare couplings and quark masses",
+    "Lattice size and spacing",
+    "Interpolating operators for hadrons"
+  ],
+  "outputs": [
+    "Ensembles of gauge-field configurations",
+    "Correlation functions and effective masses",
+    "Hadron spectra, decay constants and form factors",
+    "Continuum-extrapolated physical predictions with error budgets"
+  ],
+  "howItWorks": {
+    "inputs": "A discretized action, bare parameters and lattice volume define the Euclidean field theory.",
+    "model": "The Euclidean path integral, sampled as a Boltzmann-like distribution over link and fermion fields.",
+    "processing": "Hybrid Monte Carlo generates gauge configurations; Dirac-equation solves produce quark propagators that are contracted into correlation functions.",
+    "outputs": "Correlators are fitted and extrapolated to the continuum, infinite volume and physical masses with statistical and systematic errors."
+  },
+  "conceptIds": [
+    "concept-lattice-qcd",
+    "concept-wilson-gauge-action",
+    "concept-hamiltonian-monte-carlo",
+    "concept-fermion-doubling-problem",
+    "concept-continuum-extrapolation",
+    "concept-renormalization-group",
+    "concept-fermion-sign-problem"
+  ],
+  "mathematicalFoundationIds": [
+    "math-quantum-mechanics",
+    "math-group-theory",
+    "math-statistical-mechanics",
+    "math-linear-algebra",
+    "math-differential-geometry",
+    "math-probability-theory"
+  ],
+  "algorithms": [
+    "Hybrid Monte Carlo and rational HMC",
+    "Conjugate gradient and BiCGStab Dirac solvers",
+    "Adaptive algebraic multigrid for Dirac operators",
+    "Gradient flow and smearing",
+    "Generalized eigenvalue (GEVP) spectral analysis",
+    "Jackknife and bootstrap error analysis"
+  ],
+  "models": [
+    "Quantum chromodynamics (SU(3) gauge theory with quarks)",
+    "Wilson, staggered and domain-wall fermion discretizations",
+    "Pure gauge SU(N) theories",
+    "Scalar φ⁴ and Higgs–Yukawa lattice models"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-linear-algebra",
+    "method-statistical-inference",
+    "method-numerical-methods",
+    "method-uncertainty-quantification"
+  ],
+  "industries": [
+    {
+      "id": "industry-scientific-research",
+      "explanation": "Lattice QCD supplies the non-perturbative inputs that particle and nuclear experiments need to test the Standard Model at high precision."
+    },
+    {
+      "id": "industry-electronics",
+      "explanation": "Lattice QCD has repeatedly driven custom and GPU-based supercomputer designs, and its optimized solvers influenced high-performance linear-algebra libraries."
+    },
+    {
+      "id": "industry-quantum-technology",
+      "explanation": "Quantum simulation of lattice gauge theories is a target application motivating quantum-computing hardware development."
+    }
+  ],
+  "applications": [
+    "Hadron spectroscopy",
+    "Flavor physics and CKM matrix determinations",
+    "QCD thermodynamics for heavy-ion physics",
+    "Hadronic contributions to the muon g−2"
+  ],
+  "toolIds": [
+    "tool-cpp",
+    "tool-cuda",
+    "tool-mpi",
+    "tool-python",
+    "tool-numpy",
+    "tool-hdf5"
+  ],
+  "datasets": [
+    "FLAG (Flavour Lattice Averaging Group) review averages",
+    "International Lattice Data Grid (ILDG) gauge-configuration archives"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-particle-physics",
+      "explanation": "Lattice results feed collider and flavor phenomenology that event generators and analyses rely on."
+    },
+    {
+      "id": "discipline-computational-statistical-mechanics",
+      "explanation": "Euclidean lattice field theory is a statistical-mechanics sampling problem with the same error-analysis toolkit."
+    },
+    {
+      "id": "discipline-computational-many-body-physics",
+      "explanation": "Both fields confront the fermion sign problem and share Monte Carlo algorithm ideas."
+    },
+    {
+      "id": "discipline-computational-nuclear-physics",
+      "explanation": "Lattice QCD is beginning to compute light nuclei and nuclear forces from first principles."
+    },
+    {
+      "id": "discipline-high-performance-computing",
+      "explanation": "Lattice QCD is a flagship HPC application with heavily optimized GPU solvers."
+    }
+  ],
+  "prerequisites": [
+    "Quantum field theory and gauge theories",
+    "Statistical mechanics and Monte Carlo methods",
+    "High-performance programming in C++ and CUDA"
+  ],
+  "prerequisiteIds": [
+    "math-quantum-mechanics",
+    "math-group-theory",
+    "method-monte-carlo-simulation"
+  ],
+  "limitations": [
+    "Finite lattice spacing, volume and unphysical quark masses require extrapolations that dominate systematic errors.",
+    "The sign problem prevents direct simulation at finite baryon density and in real time.",
+    "Critical slowing down and topological freezing make fine lattices very expensive.",
+    "Signal-to-noise ratios degrade exponentially for nucleons and multi-hadron systems at large time separations."
+  ],
+  "difficulty": "expert",
+  "careers": [
+    "Lattice field theorist",
+    "HPC application scientist",
+    "Theoretical particle physicist",
+    "Numerical algorithm developer"
+  ],
+  "computationalRequirements": "Large-scale ensembles consume hundreds of millions of core-hours or large GPU allocations on leadership supercomputers; 2D toy models run on laptops.",
+  "learningResources": [
+    {
+      "title": "Quantum Chromodynamics on the Lattice: An Introductory Presentation",
+      "type": "book",
+      "authors": [
+        "Christof Gattringer",
+        "Christian B. Lang"
+      ]
+    },
+    {
+      "title": "Lattice Gauge Theories: An Introduction",
+      "type": "book",
+      "authors": [
+        "Heinz J. Rothe"
+      ]
+    },
+    {
+      "title": "Quarks, Gluons and Lattices",
+      "type": "book",
+      "authors": [
+        "Michael Creutz"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Confinement of quarks",
+      "authors": [
+        "Kenneth G. Wilson"
+      ],
+      "year": 1974,
+      "type": "article",
+      "venue": "Physical Review D",
+      "doi": "10.1103/PhysRevD.10.2445",
+      "peerReviewed": true
+    },
+    {
+      "title": "Hybrid Monte Carlo",
+      "authors": [
+        "Simon Duane",
+        "A. D. Kennedy",
+        "Brian J. Pendleton",
+        "Duncan Roweth"
+      ],
+      "year": 1987,
+      "type": "article",
+      "venue": "Physics Letters B",
+      "doi": "10.1016/0370-2693(87)91197-X",
+      "peerReviewed": true
+    },
+    {
+      "title": "Quantum Chromodynamics on the Lattice: An Introductory Presentation",
+      "authors": [
+        "Christof Gattringer",
+        "Christian B. Lang"
+      ],
+      "year": 2010,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Euclidean lattice path integral",
+      "latex": "\\langle \\mathcal{O} \\rangle = \\frac{1}{Z}\\int \\mathcal{D}U\\; \\mathcal{O}[U]\\; \\det D[U]\\; e^{-S_G[U]}",
+      "description": "Expectation values in lattice QCD after integrating out quarks; the positive weight is sampled by hybrid Monte Carlo.",
+      "variables": [
+        {
+          "symbol": "U",
+          "meaning": "SU(3) link variables"
+        },
+        {
+          "symbol": "S_G",
+          "meaning": "gauge action"
+        },
+        {
+          "symbol": "D",
+          "meaning": "Dirac operator"
+        },
+        {
+          "symbol": "Z",
+          "meaning": "partition function"
+        }
+      ]
+    },
+    {
+      "name": "Wilson plaquette action",
+      "latex": "S_G = \\beta \\sum_{P}\\left(1 - \\frac{1}{N}\\,\\mathrm{Re}\\,\\mathrm{Tr}\\, U_P\\right), \\quad \\beta = \\frac{2N}{g^2}",
+      "description": "Simplest gauge-invariant lattice action built from products of links around elementary squares.",
+      "variables": [
+        {
+          "symbol": "U_P",
+          "meaning": "plaquette (product of four links)"
+        },
+        {
+          "symbol": "g",
+          "meaning": "bare gauge coupling"
+        },
+        {
+          "symbol": "N",
+          "meaning": "number of colors"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-probability",
+    "engine-numerical",
+    "engine-statistical"
+  ],
+  "keywords": [
+    "lattice QCD",
+    "gauge theory",
+    "hybrid Monte Carlo",
+    "hadron masses",
+    "Dirac operator",
+    "confinement",
+    "quark–gluon plasma"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

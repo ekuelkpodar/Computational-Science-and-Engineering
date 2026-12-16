@@ -1,0 +1,255 @@
+{
+  "id": "method-inverse-problems",
+  "number": 32,
+  "slug": "inverse-problems",
+  "name": "Inverse problems",
+  "icon": "Undo2",
+  "definition": "Inverse problem methods infer unknown causes—model parameters, material properties, sources or internal structure—from indirect, noisy observations of their effects, using a forward model together with regularization or Bayesian priors to cope with ill-posedness.",
+  "whatItDoes": "A forward model predicts observations from parameters; the inverse problem runs this backward, e.g. reconstructing an image of the body from X-ray projections, Earth's subsurface from seismic waves, or a reaction rate from concentration measurements. Such problems are typically ill-posed: solutions may not be unique and small data errors can produce huge parameter errors. Regularization (Tikhonov, total variation, sparsity) or Bayesian priors stabilize the solution, adjoint methods compute gradients efficiently for PDE-constrained problems, and MCMC or Laplace approximations quantify posterior uncertainty.",
+  "whenToUse": [
+    "Quantities of interest cannot be measured directly but influence measurable data through a known physical model",
+    "Imaging the interior of objects non-invasively (medical, seismic, nondestructive testing)",
+    "Calibrating model parameters against experimental or field data",
+    "Identifying sources (pollutant release, earthquake, heat source) from sensor readings"
+  ],
+  "whenNotToUse": [
+    "The forward model is poorly known, so inversion attributes model error to parameters",
+    "Data contain essentially no information about the parameters (non-identifiability) and priors would dominate everything",
+    "Direct measurement of the parameter is cheap and accurate"
+  ],
+  "requiredData": [
+    "A forward model mapping parameters to observations",
+    "Observed data with noise characterization",
+    "Prior information or regularization choices",
+    "Sensor locations and measurement operators"
+  ],
+  "assumptions": [
+    "The forward model is accurate relative to data noise, or model error is explicitly included",
+    "Noise statistics are known or estimated (often Gaussian)",
+    "The chosen regularization or prior reflects genuine knowledge about plausible solutions"
+  ],
+  "mathematicalFoundationIds": [
+    "math-functional-analysis",
+    "math-linear-algebra",
+    "math-optimization-theory",
+    "math-bayesian-statistics",
+    "math-partial-differential-equations",
+    "math-integral-equations"
+  ],
+  "costConsiderations": "Each iteration of a gradient-based inversion needs a forward and an adjoint solve, so PDE-constrained inversion with millions of parameters is feasible with adjoints but costly (full-waveform seismic inversion consumes large HPC allocations). Bayesian inversion with MCMC may require 10^4–10^6 forward solves, motivating surrogate models, dimension reduction, Laplace approximations and multilevel methods. Choosing regularization parameters (L-curve, generalized cross-validation) adds repeated solves.",
+  "outputs": [
+    "Reconstructed parameter fields or images",
+    "Posterior distributions and uncertainty maps",
+    "Data misfit and resolution analyses",
+    "Calibrated model parameters"
+  ],
+  "applications": [
+    "Computed tomography and MRI image reconstruction",
+    "Full-waveform seismic inversion for oil, gas and geothermal exploration",
+    "Electrical impedance and ultrasound tomography for nondestructive testing",
+    "Groundwater aquifer parameter estimation",
+    "Source identification of atmospheric pollutant releases",
+    "Image deblurring in astronomy and microscopy"
+  ],
+  "industryIds": [
+    "industry-healthcare",
+    "industry-medical-devices",
+    "industry-oil-and-gas",
+    "industry-mining",
+    "industry-environmental-services",
+    "industry-scientific-research",
+    "industry-water-and-wastewater"
+  ],
+  "toolIds": [
+    "tool-scipy",
+    "tool-cvxpy",
+    "tool-fenicsx",
+    "tool-petsc",
+    "tool-specfem3d",
+    "tool-pymc",
+    "tool-jax",
+    "tool-pytorch",
+    "tool-simpleitk"
+  ],
+  "educationalExamples": [
+    "Deblur a noisy image with Tikhonov regularization and pick the parameter with the L-curve",
+    "Reconstruct a 2D phantom from simulated X-ray projections with filtered back-projection and an iterative algebraic method",
+    "Estimate the heat conductivity of a rod from noisy temperature measurements and show how noise amplification grows without regularization"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-tikhonov-regularization",
+      "name": "Tikhonov regularization",
+      "description": "Adds a quadratic penalty on the solution norm or roughness to the least-squares misfit, giving stable solutions; the parameter is chosen by the L-curve, discrepancy principle or generalized cross-validation.",
+      "useCase": "Linear and mildly nonlinear ill-posed problems",
+      "complexity": "Same as a regularized least-squares solve"
+    },
+    {
+      "id": "algorithm-truncated-svd-inversion",
+      "name": "Truncated SVD",
+      "description": "Inverts only the dominant singular components of the forward operator, discarding those amplified by noise.",
+      "useCase": "Small and moderate linear inverse problems with clear spectral decay"
+    },
+    {
+      "id": "algorithm-total-variation-regularization",
+      "name": "Total variation and sparsity regularization",
+      "description": "Penalizes the L1 norm of gradients or coefficients, preserving edges and promoting sparse solutions; solved with primal–dual or ADMM algorithms.",
+      "useCase": "Image reconstruction with sharp boundaries, compressed sensing MRI"
+    },
+    {
+      "id": "algorithm-adjoint-state-method",
+      "name": "Adjoint-state method",
+      "description": "Computes the gradient of a data misfit with respect to all parameters at the cost of one extra (adjoint) PDE solve, independent of parameter count.",
+      "useCase": "Large-scale PDE-constrained inversion such as seismic and ocean modeling"
+    },
+    {
+      "id": "algorithm-gauss-newton-levenberg-marquardt",
+      "name": "Gauss–Newton and Levenberg–Marquardt",
+      "description": "Iteratively linearize nonlinear least-squares problems; Levenberg–Marquardt adds damping for robustness.",
+      "useCase": "Parameter estimation in nonlinear models"
+    },
+    {
+      "id": "algorithm-filtered-back-projection",
+      "name": "Filtered back-projection",
+      "description": "Analytical inversion of the Radon transform: ramp-filter each projection and back-project.",
+      "useCase": "Fast CT image reconstruction",
+      "complexity": "O(N^3) for an N×N image from N projections"
+    },
+    {
+      "id": "algorithm-iterative-reconstruction-art",
+      "name": "Iterative algebraic reconstruction (ART, SIRT, OSEM)",
+      "description": "Solves the discretized projection equations iteratively with row-action or expectation–maximization updates, incorporating noise models.",
+      "useCase": "Low-dose CT and PET imaging"
+    },
+    {
+      "id": "algorithm-bayesian-inversion",
+      "name": "Bayesian inversion",
+      "description": "Treats parameters as random with prior distributions and characterizes the posterior via MCMC, Laplace approximation or variational methods.",
+      "useCase": "Uncertainty-aware calibration and imaging"
+    },
+    {
+      "id": "algorithm-full-waveform-inversion",
+      "name": "Full-waveform inversion",
+      "description": "Fits complete recorded seismic waveforms by adjoint-based optimization of subsurface velocity models.",
+      "useCase": "High-resolution subsurface imaging"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-data-assimilation",
+    "method-uncertainty-quantification",
+    "method-mathematical-optimization",
+    "method-statistical-inference",
+    "method-signal-processing",
+    "method-scientific-machine-learning"
+  ],
+  "equations": [
+    {
+      "name": "Tikhonov-regularized inversion",
+      "latex": "\\hat{m} = \\arg\\min_{m} \\|G(m) - d\\|_2^2 + \\alpha \\|L m\\|_2^2",
+      "description": "Balance fitting the observed data with keeping the solution smooth or small; alpha controls the trade-off.",
+      "variables": [
+        {
+          "symbol": "G",
+          "meaning": "forward operator"
+        },
+        {
+          "symbol": "d",
+          "meaning": "observed data"
+        },
+        {
+          "symbol": "m",
+          "meaning": "model parameters"
+        },
+        {
+          "symbol": "L",
+          "meaning": "regularization operator"
+        },
+        {
+          "symbol": "\\alpha",
+          "meaning": "regularization parameter"
+        }
+      ]
+    },
+    {
+      "name": "Bayesian posterior for inverse problems",
+      "latex": "\\pi(m \\mid d) \\propto \\exp\\!\\Big(-\\tfrac{1}{2}\\|G(m) - d\\|_{\\Gamma_{\\mathrm{noise}}^{-1}}^2\\Big)\\, \\pi_0(m)",
+      "description": "With Gaussian noise the posterior is the prior reweighted by the data likelihood.",
+      "variables": [
+        {
+          "symbol": "\\Gamma_{\\mathrm{noise}}",
+          "meaning": "noise covariance"
+        },
+        {
+          "symbol": "\\pi_0",
+          "meaning": "prior distribution"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Inverse Problem Theory and Methods for Model Parameter Estimation",
+      "authors": [
+        "Albert Tarantola"
+      ],
+      "year": 2005,
+      "type": "book",
+      "publisher": "SIAM"
+    },
+    {
+      "title": "Statistical and Computational Inverse Problems",
+      "authors": [
+        "Jari Kaipio",
+        "Erkki Somersalo"
+      ],
+      "year": 2005,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Discrete Inverse Problems: Insight and Algorithms",
+      "authors": [
+        "Per Christian Hansen"
+      ],
+      "year": 2010,
+      "type": "book",
+      "publisher": "SIAM"
+    },
+    {
+      "title": "Inverse problems: A Bayesian perspective",
+      "authors": [
+        "A. M. Stuart"
+      ],
+      "year": 2010,
+      "type": "review",
+      "venue": "Acta Numerica",
+      "peerReviewed": true,
+      "doi": "10.1017/S0962492910000061"
+    },
+    {
+      "title": "Nonlinear total variation based noise removal algorithms",
+      "authors": [
+        "Leonid I. Rudin",
+        "Stanley Osher",
+        "Emad Fatemi"
+      ],
+      "year": 1992,
+      "type": "article",
+      "venue": "Physica D: Nonlinear Phenomena",
+      "peerReviewed": true,
+      "doi": "10.1016/0167-2789(92)90242-F"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "ill-posed",
+    "regularization",
+    "tomography",
+    "adjoint method",
+    "parameter estimation",
+    "Bayesian inversion"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

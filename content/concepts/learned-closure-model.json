@@ -1,0 +1,76 @@
+{
+  "id": "concept-learned-closure-model",
+  "slug": "learned-closure-model",
+  "name": "Learned closure model",
+  "aliases": [
+    "Data-driven closure",
+    "ML parameterization"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-ai-assisted-simulation",
+    "discipline-physics-informed-machine-learning"
+  ],
+  "plainDefinition": "A machine-learning component that supplies the missing small-scale effects in a coarse simulation, such as the influence of tiny turbulent eddies or clouds that the grid is too coarse to resolve.",
+  "scientificDefinition": "A learned closure model replaces or corrects an unclosed term in coarse-grained or averaged governing equations — e.g. the Reynolds stress in RANS, subgrid-scale stress in LES or subgrid convection in climate models — with a data-driven function of resolved variables, trained on high-fidelity (DNS, LES or observational) data, ideally with embedded invariances, realizability constraints and a posteriori (in-solver) training.",
+  "purpose": "It aims to improve the accuracy of affordable coarse simulations where traditional closures carry the largest model-form error.",
+  "howItWorks": "High-fidelity data are filtered or averaged to compute the exact unclosed term as a function of resolved quantities. A model — tensor-basis neural network, random forest or GNN — is trained to predict it, respecting Galilean and rotational invariance. The trained closure is coupled into the solver. Because a model accurate offline can destabilize the coupled simulation, a posteriori training differentiates through the solver or uses ensemble Kalman methods.",
+  "whyItMatters": "Closure error dominates uncertainty in many engineering and climate simulations, so better closures directly improve predictions.",
+  "example": "A tensor-basis neural network trained on DNS of flow over periodic hills predicts Reynolds stress anisotropy that, when injected into a RANS solver, improves prediction of the separation bubble compared with the standard k–ω model.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-energy",
+    "industry-weather-forecasting",
+    "industry-climate-technology"
+  ],
+  "relatedConceptIds": [
+    "concept-surrogate-model",
+    "concept-universal-differential-equation",
+    "concept-equivariant-neural-network"
+  ],
+  "methodIds": [
+    "method-scientific-machine-learning",
+    "method-multiscale-modeling",
+    "method-uncertainty-quantification"
+  ],
+  "limitations": "Learned closures may not generalize to geometries or flow regimes outside training data, can destabilize solvers, may violate conservation or realizability without constraints, and need costly high-fidelity training data.",
+  "references": [
+    {
+      "title": "Turbulence modeling in the age of data",
+      "authors": [
+        "Karthik Duraisamy",
+        "Gianluca Iaccarino",
+        "Heng Xiao"
+      ],
+      "year": 2019,
+      "type": "review",
+      "venue": "Annual Review of Fluid Mechanics",
+      "doi": "10.1146/annurev-fluid-010518-040547",
+      "peerReviewed": true
+    },
+    {
+      "title": "Reynolds averaged turbulence modelling using deep neural networks with embedded invariance",
+      "authors": [
+        "Julia Ling",
+        "Andrew Kurzawski",
+        "Jeremy Templeton"
+      ],
+      "year": 2016,
+      "type": "article",
+      "venue": "Journal of Fluid Mechanics",
+      "doi": "10.1017/jfm.2016.615",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "expert",
+  "keywords": [
+    "closure",
+    "subgrid-scale model",
+    "turbulence modeling",
+    "parameterization",
+    "data-driven RANS"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

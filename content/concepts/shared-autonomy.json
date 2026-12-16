@@ -1,0 +1,68 @@
+{
+  "id": "concept-shared-autonomy",
+  "slug": "shared-autonomy",
+  "name": "Shared autonomy",
+  "aliases": [
+    "Shared control",
+    "Assistive teleoperation"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-human-robot-interaction"
+  ],
+  "plainDefinition": "A teamwork mode where a person and a robot both influence the robot's actions, with the robot helping more when it is confident about what the person wants.",
+  "scientificDefinition": "Shared autonomy combines human input with autonomous assistance by inferring the user's goal from inputs (e.g. Bayesian goal inference or POMDP formulations with goal as hidden state) and arbitrating or blending commands, u = (1 − α)u_h + αu_r, where α depends on confidence or is chosen by optimizing expected task cost.",
+  "purpose": "It lowers operator effort and error in teleoperation and assistive devices while keeping the human in control.",
+  "howItWorks": "The system maintains a belief over candidate goals updated from user inputs via a model of noisy-rational behavior, computes the robot's optimal action for each goal and blends or selects actions according to belief and policy, sometimes assisting toward all likely goals at once.",
+  "whyItMatters": "It makes complex robots usable by people with disabilities and by teleoperators under latency.",
+  "example": "A wheelchair-mounted arm user moves a joystick roughly toward a cup; as the belief that the cup is the goal rises, the arm increasingly aligns the gripper automatically.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-robotics",
+    "industry-space-exploration"
+  ],
+  "relatedConceptIds": [
+    "concept-partially-observable-markov-decision-process",
+    "concept-legible-motion",
+    "concept-impedance-control"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-control-theory"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Linear policy blending",
+    "latex": "u = (1-\\alpha)\\,u_h + \\alpha\\, u_r(\\hat{g}),\\quad \\alpha = \\alpha\\!\\left(\\max_g P(g \\mid \\xi)\\right)",
+    "description": "Blend of human command and robot command toward the inferred goal, weighted by confidence.",
+    "variables": [
+      {
+        "symbol": "u_h",
+        "meaning": "human command"
+      },
+      {
+        "symbol": "u_r",
+        "meaning": "robot assistive command"
+      },
+      {
+        "symbol": "\\hat{g}",
+        "meaning": "most likely goal"
+      },
+      {
+        "symbol": "P(g|\\xi)",
+        "meaning": "posterior over goals given trajectory ξ"
+      }
+    ]
+  },
+  "limitations": "Wrong goal inference can fight the user; users may feel loss of control; models of human behavior may not fit individuals.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "teleoperation",
+    "intent inference",
+    "arbitration",
+    "assistive robotics"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

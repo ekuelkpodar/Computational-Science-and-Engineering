@@ -1,0 +1,89 @@
+{
+  "id": "concept-molecular-dynamics-thermostat",
+  "slug": "molecular-dynamics-thermostat",
+  "name": "Molecular dynamics thermostat",
+  "aliases": [
+    "thermostat",
+    "temperature coupling"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-molecular-dynamics",
+    "discipline-computational-polymer-chemistry"
+  ],
+  "plainDefinition": "A mechanism added to a simulation that keeps the temperature at a set value by gently adding or removing energy from the moving atoms, like a heat bath.",
+  "scientificDefinition": "A thermostat modifies the equations of motion in molecular dynamics so that trajectories sample the canonical (NVT) ensemble at a target temperature; deterministic schemes such as Nosé–Hoover chains introduce an extended variable coupled to the kinetic energy, while stochastic schemes (Langevin, Andersen, stochastic velocity rescaling) add friction and noise or random velocity resampling. Barostats analogously control pressure.",
+  "purpose": "Real experiments occur at constant temperature (and pressure), so correct ensembles are required for computing free energies, fluctuations and equilibrium properties.",
+  "howItWorks": "Nosé–Hoover adds a friction variable ξ whose time derivative is proportional to the difference between instantaneous and target kinetic energies. Langevin dynamics adds −γv plus Gaussian noise satisfying fluctuation–dissipation. Bussi's stochastic velocity rescaling rescales velocities with a correctly distributed random factor. The Berendsen weak-coupling scheme relaxes temperature quickly but does not sample a true canonical ensemble.",
+  "whyItMatters": "An incorrect thermostat can produce wrong fluctuations, artifacts such as the 'flying ice cube' and biased diffusion or free energies.",
+  "example": "Equilibrating a membrane simulation at 310 K uses a stochastic velocity-rescaling thermostat with a 0.1 ps coupling time together with a semi-isotropic barostat.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-materials-science",
+    "industry-chemicals"
+  ],
+  "relatedConceptIds": [
+    "concept-velocity-verlet-algorithm",
+    "concept-partition-function",
+    "concept-force-field"
+  ],
+  "methodIds": [
+    "method-molecular-simulation",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Langevin equation of motion",
+    "latex": "m_i\\ddot{\\mathbf{r}}_i = \\mathbf{F}_i - \\gamma m_i\\dot{\\mathbf{r}}_i + \\sqrt{2\\gamma m_i k_B T}\\,\\boldsymbol\\eta_i(t)",
+    "description": "Friction plus random force with variance set by temperature yields canonical sampling.",
+    "variables": [
+      {
+        "symbol": "\\gamma",
+        "meaning": "friction coefficient"
+      },
+      {
+        "symbol": "\\boldsymbol\\eta_i(t)",
+        "meaning": "Gaussian white noise"
+      },
+      {
+        "symbol": "T",
+        "meaning": "target temperature"
+      }
+    ]
+  },
+  "limitations": "Stochastic thermostats perturb dynamics and transport properties; strong coupling distorts kinetics; Nosé–Hoover can be non-ergodic for small or stiff systems unless chains are used.",
+  "references": [
+    {
+      "title": "Constant-temperature molecular dynamics methods",
+      "authors": [
+        "Shuichi Nosé"
+      ],
+      "year": 1991,
+      "type": "article",
+      "venue": "Progress of Theoretical Physics Supplement",
+      "doi": "10.1143/PTPS.103.1",
+      "peerReviewed": true
+    },
+    {
+      "title": "Canonical dynamics: equilibrium phase-space distributions",
+      "authors": [
+        "William G. Hoover"
+      ],
+      "year": 1985,
+      "type": "article",
+      "venue": "Physical Review A",
+      "doi": "10.1103/PhysRevA.31.1695",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "Nosé-Hoover",
+    "Langevin dynamics",
+    "NVT ensemble",
+    "barostat",
+    "velocity rescaling"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

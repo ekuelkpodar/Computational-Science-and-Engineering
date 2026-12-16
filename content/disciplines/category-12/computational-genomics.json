@@ -1,0 +1,323 @@
+{
+  "id": "discipline-computational-genomics",
+  "slug": "computational-genomics",
+  "name": "Computational genomics",
+  "aliases": [
+    "Genome informatics",
+    "Genome bioinformatics"
+  ],
+  "primaryCategoryId": "category-12",
+  "categoryIds": [
+    "category-12"
+  ],
+  "summary": "Computational genomics uses algorithms and statistics to assemble, align, annotate and compare whole genomes, turning raw DNA sequencing reads into interpretable genetic information.",
+  "beginnerExplanation": "A DNA sequencer does not read a genome from start to finish; it produces billions of short fragments, like shredding many copies of an encyclopedia into strips. Computational genomics is the work of putting those strips back together, finding where each strip belongs in a reference genome, and spotting the places where one person's or one species' DNA differs from another's. Those differences can explain inherited diseases, antibiotic resistance in bacteria or why some crops tolerate drought.",
+  "technicalExplanation": "Computational genomics spans the pipeline from sequencing reads to biological interpretation. Short reads (Illumina) and long reads (PacBio HiFi, Oxford Nanopore) are quality-controlled, then either aligned to a reference using seed-and-extend aligners built on the Burrows–Wheeler transform and FM-index (BWA, Bowtie2, minimap2) or assembled de novo with de Bruijn graph or overlap–layout–consensus assemblers. Aligned reads are converted into variant calls — SNVs, indels and structural variants — with probabilistic genotype likelihood models such as the GATK HaplotypeCaller or deep-learning callers like DeepVariant, and are stored in SAM/BAM/CRAM and VCF formats. Annotation pipelines predict genes with hidden Markov models and homology evidence, while comparative genomics uses whole-genome alignment, synteny detection and phylogenomics to trace evolution. Key computational challenges are repeat resolution, reference bias (addressed by pangenome graphs), sequencing-error models, the memory footprint of indexing gigabase genomes and reproducible workflow management at population scale.",
+  "studies": "The structure, content, variation and evolution of entire genomes, from read-level sequencing data to assembled chromosomes, gene annotations and catalogs of genetic variants.",
+  "uses": [
+    "Assembling reference genomes for newly sequenced species",
+    "Calling germline and somatic variants from clinical sequencing",
+    "Tracing outbreak transmission with pathogen whole-genome sequencing",
+    "Annotating genes, repeats and regulatory elements in new assemblies",
+    "Building pangenome graphs that capture variation across many individuals"
+  ],
+  "problemsSolved": [
+    "Reconstructing long chromosomes from short, error-containing reads",
+    "Distinguishing true genetic variants from sequencing and mapping errors",
+    "Locating disease-causing mutations among millions of benign differences",
+    "Resolving structural variants and repeats invisible to short-read alignment"
+  ],
+  "buildIdeas": [
+    "A toy de Bruijn graph assembler that reconstructs a bacterial plasmid from simulated reads",
+    "A variant-calling pipeline in Snakemake comparing GATK calls against a Genome in a Bottle truth set",
+    "A k-mer counter that estimates genome size and heterozygosity from raw reads",
+    "A browser-based coverage plot for BAM files of a small viral genome"
+  ],
+  "inputs": [
+    "FASTQ sequencing reads with base-quality scores",
+    "Reference genome assemblies (FASTA)",
+    "Known variant databases (dbSNP, gnomAD)",
+    "Gene annotation files (GFF/GTF)",
+    "Sample metadata and pedigrees"
+  ],
+  "outputs": [
+    "Genome assemblies and contigs",
+    "Read alignments (BAM/CRAM)",
+    "Variant call files (VCF)",
+    "Gene and repeat annotations",
+    "Comparative and phylogenomic analyses"
+  ],
+  "howItWorks": {
+    "inputs": "Raw sequencing reads with per-base quality scores, a reference genome and known variant catalogs.",
+    "model": "Probabilistic models of sequencing error and genotype likelihood, combined with graph models of genome structure.",
+    "processing": "Reads are indexed and aligned or assembled, duplicates and base qualities are corrected, and variants are called and filtered statistically.",
+    "outputs": "Assemblies, alignments, filtered variant calls and annotations that feed clinical, evolutionary or agricultural interpretation."
+  },
+  "conceptIds": [
+    "concept-sequence-alignment",
+    "concept-read-mapping",
+    "concept-burrows-wheeler-transform",
+    "concept-genome-assembly",
+    "concept-de-bruijn-graph",
+    "concept-variant-calling",
+    "concept-sequencing-coverage",
+    "concept-pangenome-graph"
+  ],
+  "mathematicalFoundationIds": [
+    "math-combinatorics",
+    "math-graph-theory",
+    "math-probability-theory",
+    "math-statistics",
+    "math-discrete-mathematics"
+  ],
+  "algorithms": [
+    "Burrows–Wheeler transform and FM-index search",
+    "Smith–Waterman and banded dynamic-programming alignment",
+    "de Bruijn graph and string-graph assembly",
+    "Bayesian genotype likelihood calling",
+    "Minimizer-based long-read mapping"
+  ],
+  "models": [
+    "Phred base-quality error model",
+    "Diploid genotype likelihood model",
+    "Pair hidden Markov model for read–haplotype likelihoods",
+    "Gene-finding hidden Markov models"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-network-modeling",
+    "method-machine-learning",
+    "method-numerical-methods"
+  ],
+  "industries": [
+    {
+      "id": "industry-healthcare",
+      "explanation": "Clinical labs sequence patient genomes and exomes to diagnose rare inherited disorders and guide cancer therapy, which requires accurate variant calling and interpretation."
+    },
+    {
+      "id": "industry-biotechnology",
+      "explanation": "Biotech firms assemble and annotate genomes of production organisms to engineer strains and to verify edits made with CRISPR."
+    },
+    {
+      "id": "industry-agriculture",
+      "explanation": "Breeders sequence crop and livestock genomes to find markers linked to yield, disease resistance and stress tolerance."
+    },
+    {
+      "id": "industry-public-health",
+      "explanation": "Public-health agencies sequence pathogen genomes to track outbreaks and detect resistance mutations in near real time."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Drug developers mine population genomic data to identify and validate therapeutic targets supported by human genetic evidence."
+    }
+  ],
+  "applications": [
+    "Rare-disease diagnosis from exome and genome sequencing",
+    "Tumor–normal somatic mutation profiling",
+    "Genomic surveillance of SARS-CoV-2 and bacterial pathogens",
+    "De novo assembly of non-model plant and animal genomes",
+    "Telomere-to-telomere reference genome construction"
+  ],
+  "toolIds": [
+    "tool-samtools",
+    "tool-gatk",
+    "tool-blast",
+    "tool-biopython",
+    "tool-bioconductor",
+    "tool-snakemake",
+    "tool-nextflow"
+  ],
+  "datasets": [
+    "1000 Genomes Project",
+    "Genome in a Bottle benchmark call sets",
+    "gnomAD population variant database",
+    "NCBI GenBank and RefSeq",
+    "Telomere-to-Telomere CHM13 assembly"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-bioinformatics",
+      "explanation": "Bioinformatics supplies the sequence-analysis algorithms and databases on which genome-scale analysis is built."
+    },
+    {
+      "id": "discipline-computational-genetics",
+      "explanation": "Computational genetics interprets the variants that genomics pipelines produce in terms of inheritance and trait association."
+    },
+    {
+      "id": "discipline-computational-population-genetics",
+      "explanation": "Population genetics models how the variants catalogued by genomics arise, drift and are selected across populations."
+    },
+    {
+      "id": "discipline-computational-transcriptomics",
+      "explanation": "Transcriptomics depends on genome assemblies and annotations to map and quantify RNA reads."
+    },
+    {
+      "id": "discipline-computational-metagenomics",
+      "explanation": "Metagenomics applies assembly and binning methods from genomics to mixed communities of organisms."
+    },
+    {
+      "id": "discipline-computational-evolutionary-biology",
+      "explanation": "Comparative genomics provides the whole-genome data used to infer phylogenies and adaptive evolution."
+    }
+  ],
+  "prerequisites": [
+    "Molecular biology and genetics fundamentals",
+    "Programming in Python and the Unix command line",
+    "Probability and statistics",
+    "String algorithms and data structures"
+  ],
+  "prerequisiteIds": [
+    "math-probability-theory",
+    "math-graph-theory",
+    "discipline-bioinformatics"
+  ],
+  "limitations": [
+    "Short reads cannot uniquely place sequences in long repeats or segmental duplications, leaving gaps and false variant calls.",
+    "A single linear reference genome introduces reference bias against alleles common in under-represented populations.",
+    "Variant-calling accuracy varies by genomic context, and benchmark truth sets cover only the easier parts of the genome.",
+    "Storing and processing population-scale sequencing data requires substantial compute, storage and data-governance infrastructure."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Bioinformatics scientist",
+    "Genome analyst",
+    "Clinical genomics data scientist",
+    "Sequencing pipeline engineer"
+  ],
+  "computationalRequirements": "Aligning one 30× human genome takes tens of CPU-core hours and tens of gigabytes of RAM; de novo assembly of large genomes can need hundreds of gigabytes of memory, and cohort studies run on clusters or cloud workflow engines.",
+  "learningResources": [
+    {
+      "title": "Bioinformatics Algorithms: An Active Learning Approach",
+      "type": "book",
+      "authors": [
+        "Phillip Compeau",
+        "Pavel Pevzner"
+      ]
+    },
+    {
+      "title": "GATK Best Practices documentation",
+      "type": "documentation",
+      "provider": "Broad Institute"
+    },
+    {
+      "title": "Biological Sequence Analysis",
+      "type": "book",
+      "authors": [
+        "Richard Durbin",
+        "Sean R. Eddy",
+        "Anders Krogh",
+        "Graeme Mitchison"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Fast and accurate short read alignment with Burrows–Wheeler transform",
+      "authors": [
+        "Heng Li",
+        "Richard Durbin"
+      ],
+      "year": 2009,
+      "type": "article",
+      "venue": "Bioinformatics",
+      "doi": "10.1093/bioinformatics/btp324",
+      "peerReviewed": true
+    },
+    {
+      "title": "An Eulerian path approach to DNA fragment assembly",
+      "authors": [
+        "Pavel A. Pevzner",
+        "Haixu Tang",
+        "Michael S. Waterman"
+      ],
+      "year": 2001,
+      "type": "article",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "doi": "10.1073/pnas.171285098",
+      "peerReviewed": true
+    },
+    {
+      "title": "The Genome Analysis Toolkit: a MapReduce framework for analyzing next-generation DNA sequencing data",
+      "authors": [
+        "Aaron McKenna",
+        "Matthew Hanna",
+        "Eric Banks",
+        "Mark A. DePristo"
+      ],
+      "year": 2010,
+      "type": "article",
+      "venue": "Genome Research",
+      "doi": "10.1101/gr.107524.110",
+      "peerReviewed": true
+    },
+    {
+      "title": "Biological Sequence Analysis: Probabilistic Models of Proteins and Nucleic Acids",
+      "authors": [
+        "Richard Durbin",
+        "Sean R. Eddy",
+        "Anders Krogh",
+        "Graeme Mitchison"
+      ],
+      "year": 1998,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Phred quality score",
+      "latex": "Q = -10\\log_{10} P_{\\mathrm{err}}",
+      "description": "Converts the estimated probability that a base call is wrong into the integer quality score stored in FASTQ files; Q30 means a 1-in-1000 error probability.",
+      "variables": [
+        {
+          "symbol": "Q",
+          "meaning": "Phred-scaled base quality"
+        },
+        {
+          "symbol": "P_{\\mathrm{err}}",
+          "meaning": "probability that the base call is incorrect"
+        }
+      ]
+    },
+    {
+      "name": "Lander–Waterman expected coverage",
+      "latex": "C = \\frac{N L}{G}",
+      "description": "Average sequencing depth obtained from N reads of length L on a genome of size G; it underlies planning of how much sequencing is needed.",
+      "variables": [
+        {
+          "symbol": "C",
+          "meaning": "mean coverage (fold)"
+        },
+        {
+          "symbol": "N",
+          "meaning": "number of reads"
+        },
+        {
+          "symbol": "L",
+          "meaning": "read length"
+        },
+        {
+          "symbol": "G",
+          "meaning": "genome length"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-graph",
+    "engine-statistical",
+    "engine-pattern-discovery"
+  ],
+  "keywords": [
+    "genome sequencing",
+    "read alignment",
+    "genome assembly",
+    "variant calling",
+    "VCF",
+    "next-generation sequencing",
+    "pangenome"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,70 @@
+{
+  "id": "concept-equation-oriented-simulation",
+  "slug": "equation-oriented-simulation",
+  "name": "Equation-oriented simulation",
+  "aliases": [
+    "EO simulation",
+    "simultaneous solution"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-chemical-engineering",
+    "discipline-computational-process-engineering",
+    "discipline-computational-process-optimization"
+  ],
+  "plainDefinition": "A way of simulating a whole plant by collecting every equation of every unit into one big system and solving them all at the same time.",
+  "scientificDefinition": "Equation-oriented (EO) simulation assembles all unit-operation, stream-connection, thermodynamic and specification equations into a single sparse nonlinear system F(x) = 0 and solves it simultaneously with Newton-type methods using analytic or automatic-differentiation Jacobians, in contrast to unit-by-unit sequential-modular calculation.",
+  "purpose": "It handles tightly coupled recycles and arbitrary design specifications efficiently and gives exact derivatives, making it the natural basis for large-scale optimization and real-time optimization.",
+  "howItWorks": "The simulator generates residual equations for every unit, links outlet and inlet variables, and passes the full system to a sparse Newton or interior-point solver. Variable scaling, bounds and good initial guesses — often obtained from a sequential-modular run — are essential, and Jacobian structure is exploited with sparse LU factorization.",
+  "whyItMatters": "Because derivatives are available for the entire plant, optimizers such as IPOPT can adjust hundreds of decision variables at once, enabling plant-wide economic optimization.",
+  "example": "Real-time optimizers on ethylene plants use equation-oriented models with hundreds of thousands of equations, updated from plant data, to recompute furnace and column set points several times a day.",
+  "industryIds": [
+    "industry-chemicals",
+    "industry-oil-and-gas"
+  ],
+  "relatedConceptIds": [
+    "concept-sequential-modular-simulation",
+    "concept-newton-raphson-method",
+    "concept-real-time-optimization",
+    "concept-automatic-differentiation"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Newton step for the flowsheet system",
+    "latex": "J(x_k)\\,\\Delta x_k = -F(x_k), \\qquad x_{k+1} = x_k + \\lambda_k \\Delta x_k",
+    "description": "Simultaneous Newton update of all plant variables with a damping or line-search factor λ.",
+    "variables": [
+      {
+        "symbol": "F",
+        "meaning": "vector of all model residuals"
+      },
+      {
+        "symbol": "J",
+        "meaning": "sparse Jacobian of F"
+      },
+      {
+        "symbol": "x_k",
+        "meaning": "all process variables at iteration k"
+      },
+      {
+        "symbol": "\\lambda_k",
+        "meaning": "step length"
+      }
+    ]
+  },
+  "limitations": "EO models can fail from poor initialization with little diagnostic information, and building them requires every unit model to expose equations and derivatives, which is harder for legacy or black-box units.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "flowsheet",
+    "Newton method",
+    "sparse Jacobian",
+    "optimization"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

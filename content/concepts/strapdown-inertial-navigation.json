@@ -1,0 +1,86 @@
+{
+  "id": "concept-strapdown-inertial-navigation",
+  "slug": "strapdown-inertial-navigation",
+  "name": "Strapdown inertial navigation",
+  "aliases": [
+    "INS",
+    "Inertial navigation system"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-navigation",
+    "discipline-computational-sensor-fusion"
+  ],
+  "plainDefinition": "Navigating by adding up every rotation and acceleration measured by motion sensors fixed to a vehicle, without any outside signals.",
+  "scientificDefinition": "A strapdown inertial navigation system (INS) integrates body-fixed gyroscope angular rates to propagate attitude (quaternions or rotation matrices) and transforms accelerometer specific force into the navigation frame, adds gravity and Coriolis/transport-rate corrections, and integrates to velocity and position; errors grow with time due to sensor biases and noise.",
+  "purpose": "It provides high-rate, self-contained, jam-proof navigation that other sensors aid and correct.",
+  "howItWorks": "Attitude update: C_{k} = C_{k−1} exp([ω Δt]×) with coning corrections; velocity update: v̇ = C f + g − (2Ω_ie + Ω_en)×v; position from velocity. Error-state Kalman filters estimate and remove drift using GNSS, odometry or vision.",
+  "whyItMatters": "Aircraft, ships, submarines, spacecraft and missiles rely on INS, and low-cost MEMS versions are in every phone and drone.",
+  "example": "A 1 mg uncorrected accelerometer bias produces roughly ½ × 0.0098 × t² meters of position error: about 18 m after one minute.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-maritime-transportation",
+    "industry-automotive",
+    "industry-space-exploration"
+  ],
+  "relatedConceptIds": [
+    "concept-dead-reckoning",
+    "concept-extended-kalman-filter",
+    "concept-gnss-positioning",
+    "concept-complementary-filter"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Navigation-frame velocity equation",
+    "latex": "\\dot{v}^{n} = C_b^{n} f^{b} - \\left(2\\omega_{ie}^{n} + \\omega_{en}^{n}\\right)\\times v^{n} + g^{n}",
+    "description": "Velocity rate from specific force, Coriolis and transport-rate terms, and gravity.",
+    "variables": [
+      {
+        "symbol": "C_b^n",
+        "meaning": "body-to-navigation rotation"
+      },
+      {
+        "symbol": "f^b",
+        "meaning": "specific force measured by accelerometers"
+      },
+      {
+        "symbol": "\\omega_{ie}",
+        "meaning": "Earth rotation rate"
+      },
+      {
+        "symbol": "\\omega_{en}",
+        "meaning": "transport rate"
+      },
+      {
+        "symbol": "g",
+        "meaning": "gravity"
+      }
+    ]
+  },
+  "limitations": "Unaided error grows rapidly (cubically in time for gyro bias effects on position), so consumer-grade INS needs frequent external aiding.",
+  "references": [
+    {
+      "title": "Strapdown Inertial Navigation Technology",
+      "authors": [
+        "David Titterton",
+        "John Weston"
+      ],
+      "year": 2004,
+      "type": "book",
+      "publisher": "Institution of Engineering and Technology"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "IMU",
+    "attitude",
+    "dead reckoning",
+    "GNSS/INS"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

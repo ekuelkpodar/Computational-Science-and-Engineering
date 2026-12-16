@@ -1,0 +1,84 @@
+{
+  "id": "concept-velocity-verlet-algorithm",
+  "slug": "velocity-verlet-algorithm",
+  "name": "Velocity Verlet algorithm",
+  "aliases": [
+    "Störmer–Verlet integration",
+    "leapfrog integrator"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-molecular-dynamics"
+  ],
+  "plainDefinition": "A simple, stable recipe for moving atoms forward in time in a simulation: use the current forces to update positions and velocities in small, symmetric steps.",
+  "scientificDefinition": "The velocity Verlet algorithm is a second-order, time-reversible and symplectic integrator for Newton's equations that updates positions with current velocities and accelerations, computes new forces, then updates velocities with the average of old and new accelerations; it is mathematically equivalent to Störmer–Verlet and conserves a shadow Hamiltonian, giving excellent long-term energy stability.",
+  "purpose": "It is the default time-stepping scheme in molecular dynamics codes because it preserves phase-space volume and conserves energy without drift over long runs.",
+  "howItWorks": "With time step Δt (typically 1–2 fs for all-atom models, 2–4 fs with constrained bonds or hydrogen mass repartitioning), positions advance r(t+Δt) = r + vΔt + ½aΔt². New forces give a(t+Δt), and v(t+Δt) = v + ½[a(t) + a(t+Δt)]Δt. Bond constraints are applied with SHAKE/RATTLE or LINCS. Multiple-time-step variants (RESPA) update slow forces less often.",
+  "whyItMatters": "Stable, accurate integration lets simulations run billions of steps while still sampling the correct ensemble.",
+  "example": "Simulating a box of water with 2 fs steps and rigid water molecules, velocity Verlet keeps total energy fluctuating with negligible drift over a 100 ns NVE run.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-materials-science",
+    "industry-chemicals"
+  ],
+  "relatedConceptIds": [
+    "concept-force-field",
+    "concept-molecular-dynamics-thermostat",
+    "concept-periodic-boundary-conditions",
+    "concept-hellmann-feynman-theorem"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Velocity Verlet update",
+    "latex": "\\mathbf{r}(t+\\Delta t) = \\mathbf{r}(t) + \\mathbf{v}(t)\\Delta t + \\tfrac{1}{2}\\mathbf{a}(t)\\Delta t^2, \\quad \\mathbf{v}(t+\\Delta t) = \\mathbf{v}(t) + \\tfrac{1}{2}[\\mathbf{a}(t) + \\mathbf{a}(t+\\Delta t)]\\Delta t",
+    "description": "Positions and velocities are advanced using forces at both ends of the step.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{r},\\mathbf{v},\\mathbf{a}",
+        "meaning": "position, velocity and acceleration (force/mass)"
+      },
+      {
+        "symbol": "\\Delta t",
+        "meaning": "time step"
+      }
+    ]
+  },
+  "limitations": "The time step is limited by the fastest motions (bond vibrations involving hydrogen), restricting accessible timescales; it is only second-order accurate and requires care with constraints and thermostats.",
+  "references": [
+    {
+      "title": "Computer 'experiments' on classical fluids. I. Thermodynamical properties of Lennard-Jones molecules",
+      "authors": [
+        "Loup Verlet"
+      ],
+      "year": 1967,
+      "type": "article",
+      "venue": "Physical Review",
+      "doi": "10.1103/PhysRev.159.98",
+      "peerReviewed": true
+    },
+    {
+      "title": "Computer Simulation of Liquids",
+      "authors": [
+        "Michael P. Allen",
+        "Dominic J. Tildesley"
+      ],
+      "year": 2017,
+      "type": "book",
+      "publisher": "Oxford University Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "integrator",
+    "symplectic",
+    "time step",
+    "Störmer-Verlet",
+    "leapfrog"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

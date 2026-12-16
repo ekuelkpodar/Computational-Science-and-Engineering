@@ -1,0 +1,290 @@
+{
+  "id": "industry-robotics",
+  "number": 43,
+  "slug": "robotics",
+  "name": "Robotics",
+  "icon": "Bot",
+  "overview": "The robotics industry builds industrial arms, mobile robots, drones, surgical systems, warehouse automation and autonomous vehicles. A robot must perceive its surroundings, estimate its own state, plan motions and control actuators in real time while staying safe around people. Computation is the core of every layer: kinematics and dynamics models, sensor fusion and SLAM, motion planning, feedback control, and learned perception and policies. Simulation is used extensively to design, test and train robots before deploying them on hardware.",
+  "problems": [
+    "Planning collision-free motions in cluttered environments",
+    "Localizing and mapping in unknown or changing environments",
+    "Grasping and manipulating diverse objects reliably",
+    "Controlling dynamic robots such as legged machines and drones",
+    "Transferring policies learned in simulation to real hardware",
+    "Guaranteeing safe operation near people"
+  ],
+  "datasets": [
+    "Camera, lidar and depth sensor streams",
+    "IMU and wheel encoder logs",
+    "Robot joint trajectories and torques",
+    "Teleoperation and demonstration datasets",
+    "Grasp success records",
+    "3D object models and scene scans"
+  ],
+  "models": [
+    "Forward and inverse kinematics models",
+    "Rigid-body dynamics (Newton–Euler, Lagrangian)",
+    "Extended Kalman filters and factor graphs for state estimation",
+    "Sampling-based and optimization-based motion planners",
+    "Model predictive control",
+    "Deep reinforcement learning and imitation learning policies"
+  ],
+  "methodIds": [
+    "method-control-theory",
+    "method-mathematical-optimization",
+    "method-machine-learning",
+    "method-computational-geometry",
+    "method-stochastic-modeling",
+    "method-signal-processing",
+    "method-digital-twins"
+  ],
+  "toolIds": [
+    "tool-ros-2",
+    "tool-gazebo",
+    "tool-moveit",
+    "tool-mujoco",
+    "tool-pybullet",
+    "tool-drake",
+    "tool-opencv",
+    "tool-pytorch",
+    "tool-stable-baselines3",
+    "tool-casadi"
+  ],
+  "implementationIdeas": [
+    "Implement inverse kinematics for a planar two-link arm and visualize reachable workspace",
+    "Build an extended Kalman filter that fuses wheel odometry and noisy landmark observations",
+    "Plan arm motions with MoveIt in a simulated pick-and-place scene",
+    "Train a balancing policy in MuJoCo with Stable-Baselines3 and test robustness to mass changes"
+  ],
+  "researchOpportunities": [
+    "Robust sim-to-real transfer through domain randomization and system identification",
+    "Foundation models for general-purpose manipulation",
+    "Certifiable safety for learned controllers",
+    "Contact-rich manipulation planning with differentiable simulation"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-industrial-manufacturing",
+      "explanation": "Factories are the largest market for industrial robots, used for welding, assembly, painting and handling."
+    },
+    {
+      "id": "industry-logistics",
+      "explanation": "Warehouse picking robots, autonomous mobile robots and sorting systems automate fulfillment operations."
+    },
+    {
+      "id": "industry-artificial-intelligence",
+      "explanation": "Perception, planning and learned control in robotics draw directly on advances in AI."
+    },
+    {
+      "id": "industry-medical-devices",
+      "explanation": "Surgical and rehabilitation robots are regulated medical devices requiring precise control and safety analysis."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-robotics-motion-planning",
+      "title": "Collision-free motion planning for manipulators",
+      "disciplineId": "discipline-computational-motion-planning",
+      "explanation": "A robot arm has many joints and its workspace contains obstacles, so finding a feasible and efficient path requires searching a high-dimensional configuration space algorithmically.",
+      "description": "Computes joint trajectories that move an arm from start to goal without collisions while respecting joint limits and minimizing time or energy.",
+      "method": "Sampling-based planners (RRT*, PRM) with trajectory optimization",
+      "methodIds": [
+        "method-computational-geometry",
+        "method-mathematical-optimization"
+      ],
+      "inputs": [
+        "Robot kinematic model",
+        "Environment collision geometry",
+        "Start and goal poses"
+      ],
+      "outputs": [
+        "Collision-free joint trajectory",
+        "Planning time and path cost",
+        "Time-parameterized motion commands"
+      ],
+      "toolIds": [
+        "tool-moveit",
+        "tool-drake",
+        "tool-ros-2"
+      ]
+    },
+    {
+      "id": "application-robotics-slam",
+      "title": "Localization and mapping for mobile robots",
+      "disciplineId": "discipline-computational-navigation",
+      "explanation": "Mobile robots must know where they are in environments without GPS, and estimation algorithms combine noisy sensor readings into a consistent map and pose.",
+      "description": "Builds maps from lidar or camera data while estimating the robot's trajectory, enabling autonomous navigation in warehouses, hospitals or outdoors.",
+      "method": "Factor-graph SLAM with nonlinear least-squares optimization and loop closure",
+      "methodIds": [
+        "method-stochastic-modeling",
+        "method-mathematical-optimization",
+        "method-computational-geometry"
+      ],
+      "inputs": [
+        "Lidar scans or camera images",
+        "IMU and odometry data"
+      ],
+      "outputs": [
+        "Occupancy or point-cloud map",
+        "Estimated robot trajectory",
+        "Localization uncertainty"
+      ],
+      "toolIds": [
+        "tool-ros-2",
+        "tool-opencv",
+        "tool-numpy"
+      ]
+    },
+    {
+      "id": "application-robotics-sensor-fusion",
+      "title": "Multisensor state estimation",
+      "disciplineId": "discipline-computational-sensor-fusion",
+      "explanation": "Each sensor has weaknesses — cameras fail in darkness, IMUs drift, GPS drops out — and fusing them with probabilistic filters yields estimates more reliable than any single source.",
+      "description": "Combines IMU, wheel, GPS, camera and lidar measurements into a real-time estimate of position, velocity and orientation for control and navigation.",
+      "method": "Extended and unscented Kalman filtering with sensor calibration",
+      "methodIds": [
+        "method-stochastic-modeling",
+        "method-signal-processing",
+        "method-control-theory"
+      ],
+      "inputs": [
+        "Time-stamped sensor measurements",
+        "Sensor noise models",
+        "Calibration parameters"
+      ],
+      "outputs": [
+        "Fused state estimates",
+        "Covariance estimates",
+        "Sensor fault indications"
+      ],
+      "toolIds": [
+        "tool-numpy",
+        "tool-scipy",
+        "tool-ros-2"
+      ]
+    },
+    {
+      "id": "application-robotics-legged-control",
+      "title": "Dynamic locomotion control",
+      "disciplineId": "discipline-computational-robot-dynamics",
+      "explanation": "Legged and aerial robots are underactuated and make intermittent contact with the ground, so control must account for their full dynamics to stay balanced.",
+      "description": "Computes joint torques that track desired body motions while maintaining balance and respecting friction and torque limits.",
+      "method": "Model predictive control on centroidal or whole-body dynamics with quadratic programming",
+      "methodIds": [
+        "method-control-theory",
+        "method-mathematical-optimization",
+        "method-differential-equations"
+      ],
+      "inputs": [
+        "Robot dynamic model",
+        "State estimates",
+        "Desired velocity or footstep plan"
+      ],
+      "outputs": [
+        "Joint torque commands",
+        "Contact force plan",
+        "Stability margins"
+      ],
+      "toolIds": [
+        "tool-casadi",
+        "tool-drake",
+        "tool-mujoco"
+      ]
+    },
+    {
+      "id": "application-robotics-grasp-learning",
+      "title": "Learned grasping and manipulation",
+      "disciplineId": "discipline-reinforcement-learning",
+      "explanation": "Objects vary endlessly in shape, material and pose, and hand-coded grasp strategies do not generalize, whereas learning from simulated or real experience can.",
+      "description": "Trains policies that select grasps and manipulation actions from camera images, improving pick success on unseen objects.",
+      "method": "Deep reinforcement and imitation learning trained in physics simulation with domain randomization",
+      "methodIds": [
+        "method-machine-learning",
+        "method-monte-carlo-simulation"
+      ],
+      "inputs": [
+        "Simulated scenes with object models",
+        "Camera observations",
+        "Demonstrations or reward signals"
+      ],
+      "outputs": [
+        "Grasp policy",
+        "Pick success rate",
+        "Failure-mode analysis"
+      ],
+      "toolIds": [
+        "tool-pytorch",
+        "tool-stable-baselines3",
+        "tool-mujoco",
+        "tool-pybullet"
+      ]
+    },
+    {
+      "id": "application-robotics-robot-perception",
+      "title": "Object detection and pose estimation",
+      "disciplineId": "discipline-computational-vision",
+      "explanation": "Robots must recognize objects and estimate their 3D pose to act on them, which requires robust computer vision under clutter, occlusion and changing light.",
+      "description": "Detects and segments objects in images and point clouds and estimates their six-degree-of-freedom poses for grasping and inspection.",
+      "method": "Convolutional and transformer detectors with point-cloud registration",
+      "methodIds": [
+        "method-machine-learning",
+        "method-computational-geometry",
+        "method-signal-processing"
+      ],
+      "inputs": [
+        "RGB and depth images",
+        "Object models",
+        "Labeled training images"
+      ],
+      "outputs": [
+        "Object classes and masks",
+        "6-DoF object poses",
+        "Detection confidence"
+      ],
+      "toolIds": [
+        "tool-opencv",
+        "tool-pytorch",
+        "tool-scikit-image"
+      ]
+    },
+    {
+      "id": "application-robotics-hri-safety",
+      "title": "Safe human–robot collaboration",
+      "disciplineId": "discipline-computational-human-robot-interaction",
+      "explanation": "Collaborative robots share workspaces with people, and modeling human motion and intent is needed to keep separation and contact forces within safe limits without stopping productive work.",
+      "description": "Predicts human motion around a robot and adjusts robot speed and paths to keep safe separation while maintaining throughput.",
+      "method": "Probabilistic human-motion prediction with speed-and-separation monitoring and reactive planning",
+      "methodIds": [
+        "method-machine-learning",
+        "method-control-theory",
+        "method-stochastic-modeling"
+      ],
+      "inputs": [
+        "Human pose tracking data",
+        "Robot trajectories",
+        "Safety requirements"
+      ],
+      "outputs": [
+        "Predicted human trajectories",
+        "Adjusted robot speeds",
+        "Safety margin records"
+      ],
+      "toolIds": [
+        "tool-ros-2",
+        "tool-pytorch",
+        "tool-opencv"
+      ]
+    }
+  ],
+  "keywords": [
+    "motion planning",
+    "SLAM",
+    "robot control",
+    "manipulation",
+    "sim-to-real",
+    "autonomous systems"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

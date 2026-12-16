@@ -1,0 +1,93 @@
+{
+  "id": "concept-word-embedding",
+  "slug": "word-embedding",
+  "name": "Word embedding",
+  "aliases": [],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-semantics",
+    "discipline-information-retrieval"
+  ],
+  "plainDefinition": "A list of numbers assigned to each word so that words with related meanings end up close together, letting computers do arithmetic with meaning.",
+  "scientificDefinition": "A word embedding maps each vocabulary item to a dense real vector, typically of a few hundred dimensions, learned from corpus statistics — by predicting context words (word2vec skip-gram, CBOW), factorizing co-occurrence matrices (GloVe) or as input/contextual layers of neural language models; contextual embeddings (ELMo, BERT) assign different vectors to the same word in different sentences.",
+  "purpose": "Embeddings provide general-purpose semantic features for classification, retrieval, translation and knowledge-graph tasks and made transfer learning in NLP practical.",
+  "howItWorks": "In skip-gram with negative sampling, a network learns vectors such that the dot product of a word and an observed context word is high while dot products with randomly sampled words are low. Similarity is measured by cosine, and linear offsets often encode relations, e.g. vec(king) − vec(man) + vec(woman) ≈ vec(queen).",
+  "whyItMatters": "Turning words into vectors lets standard machine-learning and nearest-neighbor methods operate on language and enables dense retrieval and semantic search.",
+  "example": "In a typical pretrained embedding space, the nearest neighbors of 'aspirin' include 'ibuprofen' and 'acetaminophen', which helps a medical search engine retrieve documents that use different drug names.",
+  "industryIds": [
+    "industry-artificial-intelligence",
+    "industry-digital-commerce",
+    "industry-healthcare"
+  ],
+  "relatedConceptIds": [
+    "concept-distributional-hypothesis",
+    "concept-dense-retrieval",
+    "concept-knowledge-graph-embedding",
+    "concept-transformer-architecture"
+  ],
+  "methodIds": [
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Skip-gram with negative sampling objective",
+    "latex": "\\log\\sigma(\\mathbf{v}_c^{\\top}\\mathbf{v}_w) + \\sum_{i=1}^{k}\\mathbb{E}_{c_i\\sim P_n}\\big[\\log\\sigma(-\\mathbf{v}_{c_i}^{\\top}\\mathbf{v}_w)\\big]",
+    "description": "Per-pair objective maximized during training: observed contexts score high, k noise contexts score low.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{v}_w",
+        "meaning": "embedding of target word w"
+      },
+      {
+        "symbol": "\\mathbf{v}_c",
+        "meaning": "embedding of context word c"
+      },
+      {
+        "symbol": "\\sigma",
+        "meaning": "logistic function"
+      },
+      {
+        "symbol": "P_n",
+        "meaning": "noise distribution for negative samples"
+      }
+    ]
+  },
+  "limitations": "Static embeddings give one vector per word regardless of sense; embeddings encode social biases present in training text, are hard to interpret dimension by dimension, and degrade for domain-specific or out-of-vocabulary terms.",
+  "references": [
+    {
+      "title": "Distributed representations of words and phrases and their compositionality",
+      "authors": [
+        "Tomas Mikolov",
+        "Ilya Sutskever",
+        "Kai Chen",
+        "Greg Corrado",
+        "Jeffrey Dean"
+      ],
+      "year": 2013,
+      "type": "article",
+      "venue": "Advances in Neural Information Processing Systems",
+      "peerReviewed": true
+    },
+    {
+      "title": "GloVe: Global vectors for word representation",
+      "authors": [
+        "Jeffrey Pennington",
+        "Richard Socher",
+        "Christopher D. Manning"
+      ],
+      "year": 2014,
+      "type": "article",
+      "venue": "Proceedings of EMNLP",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "word2vec",
+    "GloVe",
+    "vector semantics",
+    "contextual embeddings"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

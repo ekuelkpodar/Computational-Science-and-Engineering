@@ -1,0 +1,111 @@
+{
+  "id": "concept-black-scholes-equation",
+  "slug": "black-scholes-equation",
+  "name": "Black–Scholes equation",
+  "aliases": [
+    "Black–Scholes–Merton model",
+    "Black-Scholes PDE"
+  ],
+  "conceptType": "equation",
+  "parentDisciplineIds": [
+    "discipline-computational-finance",
+    "discipline-quantitative-finance",
+    "discipline-computational-financial-engineering",
+    "discipline-computational-financial-economics"
+  ],
+  "plainDefinition": "An equation that tells how the fair value of an option must change with time and the stock price if a trader can continuously hedge it by buying and selling the stock.",
+  "scientificDefinition": "The Black–Scholes PDE ∂V/∂t + ½σ²S² ∂²V/∂S² + rS ∂V/∂S − rV = 0 governs the arbitrage-free value V(t, S) of a European derivative on an asset following geometric Brownian motion with constant volatility σ and risk-free rate r; with terminal condition max(S − K, 0) it yields the closed-form Black–Scholes call formula.",
+  "purpose": "It prices and hedges options and provides the language (implied volatility, delta, gamma, vega) in which option markets are quoted.",
+  "howItWorks": "A portfolio long the option and short Δ = ∂V/∂S shares is instantaneously riskless, so by no-arbitrage it must earn r; Itô's lemma turns this into the PDE. Closed-form solutions exist for European calls and puts via the cumulative normal distribution; for American, barrier or local-volatility problems the PDE is solved numerically with finite differences (Crank–Nicolson, with projected SOR or penalty methods for early exercise).",
+  "whyItMatters": "It established replication-based pricing, turned options into actively traded instruments and is still the reference model against which all others are calibrated and compared.",
+  "example": "A one-year at-the-money call with S = K = 100, r = 0 and σ = 20% has a Black–Scholes price of about 7.97, a number traders invert to quote options in volatility terms.",
+  "industryIds": [
+    "industry-banking",
+    "industry-investment-management",
+    "industry-financial-services"
+  ],
+  "relatedConceptIds": [
+    "concept-geometric-brownian-motion",
+    "concept-ito-lemma",
+    "concept-implied-volatility",
+    "concept-option-greeks",
+    "concept-risk-neutral-valuation",
+    "concept-volatility-smile"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-stochastic-modeling",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Black–Scholes PDE and call price",
+    "latex": "\\frac{\\partial V}{\\partial t} + \\tfrac12\\sigma^2S^2\\frac{\\partial^2 V}{\\partial S^2} + rS\\frac{\\partial V}{\\partial S} - rV = 0,\\qquad C = S\\,N(d_1) - Ke^{-rT}N(d_2),\\; d_{1,2} = \\frac{\\ln(S/K) + (r \\pm \\sigma^2/2)T}{\\sigma\\sqrt{T}}",
+    "description": "Pricing PDE for a derivative V and its closed-form solution for a European call.",
+    "variables": [
+      {
+        "symbol": "V",
+        "meaning": "derivative value"
+      },
+      {
+        "symbol": "S",
+        "meaning": "underlying price"
+      },
+      {
+        "symbol": "K",
+        "meaning": "strike"
+      },
+      {
+        "symbol": "T",
+        "meaning": "time to maturity"
+      },
+      {
+        "symbol": "r",
+        "meaning": "risk-free rate"
+      },
+      {
+        "symbol": "\\sigma",
+        "meaning": "volatility"
+      },
+      {
+        "symbol": "N",
+        "meaning": "standard normal CDF"
+      }
+    ]
+  },
+  "limitations": "Assumes constant volatility and rates, continuous frictionless trading, no jumps and log-normal prices. Markets reject these assumptions — the implied-volatility smile shows the model misprices strikes away from the money — and continuous delta hedging is impossible with transaction costs and gaps, as portfolio insurance showed in the 1987 crash.",
+  "references": [
+    {
+      "title": "The Pricing of Options and Corporate Liabilities",
+      "authors": [
+        "Fischer Black",
+        "Myron Scholes"
+      ],
+      "type": "article",
+      "year": 1973,
+      "venue": "Journal of Political Economy",
+      "doi": "10.1086/260062",
+      "peerReviewed": true
+    },
+    {
+      "title": "Theory of Rational Option Pricing",
+      "authors": [
+        "Robert C. Merton"
+      ],
+      "type": "article",
+      "year": 1973,
+      "venue": "Bell Journal of Economics and Management Science",
+      "doi": "10.2307/3003143",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "option pricing",
+    "delta hedging",
+    "PDE",
+    "European option"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

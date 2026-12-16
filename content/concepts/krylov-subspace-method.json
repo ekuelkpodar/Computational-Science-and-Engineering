@@ -1,0 +1,78 @@
+{
+  "id": "concept-krylov-subspace-method",
+  "slug": "krylov-subspace-method",
+  "name": "Krylov subspace method",
+  "aliases": [
+    "Krylov methods",
+    "GMRES",
+    "Lanczos method"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-numerical-linear-algebra",
+    "discipline-scientific-computing"
+  ],
+  "plainDefinition": "A family of iterative methods that build better and better approximate answers using only repeated multiplications of a matrix by vectors.",
+  "scientificDefinition": "Krylov subspace methods seek approximate solutions of Ax = b or eigenpairs of A in the subspaces K_k(A, v) = span{v, Av, A²v, …, A^{k−1}v}, built by Arnoldi or Lanczos orthogonalization and selected by optimality or projection conditions (CG, MINRES, GMRES, BiCGSTAB, Arnoldi, Lanczos).",
+  "purpose": "They solve large sparse linear systems and eigenproblems when factorization is too expensive, requiring only matrix–vector products.",
+  "howItWorks": "Arnoldi orthonormalizes successive vectors Av against previous ones, giving AV_k = V_{k+1}H̄_k with a small Hessenberg matrix. GMRES minimizes the residual over the subspace by solving a small least-squares problem with H̄_k; Lanczos does the same with short recurrences for symmetric A. Restarting limits memory, and preconditioning transforms the spectrum to accelerate convergence.",
+  "whyItMatters": "They are the standard engines inside PDE solvers, circuit simulators, eigenvalue codes and model reduction, and work with matrices that are never explicitly stored.",
+  "example": "Computing the 20 lowest vibration modes of a car body model with millions of unknowns uses a Lanczos method with shift-and-invert, avoiding a full eigen-decomposition.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-automotive",
+    "industry-electronics",
+    "industry-oil-and-gas"
+  ],
+  "relatedConceptIds": [
+    "concept-conjugate-gradient-method",
+    "concept-preconditioner",
+    "concept-qr-decomposition",
+    "concept-sparse-matrix"
+  ],
+  "methodIds": [
+    "method-linear-algebra",
+    "method-model-reduction"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Krylov subspace and Arnoldi relation",
+    "latex": "\\mathcal{K}_k(A, r_0) = \\operatorname{span}\\{r_0, A r_0, \\dots, A^{k-1} r_0\\}, \\qquad A V_k = V_{k+1} \\bar{H}_k",
+    "description": "The Krylov space and the Arnoldi decomposition that projects A onto it.",
+    "variables": [
+      {
+        "symbol": "r_0",
+        "meaning": "initial residual"
+      },
+      {
+        "symbol": "V_k",
+        "meaning": "orthonormal basis of the Krylov space"
+      },
+      {
+        "symbol": "\\bar H_k",
+        "meaning": "(k+1) × k upper Hessenberg matrix"
+      }
+    ]
+  },
+  "limitations": "Convergence depends on spectral properties and can stall for non-normal or indefinite matrices; long recurrences (GMRES) grow in memory and cost, while short-recurrence variants for nonsymmetric matrices can break down or behave erratically.",
+  "references": [
+    {
+      "title": "Iterative Methods for Sparse Linear Systems",
+      "authors": [
+        "Yousef Saad"
+      ],
+      "year": 2003,
+      "type": "book",
+      "publisher": "SIAM"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "GMRES",
+    "Arnoldi",
+    "Lanczos",
+    "iterative methods"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

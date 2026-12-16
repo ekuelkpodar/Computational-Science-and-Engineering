@@ -1,0 +1,289 @@
+{
+  "id": "discipline-computational-genetics",
+  "slug": "computational-genetics",
+  "name": "Computational genetics",
+  "aliases": [
+    "Statistical genetics",
+    "Genetic epidemiology computation"
+  ],
+  "primaryCategoryId": "category-12",
+  "categoryIds": [
+    "category-12"
+  ],
+  "summary": "Computational genetics applies statistical models and algorithms to genotype and pedigree data to map the genes, variants and heritable architecture underlying traits and diseases.",
+  "beginnerExplanation": "Tall parents tend to have tall children, and some diseases run in families. Computational genetics asks which specific pieces of DNA are responsible. By scanning the genomes of thousands of people and comparing those with and without a trait, computers can flag the positions where a genetic letter is more common in one group. Researchers then estimate how much of the trait is inherited, combine many small genetic effects into a risk score and check whether the signals are real rather than chance.",
+  "technicalExplanation": "Computational genetics links genotype to phenotype through statistical inference. Genome-wide association studies (GWAS) fit a regression per variant — linear for quantitative traits, logistic for case–control status — while controlling for population stratification with principal components or linear mixed models (BOLT-LMM, REGENIE, SAIGE) that model polygenic background through a genetic relationship matrix. Multiple testing across millions of correlated variants motivates the conventional 5×10⁻⁸ genome-wide threshold. Downstream analyses include fine-mapping with Bayesian credible sets (SuSiE, FINEMAP), heritability estimation by restricted maximum likelihood (GCTA) or LD-score regression, Mendelian randomization for causal inference, and polygenic risk scores constructed with shrinkage methods such as PRS-CS or LDpred. Family-based approaches include parametric linkage analysis with LOD scores and the Elston–Stewart and Lander–Green likelihood algorithms. Genotype imputation with hidden Markov models (IMPUTE, Beagle, Minimac) fills in untyped variants from reference panels. Central difficulties are confounding, winner's curse, linkage disequilibrium blurring causal signals and poor transferability of scores across ancestries.",
+  "studies": "How genetic variation is transmitted through families and populations and how it statistically associates with quantitative traits and disease risk.",
+  "uses": [
+    "Discovering genetic loci associated with common diseases through GWAS",
+    "Estimating the heritability of traits from genotype data",
+    "Building polygenic risk scores for disease screening research",
+    "Imputing untyped genotypes from reference panels",
+    "Testing causal relationships between exposures and outcomes with Mendelian randomization"
+  ],
+  "problemsSolved": [
+    "Separating true genetic associations from confounding by ancestry",
+    "Controlling false positives across millions of tests",
+    "Narrowing broad association peaks to likely causal variants",
+    "Combining many weak genetic effects into a usable predictor"
+  ],
+  "buildIdeas": [
+    "A GWAS on a simulated cohort in PLINK with Manhattan and QQ plots",
+    "A polygenic score calculator that evaluates prediction accuracy across simulated ancestries",
+    "A LOD-score linkage calculator for a small pedigree",
+    "A genotype imputation demo using a hidden Markov model over a toy reference panel"
+  ],
+  "inputs": [
+    "SNP array or sequencing genotypes",
+    "Phenotype measurements and disease status",
+    "Covariates such as age, sex and principal components",
+    "Pedigree structures",
+    "Reference haplotype panels and LD reference data"
+  ],
+  "outputs": [
+    "Association statistics and Manhattan plots",
+    "Heritability and genetic correlation estimates",
+    "Fine-mapped credible sets of causal variants",
+    "Polygenic risk scores",
+    "Summary statistics for meta-analysis"
+  ],
+  "howItWorks": {
+    "inputs": "Genotypes, phenotypes, covariates and sometimes family relationships for many individuals.",
+    "model": "Regression and linear mixed models of phenotype on genotype, plus HMMs for haplotypes and inheritance.",
+    "processing": "Quality control, imputation, per-variant association testing, multiple-testing correction, fine-mapping and score construction.",
+    "outputs": "Lists of associated loci with effect sizes, heritability estimates and individual-level genetic risk predictions."
+  },
+  "conceptIds": [
+    "concept-genome-wide-association-study",
+    "concept-linkage-disequilibrium",
+    "concept-heritability",
+    "concept-polygenic-risk-score",
+    "concept-lod-score",
+    "concept-genotype-imputation",
+    "concept-quantitative-trait-locus",
+    "concept-principal-component-analysis"
+  ],
+  "mathematicalFoundationIds": [
+    "math-statistics",
+    "math-probability-theory",
+    "math-linear-algebra",
+    "math-bayesian-statistics"
+  ],
+  "algorithms": [
+    "Linear mixed model association (REML)",
+    "Logistic regression score tests",
+    "Lander–Green hidden Markov model linkage",
+    "Li–Stephens haplotype copying model for imputation",
+    "LD-score regression"
+  ],
+  "models": [
+    "Additive genetic model",
+    "Linear mixed model with genetic relationship matrix",
+    "Infinitesimal (polygenic) model",
+    "Sum-of-single-effects (SuSiE) fine-mapping model"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-causal-inference",
+    "method-machine-learning",
+    "method-linear-algebra"
+  ],
+  "industries": [
+    {
+      "id": "industry-healthcare",
+      "explanation": "Health systems evaluate polygenic and monogenic risk information to target screening, for example earlier testing for individuals at high inherited risk."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Genetic association evidence is used to prioritize drug targets because targets with human genetic support are more likely to succeed in trials."
+    },
+    {
+      "id": "industry-agriculture",
+      "explanation": "Animal and plant breeders apply the same mixed-model machinery to predict breeding values and select superior parents."
+    },
+    {
+      "id": "industry-biotechnology",
+      "explanation": "Consumer and research genotyping companies run imputation and association pipelines on large genotyped cohorts."
+    }
+  ],
+  "applications": [
+    "Genome-wide association studies of type 2 diabetes, height and psychiatric disorders",
+    "Mendelian randomization analyses of modifiable risk factors",
+    "Linkage mapping of monogenic disease genes in families",
+    "Polygenic risk scores for coronary artery disease research"
+  ],
+  "toolIds": [
+    "tool-r",
+    "tool-statsmodels",
+    "tool-bioconductor",
+    "tool-python",
+    "tool-numpy"
+  ],
+  "datasets": [
+    "UK Biobank",
+    "GWAS Catalog",
+    "FinnGen summary statistics",
+    "1000 Genomes and HRC reference panels"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-genomics",
+      "explanation": "Genomics produces the genotype calls that genetic association analysis consumes."
+    },
+    {
+      "id": "discipline-computational-population-genetics",
+      "explanation": "Population genetics explains the allele-frequency and LD patterns that confound and enable association mapping."
+    },
+    {
+      "id": "discipline-computational-statistics",
+      "explanation": "Computational statistics provides the mixed-model, resampling and multiple-testing machinery used at genome scale."
+    },
+    {
+      "id": "discipline-computational-pharmacogenomics",
+      "explanation": "Pharmacogenomics applies genotype–phenotype association methods specifically to drug response."
+    },
+    {
+      "id": "discipline-computational-causal-inference",
+      "explanation": "Mendelian randomization is an instrumental-variable causal inference method using genetic variants."
+    },
+    {
+      "id": "discipline-computational-precision-medicine",
+      "explanation": "Precision medicine uses genetic risk predictions to tailor prevention and treatment."
+    }
+  ],
+  "prerequisites": [
+    "Mendelian and quantitative genetics",
+    "Linear regression and hypothesis testing",
+    "Linear algebra",
+    "Programming in R or Python"
+  ],
+  "prerequisiteIds": [
+    "math-statistics",
+    "math-linear-algebra",
+    "discipline-computational-statistics"
+  ],
+  "limitations": [
+    "Association does not establish causation; LD means the lead variant is often only a proxy for the causal one.",
+    "Most large cohorts are of European ancestry, so effect estimates and polygenic scores transfer poorly to other populations.",
+    "Residual population stratification and cryptic relatedness can create spurious associations.",
+    "Heritability estimates depend on model assumptions and do not indicate how modifiable a trait is."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Statistical geneticist",
+    "Genetic epidemiologist",
+    "Biobank data scientist",
+    "Quantitative geneticist in breeding"
+  ],
+  "computationalRequirements": "Mixed-model GWAS on hundreds of thousands of individuals requires multicore servers with large RAM; imputation and summary-statistic methods are typically run on clusters or cloud platforms.",
+  "learningResources": [
+    {
+      "title": "PLINK documentation",
+      "type": "documentation",
+      "provider": "PLINK developers"
+    },
+    {
+      "title": "An Introduction to Statistical Genetic Data Analysis",
+      "type": "book",
+      "authors": [
+        "Melinda C. Mills",
+        "Nicola Barban",
+        "Felix C. Tropf"
+      ]
+    },
+    {
+      "title": "Introduction to Quantitative Genetics",
+      "type": "book",
+      "authors": [
+        "D. S. Falconer",
+        "Trudy F. C. Mackay"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "PLINK: a tool set for whole-genome association and population-based linkage analyses",
+      "authors": [
+        "Shaun Purcell",
+        "Benjamin Neale",
+        "Kathe Todd-Brown",
+        "Pak C. Sham"
+      ],
+      "year": 2007,
+      "type": "article",
+      "venue": "American Journal of Human Genetics",
+      "doi": "10.1086/519795",
+      "peerReviewed": true
+    },
+    {
+      "title": "10 Years of GWAS Discovery: Biology, Function, and Translation",
+      "authors": [
+        "Peter M. Visscher",
+        "Naomi R. Wray",
+        "Qian Zhang",
+        "Jian Yang"
+      ],
+      "year": 2017,
+      "type": "review",
+      "venue": "American Journal of Human Genetics",
+      "doi": "10.1016/j.ajhg.2017.06.005",
+      "peerReviewed": true
+    },
+    {
+      "title": "Introduction to Quantitative Genetics",
+      "authors": [
+        "D. S. Falconer",
+        "Trudy F. C. Mackay"
+      ],
+      "year": 1996,
+      "type": "book",
+      "publisher": "Longman"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Per-variant association model",
+      "latex": "y_i = \\beta_0 + \\beta\\, g_i + \\boldsymbol{\\gamma}^{\\top}\\mathbf{c}_i + u_i + \\varepsilon_i,\\quad \\mathbf{u}\\sim\\mathcal{N}(0,\\sigma_g^2\\mathbf{K})",
+      "description": "Linear mixed model used in GWAS: the phenotype is regressed on the genotype dosage of one variant while a random polygenic effect with kinship covariance absorbs relatedness and stratification.",
+      "variables": [
+        {
+          "symbol": "y_i",
+          "meaning": "phenotype of individual i"
+        },
+        {
+          "symbol": "g_i",
+          "meaning": "allele dosage (0, 1 or 2)"
+        },
+        {
+          "symbol": "\\beta",
+          "meaning": "per-allele effect size"
+        },
+        {
+          "symbol": "\\mathbf{c}_i",
+          "meaning": "covariates such as age, sex and principal components"
+        },
+        {
+          "symbol": "\\mathbf{K}",
+          "meaning": "genetic relationship (kinship) matrix"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-statistical",
+    "engine-causal-inference",
+    "engine-machine-learning"
+  ],
+  "keywords": [
+    "GWAS",
+    "heritability",
+    "polygenic score",
+    "linkage",
+    "imputation",
+    "statistical genetics",
+    "mixed model"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

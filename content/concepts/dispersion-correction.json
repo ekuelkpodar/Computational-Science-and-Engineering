@@ -1,0 +1,85 @@
+{
+  "id": "concept-dispersion-correction",
+  "slug": "dispersion-correction",
+  "name": "Dispersion correction (DFT-D)",
+  "aliases": [
+    "DFT-D",
+    "empirical dispersion correction"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-supramolecular-chemistry",
+    "discipline-computational-quantum-chemistry",
+    "discipline-computational-catalysis"
+  ],
+  "plainDefinition": "An add-on to density functional theory that supplies the weak long-range attraction between atoms (London dispersion) that standard DFT formulas miss.",
+  "scientificDefinition": "Dispersion corrections augment semilocal and hybrid density functionals with an explicit long-range correlation term, most commonly atom-pairwise C6/R^6 and C8/R^8 terms with damping functions (Grimme's DFT-D3 and D4), or with nonlocal correlation functionals (VV10, vdW-DF) and many-body dispersion (MBD) models.",
+  "purpose": "They make DFT reliable for non-covalent complexes, molecular crystals, adsorption on surfaces, layered materials and conformational energies of large molecules.",
+  "howItWorks": "In DFT-D3, environment-dependent C6 coefficients are interpolated from precomputed reference values using coordination numbers; a damping function (zero or Becke–Johnson) switches off the correction at short range to avoid double counting; global scaling parameters are fitted per functional. The correction adds negligible cost and analytic gradients. Three-body Axilrod–Teller–Muto terms and charge-dependent C6 (D4) refine accuracy.",
+  "whyItMatters": "Including dispersion changes predicted binding energies, adsorption geometries and reaction free energies — often by several kcal/mol for large systems.",
+  "example": "Adding D3(BJ) to PBE brings the interlayer binding of graphite into agreement with experiment, whereas plain PBE predicts almost no binding.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-materials-science",
+    "industry-chemicals"
+  ],
+  "relatedConceptIds": [
+    "concept-density-functional-theory",
+    "concept-exchange-correlation-functional",
+    "concept-non-covalent-interaction",
+    "concept-lennard-jones-potential"
+  ],
+  "methodIds": [
+    "method-molecular-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Pairwise dispersion energy (DFT-D)",
+    "latex": "E_{\\text{disp}} = -\\sum_{A<B}\\sum_{n=6,8} s_n\\,\\frac{C_n^{AB}}{R_{AB}^n}\\,f_{\\text{damp},n}(R_{AB})",
+    "description": "Sum over atom pairs of damped C6 and C8 dispersion terms added to the DFT energy.",
+    "variables": [
+      {
+        "symbol": "C_n^{AB}",
+        "meaning": "dispersion coefficients for atom pair AB"
+      },
+      {
+        "symbol": "R_{AB}",
+        "meaning": "interatomic distance"
+      },
+      {
+        "symbol": "s_n",
+        "meaning": "functional-specific scaling factors"
+      },
+      {
+        "symbol": "f_{\\text{damp},n}",
+        "meaning": "damping function"
+      }
+    ]
+  },
+  "limitations": "Pairwise models miss many-body screening in large polarizable systems; parameters are fitted per functional; and dispersion corrections cannot fix underlying functional errors such as delocalization error.",
+  "references": [
+    {
+      "title": "A consistent and accurate ab initio parametrization of density functional dispersion correction (DFT-D) for the 94 elements H-Pu",
+      "authors": [
+        "Stefan Grimme",
+        "Jens Antony",
+        "Stephan Ehrlich",
+        "Helge Krieg"
+      ],
+      "year": 2010,
+      "type": "article",
+      "venue": "The Journal of Chemical Physics",
+      "doi": "10.1063/1.3382344",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "DFT-D3",
+    "van der Waals correction",
+    "London dispersion",
+    "many-body dispersion"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

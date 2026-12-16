@@ -1,0 +1,117 @@
+{
+  "id": "discipline-computational-electrical-engineering",
+  "slug": "computational-electrical-engineering",
+  "name": "Computational electrical engineering",
+  "aliases": ["Numerical electrical engineering", "Computational electrical apparatus design", "Electrical engineering simulation"],
+  "primaryCategoryId": "category-22",
+  "categoryIds": ["category-22"],
+  "summary": "Computational electrical engineering simulates electric and magnetic fields, circuits and their coupling with heat and motion to design motors, transformers, cables, insulation and power electronic converters.",
+  "beginnerExplanation": "Electric motors in cars, transformers on utility poles and chargers for phones all work by guiding electric currents and magnetic fields through copper and iron. Their efficiency, size and safety depend on how those invisible fields spread through the device. Computational electrical engineering makes those fields visible on a computer. Engineers draw the device, tell the software what materials and currents are involved, and get back maps of magnetic flux, losses, temperature and force, so they can design lighter, cooler and more efficient equipment before building a prototype.",
+  "technicalExplanation": "The discipline concentrates on low-frequency (quasi-static) electromagnetics and electric circuits as used in energy-conversion and power equipment. Magnetostatic and eddy-current problems are formulated with the magnetic vector potential A (∇×ν∇×A + σ∂A/∂t = J_s) or the A–V and T–Ω formulations, discretized with nodal or Nédélec edge finite elements. Nonlinear ferromagnetic materials require Newton–Raphson iterations on B–H curves, while hysteresis is represented by Preisach or Jiles–Atherton models and iron losses by Steinmetz-type or loss-separation models. Electrical machines are analyzed with time-stepping FE including rotor motion (moving band, sliding interface, Maxwell stress tensor or virtual work for torque) and coupled with external drive circuits. Electrostatic field computation supports insulation design of cables, bushings and switchgear. Power electronic converters are simulated with switched-circuit models and averaged models, coupled with thermal networks. Multiphysics couplings — electromagnetic–thermal, electromagnetic–structural (magnetostriction, noise and vibration) — and reduced-order models for system simulation are common. Numerical difficulties include thin skin depths, nonlinear saturation, motion, and widely separated time scales between PWM switching and thermal response.",
+  "studies": "Electric and magnetic fields, currents, losses, forces and heating in electrical apparatus — machines, transformers, inductors, cables, insulation systems and power electronic converters — and their interaction with circuits.",
+  "uses": [
+    "Designing electric motors and generators for higher torque density and efficiency",
+    "Computing losses and hot spots in transformers and inductors",
+    "Checking insulation systems against electric-field stress and breakdown",
+    "Simulating power electronic converters and their control",
+    "Predicting electromagnetic forces, vibration and acoustic noise in machines"
+  ],
+  "problemsSolved": [
+    "Overheating and reduced lifetime caused by unpredicted eddy-current and core losses",
+    "Insulation breakdown from local electric-field concentrations",
+    "Excessive torque ripple and noise in electric vehicle drives",
+    "Bulky, inefficient magnetic components",
+    "Costly prototype iterations for new machine topologies"
+  ],
+  "buildIdeas": [
+    "A 2D magnetostatic finite element solver for an inductor using the vector potential formulation",
+    "A cogging-torque calculation for a permanent-magnet motor with an open-source FE package",
+    "A Steinmetz-equation loss estimator for transformer cores under non-sinusoidal excitation",
+    "An averaged-model simulation of a buck converter with a PI voltage controller"
+  ],
+  "inputs": ["Device geometry (CAD)", "Material properties (B–H curves, conductivity, permittivity, loss data)", "Winding layouts and excitation currents or voltages", "Drive circuit and control parameters", "Thermal boundary conditions"],
+  "outputs": ["Magnetic flux density and electric field maps", "Inductances, back-EMF and torque", "Copper, eddy-current and core losses", "Temperature distributions", "Electromagnetic forces and vibration"],
+  "howItWorks": {
+    "inputs": "CAD geometry, nonlinear material data, winding configurations and excitation or circuit descriptions define the device and its operating conditions.",
+    "model": "Quasi-static Maxwell equations in potential formulations with nonlinear constitutive laws, coupled to circuit equations, motion and heat transfer.",
+    "processing": "Finite element discretization with Newton–Raphson for saturation and implicit time stepping with rotor motion; field results are post-processed for forces and losses and passed to thermal and structural solvers.",
+    "outputs": "Performance maps of torque, efficiency, losses and temperatures guide design optimization and component selection."
+  },
+  "conceptIds": [
+    "concept-maxwells-equations",
+    "concept-magnetic-vector-potential",
+    "concept-eddy-current",
+    "concept-preisach-hysteresis-model",
+    "concept-skin-effect",
+    "concept-finite-element-method",
+    "concept-nedelec-edge-element"
+  ],
+  "mathematicalFoundationIds": ["math-electromagnetic-theory", "math-partial-differential-equations", "math-vector-calculus", "math-numerical-analysis", "math-linear-algebra"],
+  "algorithms": ["Nodal and edge finite element discretization", "Newton–Raphson iteration for nonlinear B–H curves", "Moving-band and sliding-mesh techniques for rotating machines", "Maxwell stress tensor and virtual work force computation", "Field–circuit coupling with implicit time integration"],
+  "models": ["Magnetic vector potential (A–V) formulation", "Preisach and Jiles–Atherton hysteresis models", "Steinmetz iron-loss model", "Lumped thermal networks", "Averaged and switched models of power converters"],
+  "methodIds": ["method-numerical-methods", "method-differential-equations", "method-multiphysics-modeling", "method-mathematical-optimization", "method-model-reduction"],
+  "industries": [
+    { "id": "industry-automotive", "explanation": "Electric vehicle traction motors and inverters are designed with field simulation to maximize efficiency, power density and range." },
+    { "id": "industry-electricity", "explanation": "Utilities and manufacturers use field and loss calculations to design transformers, cables and switchgear that run reliably for decades." },
+    { "id": "industry-renewable-energy", "explanation": "Wind turbine generators and solar inverters need optimized magnetics and converters to maximize energy yield." },
+    { "id": "industry-industrial-manufacturing", "explanation": "Industrial drives, induction heating and electromagnetic actuators are designed with coupled electromagnetic–thermal simulation." },
+    { "id": "industry-aerospace", "explanation": "More-electric aircraft demand lightweight, high-power-density machines and converters that are only feasible with simulation-driven design." }
+  ],
+  "applications": [
+    "Permanent-magnet and induction motor design",
+    "Power and distribution transformer loss and thermal analysis",
+    "High-voltage insulation and cable design",
+    "Wireless power transfer coil design",
+    "Power electronic converter magnetics and thermal management"
+  ],
+  "toolIds": ["tool-elmer-fem", "tool-fenicsx", "tool-comsol-multiphysics", "tool-ansys", "tool-gmsh", "tool-ngspice", "tool-python", "tool-matlab"],
+  "datasets": ["TEAM (Testing Electromagnetic Analysis Methods) benchmark problems", "Manufacturer B–H curve and core-loss data sheets", "Published motor benchmark designs (e.g. Toyota Prius traction motor reports from Oak Ridge National Laboratory)"],
+  "relatedDisciplines": [
+    { "id": "discipline-computational-electromagnetics", "explanation": "Computational electromagnetics provides the general solvers; electrical engineering applies the low-frequency subset to power and energy-conversion devices." },
+    { "id": "discipline-computational-power-systems", "explanation": "Power-system studies use the machine, transformer and converter models developed at the device level." },
+    { "id": "discipline-computational-power-engineering", "explanation": "Power engineering focuses on generation and conversion systems that are built from the apparatus designed here." },
+    { "id": "discipline-computational-heat-transfer", "explanation": "Electromagnetic losses are the heat sources in thermal models of machines and transformers." },
+    { "id": "discipline-computational-circuit-analysis", "explanation": "Field models are coupled with circuit simulation to represent drives, converters and supply networks." },
+    { "id": "discipline-computational-control-engineering", "explanation": "Motor drives and converters require control design that uses the device models produced by field simulation." }
+  ],
+  "prerequisites": ["Electromagnetic field theory", "Circuit analysis", "Vector calculus and PDEs", "Finite element fundamentals"],
+  "prerequisiteIds": ["math-electromagnetic-theory", "math-vector-calculus", "discipline-computational-electromagnetics"],
+  "limitations": [
+    "Measured magnetic material data rarely cover the rotational, high-frequency and high-temperature conditions found in real machines, limiting loss accuracy.",
+    "3D time-stepping simulations with motion and nonlinear materials are computationally expensive, forcing simplified 2D models with end-effect corrections.",
+    "Manufacturing effects such as punching stress, lamination insulation and magnet tolerances degrade performance compared with idealized models.",
+    "Coupling fast PWM switching to slow thermal and mechanical dynamics creates stiff, multiscale problems."
+  ],
+  "difficulty": "advanced",
+  "careers": ["Electrical machine designer", "Power electronics engineer", "Electromagnetic simulation engineer", "High-voltage insulation engineer", "Transformer design engineer"],
+  "computationalRequirements": "2D magnetostatic analyses run in seconds; transient 3D models with motion, nonlinear materials and coupled thermal analysis can take many hours on multicore workstations.",
+  "learningResources": [
+    { "title": "Finite Elements for Electrical Engineers", "type": "book", "authors": ["Peter P. Silvester", "Ronald L. Ferrari"] },
+    { "title": "Finite Element Analysis of Electrical Machines", "type": "book", "authors": ["Sheppard J. Salon"] },
+    { "title": "Elmer FEM documentation", "type": "documentation", "provider": "CSC – IT Center for Science" }
+  ],
+  "references": [
+    { "title": "Finite Elements for Electrical Engineers", "authors": ["Peter P. Silvester", "Ronald L. Ferrari"], "year": 1996, "type": "book", "publisher": "Cambridge University Press" },
+    { "title": "Finite Element Analysis of Electrical Machines", "authors": ["Sheppard J. Salon"], "year": 1995, "type": "book", "publisher": "Kluwer Academic Publishers" },
+    { "title": "Mathematical Models of Hysteresis", "authors": ["Isaak D. Mayergoyz"], "year": 1991, "type": "book", "publisher": "Springer" }
+  ],
+  "equations": [
+    {
+      "name": "Eddy-current equation in vector potential form",
+      "latex": "\\nabla \\times \\left(\\nu \\nabla \\times \\mathbf{A}\\right) + \\sigma \\frac{\\partial \\mathbf{A}}{\\partial t} + \\sigma \\nabla V = \\mathbf{J}_s",
+      "description": "Quasi-static Maxwell equations combining Ampère's law, Faraday's law and Ohm's law; the source current drives the field while induced eddy currents oppose its change.",
+      "variables": [
+        { "symbol": "\\mathbf{A}", "meaning": "magnetic vector potential (B = ∇×A)" },
+        { "symbol": "\\nu", "meaning": "magnetic reluctivity 1/μ (nonlinear in iron)" },
+        { "symbol": "\\sigma", "meaning": "electrical conductivity" },
+        { "symbol": "V", "meaning": "electric scalar potential" },
+        { "symbol": "\\mathbf{J}_s", "meaning": "imposed source current density in windings" }
+      ]
+    }
+  ],
+  "engineIds": ["engine-numerical", "engine-simulation", "engine-optimization"],
+  "keywords": ["electrical machines", "transformers", "eddy currents", "magnetic finite elements", "insulation", "power electronics", "losses"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

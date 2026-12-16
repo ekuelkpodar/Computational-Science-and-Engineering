@@ -1,0 +1,68 @@
+{
+  "id": "concept-normalized-discounted-cumulative-gain",
+  "slug": "normalized-discounted-cumulative-gain",
+  "name": "Normalized discounted cumulative gain",
+  "aliases": [],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-information-retrieval"
+  ],
+  "plainDefinition": "A score for a ranked list of results that gives more credit for putting highly relevant items near the top, scaled so that a perfect ranking scores 1.",
+  "scientificDefinition": "Discounted cumulative gain at cutoff k is DCG@k = Σ_{i=1}^{k} (2^{rel_i} − 1) / log₂(i + 1) (a common formulation), and nDCG@k = DCG@k / IDCG@k, where IDCG is the DCG of the ideal ordering; it accommodates graded relevance judgments and position-dependent user attention.",
+  "purpose": "nDCG is the standard metric for evaluating web search, recommendation and learning-to-rank systems, where the order of results matters more than set membership.",
+  "howItWorks": "Assign each returned item a graded relevance (e.g. 0–3), convert grades to gains, divide each by a logarithmic discount of its rank, and sum. Compute the same quantity for the best possible ordering of the judged items and divide, yielding a value between 0 and 1 averaged over queries.",
+  "whyItMatters": "Because it rewards placing the best results first, nDCG aligns evaluation with user experience and is used to tune ranking models and to compare retrieval systems in benchmarks such as TREC and BEIR.",
+  "example": "For relevance grades (3, 2, 0) at ranks 1–3, DCG = 7/1 + 3/1.585 + 0 ≈ 8.89; the ideal order is the same, so nDCG@3 = 1. Swapping the first two results gives DCG = 3 + 7/1.585 ≈ 7.42 and nDCG ≈ 0.83.",
+  "industryIds": [
+    "industry-digital-commerce",
+    "industry-media-and-entertainment",
+    "industry-social-media"
+  ],
+  "relatedConceptIds": [
+    "concept-precision-and-recall",
+    "concept-bm25",
+    "concept-dense-retrieval"
+  ],
+  "methodIds": [
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "nDCG at cutoff k",
+    "latex": "\\mathrm{DCG@}k = \\sum_{i=1}^{k}\\frac{2^{rel_i}-1}{\\log_2(i+1)}, \\qquad \\mathrm{nDCG@}k = \\frac{\\mathrm{DCG@}k}{\\mathrm{IDCG@}k}",
+    "description": "Position-discounted graded gain normalized by the ideal ranking.",
+    "variables": [
+      {
+        "symbol": "rel_i",
+        "meaning": "graded relevance of the result at rank i"
+      },
+      {
+        "symbol": "\\mathrm{IDCG@}k",
+        "meaning": "DCG of the ideal ordering"
+      }
+    ]
+  },
+  "limitations": "Results depend on the gain and discount functions chosen, on judgment completeness and on the cutoff k; nDCG does not model user stopping behavior explicitly or redundancy among results.",
+  "references": [
+    {
+      "title": "Cumulated gain-based evaluation of IR techniques",
+      "authors": [
+        "Kalervo Järvelin",
+        "Jaana Kekäläinen"
+      ],
+      "year": 2002,
+      "type": "article",
+      "venue": "ACM Transactions on Information Systems",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "nDCG",
+    "ranking evaluation",
+    "graded relevance",
+    "learning to rank"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

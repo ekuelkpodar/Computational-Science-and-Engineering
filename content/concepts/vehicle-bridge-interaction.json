@@ -1,0 +1,83 @@
+{
+  "id": "concept-vehicle-bridge-interaction",
+  "slug": "vehicle-bridge-interaction",
+  "name": "Vehicle–bridge interaction",
+  "aliases": [
+    "VBI",
+    "Train–bridge interaction",
+    "Moving-load dynamics"
+  ],
+  "conceptType": "phenomenon",
+  "parentDisciplineIds": [
+    "discipline-computational-bridge-engineering"
+  ],
+  "plainDefinition": "The way a moving truck or train and the bridge it crosses shake each other: the vehicle bounces on its springs, the bridge bends and vibrates, and each changes the other's motion.",
+  "scientificDefinition": "Vehicle–bridge interaction (VBI) is the coupled dynamic response of moving vehicles, modeled as multibody mass–spring–damper systems, and a flexible bridge, linked through wheel–rail or tire–road contact forces that depend on track or surface irregularities; it is formulated as a coupled system of time-dependent equations solved by direct integration or iterative partitioned schemes.",
+  "purpose": "It predicts dynamic amplification of bridge stresses, resonance of high-speed railway bridges, passenger comfort and running safety, and enables indirect bridge monitoring with instrumented vehicles.",
+  "howItWorks": "The bridge is represented by a finite element or modal model and each vehicle by bodies, bogies, suspensions and wheels. At each time step the contact points move, so the coupling matrices change with time. Equations are solved monolithically with Newmark integration and updated coupling terms, or by iterating between vehicle and bridge subsystems until contact forces converge. Random surface or track roughness from power spectral densities excites the system. For high-speed rail, resonance occurs when the axle-spacing frequency v/d matches a bridge natural frequency.",
+  "whyItMatters": "High-speed railway design codes limit deck accelerations because resonance can destabilize ballast, and VBI analysis is the only way to check this.",
+  "example": "A 25 m railway bridge with first frequency 4 Hz enters resonance with trains whose 25 m coach length passes at v = 4 × 25 = 100 m/s (360 km/h), producing deck accelerations well above static-based estimates.",
+  "industryIds": [
+    "industry-rail-transportation",
+    "industry-civil-engineering",
+    "industry-transportation"
+  ],
+  "relatedConceptIds": [
+    "concept-influence-line",
+    "concept-modal-analysis",
+    "concept-newmark-beta-method",
+    "concept-structural-health-monitoring"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods",
+    "method-multiphysics-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Coupled vehicle–bridge equations",
+    "latex": "\\begin{bmatrix} \\mathbf{M}_v & \\mathbf{0} \\\\ \\mathbf{0} & \\mathbf{M}_b \\end{bmatrix}\\ddot{\\mathbf{u}} + \\begin{bmatrix} \\mathbf{C}_v & \\mathbf{C}_{vb}(t) \\\\ \\mathbf{C}_{bv}(t) & \\mathbf{C}_b + \\mathbf{C}_{bb}(t) \\end{bmatrix}\\dot{\\mathbf{u}} + \\begin{bmatrix} \\mathbf{K}_v & \\mathbf{K}_{vb}(t) \\\\ \\mathbf{K}_{bv}(t) & \\mathbf{K}_b + \\mathbf{K}_{bb}(t) \\end{bmatrix}\\mathbf{u} = \\begin{bmatrix} \\mathbf{f}_v(t) \\\\ \\mathbf{f}_b(t) \\end{bmatrix}",
+    "description": "Vehicle and bridge degrees of freedom are coupled through time-varying contact terms that depend on vehicle position.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{M}_v, \\mathbf{M}_b",
+        "meaning": "vehicle and bridge mass matrices"
+      },
+      {
+        "symbol": "\\mathbf{K}_{vb}(t)",
+        "meaning": "time-dependent coupling stiffness at contact points"
+      },
+      {
+        "symbol": "\\mathbf{u}",
+        "meaning": "combined vehicle and bridge displacement vector"
+      },
+      {
+        "symbol": "\\mathbf{f}(t)",
+        "meaning": "gravity and irregularity-induced forces"
+      }
+    ]
+  },
+  "limitations": "Results are sensitive to uncertain track or road roughness, suspension parameters and bridge damping, and full 3D multibody models of trains are computationally demanding.",
+  "references": [
+    {
+      "title": "Vehicle–Bridge Interaction Dynamics: With Applications to High-Speed Railways",
+      "authors": [
+        "Y. B. Yang",
+        "J. D. Yau",
+        "Y. S. Wu"
+      ],
+      "type": "book",
+      "year": 2004,
+      "publisher": "World Scientific"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "dynamic amplification",
+    "high-speed rail",
+    "moving loads",
+    "resonance"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

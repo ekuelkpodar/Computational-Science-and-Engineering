@@ -1,0 +1,851 @@
+[
+  {
+    "id": "project-traffic-congestion-simulator",
+    "slug": "traffic-congestion-simulator",
+    "title": "Traffic Congestion Simulator: From Cellular Automata to SUMO",
+    "description": "Simulate highway traffic with the Nagel–Schreckenberg cellular automaton to reproduce phantom traffic jams and the fundamental diagram, then model a real urban corridor in SUMO to test signal timing and demand scenarios.",
+    "problemStatement": "Why do traffic jams appear on highways without any accident, and how much can better signal timing or reduced demand relieve congestion on a busy urban corridor?",
+    "learningOutcomes": [
+      "Implement the Nagel–Schreckenberg model and its stochastic braking rule",
+      "Construct flow–density fundamental diagrams and identify the critical density",
+      "Visualize stop-and-go waves in space–time diagrams",
+      "Build a microscopic traffic simulation from OpenStreetMap data in SUMO",
+      "Evaluate interventions with travel-time and delay metrics"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-transportation-engineering",
+      "discipline-computational-transportation-science",
+      "discipline-computational-collective-behavior"
+    ],
+    "methodIds": [
+      "method-cellular-automata",
+      "method-agent-based-modeling",
+      "method-stochastic-modeling"
+    ],
+    "mathPrerequisiteIds": [
+      "math-probability-theory",
+      "math-statistics",
+      "math-discrete-mathematics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-eclipse-sumo",
+      "tool-osmnx",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic ring-road traffic from the cellular automaton",
+      "OpenStreetMap road network for a chosen corridor imported into SUMO with synthetic origin–destination demand",
+      "Optional: Caltrans PeMS loop-detector data for empirical fundamental diagrams"
+    ],
+    "steps": [
+      "Implement the Nagel–Schreckenberg model on a ring road with acceleration, braking, randomization and movement",
+      "Sweep vehicle density and plot the fundamental diagram for several braking probabilities",
+      "Draw space–time diagrams showing spontaneous backward-moving jams",
+      "Import an OSM corridor into SUMO with netconvert and generate demand with randomTrips or route files",
+      "Run baseline simulations and record travel times, queue lengths and delays with TraCI",
+      "Test interventions: optimized signal timing, demand reduction, and an added turn lane",
+      "Compare results across random seeds and report confidence intervals"
+    ],
+    "expectedResults": "A fundamental diagram with a peak flow at a critical density and jams forming spontaneously above it; in SUMO, small demand reductions near capacity produce disproportionately large delay reductions, and signal retiming yields measurable gains.",
+    "metrics": [
+      "Flow and density",
+      "Mean travel time and delay",
+      "Queue length",
+      "Throughput per hour"
+    ],
+    "extensions": [
+      "Add adaptive cruise control vehicles and study jam suppression",
+      "Calibrate SUMO against real detector counts",
+      "Test ramp metering on a freeway on-ramp"
+    ],
+    "industryRelevance": "Traffic simulation is used by transportation agencies and consultancies to design signal plans, evaluate road projects and plan for connected and automated vehicles.",
+    "industryIds": [
+      "industry-transportation",
+      "industry-smart-cities",
+      "industry-government"
+    ],
+    "effort": "15–25 hours",
+    "keywords": [
+      "traffic simulation",
+      "Nagel–Schreckenberg",
+      "fundamental diagram",
+      "SUMO",
+      "congestion"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-public-transportation-network-analysis",
+    "slug": "public-transportation-network-analysis",
+    "title": "Public Transportation Network Analysis from GTFS Feeds",
+    "description": "Turn a city's published GTFS transit schedule into a time-dependent network, compute travel-time accessibility to jobs and services, identify critical stops and routes, and evaluate the impact of service changes.",
+    "problemStatement": "Who can reach jobs, hospitals and schools within 45 minutes by public transit, and which stops or routes are most critical to the network's connectivity?",
+    "learningOutcomes": [
+      "Parse GTFS feeds (stops, trips, stop_times, calendars)",
+      "Build static stop-to-stop and time-expanded transit graphs",
+      "Compute earliest-arrival travel times with a public transit routing algorithm",
+      "Compute accessibility metrics and visualize them spatially",
+      "Assess network vulnerability and service-change scenarios"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-transportation-science",
+      "discipline-spatial-network-science",
+      "discipline-computational-urban-science"
+    ],
+    "methodIds": [
+      "method-network-modeling",
+      "method-spatial-modeling",
+      "method-scientific-visualization"
+    ],
+    "mathPrerequisiteIds": [
+      "math-graph-theory",
+      "math-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-pandas",
+      "tool-networkx",
+      "tool-geopandas",
+      "tool-osmnx",
+      "tool-plotly"
+    ],
+    "datasets": [
+      "Public GTFS feeds published by transit agencies (many available through the Mobility Database)",
+      "US Census LEHD LODES workplace job counts by census block, or equivalent public employment data"
+    ],
+    "steps": [
+      "Download a GTFS feed and validate its contents",
+      "Build a stop-level graph with route frequencies and compute degree and betweenness of stops",
+      "Implement a simple connection-scan or RAPTOR-style earliest-arrival algorithm, with walking transfers from OSMnx",
+      "Compute travel times from every neighborhood to all destinations for a weekday morning",
+      "Count jobs reachable within 30, 45 and 60 minutes and map accessibility",
+      "Remove high-betweenness stops or reduce frequency on a route and measure accessibility loss",
+      "Summarize equity: compare accessibility across neighborhoods with different demographics"
+    ],
+    "expectedResults": "Accessibility maps with strong central concentration and gaps in peripheral areas, a few transfer hubs with outsized betweenness, and quantifiable accessibility losses from frequency cuts on key routes.",
+    "metrics": [
+      "Jobs reachable within time thresholds",
+      "Average travel time",
+      "Stop betweenness",
+      "Accessibility change under scenarios"
+    ],
+    "extensions": [
+      "Account for schedule variability using real-time GTFS-RT data",
+      "Compare transit and car accessibility",
+      "Optimize frequency allocation under a budget"
+    ],
+    "industryRelevance": "Transit agencies and urban planners use GTFS-based accessibility analysis to redesign networks, evaluate equity and justify investments.",
+    "industryIds": [
+      "industry-transportation",
+      "industry-urban-development",
+      "industry-government",
+      "industry-smart-cities"
+    ],
+    "effort": "12–20 hours",
+    "keywords": [
+      "GTFS",
+      "public transit",
+      "accessibility",
+      "transit routing",
+      "network analysis"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-urban-growth-model",
+    "slug": "urban-growth-model",
+    "title": "Urban Growth Model with Cellular Automata and Land-Use Data",
+    "description": "Build a cellular-automaton urban growth model driven by distance to roads, slope, existing development and protected areas, calibrate it against historical land-cover maps, and project future urban extent under alternative planning scenarios.",
+    "problemStatement": "Where will a city expand over the next twenty years, and how would growth boundaries or new roads change that pattern? Can a calibrated spatial model reproduce past growth well enough to explore such futures?",
+    "learningOutcomes": [
+      "Prepare and align raster datasets (land cover, elevation, roads, exclusion zones)",
+      "Design CA transition rules combining suitability and neighborhood effects",
+      "Calibrate parameters against historical change using spatial metrics",
+      "Validate with hold-out periods and figure-of-merit statistics",
+      "Communicate scenario results and their uncertainty"
+    ],
+    "difficulty": "advanced",
+    "disciplineIds": [
+      "discipline-computational-land-use-modeling",
+      "discipline-computational-urban-planning",
+      "discipline-computational-urban-science"
+    ],
+    "methodIds": [
+      "method-cellular-automata",
+      "method-spatial-modeling",
+      "method-monte-carlo-simulation"
+    ],
+    "mathPrerequisiteIds": [
+      "math-probability-theory",
+      "math-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-rasterio",
+      "tool-geopandas",
+      "tool-numpy",
+      "tool-qgis"
+    ],
+    "datasets": [
+      "Global Human Settlement Layer (GHSL) built-up maps for multiple epochs, or US National Land Cover Database (NLCD) for US cities",
+      "SRTM digital elevation data for slope",
+      "OpenStreetMap roads and protected-area boundaries"
+    ],
+    "steps": [
+      "Select a growing metropolitan area and download built-up maps for at least three time points",
+      "Align rasters, compute slope, distance-to-road and distance-to-center layers",
+      "Fit a logistic-regression suitability surface from observed transitions in the first period",
+      "Implement the CA: transition probability combines suitability, neighborhood density and stochastic perturbation",
+      "Calibrate neighborhood weight and growth demand to reproduce the second-period map",
+      "Validate on the third period using figure of merit and landscape metrics",
+      "Run scenarios to 2040: business as usual, urban growth boundary, and a new ring road, with Monte Carlo ensembles"
+    ],
+    "expectedResults": "A model that reproduces the overall amount and broad pattern of historical growth, with modest cell-level figure of merit typical of land-change models, and scenario maps showing how policies redirect growth.",
+    "metrics": [
+      "Figure of merit",
+      "Kappa simulation",
+      "Number and size of urban patches",
+      "Total built-up area error"
+    ],
+    "extensions": [
+      "Couple with a transport model to capture feedback between roads and growth",
+      "Replace logistic suitability with a machine-learning classifier",
+      "Estimate population exposure to flood zones under each scenario"
+    ],
+    "industryRelevance": "Urban growth models inform regional plans, infrastructure investment, environmental impact studies and climate-risk exposure assessments.",
+    "industryIds": [
+      "industry-urban-development",
+      "industry-government",
+      "industry-smart-cities",
+      "industry-environmental-services"
+    ],
+    "effort": "20–30 hours",
+    "keywords": [
+      "urban growth",
+      "cellular automata",
+      "land-use change",
+      "GHSL",
+      "scenario planning"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-schelling-segregation-model",
+    "slug": "schelling-segregation-model",
+    "title": "Schelling Segregation Model",
+    "description": "Implement Schelling's classic agent-based model in which households move when too few neighbors share their group, and show how mild individual preferences can produce strongly segregated neighborhoods at the collective level.",
+    "problemStatement": "Can a city become highly segregated even when no one wants strong segregation? Schelling's model shows how macro patterns can diverge from individual intentions.",
+    "learningOutcomes": [
+      "Implement an agent-based model on a grid with Mesa or NumPy",
+      "Measure segregation with neighborhood similarity and dissimilarity indices",
+      "Explore tipping points by sweeping tolerance thresholds",
+      "Run multiple replications and summarize variability",
+      "Discuss the model's simplifications and appropriate interpretation"
+    ],
+    "difficulty": "beginner",
+    "disciplineIds": [
+      "discipline-computational-social-simulation",
+      "discipline-computational-sociology",
+      "discipline-computational-emergence"
+    ],
+    "methodIds": [
+      "method-agent-based-modeling",
+      "method-monte-carlo-simulation"
+    ],
+    "mathPrerequisiteIds": [
+      "math-probability-theory",
+      "math-discrete-mathematics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-mesa",
+      "tool-numpy",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic agent populations on a grid with chosen group shares and vacancy rate"
+    ],
+    "steps": [
+      "Create a grid with two groups and empty cells",
+      "Implement the move rule: unhappy agents relocate to random empty cells",
+      "Run to equilibrium and visualize the grid over time",
+      "Compute average fraction of similar neighbors and a dissimilarity index",
+      "Sweep the similarity threshold and vacancy rate and plot segregation outcomes",
+      "Compare random relocation with relocation to the nearest satisfying cell"
+    ],
+    "expectedResults": "Even thresholds around one-third produce neighborhoods where most neighbors are similar, with a sharp increase in segregation over a narrow threshold range and failure to converge at very high thresholds.",
+    "metrics": [
+      "Mean similar-neighbor fraction",
+      "Dissimilarity index",
+      "Steps to convergence",
+      "Fraction of unhappy agents"
+    ],
+    "extensions": [
+      "Add housing prices and income constraints",
+      "Run on a real city street network",
+      "Introduce three or more groups or continuous preferences"
+    ],
+    "industryRelevance": "Agent-based social models help planners and policy researchers reason about housing, school choice and neighborhood change, and are a staple of computational social science teaching.",
+    "industryIds": [
+      "industry-urban-development",
+      "industry-government",
+      "industry-education"
+    ],
+    "effort": "5–8 hours",
+    "keywords": [
+      "Schelling model",
+      "segregation",
+      "agent-based model",
+      "emergence",
+      "Mesa"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-opinion-dynamics-models",
+    "slug": "opinion-dynamics-models",
+    "title": "Opinion Dynamics: Consensus, Polarization and Fragmentation",
+    "description": "Simulate voter, bounded-confidence (Deffuant–Weisbuch and Hegselmann–Krause) and influence models on social networks to see when groups reach consensus, polarize or fragment, and how network structure and stubborn agents change outcomes.",
+    "problemStatement": "Why do some communities converge on shared views while others split into opposing camps? Which ingredients — limited open-mindedness, network clustering or stubborn individuals — matter most?",
+    "learningOutcomes": [
+      "Implement discrete and continuous opinion-dynamics models",
+      "Run models on different network topologies",
+      "Measure consensus time, number of opinion clusters and polarization",
+      "Explore critical thresholds in confidence bounds",
+      "Reflect critically on validating social models with data"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-social-dynamics",
+      "discipline-computational-social-network-analysis",
+      "discipline-computational-collective-behavior"
+    ],
+    "methodIds": [
+      "method-agent-based-modeling",
+      "method-network-modeling",
+      "method-stochastic-modeling"
+    ],
+    "mathPrerequisiteIds": [
+      "math-probability-theory",
+      "math-graph-theory",
+      "math-stochastic-processes"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-networkx",
+      "tool-numpy",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic populations on generated networks (complete, lattice, small-world, scale-free, modular)"
+    ],
+    "steps": [
+      "Implement the voter model and measure consensus time versus population size",
+      "Implement Deffuant–Weisbuch bounded confidence and sweep the confidence threshold ε",
+      "Count final opinion clusters and compare with the rule-of-thumb of roughly 1/(2ε) clusters for mean-field dynamics",
+      "Implement Hegselmann–Krause synchronous averaging and compare",
+      "Run models on modular networks and measure cross-community polarization",
+      "Add a small fraction of stubborn agents and measure their influence on outcomes"
+    ],
+    "expectedResults": "Consensus for large confidence bounds, fragmentation into several clusters as ε decreases, slower consensus and persistent polarization on modular networks, and outsized influence of stubborn agents.",
+    "metrics": [
+      "Number of final opinion clusters",
+      "Convergence time",
+      "Polarization index (bimodality, variance)",
+      "Final mean opinion shift due to stubborn agents"
+    ],
+    "extensions": [
+      "Add rewiring so agents unfollow disagreeing neighbors (coevolving networks)",
+      "Fit model parameters to survey panel data on attitudes",
+      "Model media or algorithmic exposure as external fields"
+    ],
+    "industryRelevance": "Opinion-dynamics models inform research on social-media dynamics, public communication, marketing diffusion and policy deliberation.",
+    "industryIds": [
+      "industry-social-media",
+      "industry-government",
+      "industry-media-and-entertainment"
+    ],
+    "effort": "10–15 hours",
+    "keywords": [
+      "opinion dynamics",
+      "voter model",
+      "bounded confidence",
+      "polarization",
+      "social networks"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-bike-share-demand-rebalancing",
+    "slug": "bike-share-demand-rebalancing",
+    "title": "Bike-Share Demand Forecasting and Rebalancing",
+    "description": "Analyze public bike-share trip data to forecast station-level demand by hour, detect imbalances between pickups and drop-offs, and optimize overnight truck rebalancing routes to reduce empty and full stations.",
+    "problemStatement": "Riders find stations empty in the morning and full in the evening. Can demand forecasts and optimized rebalancing reduce these failures with a limited truck fleet?",
+    "learningOutcomes": [
+      "Process large trip-record datasets efficiently",
+      "Forecast station-hour demand with weather and calendar features",
+      "Quantify station imbalance and stockout events",
+      "Formulate a rebalancing problem as a vehicle-routing problem with pickups and deliveries",
+      "Evaluate a policy by simulating a day with forecast and actual demand"
+    ],
+    "difficulty": "advanced",
+    "disciplineIds": [
+      "discipline-computational-mobility-science",
+      "discipline-computational-urban-science",
+      "discipline-computational-logistics"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-time-series-modeling",
+      "method-mathematical-optimization"
+    ],
+    "mathPrerequisiteIds": [
+      "math-statistics",
+      "math-optimization-theory",
+      "math-probability-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-polars",
+      "tool-lightgbm",
+      "tool-or-tools",
+      "tool-geopandas"
+    ],
+    "datasets": [
+      "Public trip histories from systems such as Citi Bike (New York) or Capital Bikeshare (Washington, DC)",
+      "Hourly weather observations from NOAA for the same city"
+    ],
+    "steps": [
+      "Load a year of trips with Polars and aggregate pickups and drop-offs by station and hour",
+      "Map net flow patterns for weekday mornings and evenings",
+      "Train LightGBM station-hour demand models with weather and calendar features",
+      "Simulate station inventories through a day to count empty and full events",
+      "Formulate overnight rebalancing with OR-Tools (pickup-and-delivery with truck capacity)",
+      "Simulate the next day with rebalanced initial inventories and compare failures",
+      "Evaluate sensitivity to number of trucks and forecast error"
+    ],
+    "expectedResults": "Clear commuting asymmetries between residential and business areas, demand forecasts that capture weather and time-of-day effects, and rebalancing plans that measurably reduce simulated empty/full events with diminishing returns per added truck.",
+    "metrics": [
+      "Demand forecast MAE",
+      "Number of empty/full station-hours",
+      "Truck route length",
+      "Unmet trips"
+    ],
+    "extensions": [
+      "Add rider incentives to reposition bikes",
+      "Do dynamic daytime rebalancing",
+      "Plan new station locations with demand estimation"
+    ],
+    "industryRelevance": "Micromobility operators and city transportation departments use demand forecasting and rebalancing optimization to improve service and reduce operating costs.",
+    "industryIds": [
+      "industry-transportation",
+      "industry-smart-cities",
+      "industry-logistics"
+    ],
+    "effort": "20–30 hours",
+    "keywords": [
+      "bike sharing",
+      "demand forecasting",
+      "rebalancing",
+      "pickup and delivery",
+      "urban mobility"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-crowd-evacuation-social-force",
+    "slug": "crowd-evacuation-social-force",
+    "title": "Crowd Evacuation Simulation with the Social Force Model",
+    "description": "Simulate pedestrians leaving a room or venue with the Helbing social force model, reproduce phenomena such as clogging at exits and the 'faster-is-slower' effect, and evaluate exit widths and obstacle layouts.",
+    "problemStatement": "How long does it take a crowd to evacuate a hall, and can exit design — width, number, or an obstacle placed before the door — speed it up and reduce dangerous crowding?",
+    "learningOutcomes": [
+      "Implement continuous-space pedestrian dynamics with driving, repulsive and wall forces",
+      "Integrate many-body equations of motion efficiently with neighbor search",
+      "Measure flow rates, densities and evacuation times",
+      "Compare layout alternatives with replicated stochastic runs",
+      "Discuss calibration and validation challenges for crowd models"
+    ],
+    "difficulty": "advanced",
+    "disciplineIds": [
+      "discipline-computational-collective-behavior",
+      "discipline-computational-emergency-management",
+      "discipline-computational-urban-design"
+    ],
+    "methodIds": [
+      "method-agent-based-modeling",
+      "method-differential-equations",
+      "method-monte-carlo-simulation"
+    ],
+    "mathPrerequisiteIds": [
+      "math-ordinary-differential-equations",
+      "math-classical-mechanics",
+      "math-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-numba",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic pedestrian populations with randomized desired speeds and body radii; published typical values of walking speed and specific flow for parameter ranges"
+    ],
+    "steps": [
+      "Implement the social force model with self-driven, pedestrian–pedestrian and wall forces",
+      "Use a k-d tree or cell list for neighbor interactions",
+      "Simulate evacuation of a room through one exit and record exit times",
+      "Plot flow rate through the exit versus exit width",
+      "Vary desired speed to reproduce the faster-is-slower effect",
+      "Test layouts: two exits, wider exit, and an obstacle in front of the exit",
+      "Compute local density maps to flag dangerous crowding"
+    ],
+    "expectedResults": "Arch-shaped clogging at narrow exits, flow increasing roughly linearly with exit width, higher desired speeds causing longer evacuations beyond a threshold, and some layouts reducing evacuation time and peak densities.",
+    "metrics": [
+      "Total evacuation time",
+      "Exit flow rate (persons/s)",
+      "Peak local density",
+      "Variance across runs"
+    ],
+    "extensions": [
+      "Add smoke or visibility effects on route choice",
+      "Model groups that move together",
+      "Compare with a cellular-automaton floor-field model"
+    ],
+    "industryRelevance": "Pedestrian simulation is used to design stadiums, transit stations, airports and event venues and to plan safe evacuation procedures.",
+    "industryIds": [
+      "industry-construction",
+      "industry-architecture",
+      "industry-transportation",
+      "industry-government"
+    ],
+    "effort": "15–25 hours",
+    "keywords": [
+      "social force model",
+      "crowd dynamics",
+      "evacuation",
+      "pedestrian simulation",
+      "faster-is-slower"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-fifteen-minute-city-accessibility",
+    "slug": "fifteen-minute-city-accessibility",
+    "title": "15-Minute City Accessibility Analysis with OpenStreetMap",
+    "description": "Measure how many everyday amenities — groceries, schools, clinics, parks — residents can reach within a 15-minute walk using street networks and points of interest from OpenStreetMap, and map gaps across neighborhoods.",
+    "problemStatement": "Can residents of every neighborhood reach daily necessities on foot? Mapping walking accessibility reveals where amenities are missing and where new services would help most.",
+    "learningOutcomes": [
+      "Download street networks and points of interest with OSMnx",
+      "Compute network walking distances and isochrones",
+      "Aggregate accessibility to a hexagonal or census-tract grid",
+      "Visualize spatial inequalities on maps",
+      "Recognize data-completeness limitations of crowdsourced map data"
+    ],
+    "difficulty": "beginner",
+    "disciplineIds": [
+      "discipline-computational-urban-planning",
+      "discipline-computational-geographic-information-science",
+      "discipline-computational-urban-science"
+    ],
+    "methodIds": [
+      "method-spatial-modeling",
+      "method-network-modeling",
+      "method-scientific-visualization"
+    ],
+    "mathPrerequisiteIds": [
+      "math-graph-theory",
+      "math-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-osmnx",
+      "tool-geopandas",
+      "tool-networkx",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "OpenStreetMap walking network and amenity points for a chosen city via OSMnx",
+      "Census population counts by small area (e.g., US Census tracts or national equivalents)"
+    ],
+    "steps": [
+      "Download the walking network and amenity points (supermarkets, schools, pharmacies, parks)",
+      "Snap amenities and grid-cell centroids to network nodes",
+      "Compute shortest walking distances with multi-source Dijkstra for each amenity type",
+      "Convert to walking time and score each cell by the number of amenity types reachable within 15 minutes",
+      "Overlay population to compute the share of residents with full access",
+      "Map results and propose locations for a new grocery store that maximizes newly served population"
+    ],
+    "expectedResults": "High accessibility in dense central districts and clear gaps in peripheral or car-oriented areas; a single well-placed new amenity can noticeably raise the population share with full access.",
+    "metrics": [
+      "Population share within 15 minutes of each amenity type",
+      "Mean walking time to nearest amenity",
+      "Newly served population for a proposed site"
+    ],
+    "extensions": [
+      "Add cycling and transit modes",
+      "Weight amenities by quality or capacity",
+      "Validate OSM completeness against an official business register"
+    ],
+    "industryRelevance": "Accessibility analysis informs urban planning, retail site selection, public-health policy and equity assessments for city governments.",
+    "industryIds": [
+      "industry-urban-development",
+      "industry-smart-cities",
+      "industry-retail",
+      "industry-public-health"
+    ],
+    "effort": "8–12 hours",
+    "keywords": [
+      "15-minute city",
+      "accessibility",
+      "OSMnx",
+      "walkability",
+      "urban planning"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-spatial-autocorrelation-housing",
+    "slug": "spatial-autocorrelation-housing",
+    "title": "Spatial Autocorrelation and Hot-Spot Analysis of Housing Data",
+    "description": "Analyze spatial patterns in neighborhood-level housing or income data using Moran's I, local indicators of spatial association and spatial regression models, comparing them with ordinary regression that ignores geography.",
+    "problemStatement": "Nearby neighborhoods tend to have similar housing values. How strong is this spatial clustering, where are the hot and cold spots, and how does ignoring it bias a regression model?",
+    "learningOutcomes": [
+      "Construct spatial weights matrices (contiguity, k-nearest neighbors)",
+      "Compute global Moran's I with permutation inference",
+      "Identify local clusters and outliers with LISA",
+      "Fit spatial lag and spatial error models",
+      "Diagnose spatially autocorrelated residuals"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-spatial-statistics",
+      "discipline-computational-urban-economics",
+      "discipline-computational-spatial-science"
+    ],
+    "methodIds": [
+      "method-spatial-modeling",
+      "method-statistical-inference"
+    ],
+    "mathPrerequisiteIds": [
+      "math-statistics",
+      "math-linear-algebra",
+      "math-probability-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-geopandas",
+      "tool-pysal",
+      "tool-statsmodels",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "US Census American Community Survey (ACS) tract-level median home value and income with TIGER/Line tract boundaries"
+    ],
+    "steps": [
+      "Download tract boundaries and ACS variables for a metropolitan area and join them",
+      "Map median home value with a choropleth",
+      "Build queen-contiguity and kNN weights and compute global Moran's I with permutation tests",
+      "Compute LISA statistics and map high–high, low–low and outlier clusters",
+      "Fit OLS of home value on income, housing age and density and test residuals for spatial autocorrelation",
+      "Fit spatial lag and spatial error models with PySAL spreg and compare coefficients and fit"
+    ],
+    "expectedResults": "Strong positive spatial autocorrelation in home values, coherent hot-spot and cold-spot regions, autocorrelated OLS residuals, and spatial models with better fit and somewhat different coefficients.",
+    "metrics": [
+      "Moran's I and pseudo p-value",
+      "Number of significant LISA clusters",
+      "AIC and log-likelihood of models",
+      "Moran's I of residuals"
+    ],
+    "extensions": [
+      "Use geographically weighted regression to study varying relationships",
+      "Analyze change over time between ACS releases",
+      "Account for the modifiable areal unit problem by comparing aggregation levels"
+    ],
+    "industryRelevance": "Spatial statistics are used in real-estate valuation, public-health surveillance, retail analytics and urban policy evaluation.",
+    "industryIds": [
+      "industry-commercial-real-estate",
+      "industry-government",
+      "industry-public-health"
+    ],
+    "effort": "10–15 hours",
+    "keywords": [
+      "Moran's I",
+      "LISA",
+      "spatial regression",
+      "PySAL",
+      "housing"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-cohort-component-population-projection",
+    "slug": "cohort-component-population-projection",
+    "title": "Population Projection with the Cohort-Component Method",
+    "description": "Project a population forward by age and sex using the cohort-component method with fertility, mortality and migration assumptions, express the model as a Leslie matrix, and compare scenarios of aging and growth.",
+    "problemStatement": "How many school-age children and retirees will a country or region have in 30 years? Demographers answer with projections built from births, deaths and migration by age.",
+    "learningOutcomes": [
+      "Compute survival ratios from life tables",
+      "Apply age-specific fertility rates to project births",
+      "Represent projections as Leslie-matrix multiplication",
+      "Interpret dominant eigenvalues as long-run growth rates",
+      "Compare scenarios and dependency ratios"
+    ],
+    "difficulty": "beginner",
+    "disciplineIds": [
+      "discipline-computational-demography",
+      "discipline-computational-population-health"
+    ],
+    "methodIds": [
+      "method-linear-algebra",
+      "method-system-dynamics"
+    ],
+    "mathPrerequisiteIds": [
+      "math-linear-algebra",
+      "math-probability-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-pandas",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "United Nations World Population Prospects age–sex population, fertility and mortality estimates for a chosen country"
+    ],
+    "steps": [
+      "Download base-year population by five-year age group and sex, age-specific fertility and life-table survival",
+      "Implement one projection step: survive cohorts, add births, add net migration",
+      "Build the female Leslie matrix and confirm identical results",
+      "Project 30–50 years under low, medium and high fertility scenarios",
+      "Compute the dominant eigenvalue and stable age structure",
+      "Plot population pyramids and old-age dependency ratios over time"
+    ],
+    "expectedResults": "Projections broadly consistent with published UN medium-variant trends for the medium scenario, rapidly increasing dependency ratios in low-fertility scenarios, and convergence of age structure toward the stable distribution.",
+    "metrics": [
+      "Total population by year",
+      "Old-age dependency ratio",
+      "Dominant eigenvalue (long-run growth)",
+      "Difference from published projections"
+    ],
+    "extensions": [
+      "Add stochastic fertility and mortality for probabilistic projections",
+      "Project subnational regions with interregional migration",
+      "Link to school-capacity or pension-cost models"
+    ],
+    "industryRelevance": "Population projections underpin planning for schools, health care, pensions, housing and infrastructure by governments and insurers.",
+    "industryIds": [
+      "industry-government",
+      "industry-insurance",
+      "industry-public-health"
+    ],
+    "effort": "6–10 hours",
+    "keywords": [
+      "population projection",
+      "cohort-component method",
+      "Leslie matrix",
+      "demography",
+      "aging"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-mobility-gravity-radiation-models",
+    "slug": "mobility-gravity-radiation-models",
+    "title": "Modeling Commuting Flows: Gravity versus Radiation Models",
+    "description": "Predict commuting flows between counties or districts with gravity and radiation models, fit them to public origin–destination commuting data, and compare their accuracy and the role of distance and intervening opportunities.",
+    "problemStatement": "How many people commute between two places? Simple models based on population and distance can predict flows; which formulation works better, and where do both fail?",
+    "learningOutcomes": [
+      "Assemble origin–destination matrices from public data",
+      "Fit gravity models with Poisson regression",
+      "Implement the parameter-free radiation model",
+      "Compare models with common part of commuters and error metrics",
+      "Visualize flows on maps"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-mobility-science",
+      "discipline-computational-regional-science",
+      "discipline-computational-economic-geography"
+    ],
+    "methodIds": [
+      "method-spatial-modeling",
+      "method-statistical-inference",
+      "method-network-modeling"
+    ],
+    "mathPrerequisiteIds": [
+      "math-statistics",
+      "math-probability-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-pandas",
+      "tool-geopandas",
+      "tool-statsmodels",
+      "tool-numpy"
+    ],
+    "datasets": [
+      "US Census county-to-county commuting flows from the American Community Survey (or LEHD LODES aggregated to counties)"
+    ],
+    "steps": [
+      "Load county commuting flows, populations and centroids for a state or region",
+      "Compute pairwise distances and the population within each radius for the radiation model",
+      "Fit a gravity model with Poisson regression on log population and log distance",
+      "Implement the radiation model using total outflows and intervening population",
+      "Compare predicted and observed flows with the common part of commuters and RMSE on log flows",
+      "Map the largest flows and the largest residuals and interpret them"
+    ],
+    "expectedResults": "Both models capture the dominant short-distance flows; the gravity model fits better after calibration while the radiation model performs reasonably without fitted parameters; residuals highlight places with unusual job centers.",
+    "metrics": [
+      "Common part of commuters (CPC)",
+      "RMSE of log flows",
+      "Pseudo-R² of Poisson regression"
+    ],
+    "extensions": [
+      "Train a machine-learning flow model with additional features",
+      "Use mobile-phone-derived public mobility data where available",
+      "Simulate how a new job center would redirect flows"
+    ],
+    "industryRelevance": "Flow models support transport demand forecasting, regional economic planning, retail catchment analysis and epidemic modeling.",
+    "industryIds": [
+      "industry-transportation",
+      "industry-government",
+      "industry-urban-development"
+    ],
+    "effort": "10–15 hours",
+    "keywords": [
+      "gravity model",
+      "radiation model",
+      "commuting flows",
+      "human mobility",
+      "origin-destination"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  }
+]

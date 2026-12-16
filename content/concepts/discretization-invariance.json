@@ -1,0 +1,77 @@
+{
+  "id": "concept-discretization-invariance",
+  "slug": "discretization-invariance",
+  "name": "Discretization invariance",
+  "aliases": [
+    "Resolution invariance",
+    "Discretization convergence"
+  ],
+  "conceptType": "principle",
+  "parentDisciplineIds": [
+    "discipline-neural-operators"
+  ],
+  "plainDefinition": "The property of a learned physics model that lets it work on data at any grid resolution — coarse or fine — and give consistent answers, because it has learned about continuous fields rather than about a particular grid.",
+  "scientificDefinition": "A neural operator is discretization-invariant (or discretization-convergent) if its parameters define a map between function spaces such that evaluations on different discretizations of the same input approximate the same continuous output and converge as resolution increases; this enables zero-shot super-resolution and training on mixed-resolution data.",
+  "purpose": "It distinguishes true operator learning from image-to-image models tied to one grid and allows models trained cheaply on coarse data to be deployed on finer grids.",
+  "howItWorks": "Instead of learning weights attached to specific grid points, operator layers parameterize integral kernels or spectral multipliers that act on functions, then discretize them with whatever grid the input provides — Fourier modes in FNOs, graph kernels on arbitrary meshes in graph neural operators, or point-wise trunk networks in DeepONet. Testing involves training at one resolution and evaluating error at others.",
+  "whyItMatters": "Simulation data come on many meshes and resolutions, so discretization-invariant models can reuse diverse archives and transfer across solvers.",
+  "example": "An FNO trained on 64×64 Darcy-flow permeability fields is evaluated on 256×256 fields and produces pressure fields of comparable error, whereas a standard CNN would require retraining.",
+  "industryIds": [
+    "industry-oil-and-gas",
+    "industry-weather-forecasting",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-fourier-neural-operator",
+    "concept-deeponet",
+    "concept-convolutional-neural-network"
+  ],
+  "methodIds": [
+    "method-scientific-machine-learning",
+    "method-numerical-methods"
+  ],
+  "limitations": "In practice invariance is approximate: aliasing, mode truncation and resolution-dependent nonlinearities cause errors when resolution changes, and finer grids do not add information the model never learned.",
+  "references": [
+    {
+      "title": "Neural operator: learning maps between function spaces with applications to PDEs",
+      "authors": [
+        "Nikola Kovachki",
+        "Zongyi Li",
+        "Burigede Liu",
+        "Kamyar Azizzadenesheli",
+        "Kaushik Bhattacharya",
+        "Andrew Stuart",
+        "Anima Anandkumar"
+      ],
+      "year": 2023,
+      "type": "article",
+      "venue": "Journal of Machine Learning Research",
+      "peerReviewed": true
+    },
+    {
+      "title": "Representation equivalent neural operators: a framework for alias-free operator learning",
+      "authors": [
+        "Francesca Bartolucci",
+        "Emmanuel de Bézenac",
+        "Bogdan Raonić",
+        "Roberto Molinaro",
+        "Siddhartha Mishra",
+        "Rima Alaifari"
+      ],
+      "year": 2023,
+      "type": "article",
+      "venue": "Advances in Neural Information Processing Systems 36",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "resolution invariance",
+    "zero-shot super-resolution",
+    "operator learning",
+    "mesh independence"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

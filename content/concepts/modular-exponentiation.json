@@ -1,0 +1,63 @@
+{
+  "id": "concept-modular-exponentiation",
+  "slug": "modular-exponentiation",
+  "name": "Modular exponentiation",
+  "aliases": [
+    "Square-and-multiply",
+    "Binary exponentiation"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-number-theory",
+    "discipline-computational-algebra",
+    "discipline-computational-arithmetic"
+  ],
+  "plainDefinition": "Computing a number raised to a huge power and then taking the remainder after dividing by another number, done cleverly so it is fast even for numbers with hundreds of digits.",
+  "scientificDefinition": "Modular exponentiation computes a^e mod n; binary (square-and-multiply) exponentiation achieves this with O(log e) modular multiplications, each reduced modulo n so that intermediate values never exceed n².",
+  "purpose": "It is the core operation of RSA encryption and signatures, Diffie–Hellman key exchange, primality tests and many number-theoretic algorithms.",
+  "howItWorks": "Write the exponent in binary. Scan its bits from most to least significant: square the running result at every bit and multiply by a when the bit is 1, reducing modulo n after each step. Montgomery multiplication avoids costly divisions, and constant-time ladders (Montgomery ladder) perform the same operations for every bit to resist timing attacks.",
+  "whyItMatters": "Without fast modular exponentiation, raising numbers to 2048-bit exponents would be impossible; with it, an RSA operation takes milliseconds.",
+  "example": "To compute 3^13 mod 7: 13 = 1101₂, so the steps give 3, 3²·3 = 27 ≡ 6, 6² = 36 ≡ 1, 1²·3 = 3; hence 3^13 ≡ 3 (mod 7), using four steps instead of twelve multiplications.",
+  "industryIds": [
+    "industry-cybersecurity",
+    "industry-telecommunications"
+  ],
+  "relatedConceptIds": [
+    "concept-miller-rabin-primality-test",
+    "concept-discrete-logarithm-problem",
+    "concept-karatsuba-multiplication"
+  ],
+  "methodIds": [
+    "method-symbolic-computation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Square-and-multiply recurrence",
+    "latex": "a^{e} \\bmod n = \\begin{cases} \\left(a^{e/2}\\right)^2 \\bmod n & e \\text{ even} \\\\ a\\cdot\\left(a^{(e-1)/2}\\right)^2 \\bmod n & e \\text{ odd} \\end{cases}",
+    "description": "Halving the exponent at each step gives a logarithmic number of multiplications.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "base"
+      },
+      {
+        "symbol": "e",
+        "meaning": "exponent"
+      },
+      {
+        "symbol": "n",
+        "meaning": "modulus"
+      }
+    ]
+  },
+  "limitations": "Naive implementations leak the exponent through timing, power consumption or cache behavior; secure use requires constant-time algorithms and blinding, and very large moduli still need fast multiplication algorithms.",
+  "references": [],
+  "difficulty": "beginner",
+  "keywords": [
+    "RSA",
+    "Montgomery multiplication",
+    "modular arithmetic"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

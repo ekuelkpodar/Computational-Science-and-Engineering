@@ -1,0 +1,288 @@
+{
+  "id": "discipline-computational-aeroelasticity",
+  "slug": "computational-aeroelasticity",
+  "name": "Computational aeroelasticity",
+  "aliases": [],
+  "primaryCategoryId": "category-20",
+  "categoryIds": [
+    "category-20"
+  ],
+  "summary": "Computational aeroelasticity simulates the interaction of aerodynamic forces with flexible flight structures, predicting flutter, divergence, gust loads and deformed-shape performance.",
+  "beginnerExplanation": "Airplane wings are not perfectly rigid: they bend upward in flight and twist slightly. The airflow changes when the wing bends, and the changed airflow bends the wing differently, in a continuous back-and-forth. Usually this is harmless, but at the wrong speed it can cause flutter, a violent shaking that can destroy a wing in seconds. Computational aeroelasticity simulates this two-way interaction so engineers can predict the speeds where trouble starts, calculate loads from gusts, and make sure aircraft, bridges and wind turbines stay safe.",
+  "technicalExplanation": "Computational aeroelasticity couples structural dynamics with steady and unsteady aerodynamics. In the classical linear approach, finite element structural modes are combined with frequency-domain unsteady aerodynamics from the doublet-lattice method (subsonic), piston theory or ZONA-type methods (supersonic), yielding generalized aerodynamic force matrices Q(k, M); flutter boundaries are found by p–k, k or g methods, and static aeroelastic trim, divergence and control reversal by solving the coupled stiffness problem. Rational function approximations (Roger, minimum-state) convert aerodynamics to state-space form for aeroservoelastic analysis with control laws. High-fidelity CFD–CSD coupling uses RANS or Euler solvers with deforming meshes (ALE with radial basis function or elasticity-based mesh motion) and transfers loads and displacements across non-matching interfaces with conservative interpolation, in partitioned schemes with sub-iterations. This captures transonic shock motion, the transonic dip and limit-cycle oscillations. Reduced-order models — linearized frequency-domain CFD, POD, system identification and neural surrogates — make gust and flutter analyses across envelopes affordable. Applications extend to rotorcraft, turbomachinery blades (forced response and flutter), very flexible high-aspect-ratio wings with geometric nonlinearity, bridges and wind-turbine blades.",
+  "studies": "Static and dynamic interactions of aerodynamic forces, structural elasticity and inertia in flight vehicles and other flexible structures exposed to flow.",
+  "uses": [
+    "Flutter clearance of aircraft across the flight envelope",
+    "Dynamic gust and maneuver loads calculation",
+    "Static aeroelastic trim and deformed-shape drag prediction",
+    "Aeroservoelastic stability with flight-control systems",
+    "Aeroelastic design of wind-turbine blades, bridges and turbomachinery"
+  ],
+  "problemsSolved": [
+    "Preventing flutter and divergence instabilities",
+    "Calculating loads from gusts and maneuvers on flexible structures",
+    "Predicting aileron reversal and loss of control effectiveness",
+    "Tailoring structures to passively reduce loads"
+  ],
+  "buildIdeas": [
+    "A 2-DoF typical-section flutter analysis using Theodorsen aerodynamics and the p–k method",
+    "A static aeroelastic wing model coupling a beam to a vortex-lattice method",
+    "A divergence speed calculation versus wing sweep angle",
+    "A partitioned CFD–structure coupling of a flexible plate in SU2 with preCICE-style data transfer"
+  ],
+  "inputs": [
+    "Structural finite element model and modes",
+    "Unsteady aerodynamic model or CFD setup",
+    "Flight conditions (Mach, dynamic pressure, altitude)",
+    "Control-system models for aeroservoelasticity",
+    "Gust and maneuver definitions"
+  ],
+  "outputs": [
+    "Flutter speeds, frequencies and damping trends",
+    "Divergence and reversal dynamic pressures",
+    "Dynamic loads and stresses from gusts",
+    "Deformed shapes and elastic lift distributions"
+  ],
+  "howItWorks": {
+    "inputs": "Structural modes, aerodynamic models, flight conditions and control laws.",
+    "model": "Coupled structural dynamics and unsteady aerodynamics (DLM, piston theory or CFD) at the fluid–structure interface.",
+    "processing": "Frequency-domain eigenvalue sweeps or time-domain partitioned CFD–CSD coupling with mesh deformation and load transfer.",
+    "outputs": "Stability boundaries, damping trends and dynamic loads used to clear the flight envelope."
+  },
+  "conceptIds": [
+    "concept-flutter",
+    "concept-aeroelastic-divergence",
+    "concept-doublet-lattice-method",
+    "concept-limit-cycle-oscillation",
+    "concept-fluid-structure-interaction",
+    "concept-modal-analysis",
+    "concept-arbitrary-lagrangian-eulerian-method",
+    "concept-staggered-coupling-scheme",
+    "concept-kutta-condition"
+  ],
+  "mathematicalFoundationIds": [
+    "math-linear-algebra",
+    "math-partial-differential-equations",
+    "math-complex-analysis",
+    "math-dynamical-systems-theory",
+    "math-numerical-analysis"
+  ],
+  "algorithms": [
+    "p–k flutter method",
+    "Doublet-lattice aerodynamic influence coefficients",
+    "Rational function approximation of aerodynamic matrices",
+    "Radial basis function mesh deformation",
+    "Partitioned CFD–CSD coupling with sub-iterations"
+  ],
+  "models": [
+    "Typical-section (2-DoF) aeroelastic model",
+    "Modal structural model with DLM aerodynamics",
+    "CFD-based aeroelastic reduced-order models",
+    "Geometrically nonlinear beam models for very flexible wings"
+  ],
+  "methodIds": [
+    "method-multiphysics-modeling",
+    "method-dynamical-systems",
+    "method-model-reduction",
+    "method-numerical-methods",
+    "method-control-theory"
+  ],
+  "industries": [
+    {
+      "id": "industry-aerospace",
+      "explanation": "Regulators require demonstration that aircraft are free from flutter with margins, so aeroelastic analysis is mandatory for every new design or major modification."
+    },
+    {
+      "id": "industry-renewable-energy",
+      "explanation": "Long flexible wind-turbine blades are analyzed for aeroelastic stability and fatigue loads."
+    },
+    {
+      "id": "industry-civil-engineering",
+      "explanation": "Long-span bridges and tall structures are checked for flutter, galloping and vortex-induced vibration."
+    },
+    {
+      "id": "industry-energy",
+      "explanation": "Turbomachinery blades in gas and steam turbines are assessed for flutter and forced response."
+    }
+  ],
+  "applications": [
+    "Aircraft flutter clearance",
+    "Gust loads analysis for certification",
+    "Aeroservoelastic control design",
+    "Wind-turbine blade stability",
+    "Long-span bridge flutter assessment"
+  ],
+  "toolIds": [
+    "tool-su2",
+    "tool-openfoam",
+    "tool-calculix",
+    "tool-python",
+    "tool-matlab",
+    "tool-scipy"
+  ],
+  "datasets": [
+    "AGARD 445.6 wing flutter benchmark",
+    "AIAA Aeroelastic Prediction Workshop cases (Benchmark Supercritical Wing)",
+    "NASA Benchmark Models Program data"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-aerodynamics",
+      "explanation": "Unsteady aerodynamic predictions provide the forces in aeroelastic analysis."
+    },
+    {
+      "id": "discipline-computational-aerospace-structures",
+      "explanation": "Structural models supply stiffness, mass and modes and receive aeroelastic loads."
+    },
+    {
+      "id": "discipline-computational-vibration-analysis",
+      "explanation": "Modal analysis and damping concepts are shared with structural dynamics."
+    },
+    {
+      "id": "discipline-computational-fluid-dynamics",
+      "explanation": "High-fidelity aeroelasticity couples CFD with structural solvers."
+    },
+    {
+      "id": "discipline-computational-wind-engineering",
+      "explanation": "Wind engineering applies aeroelastic methods to bridges and buildings."
+    },
+    {
+      "id": "discipline-computational-flight-dynamics",
+      "explanation": "Flexible-aircraft flight dynamics combines rigid-body motion with elastic modes."
+    }
+  ],
+  "prerequisites": [
+    "Structural dynamics and vibrations",
+    "Aerodynamics including unsteady theory",
+    "Linear algebra and eigenvalue problems",
+    "Numerical methods"
+  ],
+  "prerequisiteIds": [
+    "discipline-computational-vibration-analysis",
+    "discipline-computational-aerodynamics",
+    "math-linear-algebra"
+  ],
+  "limitations": [
+    "Linear aerodynamic methods miss transonic and separated-flow nonlinearities that can lower flutter speed.",
+    "Structural damping and freeplay are uncertain yet strongly affect predicted stability.",
+    "Coupled CFD–CSD time-domain simulations are expensive for full envelopes.",
+    "Interface data transfer and mesh deformation introduce numerical errors."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Aeroelasticity engineer",
+    "Loads and dynamics engineer",
+    "Aeroservoelasticity specialist",
+    "Wind-turbine loads engineer"
+  ],
+  "computationalRequirements": "Frequency-domain flutter analyses run in minutes; CFD-based aeroelastic simulations require many hours on clusters per flight condition.",
+  "learningResources": [
+    {
+      "title": "Introduction to Structural Dynamics and Aeroelasticity",
+      "type": "book",
+      "authors": [
+        "Dewey H. Hodges",
+        "G. Alvin Pierce"
+      ]
+    },
+    {
+      "title": "A Modern Course in Aeroelasticity",
+      "type": "book",
+      "authors": [
+        "Earl H. Dowell"
+      ]
+    },
+    {
+      "title": "Aeroelasticity",
+      "type": "book",
+      "authors": [
+        "Raymond L. Bisplinghoff",
+        "Holt Ashley",
+        "Robert L. Halfman"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Introduction to Structural Dynamics and Aeroelasticity",
+      "authors": [
+        "Dewey H. Hodges",
+        "G. Alvin Pierce"
+      ],
+      "year": 2011,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "A Modern Course in Aeroelasticity",
+      "authors": [
+        "Earl H. Dowell"
+      ],
+      "year": 2015,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "A doublet-lattice method for calculating lift distributions on oscillating surfaces in subsonic flows",
+      "authors": [
+        "E. Albano",
+        "W. P. Rodden"
+      ],
+      "year": 1969,
+      "type": "article",
+      "venue": "AIAA Journal",
+      "doi": "10.2514/3.5086",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Flutter equation (frequency domain)",
+      "latex": "\\left[-\\omega^{2}\\mathbf{M}+(1+ig)\\mathbf{K}-q_\\infty\\mathbf{Q}(k,M)\\right]\\mathbf{q}=\\mathbf{0}",
+      "description": "Generalized eigenproblem whose solution versus dynamic pressure yields flutter speed and frequency.",
+      "variables": [
+        {
+          "symbol": "\\omega",
+          "meaning": "oscillation frequency"
+        },
+        {
+          "symbol": "\\mathbf{M},\\mathbf{K}",
+          "meaning": "generalized mass and stiffness"
+        },
+        {
+          "symbol": "g",
+          "meaning": "structural damping"
+        },
+        {
+          "symbol": "q_\\infty",
+          "meaning": "dynamic pressure"
+        },
+        {
+          "symbol": "\\mathbf{Q}",
+          "meaning": "generalized aerodynamic forces"
+        },
+        {
+          "symbol": "k",
+          "meaning": "reduced frequency"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-simulation",
+    "engine-dynamical-systems",
+    "engine-numerical",
+    "engine-scientific-machine-learning"
+  ],
+  "keywords": [
+    "flutter",
+    "divergence",
+    "gust loads",
+    "fluid–structure interaction",
+    "aeroservoelasticity",
+    "CFD–CSD coupling"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

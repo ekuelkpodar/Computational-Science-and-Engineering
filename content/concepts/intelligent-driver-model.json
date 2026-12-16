@@ -1,0 +1,98 @@
+{
+  "id": "concept-intelligent-driver-model",
+  "slug": "intelligent-driver-model",
+  "name": "Intelligent Driver Model",
+  "aliases": [
+    "IDM"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-transportation-engineering"
+  ],
+  "plainDefinition": "A set of rules for simulated drivers that makes each car speed up toward its desired speed but slow down smoothly when it gets too close to the car in front.",
+  "scientificDefinition": "The Intelligent Driver Model (IDM; Treiber, Hennecke and Helbing, 2000) is a deterministic, collision-free car-following model in continuous time in which each vehicle's acceleration combines a free-road term approaching a desired speed v_0 and an interaction term based on the ratio of a dynamic desired gap s* to the actual gap s; its parameters (desired speed, time headway, minimum gap, maximum acceleration and comfortable deceleration) have direct behavioral meaning.",
+  "purpose": "It reproduces realistic traffic phenomena — stop-and-go waves, capacity drop at bottlenecks, synchronized flow — with few interpretable parameters and is widely used in research and in simulators of automated vehicles.",
+  "howItWorks": "At each time step, every vehicle computes its acceleration from its own speed, the gap to its leader and the speed difference, then positions and speeds are updated by explicit integration. Combined with the MOBIL lane-changing model, it simulates multilane traffic. Parameters are calibrated against trajectory data such as NGSIM by minimizing gap or speed errors, and heterogeneous parameter distributions represent different drivers and vehicle types.",
+  "whyItMatters": "Because adaptive cruise control behaves similarly to IDM, it is a standard baseline for studying how automated vehicles affect traffic flow and string stability.",
+  "example": "On a simulated ring road with 22 vehicles, a small perturbation in one car's speed grows under IDM into a backward-moving stop-and-go wave, as observed in ring-road experiments with human drivers.",
+  "industryIds": [
+    "industry-transportation",
+    "industry-automotive",
+    "industry-smart-cities"
+  ],
+  "relatedConceptIds": [
+    "concept-car-following-model",
+    "concept-lighthill-whitham-richards-model",
+    "concept-fundamental-diagram-of-traffic-flow"
+  ],
+  "methodIds": [
+    "method-agent-based-modeling",
+    "method-dynamical-systems",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Intelligent Driver Model acceleration",
+    "latex": "\\dot{v} = a\\left[1 - \\left(\\frac{v}{v_0}\\right)^{\\delta} - \\left(\\frac{s^*(v,\\Delta v)}{s}\\right)^2\\right], \\qquad s^* = s_0 + vT + \\frac{v\\,\\Delta v}{2\\sqrt{ab}}",
+    "description": "Acceleration as a balance between the desire to reach the free speed and the need to keep a safe, speed-dependent gap.",
+    "variables": [
+      {
+        "symbol": "v",
+        "meaning": "vehicle speed"
+      },
+      {
+        "symbol": "v_0",
+        "meaning": "desired speed"
+      },
+      {
+        "symbol": "s",
+        "meaning": "actual bumper-to-bumper gap"
+      },
+      {
+        "symbol": "\\Delta v",
+        "meaning": "approach rate to the leader"
+      },
+      {
+        "symbol": "a, b",
+        "meaning": "maximum acceleration and comfortable deceleration"
+      },
+      {
+        "symbol": "s_0",
+        "meaning": "minimum standstill gap"
+      },
+      {
+        "symbol": "T",
+        "meaning": "desired time headway"
+      },
+      {
+        "symbol": "\\delta",
+        "meaning": "acceleration exponent, typically 4"
+      }
+    ]
+  },
+  "limitations": "It is deterministic and does not model reaction time, perception errors or aggressive behavior explicitly, and calibrated parameters vary strongly between drivers and sites.",
+  "references": [
+    {
+      "title": "Congested traffic states in empirical observations and microscopic simulations",
+      "authors": [
+        "Martin Treiber",
+        "Ansgar Hennecke",
+        "Dirk Helbing"
+      ],
+      "year": 2000,
+      "type": "article",
+      "venue": "Physical Review E",
+      "peerReviewed": true,
+      "doi": "10.1103/PhysRevE.62.1805"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "car-following",
+    "microsimulation",
+    "stop-and-go waves",
+    "adaptive cruise control"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

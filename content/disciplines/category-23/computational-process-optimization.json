@@ -1,0 +1,274 @@
+{
+  "id": "discipline-computational-process-optimization",
+  "slug": "computational-process-optimization",
+  "name": "Computational process optimization",
+  "aliases": [
+    "Process optimization",
+    "Chemical process optimization"
+  ],
+  "summary": "Computational process optimization formulates process design and operation as mathematical programs — nonlinear, mixed-integer and dynamic — and solves them to find the most profitable, efficient or sustainable configuration.",
+  "beginnerExplanation": "Every chemical plant has dials: temperatures, pressures, flow rates, which equipment to use and how to connect it. Turning one dial helps one thing and hurts another — a hotter reactor makes more product but burns more fuel. Process optimization writes the plant's physics, its limits and its profit as equations and lets a computer search for the best settings automatically. It can also choose between whole alternative designs, such as whether to add a second distillation column, by treating each yes-or-no choice as a variable.",
+  "technicalExplanation": "Problems are posed as nonlinear programs (NLP) when only continuous variables such as flows and temperatures are optimized, and as mixed-integer nonlinear programs (MINLP) when discrete decisions such as unit existence, stage numbers or stream connections enter through superstructure formulations. Equation-oriented models are solved by interior-point methods (IPOPT) or sequential quadratic programming using exact sparse derivatives from automatic differentiation, with optimality certified through the Karush–Kuhn–Tucker conditions. MINLPs are tackled by outer approximation, generalized Benders decomposition, nonlinear branch-and-bound or spatial branch-and-bound global solvers (BARON, Couenne) that construct convex relaxations of bilinear and fractional terms; generalized disjunctive programming offers logic-based modeling. Dynamic optimization of batch recipes and transitions uses direct transcription by orthogonal collocation or multiple shooting. Uncertainty is addressed with stochastic programming, robust optimization or chance constraints, and multi-objective formulations trade cost against emissions. When models are black-box simulators, derivative-free, surrogate-based or Bayesian optimization is used. Real-time optimization updates steady-state optima from plant data.",
+  "studies": "Mathematical formulations and algorithms that find optimal continuous operating conditions and discrete structural decisions for chemical and manufacturing processes.",
+  "uses": [
+    "Finding economically optimal reactor temperature, pressure and recycle ratio",
+    "Selecting the best process structure from a superstructure of alternatives",
+    "Designing minimum-time batch recipes and grade transitions",
+    "Balancing cost against greenhouse-gas emissions in multi-objective design",
+    "Updating plant set points through real-time optimization"
+  ],
+  "problemsSolved": [
+    "Suboptimal operation that wastes feedstock and energy",
+    "Combinatorial explosion of alternative flowsheet structures",
+    "Off-specification product during slow transitions",
+    "Designs that fail under uncertain feed quality or prices"
+  ],
+  "buildIdeas": [
+    "A Pyomo NLP of a reactor–separator–recycle process maximizing profit with IPOPT",
+    "A superstructure MINLP choosing among three reactor types and two separation options",
+    "A collocation-based dynamic optimization of a batch reactor temperature profile in CasADi"
+  ],
+  "inputs": [
+    "Process model equations or simulator",
+    "Objective function (profit, cost, emissions)",
+    "Operating and safety constraints",
+    "Prices, demands and uncertainty descriptions"
+  ],
+  "outputs": [
+    "Optimal set points and design variables",
+    "Optimal process structure",
+    "Lagrange multipliers indicating active constraints and their marginal value",
+    "Pareto fronts for competing objectives"
+  ],
+  "howItWorks": {
+    "inputs": "A process model, an economic objective and constraints on operation, safety and product quality define the problem.",
+    "model": "NLP, MINLP, dynamic or stochastic program built from equation-oriented process equations and superstructure logic.",
+    "processing": "Interior-point, SQP, branch-and-bound or decomposition algorithms search the feasible region using exact derivatives.",
+    "outputs": "Optimal designs and set points, with sensitivity information showing which constraints limit profit."
+  },
+  "conceptIds": [
+    "concept-mixed-integer-nonlinear-programming",
+    "concept-superstructure-optimization",
+    "concept-real-time-optimization",
+    "concept-karush-kuhn-tucker-conditions",
+    "concept-equation-oriented-simulation"
+  ],
+  "mathematicalFoundationIds": [
+    "math-optimization-theory",
+    "math-convex-analysis",
+    "math-linear-algebra",
+    "math-numerical-analysis",
+    "math-calculus-of-variations"
+  ],
+  "algorithms": [
+    "Primal–dual interior-point method (IPOPT)",
+    "Sequential quadratic programming",
+    "Outer approximation and generalized Benders decomposition",
+    "Spatial branch-and-bound with McCormick relaxations",
+    "Orthogonal collocation on finite elements for dynamic optimization"
+  ],
+  "models": [
+    "Nonlinear programs from equation-oriented flowsheets",
+    "Superstructure MINLP and generalized disjunctive programs",
+    "Two-stage stochastic programs",
+    "Surrogate models for black-box simulators"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-numerical-methods",
+    "method-uncertainty-quantification",
+    "method-evolutionary-computation"
+  ],
+  "industries": [
+    {
+      "id": "industry-chemicals",
+      "explanation": "Small percentage gains in yield or energy efficiency on large continuous plants translate into substantial operating savings."
+    },
+    {
+      "id": "industry-oil-and-gas",
+      "explanation": "Refinery planning and blending are optimized to match crude slates with product demand and specifications."
+    },
+    {
+      "id": "industry-energy",
+      "explanation": "Power-plant and hydrogen production design trades capital cost, efficiency and emissions through multi-objective optimization."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Batch recipe and campaign optimization shortens cycle times and improves equipment utilization."
+    },
+    {
+      "id": "industry-climate-technology",
+      "explanation": "Carbon-capture and power-to-X process designs are optimized for minimum cost per tonne of CO2 avoided."
+    }
+  ],
+  "applications": [
+    "Refinery blending and planning optimization",
+    "Optimal design of heat-integrated distillation sequences",
+    "Minimum-time polymer grade transitions",
+    "Cost-optimal carbon-capture process design"
+  ],
+  "toolIds": [
+    "tool-pyomo",
+    "tool-ipopt",
+    "tool-casadi",
+    "tool-gurobi",
+    "tool-jump",
+    "tool-pymoo"
+  ],
+  "datasets": [
+    "MINLPLib benchmark library",
+    "CUTEst nonlinear programming test set",
+    "Published process superstructure case studies"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-optimization",
+      "explanation": "Process optimization applies general optimization theory and solvers to chemical process models."
+    },
+    {
+      "id": "discipline-computational-process-systems-engineering",
+      "explanation": "Process systems engineering uses optimization as its central decision-making tool for design, scheduling and control."
+    },
+    {
+      "id": "discipline-computational-process-engineering",
+      "explanation": "Flowsheet simulators provide the models that optimization algorithms search over."
+    },
+    {
+      "id": "discipline-computational-operations-research",
+      "explanation": "Planning and scheduling formulations borrow from mixed-integer programming in operations research."
+    },
+    {
+      "id": "discipline-uncertainty-quantification",
+      "explanation": "Optimization under uncertainty requires characterizing uncertain prices, feeds and model parameters."
+    }
+  ],
+  "prerequisites": [
+    "Linear and nonlinear programming",
+    "Multivariable calculus",
+    "Process modeling",
+    "Algebraic modeling languages such as Pyomo or GAMS"
+  ],
+  "prerequisiteIds": [
+    "math-optimization-theory",
+    "math-multivariable-calculus",
+    "discipline-computational-process-engineering"
+  ],
+  "limitations": [
+    "Nonconvex process models have multiple local optima, and global solvers scale poorly to large flowsheets.",
+    "Optimal solutions often sit on constraint boundaries and can be sensitive to model error.",
+    "Superstructures only contain alternatives the engineer thought to include.",
+    "Uncertainty-aware formulations multiply problem size, quickly becoming intractable."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Process optimization engineer",
+    "Real-time optimization specialist",
+    "Operations research analyst for refining",
+    "Optimization software developer"
+  ],
+  "computationalRequirements": "NLPs with hundreds of thousands of variables solve in minutes with sparse interior-point solvers; global MINLP and stochastic problems can take hours to days.",
+  "learningResources": [
+    {
+      "title": "Nonlinear Programming: Concepts, Algorithms, and Applications to Chemical Processes",
+      "type": "book",
+      "authors": [
+        "Lorenz T. Biegler"
+      ]
+    },
+    {
+      "title": "Advanced Optimization for Process Systems Engineering",
+      "type": "book",
+      "authors": [
+        "Ignacio E. Grossmann"
+      ]
+    },
+    {
+      "title": "Pyomo documentation",
+      "type": "documentation",
+      "provider": "Pyomo"
+    }
+  ],
+  "references": [
+    {
+      "title": "Nonlinear Programming: Concepts, Algorithms, and Applications to Chemical Processes",
+      "authors": [
+        "Lorenz T. Biegler"
+      ],
+      "type": "book",
+      "year": 2010,
+      "publisher": "SIAM",
+      "doi": "10.1137/1.9780898719383"
+    },
+    {
+      "title": "Advanced Optimization for Process Systems Engineering",
+      "authors": [
+        "Ignacio E. Grossmann"
+      ],
+      "type": "book",
+      "year": 2021,
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "On the implementation of an interior-point filter line-search algorithm for large-scale nonlinear programming",
+      "authors": [
+        "Andreas Wächter",
+        "Lorenz T. Biegler"
+      ],
+      "year": 2006,
+      "type": "article",
+      "venue": "Mathematical Programming",
+      "peerReviewed": true,
+      "doi": "10.1007/s10107-004-0559-y"
+    }
+  ],
+  "equations": [
+    {
+      "name": "General mixed-integer nonlinear program",
+      "latex": "\\min_{x,\\,y}\\; f(x,y) \\quad \\text{s.t.}\\quad h(x,y)=0,\\;\\; g(x,y)\\le 0,\\;\\; x\\in\\mathbb{R}^n,\\; y\\in\\{0,1\\}^m",
+      "description": "Continuous process variables x and binary structural decisions y are chosen to minimize cost subject to model equations h and inequality constraints g.",
+      "variables": [
+        {
+          "symbol": "x",
+          "meaning": "continuous variables such as flows and temperatures"
+        },
+        {
+          "symbol": "y",
+          "meaning": "binary decisions such as unit existence"
+        },
+        {
+          "symbol": "f",
+          "meaning": "objective, e.g. annualized cost"
+        },
+        {
+          "symbol": "h",
+          "meaning": "process model equations"
+        },
+        {
+          "symbol": "g",
+          "meaning": "operating, safety and specification constraints"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-optimization",
+    "engine-numerical",
+    "engine-decision-intelligence"
+  ],
+  "keywords": [
+    "NLP",
+    "MINLP",
+    "superstructure",
+    "process design",
+    "real-time optimization",
+    "IPOPT",
+    "Pyomo"
+  ],
+  "primaryCategoryId": "category-23",
+  "categoryIds": [
+    "category-23"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

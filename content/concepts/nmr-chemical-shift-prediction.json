@@ -1,0 +1,78 @@
+{
+  "id": "concept-nmr-chemical-shift-prediction",
+  "slug": "nmr-chemical-shift-prediction",
+  "name": "NMR chemical shift prediction",
+  "aliases": [
+    "chemical shift calculation"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-organic-chemistry",
+    "discipline-computational-spectroscopy",
+    "discipline-computational-analytical-chemistry"
+  ],
+  "plainDefinition": "Calculating where each atom's signal will appear in a nuclear magnetic resonance (NMR) spectrum so that a predicted spectrum can be matched against a measured one to confirm a molecule's structure.",
+  "scientificDefinition": "NMR chemical shift prediction computes nuclear magnetic shielding tensors σ as second derivatives of the energy with respect to external magnetic field and nuclear magnetic moment — usually with gauge-including atomic orbitals (GIAO) at the DFT level — and converts isotropic shieldings to chemical shifts relative to a reference such as tetramethylsilane, often with linear scaling.",
+  "purpose": "It supports structure elucidation, stereochemical assignment of natural products and detection of misassigned structures in the literature.",
+  "howItWorks": "Conformers are generated and optimized, GIAO shieldings are computed for each, Boltzmann-averaged, and converted to shifts using δ = σ_ref − σ or empirically fitted slope/intercept scaling. Statistical comparison methods such as DP4 probabilities rank candidate diastereomers against experimental data. Machine-learning models trained on DFT or experimental shifts provide near-instant predictions.",
+  "whyItMatters": "Computed shifts have resolved many disputed natural-product structures and are now a standard part of total-synthesis and isolation papers.",
+  "example": "When two diastereomers of a marine natural product fit the experimental ¹³C spectrum similarly by eye, DP4 analysis of GIAO-DFT shifts can assign one with high probability.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-chemicals"
+  ],
+  "relatedConceptIds": [
+    "concept-conformational-analysis",
+    "concept-density-functional-theory",
+    "concept-basis-set"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Chemical shift from shielding",
+    "latex": "\\delta_i = \\sigma_{\\text{ref}} - \\sigma_i \\quad(\\text{or scaled: } \\delta_i = (\\sigma_i - b)/m)",
+    "description": "Chemical shifts are reported relative to a reference compound; linear scaling corrects systematic method errors.",
+    "variables": [
+      {
+        "symbol": "\\delta_i",
+        "meaning": "chemical shift of nucleus i (ppm)"
+      },
+      {
+        "symbol": "\\sigma_i",
+        "meaning": "computed isotropic shielding"
+      },
+      {
+        "symbol": "m,b",
+        "meaning": "empirical slope and intercept"
+      }
+    ]
+  },
+  "limitations": "Accuracy is limited by conformer sampling, solvent effects and vibrational averaging; heavy-atom and paramagnetic systems need relativistic or specialized treatments, and coupling constants are harder to predict.",
+  "references": [
+    {
+      "title": "Computational prediction of 1H and 13C chemical shifts: a useful tool for natural product, mechanistic, and synthetic organic chemistry",
+      "authors": [
+        "Michael W. Lodewyk",
+        "Matthew R. Siebert",
+        "Dean J. Tantillo"
+      ],
+      "year": 2012,
+      "type": "article",
+      "venue": "Chemical Reviews",
+      "doi": "10.1021/cr200106v",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "GIAO",
+    "DP4",
+    "shielding tensor",
+    "structure elucidation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

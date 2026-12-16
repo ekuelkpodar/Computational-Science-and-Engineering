@@ -1,0 +1,236 @@
+{
+  "id": "method-statistical-inference",
+  "number": 14,
+  "slug": "statistical-inference",
+  "name": "Statistical inference",
+  "icon": "ChartBar",
+  "definition": "Statistical inference draws conclusions about unknown parameters, hypotheses or future observations from data subject to random variation, using frequentist estimators, tests and confidence intervals or Bayesian posterior distributions to quantify uncertainty.",
+  "whatItDoes": "Statistical inference links data to models through a likelihood and asks what parameter values are supported, how precisely they are known and whether competing hypotheses are compatible with the data. Computational statistics implements this with maximum likelihood optimization, the EM algorithm for latent variables, resampling methods such as the bootstrap, regression and generalized linear models, and Bayesian computation (MCMC, variational inference). The outputs—estimates with standard errors, intervals, p-values, posterior distributions and model comparisons—are the currency of empirical science.",
+  "whenToUse": [
+    "Parameters of a model must be estimated from noisy measurements with honest uncertainty",
+    "Experimental or observational results must be tested against null hypotheses or compared between groups",
+    "Prior knowledge should be combined formally with new data (Bayesian updating)",
+    "Predictions require intervals rather than single numbers"
+  ],
+  "whenNotToUse": [
+    "The question is causal and data are observational; association-based inference alone can mislead (use causal inference)",
+    "Data are not representative of the population of interest and no sampling model is available",
+    "Massive flexible prediction is the only goal and interpretability of parameters is irrelevant; machine learning may be more suitable"
+  ],
+  "requiredData": [
+    "Sample data with known collection or sampling design",
+    "A probability model or likelihood",
+    "Prior distributions (Bayesian)",
+    "Covariates and grouping structure"
+  ],
+  "assumptions": [
+    "Observations are independent or their dependence structure is modeled",
+    "The probability model is adequately specified, or robust methods are used",
+    "Sample sizes are sufficient for asymptotic approximations, or exact/resampling methods are used"
+  ],
+  "mathematicalFoundationIds": [
+    "math-statistics",
+    "math-probability-theory",
+    "math-bayesian-statistics",
+    "math-measure-theory",
+    "math-linear-algebra",
+    "math-decision-theory"
+  ],
+  "costConsiderations": "Classical estimators for linear and generalized linear models are cheap (matrix factorizations). Costs rise with latent variables (EM iterations), resampling (thousands of bootstrap refits) and Bayesian computation, where MCMC may need hours for hierarchical models with many parameters; variational inference trades accuracy for speed. Multiple testing in high-dimensional data adds correction overhead but little compute.",
+  "outputs": [
+    "Point estimates and standard errors",
+    "Confidence or credible intervals",
+    "Hypothesis test statistics and p-values",
+    "Posterior and predictive distributions",
+    "Model comparison metrics (AIC, BIC, WAIC, Bayes factors)"
+  ],
+  "applications": [
+    "Clinical trial analysis of treatment efficacy",
+    "Quality control and process capability in manufacturing",
+    "Estimating physical constants and cosmological parameters from experimental data",
+    "A/B testing of product features",
+    "Actuarial estimation of claim frequency and severity",
+    "Genome-wide association studies with multiple-testing control"
+  ],
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-healthcare",
+    "industry-insurance",
+    "industry-industrial-manufacturing",
+    "industry-digital-commerce",
+    "industry-scientific-research",
+    "industry-public-health"
+  ],
+  "toolIds": [
+    "tool-statsmodels",
+    "tool-r",
+    "tool-scipy",
+    "tool-pymc",
+    "tool-stan",
+    "tool-numpyro",
+    "tool-arviz",
+    "tool-scikit-learn"
+  ],
+  "educationalExamples": [
+    "Estimate a coin's bias with a beta-binomial Bayesian update and compare with a frequentist confidence interval",
+    "Bootstrap the median income from a skewed sample and compare with a normal-theory interval",
+    "Fit a Poisson regression to accident counts and interpret the rate ratios"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-maximum-likelihood-estimation",
+      "name": "Maximum likelihood estimation",
+      "description": "Chooses parameters maximizing the probability of the observed data; asymptotically efficient, with standard errors from the inverse Fisher information.",
+      "useCase": "Parameter estimation in almost any parametric model"
+    },
+    {
+      "id": "algorithm-expectation-maximization",
+      "name": "Expectation–maximization algorithm",
+      "description": "Alternates computing expected complete-data log-likelihood given current parameters (E-step) and maximizing it (M-step); each iteration does not decrease the likelihood.",
+      "useCase": "Mixture models, missing data, hidden Markov models"
+    },
+    {
+      "id": "algorithm-bootstrap-resampling",
+      "name": "Bootstrap resampling",
+      "description": "Approximates the sampling distribution of a statistic by recomputing it on many resamples drawn with replacement from the data.",
+      "useCase": "Confidence intervals for complex statistics without analytic formulas",
+      "complexity": "B refits, typically 1,000–10,000"
+    },
+    {
+      "id": "algorithm-generalized-linear-models",
+      "name": "Generalized linear models",
+      "description": "Extend linear regression to exponential-family responses (binary, count, positive) through a link function, fit by iteratively reweighted least squares.",
+      "useCase": "Logistic regression for outcomes, Poisson regression for counts"
+    },
+    {
+      "id": "algorithm-hypothesis-testing",
+      "name": "Hypothesis testing and multiple-comparison control",
+      "description": "Computes test statistics and p-values under a null model; controls family-wise error (Bonferroni, Holm) or false discovery rate (Benjamini–Hochberg) when many tests are run.",
+      "useCase": "Comparing groups, screening genes or features"
+    },
+    {
+      "id": "algorithm-bayesian-hierarchical-modeling",
+      "name": "Bayesian hierarchical modeling",
+      "description": "Models parameters of groups as draws from a population distribution, partially pooling information; fit by MCMC or variational inference.",
+      "useCase": "Small-area estimation, multi-site trials, meta-analysis"
+    },
+    {
+      "id": "algorithm-variational-inference",
+      "name": "Variational inference",
+      "description": "Approximates the posterior by the member of a tractable family closest in KL divergence, turning integration into optimization.",
+      "useCase": "Large-scale Bayesian models where MCMC is too slow"
+    },
+    {
+      "id": "algorithm-mixed-effects-models",
+      "name": "Linear mixed-effects models",
+      "description": "Include fixed effects and random effects for grouped or repeated measurements, estimated by restricted maximum likelihood.",
+      "useCase": "Longitudinal clinical and ecological data"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-causal-inference",
+    "method-monte-carlo-simulation",
+    "method-machine-learning",
+    "method-uncertainty-quantification",
+    "method-time-series-modeling",
+    "method-inverse-problems"
+  ],
+  "equations": [
+    {
+      "name": "Bayes' theorem",
+      "latex": "p(\\theta \\mid y) = \\frac{p(y \\mid \\theta)\\, p(\\theta)}{p(y)}",
+      "description": "The posterior distribution of parameters combines the likelihood of the data with the prior and is normalized by the evidence.",
+      "variables": [
+        {
+          "symbol": "\\theta",
+          "meaning": "parameters"
+        },
+        {
+          "symbol": "y",
+          "meaning": "observed data"
+        },
+        {
+          "symbol": "p(y \\mid \\theta)",
+          "meaning": "likelihood"
+        },
+        {
+          "symbol": "p(\\theta)",
+          "meaning": "prior"
+        }
+      ]
+    },
+    {
+      "name": "Asymptotic distribution of the MLE",
+      "latex": "\\sqrt{n}\\,(\\hat{\\theta}_n - \\theta_0) \\xrightarrow{d} \\mathcal{N}\\big(0, I(\\theta_0)^{-1}\\big)",
+      "description": "Under regularity conditions the maximum likelihood estimator is approximately normal with covariance given by the inverse Fisher information.",
+      "variables": [
+        {
+          "symbol": "\\hat{\\theta}_n",
+          "meaning": "MLE from n observations"
+        },
+        {
+          "symbol": "I",
+          "meaning": "Fisher information per observation"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Statistical Inference",
+      "authors": [
+        "George Casella",
+        "Roger L. Berger"
+      ],
+      "year": 2002,
+      "type": "book",
+      "publisher": "Duxbury"
+    },
+    {
+      "title": "Bayesian Data Analysis",
+      "authors": [
+        "Andrew Gelman",
+        "John B. Carlin",
+        "Hal S. Stern",
+        "David B. Dunson",
+        "Aki Vehtari",
+        "Donald B. Rubin"
+      ],
+      "year": 2013,
+      "type": "book",
+      "publisher": "CRC Press"
+    },
+    {
+      "title": "Bootstrap methods: another look at the jackknife",
+      "authors": [
+        "Bradley Efron"
+      ],
+      "year": 1979,
+      "type": "article",
+      "venue": "The Annals of Statistics",
+      "peerReviewed": true,
+      "doi": "10.1214/aos/1176344552"
+    },
+    {
+      "title": "All of Statistics: A Concise Course in Statistical Inference",
+      "authors": [
+        "Larry Wasserman"
+      ],
+      "year": 2004,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "estimation",
+    "hypothesis testing",
+    "Bayesian inference",
+    "likelihood",
+    "bootstrap",
+    "regression"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

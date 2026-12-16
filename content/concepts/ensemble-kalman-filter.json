@@ -1,0 +1,89 @@
+{
+  "id": "concept-ensemble-kalman-filter",
+  "slug": "ensemble-kalman-filter",
+  "name": "Ensemble Kalman filter",
+  "aliases": [
+    "EnKF",
+    "LETKF"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-numerical-weather-prediction",
+    "discipline-computational-oceanography",
+    "discipline-computational-hydrology",
+    "discipline-computational-subsurface-science"
+  ],
+  "plainDefinition": "A way of blending model forecasts with new measurements by running many slightly different versions of the model and using their spread to judge how much to trust each source.",
+  "scientificDefinition": "The ensemble Kalman filter (EnKF) is a Monte Carlo approximation of the Kalman filter for large nonlinear systems: forecast-error covariances are estimated from an ensemble of model states, and each member is updated with a Kalman gain computed from those sample covariances; deterministic square-root variants (ETKF, LETKF) avoid perturbing observations.",
+  "purpose": "It provides flow-dependent data assimilation and uncertainty estimates for weather, ocean, hydrology, reservoir and chemical-transport models without adjoint code.",
+  "howItWorks": "An ensemble of typically 20–100 members is propagated by the nonlinear model. At analysis time, sample covariances between state variables and predicted observations form the gain; members are updated toward observations. Localization tapers spurious long-distance correlations, and inflation counters ensemble under-dispersion caused by sampling error and model error.",
+  "whyItMatters": "It is easy to implement around existing models, parallelizes naturally and represents flow-dependent uncertainty, which is why it is widely used operationally and in research.",
+  "example": "A regional weather service uses an LETKF with 40 members to assimilate radar reflectivity every 15 minutes for convective-scale forecasts.",
+  "industryIds": [
+    "industry-weather-forecasting",
+    "industry-oil-and-gas",
+    "industry-water-and-wastewater"
+  ],
+  "relatedConceptIds": [
+    "concept-kalman-filter",
+    "concept-four-dimensional-variational-assimilation",
+    "concept-ensemble-forecasting",
+    "concept-history-matching"
+  ],
+  "methodIds": [
+    "method-data-assimilation",
+    "method-monte-carlo-simulation",
+    "method-uncertainty-quantification"
+  ],
+  "mathematicalRepresentation": {
+    "name": "EnKF analysis update",
+    "latex": "\\mathbf{x}_i^a = \\mathbf{x}_i^f + \\mathbf{K}\\left( \\mathbf{y} + \\boldsymbol{\\epsilon}_i - H\\mathbf{x}_i^f \\right), \\qquad \\mathbf{K} = \\mathbf{P}^f H^{\\mathsf T}\\left( H\\mathbf{P}^f H^{\\mathsf T} + \\mathbf{R} \\right)^{-1}",
+    "description": "Each member is updated with a gain computed from the ensemble forecast covariance P^f.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{x}_i^f",
+        "meaning": "forecast of member i"
+      },
+      {
+        "symbol": "\\mathbf{P}^f",
+        "meaning": "ensemble sample covariance"
+      },
+      {
+        "symbol": "H",
+        "meaning": "observation operator"
+      },
+      {
+        "symbol": "\\mathbf{R}",
+        "meaning": "observation-error covariance"
+      },
+      {
+        "symbol": "\\boldsymbol{\\epsilon}_i",
+        "meaning": "observation perturbation"
+      }
+    ]
+  },
+  "limitations": "Small ensembles give noisy covariances requiring tuned localization and inflation, Gaussian assumptions limit performance for strongly nonlinear or bounded variables, and model error is hard to represent.",
+  "references": [
+    {
+      "title": "Sequential data assimilation with a nonlinear quasi-geostrophic model using Monte Carlo methods to forecast error statistics",
+      "authors": [
+        "Geir Evensen"
+      ],
+      "year": 1994,
+      "type": "article",
+      "venue": "Journal of Geophysical Research: Oceans",
+      "doi": "10.1029/94JC00572",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "data assimilation",
+    "Monte Carlo",
+    "localization",
+    "inflation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

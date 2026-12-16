@@ -1,0 +1,66 @@
+{
+  "id": "concept-k-space",
+  "slug": "k-space",
+  "name": "k-space",
+  "aliases": [
+    "Spatial-frequency domain (MRI)",
+    "Fourier space in MRI"
+  ],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-computational-biomedical-imaging"
+  ],
+  "plainDefinition": "The 'frequency map' that an MRI scanner actually records; the picture is recovered from it by a mathematical transform.",
+  "scientificDefinition": "In MRI, k-space is the spatial-frequency domain sampled during acquisition: with linear field gradients, the demodulated signal s(t) equals the Fourier transform of the transverse magnetization evaluated at k(t) = (γ/2π)∫G(t′)dt′, so the image is obtained by inverse Fourier transform of the sampled data.",
+  "purpose": "It explains how gradient waveforms encode spatial position and frames the design of sampling trajectories, acceleration strategies and reconstruction algorithms.",
+  "howItWorks": "Gradient pulses move the sampling point through k-space along lines (Cartesian), spirals or radial spokes. The center of k-space holds low spatial frequencies that set overall contrast; the periphery holds edges and fine detail. The field of view is set by sample spacing and resolution by the maximum k reached. Undersampling below the Nyquist rate causes aliasing, which parallel imaging and compressed sensing remove with extra information.",
+  "whyItMatters": "Scan time is proportional to how many k-space lines are acquired, so almost every MRI acceleration technique is a strategy for sampling k-space more cleverly.",
+  "example": "Collecting only every second phase-encoding line halves the scan time but folds the image onto itself; SENSE uses coil sensitivity maps to unfold it.",
+  "industryIds": [
+    "industry-medical-devices",
+    "industry-hospitals"
+  ],
+  "relatedConceptIds": [
+    "concept-compressed-sensing",
+    "concept-radon-transform",
+    "concept-point-spread-function"
+  ],
+  "methodIds": [
+    "method-signal-processing",
+    "method-inverse-problems"
+  ],
+  "mathematicalRepresentation": {
+    "name": "MRI signal equation",
+    "latex": "s(t) = \\int m(\\mathbf{r})\\, e^{-i 2\\pi \\mathbf{k}(t)\\cdot \\mathbf{r}}\\, d\\mathbf{r}, \\qquad \\mathbf{k}(t) = \\frac{\\gamma}{2\\pi}\\int_0^{t} \\mathbf{G}(t')\\,dt'",
+    "description": "The received signal is the Fourier transform of magnetization at the k-space location set by the time-integrated gradient.",
+    "variables": [
+      {
+        "symbol": "m(\\mathbf{r})",
+        "meaning": "transverse magnetization image"
+      },
+      {
+        "symbol": "\\mathbf{k}(t)",
+        "meaning": "k-space trajectory"
+      },
+      {
+        "symbol": "\\gamma",
+        "meaning": "gyromagnetic ratio"
+      },
+      {
+        "symbol": "\\mathbf{G}",
+        "meaning": "gradient field waveform"
+      }
+    ]
+  },
+  "limitations": "The pure Fourier model ignores off-resonance, relaxation during readout, gradient imperfections and motion, which cause blurring, distortion and ghosting unless modeled in the reconstruction.",
+  "difficulty": "intermediate",
+  "keywords": [
+    "MRI",
+    "Fourier encoding",
+    "sampling trajectory",
+    "aliasing"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

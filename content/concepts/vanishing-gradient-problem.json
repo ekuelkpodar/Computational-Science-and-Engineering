@@ -1,0 +1,82 @@
+{
+  "id": "concept-vanishing-gradient-problem",
+  "slug": "vanishing-gradient-problem",
+  "name": "Vanishing gradient problem",
+  "aliases": [
+    "Exploding gradient problem"
+  ],
+  "conceptType": "phenomenon",
+  "parentDisciplineIds": [
+    "discipline-deep-learning"
+  ],
+  "plainDefinition": "A training difficulty in deep or recurrent neural networks where the learning signal becomes tinier and tinier as it travels back through many layers, so early layers barely learn.",
+  "scientificDefinition": "The vanishing (and exploding) gradient problem arises because backpropagated gradients are products of many layer Jacobians; if their singular values are mostly below one the product decays exponentially with depth or sequence length, and if above one it grows exponentially, making optimization of early layers or long-range dependencies ineffective or unstable.",
+  "purpose": "Understanding it explains many architectural innovations: ReLU activations, careful initialization, residual connections, normalization layers and gated recurrent units.",
+  "howItWorks": "With sigmoid activations each layer multiplies the gradient by a derivative of at most 0.25 times the weights, so twenty layers can shrink it by many orders of magnitude. Remedies keep the Jacobian product near norm one: Xavier/He initialization, ReLU-like activations, identity skip connections, LSTM cell states, batch or layer normalization, and gradient clipping for the exploding case.",
+  "whyItMatters": "It was a major reason deep networks were hard to train before about 2010, and it still limits very deep or long-horizon models.",
+  "example": "A plain RNN trained to predict whether a parenthesis opened 100 tokens earlier is closed fails, because the gradient from the closing token to the opening token has shrunk to near zero; an LSTM learns the task.",
+  "industryIds": [
+    "industry-artificial-intelligence"
+  ],
+  "relatedConceptIds": [
+    "concept-backpropagation",
+    "concept-residual-connection",
+    "concept-long-short-term-memory",
+    "concept-activation-function"
+  ],
+  "methodIds": [
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Gradient through depth",
+    "latex": "\\frac{\\partial \\mathcal L}{\\partial \\mathbf h^{(1)}} = \\frac{\\partial \\mathcal L}{\\partial \\mathbf h^{(L)}}\\prod_{\\ell=2}^{L}\\frac{\\partial \\mathbf h^{(\\ell)}}{\\partial \\mathbf h^{(\\ell-1)}}",
+    "description": "The gradient at an early layer is a product of L−1 Jacobians, which can shrink or grow exponentially.",
+    "variables": [
+      {
+        "symbol": "\\mathbf h^{(\\ell)}",
+        "meaning": "activations at layer ℓ"
+      },
+      {
+        "symbol": "L",
+        "meaning": "network depth"
+      }
+    ]
+  },
+  "limitations": "Mitigations are partial: very deep or long-horizon models still need careful tuning, and gradient clipping only addresses the exploding case.",
+  "references": [
+    {
+      "title": "Learning long-term dependencies with gradient descent is difficult",
+      "authors": [
+        "Yoshua Bengio",
+        "Patrice Simard",
+        "Paolo Frasconi"
+      ],
+      "year": 1994,
+      "type": "article",
+      "venue": "IEEE Transactions on Neural Networks",
+      "doi": "10.1109/72.279181",
+      "peerReviewed": true
+    },
+    {
+      "title": "Deep Learning",
+      "authors": [
+        "Ian Goodfellow",
+        "Yoshua Bengio",
+        "Aaron Courville"
+      ],
+      "year": 2016,
+      "type": "book",
+      "publisher": "MIT Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "exploding gradients",
+    "deep networks",
+    "initialization",
+    "gradient clipping"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,84 @@
+{
+  "id": "concept-yield-curve-bootstrapping",
+  "slug": "yield-curve-bootstrapping",
+  "name": "Yield curve bootstrapping",
+  "aliases": [
+    "curve bootstrapping",
+    "zero curve construction"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-financial-engineering",
+    "discipline-computational-finance"
+  ],
+  "plainDefinition": "A step-by-step procedure that turns the prices of bonds, deposits and swaps into a curve of interest rates for every maturity, used to discount future cash flows.",
+  "scientificDefinition": "Bootstrapping sequentially solves for discount factors P(0, T_i) (or zero rates, or forward rates) at increasing maturities such that each calibration instrument — deposits, futures, FRAs, swaps or bonds — is repriced exactly given the already determined shorter maturities and an interpolation rule between nodes; modern multi-curve frameworks bootstrap separate discounting (e.g. OIS) and projection curves.",
+  "purpose": "It produces the discount and forward curves that every fixed-income, swap and derivative valuation depends on.",
+  "howItWorks": "Order instruments by maturity. For each, write its price as a function of discount factors; all but the newest are known, so solve a one-dimensional root-finding problem for the new node. Interpolation (log-linear discount factors, monotone-convex, splines on forward rates) fills in between. Global methods instead fit all instruments simultaneously, and smooth parametric fits (Nelson–Siegel–Svensson) are used for central-bank curve estimation.",
+  "whyItMatters": "Small curve errors propagate into every swap and bond price and into hedge ratios, so curve construction is a core piece of infrastructure in every bank and asset manager.",
+  "example": "Given a 1-year zero-coupon rate and the price of a 2-year annual-coupon bond, the 2-year discount factor is solved so that the bond's coupons and principal, discounted with the 1- and 2-year factors, equal its market price.",
+  "industryIds": [
+    "industry-banking",
+    "industry-investment-management",
+    "industry-insurance"
+  ],
+  "relatedConceptIds": [
+    "concept-risk-neutral-valuation",
+    "concept-credit-valuation-adjustment"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-inverse-problems"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Swap repricing condition",
+    "latex": "\\sum_{i=1}^{n}\\tau_i\\,K\\,P(0,T_i) = 1 - P(0,T_n)",
+    "description": "A par swap with fixed rate K (single-curve setting) prices to zero; solving for P(0, T_n) given earlier factors adds one node.",
+    "variables": [
+      {
+        "symbol": "P(0,T_i)",
+        "meaning": "discount factor to T_i"
+      },
+      {
+        "symbol": "\\tau_i",
+        "meaning": "accrual fraction"
+      },
+      {
+        "symbol": "K",
+        "meaning": "par swap rate"
+      }
+    ]
+  },
+  "limitations": "Results depend on interpolation choices, which can create unrealistic oscillating forward curves; illiquid or stale quotes propagate errors along the curve; and bootstrapped curves have no built-in dynamics for pricing optionality.",
+  "references": [
+    {
+      "title": "Interest Rate Models — Theory and Practice",
+      "authors": [
+        "Damiano Brigo",
+        "Fabio Mercurio"
+      ],
+      "type": "book",
+      "year": 2006,
+      "publisher": "Springer"
+    },
+    {
+      "title": "Options, Futures, and Other Derivatives",
+      "authors": [
+        "John C. Hull"
+      ],
+      "type": "book",
+      "year": 2018,
+      "publisher": "Pearson"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "term structure",
+    "discount factors",
+    "swap curve",
+    "interpolation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

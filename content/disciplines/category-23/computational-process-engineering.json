@@ -1,0 +1,282 @@
+{
+  "id": "discipline-computational-process-engineering",
+  "slug": "computational-process-engineering",
+  "name": "Computational process engineering",
+  "aliases": [
+    "Process simulation",
+    "Process modeling and simulation"
+  ],
+  "summary": "Computational process engineering builds steady-state and dynamic flowsheet models of whole production plants to design, operate, troubleshoot and scale continuous and batch manufacturing processes.",
+  "beginnerExplanation": "A process plant is a chain of connected equipment: pumps push liquid into a reactor, the product goes to a separator, and leftover material is sent back to the start. Changing one piece changes everything downstream. Computational process engineering draws this chain as a flowsheet on a computer and solves all the connected equations together, so engineers can see how a new catalyst, a bigger pump or a hotter heater ripples through the whole plant — like a spreadsheet for an entire factory in which every cell is a physical law.",
+  "technicalExplanation": "Process engineering models represent plants as directed graphs of unit operations connected by material, energy and information streams. Two solution paradigms dominate: sequential-modular simulation, which calculates units one at a time in a computed order and iterates on torn recycle streams using successive substitution, Wegstein or Broyden updates; and equation-oriented simulation, which assembles all balances, equilibrium relations and specifications into one large sparse nonlinear system solved simultaneously by Newton methods with automatic differentiation. Dynamic simulation extends the model to differential–algebraic equations (DAEs) whose index must be analyzed and reduced before integration with BDF or Radau methods. Batch and semi-batch processes add discrete events and recipe logic, leading to hybrid discrete–continuous simulation. Degrees-of-freedom analysis determines which variables must be specified, and design specifications are met by nested or simultaneous solving. Models are calibrated against plant historian data through data reconciliation and parameter estimation, and become the basis for optimization, advanced control and digital twins.",
+  "studies": "Connected networks of unit operations, their recycle structure, operating specifications and steady-state or transient plant-wide behavior.",
+  "uses": [
+    "Developing heat and material balances for new plant designs",
+    "Evaluating retrofit options such as added recycle or heat integration",
+    "Reconciling noisy plant measurements into consistent balances",
+    "Simulating start-up, shutdown and grade-change transients",
+    "Supporting operator training simulators and process digital twins"
+  ],
+  "problemsSolved": [
+    "Recycle loops that make hand calculation of plant-wide balances impossible",
+    "Inconsistent plant measurements that violate mass and energy conservation",
+    "Unexpected downstream bottlenecks after an upstream capacity increase",
+    "Off-specification product during transitions between operating modes"
+  ],
+  "buildIdeas": [
+    "A sequential-modular solver in Python with Wegstein-accelerated tear-stream convergence",
+    "A data-reconciliation tool that adjusts flow measurements by weighted least squares",
+    "A dynamic DAE model of a reactor–separator–recycle loop built in OpenModelica"
+  ],
+  "inputs": [
+    "Process flow diagram and stream connectivity",
+    "Unit-operation specifications and design targets",
+    "Thermophysical property package",
+    "Plant historian measurements for calibration"
+  ],
+  "outputs": [
+    "Complete stream tables and heat and material balances",
+    "Equipment duties and utility requirements",
+    "Dynamic trajectories during transients",
+    "Reconciled data and estimated unmeasured variables"
+  ],
+  "howItWorks": {
+    "inputs": "A flowsheet topology, specifications for each unit and a property package define the plant.",
+    "model": "Unit-operation models linked by stream equations form a large nonlinear algebraic or differential–algebraic system.",
+    "processing": "Sequential-modular iteration with tear streams or simultaneous equation-oriented Newton solving converges the plant-wide balances; DAE integrators handle dynamics.",
+    "outputs": "Stream tables, unit performance and transient responses feed design, troubleshooting and control decisions."
+  },
+  "conceptIds": [
+    "concept-sequential-modular-simulation",
+    "concept-equation-oriented-simulation",
+    "concept-tear-stream-convergence",
+    "concept-mass-and-energy-balance",
+    "concept-degrees-of-freedom-analysis",
+    "concept-model-predictive-control"
+  ],
+  "mathematicalFoundationIds": [
+    "math-numerical-analysis",
+    "math-linear-algebra",
+    "math-ordinary-differential-equations",
+    "math-graph-theory",
+    "math-thermodynamics"
+  ],
+  "algorithms": [
+    "Tarjan strongly-connected-component partitioning of flowsheets",
+    "Wegstein and Broyden recycle acceleration",
+    "Sparse Newton–Raphson with automatic differentiation",
+    "Pantelides algorithm for DAE index reduction",
+    "Weighted least-squares data reconciliation"
+  ],
+  "models": [
+    "Steady-state flowsheet models",
+    "Dynamic differential–algebraic plant models",
+    "Hybrid discrete–continuous batch recipe models",
+    "Reduced-order surrogate unit models"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations",
+    "method-network-modeling",
+    "method-digital-twins",
+    "method-discrete-event-simulation"
+  ],
+  "industries": [
+    {
+      "id": "industry-chemicals",
+      "explanation": "Plant designers need consistent heat and material balances for every stream before equipment can be specified and costed."
+    },
+    {
+      "id": "industry-oil-and-gas",
+      "explanation": "Refinery and gas-processing flowsheets with many recycles are simulated to plan throughput changes and crude switches."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Continuous-manufacturing lines are modeled dynamically to show regulators how disturbances propagate and are rejected."
+    },
+    {
+      "id": "industry-food-and-beverage",
+      "explanation": "Evaporator trains, dryers and pasteurizers are simulated to balance throughput against energy and product quality."
+    },
+    {
+      "id": "industry-water-and-wastewater",
+      "explanation": "Treatment plants are modeled as flowsheets of clarifiers, bioreactors and recycle streams to meet discharge limits."
+    }
+  ],
+  "applications": [
+    "Front-end engineering design heat and material balances",
+    "Operator training simulators for refineries",
+    "Continuous pharmaceutical manufacturing control strategy",
+    "Utility-system and steam-network modeling"
+  ],
+  "toolIds": [
+    "tool-aspen-plus",
+    "tool-dwsim",
+    "tool-openmodelica",
+    "tool-modelica",
+    "tool-casadi",
+    "tool-pyomo"
+  ],
+  "datasets": [
+    "Tennessee Eastman process benchmark",
+    "Plant historian time series (OSIsoft PI-type archives)",
+    "Published flowsheet case studies from design textbooks"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-chemical-engineering",
+      "explanation": "Chemical engineering supplies the unit-level thermodynamics and kinetics that process models connect into flowsheets."
+    },
+    {
+      "id": "discipline-computational-process-systems-engineering",
+      "explanation": "Process systems engineering builds design, control and scheduling decisions on top of flowsheet simulation."
+    },
+    {
+      "id": "discipline-computational-process-optimization",
+      "explanation": "Optimization searches over the decision variables of a process model to find economic optimum operating points."
+    },
+    {
+      "id": "discipline-digital-twin-engineering",
+      "explanation": "Calibrated dynamic process models are the physics core of plant digital twins."
+    },
+    {
+      "id": "discipline-computational-control-engineering",
+      "explanation": "Dynamic process models are used to design and tune regulatory and advanced control loops."
+    }
+  ],
+  "prerequisites": [
+    "Material and energy balances",
+    "Numerical methods for nonlinear equations",
+    "Unit operations of chemical engineering",
+    "Basic programming"
+  ],
+  "prerequisiteIds": [
+    "discipline-computational-chemical-engineering",
+    "math-numerical-analysis"
+  ],
+  "limitations": [
+    "Large equation-oriented models are sensitive to initialization and may converge to non-physical solutions.",
+    "Dynamic models need equipment holdups, valve characteristics and control logic that are often poorly documented.",
+    "Model fidelity degrades as plants age, foul or are modified, so continuous recalibration is required.",
+    "Batch and solids processes are less well supported by commercial simulators than continuous fluid processes."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Process engineer",
+    "Process simulation specialist",
+    "Operator-training-simulator engineer",
+    "Digital twin engineer"
+  ],
+  "computationalRequirements": "Steady-state flowsheets solve in seconds to minutes on a desktop; plant-wide dynamic simulators running faster than real time may need dedicated servers.",
+  "learningResources": [
+    {
+      "title": "Product and Process Design Principles: Synthesis, Analysis and Evaluation",
+      "type": "book",
+      "authors": [
+        "Warren D. Seider",
+        "Daniel R. Lewin",
+        "J. D. Seader",
+        "Soemantri Widagdo",
+        "Rafiqul Gani",
+        "Ka Ming Ng"
+      ]
+    },
+    {
+      "title": "Analysis, Synthesis and Design of Chemical Processes",
+      "type": "book",
+      "authors": [
+        "Richard Turton",
+        "Joseph A. Shaeiwitz",
+        "Debangsu Bhattacharyya",
+        "Wallace B. Whiting"
+      ]
+    },
+    {
+      "title": "OpenModelica user's guide",
+      "type": "documentation",
+      "provider": "Open Source Modelica Consortium"
+    }
+  ],
+  "references": [
+    {
+      "title": "Analysis, Synthesis and Design of Chemical Processes",
+      "authors": [
+        "Richard Turton",
+        "Richard C. Bailie",
+        "Wallace B. Whiting",
+        "Joseph A. Shaeiwitz"
+      ],
+      "type": "book",
+      "year": 2012,
+      "publisher": "Prentice Hall"
+    },
+    {
+      "title": "Systematic Methods of Chemical Process Design",
+      "authors": [
+        "Lorenz T. Biegler",
+        "Ignacio E. Grossmann",
+        "Arthur W. Westerberg"
+      ],
+      "type": "book",
+      "year": 1997,
+      "publisher": "Prentice Hall"
+    },
+    {
+      "title": "A plant-wide industrial process control problem",
+      "authors": [
+        "J. J. Downs",
+        "E. F. Vogel"
+      ],
+      "year": 1993,
+      "type": "article",
+      "venue": "Computers & Chemical Engineering",
+      "peerReviewed": true,
+      "doi": "10.1016/0098-1354(93)80018-I"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Wegstein acceleration for a tear stream",
+      "latex": "x_{k+1} = q\\,x_k + (1-q)\\,g(x_k), \\qquad q = \\frac{s}{s-1}, \\quad s = \\frac{g(x_k)-g(x_{k-1})}{x_k - x_{k-1}}",
+      "description": "Accelerates successive substitution on a recycle tear variable by extrapolating with an estimated slope of the flowsheet map g.",
+      "variables": [
+        {
+          "symbol": "x_k",
+          "meaning": "tear-stream variable at iteration k"
+        },
+        {
+          "symbol": "g(x)",
+          "meaning": "value returned after one pass through the flowsheet"
+        },
+        {
+          "symbol": "q",
+          "meaning": "acceleration factor, usually bounded for stability"
+        },
+        {
+          "symbol": "s",
+          "meaning": "secant slope estimate"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-simulation",
+    "engine-numerical",
+    "engine-dynamical-systems"
+  ],
+  "keywords": [
+    "flowsheet",
+    "process simulation",
+    "recycle",
+    "heat and material balance",
+    "dynamic simulation",
+    "data reconciliation"
+  ],
+  "primaryCategoryId": "category-23",
+  "categoryIds": [
+    "category-23"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

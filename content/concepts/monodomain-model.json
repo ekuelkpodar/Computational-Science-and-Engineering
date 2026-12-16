@@ -1,0 +1,83 @@
+{
+  "id": "concept-monodomain-model",
+  "slug": "monodomain-model",
+  "name": "Monodomain model",
+  "aliases": [],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-physiology"
+  ],
+  "plainDefinition": "A simplified equation for how electrical waves spread through heart muscle, treating the tissue as one conducting material coupled to models of each cell.",
+  "scientificDefinition": "The monodomain model is a reaction–diffusion PDE for transmembrane potential derived from the bidomain equations under the assumption of proportional (equal anisotropy ratio) intracellular and extracellular conductivity tensors; ionic currents from a cell model provide the reaction term.",
+  "purpose": "It simulates cardiac activation and arrhythmias at a fraction of the cost of the bidomain model when extracellular fields are not needed.",
+  "howItWorks": "Tissue is meshed with fiber orientations; at each node a cardiac cell model computes ionic currents. Operator splitting alternates solving cell ODEs and the diffusion PDE with finite elements. Outputs include activation times, conduction velocity and re-entrant wave dynamics; ECGs can be approximated with lead-field methods.",
+  "whyItMatters": "It is the workhorse of large-scale cardiac simulations used to study arrhythmias and drug effects.",
+  "example": "A monodomain simulation of a 2D tissue sheet with an S1–S2 stimulation protocol produces a spiral wave whose rotation period matches experimental reentry.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-medical-devices"
+  ],
+  "relatedConceptIds": [
+    "concept-bidomain-model",
+    "concept-hodgkin-huxley-model",
+    "concept-reaction-diffusion-equation"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Monodomain equation",
+    "latex": "\\chi\\left(C_m\\frac{\\partial V}{\\partial t} + I_{\\mathrm{ion}}\\right) = \\nabla\\cdot\\left(\\frac{\\lambda}{1+\\lambda}\\boldsymbol{\\sigma}_i\\nabla V\\right)",
+    "description": "Reduction of the bidomain model when extracellular conductivity equals λ times intracellular conductivity.",
+    "variables": [
+      {
+        "symbol": "V",
+        "meaning": "transmembrane potential"
+      },
+      {
+        "symbol": "\\chi",
+        "meaning": "surface-to-volume ratio"
+      },
+      {
+        "symbol": "C_m",
+        "meaning": "membrane capacitance"
+      },
+      {
+        "symbol": "I_{\\mathrm{ion}}",
+        "meaning": "ionic current"
+      },
+      {
+        "symbol": "\\boldsymbol{\\sigma}_i",
+        "meaning": "intracellular conductivity tensor"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "conductivity ratio"
+      }
+    ]
+  },
+  "limitations": "It cannot represent applied extracellular shocks or bath loading accurately, for which the bidomain model is required.",
+  "references": [
+    {
+      "title": "Mathematical Physiology",
+      "authors": [
+        "James Keener",
+        "James Sneyd"
+      ],
+      "type": "book",
+      "year": 2009,
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "cardiac electrophysiology",
+    "reaction-diffusion",
+    "arrhythmia",
+    "excitable media"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

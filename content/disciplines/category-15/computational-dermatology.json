@@ -1,0 +1,227 @@
+{
+  "id": "discipline-computational-dermatology",
+  "slug": "computational-dermatology",
+  "name": "Computational dermatology",
+  "aliases": [
+    "Dermatology AI",
+    "Skin image analysis"
+  ],
+  "primaryCategoryId": "category-15",
+  "categoryIds": [
+    "category-15"
+  ],
+  "summary": "Computational dermatology analyzes clinical and dermoscopic photographs of skin with image processing and machine learning to classify lesions, measure disease extent and study fairness across skin tones.",
+  "beginnerExplanation": "Skin conditions are visible, so they are photographed constantly — by dermatologists with special magnifying cameras called dermoscopes, and by patients with their phones. Computational dermatology teaches computers to recognize patterns in these photos, such as features that distinguish a harmless mole from a suspicious one, or how much of the body is affected by psoriasis. A big challenge is that many training photos come from people with lighter skin, so algorithms can work less well for darker skin. Researchers therefore study not only accuracy but also who the algorithm works for.",
+  "technicalExplanation": "Data include dermoscopic images, close-up and wide-field clinical photographs, total-body photography and histopathology. Classical pipelines segment the lesion (thresholding, active contours), remove hair artifacts and compute handcrafted features inspired by dermoscopic criteria such as asymmetry, border irregularity, color variegation and structures. Deep convolutional networks and vision transformers fine-tuned from large natural-image or medical foundation models now dominate multi-class lesion classification, with test-time augmentation and ensembling. Severity scoring of inflammatory disease (e.g. psoriasis area estimation) uses segmentation, while longitudinal total-body imaging requires lesion matching across visits. Important methodological issues include spurious correlations (rulers, ink markings, dermoscope vignetting), label noise when ground truth is clinical consensus rather than histopathology, class imbalance, and limited representation of darker Fitzpatrick skin types in public datasets, which motivates subgroup reporting and dataset auditing. Reader studies compare algorithms with clinicians, but prospective evidence in intended-use settings, including consumer apps, remains limited and regulatory status varies widely.",
+  "studies": "The visual appearance of skin, hair and nail conditions in clinical and dermoscopic images, and how computational features relate to diagnosis, severity and change over time across diverse populations.",
+  "uses": [
+    "Decision support for classifying pigmented skin lesions in dermoscopy",
+    "Measuring affected body surface area in psoriasis and eczema research",
+    "Tracking new or changing lesions in total-body photography",
+    "Teledermatology triage of photographs",
+    "Auditing algorithm performance across skin tones"
+  ],
+  "problemsSolved": [
+    "Limited access to dermatologists in many regions",
+    "Variability in visual assessment of lesions and disease severity",
+    "Difficulty detecting subtle changes in many lesions over time",
+    "Under-representation of darker skin in training data and textbooks"
+  ],
+  "buildIdeas": [
+    "A lesion classifier on the public ISIC archive with subgroup analysis by available metadata",
+    "A hair-removal and lesion-segmentation preprocessing pipeline for dermoscopy images",
+    "A dataset audit that estimates skin-tone distribution in a public image collection"
+  ],
+  "inputs": [
+    "Dermoscopic images",
+    "Clinical and smartphone photographs",
+    "Patient metadata (age, body site)",
+    "Histopathology-confirmed diagnoses"
+  ],
+  "outputs": [
+    "Lesion class probabilities",
+    "Lesion and disease-area segmentations",
+    "Change-detection alerts across visits",
+    "Subgroup performance reports"
+  ],
+  "howItWorks": {
+    "inputs": "Images and metadata are collected with diagnoses confirmed by histopathology or expert consensus.",
+    "model": "Convolutional or transformer networks and segmentation models map images to diagnostic classes and affected areas.",
+    "processing": "Images are preprocessed, models trained with augmentation and validated on external data, with performance stratified by skin type and image source.",
+    "outputs": "Predictions and maps are presented as decision support with appropriate caveats about intended use."
+  },
+  "conceptIds": [
+    "concept-dermoscopy",
+    "concept-skin-lesion-classification",
+    "concept-algorithmic-bias",
+    "concept-dataset-shift",
+    "concept-sensitivity-and-specificity",
+    "concept-u-net"
+  ],
+  "mathematicalFoundationIds": [
+    "math-linear-algebra",
+    "math-statistics",
+    "math-optimization-theory",
+    "math-probability-theory"
+  ],
+  "algorithms": [
+    "Transfer learning from pretrained CNNs and vision transformers",
+    "Active-contour and threshold lesion segmentation",
+    "Morphological hair-artifact removal",
+    "Test-time augmentation and ensembling",
+    "Lesion matching across total-body images"
+  ],
+  "models": [
+    "Multi-class CNN lesion classifiers",
+    "Segmentation networks for disease extent",
+    "Metadata-fused image classifiers"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-signal-processing",
+    "method-verification-and-validation"
+  ],
+  "industries": [
+    {
+      "id": "industry-healthcare",
+      "explanation": "Teledermatology services use image triage to manage referral volumes from primary care."
+    },
+    {
+      "id": "industry-medical-devices",
+      "explanation": "Dermoscope and imaging-system makers integrate analysis software that may require regulatory clearance."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Dermatology trials use image-based severity scoring to measure treatment response consistently."
+    },
+    {
+      "id": "industry-artificial-intelligence",
+      "explanation": "Consumer skin-analysis apps make fairness and validation research directly relevant to public use."
+    }
+  ],
+  "applications": [
+    "Melanoma-risk decision support in dermoscopy research",
+    "Automated psoriasis severity estimation",
+    "Total-body photography change detection",
+    "Teledermatology triage"
+  ],
+  "toolIds": [
+    "tool-pytorch",
+    "tool-scikit-image",
+    "tool-opencv",
+    "tool-scikit-learn",
+    "tool-monai"
+  ],
+  "datasets": [
+    "ISIC Archive (International Skin Imaging Collaboration)",
+    "HAM10000 dermoscopic image dataset",
+    "Fitzpatrick 17k clinical image dataset",
+    "Diverse Dermatology Images (DDI) dataset"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-pathology",
+      "explanation": "Histopathology provides the reference diagnosis for skin lesions and shares image-analysis methods."
+    },
+    {
+      "id": "discipline-computational-radiology",
+      "explanation": "Both fields share classification, segmentation and validation methodology for medical images."
+    },
+    {
+      "id": "discipline-computational-diagnostics",
+      "explanation": "Lesion classifiers are evaluated with diagnostic accuracy statistics at clinically chosen thresholds."
+    },
+    {
+      "id": "discipline-computational-ethics",
+      "explanation": "Fairness across skin tones raises ethical questions about data collection and deployment."
+    },
+    {
+      "id": "discipline-deep-learning",
+      "explanation": "Modern lesion classification relies on deep convolutional and transformer architectures."
+    }
+  ],
+  "prerequisites": [
+    "Image processing and deep learning",
+    "Basic dermatology terminology",
+    "Diagnostic accuracy statistics",
+    "Python programming"
+  ],
+  "prerequisiteIds": [
+    "discipline-deep-learning",
+    "math-statistics"
+  ],
+  "limitations": [
+    "Public datasets under-represent darker skin tones, rare conditions and non-dermoscopic smartphone images.",
+    "Models can exploit artifacts such as rulers or ink markings instead of lesion features.",
+    "Ground truth from clinical consensus rather than biopsy introduces label noise.",
+    "Retrospective accuracy in curated images may not hold for consumer photographs taken in uncontrolled conditions."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Dermatology imaging data scientist",
+    "Medical AI fairness researcher",
+    "Teledermatology product engineer"
+  ],
+  "computationalRequirements": "Fine-tuning classifiers needs a single GPU; inference runs on phones or standard computers.",
+  "learningResources": [
+    {
+      "title": "ISIC Challenge datasets and documentation",
+      "type": "website",
+      "provider": "International Skin Imaging Collaboration"
+    },
+    {
+      "title": "Deep Learning for Medical Image Analysis",
+      "type": "book",
+      "authors": [
+        "S. Kevin Zhou",
+        "Hayit Greenspan",
+        "Dinggang Shen"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Dermatologist-level classification of skin cancer with deep neural networks",
+      "authors": [
+        "Andre Esteva",
+        "Brett Kuprel",
+        "Roberto A. Novoa",
+        "Sebastian Thrun"
+      ],
+      "year": 2017,
+      "type": "article",
+      "venue": "Nature",
+      "doi": "10.1038/nature21056",
+      "peerReviewed": true
+    },
+    {
+      "title": "The HAM10000 dataset, a large collection of multi-source dermatoscopic images of common pigmented skin lesions",
+      "authors": [
+        "Philipp Tschandl",
+        "Cliff Rosendahl",
+        "Harald Kittler"
+      ],
+      "year": 2018,
+      "type": "article",
+      "venue": "Scientific Data",
+      "doi": "10.1038/sdata.2018.161",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [],
+  "engineIds": [
+    "engine-machine-learning",
+    "engine-model-validation",
+    "engine-pattern-discovery"
+  ],
+  "keywords": [
+    "dermoscopy",
+    "skin lesions",
+    "melanoma",
+    "fairness",
+    "teledermatology"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

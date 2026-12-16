@@ -1,0 +1,284 @@
+{
+  "id": "discipline-computational-cellular-biology",
+  "slug": "computational-cellular-biology",
+  "name": "Computational cellular biology",
+  "aliases": [
+    "Computational cell biology",
+    "Quantitative cell biology"
+  ],
+  "primaryCategoryId": "category-11",
+  "categoryIds": [
+    "category-11"
+  ],
+  "summary": "Computational cellular biology simulates how individual cells sense signals, move, divide, change shape and make decisions, integrating molecular kinetics with cell mechanics and space.",
+  "beginnerExplanation": "A cell is like a tiny busy city: proteins carry messages, the internal skeleton pushes and pulls, and the cell decides whether to grow, move or divide. Computational cellular biology builds virtual cells to understand these processes. Some models track a few key molecules reacting inside one cell; others simulate thousands of cells crawling and squeezing past each other. Because cells contain only a few copies of some molecules, these models often include randomness, which helps explain why genetically identical cells behave differently.",
+  "technicalExplanation": "Models operate at the scale of the single cell and its immediate neighbors. Intracellular signaling and the cell cycle are described by ordinary differential equations with mass-action and Michaelis–Menten kinetics, or, when copy numbers are low, by the chemical master equation simulated with the Gillespie stochastic simulation algorithm and its tau-leaping approximations. Spatial organization—membrane polarization, calcium waves, Min oscillations—requires reaction–diffusion PDEs on realistic cell geometries, solved with finite-element or particle-based methods (Virtual Cell, Smoldyn, MCell). Cell shape and motility are captured by mechanical models of the actin cytoskeleton, phase-field and level-set membrane models, and the cellular Potts model, in which cells are domains on a lattice evolving by Metropolis updates of an energy including adhesion, area and perimeter constraints. Center-based and vertex models handle collective migration and tissue packing. Models are parameterized with live-cell imaging, FRET biosensors and single-cell omics; parameter non-identifiability, stiffness spanning milliseconds to hours, and the difficulty of measuring rate constants in vivo are persistent challenges.",
+  "studies": "Intracellular signaling, the cell cycle, cell polarity, motility, division, cytoskeletal mechanics, cell-to-cell variability and the spatial organization of molecules within cells.",
+  "uses": [
+    "Explaining how cells convert graded signals into all-or-none fate decisions",
+    "Simulating chemotaxis and cell migration in development, wound healing and metastasis",
+    "Quantifying cell-to-cell variability and its consequences for drug response",
+    "Testing hypotheses about cell-cycle checkpoints and division timing",
+    "Interpreting live-cell microscopy movies with mechanistic models"
+  ],
+  "problemsSolved": [
+    "Distinguishing deterministic signaling defects from random noise as the cause of heterogeneous responses",
+    "Inferring hidden kinetic parameters from fluorescence time courses",
+    "Explaining how cells establish front–rear polarity from uniform starting conditions",
+    "Predicting why a fraction of cancer cells survives drug treatment through non-genetic variability"
+  ],
+  "buildIdeas": [
+    "A Gillespie simulation of a birth–death gene expression model compared with its analytic Poisson distribution",
+    "A cellular Potts model of cell sorting by differential adhesion in a few hundred lines of Python",
+    "An ODE model of the Xenopus cell-cycle oscillator reproducing period changes with cyclin synthesis rate",
+    "A 1D reaction–diffusion model of wave-pinning cell polarization"
+  ],
+  "inputs": [
+    "Live-cell fluorescence microscopy time courses",
+    "Single-cell RNA-seq or protein counts",
+    "Kinetic rate constants and diffusion coefficients",
+    "Cell geometry from segmented images",
+    "Mechanical properties such as cortical tension and adhesion strength"
+  ],
+  "outputs": [
+    "Simulated molecular trajectories and distributions",
+    "Predicted cell shapes, trajectories and division events",
+    "Estimated kinetic parameters with uncertainty",
+    "Phase diagrams of cell behaviors versus parameters"
+  ],
+  "howItWorks": {
+    "inputs": "Microscopy, biosensor and single-cell data characterize molecular abundances, cell shapes and movements.",
+    "model": "Deterministic ODEs, stochastic chemical kinetics, reaction–diffusion PDEs or lattice and vertex mechanical models represent the cell.",
+    "processing": "Simulations are run with stiff ODE solvers, Gillespie-type algorithms or Monte Carlo lattice updates, and parameters are fitted to data.",
+    "outputs": "Outputs are compared with imaging statistics to accept, reject or refine mechanistic hypotheses."
+  },
+  "conceptIds": [
+    "concept-gillespie-algorithm",
+    "concept-cellular-potts-model",
+    "concept-intrinsic-gene-expression-noise",
+    "concept-michaelis-menten-kinetics",
+    "concept-reaction-diffusion-equation",
+    "concept-bistability"
+  ],
+  "mathematicalFoundationIds": [
+    "math-ordinary-differential-equations",
+    "math-partial-differential-equations",
+    "math-stochastic-processes",
+    "math-statistical-mechanics",
+    "math-numerical-analysis"
+  ],
+  "algorithms": [
+    "Gillespie direct method",
+    "Tau-leaping",
+    "Metropolis lattice updates for the cellular Potts model",
+    "Finite-element reaction–diffusion on cell meshes",
+    "Approximate Bayesian computation for parameter inference"
+  ],
+  "models": [
+    "Cellular Potts (Glazier–Graner–Hogeweg) model",
+    "Chemical master equation",
+    "Wave-pinning polarity model",
+    "Cell-cycle oscillator ODE models",
+    "Vertex and center-based cell models"
+  ],
+  "methodIds": [
+    "method-stochastic-modeling",
+    "method-differential-equations",
+    "method-agent-based-modeling",
+    "method-multiscale-modeling",
+    "method-inverse-problems"
+  ],
+  "industries": [
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Drug developers model signaling and cell-cycle networks to anticipate which cells escape treatment and to choose combinations that block escape routes."
+    },
+    {
+      "id": "industry-biotechnology",
+      "explanation": "Cell-therapy and bioprocess companies model cell growth, division and heterogeneity to improve manufacturing consistency."
+    },
+    {
+      "id": "industry-scientific-research",
+      "explanation": "Imaging core facilities and cell biology labs use virtual-cell models to interpret quantitative microscopy experiments."
+    },
+    {
+      "id": "industry-medical-devices",
+      "explanation": "Designers of microfluidic and organ-on-chip devices simulate cell migration and mechanics to set channel geometries and flow conditions."
+    }
+  ],
+  "applications": [
+    "Modeling chemotherapy-tolerant persister cells",
+    "Simulating immune-cell migration toward chemokine gradients",
+    "Virtual cell models of calcium signaling",
+    "Predicting cell sorting and tissue patterning in organoids"
+  ],
+  "toolIds": [
+    "tool-copasi",
+    "tool-tellurium",
+    "tool-scipy",
+    "tool-julia",
+    "tool-scikit-image",
+    "tool-comsol-multiphysics"
+  ],
+  "datasets": [
+    "Allen Cell Explorer 3D cell images",
+    "BioModels database of curated kinetic models",
+    "Image Data Resource (IDR) microscopy datasets"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-systems-biology",
+      "explanation": "Systems biology provides the network-level kinetic models that cellular models place inside realistic cell geometry and mechanics."
+    },
+    {
+      "id": "discipline-computational-molecular-biology",
+      "explanation": "Molecular models supply the gene expression and binding mechanisms that generate cell-level noise and signaling inputs."
+    },
+    {
+      "id": "discipline-computational-morphogenesis",
+      "explanation": "Morphogenesis scales cellular mechanics and signaling up to tissue shape changes."
+    },
+    {
+      "id": "discipline-computational-biophysics",
+      "explanation": "Biophysics supplies force generation, membrane mechanics and diffusion physics used in cell models."
+    },
+    {
+      "id": "discipline-computational-single-cell-biology",
+      "explanation": "Single-cell omics provides the distributions of molecular states that stochastic cell models must reproduce."
+    },
+    {
+      "id": "discipline-computational-mechanobiology",
+      "explanation": "Mechanobiology studies how cells sense and respond to mechanical forces, a core coupling in motility models."
+    }
+  ],
+  "prerequisites": [
+    "Cell biology",
+    "Ordinary differential equations",
+    "Probability and stochastic processes",
+    "Scientific programming"
+  ],
+  "prerequisiteIds": [
+    "math-ordinary-differential-equations",
+    "math-stochastic-processes",
+    "discipline-computational-systems-biology"
+  ],
+  "limitations": [
+    "Most rate constants cannot be measured inside living cells, so models are often fitted with many poorly identified parameters.",
+    "Coupling biochemistry to mechanics and 3D geometry makes simulations expensive and difficult to validate quantitatively.",
+    "Fluorescent tagging and imaging perturb the cells being measured, biasing the data used for calibration.",
+    "Models built for one cell line frequently fail to transfer to other cell types or in vivo environments."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Quantitative cell biologist",
+    "Computational biologist in drug discovery",
+    "Image analysis and modeling scientist",
+    "Cell-therapy process modeler"
+  ],
+  "computationalRequirements": "Small ODE and stochastic models run in seconds on a laptop; 3D reaction–diffusion and multicellular mechanical simulations need workstations or clusters and can take hours to days.",
+  "learningResources": [
+    {
+      "title": "Physical Biology of the Cell",
+      "type": "book",
+      "authors": [
+        "Rob Phillips",
+        "Jane Kondev",
+        "Julie Theriot",
+        "Hernan G. Garcia"
+      ]
+    },
+    {
+      "title": "Cell Biology by the Numbers",
+      "type": "book",
+      "authors": [
+        "Ron Milo",
+        "Rob Phillips"
+      ]
+    },
+    {
+      "title": "CompuCell3D documentation and tutorials",
+      "type": "documentation",
+      "provider": "CompuCell3D project"
+    }
+  ],
+  "references": [
+    {
+      "title": "Exact stochastic simulation of coupled chemical reactions",
+      "authors": [
+        "Daniel T. Gillespie"
+      ],
+      "year": 1977,
+      "type": "article",
+      "venue": "The Journal of Physical Chemistry",
+      "peerReviewed": true,
+      "doi": "10.1021/j100540a008"
+    },
+    {
+      "title": "Simulation of biological cell sorting using a two-dimensional extended Potts model",
+      "authors": [
+        "François Graner",
+        "James A. Glazier"
+      ],
+      "year": 1992,
+      "type": "article",
+      "venue": "Physical Review Letters",
+      "peerReviewed": true,
+      "doi": "10.1103/PhysRevLett.69.2013"
+    },
+    {
+      "title": "Stochastic gene expression in a single cell",
+      "authors": [
+        "Michael B. Elowitz",
+        "Arnold J. Levine",
+        "Eric D. Siggia",
+        "Peter S. Swain"
+      ],
+      "year": 2002,
+      "type": "article",
+      "venue": "Science",
+      "peerReviewed": true,
+      "doi": "10.1126/science.1070919"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Chemical master equation",
+      "latex": "\\frac{\\partial P(\\mathbf{x},t)}{\\partial t} = \\sum_{j=1}^{M}\\left[a_j(\\mathbf{x}-\\boldsymbol{\\nu}_j)\\,P(\\mathbf{x}-\\boldsymbol{\\nu}_j,t) - a_j(\\mathbf{x})\\,P(\\mathbf{x},t)\\right]",
+      "description": "Time evolution of the probability of each molecular state in a well-mixed cell compartment; the Gillespie algorithm draws exact sample paths from it.",
+      "variables": [
+        {
+          "symbol": "P(\\mathbf{x},t)",
+          "meaning": "probability of molecule-count vector x at time t"
+        },
+        {
+          "symbol": "a_j",
+          "meaning": "propensity of reaction j"
+        },
+        {
+          "symbol": "\\boldsymbol{\\nu}_j",
+          "meaning": "state-change vector of reaction j"
+        },
+        {
+          "symbol": "M",
+          "meaning": "number of reaction channels"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-simulation",
+    "engine-dynamical-systems",
+    "engine-scientific-inference"
+  ],
+  "keywords": [
+    "cell signaling",
+    "stochastic simulation",
+    "cell motility",
+    "cell cycle",
+    "cellular Potts model",
+    "virtual cell"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

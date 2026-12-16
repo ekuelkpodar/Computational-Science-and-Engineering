@@ -1,0 +1,64 @@
+{
+  "id": "concept-profile-likelihood",
+  "slug": "profile-likelihood",
+  "name": "Profile likelihood",
+  "aliases": [
+    "Profile likelihood interval"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-inference"
+  ],
+  "plainDefinition": "A way to find the plausible range of one parameter by fixing it at a series of values and letting all the other parameters adjust to fit the data as well as possible.",
+  "scientificDefinition": "The profile likelihood for an interest parameter ψ with nuisance parameters λ is L_p(ψ) = max_λ L(ψ, λ); by Wilks' theorem, {ψ : 2[ℓ_p(ψ̂) − ℓ_p(ψ)] ≤ χ²₁,₁₋α} is an approximate (1 − α) confidence interval, and flat profiles reveal non-identifiability.",
+  "purpose": "It gives confidence intervals that respect nonlinearity and asymmetry, and it diagnoses structural and practical identifiability in mechanistic models.",
+  "howItWorks": "Fix ψ on a grid (or follow it by continuation), re-optimize all other parameters at each value, and plot the resulting maximal log-likelihood. The interval is where the profile drops less than half the chi-square quantile (1.92 for 95%) below its maximum. Profiles that never drop below the threshold indicate unidentifiable parameters.",
+  "whyItMatters": "In systems biology and pharmacometrics it is a standard tool for checking which parameters the data actually determine before trusting predictions.",
+  "example": "Profiling the transmission rate of an SIR model fitted to early epidemic data may show a sharp minimum for the growth rate but a flat profile for the separate infection and recovery rates, signaling that only their combination is identifiable.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-public-health",
+    "industry-biotechnology"
+  ],
+  "relatedConceptIds": [
+    "concept-likelihood-function",
+    "concept-maximum-likelihood-estimation",
+    "concept-fisher-information",
+    "concept-numerical-continuation"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Profile-likelihood confidence interval",
+    "latex": "\\mathrm{CI}_{1-\\alpha} = \\left\\{ \\psi : 2\\left[\\ell_p(\\hat\\psi) - \\ell_p(\\psi)\\right] \\le \\chi^2_{1,\\,1-\\alpha} \\right\\}, \\quad \\ell_p(\\psi) = \\max_{\\lambda} \\ell(\\psi, \\lambda)",
+    "description": "Values of the interest parameter whose profile log-likelihood is within a chi-square threshold of the maximum.",
+    "variables": [
+      {
+        "symbol": "\\psi",
+        "meaning": "parameter of interest"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "nuisance parameters"
+      },
+      {
+        "symbol": "\\chi^2_{1,1-\\alpha}",
+        "meaning": "chi-square quantile with 1 degree of freedom"
+      }
+    ]
+  },
+  "limitations": "Each profile point requires a full optimization, which is costly for expensive models; Wilks' approximation may be inaccurate in small samples or near boundaries, and optimization failures produce jagged profiles.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "identifiability",
+    "confidence interval",
+    "nuisance parameters",
+    "Wilks' theorem"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

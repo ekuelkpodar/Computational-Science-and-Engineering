@@ -1,0 +1,273 @@
+{
+  "id": "discipline-computational-systems-optimization",
+  "slug": "computational-systems-optimization",
+  "name": "Computational systems optimization",
+  "aliases": [
+    "Multidisciplinary design optimization",
+    "MDO"
+  ],
+  "primaryCategoryId": "category-29",
+  "categoryIds": [
+    "category-29"
+  ],
+  "summary": "Computational systems optimization finds the best design of a whole multidisciplinary system by coupling discipline models and optimizers, handling conflicting objectives, constraints and uncertainty.",
+  "beginnerExplanation": "Designing an airplane wing is a tug-of-war: a longer wing flies more efficiently but weighs more and bends more. Aerodynamics, structures and cost experts each want something different. Systems optimization lets a computer play all their roles at once — it links the aerodynamic model, the structural model and the cost model, then keeps adjusting the design until it finds the best overall compromise, or a whole menu of best compromises, instead of optimizing each part separately and ending up with a mismatched whole.",
+  "technicalExplanation": "Where general optimization studies algorithms, systems optimization focuses on coupled, multidisciplinary problems. In multidisciplinary design optimization (MDO) the disciplines exchange coupling variables (e.g. aerodynamic loads and structural displacements) and architectures organize the solution: Multidisciplinary Feasible (MDF) solves the coupled analysis at every iterate, Individual Discipline Feasible (IDF) relaxes coupling with consistency constraints, and distributed architectures (collaborative optimization, BLISS, ATC) decompose the problem across teams. Gradient-based methods (SQP, interior point) exploit coupled adjoint or direct sensitivities computed via the coupled post-optimality and chain rule formulations of frameworks such as OpenMDAO; gradient-free methods (genetic algorithms, particle swarm, Bayesian optimization) handle discrete or noisy problems. Multi-objective formulations generate Pareto fronts with NSGA-II or weighted/epsilon-constraint scalarization. Robust and reliability-based design optimization incorporate uncertainty, minimizing mean and variance or constraining failure probability, often with surrogates and polynomial chaos. Challenges include nonconvexity, expensive and noisy simulations, scaling of sensitivities, and the organizational problem of mapping optimization architectures onto engineering teams.",
+  "studies": "How design variables shared among coupled disciplines can be chosen to optimize system-level objectives subject to constraints, conflicting goals and uncertainty.",
+  "uses": [
+    "Aero-structural optimization of wings and turbine blades",
+    "Sizing hybrid-electric powertrains for minimum life-cycle cost",
+    "Generating Pareto fronts between performance, cost and mass",
+    "Robust design that keeps performance acceptable under manufacturing variation"
+  ],
+  "problemsSolved": [
+    "Sub-optimal designs from optimizing disciplines in isolation",
+    "Expensive manual iteration between teams",
+    "Designs that are optimal nominally but fragile under uncertainty",
+    "Difficulty quantifying trade-offs between competing objectives"
+  ],
+  "buildIdeas": [
+    "An MDF optimization of a simple wing coupling a lifting-line aerodynamic model with a beam model in SciPy",
+    "A Pareto front of battery mass versus range for an electric aircraft using pymoo",
+    "Reliability-based design of a bracket using Monte Carlo constraint evaluation"
+  ],
+  "inputs": [
+    "Discipline analysis models and coupling variables",
+    "Design variables and bounds",
+    "Objectives and constraints",
+    "Uncertainty distributions for robust formulations"
+  ],
+  "outputs": [
+    "Optimal or Pareto-optimal designs",
+    "Sensitivities of objectives to design variables",
+    "Active constraints and Lagrange multipliers"
+  ],
+  "howItWorks": {
+    "inputs": "Discipline models, shared and local design variables, objectives, constraints and uncertainties are defined.",
+    "model": "A coupled multidisciplinary analysis organized under an MDO architecture such as MDF or IDF.",
+    "processing": "Optimizers iterate on designs using coupled gradients or population-based search, solving or relaxing coupling at each step.",
+    "outputs": "Optimized designs, trade-off fronts and sensitivity information for decision-makers."
+  },
+  "conceptIds": [
+    "concept-multidisciplinary-design-optimization",
+    "concept-pareto-front",
+    "concept-robust-design-optimization",
+    "concept-sequential-quadratic-programming",
+    "concept-surrogate-model",
+    "concept-design-of-experiments"
+  ],
+  "mathematicalFoundationIds": [
+    "math-optimization-theory",
+    "math-convex-analysis",
+    "math-multivariable-calculus",
+    "math-numerical-analysis",
+    "math-probability-theory"
+  ],
+  "algorithms": [
+    "Sequential quadratic programming",
+    "NSGA-II multi-objective evolutionary algorithm",
+    "Coupled adjoint sensitivity analysis",
+    "Bayesian optimization with Gaussian-process surrogates",
+    "Collaborative optimization and analytical target cascading"
+  ],
+  "models": [
+    "MDF and IDF MDO architectures",
+    "Surrogate-based optimization models",
+    "Reliability-based design optimization formulations"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-evolutionary-computation",
+    "method-uncertainty-quantification",
+    "method-multiphysics-modeling",
+    "method-model-reduction"
+  ],
+  "industries": [
+    {
+      "id": "industry-aerospace",
+      "explanation": "Aircraft performance depends on tightly coupled aerodynamics, structures and propulsion, which is why aero-structural MDO originated and is most used there."
+    },
+    {
+      "id": "industry-automotive",
+      "explanation": "Vehicle crashworthiness, NVH and mass targets conflict, and multi-objective optimization with surrogates balances them across many simulations."
+    },
+    {
+      "id": "industry-renewable-energy",
+      "explanation": "Wind-turbine rotor, tower and control parameters are co-optimized to minimize levelized cost of energy rather than any single component metric."
+    },
+    {
+      "id": "industry-space-exploration",
+      "explanation": "Launch-vehicle and spacecraft sizing couples trajectory, propulsion and structures under severe mass constraints."
+    }
+  ],
+  "applications": [
+    "Aero-structural wing optimization",
+    "Wind-turbine system design for minimum cost of energy",
+    "Electric-vehicle powertrain sizing",
+    "Satellite constellation and spacecraft co-design"
+  ],
+  "toolIds": [
+    "tool-scipy",
+    "tool-pymoo",
+    "tool-pyomo",
+    "tool-ipopt",
+    "tool-casadi",
+    "tool-openturns",
+    "tool-optuna"
+  ],
+  "datasets": [
+    "NASA and AIAA MDO benchmark problems (e.g. Sellar problem, CRM wing)",
+    "Engineering test-function suites (ZDT, DTLZ)"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-optimization",
+      "explanation": "Provides the general optimization algorithms that systems optimization applies to coupled multidisciplinary problems."
+    },
+    {
+      "id": "discipline-computational-systems-analysis",
+      "explanation": "Surrogates, DOE and sensitivity analysis from systems analysis are prerequisites for efficient system optimization."
+    },
+    {
+      "id": "discipline-computational-systems-architecture",
+      "explanation": "Architecture selection fixes the structure that systems optimization then sizes and tunes."
+    },
+    {
+      "id": "discipline-computational-structural-mechanics",
+      "explanation": "Structural analyses are frequent disciplines coupled into MDO problems."
+    },
+    {
+      "id": "discipline-computational-process-optimization",
+      "explanation": "Process optimization tackles similar coupled problems for chemical plants using equation-oriented solvers."
+    }
+  ],
+  "prerequisites": [
+    "Multivariable calculus and linear algebra",
+    "Nonlinear optimization",
+    "Numerical methods",
+    "Programming in Python or MATLAB"
+  ],
+  "prerequisiteIds": [
+    "math-optimization-theory",
+    "math-multivariable-calculus",
+    "discipline-computational-optimization"
+  ],
+  "limitations": [
+    "Coupled high-fidelity analyses are expensive, limiting the number of optimizer iterations.",
+    "Gradient-based solutions may be only local optima in nonconvex design spaces.",
+    "Optimizers exploit model errors, producing designs that look excellent but are unrealistic.",
+    "Accurate coupled derivatives require significant software effort; finite differences are noisy and costly."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "MDO engineer",
+    "Design optimization specialist",
+    "Aircraft conceptual designer",
+    "Simulation-driven design engineer"
+  ],
+  "computationalRequirements": "From seconds with analytic models to thousands of core-hours when each evaluation couples CFD and FEA; adjoint gradients make high-dimensional optimization tractable.",
+  "learningResources": [
+    {
+      "title": "Engineering Design Optimization",
+      "type": "book",
+      "authors": [
+        "Joaquim R. R. A. Martins",
+        "Andrew Ning"
+      ]
+    },
+    {
+      "title": "pymoo: Multi-objective Optimization in Python documentation",
+      "type": "documentation",
+      "provider": "pymoo"
+    },
+    {
+      "title": "Multidisciplinary Design Optimization Supported by Knowledge Based Engineering",
+      "type": "book",
+      "authors": [
+        "Jaroslaw Sobieszczanski-Sobieski",
+        "Alan Morris",
+        "Michel van Tooren"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Engineering Design Optimization",
+      "authors": [
+        "Joaquim R. R. A. Martins",
+        "Andrew Ning"
+      ],
+      "year": 2021,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "Multidisciplinary Design Optimization: A Survey of Architectures",
+      "authors": [
+        "Joaquim R. R. A. Martins",
+        "Andrew B. Lambe"
+      ],
+      "year": 2013,
+      "type": "review",
+      "venue": "AIAA Journal",
+      "doi": "10.2514/1.J051895",
+      "peerReviewed": true
+    },
+    {
+      "title": "A fast and elitist multiobjective genetic algorithm: NSGA-II",
+      "authors": [
+        "Kalyanmoy Deb",
+        "Amrit Pratap",
+        "Sameer Agarwal",
+        "T. Meyarivan"
+      ],
+      "year": 2002,
+      "type": "article",
+      "venue": "IEEE Transactions on Evolutionary Computation",
+      "doi": "10.1109/4235.996017",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Multidisciplinary feasible (MDF) formulation",
+      "latex": "\\min_{x}\\; f\\big(x, y(x)\\big)\\;\\; \\text{s.t.}\\;\\; g\\big(x, y(x)\\big)\\le 0,\\;\\; y_i = Y_i\\big(x, y_{j\\ne i}\\big)\\;\\forall i",
+      "description": "The objective and constraints are evaluated only after the coupled discipline equations have been converged for each design x, so every iterate is multidisciplinary feasible.",
+      "variables": [
+        {
+          "symbol": "x",
+          "meaning": "design variables"
+        },
+        {
+          "symbol": "y_i",
+          "meaning": "coupling variables computed by discipline i"
+        },
+        {
+          "symbol": "Y_i",
+          "meaning": "discipline analysis function"
+        },
+        {
+          "symbol": "f, g",
+          "meaning": "objective and constraint functions"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-optimization",
+    "engine-numerical",
+    "engine-uncertainty-quantification"
+  ],
+  "keywords": [
+    "MDO",
+    "multidisciplinary design optimization",
+    "Pareto front",
+    "robust design",
+    "SQP",
+    "NSGA-II",
+    "adjoint"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

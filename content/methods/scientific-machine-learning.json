@@ -1,0 +1,263 @@
+{
+  "id": "method-scientific-machine-learning",
+  "number": 17,
+  "slug": "scientific-machine-learning",
+  "name": "Scientific machine learning",
+  "icon": "Atom",
+  "definition": "Scientific machine learning (SciML) combines machine learning with scientific models—differential equations, conservation laws and symmetries—to build surrogates, solve forward and inverse problems and discover governing equations while respecting known physics.",
+  "whatItDoes": "SciML embeds physical knowledge into learning in several ways: physics-informed neural networks penalize PDE residuals in the loss; neural operators (DeepONet, Fourier neural operators) learn mappings between function spaces to replace expensive solvers; neural ODEs and universal differential equations insert neural networks into mechanistic models trained by differentiable simulation; sparse regression (SINDy) and symbolic regression recover interpretable equations; and equivariant networks build in symmetries. The goal is models that are faster than traditional solvers yet more data-efficient, interpretable and physically consistent than black-box ML.",
+  "whenToUse": [
+    "Many evaluations of an expensive PDE solver are needed (design optimization, UQ, real-time control) and a fast surrogate would pay off",
+    "A mechanistic model is partially known and missing terms must be learned from data",
+    "Sparse, noisy measurements must be combined with governing equations to infer hidden fields or parameters",
+    "Interpretable governing equations are sought from time-series data"
+  ],
+  "whenNotToUse": [
+    "A well-tuned classical solver is already fast and accurate enough; PINNs are often slower and less accurate than finite elements for forward problems",
+    "Training data do not cover the regime of deployment and extrapolation guarantees are required",
+    "No physical structure is known; standard ML or statistical modeling is simpler"
+  ],
+  "requiredData": [
+    "Governing equations or partial physical knowledge",
+    "Simulation or experimental data (fields, trajectories)",
+    "Boundary and initial conditions",
+    "Parameter ranges for surrogate training"
+  ],
+  "assumptions": [
+    "The embedded physics (equations, symmetries, conservation laws) is correct for the regime of interest",
+    "Training data or collocation points sufficiently sample the input and parameter space",
+    "Optimization of the composite loss converges; loss-term weighting does not hide physics violations"
+  ],
+  "mathematicalFoundationIds": [
+    "math-partial-differential-equations",
+    "math-ordinary-differential-equations",
+    "math-functional-analysis",
+    "math-optimization-theory",
+    "math-linear-algebra",
+    "math-approximation-theory"
+  ],
+  "costConsiderations": "Training is the dominant cost: generating high-fidelity simulation data can take thousands of solver runs, and neural operator or PINN training needs GPU hours to days. PINNs require higher-order automatic differentiation that inflates memory. Once trained, inference can be orders of magnitude faster than the original solver, so costs amortize when many queries are needed.",
+  "outputs": [
+    "Fast surrogate models of PDE solution operators",
+    "Inferred hidden fields and parameters",
+    "Discovered governing equations",
+    "Hybrid mechanistic–neural models",
+    "Error estimates versus reference solvers"
+  ],
+  "applications": [
+    "Surrogates of computational fluid dynamics for aerodynamic design loops",
+    "Learned weather forecasting models trained on reanalysis data",
+    "Discovering reduced equations of fluid flows and biological oscillators from data",
+    "Inferring blood flow and pressure from sparse medical imaging measurements",
+    "Accelerating climate model parameterizations of subgrid processes",
+    "Battery degradation models combining electrochemistry with learned terms"
+  ],
+  "industryIds": [
+    "industry-aerospace",
+    "industry-weather-forecasting",
+    "industry-energy",
+    "industry-climate-technology",
+    "industry-scientific-research",
+    "industry-automotive",
+    "industry-oil-and-gas"
+  ],
+  "toolIds": [
+    "tool-deepxde",
+    "tool-nvidia-physicsnemo",
+    "tool-neuraloperator",
+    "tool-sciml",
+    "tool-pysindy",
+    "tool-pysr",
+    "tool-torchdiffeq",
+    "tool-diffrax",
+    "tool-jax",
+    "tool-pytorch"
+  ],
+  "educationalExamples": [
+    "Train a PINN for the 1D Burgers equation in DeepXDE and compare with a finite-difference solution",
+    "Use PySINDy to recover the Lorenz equations from simulated trajectories",
+    "Fit a neural ODE to predator–prey data and compare extrapolation with the Lotka–Volterra model"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-physics-informed-neural-networks",
+      "name": "Physics-informed neural networks",
+      "description": "Neural networks representing the solution field are trained to minimize data misfit plus PDE, boundary and initial condition residuals computed by automatic differentiation.",
+      "useCase": "Inverse problems with sparse data and known governing equations"
+    },
+    {
+      "id": "algorithm-deeponet",
+      "name": "DeepONet",
+      "description": "A branch network encodes the input function and a trunk network encodes query coordinates; their inner product approximates the solution operator, motivated by the universal approximation theorem for operators.",
+      "useCase": "Learning parametric PDE solution operators"
+    },
+    {
+      "id": "algorithm-fourier-neural-operator",
+      "name": "Fourier neural operator",
+      "description": "Learns operators by parameterizing integral kernels in Fourier space, giving discretization-invariant surrogates that can be evaluated on different resolutions.",
+      "useCase": "Fast surrogates for turbulence, weather and porous-media flow",
+      "complexity": "O(N log N) per layer via FFT"
+    },
+    {
+      "id": "algorithm-neural-ordinary-differential-equations",
+      "name": "Neural ordinary differential equations",
+      "description": "Parameterize the right-hand side of an ODE with a neural network and train through the solver using adjoint sensitivity or direct backpropagation.",
+      "useCase": "Continuous-time modeling of irregularly sampled dynamics"
+    },
+    {
+      "id": "algorithm-universal-differential-equations",
+      "name": "Universal differential equations",
+      "description": "Augment known mechanistic equations with neural network terms for unknown dynamics, then optionally distill those terms into symbolic forms.",
+      "useCase": "Hybrid modeling in systems biology and epidemiology"
+    },
+    {
+      "id": "algorithm-sindy-sparse-regression",
+      "name": "SINDy equation discovery",
+      "description": "Builds a library of candidate nonlinear functions and uses sparse regression (sequentially thresholded least squares) to select the few terms that explain the measured derivatives.",
+      "useCase": "Interpretable model discovery from time series"
+    },
+    {
+      "id": "algorithm-symbolic-regression",
+      "name": "Symbolic regression",
+      "description": "Searches the space of mathematical expressions, typically with genetic programming or neural-guided search, for compact formulas fitting data.",
+      "useCase": "Discovering physical laws and closed-form surrogates"
+    },
+    {
+      "id": "algorithm-equivariant-neural-networks",
+      "name": "Equivariant and graph neural network surrogates",
+      "description": "Networks that respect rotations, translations and permutations (e.g. E(3)-equivariant message passing) for particles, molecules and meshes.",
+      "useCase": "Machine-learned interatomic potentials and mesh-based flow simulation"
+    },
+    {
+      "id": "algorithm-differentiable-simulation",
+      "name": "Differentiable simulation",
+      "description": "Implements solvers in automatic-differentiation frameworks so gradients of outputs with respect to parameters, initial conditions or designs flow through the simulation.",
+      "useCase": "Gradient-based design optimization and parameter inference"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-machine-learning",
+    "method-differential-equations",
+    "method-model-reduction",
+    "method-inverse-problems",
+    "method-uncertainty-quantification",
+    "method-dynamical-systems"
+  ],
+  "equations": [
+    {
+      "name": "Physics-informed loss",
+      "latex": "\\mathcal{L}(\\theta) = \\frac{1}{N_d}\\sum_{i} \\|u_\\theta(x_i) - u_i\\|^2 + \\frac{\\lambda}{N_r}\\sum_{j} \\|\\mathcal{N}[u_\\theta](x_j)\\|^2",
+      "description": "The network is trained to fit observations while making the PDE residual vanish at collocation points.",
+      "variables": [
+        {
+          "symbol": "u_\\theta",
+          "meaning": "neural network approximation of the solution"
+        },
+        {
+          "symbol": "\\mathcal{N}",
+          "meaning": "differential operator of the governing PDE"
+        },
+        {
+          "symbol": "\\lambda",
+          "meaning": "residual weight"
+        }
+      ]
+    },
+    {
+      "name": "Neural ODE",
+      "latex": "\\frac{d\\mathbf{h}(t)}{dt} = f_\\theta(\\mathbf{h}(t), t)",
+      "description": "The hidden state evolves according to a learned vector field and is integrated with a numerical ODE solver.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{h}",
+          "meaning": "state"
+        },
+        {
+          "symbol": "f_\\theta",
+          "meaning": "neural network vector field"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations",
+      "authors": [
+        "Maziar Raissi",
+        "Paris Perdikaris",
+        "George E. Karniadakis"
+      ],
+      "year": 2019,
+      "type": "article",
+      "venue": "Journal of Computational Physics",
+      "peerReviewed": true,
+      "doi": "10.1016/j.jcp.2018.10.045"
+    },
+    {
+      "title": "Discovering governing equations from data by sparse identification of nonlinear dynamical systems",
+      "authors": [
+        "Steven L. Brunton",
+        "Joshua L. Proctor",
+        "J. Nathan Kutz"
+      ],
+      "year": 2016,
+      "type": "article",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "peerReviewed": true,
+      "doi": "10.1073/pnas.1517384113"
+    },
+    {
+      "title": "Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators",
+      "authors": [
+        "Lu Lu",
+        "Pengzhan Jin",
+        "Guofei Pang",
+        "Zhongqiang Zhang",
+        "George Em Karniadakis"
+      ],
+      "year": 2021,
+      "type": "article",
+      "venue": "Nature Machine Intelligence",
+      "peerReviewed": true,
+      "doi": "10.1038/s42256-021-00302-5"
+    },
+    {
+      "title": "Physics-informed machine learning",
+      "authors": [
+        "George Em Karniadakis",
+        "Ioannis G. Kevrekidis",
+        "Lu Lu",
+        "Paris Perdikaris",
+        "Sifan Wang",
+        "Liu Yang"
+      ],
+      "year": 2021,
+      "type": "review",
+      "venue": "Nature Reviews Physics",
+      "peerReviewed": true,
+      "doi": "10.1038/s42254-021-00314-5"
+    },
+    {
+      "title": "Data-Driven Science and Engineering: Machine Learning, Dynamical Systems, and Control",
+      "authors": [
+        "Steven L. Brunton",
+        "J. Nathan Kutz"
+      ],
+      "year": 2019,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "PINN",
+    "neural operator",
+    "surrogate model",
+    "equation discovery",
+    "hybrid modeling",
+    "differentiable programming"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

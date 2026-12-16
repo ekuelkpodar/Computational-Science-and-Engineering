@@ -1,0 +1,263 @@
+{
+  "id": "industry-water-and-wastewater",
+  "number": 54,
+  "slug": "water-and-wastewater",
+  "name": "Water and wastewater",
+  "icon": "Droplets",
+  "overview": "The water and wastewater industry supplies safe drinking water and collects, treats and returns used water to the environment. Utilities manage reservoirs, treatment plants, pumping stations and thousands of kilometers of buried pipes, often aging and poorly documented. Computation supports hydraulic modeling of distribution and sewer networks, leak and burst detection, treatment-process control, water-quality monitoring, demand forecasting, energy optimization of pumping, and long-term planning under drought and climate change.",
+  "problems": [
+    "Detecting and locating leaks in buried pipe networks",
+    "Operating pumps to reduce energy costs while meeting pressure requirements",
+    "Preventing sewer overflows during heavy rain",
+    "Maintaining water quality and disinfectant levels across networks",
+    "Controlling biological treatment processes efficiently",
+    "Planning supplies under drought and population growth"
+  ],
+  "datasets": [
+    "SCADA pressure, flow and tank level data",
+    "Smart-meter consumption readings",
+    "Pipe asset records and failure histories",
+    "Water-quality sampling results",
+    "Rainfall and river flow records",
+    "Treatment plant sensor data"
+  ],
+  "models": [
+    "Hydraulic network models of distribution systems",
+    "Sewer and stormwater hydraulic models",
+    "Activated sludge models of biological treatment",
+    "Water-quality transport and decay models",
+    "Demand forecasting models",
+    "Reservoir operation models"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-mathematical-optimization",
+    "method-machine-learning",
+    "method-time-series-modeling",
+    "method-inverse-problems",
+    "method-data-assimilation",
+    "method-network-modeling"
+  ],
+  "toolIds": [
+    "tool-networkx",
+    "tool-swat",
+    "tool-modflow",
+    "tool-flopy",
+    "tool-hec-ras",
+    "tool-pyomo",
+    "tool-scikit-learn",
+    "tool-pandas",
+    "tool-xarray",
+    "tool-qgis"
+  ],
+  "implementationIdeas": [
+    "Model a small distribution network and compute pressures for different demand patterns",
+    "Detect leaks from minimum night flow analysis in district metered area data",
+    "Forecast daily water demand using temperature and calendar features",
+    "Simulate groundwater drawdown from a well field with MODFLOW through FloPy"
+  ],
+  "researchOpportunities": [
+    "Real-time leak localization by combining hydraulic models with sparse sensors",
+    "Control of treatment plants using machine learning and process models",
+    "Wastewater-based monitoring of community health",
+    "Robust water supply planning under deep climate uncertainty"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-public-health",
+      "explanation": "Safe drinking water and sanitation are fundamental to public health, and wastewater data support disease surveillance."
+    },
+    {
+      "id": "industry-environmental-services",
+      "explanation": "Wastewater treatment protects rivers and coasts and shares environmental modeling methods."
+    },
+    {
+      "id": "industry-smart-cities",
+      "explanation": "Smart meters and network sensors are part of smart-city infrastructure."
+    },
+    {
+      "id": "industry-agriculture",
+      "explanation": "Agriculture is a major water user, and irrigation demand competes with urban supply."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-water-and-wastewater-leak-detection",
+      "title": "Leak detection and localization",
+      "disciplineId": "discipline-computational-hydraulic-engineering",
+      "explanation": "Leaks waste treated water and are hidden underground, and comparing measured pressures and flows with hydraulic models reveals where water is being lost.",
+      "description": "Detects abnormal flows and pressure drops and localizes likely leak positions within the network.",
+      "method": "Hydraulic model-based inverse analysis combined with flow anomaly detection",
+      "methodIds": [
+        "method-inverse-problems",
+        "method-machine-learning",
+        "method-network-modeling"
+      ],
+      "inputs": [
+        "Pressure and flow sensor data",
+        "Hydraulic network model",
+        "Demand estimates"
+      ],
+      "outputs": [
+        "Leak alerts",
+        "Probable leak locations",
+        "Estimated losses"
+      ],
+      "toolIds": [
+        "tool-networkx",
+        "tool-scikit-learn",
+        "tool-pandas"
+      ]
+    },
+    {
+      "id": "application-water-and-wastewater-pump-scheduling",
+      "title": "Pump scheduling for energy savings",
+      "disciplineId": "discipline-computational-optimization",
+      "explanation": "Pumping is often a utility's largest energy cost, and scheduling pumps around tariffs and tank storage requires optimization with hydraulic constraints.",
+      "description": "Computes pump on/off and speed schedules that meet demand and pressure requirements at minimum energy cost.",
+      "method": "Mixed-integer nonlinear optimization with simplified hydraulic models",
+      "methodIds": [
+        "method-mathematical-optimization",
+        "method-time-series-modeling"
+      ],
+      "inputs": [
+        "Demand forecasts",
+        "Electricity tariffs",
+        "Pump curves and tank levels"
+      ],
+      "outputs": [
+        "Pump schedules",
+        "Predicted tank levels",
+        "Energy cost savings"
+      ],
+      "toolIds": [
+        "tool-pyomo",
+        "tool-ipopt",
+        "tool-highs"
+      ]
+    },
+    {
+      "id": "application-water-and-wastewater-sewer-overflow",
+      "title": "Sewer overflow prediction and control",
+      "disciplineId": "discipline-computational-hydrology",
+      "explanation": "Heavy rain can overwhelm combined sewers and spill untreated wastewater, and rainfall-runoff models predict when and where overflows will occur so storage can be used optimally.",
+      "description": "Forecasts sewer flows from rainfall and controls storage and gates to minimize overflows.",
+      "method": "Rainfall-runoff and sewer hydraulic models with model predictive control",
+      "methodIds": [
+        "method-differential-equations",
+        "method-control-theory",
+        "method-time-series-modeling"
+      ],
+      "inputs": [
+        "Rainfall forecasts and radar data",
+        "Sewer network model",
+        "Storage capacities"
+      ],
+      "outputs": [
+        "Flow and level forecasts",
+        "Control strategies",
+        "Predicted overflow volumes"
+      ],
+      "toolIds": [
+        "tool-scipy",
+        "tool-pyomo",
+        "tool-xarray"
+      ]
+    },
+    {
+      "id": "application-water-and-wastewater-treatment-control",
+      "title": "Biological treatment process optimization",
+      "disciplineId": "discipline-computational-process-engineering",
+      "explanation": "Aeration in activated sludge plants consumes much of a treatment plant's energy, and process models show how to meet effluent limits with less air.",
+      "description": "Simulates biological nutrient removal and optimizes aeration and recycle rates to meet effluent standards efficiently.",
+      "method": "Activated sludge models (ASM) with soft sensors and control optimization",
+      "methodIds": [
+        "method-differential-equations",
+        "method-machine-learning",
+        "method-control-theory"
+      ],
+      "inputs": [
+        "Influent flow and composition",
+        "Dissolved oxygen and nutrient sensors",
+        "Effluent limits"
+      ],
+      "outputs": [
+        "Aeration setpoints",
+        "Predicted effluent quality",
+        "Energy savings"
+      ],
+      "toolIds": [
+        "tool-scipy",
+        "tool-scikit-learn",
+        "tool-pandas"
+      ]
+    },
+    {
+      "id": "application-water-and-wastewater-groundwater",
+      "title": "Groundwater resource management",
+      "disciplineId": "discipline-computational-subsurface-science",
+      "explanation": "Groundwater is invisible and slow-moving, and aquifer models are needed to predict drawdown and sustainable yields from well fields.",
+      "description": "Simulates aquifer heads and flows to evaluate pumping strategies, recharge and contamination risk.",
+      "method": "Finite-difference groundwater flow modeling with calibration to observed heads",
+      "methodIds": [
+        "method-differential-equations",
+        "method-inverse-problems",
+        "method-uncertainty-quantification"
+      ],
+      "inputs": [
+        "Aquifer properties",
+        "Pumping and recharge rates",
+        "Observed water levels"
+      ],
+      "outputs": [
+        "Head and drawdown maps",
+        "Sustainable yield estimates",
+        "Capture zones"
+      ],
+      "toolIds": [
+        "tool-modflow",
+        "tool-flopy",
+        "tool-numpy"
+      ]
+    },
+    {
+      "id": "application-water-and-wastewater-pipe-failure",
+      "title": "Pipe failure prediction and renewal planning",
+      "disciplineId": "discipline-computational-reliability-engineering",
+      "explanation": "Utilities cannot replace all aging pipes at once, and failure models identify which pipes are most likely to break so renewal budgets are spent wisely.",
+      "description": "Predicts pipe failure likelihood from age, material, soil and history and prioritizes pipes for replacement.",
+      "method": "Survival analysis and gradient-boosted classification",
+      "methodIds": [
+        "method-machine-learning",
+        "method-statistical-inference",
+        "method-stochastic-modeling"
+      ],
+      "inputs": [
+        "Pipe asset data",
+        "Failure records",
+        "Soil and traffic data"
+      ],
+      "outputs": [
+        "Failure probabilities",
+        "Renewal priority list",
+        "Budget scenarios"
+      ],
+      "toolIds": [
+        "tool-scikit-learn",
+        "tool-xgboost",
+        "tool-geopandas"
+      ]
+    }
+  ],
+  "keywords": [
+    "water distribution",
+    "leak detection",
+    "wastewater treatment",
+    "hydraulic modeling",
+    "water quality",
+    "drought planning"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

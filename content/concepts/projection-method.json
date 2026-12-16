@@ -1,0 +1,91 @@
+{
+  "id": "concept-projection-method",
+  "slug": "projection-method",
+  "name": "Projection method",
+  "aliases": [
+    "weighted residual method",
+    "collocation method"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-economics",
+    "discipline-computational-macroeconomics",
+    "discipline-computational-general-equilibrium"
+  ],
+  "plainDefinition": "A way of solving economic equations whose solution is a whole function, by guessing the function as a combination of smooth building blocks and adjusting their weights until the equations hold as closely as possible.",
+  "scientificDefinition": "Projection (weighted-residual) methods approximate an unknown function f — a policy or value function — by f̂(x; θ) = Σ_j θ_j ψ_j(x) using basis functions ψ_j (Chebyshev polynomials, splines, finite elements), and choose θ to make the residual R(x; θ) of the functional equation (e.g. the Euler equation) zero in a weighted sense: at collocation nodes, via Galerkin orthogonality, or by least squares.",
+  "purpose": "It provides accurate global solutions of dynamic models, capturing nonlinearities and large shocks that local perturbation methods miss.",
+  "howItWorks": "Choose a basis and nodes (Chebyshev zeros; Smolyak sparse grids in higher dimensions); write the Euler residual, integrating expectations with Gauss–Hermite quadrature; solve the nonlinear system in θ with Newton's method, often by homotopy from a perturbation solution; check accuracy with Euler-equation errors on a fine off-node grid.",
+  "whyItMatters": "Global accuracy matters for models with occasionally binding constraints, precautionary saving, rare disasters or large policy changes — situations in which first-order approximations can be badly wrong.",
+  "example": "Solving the neoclassical growth model with a fifth-order Chebyshev polynomial for consumption typically yields Euler-equation errors several orders of magnitude smaller than a log-linear solution.",
+  "industryIds": [
+    "industry-government",
+    "industry-banking"
+  ],
+  "relatedConceptIds": [
+    "concept-value-function-iteration",
+    "concept-perturbation-method",
+    "concept-endogenous-grid-method",
+    "concept-curse-of-dimensionality"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Collocation conditions",
+    "latex": "\\hat f(x;\\theta) = \\sum_{j=0}^{n}\\theta_j\\,T_j(x),\\qquad R\\big(x_i;\\theta\\big) = 0,\\quad i = 0,\\dots,n",
+    "description": "Approximate the unknown function with Chebyshev polynomials T_j and set the equation residual to zero at n + 1 collocation nodes.",
+    "variables": [
+      {
+        "symbol": "T_j",
+        "meaning": "Chebyshev polynomial of degree j"
+      },
+      {
+        "symbol": "\\theta_j",
+        "meaning": "coefficients"
+      },
+      {
+        "symbol": "x_i",
+        "meaning": "collocation nodes"
+      },
+      {
+        "symbol": "R",
+        "meaning": "residual of the functional equation"
+      }
+    ]
+  },
+  "limitations": "Polynomial bases struggle with kinks (borrowing constraints) and need adaptive or piecewise methods; full tensor grids grow exponentially with dimension; and nonlinear solvers need good initial guesses.",
+  "references": [
+    {
+      "title": "Numerical Methods in Economics",
+      "authors": [
+        "Kenneth L. Judd"
+      ],
+      "type": "book",
+      "year": 1998,
+      "publisher": "MIT Press"
+    },
+    {
+      "title": "Solution and Estimation Methods for DSGE Models",
+      "authors": [
+        "Jesús Fernández-Villaverde",
+        "Juan F. Rubio-Ramírez",
+        "Frank Schorfheide"
+      ],
+      "type": "article",
+      "year": 2016,
+      "venue": "Handbook of Macroeconomics, Volume 2 (Elsevier)",
+      "peerReviewed": false
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "Chebyshev collocation",
+    "Euler equation",
+    "global solution",
+    "Smolyak grid"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

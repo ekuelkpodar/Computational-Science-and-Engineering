@@ -1,0 +1,280 @@
+{
+  "id": "discipline-computational-reaction-engineering",
+  "slug": "computational-reaction-engineering",
+  "name": "Computational reaction engineering",
+  "aliases": [
+    "Chemical reaction engineering modeling",
+    "Reactor modeling"
+  ],
+  "summary": "Computational reaction engineering models how reaction kinetics, mixing, heat removal and catalyst behavior combine inside reactors to determine conversion, selectivity, safety and scale-up.",
+  "beginnerExplanation": "A reactor is where molecules actually change into new ones, like dough turning into bread in an oven. How fast that happens depends on temperature, how well the ingredients are mixed and how long they stay inside. If the reaction gives off heat faster than the reactor can remove it, things can get dangerously hot. Reaction engineers write equations for the speed of each reaction and for the flow through the vessel, and computers solve them to choose the reactor shape, size and temperature that give the most useful product safely.",
+  "technicalExplanation": "The core of the field is the coupling of intrinsic kinetics with reactor hydrodynamics. Ideal reactor models — batch, continuous stirred-tank (CSTR) and plug-flow (PFR) — lead to ODE or algebraic systems whose stiffness arises from widely separated reaction time scales. Non-ideal flow is characterized by residence-time distributions and represented by tanks-in-series, axial-dispersion or compartment models, or resolved directly by CFD with species transport and reaction source terms. Heterogeneous catalytic reactors require coupled intraparticle diffusion–reaction (effectiveness factors, Thiele modulus), external mass transfer and heat balances, giving rise to multiple steady states, hot spots and parametric sensitivity. Kinetic models range from empirical power laws to Langmuir–Hinshelwood–Hougen–Watson expressions and DFT-informed microkinetic networks. Parameter estimation from laboratory data uses nonlinear regression with identifiability analysis, and stability analysis of the energy balance (Semenov, van Heerden) underpins safe operation. Dimensionless groups such as Damköhler and Péclet numbers guide scale-up.",
+  "studies": "Reaction rates and mechanisms together with mixing, residence time, heat transfer and mass transfer inside batch, continuous and catalytic reactors.",
+  "uses": [
+    "Selecting reactor type and size for a target conversion and selectivity",
+    "Designing cooling systems that prevent thermal runaway",
+    "Scaling up reactions from laboratory glassware to production vessels",
+    "Estimating kinetic parameters from experimental data",
+    "Optimizing catalyst particle size and pellet shape"
+  ],
+  "problemsSolved": [
+    "Loss of selectivity on scale-up because mixing is slower in large vessels",
+    "Hot spots and runaway in exothermic fixed-bed reactors",
+    "Catalyst underutilization caused by internal diffusion limitations",
+    "Poorly identified kinetic models that mispredict new operating conditions"
+  ],
+  "buildIdeas": [
+    "A CSTR energy-balance explorer that plots heat-generation and heat-removal curves and finds multiple steady states",
+    "A packed-bed reactor model with axial temperature profiles solved by a stiff ODE integrator",
+    "A kinetic-parameter fitting notebook with confidence intervals from batch concentration data"
+  ],
+  "inputs": [
+    "Reaction network and stoichiometry",
+    "Rate expressions and kinetic parameters",
+    "Feed composition, temperature and flow",
+    "Reactor geometry, catalyst properties and cooling configuration"
+  ],
+  "outputs": [
+    "Conversion, yield and selectivity",
+    "Axial or spatial temperature and concentration profiles",
+    "Residence-time distributions and mixing indices",
+    "Safety margins against runaway"
+  ],
+  "howItWorks": {
+    "inputs": "Kinetic data, reactor geometry and operating conditions describe what reacts and under what flow.",
+    "model": "Species and energy balances for ideal or non-ideal reactors, closed by rate laws and transport correlations.",
+    "processing": "Stiff ODE/DAE integration, boundary-value solvers or CFD with reaction source terms compute the reactor state; regression fits parameters.",
+    "outputs": "Profiles of concentration and temperature give conversion, selectivity, hot-spot temperatures and scale-up guidance."
+  },
+  "conceptIds": [
+    "concept-arrhenius-equation",
+    "concept-continuous-stirred-tank-reactor",
+    "concept-plug-flow-reactor",
+    "concept-residence-time-distribution",
+    "concept-damkohler-number",
+    "concept-thiele-modulus",
+    "concept-microkinetic-modeling"
+  ],
+  "mathematicalFoundationIds": [
+    "math-ordinary-differential-equations",
+    "math-partial-differential-equations",
+    "math-numerical-analysis",
+    "math-dynamical-systems-theory",
+    "math-statistics"
+  ],
+  "algorithms": [
+    "Backward differentiation formula (BDF) stiff integration",
+    "Orthogonal collocation for boundary-value reactor models",
+    "Pseudo-arclength continuation for steady-state multiplicity",
+    "Levenberg–Marquardt nonlinear regression for kinetics",
+    "Operator splitting for CFD with detailed chemistry"
+  ],
+  "models": [
+    "Ideal batch, CSTR and PFR models",
+    "Axial-dispersion and tanks-in-series models",
+    "Langmuir–Hinshelwood–Hougen–Watson kinetics",
+    "Pseudo-homogeneous and heterogeneous packed-bed models"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods",
+    "method-dynamical-systems",
+    "method-statistical-inference",
+    "method-multiphysics-modeling"
+  ],
+  "industries": [
+    {
+      "id": "industry-chemicals",
+      "explanation": "Petrochemical and specialty producers depend on reactor models to maximize selectivity, since by-products cost raw material and separation effort."
+    },
+    {
+      "id": "industry-oil-and-gas",
+      "explanation": "Fluid catalytic cracking, hydrotreating and reforming units are designed and optimized with kinetic lumping models."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Process chemists model batch reactions to control impurity formation and to scale exothermic steps safely."
+    },
+    {
+      "id": "industry-energy",
+      "explanation": "Gasifiers, methanation reactors and fuel processors are designed around coupled kinetics and heat management."
+    },
+    {
+      "id": "industry-environmental-services",
+      "explanation": "Catalytic converters and selective catalytic reduction units are modeled to meet emission limits across operating conditions."
+    }
+  ],
+  "applications": [
+    "Fixed-bed ammonia and methanol converter design",
+    "Fluid catalytic cracking riser modeling",
+    "Safe scale-up of exothermic batch nitrations",
+    "Automotive three-way catalyst simulation"
+  ],
+  "toolIds": [
+    "tool-cantera",
+    "tool-scipy",
+    "tool-pyomo",
+    "tool-openfoam",
+    "tool-comsol-multiphysics",
+    "tool-aspen-plus"
+  ],
+  "datasets": [
+    "NIST Chemical Kinetics Database",
+    "GRI-Mech natural gas combustion mechanism",
+    "Catalysis-Hub surface reaction energies"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-catalysis",
+      "explanation": "Computational catalysis provides atomistic reaction energetics that feed microkinetic reactor models."
+    },
+    {
+      "id": "discipline-computational-transport-phenomena",
+      "explanation": "Heat and mass transport equations set the external and internal transfer limits on reaction rates."
+    },
+    {
+      "id": "discipline-computational-chemical-engineering",
+      "explanation": "Reactor models are embedded in chemical engineering flowsheets as their central unit operation."
+    },
+    {
+      "id": "discipline-computational-multiphase-flow",
+      "explanation": "Gas–liquid and gas–solid reactors require multiphase flow models to capture contacting and mixing."
+    },
+    {
+      "id": "discipline-computational-chemical-kinetics",
+      "explanation": "Chemical kinetics supplies the mechanisms and rate constants that reaction engineering scales up."
+    }
+  ],
+  "prerequisites": [
+    "Chemical kinetics",
+    "Material and energy balances",
+    "Ordinary differential equations",
+    "Numerical integration"
+  ],
+  "prerequisiteIds": [
+    "math-ordinary-differential-equations",
+    "discipline-computational-chemical-engineering"
+  ],
+  "limitations": [
+    "Kinetic parameters fitted in small reactors may hide transport limitations and mispredict large-scale behavior.",
+    "CFD with detailed chemistry is extremely expensive because reaction time scales are far shorter than flow time scales.",
+    "Catalyst deactivation by coking, sintering or poisoning is hard to model mechanistically and is often treated empirically.",
+    "Ideal reactor assumptions can give misleading selectivity predictions when mixing is incomplete."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Reaction engineer",
+    "Reactor design engineer",
+    "Process safety engineer",
+    "Kinetic modeling scientist"
+  ],
+  "computationalRequirements": "Ideal-reactor models solve in milliseconds to seconds; parameter estimation and reactor CFD with detailed kinetics may require hours to days on parallel hardware.",
+  "learningResources": [
+    {
+      "title": "Elements of Chemical Reaction Engineering",
+      "type": "book",
+      "authors": [
+        "H. Scott Fogler"
+      ]
+    },
+    {
+      "title": "Chemical Reaction Engineering",
+      "type": "book",
+      "authors": [
+        "Octave Levenspiel"
+      ]
+    },
+    {
+      "title": "Cantera documentation",
+      "type": "documentation",
+      "provider": "Cantera",
+      "url": "https://cantera.org/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Elements of Chemical Reaction Engineering",
+      "authors": [
+        "H. Scott Fogler"
+      ],
+      "type": "book",
+      "year": 2016,
+      "publisher": "Prentice Hall"
+    },
+    {
+      "title": "Chemical Reaction Engineering",
+      "authors": [
+        "Octave Levenspiel"
+      ],
+      "type": "book",
+      "year": 1999,
+      "publisher": "Wiley"
+    },
+    {
+      "title": "Chemical Reactor Analysis and Design",
+      "authors": [
+        "Gilbert F. Froment",
+        "Kenneth B. Bischoff",
+        "Juray De Wilde"
+      ],
+      "type": "book",
+      "year": 2011,
+      "publisher": "Wiley"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Steady-state plug-flow reactor design equation",
+      "latex": "\\frac{dF_A}{dV} = r_A, \\qquad \\frac{dT}{dV} = \\frac{\\sum_r (-\\Delta H_r)\\, r_r - U a (T - T_c)}{\\sum_i F_i c_{p,i}}",
+      "description": "Species molar flow changes along the reactor volume according to the local reaction rate, while the energy balance tracks heat release against wall cooling.",
+      "variables": [
+        {
+          "symbol": "F_A",
+          "meaning": "molar flow of species A"
+        },
+        {
+          "symbol": "V",
+          "meaning": "reactor volume coordinate"
+        },
+        {
+          "symbol": "r_A",
+          "meaning": "net rate of formation of A"
+        },
+        {
+          "symbol": "\\Delta H_r",
+          "meaning": "heat of reaction r"
+        },
+        {
+          "symbol": "U a",
+          "meaning": "overall heat-transfer coefficient times area per volume"
+        },
+        {
+          "symbol": "T_c",
+          "meaning": "coolant temperature"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-numerical",
+    "engine-dynamical-systems",
+    "engine-simulation",
+    "engine-statistical"
+  ],
+  "keywords": [
+    "reactor design",
+    "kinetics",
+    "CSTR",
+    "plug flow",
+    "catalysis",
+    "thermal runaway",
+    "scale-up"
+  ],
+  "primaryCategoryId": "category-23",
+  "categoryIds": [
+    "category-23"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

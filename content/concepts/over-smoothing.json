@@ -1,0 +1,56 @@
+{
+  "id": "concept-over-smoothing",
+  "slug": "over-smoothing",
+  "name": "Over-smoothing",
+  "aliases": [
+    "Oversmoothing"
+  ],
+  "conceptType": "phenomenon",
+  "parentDisciplineIds": [
+    "discipline-graph-machine-learning"
+  ],
+  "plainDefinition": "A problem in deep graph neural networks where, after many rounds of neighbors averaging each other, all nodes end up with nearly the same features and become impossible to tell apart.",
+  "scientificDefinition": "Over-smoothing is the convergence of node representations in deep message-passing GNNs toward a subspace determined by the graph's dominant eigenvectors, because repeated application of a normalized adjacency (a low-pass filter on the graph spectrum) acts like Laplacian smoothing or diffusion; representation differences decay exponentially with depth.",
+  "purpose": "Recognizing it explains why GNNs are usually shallow and motivates architectural fixes for capturing long-range structure.",
+  "howItWorks": "Each GCN-like layer replaces a node's features with a weighted average over its neighborhood. Repeating this is equivalent to running a diffusion or random walk on the graph, which converges to its stationary distribution, erasing local distinctions. Remedies include residual and jumping-knowledge connections, normalization schemes such as PairNorm, initial-residual connections (GCNII), attention and graph rewiring.",
+  "whyItMatters": "It limits the receptive field of GNNs and therefore their ability to model long-range interactions in molecules, meshes and social networks.",
+  "example": "On a citation network, node classification accuracy of a plain GCN peaks at two layers and falls steadily as layers are added, because papers from different fields acquire nearly identical embeddings.",
+  "industryIds": [
+    "industry-artificial-intelligence",
+    "industry-social-media"
+  ],
+  "relatedConceptIds": [
+    "concept-graph-convolutional-network",
+    "concept-graph-neural-network",
+    "concept-residual-connection"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-network-modeling"
+  ],
+  "limitations": "Over-smoothing is often confounded with over-squashing (bottlenecked information flow) and with optimization difficulties, and mitigations can trade one problem for another.",
+  "references": [
+    {
+      "title": "Deeper insights into graph convolutional networks for semi-supervised learning",
+      "authors": [
+        "Qimai Li",
+        "Zhichao Han",
+        "Xiao-Ming Wu"
+      ],
+      "year": 2018,
+      "type": "article",
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "oversmoothing",
+    "deep GNN",
+    "Laplacian smoothing",
+    "over-squashing"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

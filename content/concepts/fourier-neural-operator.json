@@ -1,0 +1,106 @@
+{
+  "id": "concept-fourier-neural-operator",
+  "slug": "fourier-neural-operator",
+  "name": "Fourier neural operator",
+  "aliases": [
+    "FNO"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-neural-operators",
+    "discipline-ai-assisted-simulation",
+    "discipline-physics-informed-machine-learning"
+  ],
+  "plainDefinition": "A neural network that learns to solve a whole family of physics equations at once — for example, mapping any initial flow pattern to the flow a few seconds later — by working with the waves (frequencies) that make up the fields.",
+  "scientificDefinition": "The Fourier neural operator (FNO) approximates an operator G: a ↦ u between function spaces by lifting the input to a channel space and applying layers v_{l+1}(x) = σ(W v_l(x) + F⁻¹(R_φ · F(v_l))(x)), where F is the Fourier transform, R_φ is a learned complex weight tensor acting on a truncated set of low-frequency modes and W is a pointwise linear map; the parameterization is independent of the discretization.",
+  "purpose": "FNOs provide fast surrogates for parametric PDEs, predicting solutions orders of magnitude faster than numerical solvers once trained.",
+  "howItWorks": "The input field (initial condition, coefficient or forcing) sampled on a grid is lifted by a pointwise network. Each Fourier layer applies an FFT, multiplies the lowest k modes by learned weights (a global convolution), discards higher modes, applies an inverse FFT and adds a local linear term before a nonlinearity. A final projection gives the output field. Because weights live in frequency space, the same model can be evaluated at different grid resolutions.",
+  "whyItMatters": "FNOs and their descendants are used for weather forecasting, turbulence, subsurface flow and carbon-storage modeling where many repeated simulations are needed.",
+  "example": "An FNO trained on solutions of 2D Navier–Stokes vorticity at Reynolds-number-like viscosity 10⁻³ predicts future vorticity fields from past ones in milliseconds per sample, versus seconds to minutes for a pseudo-spectral solver.",
+  "industryIds": [
+    "industry-weather-forecasting",
+    "industry-oil-and-gas",
+    "industry-energy",
+    "industry-climate-technology"
+  ],
+  "relatedConceptIds": [
+    "concept-deeponet",
+    "concept-discretization-invariance",
+    "concept-surrogate-model",
+    "concept-physics-informed-neural-network"
+  ],
+  "methodIds": [
+    "method-scientific-machine-learning",
+    "method-model-reduction",
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Fourier layer",
+    "latex": "v_{l+1}(\\mathbf x)=\\sigma\\Big(W v_l(\\mathbf x) + \\mathcal F^{-1}\\big(R_\\phi\\cdot(\\mathcal F v_l)\\big)(\\mathbf x)\\Big)",
+    "description": "Global convolution implemented by multiplying truncated Fourier modes by learned weights, plus a local linear term.",
+    "variables": [
+      {
+        "symbol": "\\mathcal F,\\mathcal F^{-1}",
+        "meaning": "Fourier transform and its inverse"
+      },
+      {
+        "symbol": "R_\\phi",
+        "meaning": "learned weights on retained Fourier modes"
+      },
+      {
+        "symbol": "W",
+        "meaning": "pointwise linear transformation"
+      },
+      {
+        "symbol": "v_l",
+        "meaning": "hidden function at layer l"
+      }
+    ]
+  },
+  "limitations": "The FFT-based design favors periodic, regular-grid domains; truncation of high modes limits accuracy for sharp features; accuracy degrades outside the training distribution; and training needs many solver-generated samples.",
+  "references": [
+    {
+      "title": "Fourier neural operator for parametric partial differential equations",
+      "authors": [
+        "Zongyi Li",
+        "Nikola Kovachki",
+        "Kamyar Azizzadenesheli",
+        "Burigede Liu",
+        "Kaushik Bhattacharya",
+        "Andrew Stuart",
+        "Anima Anandkumar"
+      ],
+      "year": 2021,
+      "type": "article",
+      "venue": "International Conference on Learning Representations (ICLR)",
+      "peerReviewed": true
+    },
+    {
+      "title": "Neural operator: learning maps between function spaces with applications to PDEs",
+      "authors": [
+        "Nikola Kovachki",
+        "Zongyi Li",
+        "Burigede Liu",
+        "Kamyar Azizzadenesheli",
+        "Kaushik Bhattacharya",
+        "Andrew Stuart",
+        "Anima Anandkumar"
+      ],
+      "year": 2023,
+      "type": "article",
+      "venue": "Journal of Machine Learning Research",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "FNO",
+    "neural operator",
+    "spectral methods",
+    "PDE surrogate",
+    "operator learning"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

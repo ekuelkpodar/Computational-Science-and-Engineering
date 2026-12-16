@@ -1,0 +1,79 @@
+{
+  "id": "concept-differential-expression-analysis",
+  "slug": "differential-expression-analysis",
+  "name": "Differential expression analysis",
+  "aliases": [
+    "DE analysis",
+    "DGE analysis"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-transcriptomics",
+    "discipline-computational-single-cell-biology"
+  ],
+  "plainDefinition": "Comparing gene activity between groups of samples — such as sick versus healthy — to find which genes are turned up or down more than chance would explain.",
+  "scientificDefinition": "Differential expression analysis tests, gene by gene, whether mean expression differs between conditions, typically by fitting a generalized linear model to counts with a design matrix, sharing information across genes to stabilize variance estimates, and controlling the false discovery rate across thousands of tests.",
+  "purpose": "It identifies genes responding to disease, treatment or environment, the starting point for pathway analysis and biomarker discovery.",
+  "howItWorks": "Counts are normalized for library size; a negative-binomial GLM is fit per gene with condition and covariates (batch, sex); dispersions are shrunk toward a trend in mean expression; Wald or likelihood-ratio tests give p-values; log fold changes are shrunk for ranking; Benjamini–Hochberg adjusts p-values. For single-cell data, counts are first summed into pseudobulk per donor.",
+  "whyItMatters": "It is the most common analysis in transcriptomics and a frequent source of irreproducibility when replicates, batch effects or FDR control are mishandled.",
+  "example": "Comparing lung tissue from smokers and non-smokers, DESeq2 finds CYP1A1 strongly up-regulated in smokers with an adjusted p-value below 10⁻¹⁰.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-healthcare",
+    "industry-agriculture"
+  ],
+  "relatedConceptIds": [
+    "concept-negative-binomial-count-model",
+    "concept-expression-normalization",
+    "concept-false-discovery-rate",
+    "concept-gene-set-enrichment-analysis"
+  ],
+  "methodIds": [
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Log fold change in a GLM",
+    "latex": "\\log_2\\mathrm{FC}_g=\\beta_{g,\\text{treat}}/\\ln 2,\\qquad \\log\\mu_{gj}=\\log s_j+\\mathbf{x}_j^{\\top}\\boldsymbol{\\beta}_g",
+    "description": "Expected count μ for gene g in sample j modeled with size factor s_j and design covariates x_j; the treatment coefficient gives the fold change.",
+    "variables": [
+      {
+        "symbol": "\\mu_{gj}",
+        "meaning": "expected count"
+      },
+      {
+        "symbol": "s_j",
+        "meaning": "sample size factor"
+      },
+      {
+        "symbol": "\\boldsymbol{\\beta}_g",
+        "meaning": "gene-specific coefficients"
+      }
+    ]
+  },
+  "limitations": "Results are sensitive to replicate number, outliers, unmodeled batch effects and composition changes; statistical significance does not imply biological relevance.",
+  "references": [
+    {
+      "title": "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2",
+      "authors": [
+        "Michael I. Love",
+        "Wolfgang Huber",
+        "Simon Anders"
+      ],
+      "year": 2014,
+      "type": "article",
+      "venue": "Genome Biology",
+      "doi": "10.1186/s13059-014-0550-8",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "DESeq2",
+    "edgeR",
+    "limma",
+    "fold change"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

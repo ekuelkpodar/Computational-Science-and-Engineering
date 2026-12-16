@@ -1,0 +1,83 @@
+{
+  "id": "concept-nudged-elastic-band-method",
+  "slug": "nudged-elastic-band-method",
+  "name": "Nudged elastic band method",
+  "aliases": [
+    "NEB",
+    "CI-NEB"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-catalysis",
+    "discipline-computational-reaction-kinetics",
+    "discipline-computational-electrochemistry"
+  ],
+  "plainDefinition": "A method that finds the easiest path between a starting and ending arrangement of atoms by connecting them with a chain of intermediate snapshots linked by imaginary springs, then relaxing the chain onto the lowest route.",
+  "scientificDefinition": "The nudged elastic band (NEB) method locates minimum-energy paths between two known minima by optimizing a discrete chain of images in which only the component of the true force perpendicular to the path and the component of the spring force parallel to it are retained ('nudging'); the climbing-image variant drives the highest image to the saddle point.",
+  "purpose": "It locates transition states and barriers for diffusion, surface reactions and solid-state transformations where good initial guesses for the saddle point are unavailable.",
+  "howItWorks": "Images are interpolated between reactant and product (linearly or via image-dependent pair potentials). At each iteration, forces are computed (typically with DFT), the local tangent is estimated, perpendicular true forces and parallel spring forces are combined, and images are moved with an optimizer such as FIRE or L-BFGS. In climbing-image NEB, the highest-energy image feels the inverted parallel component of the true force, converging precisely on the saddle point.",
+  "whyItMatters": "Barriers from NEB feed transition-state theory rates for kinetic Monte Carlo and microkinetic models of catalysts, batteries and semiconductors.",
+  "example": "Climbing-image NEB calculations of lithium hopping between octahedral sites in a cathode material give diffusion barriers used to rank candidate battery materials.",
+  "industryIds": [
+    "industry-energy",
+    "industry-materials-science",
+    "industry-chemicals",
+    "industry-semiconductor-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-potential-energy-surface",
+    "concept-transition-state-theory",
+    "concept-intrinsic-reaction-coordinate",
+    "concept-kinetic-monte-carlo"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-molecular-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "NEB force on image i",
+    "latex": "\\mathbf{F}_i = -\\nabla E(\\mathbf{R}_i)\\big|_\\perp + k\\left(|\\mathbf{R}_{i+1} - \\mathbf{R}_i| - |\\mathbf{R}_i - \\mathbf{R}_{i-1}|\\right)\\hat{\\boldsymbol\\tau}_i",
+    "description": "Perpendicular component of the true force plus a parallel spring force keeping images evenly spaced.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{R}_i",
+        "meaning": "coordinates of image i"
+      },
+      {
+        "symbol": "k",
+        "meaning": "spring constant"
+      },
+      {
+        "symbol": "\\hat{\\boldsymbol\\tau}_i",
+        "meaning": "unit tangent to the path at image i"
+      }
+    ]
+  },
+  "limitations": "NEB requires known endpoints and may converge to a path that is not the lowest overall; it is expensive (many images × many force calls) and struggles with complex multistep paths unless intermediate minima are identified.",
+  "references": [
+    {
+      "title": "A climbing image nudged elastic band method for finding saddle points and minimum energy paths",
+      "authors": [
+        "Graeme Henkelman",
+        "Blas P. Uberuaga",
+        "Hannes Jónsson"
+      ],
+      "year": 2000,
+      "type": "article",
+      "venue": "The Journal of Chemical Physics",
+      "doi": "10.1063/1.1329672",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "NEB",
+    "climbing image",
+    "minimum energy path",
+    "saddle point search",
+    "diffusion barrier"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

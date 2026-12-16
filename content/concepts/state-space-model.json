@@ -1,0 +1,66 @@
+{
+  "id": "concept-state-space-model",
+  "slug": "state-space-model",
+  "name": "State-space model (ecological time series)",
+  "aliases": [
+    "Hidden process model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-population-ecology"
+  ],
+  "plainDefinition": "A model that separates how a population really changes over time from the errors made when counting it.",
+  "scientificDefinition": "An ecological state-space model is a hierarchical time-series model with a latent process model describing true state dynamics (e.g., abundance with process noise) and an observation model linking states to data with sampling error; inference uses Kalman filtering for linear-Gaussian cases or MCMC, particle filters and Laplace approximations otherwise.",
+  "purpose": "It produces honest estimates of trends, density dependence and forecasts by not confusing measurement noise with real fluctuations.",
+  "howItWorks": "Specify, for example, log N_{t+1} = log N_t + r + β log N_t + ε_t for the true population and y_t = log N_t + η_t for counts. Filtering and smoothing estimate the hidden trajectory; parameters are estimated jointly, and forecasts propagate both noise sources.",
+  "whyItMatters": "Ignoring observation error biases density-dependence estimates and inflates apparent variability; state-space models are now standard in fisheries and wildlife analysis.",
+  "example": "Annual bird counts with large sampling error, fitted with a state-space Gompertz model, show a steady decline that raw counts obscured.",
+  "industryIds": [
+    "industry-government",
+    "industry-food-and-beverage"
+  ],
+  "relatedConceptIds": [
+    "concept-mark-recapture",
+    "concept-logistic-growth-model"
+  ],
+  "methodIds": [
+    "method-time-series-modeling",
+    "method-statistical-inference",
+    "method-data-assimilation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Process and observation equations",
+    "latex": "x_{t+1} = f(x_t,\\theta) + \\varepsilon_t,\\quad \\varepsilon_t\\sim\\mathcal{N}(0,\\sigma_p^2);\\qquad y_t = g(x_t) + \\eta_t,\\quad \\eta_t\\sim\\mathcal{N}(0,\\sigma_o^2)",
+    "description": "Hidden state dynamics with process noise and observations with measurement error.",
+    "variables": [
+      {
+        "symbol": "x_t",
+        "meaning": "true (latent) state"
+      },
+      {
+        "symbol": "y_t",
+        "meaning": "observation"
+      },
+      {
+        "symbol": "\\sigma_p^2",
+        "meaning": "process variance"
+      },
+      {
+        "symbol": "\\sigma_o^2",
+        "meaning": "observation variance"
+      }
+    ]
+  },
+  "limitations": "Process and observation variances can be weakly identifiable, especially in short series, requiring informative priors or replicate data.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "Kalman filter",
+    "observation error",
+    "process noise",
+    "hierarchical model"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

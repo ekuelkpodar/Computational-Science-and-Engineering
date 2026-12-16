@@ -1,0 +1,87 @@
+{
+  "id": "concept-posterior-predictive-check",
+  "slug": "posterior-predictive-check",
+  "name": "Posterior predictive check",
+  "aliases": [],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-probabilistic-programming"
+  ],
+  "plainDefinition": "A way to test a statistical model by using it to simulate new fake data sets and checking whether they look like the real data.",
+  "scientificDefinition": "A posterior predictive check compares observed data y with replicated data y^rep drawn from the posterior predictive distribution p(y^rep | y) = ∫ p(y^rep | θ) p(θ | y) dθ, using graphical comparisons or test statistics T(y) and posterior predictive p-values Pr(T(y^rep) ≥ T(y) | y) to detect model misfit.",
+  "purpose": "It is a central step of the Bayesian workflow, revealing systematic failures of a model — missing overdispersion, wrong tails, ignored structure — that parameter estimates alone hide.",
+  "howItWorks": "For each posterior draw of the parameters, simulate a replicated data set from the likelihood. Plot the replicated distributions against the observed data or compute discrepancy statistics such as the maximum, the proportion of zeros or autocorrelation. Systematic differences suggest how to revise the model.",
+  "whyItMatters": "Probabilistic programming makes these checks easy because the same program that defines the model can generate replicated data, encouraging iterative model criticism instead of blind fitting.",
+  "example": "A Poisson model for daily hospital admissions produces replicated series with far less variability than observed; the check prompts switching to a negative-binomial model with a day-of-week effect.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-insurance",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-bayes-theorem",
+    "concept-markov-chain-monte-carlo",
+    "concept-effective-sample-size"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-verification-and-validation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Posterior predictive distribution",
+    "latex": "p(y^{\\mathrm{rep}} \\mid y) = \\int p(y^{\\mathrm{rep}} \\mid \\theta)\\, p(\\theta \\mid y)\\, d\\theta",
+    "description": "Distribution of replicated data averaged over posterior uncertainty in the parameters.",
+    "variables": [
+      {
+        "symbol": "y^{\\mathrm{rep}}",
+        "meaning": "replicated data"
+      },
+      {
+        "symbol": "y",
+        "meaning": "observed data"
+      },
+      {
+        "symbol": "\\theta",
+        "meaning": "model parameters"
+      }
+    ]
+  },
+  "limitations": "Checks use the data twice and are therefore conservative, posterior predictive p-values are not uniformly distributed under the true model, and a model can pass the chosen checks while failing in aspects not examined.",
+  "references": [
+    {
+      "title": "Bayesian Data Analysis",
+      "authors": [
+        "Andrew Gelman",
+        "John B. Carlin",
+        "Hal S. Stern",
+        "David B. Dunson",
+        "Aki Vehtari",
+        "Donald B. Rubin"
+      ],
+      "year": 2013,
+      "type": "book",
+      "publisher": "CRC Press"
+    },
+    {
+      "title": "Bayesian workflow",
+      "authors": [
+        "Andrew Gelman",
+        "Aki Vehtari",
+        "Daniel Simpson"
+      ],
+      "year": 2020,
+      "type": "preprint",
+      "venue": "arXiv"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "model checking",
+    "Bayesian workflow",
+    "replicated data",
+    "model criticism"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

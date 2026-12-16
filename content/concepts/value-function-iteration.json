@@ -1,0 +1,91 @@
+{
+  "id": "concept-value-function-iteration",
+  "slug": "value-function-iteration",
+  "name": "Value function iteration",
+  "aliases": [
+    "VFI"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-economics",
+    "discipline-computational-macroeconomics",
+    "discipline-computational-microeconomics"
+  ],
+  "plainDefinition": "A way of solving long-term planning problems — like how much a household should save each year — by repeatedly improving a guess of how valuable each situation is until the guess stops changing.",
+  "scientificDefinition": "Value function iteration solves the Bellman equation V(x) = max_{a∈Γ(x)}{u(x, a) + βE[V(x') | x, a]} by iterating the Bellman operator T on a discretized state space, V_{k+1} = TV_k; because T is a contraction with modulus β < 1, the iterates converge geometrically to the unique fixed point from any bounded initial guess, and the maximizing actions give the optimal policy.",
+  "purpose": "It computes optimal decision rules for consumption–saving, investment, job search, inventory and many other dynamic economic problems without closed-form solutions.",
+  "howItWorks": "Discretize the state (e.g. capital and productivity grids, with Tauchen or Rouwenhorst discretization of AR(1) shocks); initialize V; for each grid point maximize the right-hand side over a choice grid or with continuous optimization and interpolation; update and repeat until sup-norm change is below tolerance. Accelerations include Howard's policy improvement, McQueen–Porteus bounds, multigrid and exploiting monotonicity or concavity of the policy.",
+  "whyItMatters": "It is the most robust general-purpose method for dynamic programming in economics and a standard first tool before faster but more fragile approaches.",
+  "example": "In the stochastic growth model, iterating on a 500-point capital grid with a 7-state productivity process converges to a saving rule that can be compared with the known closed form when utility is logarithmic and depreciation is full.",
+  "industryIds": [
+    "industry-government",
+    "industry-investment-management",
+    "industry-banking"
+  ],
+  "relatedConceptIds": [
+    "concept-bellman-equation",
+    "concept-endogenous-grid-method",
+    "concept-projection-method",
+    "concept-curse-of-dimensionality",
+    "concept-markov-decision-process"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Bellman operator iteration",
+    "latex": "V_{k+1}(x) = \\max_{a\\in\\Gamma(x)}\\Big\\{u(x,a) + \\beta\\,\\mathbb E\\big[V_k(x')\\mid x,a\\big]\\Big\\},\\qquad \\lVert V_{k+1}-V^*\\rVert_\\infty \\le \\beta\\lVert V_k - V^*\\rVert_\\infty",
+    "description": "Each iteration applies the Bellman operator; contraction guarantees geometric convergence.",
+    "variables": [
+      {
+        "symbol": "V_k",
+        "meaning": "value function at iteration k"
+      },
+      {
+        "symbol": "u",
+        "meaning": "period payoff"
+      },
+      {
+        "symbol": "\\beta",
+        "meaning": "discount factor"
+      },
+      {
+        "symbol": "\\Gamma(x)",
+        "meaning": "feasible actions at state x"
+      }
+    ]
+  },
+  "limitations": "Suffers from the curse of dimensionality (grid size grows exponentially with state variables), converges slowly when β is close to 1, and discretization of choices introduces approximation error unless interpolation is used.",
+  "references": [
+    {
+      "title": "Numerical Methods in Economics",
+      "authors": [
+        "Kenneth L. Judd"
+      ],
+      "type": "book",
+      "year": 1998,
+      "publisher": "MIT Press"
+    },
+    {
+      "title": "Recursive Macroeconomic Theory",
+      "authors": [
+        "Lars Ljungqvist",
+        "Thomas J. Sargent"
+      ],
+      "type": "book",
+      "year": 2018,
+      "publisher": "MIT Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "dynamic programming",
+    "contraction mapping",
+    "policy function",
+    "discretization"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

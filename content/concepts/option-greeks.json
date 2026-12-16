@@ -1,0 +1,77 @@
+{
+  "id": "concept-option-greeks",
+  "slug": "option-greeks",
+  "name": "Option Greeks",
+  "aliases": [
+    "Greeks",
+    "option sensitivities"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-finance",
+    "discipline-quantitative-finance",
+    "discipline-computational-risk-management"
+  ],
+  "plainDefinition": "Numbers that say how much an option's value changes when one input changes — the stock price, volatility, time or interest rate — used by traders to hedge.",
+  "scientificDefinition": "The Greeks are partial derivatives of a derivative's value V with respect to model inputs: delta ∂V/∂S, gamma ∂²V/∂S², vega ∂V/∂σ, theta ∂V/∂t and rho ∂V/∂r, plus higher-order and cross sensitivities (vanna, volga); for portfolios they are aggregated by risk factor.",
+  "purpose": "They drive hedging decisions, define risk limits on trading desks and feed sensitivity-based regulatory capital calculations.",
+  "howItWorks": "For Black–Scholes they are closed-form (call delta = N(d₁)). Otherwise they are computed by finite-difference bumping (re-pricing with shifted inputs and common random numbers), pathwise differentiation of simulated payoffs, likelihood-ratio weighting for discontinuous payoffs, or adjoint algorithmic differentiation, which delivers all first-order sensitivities at a small multiple of the cost of one valuation.",
+  "whyItMatters": "A desk that is delta-neutral but short gamma loses money on large moves in either direction; Greeks make such exposures visible and manageable.",
+  "example": "A call with delta 0.55 gains about 0.55 for each 1-unit rise in the stock, so a market maker who sold 100 such calls on 100 shares each buys about 5,500 shares to hedge.",
+  "industryIds": [
+    "industry-banking",
+    "industry-investment-management"
+  ],
+  "relatedConceptIds": [
+    "concept-black-scholes-equation",
+    "concept-adjoint-algorithmic-differentiation",
+    "concept-monte-carlo-option-pricing",
+    "concept-implied-volatility"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Black–Scholes delta and gamma of a call",
+    "latex": "\\Delta = \\frac{\\partial C}{\\partial S} = N(d_1),\\qquad \\Gamma = \\frac{\\partial^2 C}{\\partial S^2} = \\frac{\\varphi(d_1)}{S\\sigma\\sqrt{T}}",
+    "description": "First and second sensitivity of a European call price to the underlying price.",
+    "variables": [
+      {
+        "symbol": "N",
+        "meaning": "standard normal CDF"
+      },
+      {
+        "symbol": "\\varphi",
+        "meaning": "standard normal density"
+      },
+      {
+        "symbol": "d_1",
+        "meaning": "Black–Scholes d₁ term"
+      }
+    ]
+  },
+  "limitations": "Greeks are local, model-dependent derivatives: they describe small moves under the assumed model, can be unstable near barriers and expiry, and miss the large discontinuous moves and correlation shifts that cause the biggest losses.",
+  "references": [
+    {
+      "title": "Options, Futures, and Other Derivatives",
+      "authors": [
+        "John C. Hull"
+      ],
+      "type": "book",
+      "year": 2018,
+      "publisher": "Pearson"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "delta",
+    "gamma",
+    "vega",
+    "hedging",
+    "sensitivities"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

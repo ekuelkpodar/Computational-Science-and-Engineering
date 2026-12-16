@@ -1,0 +1,82 @@
+{
+  "id": "concept-positive-matrix-factorization",
+  "slug": "positive-matrix-factorization",
+  "name": "Positive matrix factorization",
+  "aliases": [
+    "PMF",
+    "receptor modeling"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-pollution-modeling",
+    "discipline-environmental-informatics"
+  ],
+  "plainDefinition": "A data-analysis method that untangles mixed pollution measurements into a few contributing sources — like traffic, sea salt and industry — and how much each contributed on each day.",
+  "scientificDefinition": "Positive matrix factorization (PMF) is a weighted least-squares receptor model that factorizes a matrix of measured species concentrations X (samples × species) into non-negative source contributions G and source profiles F, X = GF + E, minimizing the uncertainty-scaled residual Q = Σ(e_ij/σ_ij)²; it is the standard tool for particulate-matter source apportionment.",
+  "purpose": "It identifies and quantifies pollution sources from monitoring data without requiring emission inventories or dispersion modeling.",
+  "howItWorks": "Speciated measurements (elements, ions, carbon fractions, VOCs) and their uncertainties are assembled. The number of factors is chosen by examining Q, residuals and interpretability. The constrained problem is solved iteratively (e.g. the multilinear engine in EPA PMF). Rotational ambiguity is explored with Fpeak and displacement/bootstrap error estimates. Factors are named by comparing profiles with known source signatures (e.g. Na and Cl for sea salt, V and Ni for residual oil).",
+  "whyItMatters": "Source apportionment results guide targeted control strategies and evaluate whether emission inventories match reality.",
+  "example": "PMF of a year of daily PM2.5 composition at an urban site separates secondary sulfate, traffic, biomass burning and road dust, showing biomass burning dominates winter peaks.",
+  "industryIds": [
+    "industry-environmental-services",
+    "industry-government",
+    "industry-public-health"
+  ],
+  "relatedConceptIds": [
+    "concept-emission-inventory",
+    "concept-multivariate-curve-resolution",
+    "concept-chemical-transport-model"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "PMF objective function",
+    "latex": "Q = \\sum_{i=1}^{n}\\sum_{j=1}^{m}\\left(\\frac{x_{ij} - \\sum_{k=1}^{p} g_{ik}f_{kj}}{\\sigma_{ij}}\\right)^2, \\quad g_{ik}\\ge 0,\\; f_{kj}\\ge 0",
+    "description": "Uncertainty-weighted squared residuals minimized under non-negativity constraints.",
+    "variables": [
+      {
+        "symbol": "x_{ij}",
+        "meaning": "concentration of species j in sample i"
+      },
+      {
+        "symbol": "g_{ik}",
+        "meaning": "contribution of factor k to sample i"
+      },
+      {
+        "symbol": "f_{kj}",
+        "meaning": "profile of factor k for species j"
+      },
+      {
+        "symbol": "\\sigma_{ij}",
+        "meaning": "measurement uncertainty"
+      }
+    ]
+  },
+  "limitations": "Results depend on the chosen number of factors and on uncertainty estimates; collinear sources (co-located or co-varying) may merge; rotational ambiguity remains; factor naming is subjective.",
+  "references": [
+    {
+      "title": "Positive matrix factorization: a non-negative factor model with optimal utilization of error estimates of data values",
+      "authors": [
+        "Pentti Paatero",
+        "Unto Tapper"
+      ],
+      "year": 1994,
+      "type": "article",
+      "venue": "Environmetrics",
+      "doi": "10.1002/env.3170050203",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "PMF",
+    "receptor model",
+    "source apportionment",
+    "non-negative matrix factorization"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

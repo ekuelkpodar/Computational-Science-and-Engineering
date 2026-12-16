@@ -1,0 +1,78 @@
+{
+  "id": "concept-activation-function",
+  "slug": "activation-function",
+  "name": "Activation function",
+  "aliases": [
+    "Transfer function",
+    "Nonlinearity"
+  ],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-deep-learning"
+  ],
+  "plainDefinition": "The small nonlinear 'switch' applied inside every artificial neuron that lets a neural network represent curved, complex relationships instead of only straight lines.",
+  "scientificDefinition": "An activation function σ: ℝ → ℝ is a fixed nonlinearity applied elementwise to a layer's pre-activations; common choices include the rectified linear unit max(0, z), the logistic sigmoid 1/(1+e^{−z}), tanh, GELU and SiLU. Without it, a composition of affine layers collapses to a single affine map.",
+  "purpose": "It supplies the nonlinearity that gives neural networks their expressive power and strongly affects how well gradients flow during training.",
+  "howItWorks": "After a neuron computes its weighted sum z, the activation transforms it: ReLU passes positive values unchanged and zeroes negatives, sigmoid squashes to (0,1), tanh to (−1,1). Its derivative enters backpropagation, so saturating functions with near-zero slopes slow learning in deep networks, while ReLU-family functions keep gradients alive for positive inputs. Smooth activations (tanh, SiLU) are preferred in PINNs because higher derivatives are required.",
+  "whyItMatters": "Choosing activations affects trainability, accuracy and even the smoothness of a learned physical field.",
+  "example": "Switching a 20-layer network's hidden activations from sigmoid to ReLU typically lets it train in far fewer epochs because the gradients no longer shrink by a factor of at most 0.25 at every layer.",
+  "industryIds": [
+    "industry-artificial-intelligence"
+  ],
+  "relatedConceptIds": [
+    "concept-neural-network",
+    "concept-vanishing-gradient-problem",
+    "concept-backpropagation"
+  ],
+  "methodIds": [
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Rectified linear unit",
+    "latex": "\\mathrm{ReLU}(z) = \\max(0, z),\\qquad \\mathrm{ReLU}'(z) = \\begin{cases}1 & z>0\\\\ 0 & z<0\\end{cases}",
+    "description": "Piecewise-linear activation whose derivative is one for positive inputs.",
+    "variables": [
+      {
+        "symbol": "z",
+        "meaning": "pre-activation value"
+      }
+    ]
+  },
+  "limitations": "ReLU units can 'die' when inputs stay negative, ReLU networks have zero second derivatives (problematic for PDE residuals), and no single activation is best for all tasks.",
+  "references": [
+    {
+      "title": "Deep sparse rectifier neural networks",
+      "authors": [
+        "Xavier Glorot",
+        "Antoine Bordes",
+        "Yoshua Bengio"
+      ],
+      "year": 2011,
+      "type": "article",
+      "venue": "Proceedings of the Fourteenth International Conference on Artificial Intelligence and Statistics (AISTATS)",
+      "peerReviewed": true
+    },
+    {
+      "title": "Deep Learning",
+      "authors": [
+        "Ian Goodfellow",
+        "Yoshua Bengio",
+        "Aaron Courville"
+      ],
+      "year": 2016,
+      "type": "book",
+      "publisher": "MIT Press"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "ReLU",
+    "sigmoid",
+    "tanh",
+    "GELU",
+    "nonlinearity"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

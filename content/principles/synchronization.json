@@ -1,0 +1,130 @@
+{
+  "id": "principle-synchronization",
+  "slug": "synchronization",
+  "name": "Synchronization",
+  "icon": "Timer",
+  "summary": "Synchronization is the adjustment of rhythms of interacting oscillators so that they come to move in step, from fireflies and heart cells to power grids and clocks.",
+  "explanation": "When oscillating units are coupled, they can lock their frequencies and phases even if their natural frequencies differ. Huygens observed this in pendulum clocks; today it is studied in cardiac pacemaker cells, circadian rhythms, flashing fireflies, neural oscillations, laser arrays, power-grid generators and audience applause. The Kuramoto model shows that synchronization emerges abruptly once coupling exceeds a critical value relative to the spread of natural frequencies, an example of a non-equilibrium phase transition. Master stability functions determine whether identical coupled chaotic systems can synchronize on a given network. Synchronization can be beneficial (coherent heart contraction, stable grid frequency) or harmful (epileptic seizures, bridge oscillations caused by synchronized footsteps). Computational methods include phase reduction, numerical integration of coupled oscillators, network spectral analysis and measures of phase coherence from data.",
+  "applications": [
+    {
+      "domain": "Physiology",
+      "title": "Cardiac pacemaker synchronization",
+      "disciplineId": "discipline-computational-cardiology",
+      "modeled": "How cells in the sinoatrial node fire together to set the heartbeat.",
+      "systemRepresentation": "Networks of coupled excitable or oscillatory cell models (e.g. Hodgkin-Huxley-type ionic models) linked by gap junction conductances.",
+      "changesOverTime": "Cells with slightly different intrinsic rates converge to a common rhythm.",
+      "assumptions": "Electrical coupling through gap junctions, deterministic ionic currents, simplified tissue geometry.",
+      "sharedProperties": "Frequency locking of heterogeneous oscillators as in the Kuramoto model.",
+      "analogyBreaksDown": "Cardiac cells are excitable and coupled through a physical tissue with conduction delays, and pathological rhythms involve spatial waves (reentry) not captured by phase-only models."
+    },
+    {
+      "domain": "Engineering",
+      "title": "Frequency synchronization in power grids",
+      "disciplineId": "discipline-computational-electrical-grid-modeling",
+      "modeled": "Keeping all generators rotating at the common grid frequency.",
+      "systemRepresentation": "Swing equations for generators coupled through transmission line admittances, a second-order Kuramoto-like model.",
+      "changesOverTime": "Generator phases and frequencies respond to load changes and faults, either resynchronizing or losing synchrony.",
+      "assumptions": "Lossless lines, constant mechanical power, classical generator model, small frequency deviations.",
+      "sharedProperties": "Coupled phase oscillators with a synchronization threshold depending on coupling and heterogeneity.",
+      "analogyBreaksDown": "Grid synchrony is actively maintained by control systems and protection devices, and inverter-based renewables lack rotating inertia, so the oscillator analogy covers only part of grid dynamics."
+    },
+    {
+      "domain": "Neuroscience",
+      "title": "Neural oscillations and synchrony",
+      "disciplineId": "discipline-computational-neurodynamics",
+      "modeled": "Rhythmic coordinated activity of neural populations, such as gamma or theta rhythms, and pathological synchrony in epilepsy.",
+      "systemRepresentation": "Coupled neuron or neural-mass models; phase-locking statistics computed from recordings.",
+      "changesOverTime": "Populations transiently synchronize and desynchronize with tasks and states.",
+      "assumptions": "Phase reduction valid for weakly coupled limit-cycle oscillators; measured signals reflect population phases.",
+      "sharedProperties": "Phase locking, coupling thresholds and network effects shared with fireflies and power grids.",
+      "analogyBreaksDown": "Neural synchrony is transient, task-dependent and regulated by inhibition and neuromodulation; many neurons are not autonomous oscillators, so phase-oscillator models are approximations."
+    },
+    {
+      "domain": "Biology",
+      "title": "Circadian clocks and entrainment",
+      "disciplineId": "discipline-computational-chronobiology",
+      "modeled": "How internal 24-hour clocks synchronize to day-night cycles and to each other in tissues.",
+      "systemRepresentation": "Gene regulatory oscillator models with delayed negative feedback, forced by periodic light input.",
+      "changesOverTime": "The internal clock phase shifts to align with environmental cues, e.g. after jet lag.",
+      "assumptions": "Limit-cycle oscillator, periodic forcing of known form, coupling among clock neurons.",
+      "sharedProperties": "Entrainment by external forcing and mutual synchronization, as in coupled pendulums.",
+      "analogyBreaksDown": "Molecular clocks are noisy, temperature-compensated and embedded in physiology, and entrainment is mediated by specific signaling pathways rather than mechanical coupling."
+    },
+    {
+      "domain": "Social science",
+      "title": "Synchronization of collective human behavior",
+      "disciplineId": "discipline-computational-collective-behavior",
+      "modeled": "Rhythmic applause, synchronized walking on footbridges and coordination in groups.",
+      "systemRepresentation": "Coupled oscillator or agent-based models in which individuals adjust timing based on perceived rhythms of others.",
+      "changesOverTime": "Individuals' timing converges to a common rhythm or periodically loses and regains synchrony.",
+      "assumptions": "Individuals act as phase oscillators with perceptual coupling of known strength.",
+      "sharedProperties": "Threshold onset of synchrony with increasing coupling or group size, as in Kuramoto models.",
+      "analogyBreaksDown": "People choose whether to coordinate, can anticipate, and respond to social norms, so synchrony can be strategic rather than an automatic consequence of coupling."
+    }
+  ],
+  "mathematicalForms": [
+    {
+      "name": "Kuramoto model",
+      "latex": "\\frac{d\\theta_i}{dt} = \\omega_i + \\frac{K}{N}\\sum_{j=1}^{N}\\sin(\\theta_j - \\theta_i)",
+      "description": "Phase oscillators with heterogeneous natural frequencies synchronize when coupling K exceeds a critical value.",
+      "variables": [
+        {
+          "symbol": "\\theta_i",
+          "meaning": "phase of oscillator i"
+        },
+        {
+          "symbol": "\\omega_i",
+          "meaning": "natural frequency"
+        },
+        {
+          "symbol": "K",
+          "meaning": "coupling strength"
+        },
+        {
+          "symbol": "N",
+          "meaning": "number of oscillators"
+        }
+      ]
+    },
+    {
+      "name": "Order parameter",
+      "latex": "r\\,e^{i\\psi} = \\frac{1}{N}\\sum_{j=1}^{N} e^{i\\theta_j}",
+      "description": "Measures phase coherence: r near 0 means incoherence, r near 1 means full synchrony.",
+      "variables": [
+        {
+          "symbol": "r",
+          "meaning": "degree of synchrony"
+        },
+        {
+          "symbol": "\\psi",
+          "meaning": "mean phase"
+        }
+      ]
+    }
+  ],
+  "caution": "Kuramoto-type equations describe heart cells, generators, neurons, clocks and applauding audiences, but coupling arises through gap junctions, transmission lines, synapses, signaling molecules or perception and choice. Similar synchronization thresholds do not imply that the same interventions will restore or break synchrony, and many real units are not true autonomous oscillators.",
+  "relatedPrincipleIds": [
+    "principle-collective-behavior",
+    "principle-interaction",
+    "principle-phase-transitions",
+    "principle-self-organization",
+    "principle-stability"
+  ],
+  "methodIds": [
+    "method-dynamical-systems",
+    "method-network-modeling",
+    "method-differential-equations",
+    "method-signal-processing"
+  ],
+  "keywords": [
+    "Kuramoto model",
+    "phase locking",
+    "entrainment",
+    "coupled oscillators",
+    "order parameter",
+    "synchrony"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

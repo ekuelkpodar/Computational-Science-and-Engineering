@@ -1,0 +1,227 @@
+{
+  "id": "method-time-series-modeling",
+  "number": 22,
+  "slug": "time-series-modeling",
+  "name": "Time-series modeling",
+  "icon": "LineChart",
+  "definition": "Time-series modeling analyzes sequences of observations indexed by time to describe their dependence structure, decompose trend and seasonality, forecast future values and detect changes, using statistical, state-space and machine-learning models.",
+  "whatItDoes": "Time-series methods exploit the fact that successive observations are correlated. Classical models (ARIMA, exponential smoothing) capture autocorrelation, trend and seasonality; volatility models (GARCH) capture changing variance; vector autoregressions describe interacting series; state-space models with Kalman filtering handle latent components and missing data; and deep sequence models (LSTMs, temporal convolutional networks, transformers) learn complex patterns across many related series. Rigorous backtesting with rolling origins evaluates forecasts, and probabilistic forecasts quantify uncertainty.",
+  "whenToUse": [
+    "Future values of a measured quantity—demand, load, prices, case counts—must be forecast",
+    "Seasonal patterns, trends and anomalies must be separated and monitored",
+    "Change points or regime shifts must be detected in streaming data",
+    "Dynamic relationships and lead–lag effects among several series must be quantified"
+  ],
+  "whenNotToUse": [
+    "The system is about to change structurally (new policy, pandemic shock) and history is not representative",
+    "Only very short series are available with no related series to borrow strength from",
+    "Mechanistic understanding of causes is needed; pure time-series fits do not identify causal mechanisms"
+  ],
+  "requiredData": [
+    "Time-stamped observations at regular or known irregular intervals",
+    "Calendar and event information (holidays, promotions)",
+    "Exogenous covariates (weather, prices)",
+    "Forecast horizon and evaluation metric"
+  ],
+  "assumptions": [
+    "The process is stationary after transformation (differencing, detrending) or its nonstationarity is explicitly modeled",
+    "Past patterns persist into the forecast horizon",
+    "Observation errors and missing values are handled by the model or preprocessing"
+  ],
+  "mathematicalFoundationIds": [
+    "math-statistics",
+    "math-stochastic-processes",
+    "math-probability-theory",
+    "math-linear-algebra",
+    "math-fourier-analysis"
+  ],
+  "costConsiderations": "Univariate ARIMA and exponential smoothing fits take milliseconds per series, but forecasting millions of retail SKUs needs automated parallel fitting or global models. Kalman filtering is linear in series length. Deep forecasting models require GPU training on large panels of series. Rolling-origin backtesting multiplies cost by the number of forecast origins.",
+  "outputs": [
+    "Point and probabilistic forecasts with prediction intervals",
+    "Trend, seasonal and residual components",
+    "Detected anomalies and change points",
+    "Estimated autocorrelation and impulse responses",
+    "Forecast accuracy metrics (MAE, MAPE, CRPS)"
+  ],
+  "applications": [
+    "Electricity load and renewable generation forecasting",
+    "Retail demand forecasting for inventory planning",
+    "Financial volatility modeling and risk management",
+    "Epidemic surveillance and outbreak detection",
+    "Predictive maintenance from equipment sensor streams",
+    "Macroeconomic forecasting with vector autoregressions"
+  ],
+  "industryIds": [
+    "industry-electricity",
+    "industry-retail",
+    "industry-financial-services",
+    "industry-public-health",
+    "industry-industrial-manufacturing",
+    "industry-supply-chains",
+    "industry-weather-forecasting"
+  ],
+  "toolIds": [
+    "tool-statsmodels",
+    "tool-prophet",
+    "tool-sktime",
+    "tool-arch",
+    "tool-r",
+    "tool-pandas",
+    "tool-pytorch"
+  ],
+  "educationalExamples": [
+    "Decompose monthly airline passenger data into trend and seasonality and fit a seasonal ARIMA",
+    "Compare naive, exponential smoothing and ARIMA forecasts with rolling-origin cross-validation",
+    "Fit a GARCH(1,1) model to daily stock returns and plot conditional volatility"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-arima-models",
+      "name": "ARIMA and seasonal ARIMA",
+      "description": "Autoregressive integrated moving average models difference a series to stationarity and model it with lagged values and lagged errors; identified with ACF/PACF plots or information criteria (Box–Jenkins).",
+      "useCase": "Short-term forecasting of univariate series with autocorrelation and seasonality"
+    },
+    {
+      "id": "algorithm-exponential-smoothing-ets",
+      "name": "Exponential smoothing (ETS, Holt–Winters)",
+      "description": "Weighted averages with exponentially decaying weights for level, trend and seasonal components, formalized as innovations state-space models.",
+      "useCase": "Robust automatic forecasting of many business series",
+      "complexity": "O(n) per series"
+    },
+    {
+      "id": "algorithm-garch-volatility",
+      "name": "GARCH volatility models",
+      "description": "Model conditional variance as depending on past squared shocks and past variance, capturing volatility clustering.",
+      "useCase": "Financial risk measurement and option pricing"
+    },
+    {
+      "id": "algorithm-vector-autoregression",
+      "name": "Vector autoregression",
+      "description": "Models several series jointly as linear functions of their own and each other's lags; impulse responses and Granger causality tests summarize dynamics.",
+      "useCase": "Macroeconomics and multivariate sensor systems"
+    },
+    {
+      "id": "algorithm-state-space-kalman-forecasting",
+      "name": "Structural state-space models",
+      "description": "Represent a series as latent level, trend, seasonal and regression components evolving stochastically, estimated with the Kalman filter and smoother.",
+      "useCase": "Series with missing data, irregular sampling or interpretable components"
+    },
+    {
+      "id": "algorithm-change-point-detection",
+      "name": "Change-point detection",
+      "description": "Identifies times where statistical properties shift using CUSUM, Bayesian online change-point detection or penalized segmentation (PELT).",
+      "useCase": "Monitoring processes, detecting regime shifts",
+      "complexity": "O(n) for PELT under mild conditions"
+    },
+    {
+      "id": "algorithm-recurrent-and-transformer-forecasters",
+      "name": "Deep sequence forecasters",
+      "description": "LSTMs, temporal convolutional networks and transformer-based models learn from large panels of related series and produce probabilistic multi-horizon forecasts.",
+      "useCase": "Large-scale demand and traffic forecasting with many covariates"
+    },
+    {
+      "id": "algorithm-seasonal-trend-decomposition",
+      "name": "STL seasonal-trend decomposition",
+      "description": "Decomposes a series into trend, seasonal and remainder components using iterated LOESS smoothing.",
+      "useCase": "Exploratory analysis and anomaly detection"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-signal-processing",
+    "method-statistical-inference",
+    "method-machine-learning",
+    "method-data-assimilation",
+    "method-stochastic-modeling"
+  ],
+  "equations": [
+    {
+      "name": "ARMA(p,q) model",
+      "latex": "X_t = c + \\sum_{i=1}^{p} \\phi_i X_{t-i} + \\varepsilon_t + \\sum_{j=1}^{q} \\theta_j \\varepsilon_{t-j}",
+      "description": "The current value depends linearly on p past values and q past shocks plus a new white-noise shock.",
+      "variables": [
+        {
+          "symbol": "\\phi_i",
+          "meaning": "autoregressive coefficients"
+        },
+        {
+          "symbol": "\\theta_j",
+          "meaning": "moving-average coefficients"
+        },
+        {
+          "symbol": "\\varepsilon_t",
+          "meaning": "white noise"
+        }
+      ]
+    },
+    {
+      "name": "GARCH(1,1) conditional variance",
+      "latex": "\\sigma_t^2 = \\omega + \\alpha\\, \\varepsilon_{t-1}^2 + \\beta\\, \\sigma_{t-1}^2",
+      "description": "Today's variance depends on yesterday's squared shock and yesterday's variance, producing volatility clustering.",
+      "variables": [
+        {
+          "symbol": "\\sigma_t^2",
+          "meaning": "conditional variance"
+        },
+        {
+          "symbol": "\\omega, \\alpha, \\beta",
+          "meaning": "nonnegative parameters"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Time Series Analysis: Forecasting and Control",
+      "authors": [
+        "George E. P. Box",
+        "Gwilym M. Jenkins",
+        "Gregory C. Reinsel",
+        "Greta M. Ljung"
+      ],
+      "year": 2015,
+      "type": "book",
+      "publisher": "Wiley"
+    },
+    {
+      "title": "Forecasting: Principles and Practice",
+      "authors": [
+        "Rob J. Hyndman",
+        "George Athanasopoulos"
+      ],
+      "year": 2021,
+      "type": "book",
+      "publisher": "OTexts"
+    },
+    {
+      "title": "Time Series Analysis",
+      "authors": [
+        "James D. Hamilton"
+      ],
+      "year": 1994,
+      "type": "book",
+      "publisher": "Princeton University Press"
+    },
+    {
+      "title": "Time Series Analysis by State Space Methods",
+      "authors": [
+        "James Durbin",
+        "Siem Jan Koopman"
+      ],
+      "year": 2012,
+      "type": "book",
+      "publisher": "Oxford University Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "forecasting",
+    "ARIMA",
+    "seasonality",
+    "volatility",
+    "state-space models",
+    "change points"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

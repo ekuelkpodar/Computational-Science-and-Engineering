@@ -1,0 +1,290 @@
+{
+  "id": "discipline-computational-radiology",
+  "slug": "computational-radiology",
+  "name": "Computational radiology",
+  "aliases": [
+    "Radiology AI",
+    "Computational medical image analysis"
+  ],
+  "primaryCategoryId": "category-15",
+  "categoryIds": [
+    "category-15"
+  ],
+  "summary": "Computational radiology reconstructs, analyzes and quantifies CT, MRI, X-ray, ultrasound and PET images with algorithms that detect findings, segment anatomy and extract measurable imaging biomarkers.",
+  "beginnerExplanation": "Radiologists read X-rays, CT scans and MRI scans to find broken bones, tumors, bleeding or pneumonia. A single CT scan can contain hundreds of image slices, and busy departments read thousands of scans a day. Computational radiology helps by turning raw scanner signals into clear images, automatically outlining organs or tumors in 3D, measuring how big a lesion is and whether it has grown, and flagging urgent findings such as brain bleeds so they are read first. Computers do the repetitive measuring; radiologists interpret the results in the context of the whole patient.",
+  "technicalExplanation": "The pipeline begins with image reconstruction: filtered back-projection and iterative or deep-learning reconstruction for CT, Fourier and compressed-sensing reconstruction of undersampled k-space in MRI. Images arrive as DICOM series with physical spacing and intensity calibration (Hounsfield units in CT). Preprocessing includes resampling, intensity normalization, bias-field correction and rigid or deformable registration to align time points or modalities. Segmentation uses 2D/3D U-Net-family networks (nnU-Net is a strong self-configuring baseline), detection uses region-proposal or anchor-free detectors, and classification uses CNNs or vision transformers. Radiomics extracts hand-crafted shape, intensity and texture features (gray-level co-occurrence and run-length matrices) for statistical modeling, though feature reproducibility across scanners and protocols is a known problem. Evaluation uses Dice and Hausdorff distances for segmentation, FROC for detection and reader studies for clinical impact. Regulatory clearance, PACS integration, robustness to vendor and protocol variation and monitoring after deployment are central practical concerns.",
+  "studies": "How anatomy and pathology appear in medical images, how images are formed from physical measurements, and how quantitative image features relate to diagnosis, staging, treatment response and prognosis.",
+  "uses": [
+    "Triage of urgent findings such as intracranial hemorrhage or pneumothorax",
+    "Automated organ and tumor segmentation for measurement and radiotherapy planning",
+    "Lung nodule detection and growth tracking",
+    "Low-dose CT and accelerated MRI reconstruction",
+    "Quantitative imaging biomarkers such as liver fat or coronary calcium scores"
+  ],
+  "problemsSolved": [
+    "Reading backlogs that delay reporting of critical findings",
+    "Variability in manual lesion measurements between readers",
+    "Radiation dose and long scan times that limit imaging",
+    "Laborious manual contouring of organs for radiotherapy"
+  ],
+  "buildIdeas": [
+    "A lung segmentation model on public chest CT data using MONAI and nnU-Net-style preprocessing",
+    "A radiomics feature extraction and reproducibility study across two simulated noise levels",
+    "A filtered back-projection reconstruction of a Shepp–Logan phantom from a simulated sinogram"
+  ],
+  "inputs": [
+    "DICOM image series (CT, MRI, radiographs, PET, ultrasound)",
+    "Raw projection or k-space data for reconstruction research",
+    "Radiology reports and annotations",
+    "Clinical and outcome data"
+  ],
+  "outputs": [
+    "Reconstructed images",
+    "Organ and lesion segmentations",
+    "Detection boxes and prioritization flags",
+    "Quantitative imaging biomarkers and radiomic features"
+  ],
+  "howItWorks": {
+    "inputs": "Scanner raw data or reconstructed DICOM series are collected with metadata on spacing, protocol and vendor.",
+    "model": "Physics-based reconstruction operators and deep networks for segmentation, detection and classification model the imaging task.",
+    "processing": "Images are reconstructed, harmonized, registered and passed through trained networks or radiomics pipelines, with performance checked across scanners and sites.",
+    "outputs": "Results appear as overlays, measurements and worklist priorities within PACS for radiologist review."
+  },
+  "conceptIds": [
+    "concept-radiomics",
+    "concept-u-net",
+    "concept-image-registration",
+    "concept-dicom",
+    "concept-filtered-back-projection",
+    "concept-hounsfield-unit",
+    "concept-dataset-shift"
+  ],
+  "mathematicalFoundationIds": [
+    "math-linear-algebra",
+    "math-fourier-analysis",
+    "math-optimization-theory",
+    "math-statistics",
+    "math-integral-equations"
+  ],
+  "algorithms": [
+    "Filtered back-projection",
+    "Iterative reconstruction (SART, model-based)",
+    "Compressed-sensing MRI reconstruction",
+    "nnU-Net segmentation",
+    "Deformable registration (B-spline, diffeomorphic demons)",
+    "Gray-level co-occurrence texture analysis"
+  ],
+  "models": [
+    "3D U-Net",
+    "Vision transformers and hybrid CNN–transformer segmenters",
+    "Radiomics signatures with penalized regression",
+    "Unrolled physics-informed reconstruction networks"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-inverse-problems",
+    "method-signal-processing",
+    "method-scientific-visualization",
+    "method-verification-and-validation"
+  ],
+  "industries": [
+    {
+      "id": "industry-hospitals",
+      "explanation": "Radiology departments use triage and measurement algorithms to manage reading workload and speed critical-result reporting."
+    },
+    {
+      "id": "industry-medical-devices",
+      "explanation": "Scanner manufacturers embed reconstruction and post-processing algorithms that reduce dose and scan time."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Oncology trials rely on consistent quantitative tumor measurements to assess treatment response."
+    },
+    {
+      "id": "industry-artificial-intelligence",
+      "explanation": "Imaging is one of the largest application areas for regulated medical AI products, driving demand for robust validation."
+    }
+  ],
+  "applications": [
+    "Intracranial hemorrhage detection on head CT",
+    "Mammography screening support",
+    "Radiotherapy organ-at-risk auto-contouring",
+    "Accelerated knee and brain MRI"
+  ],
+  "toolIds": [
+    "tool-monai",
+    "tool-3d-slicer",
+    "tool-simpleitk",
+    "tool-pytorch",
+    "tool-scikit-image",
+    "tool-freesurfer"
+  ],
+  "datasets": [
+    "LIDC-IDRI lung CT nodules",
+    "Medical Segmentation Decathlon",
+    "fastMRI raw k-space dataset",
+    "NIH ChestX-ray14",
+    "The Cancer Imaging Archive (TCIA)"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-biomedical-imaging",
+      "explanation": "Biomedical imaging covers image formation physics and instrumentation, which radiology applies to clinical interpretation."
+    },
+    {
+      "id": "discipline-computational-pathology",
+      "explanation": "Pathology faces parallel problems of segmentation, weak labels and cross-site shift at microscopic scale."
+    },
+    {
+      "id": "discipline-computational-oncology",
+      "explanation": "Tumor staging, response assessment and radiotherapy planning depend on radiological analysis."
+    },
+    {
+      "id": "discipline-deep-learning",
+      "explanation": "Convolutional and transformer networks underpin modern detection and segmentation."
+    },
+    {
+      "id": "discipline-computational-neuroimaging",
+      "explanation": "Neuroimaging shares MRI analysis tools such as registration, segmentation and atlas construction."
+    }
+  ],
+  "prerequisites": [
+    "Linear algebra and Fourier transforms",
+    "Image processing",
+    "Deep learning",
+    "Basic radiological anatomy"
+  ],
+  "prerequisiteIds": [
+    "math-linear-algebra",
+    "math-fourier-analysis",
+    "discipline-deep-learning"
+  ],
+  "limitations": [
+    "Models frequently degrade on scanners, protocols or populations not represented in training data.",
+    "Radiomic features are sensitive to reconstruction kernels, slice thickness and segmentation choices, limiting reproducibility.",
+    "Retrospective accuracy does not establish benefit; reader studies and prospective trials are needed.",
+    "Labels derived from reports can be noisy and encode reporting habits."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Medical imaging scientist",
+    "Radiology AI engineer",
+    "Medical physicist",
+    "Imaging informatics specialist"
+  ],
+  "computationalRequirements": "3D segmentation training typically needs GPUs with large memory; reconstruction research requires access to raw data and can be compute-intensive for iterative methods.",
+  "learningResources": [
+    {
+      "title": "MONAI tutorials",
+      "type": "documentation",
+      "provider": "Project MONAI"
+    },
+    {
+      "title": "Principles of Computerized Tomographic Imaging",
+      "type": "book",
+      "authors": [
+        "Avinash C. Kak",
+        "Malcolm Slaney"
+      ]
+    },
+    {
+      "title": "3D Slicer documentation",
+      "type": "documentation",
+      "provider": "3D Slicer community"
+    }
+  ],
+  "references": [
+    {
+      "title": "Radiomics: Images Are More than Pictures, They Are Data",
+      "authors": [
+        "Robert J. Gillies",
+        "Paul E. Kinahan",
+        "Hedvig Hricak"
+      ],
+      "year": 2016,
+      "type": "article",
+      "venue": "Radiology",
+      "doi": "10.1148/radiol.2015151169",
+      "peerReviewed": true
+    },
+    {
+      "title": "Principles of Computerized Tomographic Imaging",
+      "authors": [
+        "Avinash C. Kak",
+        "Malcolm Slaney"
+      ],
+      "year": 1988,
+      "type": "book",
+      "publisher": "IEEE Press"
+    },
+    {
+      "title": "A survey on deep learning in medical image analysis",
+      "authors": [
+        "Geert Litjens",
+        "Thijs Kooi",
+        "Babak Ehteshami Bejnordi",
+        "Bram van Ginneken",
+        "Clara I. Sánchez"
+      ],
+      "year": 2017,
+      "type": "review",
+      "venue": "Medical Image Analysis",
+      "doi": "10.1016/j.media.2017.07.005",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Dice similarity coefficient",
+      "latex": "\\mathrm{DSC}(A,B) = \\frac{2\\,|A\\cap B|}{|A| + |B|}",
+      "description": "Overlap between a predicted segmentation and a reference segmentation, ranging from 0 (no overlap) to 1 (perfect agreement).",
+      "variables": [
+        {
+          "symbol": "A",
+          "meaning": "set of voxels in the predicted segmentation"
+        },
+        {
+          "symbol": "B",
+          "meaning": "set of voxels in the reference segmentation"
+        }
+      ]
+    },
+    {
+      "name": "Radon transform",
+      "latex": "p(\\theta, s) = \\int_{-\\infty}^{\\infty}\\int_{-\\infty}^{\\infty} f(x,y)\\,\\delta(x\\cos\\theta + y\\sin\\theta - s)\\,dx\\,dy",
+      "description": "CT projections are line integrals of the attenuation map; reconstruction inverts this transform.",
+      "variables": [
+        {
+          "symbol": "f(x,y)",
+          "meaning": "linear attenuation coefficient map"
+        },
+        {
+          "symbol": "\\theta",
+          "meaning": "projection angle"
+        },
+        {
+          "symbol": "s",
+          "meaning": "detector coordinate"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-machine-learning",
+    "engine-numerical",
+    "engine-visualization",
+    "engine-model-validation"
+  ],
+  "keywords": [
+    "medical imaging",
+    "CT",
+    "MRI",
+    "segmentation",
+    "radiomics",
+    "image reconstruction",
+    "DICOM"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

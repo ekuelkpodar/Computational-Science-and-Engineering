@@ -1,0 +1,682 @@
+# Source taxonomy (as supplied in the project brief)
+# Format: "# GROUP <id> | <name>", "## <NN> | <category name>", "- <item>"
+
+# GROUP fundamental | Fundamental Computational Sciences
+## 01 | Computational Mathematics
+- Computational algebra
+- Computational geometry
+- Computational topology
+- Computational number theory
+- Computational arithmetic
+- Computational combinatorics
+- Computational logic
+- Computational graph theory
+- Computational differential geometry
+- Computational algebraic geometry
+- Numerical analysis
+- Numerical linear algebra
+- Numerical differential equations
+- Symbolic computation
+- Scientific computing
+- Computational dynamical systems
+- Computational approximation theory
+- Computational harmonic analysis
+## 02 | Computational Statistics and Probability
+- Computational statistics
+- Computational probability
+- Bayesian computation
+- Monte Carlo methods
+- Markov chain Monte Carlo
+- Stochastic simulation
+- Statistical learning
+- Computational inference
+- Uncertainty quantification
+- Computational causal inference
+- Computational time-series analysis
+- Spatial statistics
+- Extreme value modeling
+- Computational experimental design
+## 03 | Computational Computer Science
+- Algorithm engineering
+- Computational complexity theory
+- Algorithmic information theory
+- Automated reasoning
+- Computational learning theory
+- Computational intelligence
+- Evolutionary computation
+- Quantum computation
+- Neuromorphic computing
+- Distributed computing
+- Parallel computing
+- High-performance computing
+- Scientific machine learning
+- Computational optimization
+- Probabilistic programming
+- Formal verification
+## 04 | Computational Information Science
+- Computational information theory
+- Computational knowledge representation
+- Computational semantics
+- Computational ontology
+- Computational epistemology
+- Computational semiotics
+- Knowledge graph computation
+- Information retrieval
+- Information propagation
+- Computational bibliometrics
+- Computational scientometrics
+- Computational communication theory
+
+# GROUP physical | Physical and Natural Sciences
+## 05 | Computational Physics
+- Computational classical mechanics
+- Computational quantum mechanics
+- Computational statistical mechanics
+- Computational thermodynamics
+- Computational electrodynamics
+- Computational electromagnetics
+- Computational particle physics
+- Computational nuclear physics
+- Computational plasma physics
+- Computational condensed matter physics
+- Computational solid-state physics
+- Computational fluid physics
+- Computational optics
+- Computational acoustics
+- Computational photonics
+- Computational relativity
+- Computational nonlinear physics
+- Computational many-body physics
+- Computational quantum field theory
+- Computational soft matter physics
+## 06 | Computational Chemistry
+- Computational quantum chemistry
+- Computational physical chemistry
+- Computational organic chemistry
+- Computational inorganic chemistry
+- Computational analytical chemistry
+- Computational biochemistry
+- Computational electrochemistry
+- Computational theoretical chemistry
+- Computational molecular chemistry
+- Computational polymer chemistry
+- Computational supramolecular chemistry
+- Computational catalysis
+- Computational spectroscopy
+- Computational photochemistry
+- Computational reaction kinetics
+- Cheminformatics
+- Molecular dynamics
+- Molecular modeling
+## 07 | Computational Astronomy and Space Science
+- Computational astronomy
+- Computational astrophysics
+- Computational cosmology
+- Computational planetary science
+- Computational celestial mechanics
+- Computational stellar evolution
+- Computational galactic dynamics
+- Computational orbital mechanics
+- Computational space physics
+- Computational astrobiology
+- Computational gravitational physics
+- Astroinformatics
+## 08 | Computational Earth Sciences
+- Computational geoscience
+- Computational geology
+- Computational geophysics
+- Computational geochemistry
+- Computational geodynamics
+- Computational seismology
+- Computational tectonics
+- Computational volcanology
+- Computational mineralogy
+- Computational geomorphology
+- Computational paleontology
+- Computational geodesy
+- Computational rock mechanics
+- Computational subsurface science
+- Geoinformatics
+## 09 | Computational Atmospheric and Climate Sciences
+- Computational meteorology
+- Computational climatology
+- Numerical weather prediction
+- Earth system modeling
+- Computational atmospheric chemistry
+- Computational atmospheric physics
+- Computational cloud physics
+- Computational oceanography
+- Computational hydrology
+- Computational glaciology
+- Computational paleoclimatology
+- Climate risk modeling
+- Carbon cycle modeling
+- Regional climate modeling
+## 10 | Computational Environmental Science
+- Computational environmental modeling
+- Computational sustainability
+- Computational environmental chemistry
+- Computational environmental toxicology
+- Computational environmental economics
+- Computational conservation science
+- Computational natural resource management
+- Computational pollution modeling
+- Computational biogeochemistry
+- Computational landscape science
+- Environmental informatics
+- Computational disaster science
+
+# GROUP life | Biological and Life Sciences
+## 11 | Computational Biology
+- Computational molecular biology
+- Computational cellular biology
+- Computational developmental biology
+- Computational evolutionary biology
+- Computational structural biology
+- Computational systems biology
+- Computational synthetic biology
+- Computational population biology
+- Computational microbiology
+- Computational immunology
+- Computational physiology
+- Computational anatomy
+- Computational biophysics
+- Computational biochemistry
+- Computational morphogenesis
+- Computational chronobiology
+- Mathematical biology
+- Bioinformatics
+## 12 | Computational Genomics and Multi-Omics
+- Computational genomics
+- Computational genetics
+- Computational epigenomics
+- Computational transcriptomics
+- Computational proteomics
+- Computational metabolomics
+- Computational lipidomics
+- Computational glycomics
+- Computational microbiomics
+- Computational pharmacogenomics
+- Computational metagenomics
+- Computational interactomics
+- Computational phenomics
+- Computational connectomics
+- Computational spatial omics
+- Computational single-cell biology
+- Computational multi-omics integration
+- Computational population genetics
+## 13 | Computational Ecology
+- Computational ecosystem science
+- Computational population ecology
+- Computational community ecology
+- Computational evolutionary ecology
+- Computational behavioral ecology
+- Computational marine ecology
+- Computational landscape ecology
+- Computational biodiversity science
+- Computational conservation biology
+- Computational food-web analysis
+- Computational ecological network science
+- Computational biogeography
+- Computational ecosystem dynamics
+## 14 | Computational Agriculture and Food Science
+- Computational agriculture
+- Computational agronomy
+- Computational crop science
+- Computational plant biology
+- Computational soil science
+- Computational forestry
+- Computational animal science
+- Computational fisheries science
+- Computational food science
+- Agricultural informatics
+- Precision agriculture modeling
+- Agricultural systems modeling
+
+# GROUP medical | Medical and Healthcare Sciences
+## 15 | Computational Medicine
+- Computational clinical medicine
+- Computational precision medicine
+- Computational personalized medicine
+- Computational pathology
+- Computational radiology
+- Computational cardiology
+- Computational oncology
+- Computational neurology
+- Computational psychiatry
+- Computational ophthalmology
+- Computational dermatology
+- Computational nephrology
+- Computational endocrinology
+- Computational hematology
+- Computational respiratory medicine
+- Computational surgery
+- Computational diagnostics
+- Computational disease modeling
+- Network medicine
+- Biomedical informatics
+## 16 | Computational Pharmacology and Drug Discovery
+- Computational pharmacology
+- Computational pharmacokinetics
+- Computational pharmacodynamics
+- Computational toxicology
+- Computational medicinal chemistry
+- Computational drug discovery
+- Computational drug design
+- Computational drug repurposing
+- Computational pharmaceutical science
+- Computational pharmaceutics
+- Computational systems pharmacology
+- Computational pharmacometrics
+- Quantitative systems pharmacology
+- Computational clinical trial modeling
+- Pharmaceutical informatics
+## 17 | Computational Public Health
+- Computational epidemiology
+- Computational population health
+- Computational global health
+- Computational health economics
+- Computational epidemiological surveillance
+- Computational environmental health
+- Computational social epidemiology
+- Computational nutritional science
+- Computational health policy
+- Public health informatics
+- Healthcare operations research
+- Healthcare systems modeling
+- Computational health services research
+## 18 | Computational Neuroscience and Cognitive Science
+- Computational neuroscience
+- Computational cognitive neuroscience
+- Computational cognitive science
+- Computational psychology
+- Computational neurobiology
+- Computational neuroanatomy
+- Computational neuroimaging
+- Computational neurodynamics
+- Computational neuroeconomics
+- Computational perception
+- Computational vision
+- Computational auditory neuroscience
+- Computational motor control
+- Computational consciousness studies
+- Computational memory modeling
+- Computational learning and decision-making
+- Computational behavioral neuroscience
+- Brain network science
+
+# GROUP engineering | Computational Engineering
+## 19 | Computational Mechanical Engineering
+- Computational mechanics
+- Computational solid mechanics
+- Computational continuum mechanics
+- Computational fluid dynamics
+- Computational structural mechanics
+- Computational thermomechanics
+- Computational fracture mechanics
+- Computational contact mechanics
+- Computational multibody dynamics
+- Computational heat transfer
+- Computational tribology
+- Computational rheology
+- Computational vibration analysis
+- Computational acoustics
+- Computational elasticity
+- Computational plasticity
+## 20 | Computational Aerospace Engineering
+- Computational aerodynamics
+- Computational aerospace structures
+- Computational flight dynamics
+- Computational aerothermodynamics
+- Computational aeroelasticity
+- Computational aeroacoustics
+- Computational astronautics
+- Computational spacecraft dynamics
+- Computational space systems engineering
+- Computational aircraft design
+- Computational atmospheric flight modeling
+## 21 | Computational Civil and Structural Engineering
+- Computational civil engineering
+- Computational structural engineering
+- Computational geotechnical engineering
+- Computational earthquake engineering
+- Computational construction engineering
+- Computational infrastructure engineering
+- Computational hydraulic engineering
+- Computational transportation engineering
+- Computational bridge engineering
+- Computational building science
+- Computational wind engineering
+- Computational structural reliability
+- Computational infrastructure resilience
+## 22 | Computational Electrical and Electronic Engineering
+- Computational electrical engineering
+- Computational electronics
+- Computational electromagnetics
+- Computational circuit analysis
+- Computational semiconductor engineering
+- Computational microelectronics
+- Computational nanoelectronics
+- Computational power systems
+- Computational signal processing
+- Computational telecommunications
+- Computational radio engineering
+- Computational microwave engineering
+- Computational photonics
+- Electronic design automation
+- Computational control engineering
+## 23 | Computational Chemical and Process Engineering
+- Computational chemical engineering
+- Computational process engineering
+- Computational reaction engineering
+- Computational transport phenomena
+- Computational thermodynamics
+- Computational separation processes
+- Computational multiphase flow
+- Computational particle technology
+- Computational process optimization
+- Computational process systems engineering
+- Computational biochemical engineering
+- Computational industrial chemistry
+## 24 | Computational Materials Science and Engineering
+- Computational materials science
+- Computational metallurgy
+- Computational ceramics
+- Computational polymer science
+- Computational nanoscience
+- Computational nanotechnology
+- Computational crystallography
+- Computational materials thermodynamics
+- Computational materials mechanics
+- Computational materials discovery
+- Computational electronic materials
+- Computational biomaterials
+- Computational composite materials
+- Computational soft materials
+- Integrated computational materials engineering
+- Materials informatics
+## 25 | Computational Biomedical Engineering
+- Computational biomechanics
+- Computational bioengineering
+- Computational tissue engineering
+- Computational biomedical imaging
+- Computational neural engineering
+- Computational cardiovascular engineering
+- Computational musculoskeletal modeling
+- Computational rehabilitation engineering
+- Computational biomedical instrumentation
+- Computational medical device modeling
+- Computational physiological systems engineering
+- Computational mechanobiology
+## 26 | Computational Energy Engineering
+- Computational energy systems
+- Computational power engineering
+- Computational electrical grid modeling
+- Computational renewable energy
+- Computational solar engineering
+- Computational wind energy
+- Computational battery science
+- Computational energy storage
+- Computational geothermal engineering
+- Computational petroleum engineering
+- Computational reservoir engineering
+- Computational nuclear energy engineering
+- Computational fusion energy science
+- Computational energy economics
+- Computational energy systems optimization
+## 27 | Computational Industrial and Manufacturing Engineering
+- Computational industrial engineering
+- Computational manufacturing
+- Computational production engineering
+- Computational additive manufacturing
+- Computational machining
+- Computational factory simulation
+- Computational quality engineering
+- Computational reliability engineering
+- Computational maintenance engineering
+- Computational supply chain engineering
+- Computational logistics
+- Computational scheduling
+- Computational inventory management
+- Computational ergonomics
+- Computational operations research
+## 28 | Computational Robotics and Autonomous Systems
+- Computational robotics
+- Computational mechatronics
+- Computational kinematics
+- Computational robot dynamics
+- Computational motion planning
+- Computational perception
+- Computational sensor fusion
+- Computational navigation
+- Computational swarm robotics
+- Computational multi-agent systems
+- Computational autonomous systems
+- Computational human–robot interaction
+- Computational embodied intelligence
+- Computational cyber-physical systems
+## 29 | Computational Systems Engineering
+- Computational systems engineering
+- Model-based systems engineering
+- Computational systems architecture
+- Computational systems integration
+- Computational systems analysis
+- Computational system dynamics
+- Computational systems optimization
+- Computational systems reliability
+- Computational systems safety
+- Computational systems resilience
+- Computational systems of systems
+- Computational cybernetics
+- Computational control theory
+- Computational decision engineering
+- Digital twin engineering
+## 30 | Computational Architecture and Built Environments
+- Computational architecture
+- Computational design
+- Computational urban design
+- Computational architectural geometry
+- Computational building performance
+- Computational construction modeling
+- Computational generative design
+- Computational spatial design
+- Computational urban planning
+- Computational landscape architecture
+- Computational environmental design
+- Building information modeling
+## 31 | Computational Marine, Ocean and Mining Engineering
+- Computational marine engineering
+- Computational ocean engineering
+- Computational naval architecture
+- Computational hydrodynamics
+- Computational offshore engineering
+- Computational coastal engineering
+- Computational mining engineering
+- Computational mineral processing
+- Computational geological engineering
+- Computational resource extraction modeling
+
+# GROUP social | Computational Social and Economic Sciences
+## 32 | Computational Social Science
+- Computational sociology
+- Computational anthropology
+- Computational social psychology
+- Computational political science
+- Computational demography
+- Computational criminology
+- Computational international relations
+- Computational public policy
+- Computational governance
+- Computational organizational science
+- Computational institutional analysis
+- Computational social network analysis
+- Computational social dynamics
+- Computational collective behavior
+- Computational collective intelligence
+- Computational cultural evolution
+- Computational migration studies
+- Computational social simulation
+## 33 | Computational Economics and Finance
+- Computational economics
+- Computational microeconomics
+- Computational macroeconomics
+- Computational econometrics
+- Computational behavioral economics
+- Computational financial economics
+- Computational finance
+- Quantitative finance
+- Computational financial engineering
+- Computational asset pricing
+- Computational risk management
+- Computational portfolio optimization
+- Computational market microstructure
+- Computational game theory
+- Computational mechanism design
+- Computational general equilibrium
+- Computational industrial organization
+- Agent-based computational economics
+- Computational economic networks
+- Econophysics
+- Computational actuarial science
+## 34 | Computational Business and Management Science
+- Computational management science
+- Computational business analytics
+- Computational marketing
+- Computational advertising
+- Computational consumer behavior
+- Computational entrepreneurship
+- Computational innovation studies
+- Computational strategic management
+- Computational organizational behavior
+- Computational operations management
+- Computational accounting
+- Computational management information systems
+- Computational human resource analytics
+- Computational market intelligence
+- Computational competitive intelligence
+## 35 | Computational Humanities and Language Sciences
+- Computational linguistics
+- Computational semantics
+- Computational syntax
+- Computational phonology
+- Computational pragmatics
+- Computational sociolinguistics
+- Computational psycholinguistics
+- Computational history
+- Computational archaeology
+- Computational philosophy
+- Computational ethics
+- Computational literary studies
+- Computational cultural studies
+- Computational musicology
+- Computational aesthetics
+- Computational creativity
+- Computational theology
+- Digital humanities
+- Computational art history
+- Computational narratology
+## 36 | Computational Law and Regulatory Science
+- Computational law
+- Computational legal reasoning
+- Computational jurisprudence
+- Computational legal analytics
+- Computational regulatory science
+- Computational compliance
+- Computational policy analysis
+- Computational legislation analysis
+- Computational governance
+- Legal informatics
+- Computational regulatory networks
+- Computational institutional modeling
+## 37 | Computational Geography and Urban Science
+- Computational geography
+- Computational urban science
+- Computational spatial science
+- Computational transportation science
+- Computational mobility science
+- Computational regional science
+- Computational human geography
+- Computational economic geography
+- Computational geographic information science
+- Computational remote sensing
+- Computational land-use modeling
+- Computational urban economics
+- Computational infrastructure networks
+- Spatial network science
+
+# GROUP complex | Complex Systems and Intelligence Sciences
+## 38 | Computational Complex Systems Science
+- Computational complexity science
+- Complex adaptive systems
+- Computational network science
+- Computational nonlinear dynamics
+- Computational chaos theory
+- Computational emergence
+- Computational self-organization
+- Computational pattern formation
+- Computational collective behavior
+- Computational collective intelligence
+- Computational evolutionary dynamics
+- Computational adaptive dynamics
+- Computational synchronization
+- Computational percolation theory
+- Computational phase transitions
+- Computational critical phenomena
+- Computational resilience science
+- Computational cascading failures
+- Computational contagion dynamics
+- Computational diffusion dynamics
+- Computational information propagation
+- Computational multilayer networks
+- Computational temporal networks
+- Computational hypergraphs
+- Computational higher-order networks
+- Computational artificial life
+- Computational autopoiesis
+- Computational cybernetics
+- Computational systems theory
+- Computational sociotechnical systems
+## 39 | Computational Artificial Intelligence
+- Machine learning
+- Deep learning
+- Reinforcement learning
+- Evolutionary artificial intelligence
+- Neuro-symbolic artificial intelligence
+- Probabilistic artificial intelligence
+- Causal artificial intelligence
+- Generative artificial intelligence
+- Multi-agent artificial intelligence
+- Swarm intelligence
+- Computational intelligence
+- Artificial general intelligence research
+- Automated scientific discovery
+- Machine reasoning
+- Automated theorem proving
+- Graph machine learning
+- Geometric deep learning
+- Physics-informed machine learning
+- Neural operators
+- AI-assisted simulation
+- Computational world modeling
+- Autonomous scientific agents
+## 40 | Computational Security, Risk and Resilience
+- Computational cybersecurity
+- Computational security science
+- Computational cryptography
+- Computational privacy
+- Computational digital forensics
+- Computational fraud detection
+- Computational anomaly detection
+- Computational risk science
+- Computational systemic risk
+- Computational disaster modeling
+- Computational infrastructure resilience
+- Computational supply chain risk
+- Computational financial stability
+- Computational reliability science
+- Computational safety engineering
+- Computational interdependency modeling
+- Computational crisis management
+- Computational emergency management
+- Computational geopolitical risk
+- Computational insurance risk

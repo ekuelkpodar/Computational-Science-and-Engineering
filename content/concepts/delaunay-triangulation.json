@@ -1,0 +1,71 @@
+{
+  "id": "concept-delaunay-triangulation",
+  "slug": "delaunay-triangulation",
+  "name": "Delaunay triangulation",
+  "aliases": [],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-computational-geometry",
+    "discipline-computational-topology",
+    "discipline-numerical-differential-equations"
+  ],
+  "plainDefinition": "A way of connecting a set of points into triangles so that the triangles are as 'fat' as possible and no point sits inside another triangle's circumscribed circle.",
+  "scientificDefinition": "A Delaunay triangulation of a point set P in the plane is a triangulation in which the circumcircle of every triangle contains no point of P in its interior; it is the geometric dual of the Voronoi diagram and maximizes the minimum angle over all triangulations of P.",
+  "purpose": "It produces well-shaped triangles for interpolation and finite element meshing, and supplies neighborhood structure for natural-neighbor interpolation and alpha shapes.",
+  "howItWorks": "Incremental algorithms insert points one at a time, locate the containing triangle, split it and restore the empty-circle property by edge flips (Lawson) or by deleting all triangles whose circumcircles contain the new point and re-triangulating the cavity (Bowyer–Watson). Randomized insertion order gives expected O(n log n) time. The in-circle predicate is a 4×4 determinant that must be evaluated robustly.",
+  "whyItMatters": "Mesh quality controls the accuracy and conditioning of finite element simulations, and Delaunay refinement algorithms such as Ruppert's give provable angle guarantees.",
+  "example": "Terrain models in GIS (triangulated irregular networks) connect surveyed elevation points with a Delaunay triangulation so that slopes are interpolated over well-shaped triangles.",
+  "industryIds": [
+    "industry-civil-engineering",
+    "industry-industrial-manufacturing",
+    "industry-urban-development"
+  ],
+  "relatedConceptIds": [
+    "concept-voronoi-diagram",
+    "concept-convex-hull",
+    "concept-simplicial-complex",
+    "concept-finite-element-method"
+  ],
+  "methodIds": [
+    "method-computational-geometry"
+  ],
+  "mathematicalRepresentation": {
+    "name": "In-circle predicate",
+    "latex": "\\det\\begin{pmatrix} a_x-d_x & a_y-d_y & (a_x-d_x)^2+(a_y-d_y)^2 \\\\ b_x-d_x & b_y-d_y & (b_x-d_x)^2+(b_y-d_y)^2 \\\\ c_x-d_x & c_y-d_y & (c_x-d_x)^2+(c_y-d_y)^2 \\end{pmatrix} > 0",
+    "description": "For a counter-clockwise triangle abc, a positive determinant means point d lies strictly inside its circumcircle, violating the Delaunay condition.",
+    "variables": [
+      {
+        "symbol": "a, b, c",
+        "meaning": "triangle vertices in counter-clockwise order"
+      },
+      {
+        "symbol": "d",
+        "meaning": "query point"
+      }
+    ]
+  },
+  "limitations": "Delaunay triangulations of arbitrary point sets can still contain slivers in 3D, they do not automatically respect required boundary edges (constrained variants are needed), and cocircular points make the triangulation non-unique.",
+  "references": [
+    {
+      "title": "Delaunay refinement algorithms for triangular mesh generation",
+      "authors": [
+        "Jonathan Richard Shewchuk"
+      ],
+      "year": 2002,
+      "type": "article",
+      "venue": "Computational Geometry: Theory and Applications",
+      "peerReviewed": true,
+      "doi": "10.1016/S0925-7721(01)00047-5"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "empty circle",
+    "mesh generation",
+    "Bowyer–Watson",
+    "triangulation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

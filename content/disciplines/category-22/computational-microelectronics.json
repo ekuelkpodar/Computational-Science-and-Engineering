@@ -1,0 +1,113 @@
+{
+  "id": "discipline-computational-microelectronics",
+  "slug": "computational-microelectronics",
+  "name": "Computational microelectronics",
+  "aliases": ["Integrated circuit modeling", "Computational IC design analysis", "VLSI circuit modeling"],
+  "primaryCategoryId": "category-22",
+  "categoryIds": ["category-22"],
+  "summary": "Computational microelectronics models integrated circuits as manufactured — transistors, interconnects, power delivery, heat and variability — to predict chip performance, power and long-term reliability.",
+  "beginnerExplanation": "A microchip packs billions of transistors connected by kilometers of microscopic copper wiring. At that scale, wires slow signals down, heat builds up in hot spots, tiny differences between supposedly identical transistors add up, and over years the metal can slowly wear away. Computational microelectronics uses models of transistors, wires and heat flow to predict how a real chip will behave and age. Engineers use these predictions to choose transistor sizes, wire widths and power-supply designs so the chip runs fast, cool and reliably for its whole life.",
+  "technicalExplanation": "The discipline sits between device physics and design automation, building the models that connect a fabrication technology to circuit behavior. Compact transistor models (BSIM-CMG, BSIM4, PSP) capture current, charge and noise of transistors with physics-based equations and hundreds of parameters extracted from measurements and TCAD; statistical extensions represent local mismatch (Pelgrom's law) and global corners. Interconnect parasitics are extracted with 2.5D/3D field solvers or pattern-matching, producing RC(L) networks whose delay is estimated by Elmore and higher-moment methods (AWE, PRIMA reduction). Power integrity analysis solves large power-grid networks for IR drop and dynamic voltage droop, and electrothermal simulation couples circuit power to finite-element or compact thermal models of die and package to locate hot spots. Reliability analysis models electromigration (Black's equation, Korhonen stress-evolution PDE), bias-temperature instability, hot-carrier injection and time-dependent dielectric breakdown to predict lifetime. Variability-aware design uses Monte Carlo, importance sampling for high-sigma SRAM yield and statistical static timing. Signal-integrity analysis of crosstalk and substrate coupling, and memory-cell (SRAM, DRAM, flash) margin analysis, are further core tasks.",
+  "studies": "The electrical, thermal, statistical and aging behavior of integrated circuits as fabricated, including transistor compact models, interconnect parasitics, power delivery, variability and reliability mechanisms.",
+  "uses": [
+    "Extracting and validating compact transistor models for a technology node",
+    "Estimating interconnect delay and crosstalk from layout parasitics",
+    "Analyzing IR drop and electromigration in on-chip power grids",
+    "Predicting high-sigma yield of SRAM arrays under mismatch",
+    "Simulating chip and package temperatures for thermal management"
+  ],
+  "problemsSolved": [
+    "Timing failures caused by underestimated wire delay and coupling",
+    "Chip failures from power-supply droop and electromigration in power rails",
+    "Yield loss due to transistor mismatch in memory and analog circuits",
+    "Thermal hot spots that throttle performance or accelerate aging",
+    "Field failures due to transistor and interconnect wear-out"
+  ],
+  "buildIdeas": [
+    "An Elmore-delay calculator for RC trees extracted from a simple routing layout",
+    "A Monte Carlo study of SRAM read stability using Pelgrom mismatch in ngspice",
+    "An IR-drop solver for a resistive power-grid mesh using sparse linear algebra",
+    "An electromigration lifetime estimator based on Black's equation for wire current densities"
+  ],
+  "inputs": ["Transistor and test-structure measurements", "Layout geometry (GDSII/OASIS) and technology files", "Switching activity and power estimates", "Material and reliability parameters", "Package and cooling specifications"],
+  "outputs": ["Calibrated compact models and corner libraries", "Parasitic RC networks and wire delays", "IR-drop and current-density maps", "Temperature maps", "Yield and lifetime estimates"],
+  "howItWorks": {
+    "inputs": "Technology data, measured device characteristics, physical layouts and activity profiles describe the chip and its operating environment.",
+    "model": "Compact transistor models, extracted RC(L) interconnect networks, power-grid and thermal networks, and physics-based aging and statistical variability models.",
+    "processing": "Parameters are extracted by optimization, parasitics by field solvers, large linear networks are solved with sparse and iterative methods, and Monte Carlo or rare-event sampling propagates variability.",
+    "outputs": "Timing, power, thermal, yield and reliability metrics are fed back into design rules, sizing decisions and sign-off checks."
+  },
+  "conceptIds": [
+    "concept-compact-transistor-model",
+    "concept-electromigration",
+    "concept-elmore-delay",
+    "concept-pelgrom-mismatch-model",
+    "concept-static-timing-analysis",
+    "concept-importance-sampling"
+  ],
+  "mathematicalFoundationIds": ["math-linear-algebra", "math-partial-differential-equations", "math-probability-theory", "math-numerical-analysis", "math-optimization-theory"],
+  "algorithms": ["Levenberg–Marquardt compact-model parameter extraction", "Floating random-walk and boundary-element capacitance extraction", "Preconditioned conjugate gradient for power-grid analysis", "Krylov model order reduction of interconnect", "High-sigma importance sampling for SRAM yield"],
+  "models": ["BSIM-CMG and BSIM4 compact models", "Distributed RC(L) interconnect models", "Black's equation and Korhonen electromigration model", "Reaction–diffusion BTI model", "Compact thermal RC networks"],
+  "methodIds": ["method-numerical-methods", "method-linear-algebra", "method-model-reduction", "method-uncertainty-quantification", "method-monte-carlo-simulation", "method-multiphysics-modeling"],
+  "industries": [
+    { "id": "industry-semiconductor-manufacturing", "explanation": "Foundries deliver compact models, parasitic decks and reliability rules that every customer design depends on." },
+    { "id": "industry-electronics", "explanation": "Chip designers use parasitic, power-integrity and reliability analysis to sign off processors, SoCs and memory." },
+    { "id": "industry-automotive", "explanation": "Automotive chips must survive many years at high temperature, so aging and electromigration simulation is required for qualification." },
+    { "id": "industry-data-centers", "explanation": "High-power server processors and AI accelerators need thermal and power-delivery analysis to run at full performance." }
+  ],
+  "applications": [
+    "Process design kit (PDK) model development",
+    "Post-layout timing and signal-integrity sign-off",
+    "Power-delivery network design for processors",
+    "SRAM bitcell yield optimization",
+    "Reliability qualification of automotive ICs"
+  ],
+  "toolIds": ["tool-ngspice", "tool-openroad", "tool-python", "tool-scipy", "tool-numpy", "tool-petsc", "tool-matlab"],
+  "datasets": ["Predictive Technology Model (PTM) transistor parameters", "Open PDKs such as SkyWater SKY130", "IBM power-grid benchmarks"],
+  "relatedDisciplines": [
+    { "id": "discipline-electronic-design-automation", "explanation": "EDA tools implement the extraction, timing and power analyses whose models are developed in microelectronics." },
+    { "id": "discipline-computational-circuit-analysis", "explanation": "Circuit simulation with compact models is the main way microelectronic models are exercised." },
+    { "id": "discipline-computational-electronics", "explanation": "Device simulation provides physical insight and synthetic data for compact-model development." },
+    { "id": "discipline-computational-semiconductor-engineering", "explanation": "Fabrication variability modeled at the process level drives the statistical models used in circuit analysis." },
+    { "id": "discipline-computational-heat-transfer", "explanation": "Chip and package thermal models are applications of computational heat transfer." },
+    { "id": "discipline-computational-reliability-engineering", "explanation": "Lifetime prediction of ICs applies reliability engineering statistics to physical wear-out mechanisms." }
+  ],
+  "prerequisites": ["Semiconductor devices", "Digital and analog integrated circuit design", "Circuit simulation", "Probability and statistics"],
+  "prerequisiteIds": ["discipline-computational-circuit-analysis", "math-probability-theory", "math-linear-algebra"],
+  "limitations": [
+    "Compact models are empirical in many regions and may fail outside calibrated geometries, biases or temperatures.",
+    "Full-chip parasitic and power-grid networks have billions of elements, forcing approximations and hierarchical analysis.",
+    "Aging models are extrapolated from accelerated stress tests, adding uncertainty to field-lifetime predictions.",
+    "Rare-event yield estimation for very high sigma levels remains computationally demanding and sensitive to model tails."
+  ],
+  "difficulty": "advanced",
+  "careers": ["Device modeling engineer", "Signal and power integrity engineer", "Reliability engineer", "Physical verification engineer", "Memory design engineer"],
+  "computationalRequirements": "Block-level analyses run on workstations; full-chip extraction, IR-drop and statistical timing require compute farms with large memory.",
+  "learningResources": [
+    { "title": "CMOS VLSI Design: A Circuits and Systems Perspective", "type": "book", "authors": ["Neil H. E. Weste", "David Money Harris"] },
+    { "title": "Digital Integrated Circuits: A Design Perspective", "type": "book", "authors": ["Jan M. Rabaey", "Anantha Chandrakasan", "Borivoje Nikolić"] },
+    { "title": "SkyWater SKY130 open PDK documentation", "type": "documentation", "provider": "SkyWater Technology and Google" }
+  ],
+  "references": [
+    { "title": "Matching properties of MOS transistors", "authors": ["Marcel J. M. Pelgrom", "Aad C. J. Duinmaijer", "Anton P. G. Welbers"], "year": 1989, "type": "article", "venue": "IEEE Journal of Solid-State Circuits", "doi": "10.1109/JSSC.1989.572629", "peerReviewed": true },
+    { "title": "Electromigration—A brief survey and some recent results", "authors": ["James R. Black"], "year": 1969, "type": "article", "venue": "IEEE Transactions on Electron Devices", "peerReviewed": true },
+    { "title": "CMOS VLSI Design: A Circuits and Systems Perspective", "authors": ["Neil H. E. Weste", "David Money Harris"], "year": 2010, "type": "book", "publisher": "Pearson" }
+  ],
+  "equations": [
+    {
+      "name": "Pelgrom mismatch law",
+      "latex": "\\sigma(\\Delta V_T) = \\frac{A_{V_T}}{\\sqrt{W L}}",
+      "description": "The standard deviation of threshold-voltage difference between two identically drawn transistors decreases with the square root of gate area.",
+      "variables": [
+        { "symbol": "\\sigma(\\Delta V_T)", "meaning": "standard deviation of threshold-voltage mismatch" },
+        { "symbol": "A_{V_T}", "meaning": "technology-dependent matching coefficient" },
+        { "symbol": "W, L", "meaning": "transistor gate width and length" }
+      ]
+    }
+  ],
+  "engineIds": ["engine-numerical", "engine-simulation", "engine-uncertainty-quantification", "engine-statistical"],
+  "keywords": ["integrated circuits", "compact models", "parasitic extraction", "IR drop", "electromigration", "variability", "reliability"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

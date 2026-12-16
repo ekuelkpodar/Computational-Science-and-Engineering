@@ -1,0 +1,266 @@
+{
+  "id": "method-machine-learning",
+  "number": 16,
+  "slug": "machine-learning",
+  "name": "Machine learning",
+  "icon": "Brain",
+  "definition": "Machine learning is the family of methods that learn predictive or generative models from data—by fitting flexible function classes such as decision trees, kernel machines and neural networks—rather than by programming explicit rules or deriving models from first principles.",
+  "whatItDoes": "Machine learning methods take examples and optimize model parameters to minimize a loss on training data while generalizing to new data. Supervised learning maps inputs to labels (classification, regression), unsupervised learning finds structure (clusters, low-dimensional embeddings, densities), self-supervised and generative models learn data distributions (transformers, diffusion models), and reinforcement learning learns policies from reward signals. Model selection, regularization, cross-validation and careful evaluation on held-out data separate genuine generalization from memorization.",
+  "whenToUse": [
+    "Large labeled or unlabeled data sets exist and the input–output relationship is too complex to specify by hand (images, text, sensor streams)",
+    "Accurate predictions are needed and mechanistic models are unavailable or too slow",
+    "Patterns, anomalies or clusters must be discovered in high-dimensional data",
+    "Sequential decisions must be learned from interaction with an environment or simulator (reinforcement learning)"
+  ],
+  "whenNotToUse": [
+    "Data are scarce, biased or unrepresentative of deployment conditions; models will fail silently out of distribution",
+    "Causal or mechanistic understanding is the goal and predictions under intervention are needed",
+    "Decisions require transparent, auditable reasoning and simpler interpretable models perform comparably",
+    "A well-validated physical model already gives accurate answers at acceptable cost"
+  ],
+  "requiredData": [
+    "Training data (features and, for supervised learning, labels)",
+    "Validation and test sets reflecting deployment conditions",
+    "Loss function and evaluation metrics",
+    "Compute resources appropriate to model size"
+  ],
+  "assumptions": [
+    "Training and deployment data come from the same (or a known, shifting) distribution",
+    "Labels are accurate enough and not systematically biased",
+    "The chosen hypothesis class and inductive biases suit the data (e.g. convolutions for images, attention for sequences)"
+  ],
+  "mathematicalFoundationIds": [
+    "math-linear-algebra",
+    "math-probability-theory",
+    "math-statistics",
+    "math-optimization-theory",
+    "math-multivariable-calculus",
+    "math-information-theory"
+  ],
+  "costConsiderations": "Classical methods (linear models, gradient-boosted trees, kernel methods) train in seconds to hours on CPUs; kernel methods scale as O(n^2)–O(n^3) in samples. Deep learning cost scales with parameters times training tokens or examples and is dominated by GPU/TPU matrix multiplications, with memory bandwidth and data loading as common bottlenecks. Hyperparameter search and retraining multiply cost; inference cost matters for deployment at scale.",
+  "outputs": [
+    "Trained predictive or generative models",
+    "Predictions with calibrated probabilities",
+    "Clusters, embeddings and latent representations",
+    "Feature importance and explanation artifacts",
+    "Learned control policies"
+  ],
+  "applications": [
+    "Medical image classification and segmentation",
+    "Credit scoring and fraud detection",
+    "Demand forecasting and recommendation systems",
+    "Natural language processing: translation, summarization, question answering",
+    "Predictive maintenance from sensor data",
+    "Materials and molecular property prediction"
+  ],
+  "industryIds": [
+    "industry-artificial-intelligence",
+    "industry-healthcare",
+    "industry-banking",
+    "industry-retail",
+    "industry-digital-commerce",
+    "industry-automotive",
+    "industry-media-and-entertainment",
+    "industry-cybersecurity"
+  ],
+  "toolIds": [
+    "tool-scikit-learn",
+    "tool-pytorch",
+    "tool-tensorflow",
+    "tool-keras",
+    "tool-jax",
+    "tool-xgboost",
+    "tool-lightgbm",
+    "tool-hugging-face-transformers",
+    "tool-gymnasium",
+    "tool-stable-baselines3"
+  ],
+  "educationalExamples": [
+    "Train a k-nearest-neighbors and a logistic regression classifier on the Iris data set and compare cross-validated accuracy",
+    "Train a small convolutional network on MNIST handwritten digits and visualize misclassified examples",
+    "Cluster customer purchase data with k-means and choose k with the silhouette score",
+    "Train a Q-learning agent to solve the FrozenLake environment in Gymnasium"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-linear-and-logistic-regression",
+      "name": "Regularized linear and logistic regression",
+      "description": "Linear models with L2 (ridge) or L1 (lasso) penalties; logistic regression models class probabilities through the sigmoid link.",
+      "useCase": "Interpretable baselines, high-dimensional sparse problems",
+      "complexity": "O(nd^2) closed form or O(nd) per gradient iteration"
+    },
+    {
+      "id": "algorithm-decision-trees-and-random-forests",
+      "name": "Decision trees and random forests",
+      "description": "Trees split features recursively to reduce impurity; random forests average many decorrelated trees grown on bootstrap samples with random feature subsets.",
+      "useCase": "Tabular data with nonlinear interactions and mixed feature types"
+    },
+    {
+      "id": "algorithm-gradient-boosted-trees",
+      "name": "Gradient-boosted decision trees",
+      "description": "Fit trees sequentially to the negative gradient of the loss, as in XGBoost, LightGBM and CatBoost; typically the strongest method on tabular data.",
+      "useCase": "Credit risk, click-through prediction, tabular competitions"
+    },
+    {
+      "id": "algorithm-support-vector-machines",
+      "name": "Support vector machines and kernel methods",
+      "description": "Find maximum-margin separators in feature spaces implicitly defined by kernels; Gaussian processes are the probabilistic kernel counterpart.",
+      "useCase": "Small-to-medium data sets with complex boundaries",
+      "complexity": "O(n^2)–O(n^3) in training samples"
+    },
+    {
+      "id": "algorithm-k-means-clustering",
+      "name": "k-means and Gaussian mixture clustering",
+      "description": "k-means alternates assigning points to the nearest centroid and recomputing centroids; Gaussian mixtures generalize it probabilistically with EM.",
+      "useCase": "Customer segmentation, vector quantization, exploratory analysis",
+      "complexity": "O(nkd) per iteration"
+    },
+    {
+      "id": "algorithm-dimensionality-reduction",
+      "name": "Dimensionality reduction (PCA, t-SNE, UMAP)",
+      "description": "PCA projects onto directions of maximal variance; t-SNE and UMAP produce nonlinear low-dimensional embeddings preserving local neighborhoods.",
+      "useCase": "Visualization of single-cell, text and image embeddings"
+    },
+    {
+      "id": "algorithm-convolutional-neural-networks",
+      "name": "Convolutional neural networks",
+      "description": "Neural networks with weight-shared convolutional filters that exploit translation equivariance and locality, trained by backpropagation.",
+      "useCase": "Image classification, segmentation and signal processing"
+    },
+    {
+      "id": "algorithm-transformer-architecture",
+      "name": "Transformers and attention",
+      "description": "Sequence models built from self-attention layers that weigh all positions, enabling large language and vision models pre-trained on massive corpora.",
+      "useCase": "Language modeling, translation, protein and code modeling",
+      "complexity": "O(L^2 d) attention per layer for sequence length L"
+    },
+    {
+      "id": "algorithm-diffusion-generative-models",
+      "name": "Diffusion generative models",
+      "description": "Learn to reverse a gradual noising process, generating samples by iterative denoising; state of the art for image, audio and molecular generation.",
+      "useCase": "Image synthesis and generative design"
+    },
+    {
+      "id": "algorithm-reinforcement-learning",
+      "name": "Reinforcement learning",
+      "description": "Learns policies maximizing cumulative reward via value-based (Q-learning, DQN), policy-gradient (PPO) or actor–critic methods.",
+      "useCase": "Robotics control, game playing, resource allocation"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-statistical-inference",
+    "method-scientific-machine-learning",
+    "method-mathematical-optimization",
+    "method-signal-processing",
+    "method-causal-inference",
+    "method-information-theory"
+  ],
+  "equations": [
+    {
+      "name": "Empirical risk minimization",
+      "latex": "\\hat{\\theta} = \\arg\\min_{\\theta} \\frac{1}{n} \\sum_{i=1}^{n} \\ell\\big(f_\\theta(x_i), y_i\\big) + \\lambda R(\\theta)",
+      "description": "Learning chooses parameters that minimize average training loss plus a regularization penalty controlling complexity.",
+      "variables": [
+        {
+          "symbol": "f_\\theta",
+          "meaning": "model with parameters theta"
+        },
+        {
+          "symbol": "\\ell",
+          "meaning": "loss function"
+        },
+        {
+          "symbol": "R",
+          "meaning": "regularizer"
+        },
+        {
+          "symbol": "\\lambda",
+          "meaning": "regularization strength"
+        }
+      ]
+    },
+    {
+      "name": "Scaled dot-product attention",
+      "latex": "\\mathrm{Attention}(Q,K,V) = \\mathrm{softmax}\\!\\left(\\frac{Q K^{\\top}}{\\sqrt{d_k}}\\right) V",
+      "description": "Each query attends to all keys, producing a weighted average of values; the core operation of transformer models.",
+      "variables": [
+        {
+          "symbol": "Q, K, V",
+          "meaning": "query, key and value matrices"
+        },
+        {
+          "symbol": "d_k",
+          "meaning": "key dimension"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Pattern Recognition and Machine Learning",
+      "authors": [
+        "Christopher M. Bishop"
+      ],
+      "year": 2006,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "The Elements of Statistical Learning: Data Mining, Inference, and Prediction",
+      "authors": [
+        "Trevor Hastie",
+        "Robert Tibshirani",
+        "Jerome Friedman"
+      ],
+      "year": 2009,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Deep Learning",
+      "authors": [
+        "Ian Goodfellow",
+        "Yoshua Bengio",
+        "Aaron Courville"
+      ],
+      "year": 2016,
+      "type": "book",
+      "publisher": "MIT Press"
+    },
+    {
+      "title": "Deep learning",
+      "authors": [
+        "Yann LeCun",
+        "Yoshua Bengio",
+        "Geoffrey Hinton"
+      ],
+      "year": 2015,
+      "type": "review",
+      "venue": "Nature",
+      "peerReviewed": true,
+      "doi": "10.1038/nature14539"
+    },
+    {
+      "title": "Reinforcement Learning: An Introduction",
+      "authors": [
+        "Richard S. Sutton",
+        "Andrew G. Barto"
+      ],
+      "year": 2018,
+      "type": "book",
+      "publisher": "MIT Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "supervised learning",
+    "deep learning",
+    "neural networks",
+    "clustering",
+    "reinforcement learning",
+    "generalization"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

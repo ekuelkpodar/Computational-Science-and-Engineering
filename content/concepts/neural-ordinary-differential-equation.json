@@ -1,0 +1,78 @@
+{
+  "id": "concept-neural-ordinary-differential-equation",
+  "slug": "neural-ordinary-differential-equation",
+  "name": "Neural ordinary differential equation",
+  "aliases": [
+    "Neural ODE",
+    "Continuous-depth network"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-physics-informed-machine-learning",
+    "discipline-computational-world-modeling",
+    "discipline-deep-learning"
+  ],
+  "plainDefinition": "A model in which a neural network describes how a system's state changes at each instant, and a standard equation solver then traces out how the state evolves over time.",
+  "scientificDefinition": "A neural ordinary differential equation (neural ODE) defines the hidden-state dynamics dh/dt = f_θ(h, t) with a neural network f_θ, computes outputs by numerically integrating from h(t_0) to h(t_1) with an ODE solver, and obtains gradients either by backpropagating through the solver or with the adjoint sensitivity method, which solves an augmented ODE backward in time with O(1) memory in depth.",
+  "purpose": "It provides continuous-time models for irregularly sampled time series, learned dynamical systems and continuous normalizing flows.",
+  "howItWorks": "Instead of a fixed stack of layers, the network specifies a vector field. An adaptive solver such as Dormand–Prince decides how many function evaluations to take. For training, the adjoint state a(t) = ∂L/∂h(t) is integrated backward together with the state to yield parameter gradients. Observations at arbitrary times can be compared with the trajectory, making irregular sampling natural.",
+  "whyItMatters": "Neural ODEs connect deep learning with dynamical-systems theory and numerical analysis, enabling learned models of physical, biological and pharmacokinetic dynamics.",
+  "example": "From irregular blood-glucose measurements in a patient, a neural ODE learns a continuous trajectory and forecasts glucose at any future time, not only at fixed sampling intervals.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-pharmaceuticals",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-residual-connection",
+    "concept-universal-differential-equation",
+    "concept-automatic-differentiation",
+    "concept-hamiltonian-neural-network"
+  ],
+  "methodIds": [
+    "method-scientific-machine-learning",
+    "method-differential-equations",
+    "method-dynamical-systems"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Neural ODE",
+    "latex": "\\frac{d\\mathbf h(t)}{dt}=f_\\theta\\big(\\mathbf h(t),t\\big),\\qquad \\mathbf h(t_1)=\\mathbf h(t_0)+\\int_{t_0}^{t_1} f_\\theta\\big(\\mathbf h(t),t\\big)\\,dt",
+    "description": "The state evolves under a neural vector field and is computed by an ODE solver.",
+    "variables": [
+      {
+        "symbol": "\\mathbf h(t)",
+        "meaning": "state at time t"
+      },
+      {
+        "symbol": "f_\\theta",
+        "meaning": "neural network vector field"
+      }
+    ]
+  },
+  "limitations": "Training can be slow when learned dynamics become stiff, adjoint gradients can be inaccurate for chaotic or stiff systems, and plain neural ODEs cannot represent trajectory crossings in their state space.",
+  "references": [
+    {
+      "title": "Neural ordinary differential equations",
+      "authors": [
+        "Ricky T. Q. Chen",
+        "Yulia Rubanova",
+        "Jesse Bettencourt",
+        "David Duvenaud"
+      ],
+      "year": 2018,
+      "type": "article",
+      "venue": "Advances in Neural Information Processing Systems 31",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "neural ODE",
+    "adjoint method",
+    "continuous-depth",
+    "dynamical systems"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

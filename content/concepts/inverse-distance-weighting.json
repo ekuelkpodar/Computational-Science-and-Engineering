@@ -1,0 +1,74 @@
+{
+  "id": "concept-inverse-distance-weighting",
+  "slug": "inverse-distance-weighting",
+  "name": "Inverse distance weighting",
+  "aliases": [
+    "IDW",
+    "Shepard's method"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-geoinformatics",
+    "discipline-computational-hydrology"
+  ],
+  "plainDefinition": "A simple way to estimate a value at an unmeasured place by averaging nearby measurements, giving closer ones more say.",
+  "scientificDefinition": "Inverse distance weighting (IDW) is a deterministic interpolation method in which the estimate at x₀ is a weighted mean of sample values with weights proportional to d^{−p}, the inverse of distance raised to a power p (commonly 2), optionally restricted to a search neighborhood.",
+  "purpose": "It provides quick gridded surfaces of rainfall, temperature, elevation or concentration without requiring a statistical model of spatial correlation.",
+  "howItWorks": "Distances from the target to each sample in the neighborhood are computed, weights normalized to sum to one, and the weighted average formed. Larger p makes the surface more local; samples coinciding with the target are honored exactly.",
+  "whyItMatters": "It is easy to implement and explain, and serves as a baseline against which geostatistical methods are compared.",
+  "example": "A municipality interpolates daily rainfall from 25 gauges with IDW (p = 2) to drive an urban drainage model when no radar data are available.",
+  "industryIds": [
+    "industry-agriculture",
+    "industry-water-and-wastewater",
+    "industry-environmental-services"
+  ],
+  "relatedConceptIds": [
+    "concept-kriging",
+    "concept-variogram"
+  ],
+  "methodIds": [
+    "method-spatial-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "IDW estimator",
+    "latex": "\\hat{z}(x_0) = \\frac{\\sum_{i=1}^{n} d_i^{-p}\\, z_i}{\\sum_{i=1}^{n} d_i^{-p}}",
+    "description": "Weighted average of sample values with weights inversely proportional to distance to the power p.",
+    "variables": [
+      {
+        "symbol": "d_i",
+        "meaning": "distance from x₀ to sample i"
+      },
+      {
+        "symbol": "p",
+        "meaning": "power parameter"
+      },
+      {
+        "symbol": "z_i",
+        "meaning": "sample value"
+      }
+    ]
+  },
+  "limitations": "It produces bull's-eye artifacts around samples, cannot extrapolate beyond the data range, ignores clustering and anisotropy, and provides no uncertainty estimate.",
+  "references": [
+    {
+      "title": "A two-dimensional interpolation function for irregularly-spaced data",
+      "authors": [
+        "Donald Shepard"
+      ],
+      "year": 1968,
+      "type": "article",
+      "venue": "Proceedings of the 1968 23rd ACM National Conference",
+      "doi": "10.1145/800186.810616",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "interpolation",
+    "GIS",
+    "spatial estimation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

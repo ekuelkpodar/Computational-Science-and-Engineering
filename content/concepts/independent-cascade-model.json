@@ -1,0 +1,92 @@
+{
+  "id": "concept-independent-cascade-model",
+  "slug": "independent-cascade-model",
+  "name": "Independent cascade model",
+  "aliases": [
+    "IC model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-information-propagation",
+    "discipline-computational-diffusion-dynamics"
+  ],
+  "plainDefinition": "In the independent cascade model, each person who newly adopts an idea gets exactly one chance to convince each friend, succeeding with some probability — like a single shot at passing on a message.",
+  "scientificDefinition": "In the independent cascade (IC) model on a directed graph with edge probabilities p_uv, a node u activated at step t makes a single attempt to activate each inactive out-neighbor v at step t+1, succeeding independently with probability p_uv. The process ends when no new activations occur. The expected spread σ(S) of a seed set S is monotone and submodular, and IC is equivalent to reachability in a random 'live-edge' graph where each edge is kept with probability p_uv.",
+  "purpose": "It is the standard stochastic model for word-of-mouth and information spreading used in influence maximization and viral-marketing analysis.",
+  "howItWorks": "Simulate cascades by Monte Carlo from a seed set, or sample live-edge graphs and compute reachable sets. Edge probabilities are learned from logs of past cascades by maximum likelihood. Reverse-influence sampling samples reverse-reachable sets to estimate σ(S) efficiently for millions of nodes.",
+  "whyItMatters": "Its submodularity guarantees that a greedy seed selection achieves at least (1 − 1/e) of the optimal expected spread, making principled campaign design computationally tractable.",
+  "example": "A marketing team estimating p_uv from past retweet cascades can use the IC model to predict how many users a promotion seeded with 50 chosen influencers would reach.",
+  "industryIds": [
+    "industry-social-media",
+    "industry-digital-commerce",
+    "industry-media-and-entertainment"
+  ],
+  "relatedConceptIds": [
+    "concept-influence-maximization",
+    "concept-sir-model",
+    "concept-information-cascade",
+    "concept-watts-threshold-model"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-stochastic-modeling",
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Expected spread under the live-edge representation",
+    "latex": "\\sigma(S) = \\sum_{G' \\sim \\mathcal{G}} \\Pr[G']\\;|R_{G'}(S)|",
+    "description": "Expected number of nodes reachable from seed set S over random subgraphs in which each edge is retained with probability p_uv.",
+    "variables": [
+      {
+        "symbol": "S",
+        "meaning": "seed set"
+      },
+      {
+        "symbol": "G'",
+        "meaning": "random live-edge subgraph"
+      },
+      {
+        "symbol": "R_{G'}(S)",
+        "meaning": "nodes reachable from S in G'"
+      }
+    ]
+  },
+  "limitations": "Edge probabilities are hard to estimate and may not be independent or stationary; the model ignores competing information, timing, saturation and the need for reinforcement (complex contagion).",
+  "references": [
+    {
+      "title": "Maximizing the spread of influence through a social network",
+      "authors": [
+        "David Kempe",
+        "Jon Kleinberg",
+        "Éva Tardos"
+      ],
+      "year": 2003,
+      "type": "article",
+      "venue": "Proceedings of the Ninth ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+      "doi": "10.1145/956750.956769",
+      "peerReviewed": true
+    },
+    {
+      "title": "Talk of the network: A complex systems look at the underlying process of word-of-mouth",
+      "authors": [
+        "Jacob Goldenberg",
+        "Barak Libai",
+        "Eitan Muller"
+      ],
+      "year": 2001,
+      "type": "article",
+      "venue": "Marketing Letters",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "word of mouth",
+    "viral marketing",
+    "live-edge graph",
+    "submodular"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

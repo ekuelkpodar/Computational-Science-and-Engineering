@@ -1,0 +1,78 @@
+{
+  "id": "concept-artificial-potential-field",
+  "slug": "artificial-potential-field",
+  "name": "Artificial potential field",
+  "aliases": [
+    "Potential field method",
+    "Navigation function"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-motion-planning"
+  ],
+  "plainDefinition": "A navigation trick where the goal pulls the robot like a magnet and obstacles push it away, so it slides downhill toward the goal.",
+  "scientificDefinition": "The artificial potential field method defines a scalar potential U = U_att + U_rep, with an attractive term toward the goal and repulsive terms near obstacles, and commands motion along the negative gradient; navigation functions are special potentials free of spurious local minima on certain domains.",
+  "purpose": "It provides fast, reactive obstacle avoidance suited to real-time control loops.",
+  "howItWorks": "Compute the gradient of distance-based attractive and repulsive potentials at the current position (using distance fields), then command velocity or force proportional to −∇U; for manipulators, workspace forces are mapped to joint torques through the Jacobian transpose.",
+  "whyItMatters": "Its simplicity makes it a common local-avoidance layer beneath global planners and in collaborative robots.",
+  "example": "A mobile robot heading to a door is deflected smoothly around a chair because the repulsive gradient grows sharply within 0.5 m of it.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-aerospace"
+  ],
+  "relatedConceptIds": [
+    "concept-a-star-search",
+    "concept-collision-detection",
+    "concept-configuration-space"
+  ],
+  "methodIds": [
+    "method-dynamical-systems",
+    "method-computational-geometry"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Potential field control",
+    "latex": "U(x) = \\tfrac{1}{2}k_a\\lVert x - x_g\\rVert^2 + \\sum_i \\tfrac{1}{2}k_r\\left(\\frac{1}{d_i(x)} - \\frac{1}{d_0}\\right)^2,\\quad \\dot{x} = -\\nabla U(x)",
+    "description": "Attractive quadratic and repulsive inverse-distance potentials (repulsion active only for d_i < d_0).",
+    "variables": [
+      {
+        "symbol": "x_g",
+        "meaning": "goal position"
+      },
+      {
+        "symbol": "d_i(x)",
+        "meaning": "distance to obstacle i"
+      },
+      {
+        "symbol": "d_0",
+        "meaning": "influence distance"
+      },
+      {
+        "symbol": "k_a, k_r",
+        "meaning": "gains"
+      }
+    ]
+  },
+  "limitations": "Prone to local minima and oscillations in narrow passages; not complete, so it is usually combined with global planning.",
+  "references": [
+    {
+      "title": "Real-time obstacle avoidance for manipulators and mobile robots",
+      "authors": [
+        "Oussama Khatib"
+      ],
+      "year": 1986,
+      "type": "article",
+      "venue": "The International Journal of Robotics Research",
+      "doi": "10.1177/027836498600500106",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "reactive navigation",
+    "obstacle avoidance",
+    "gradient descent"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

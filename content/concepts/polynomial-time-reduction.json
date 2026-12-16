@@ -1,0 +1,67 @@
+{
+  "id": "concept-polynomial-time-reduction",
+  "slug": "polynomial-time-reduction",
+  "name": "Polynomial-time reduction",
+  "aliases": [],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-complexity-theory"
+  ],
+  "plainDefinition": "A recipe for translating any instance of one problem into an instance of another problem quickly, so that solving the second problem also solves the first.",
+  "scientificDefinition": "A polynomial-time many-one (Karp) reduction from A to B is a function f computable in polynomial time such that x ∈ A ⇔ f(x) ∈ B; Turing (Cook) reductions instead allow polynomially many oracle calls to B. Reductions define completeness for complexity classes.",
+  "purpose": "Reductions are the main tool for comparing problem difficulty, proving hardness results and transferring algorithms between problems.",
+  "howItWorks": "Construct gadgets in the target problem that mimic the building blocks of the source problem — for example, encode each Boolean variable and clause of a 3-SAT formula as small subgraphs whose combination has a vertex cover of size k exactly when the formula is satisfiable — and prove both directions of the equivalence.",
+  "whyItMatters": "Practitioners use reductions constructively too: encoding scheduling, planning or verification problems into SAT, SMT or integer programming lets them exploit decades of solver engineering.",
+  "example": "Reducing Sudoku of size n²×n² to SAT encodes each cell-value choice as a Boolean variable with clauses for row, column and box constraints; the SAT solver's assignment directly gives the filled grid.",
+  "industryIds": [],
+  "relatedConceptIds": [
+    "concept-np-completeness",
+    "concept-p-versus-np-problem",
+    "concept-boolean-satisfiability"
+  ],
+  "methodIds": [
+    "method-constraint-programming"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Many-one reduction",
+    "latex": "A \\le_p B \\iff \\exists f \\in \\mathrm{FP} :\\ \\forall x,\\ \\big(x \\in A \\Leftrightarrow f(x) \\in B\\big)",
+    "description": "A reduces to B if a polynomial-time computable map sends yes-instances of A exactly to yes-instances of B.",
+    "variables": [
+      {
+        "symbol": "A, B",
+        "meaning": "decision problems (languages)"
+      },
+      {
+        "symbol": "f",
+        "meaning": "polynomial-time computable transformation"
+      },
+      {
+        "symbol": "\\mathrm{FP}",
+        "meaning": "functions computable in polynomial time"
+      }
+    ]
+  },
+  "limitations": "A reduction may blow up instance size polynomially, so an encoding that is theoretically valid can be impractically large for solvers; reductions preserve exact solvability but not necessarily approximation ratios unless special approximation-preserving reductions are used.",
+  "references": [
+    {
+      "title": "Computational Complexity: A Modern Approach",
+      "authors": [
+        "Sanjeev Arora",
+        "Boaz Barak"
+      ],
+      "year": 2009,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "Karp reduction",
+    "Cook reduction",
+    "gadgets",
+    "hardness proofs"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

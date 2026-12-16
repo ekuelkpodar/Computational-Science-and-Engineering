@@ -1,0 +1,78 @@
+{
+  "id": "concept-hidden-markov-model",
+  "slug": "hidden-markov-model",
+  "name": "Hidden Markov model",
+  "aliases": [
+    "HMM"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-epigenomics",
+    "discipline-computational-genetics",
+    "discipline-computational-genomics"
+  ],
+  "plainDefinition": "A model of a sequence in which an unseen state (such as 'inside a gene' or 'active chromatin') changes step by step, and each step produces an observation that only hints at the hidden state.",
+  "scientificDefinition": "A hidden Markov model (HMM) is a doubly stochastic process with a latent first-order Markov chain over discrete states, governed by a transition matrix, and state-dependent emission distributions for observations; inference uses the forward–backward and Viterbi algorithms and parameters are learned by Baum–Welch expectation–maximization.",
+  "purpose": "HMMs segment and label biological sequences, model haplotype copying and align sequences to protein family profiles.",
+  "howItWorks": "Given emission and transition probabilities, the forward algorithm sums over all hidden paths to compute the data likelihood, the backward pass gives posterior state probabilities at each position, and Viterbi dynamic programming finds the single most probable path. EM iteratively re-estimates parameters from expected counts.",
+  "whyItMatters": "Gene finders, chromatin-state segmentation, genotype imputation and profile-HMM protein family searches (Pfam/HMMER) all rely on HMMs.",
+  "example": "ChromHMM learns a 15-state HMM from histone-mark presence calls, labeling each 200-bp bin as promoter, enhancer, transcribed or repressed chromatin.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-biotechnology",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-chromatin-state-segmentation",
+    "concept-genotype-imputation",
+    "concept-sequence-alignment"
+  ],
+  "methodIds": [
+    "method-stochastic-modeling",
+    "method-statistical-inference",
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Forward recursion",
+    "latex": "\\alpha_t(j)=\\Big[\\sum_i \\alpha_{t-1}(i)\\,a_{ij}\\Big]\\,b_j(o_t)",
+    "description": "Probability of the first t observations and being in state j at step t, built from transition probabilities a_ij and emission probabilities b_j.",
+    "variables": [
+      {
+        "symbol": "\\alpha_t(j)",
+        "meaning": "forward variable"
+      },
+      {
+        "symbol": "a_{ij}",
+        "meaning": "transition probability from i to j"
+      },
+      {
+        "symbol": "b_j(o_t)",
+        "meaning": "probability of emitting observation o_t from state j"
+      }
+    ]
+  },
+  "limitations": "The Markov assumption ignores long-range dependencies, the number of states must be chosen, and EM converges to local optima, so learned states need biological validation.",
+  "references": [
+    {
+      "title": "A tutorial on hidden Markov models and selected applications in speech recognition",
+      "authors": [
+        "Lawrence R. Rabiner"
+      ],
+      "year": 1989,
+      "type": "article",
+      "venue": "Proceedings of the IEEE",
+      "doi": "10.1109/5.18626",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "Viterbi",
+    "forward-backward",
+    "Baum-Welch",
+    "sequence labeling"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

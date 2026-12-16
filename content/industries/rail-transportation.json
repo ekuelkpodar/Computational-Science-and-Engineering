@@ -1,0 +1,262 @@
+{
+  "id": "industry-rail-transportation",
+  "number": 40,
+  "slug": "rail-transportation",
+  "name": "Rail transportation",
+  "icon": "TrainFront",
+  "overview": "Rail transportation moves passengers and freight on fixed track networks operated under strict safety rules. Because trains cannot overtake freely and share single tracks, junctions and stations, capacity and punctuality depend on careful timetabling, signaling and dispatching. Computation supports timetable and rolling-stock planning, real-time conflict resolution, energy-efficient driving, vehicle–track dynamics and predictive maintenance of track, catenary and trains. Signaling software is safety-critical and is increasingly verified with formal methods.",
+  "problems": [
+    "Building timetables that use limited track capacity without conflicts",
+    "Recovering from delays and disruptions in real time",
+    "Assigning rolling stock and crews to services efficiently",
+    "Reducing traction energy consumption",
+    "Detecting track and wheel defects before they cause failures",
+    "Ensuring signaling and interlocking logic is provably safe"
+  ],
+  "datasets": [
+    "Train running records with event times at stations and signals",
+    "Track geometry measurement car data",
+    "Axle-box and wheel impact load detector data",
+    "Passenger counts and ticketing data",
+    "Infrastructure models of track layout, gradients and speed limits",
+    "Traction energy meter logs"
+  ],
+  "models": [
+    "Periodic event scheduling problem (PESP) timetable models",
+    "Alternative-graph models for train conflict resolution",
+    "Multibody vehicle–track interaction models",
+    "Train running-time models from Davis resistance equations",
+    "Delay propagation models",
+    "Formal state-machine models of interlockings"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-constraint-programming",
+    "method-discrete-event-simulation",
+    "method-differential-equations",
+    "method-machine-learning",
+    "method-control-theory",
+    "method-network-modeling"
+  ],
+  "toolIds": [
+    "tool-or-tools",
+    "tool-gurobi",
+    "tool-pyomo",
+    "tool-simpy",
+    "tool-networkx",
+    "tool-scikit-learn",
+    "tool-pandas",
+    "tool-tla-plus",
+    "tool-scipy"
+  ],
+  "implementationIdeas": [
+    "Build a small periodic timetable for a single-track line as a constraint program in OR-Tools",
+    "Simulate delay propagation on a rail corridor with SimPy using recorded primary delay distributions",
+    "Compute energy-optimal driving profiles for one interstation run with a simple Davis-resistance train model",
+    "Train a classifier that flags track sections with deteriorating geometry from repeated measurement runs"
+  ],
+  "researchOpportunities": [
+    "Real-time rescheduling with predicted delays and passenger flows",
+    "Digital twins of rail infrastructure combining measurement data with degradation physics",
+    "Capacity assessment for moving-block signaling",
+    "Formal verification of interlocking and train-control software at scale"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-transportation",
+      "explanation": "Rail is one mode in multimodal transport systems, and modal-split and demand models link it to road and air travel."
+    },
+    {
+      "id": "industry-logistics",
+      "explanation": "Rail freight carries bulk and intermodal containers whose scheduling interacts with trucking and terminal operations."
+    },
+    {
+      "id": "industry-smart-cities",
+      "explanation": "Metro and commuter rail form the backbone of urban mobility, and passenger flow data feed city transport planning."
+    },
+    {
+      "id": "industry-electricity",
+      "explanation": "Electrified railways are large, highly variable electrical loads, and regenerative braking interacts with the power grid."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-rail-transportation-timetable-design",
+      "title": "Conflict-free timetable design",
+      "disciplineId": "discipline-computational-scheduling",
+      "explanation": "Trains share tracks, junctions and platforms with minimum headways, and constructing a timetable that respects all of these while offering regular, fast connections is a hard scheduling problem.",
+      "description": "Computes periodic train departure and arrival times that satisfy headway, running-time and connection constraints while minimizing travel and transfer times.",
+      "method": "Periodic event scheduling problem formulated as mixed-integer or constraint programming",
+      "methodIds": [
+        "method-mathematical-optimization",
+        "method-constraint-programming"
+      ],
+      "inputs": [
+        "Infrastructure and running-time data",
+        "Line plan and service frequencies",
+        "Headway and connection requirements"
+      ],
+      "outputs": [
+        "Conflict-free timetable",
+        "Platform assignments",
+        "Travel-time and transfer statistics"
+      ],
+      "toolIds": [
+        "tool-or-tools",
+        "tool-gurobi",
+        "tool-pyomo"
+      ]
+    },
+    {
+      "id": "application-rail-transportation-disruption-dispatching",
+      "title": "Real-time dispatching and delay management",
+      "disciplineId": "discipline-computational-transportation-engineering",
+      "explanation": "A single delayed train can cascade across a network within minutes, and dispatchers need decision support that predicts conflicts and evaluates reordering and rerouting options faster than they can manually.",
+      "description": "Predicts upcoming conflicts from live train positions and recommends reordering, rerouting or holding decisions that minimize total passenger delay.",
+      "method": "Alternative-graph optimization with branch-and-bound and delay prediction models",
+      "methodIds": [
+        "method-mathematical-optimization",
+        "method-network-modeling",
+        "method-machine-learning"
+      ],
+      "inputs": [
+        "Live train positions",
+        "Timetable and infrastructure model",
+        "Passenger load estimates"
+      ],
+      "outputs": [
+        "Recommended dispatching actions",
+        "Predicted delays",
+        "Conflict warnings"
+      ],
+      "toolIds": [
+        "tool-gurobi",
+        "tool-networkx",
+        "tool-xgboost"
+      ]
+    },
+    {
+      "id": "application-rail-transportation-vehicle-track-dynamics",
+      "title": "Vehicle–track interaction and wheel wear",
+      "disciplineId": "discipline-computational-multibody-dynamics",
+      "explanation": "Wheel–rail contact forces govern safety against derailment, ride comfort and wear of both wheels and rails, and they depend on suspension and track geometry in ways that require dynamic simulation.",
+      "description": "Simulates train vehicles running over measured track geometry to compute contact forces, derailment quotients and wear rates for design and maintenance decisions.",
+      "method": "Multibody dynamics with nonlinear wheel–rail contact models and numerical time integration",
+      "methodIds": [
+        "method-differential-equations",
+        "method-numerical-methods",
+        "method-multiphysics-modeling"
+      ],
+      "inputs": [
+        "Vehicle suspension and mass properties",
+        "Measured track geometry",
+        "Wheel and rail profiles"
+      ],
+      "outputs": [
+        "Wheel–rail contact forces",
+        "Derailment and comfort indices",
+        "Predicted wear rates"
+      ],
+      "toolIds": [
+        "tool-scipy",
+        "tool-numpy",
+        "tool-matlab"
+      ]
+    },
+    {
+      "id": "application-rail-transportation-predictive-maintenance",
+      "title": "Predictive track and rolling-stock maintenance",
+      "disciplineId": "discipline-computational-maintenance-engineering",
+      "explanation": "Track possessions are scarce and failures are costly, so maintenance must be planned from measured deterioration trends rather than fixed intervals.",
+      "description": "Forecasts degradation of track geometry, switches and train components from monitoring data and schedules interventions within available possession windows.",
+      "method": "Degradation modeling with survival analysis, anomaly detection and maintenance-schedule optimization",
+      "methodIds": [
+        "method-machine-learning",
+        "method-stochastic-modeling",
+        "method-mathematical-optimization"
+      ],
+      "inputs": [
+        "Track geometry measurement history",
+        "Wheel impact load data",
+        "Component failure records"
+      ],
+      "outputs": [
+        "Remaining-useful-life estimates",
+        "Prioritized maintenance list",
+        "Optimized possession schedule"
+      ],
+      "toolIds": [
+        "tool-scikit-learn",
+        "tool-pyod",
+        "tool-statsmodels",
+        "tool-pulp"
+      ]
+    },
+    {
+      "id": "application-rail-transportation-energy-efficient-driving",
+      "title": "Energy-efficient train driving advice",
+      "disciplineId": "discipline-computational-control-engineering",
+      "explanation": "How a train accelerates, coasts and brakes between stations strongly affects energy use, and optimal-control theory shows the switching strategy that meets the timetable with minimal energy.",
+      "description": "Computes speed profiles with acceleration, cruising, coasting and braking phases that keep to the timetable while minimizing traction energy, and delivers advice to drivers.",
+      "method": "Optimal control based on Pontryagin's maximum principle with numerical trajectory optimization",
+      "methodIds": [
+        "method-control-theory",
+        "method-mathematical-optimization",
+        "method-differential-equations"
+      ],
+      "inputs": [
+        "Train resistance and traction characteristics",
+        "Gradient and speed-limit profile",
+        "Allowed running time"
+      ],
+      "outputs": [
+        "Optimal speed profile",
+        "Coasting points",
+        "Estimated energy savings"
+      ],
+      "toolIds": [
+        "tool-casadi",
+        "tool-scipy",
+        "tool-numpy"
+      ]
+    },
+    {
+      "id": "application-rail-transportation-interlocking-verification",
+      "title": "Formal verification of signaling logic",
+      "disciplineId": "discipline-formal-verification",
+      "explanation": "Interlocking errors could route trains into conflicts, and exhaustive formal verification can prove that safety properties hold in every reachable state, which testing alone cannot.",
+      "description": "Models interlocking and train-control logic as state machines and proves properties such as no conflicting routes and no unprotected points movement.",
+      "method": "Model checking and SAT/SMT-based verification of safety invariants",
+      "methodIds": [
+        "method-knowledge-representation",
+        "method-verification-and-validation"
+      ],
+      "inputs": [
+        "Interlocking tables and control logic",
+        "Track layout",
+        "Safety requirements"
+      ],
+      "outputs": [
+        "Proofs that safety properties hold",
+        "Counterexample traces for violations",
+        "Verification reports"
+      ],
+      "toolIds": [
+        "tool-tla-plus",
+        "tool-z3",
+        "tool-spin"
+      ]
+    }
+  ],
+  "keywords": [
+    "timetabling",
+    "railway operations",
+    "rolling stock",
+    "track maintenance",
+    "signaling",
+    "energy-efficient driving"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

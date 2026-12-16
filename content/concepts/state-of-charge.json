@@ -1,0 +1,70 @@
+{
+  "id": "concept-state-of-charge",
+  "slug": "state-of-charge",
+  "name": "State of charge",
+  "aliases": [
+    "SOC",
+    "SoC"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-energy-storage",
+    "discipline-computational-battery-science"
+  ],
+  "plainDefinition": "How full a battery or other storage device is, expressed as a percentage of its usable capacity — the 'fuel gauge' of storage.",
+  "scientificDefinition": "State of charge is the ratio of the charge (or energy) currently stored to the nominal or current usable capacity, z = Q_remaining/Q_capacity; it evolves by coulomb counting, dz/dt = −η I/Q, and must be estimated indirectly from voltage, current and temperature in batteries.",
+  "purpose": "It is the key state variable for operating storage within safe limits, scheduling dispatch and predicting available energy and power.",
+  "howItWorks": "Coulomb counting integrates current but drifts with sensor bias and capacity uncertainty; voltage-based lookup via the open-circuit voltage curve is accurate only at rest. Model-based estimators — extended or unscented Kalman filters on equivalent-circuit or reduced electrochemical models — fuse both, correcting the integrated estimate with voltage measurements. In system optimization, SOC appears as the storage inventory variable linking timesteps.",
+  "whyItMatters": "Inaccurate SOC estimates cause unexpected shutdowns, overcharge risk or unused capacity, and SOC limits drive degradation management.",
+  "example": "An EV battery management system using an extended Kalman filter keeps SOC error within a few percent even when the current sensor has a small offset that would make pure coulomb counting drift over a long drive.",
+  "industryIds": [
+    "industry-automotive",
+    "industry-electricity",
+    "industry-renewable-energy",
+    "industry-electronics"
+  ],
+  "relatedConceptIds": [
+    "concept-equivalent-circuit-battery-model",
+    "concept-kalman-filter",
+    "concept-round-trip-efficiency",
+    "concept-energy-arbitrage"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-control-theory"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Coulomb-counting state equation",
+    "latex": "z(t) = z(t_0) - \\frac{1}{Q}\\int_{t_0}^{t} \\eta(\\tau)\\, I(\\tau)\\, d\\tau",
+    "description": "State of charge decreases with discharged charge, scaled by capacity and coulombic efficiency.",
+    "variables": [
+      {
+        "symbol": "z",
+        "meaning": "state of charge (0–1)"
+      },
+      {
+        "symbol": "Q",
+        "meaning": "capacity"
+      },
+      {
+        "symbol": "\\eta",
+        "meaning": "coulombic efficiency"
+      },
+      {
+        "symbol": "I",
+        "meaning": "current (positive for discharge)"
+      }
+    ]
+  },
+  "limitations": "Capacity fades with age, so SOC relative to nominal and to current capacity differ; flat open-circuit voltage curves (e.g. LFP) make voltage-based correction weak.",
+  "difficulty": "beginner",
+  "keywords": [
+    "battery management",
+    "coulomb counting",
+    "Kalman filter",
+    "storage inventory"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

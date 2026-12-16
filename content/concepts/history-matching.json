@@ -1,0 +1,82 @@
+{
+  "id": "concept-history-matching",
+  "slug": "history-matching",
+  "name": "History matching",
+  "aliases": [
+    "Model calibration (reservoir)",
+    "Production data inversion"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-subsurface-science"
+  ],
+  "plainDefinition": "Adjusting a reservoir or aquifer model until it reproduces the pressures and flow rates that were actually measured in the past, so its forecasts become more believable.",
+  "scientificDefinition": "History matching is the calibration (inverse problem) of uncertain subsurface model parameters—permeability, porosity, fault transmissibility, aquifer strength—against observed dynamic data such as well rates, pressures and 4D seismic, using manual tuning, gradient-based adjoint methods or ensemble methods (ensemble Kalman filter/smoother, ES-MDA) that yield multiple calibrated models.",
+  "purpose": "It reduces forecast uncertainty for production planning and storage monitoring and quantifies remaining uncertainty through ensembles.",
+  "howItWorks": "A prior ensemble of geological realizations is simulated; the mismatch between simulated and observed data is used to update parameters via Kalman-type gains computed from ensemble covariances, iterated with inflated observation errors (ES-MDA). Gradient methods use adjoint simulators instead.",
+  "whyItMatters": "Uncalibrated models routinely miss water breakthrough or pressure decline; history matching brings models in line with field behavior.",
+  "example": "An ES-MDA update of 200 permeability realizations using ten years of well data reveals a sealing fault, which subsequent drilling confirms.",
+  "industryIds": [
+    "industry-oil-and-gas",
+    "industry-energy",
+    "industry-water-and-wastewater"
+  ],
+  "relatedConceptIds": [
+    "concept-reservoir-simulation",
+    "concept-ensemble-kalman-filter",
+    "concept-adjoint-state-method",
+    "concept-tikhonov-regularization"
+  ],
+  "methodIds": [
+    "method-inverse-problems",
+    "method-data-assimilation",
+    "method-uncertainty-quantification"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Ensemble smoother update",
+    "latex": "\\mathbf{m}_j^{a} = \\mathbf{m}_j^{f} + \\mathbf{C}_{md}\\left( \\mathbf{C}_{dd} + \\alpha \\mathbf{C}_{D} \\right)^{-1}\\left( \\mathbf{d}_{\\mathrm{obs}} + \\boldsymbol{\\epsilon}_j - \\mathbf{g}(\\mathbf{m}_j^{f}) \\right)",
+    "description": "Each ensemble member's parameters are updated using cross-covariances between parameters and predicted data (ES-MDA with inflation α).",
+    "variables": [
+      {
+        "symbol": "\\mathbf{m}_j",
+        "meaning": "parameters of member j"
+      },
+      {
+        "symbol": "\\mathbf{C}_{md}",
+        "meaning": "parameter–data cross-covariance"
+      },
+      {
+        "symbol": "\\mathbf{C}_{dd}",
+        "meaning": "predicted-data covariance"
+      },
+      {
+        "symbol": "\\mathbf{C}_D",
+        "meaning": "observation-error covariance"
+      }
+    ]
+  },
+  "limitations": "The problem is ill-posed with many matching models, ensembles collapse or produce geologically unrealistic updates, and a good history match does not guarantee good forecasts.",
+  "references": [
+    {
+      "title": "Inverse Theory for Petroleum Reservoir Characterization and History Matching",
+      "authors": [
+        "Dean S. Oliver",
+        "Albert C. Reynolds",
+        "Ning Liu"
+      ],
+      "year": 2008,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "calibration",
+    "ES-MDA",
+    "ensemble methods",
+    "inverse problem"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,109 @@
+{
+  "id": "concept-expected-shortfall",
+  "slug": "expected-shortfall",
+  "name": "Expected shortfall",
+  "aliases": [
+    "conditional value-at-risk",
+    "CVaR",
+    "ES",
+    "tail value-at-risk"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-risk-management",
+    "discipline-computational-portfolio-optimization",
+    "discipline-computational-actuarial-science",
+    "discipline-quantitative-finance"
+  ],
+  "plainDefinition": "The average loss on the worst days — for example the mean of the worst 2.5% of outcomes — which, unlike value at risk, looks inside the tail.",
+  "scientificDefinition": "Expected shortfall (conditional value-at-risk) at level α is ES_α(L) = (1/(1 − α))∫_α^1 VaR_u(L) du, which equals E[L | L ≥ VaR_α] for continuous loss distributions. It is a coherent risk measure: monotone, translation-invariant, positively homogeneous and subadditive.",
+  "purpose": "It measures tail severity for capital requirements (it replaced VaR in the Basel Fundamental Review of the Trading Book at 97.5%) and serves as a convex objective for portfolio optimization.",
+  "howItWorks": "From simulated or historical loss scenarios, sort losses and average those beyond the α-quantile. Rockafellar and Uryasev showed ES can be written as the minimum over ζ of ζ + E[(L − ζ)⁺]/(1 − α), turning ES minimization over portfolio weights into a linear program on scenarios. Importance sampling and extreme-value fits improve estimates when tail scenarios are scarce.",
+  "whyItMatters": "Because it respects diversification and reflects how bad losses are when they occur, ES gives better incentives than VaR for limiting tail risk and aggregating risks across a firm.",
+  "example": "If the worst 2.5% of 1,000 simulated daily outcomes (25 scenarios) have losses averaging 18 million while the 97.5% VaR is 12 million, ES is 18 million, flagging a heavier tail than VaR alone shows.",
+  "industryIds": [
+    "industry-banking",
+    "industry-insurance",
+    "industry-investment-management"
+  ],
+  "relatedConceptIds": [
+    "concept-value-at-risk",
+    "concept-coherent-risk-measure",
+    "concept-extreme-value-theory",
+    "concept-var-backtesting",
+    "concept-mean-variance-optimization"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-mathematical-optimization",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Expected shortfall and Rockafellar–Uryasev representation",
+    "latex": "\\mathrm{ES}_\\alpha(L) = \\frac{1}{1-\\alpha}\\int_\\alpha^1 \\mathrm{VaR}_u(L)\\,du = \\min_{\\zeta}\\Big\\{\\zeta + \\frac{\\mathbb E[(L-\\zeta)^+]}{1-\\alpha}\\Big\\}",
+    "description": "Average of VaR over tail levels; the minimization form enables linear-programming portfolio optimization.",
+    "variables": [
+      {
+        "symbol": "L",
+        "meaning": "loss"
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "confidence level"
+      },
+      {
+        "symbol": "\\zeta",
+        "meaning": "auxiliary threshold variable (optimal at VaR)"
+      }
+    ]
+  },
+  "limitations": "Estimates rely on few tail observations and are therefore noisy; ES is not elicitable on its own, which complicates direct backtesting (it is jointly elicitable with VaR); and it still depends on whether the scenario set contains crisis-like events.",
+  "references": [
+    {
+      "title": "Coherent Measures of Risk",
+      "authors": [
+        "Philippe Artzner",
+        "Freddy Delbaen",
+        "Jean-Marc Eber",
+        "David Heath"
+      ],
+      "type": "article",
+      "year": 1999,
+      "venue": "Mathematical Finance",
+      "doi": "10.1111/1467-9965.00068",
+      "peerReviewed": true
+    },
+    {
+      "title": "Optimization of Conditional Value-at-Risk",
+      "authors": [
+        "R. Tyrrell Rockafellar",
+        "Stanislav Uryasev"
+      ],
+      "type": "article",
+      "year": 2000,
+      "venue": "Journal of Risk",
+      "peerReviewed": true
+    },
+    {
+      "title": "Quantitative Risk Management: Concepts, Techniques and Tools",
+      "authors": [
+        "Alexander J. McNeil",
+        "Rüdiger Frey",
+        "Paul Embrechts"
+      ],
+      "type": "book",
+      "year": 2015,
+      "publisher": "Princeton University Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "CVaR",
+    "tail risk",
+    "FRTB",
+    "coherent risk"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,67 @@
+{
+  "id": "concept-step-selection-function",
+  "slug": "step-selection-function",
+  "name": "Step selection function",
+  "aliases": [
+    "SSF",
+    "Integrated step selection analysis"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-behavioral-ecology"
+  ],
+  "plainDefinition": "A method for working out which habitats animals prefer by comparing each step they actually took with other steps they could have taken from the same spot.",
+  "scientificDefinition": "A step selection function (SSF) models animal movement as a sequence of steps and estimates habitat selection by conditional logistic regression comparing observed steps with random available steps drawn from empirical or parametric step-length and turning-angle distributions; integrated SSFs jointly estimate movement and selection parameters.",
+  "purpose": "It estimates habitat preferences while accounting for movement constraints and serial autocorrelation in tracking data.",
+  "howItWorks": "From each GPS location, many random steps are generated. Covariates at step endpoints or along steps are extracted. Conditional logistic regression stratified by step estimates coefficients for each covariate, interpreted as relative selection strength. Interaction terms let movement depend on habitat.",
+  "whyItMatters": "SSFs underpin connectivity analyses, predictions of animal responses to roads and development, and simulation of space use.",
+  "example": "Elk GPS tracks analyzed with an SSF showed avoidance of areas with high wolf presence, quantified as reduced relative selection strength.",
+  "industryIds": [
+    "industry-environmental-services",
+    "industry-renewable-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-hidden-markov-model",
+    "concept-least-cost-path",
+    "concept-ideal-free-distribution"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-spatial-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Step selection likelihood",
+    "latex": "P(\\text{step } i\\text{ chosen}) = \\frac{\\exp(\\boldsymbol{\\beta}^{\\top}\\mathbf{x}_i)\\,\\phi(s_i,\\alpha_i)}{\\sum_{j\\in\\mathcal{A}}\\exp(\\boldsymbol{\\beta}^{\\top}\\mathbf{x}_j)\\,\\phi(s_j,\\alpha_j)}",
+    "description": "Probability that the observed step is chosen among available steps, weighting habitat covariates and a movement kernel.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{x}_i",
+        "meaning": "habitat covariates of step i"
+      },
+      {
+        "symbol": "\\boldsymbol{\\beta}",
+        "meaning": "selection coefficients"
+      },
+      {
+        "symbol": "\\phi",
+        "meaning": "movement kernel of step length s and turning angle α"
+      },
+      {
+        "symbol": "\\mathcal{A}",
+        "meaning": "set of available steps"
+      }
+    ]
+  },
+  "limitations": "Results depend on the definition of availability and step interval; unmeasured covariates and individual variation can bias inference.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "habitat selection",
+    "GPS telemetry",
+    "conditional logistic regression",
+    "movement ecology"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

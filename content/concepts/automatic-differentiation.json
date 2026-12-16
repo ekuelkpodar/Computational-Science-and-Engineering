@@ -1,0 +1,93 @@
+{
+  "id": "concept-automatic-differentiation",
+  "slug": "automatic-differentiation",
+  "name": "Automatic differentiation",
+  "aliases": [
+    "AD",
+    "Autodiff",
+    "Algorithmic differentiation"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-deep-learning",
+    "discipline-physics-informed-machine-learning",
+    "discipline-ai-assisted-simulation"
+  ],
+  "plainDefinition": "A way for computers to calculate exact derivatives of a program's output with respect to its inputs by applying the chain rule to every elementary operation the program performs.",
+  "scientificDefinition": "Automatic differentiation (AD) evaluates derivatives of functions specified as computer programs to machine precision by decomposing them into elementary operations with known derivatives and accumulating the chain rule either forward (tangent mode, cost ∝ number of inputs) or in reverse (adjoint mode, cost ∝ number of outputs), unlike symbolic differentiation or finite differences.",
+  "purpose": "It supplies the gradients needed for training neural networks, solving inverse problems, sensitivity analysis and gradient-based design with differentiable simulators.",
+  "howItWorks": "In forward mode each variable carries a value and a tangent (a dual number), and every operation updates both. In reverse mode the program is run forward while a tape or graph records operations; then adjoints are propagated backward from the output, giving the gradient of a scalar with respect to all inputs in one sweep. Frameworks such as JAX and PyTorch implement both modes and compose them for Hessian-vector products.",
+  "whyItMatters": "It removes truncation error and manual derivation from gradient computation and lets scientists differentiate through entire solvers, enabling physics-informed and differentiable-programming approaches.",
+  "example": "A PINN for heat conduction needs ∂²u/∂x² of the network output with respect to its input coordinates; JAX computes this exactly by nesting reverse-mode gradients, with no finite-difference step size to choose.",
+  "industryIds": [
+    "industry-artificial-intelligence",
+    "industry-aerospace",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-backpropagation",
+    "concept-physics-informed-neural-network",
+    "concept-neural-ordinary-differential-equation"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-machine-learning",
+    "method-inverse-problems"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Reverse-mode adjoint accumulation",
+    "latex": "\\bar v_i = \\sum_{j\\,:\\, i\\in \\mathrm{pa}(j)} \\bar v_j\\, \\frac{\\partial v_j}{\\partial v_i},\\qquad \\bar v_{\\text{out}} = 1",
+    "description": "Adjoint of each intermediate variable is the sum over its children of child adjoint times local partial derivative.",
+    "variables": [
+      {
+        "symbol": "v_i",
+        "meaning": "intermediate variable in the computational graph"
+      },
+      {
+        "symbol": "\\bar v_i",
+        "meaning": "adjoint ∂(output)/∂v_i"
+      },
+      {
+        "symbol": "\\mathrm{pa}(j)",
+        "meaning": "parents of node j"
+      }
+    ]
+  },
+  "limitations": "Reverse mode can require large memory to store the tape, differentiating through iterative solvers or control flow can be inaccurate or expensive, and non-differentiable operations (rounding, branching) give zero or undefined gradients.",
+  "references": [
+    {
+      "title": "Automatic differentiation in machine learning: a survey",
+      "authors": [
+        "Atılım Güneş Baydin",
+        "Barak A. Pearlmutter",
+        "Alexey Andreyevich Radul",
+        "Jeffrey Mark Siskind"
+      ],
+      "year": 2018,
+      "type": "review",
+      "venue": "Journal of Machine Learning Research",
+      "peerReviewed": true
+    },
+    {
+      "title": "Evaluating Derivatives: Principles and Techniques of Algorithmic Differentiation",
+      "authors": [
+        "Andreas Griewank",
+        "Andrea Walther"
+      ],
+      "year": 2008,
+      "type": "book",
+      "publisher": "SIAM"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "AD",
+    "autodiff",
+    "reverse mode",
+    "forward mode",
+    "differentiable programming"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

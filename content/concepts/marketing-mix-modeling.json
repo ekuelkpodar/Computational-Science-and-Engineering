@@ -1,0 +1,81 @@
+{
+  "id": "concept-marketing-mix-modeling",
+  "slug": "marketing-mix-modeling",
+  "name": "Marketing-mix modeling",
+  "aliases": [
+    "MMM",
+    "Media-mix modeling"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-marketing"
+  ],
+  "plainDefinition": "A statistical model that explains weekly or monthly sales using spending on each advertising channel plus prices, seasons and other factors, so the contribution of each channel can be estimated.",
+  "scientificDefinition": "Marketing-mix modeling is an aggregate time-series regression of sales or another outcome on transformed marketing inputs — with adstock carry-over and diminishing-returns saturation functions — and control variables, used to decompose outcomes into channel contributions, estimate marginal returns and optimize budget allocation; modern versions are Bayesian and hierarchical across geographies.",
+  "purpose": "To measure the return on each marketing channel and to reallocate budgets where the next unit of spending yields the most incremental sales.",
+  "howItWorks": "Each channel's spend series is passed through an adstock filter (to capture lagged effects) and a saturation curve (to capture diminishing returns), then entered into a regression with base demand, price, seasonality and holidays. Posterior distributions of the coefficients yield response curves, from which an optimizer finds the budget split that maximizes predicted sales subject to a total budget.",
+  "whyItMatters": "MMM uses only aggregate data, so it survives privacy restrictions that break user-level tracking and can include offline media such as TV, radio and outdoor.",
+  "example": "A beverage brand fits a Bayesian MMM to three years of weekly sales across 20 regions and finds that online video has a higher marginal return than TV at current spend levels, then validates the finding with a geo-experiment.",
+  "industryIds": [
+    "industry-consumer-goods",
+    "industry-retail",
+    "industry-media-and-entertainment"
+  ],
+  "relatedConceptIds": [
+    "concept-adstock-effect",
+    "concept-multi-touch-attribution",
+    "concept-price-elasticity-of-demand"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-time-series-modeling",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Typical MMM specification",
+    "latex": "y_t = \\beta_0 + \\sum_{c} \\beta_c\\, S\\!\\left(A_c(x_{c,t})\\right) + \\boldsymbol{\\gamma}^{\\top}\\mathbf{z}_t + \\varepsilon_t",
+    "description": "Sales equal a baseline plus saturated, adstocked channel effects plus control effects and noise.",
+    "variables": [
+      {
+        "symbol": "x_{c,t}",
+        "meaning": "spend in channel c at time t"
+      },
+      {
+        "symbol": "A_c",
+        "meaning": "adstock (carry-over) transformation"
+      },
+      {
+        "symbol": "S",
+        "meaning": "saturation (diminishing-returns) function"
+      },
+      {
+        "symbol": "\\mathbf{z}_t",
+        "meaning": "controls such as price, seasonality and holidays"
+      }
+    ]
+  },
+  "limitations": "Few data points relative to parameters, collinear channels and spending that responds to expected demand make estimates fragile; results depend heavily on priors and transformation choices and should be calibrated with experiments.",
+  "references": [
+    {
+      "title": "Market Response Models: Econometric and Time Series Analysis",
+      "authors": [
+        "Dominique M. Hanssens",
+        "Leonard J. Parsons",
+        "Randall L. Schultz"
+      ],
+      "year": 2001,
+      "type": "book",
+      "publisher": "Kluwer Academic Publishers"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "media mix",
+    "marketing ROI",
+    "budget allocation",
+    "Bayesian regression"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

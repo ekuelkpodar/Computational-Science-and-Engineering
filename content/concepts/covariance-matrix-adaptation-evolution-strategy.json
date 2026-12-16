@@ -1,0 +1,91 @@
+{
+  "id": "concept-covariance-matrix-adaptation-evolution-strategy",
+  "slug": "covariance-matrix-adaptation-evolution-strategy",
+  "name": "Covariance matrix adaptation evolution strategy",
+  "aliases": [
+    "CMA-ES"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-evolutionary-artificial-intelligence",
+    "discipline-computational-intelligence"
+  ],
+  "plainDefinition": "A powerful evolution-based optimizer for continuous problems that samples new candidates from a bell-shaped cloud and keeps reshaping and moving that cloud toward better regions.",
+  "scientificDefinition": "The covariance matrix adaptation evolution strategy (CMA-ES) samples λ candidates from a multivariate normal N(m, σ²C), recombines the μ best into a new mean, and adapts the covariance C by rank-one (evolution-path) and rank-μ updates and the global step size σ by cumulative step-size adaptation; it is invariant to order-preserving transformations of f and to rotations of the search space.",
+  "purpose": "It is a state-of-the-art derivative-free optimizer for ill-conditioned, non-separable, noisy black-box problems of moderate dimension.",
+  "howItWorks": "Each generation draws candidates around the current mean, ranks them by objective value and moves the mean toward the best. The covariance matrix is updated to stretch along directions that recently produced improvements, effectively learning a second-order model of the landscape, similar to an inverse Hessian. Step-size control lengthens steps when successive moves are correlated and shortens them when they cancel. Restart strategies with increasing population (IPOP) handle multimodality.",
+  "whyItMatters": "It is widely used to calibrate simulators, tune controllers and optimize engineering designs where gradients are unavailable.",
+  "example": "Calibrating 12 parameters of a crop-growth simulator against field yields, CMA-ES finds a good fit in a few thousand simulator runs, handling strong correlations between parameters that defeat coordinate-wise search.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-agriculture",
+    "industry-energy",
+    "industry-robotics"
+  ],
+  "relatedConceptIds": [
+    "concept-genetic-algorithm",
+    "concept-neuroevolution",
+    "concept-bayesian-optimization"
+  ],
+  "methodIds": [
+    "method-evolutionary-computation",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "CMA-ES sampling",
+    "latex": "\\mathbf x_k^{(g+1)} \\sim \\mathbf m^{(g)} + \\sigma^{(g)}\\,\\mathcal N\\big(\\mathbf 0, \\mathbf C^{(g)}\\big),\\qquad k=1,\\dots,\\lambda",
+    "description": "Candidates in generation g+1 are drawn from an adapted multivariate normal distribution.",
+    "variables": [
+      {
+        "symbol": "\\mathbf m^{(g)}",
+        "meaning": "distribution mean"
+      },
+      {
+        "symbol": "\\sigma^{(g)}",
+        "meaning": "global step size"
+      },
+      {
+        "symbol": "\\mathbf C^{(g)}",
+        "meaning": "adapted covariance matrix"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "population size"
+      }
+    ]
+  },
+  "limitations": "Storing and updating a full covariance matrix costs O(n²) memory and time per sample, limiting plain CMA-ES to roughly hundreds or low thousands of dimensions, and many evaluations are still required.",
+  "references": [
+    {
+      "title": "Completely derandomized self-adaptation in evolution strategies",
+      "authors": [
+        "Nikolaus Hansen",
+        "Andreas Ostermeier"
+      ],
+      "year": 2001,
+      "type": "article",
+      "venue": "Evolutionary Computation",
+      "doi": "10.1162/106365601750190398",
+      "peerReviewed": true
+    },
+    {
+      "title": "The CMA evolution strategy: a tutorial",
+      "authors": [
+        "Nikolaus Hansen"
+      ],
+      "year": 2016,
+      "type": "preprint",
+      "venue": "arXiv"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "CMA-ES",
+    "evolution strategy",
+    "derivative-free optimization",
+    "black-box optimization"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

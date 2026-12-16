@@ -1,0 +1,73 @@
+{
+  "id": "concept-product-of-exponentials-formula",
+  "slug": "product-of-exponentials-formula",
+  "name": "Product of exponentials formula",
+  "aliases": [
+    "PoE formula",
+    "Screw-theory kinematics"
+  ],
+  "conceptType": "equation",
+  "parentDisciplineIds": [
+    "discipline-computational-kinematics"
+  ],
+  "plainDefinition": "A modern way to write a robot's forward kinematics using the screw-like motion of each joint, without attaching special frames to every link.",
+  "scientificDefinition": "The product-of-exponentials (PoE) formula expresses forward kinematics as T(θ) = e^{[S₁]θ₁}⋯e^{[S_n]θ_n}M, where S_i are joint screw axes in the base frame at the home configuration, [S_i] their se(3) matrix representations and M the home pose; it follows from Lie-group theory of SE(3).",
+  "purpose": "It gives a uniform, singularity-free parameterization of kinematics that simplifies Jacobian derivation and calibration.",
+  "howItWorks": "Each joint's axis direction and a point on it define a screw; the matrix exponential of the screw times the joint value gives the joint motion. Multiplying exponentials in order and applying them to M yields the end-effector pose; the Jacobian columns are adjoint-transformed screws.",
+  "whyItMatters": "It avoids DH's frame conventions and ill-conditioning for parallel axes, which is why it is preferred in modern texts and calibration methods.",
+  "example": "For a revolute joint about the z-axis through the origin, S = (0, 0, 1, 0, 0, 0), and e^{[S]θ} is simply a rotation by θ about z.",
+  "industryIds": [
+    "industry-robotics"
+  ],
+  "relatedConceptIds": [
+    "concept-forward-kinematics",
+    "concept-homogeneous-transformation-matrix",
+    "concept-manipulator-jacobian",
+    "concept-denavit-hartenberg-convention"
+  ],
+  "methodIds": [
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "PoE forward kinematics",
+    "latex": "T(\\theta) = e^{[\\mathcal{S}_1]\\theta_1}\\,e^{[\\mathcal{S}_2]\\theta_2}\\cdots e^{[\\mathcal{S}_n]\\theta_n}\\,M",
+    "description": "Screw-based forward kinematics.",
+    "variables": [
+      {
+        "symbol": "\\mathcal{S}_i",
+        "meaning": "screw axis of joint i"
+      },
+      {
+        "symbol": "\\theta_i",
+        "meaning": "joint variable"
+      },
+      {
+        "symbol": "M",
+        "meaning": "home configuration pose"
+      }
+    ]
+  },
+  "limitations": "Requires familiarity with Lie groups and matrix exponentials; less common in older robot documentation, which uses DH tables.",
+  "references": [
+    {
+      "title": "Modern Robotics: Mechanics, Planning, and Control",
+      "authors": [
+        "Kevin M. Lynch",
+        "Frank C. Park"
+      ],
+      "year": 2017,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "screw theory",
+    "Lie group",
+    "SE(3)",
+    "matrix exponential"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

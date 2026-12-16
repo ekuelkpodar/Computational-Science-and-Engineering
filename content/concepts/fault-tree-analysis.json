@@ -1,0 +1,78 @@
+{
+  "id": "concept-fault-tree-analysis",
+  "slug": "fault-tree-analysis",
+  "name": "Fault tree analysis",
+  "aliases": [
+    "FTA"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-systems-reliability",
+    "discipline-computational-systems-safety"
+  ],
+  "plainDefinition": "Starting from a bad outcome, such as 'the brakes fail', and drawing a tree of all the combinations of smaller failures that could cause it, then calculating how likely it is.",
+  "scientificDefinition": "Fault tree analysis (FTA) is a deductive, top-down method that represents the causal logic leading to an undesired top event as a Boolean tree of AND, OR, k-out-of-n and (in dynamic trees) priority and spare gates over basic events; qualitative analysis yields minimal cut sets and quantitative analysis yields top-event probability and importance measures.",
+  "purpose": "FTA identifies critical failure combinations and quantifies their probability for design improvement and certification.",
+  "howItWorks": "Define the top event precisely. Ask what immediate causes could produce it and connect them through logic gates, repeating until reaching basic events with known probabilities. Algorithms such as MOCUS or binary decision diagrams reduce the tree to minimal cut sets — the smallest combinations of basic events that cause the top event — and compute its probability exactly or with the rare-event approximation.",
+  "whyItMatters": "It is required or recommended in aerospace, nuclear, rail and process-industry safety and reliability assessments.",
+  "example": "A fault tree for 'loss of cooling in a data hall' shows that loss of mains AND generator failure, or a single failure of a shared chilled-water valve, cause the top event; the single-point valve is redesigned with a bypass.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-energy",
+    "industry-rail-transportation",
+    "industry-chemicals",
+    "industry-data-centers"
+  ],
+  "relatedConceptIds": [
+    "concept-reliability-block-diagram",
+    "concept-event-tree-analysis",
+    "concept-bow-tie-analysis",
+    "concept-failure-mode-and-effects-analysis"
+  ],
+  "methodIds": [
+    "method-stochastic-modeling",
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Top-event probability for an OR of independent events",
+    "latex": "P(\\text{TOP}) = 1 - \\prod_{i}\\big(1 - P(E_i)\\big)",
+    "description": "Probability that at least one of several independent input events to an OR gate occurs; an AND gate multiplies probabilities instead.",
+    "variables": [
+      {
+        "symbol": "E_i",
+        "meaning": "input events to the gate"
+      },
+      {
+        "symbol": "P(E_i)",
+        "meaning": "probability of event i"
+      }
+    ]
+  },
+  "limitations": "Static fault trees cannot express sequence-dependent failures; common-cause failures must be modeled explicitly; and completeness depends on the analyst identifying all causes.",
+  "references": [
+    {
+      "title": "Fault Tree Handbook",
+      "authors": [
+        "W. E. Vesely",
+        "F. F. Goldberg",
+        "N. H. Roberts",
+        "D. F. Haasl"
+      ],
+      "year": 1981,
+      "type": "report",
+      "publisher": "U.S. Nuclear Regulatory Commission",
+      "venue": "NUREG-0492"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "FTA",
+    "minimal cut set",
+    "top event",
+    "Boolean logic",
+    "BDD"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,72 @@
+{
+  "id": "concept-expression-normalization",
+  "slug": "expression-normalization",
+  "name": "Expression normalization",
+  "aliases": [
+    "Library-size normalization",
+    "TPM normalization"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-transcriptomics",
+    "discipline-computational-single-cell-biology"
+  ],
+  "plainDefinition": "Adjusting gene counts so that samples sequenced to different depths, or with different mixes of genes, can be compared fairly.",
+  "scientificDefinition": "Expression normalization removes technical variation in count data due to library size, RNA composition, transcript length and capture efficiency, using scaling factors (median-of-ratios, TMM, deconvolution size factors), within-sample units (TPM) or model-based residuals (sctransform).",
+  "purpose": "Without normalization, a sample sequenced twice as deeply would appear to express every gene twice as highly.",
+  "howItWorks": "For median-of-ratios, a pseudo-reference is the geometric mean of each gene across samples; each sample's size factor is the median of its counts divided by the reference over genes. Counts are divided by size factors, and often log-transformed with a pseudocount for visualization. Single-cell methods pool cells to estimate factors robustly against zeros.",
+  "whyItMatters": "Normalization choices change which genes appear differentially expressed and how cells cluster.",
+  "example": "A sample with a size factor of 1.8 has its raw counts divided by 1.8 so that a gene with 900 reads is compared on the same scale as a gene with 500 reads in a sample with factor 1.0.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-biotechnology"
+  ],
+  "relatedConceptIds": [
+    "concept-differential-expression-analysis",
+    "concept-transcript-quantification",
+    "concept-batch-effect-correction"
+  ],
+  "methodIds": [
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Median-of-ratios size factor",
+    "latex": "s_j=\\operatorname*{median}_{g}\\frac{k_{gj}}{\\left(\\prod_{v=1}^{m}k_{gv}\\right)^{1/m}}",
+    "description": "Size factor for sample j as the median ratio of its counts to the geometric-mean pseudo-reference across m samples.",
+    "variables": [
+      {
+        "symbol": "k_{gj}",
+        "meaning": "count of gene g in sample j"
+      },
+      {
+        "symbol": "m",
+        "meaning": "number of samples"
+      }
+    ]
+  },
+  "limitations": "Scaling methods assume most genes are not differentially expressed; global transcriptional shifts or extreme composition changes violate this and need spike-ins or other designs.",
+  "references": [
+    {
+      "title": "Differential expression analysis for sequence count data",
+      "authors": [
+        "Simon Anders",
+        "Wolfgang Huber"
+      ],
+      "year": 2010,
+      "type": "article",
+      "venue": "Genome Biology",
+      "doi": "10.1186/gb-2010-11-10-r106",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "size factors",
+    "TMM",
+    "TPM",
+    "CPM"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

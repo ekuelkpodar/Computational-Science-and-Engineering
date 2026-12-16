@@ -1,0 +1,313 @@
+{
+  "id": "discipline-ai-assisted-simulation",
+  "slug": "ai-assisted-simulation",
+  "name": "AI-assisted simulation",
+  "aliases": [
+    "ML-accelerated simulation",
+    "AI-augmented simulation",
+    "Hybrid AI–physics simulation"
+  ],
+  "primaryCategoryId": "category-39",
+  "categoryIds": [
+    "category-39"
+  ],
+  "summary": "AI-assisted simulation integrates machine learning into numerical simulation workflows — surrogates, learned closures, interatomic potentials, solver acceleration and simulation-based inference — to make predictive modeling faster and more accurate.",
+  "beginnerExplanation": "Computer simulations of crashes, weather, molecules or engines can take hours or days on supercomputers. AI-assisted simulation uses machine learning to help. Sometimes AI replaces a slow part of the simulation, such as the calculation of forces between atoms. Sometimes it learns a quick approximation of the whole simulation so engineers can try thousands of designs. Sometimes it predicts small-scale effects that the simulation is too coarse to see. The goal is not to throw away physics, but to get trustworthy answers much faster.",
+  "technicalExplanation": "AI-assisted simulation embeds learned components at multiple levels of the simulation stack. Surrogate and reduced-order models — Gaussian processes, neural networks, POD-based and autoencoder latent dynamics, graph network simulators such as MeshGraphNets, and neural operators — replace expensive input–output maps for design optimization and uncertainty quantification. Within solvers, ML provides closures and parameterizations for unresolved physics (RANS Reynolds stresses, LES subgrid stresses, cloud convection in climate models), machine-learned interatomic potentials (Behler–Parrinello, GAP, equivariant MPNNs) for molecular dynamics at near-DFT accuracy, learned discretizations and super-resolution (Kochkov et al.'s ML-accelerated CFD), learned preconditioners and initial guesses for linear and nonlinear solvers, and adaptive mesh refinement policies. Around solvers, AI supports simulation-based inference (neural posterior estimation), active learning to choose simulations, and digital twins coupling models with streaming data. Differentiable simulators enable gradient-based design and training of hybrid models through the solver (a posteriori learning). Central concerns are stability of coupled ML–solver systems, preservation of conservation laws and invariances, generalization beyond training regimes, verification and validation, and the cost of generating high-fidelity training data.",
+  "studies": "How machine-learned components — surrogates, closures, potentials, solver accelerators and inference engines — can be integrated with numerical simulations while maintaining accuracy, stability and physical consistency.",
+  "uses": [
+    "Accelerating CFD with learned subgrid models and super-resolution",
+    "Running molecular dynamics with machine-learned interatomic potentials",
+    "Design optimization with simulation surrogates",
+    "Climate-model parameterizations learned from high-resolution simulations",
+    "Simulation-based Bayesian inference of model parameters",
+    "Learned preconditioners and initial guesses for large solvers"
+  ],
+  "problemsSolved": [
+    "High-fidelity simulations are too slow for design loops and ensembles",
+    "Coarse models carry large errors from unresolved subgrid physics",
+    "Quantum-accurate atomistic simulations are limited to small systems and short times",
+    "Calibrating simulators to data requires many expensive runs"
+  ],
+  "buildIdeas": [
+    "Replace an expensive analytic function in a design study with a GP surrogate and compare optimal designs",
+    "Train a small MLIP on Lennard-Jones data with ASE and validate radial distribution functions",
+    "Learn a subgrid closure for 1D Burgers' turbulence from filtered high-resolution data",
+    "A graph network simulator for 2D particle dynamics trained on simulator rollouts"
+  ],
+  "inputs": [
+    "High-fidelity simulation or experimental data",
+    "Numerical solver code and meshes",
+    "Physical constraints and invariances",
+    "Design or parameter spaces to explore"
+  ],
+  "outputs": [
+    "Fast surrogate predictions with uncertainty",
+    "Hybrid ML–physics solvers",
+    "Calibrated simulator parameters and posteriors",
+    "Accelerated molecular or continuum simulations"
+  ],
+  "howItWorks": {
+    "inputs": "High-fidelity runs or measurements provide training data for the parts of the simulation that are slow or uncertain.",
+    "model": "Learned components (surrogates, closures, potentials, solver aids) are designed with physical constraints and coupled to the numerical solver.",
+    "processing": "Components are trained offline or through differentiable solvers, then validated a posteriori inside the full simulation for stability and accuracy.",
+    "outputs": "The hybrid workflow produces predictions faster or more accurately than the baseline, with documented validation and uncertainty."
+  },
+  "conceptIds": [
+    "concept-surrogate-model",
+    "concept-graph-network-simulator",
+    "concept-learned-closure-model",
+    "concept-machine-learned-interatomic-potential",
+    "concept-fourier-neural-operator",
+    "concept-gaussian-process",
+    "concept-convolutional-neural-network",
+    "concept-diffusion-model",
+    "concept-automatic-differentiation",
+    "concept-physics-informed-neural-network",
+    "concept-active-learning"
+  ],
+  "mathematicalFoundationIds": [
+    "math-partial-differential-equations",
+    "math-numerical-analysis",
+    "math-statistical-mechanics",
+    "math-continuum-mechanics",
+    "math-probability-theory",
+    "math-linear-algebra"
+  ],
+  "algorithms": [
+    "Gaussian-process and neural surrogate fitting",
+    "Encode–process–decode graph network simulation",
+    "A posteriori (in-solver) training through differentiable solvers",
+    "Active learning with ensemble disagreement",
+    "Neural posterior estimation for simulation-based inference"
+  ],
+  "models": [
+    "Surrogate and reduced-order models",
+    "Graph network simulators (MeshGraphNets)",
+    "Machine-learned interatomic potentials",
+    "Learned turbulence and subgrid closures",
+    "Neural operators"
+  ],
+  "methodIds": [
+    "method-scientific-machine-learning",
+    "method-model-reduction",
+    "method-multiscale-modeling",
+    "method-molecular-simulation",
+    "method-verification-and-validation"
+  ],
+  "industries": [
+    {
+      "id": "industry-aerospace",
+      "explanation": "Engineers use surrogates and learned closures to explore aerodynamic designs and improve RANS predictions of separated flows."
+    },
+    {
+      "id": "industry-materials-science",
+      "explanation": "Researchers simulate millions of atoms with near-DFT accuracy using machine-learned potentials to study defects, diffusion and phase changes."
+    },
+    {
+      "id": "industry-automotive",
+      "explanation": "Crash and aerodynamics teams use learned surrogates to evaluate many vehicle variants before full simulation."
+    },
+    {
+      "id": "industry-climate-technology",
+      "explanation": "Climate modelers train ML parameterizations of clouds and convection on high-resolution simulations to reduce model biases."
+    },
+    {
+      "id": "industry-semiconductor-manufacturing",
+      "explanation": "Process engineers emulate expensive lithography and process simulations with neural surrogates for faster optimization."
+    }
+  ],
+  "applications": [
+    "ML-accelerated CFD",
+    "Machine-learned molecular dynamics",
+    "Surrogate-based design optimization",
+    "Learned climate parameterizations",
+    "Simulation-based inference"
+  ],
+  "toolIds": [
+    "tool-nvidia-physicsnemo",
+    "tool-pytorch",
+    "tool-jax",
+    "tool-lammps",
+    "tool-ase",
+    "tool-openfoam",
+    "tool-scikit-learn",
+    "tool-neuraloperator"
+  ],
+  "datasets": [
+    "Johns Hopkins Turbulence Databases",
+    "Materials Project and Open Catalyst datasets",
+    "MD17 / rMD17 molecular dynamics data",
+    "The Well physics simulation collection"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-fluid-dynamics",
+      "explanation": "CFD is a leading application where learned closures and surrogates accelerate flow simulation."
+    },
+    {
+      "id": "discipline-molecular-dynamics",
+      "explanation": "Machine-learned potentials replace force fields and quantum calculations in molecular dynamics."
+    },
+    {
+      "id": "discipline-neural-operators",
+      "explanation": "Neural operators provide fast, resolution-independent surrogates for PDE-based simulations."
+    },
+    {
+      "id": "discipline-physics-informed-machine-learning",
+      "explanation": "Physics-informed methods keep learned simulation components consistent with governing equations."
+    },
+    {
+      "id": "discipline-digital-twin-engineering",
+      "explanation": "Digital twins rely on fast AI-assisted simulations synchronized with sensor data."
+    },
+    {
+      "id": "discipline-uncertainty-quantification",
+      "explanation": "Surrogates make many-query uncertainty quantification of simulations affordable."
+    }
+  ],
+  "prerequisites": [
+    "Numerical methods for differential equations",
+    "Machine learning and deep learning",
+    "Domain physics (fluids, solids or atomistic)",
+    "Scientific programming and HPC basics"
+  ],
+  "prerequisiteIds": [
+    "discipline-numerical-differential-equations",
+    "discipline-machine-learning",
+    "math-numerical-analysis"
+  ],
+  "limitations": [
+    "Learned components may destabilize solvers or violate conservation laws when coupled.",
+    "Generalization outside the training regime is poor and hard to certify.",
+    "Generating high-fidelity training data is expensive.",
+    "Verification and validation standards for hybrid ML–physics models are still immature."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Simulation engineer with ML expertise",
+    "Computational materials scientist",
+    "Climate model developer",
+    "HPC/AI software engineer"
+  ],
+  "computationalRequirements": "Training data generation uses HPC clusters; training learned components needs GPUs; deployment can range from embedded inference to large GPU-accelerated simulation codes.",
+  "learningResources": [
+    {
+      "title": "Data-Driven Science and Engineering",
+      "type": "book",
+      "authors": [
+        "Steven L. Brunton",
+        "J. Nathan Kutz"
+      ]
+    },
+    {
+      "title": "NVIDIA PhysicsNeMo documentation",
+      "type": "documentation",
+      "provider": "NVIDIA"
+    },
+    {
+      "title": "Engineering Design via Surrogate Modelling",
+      "type": "book",
+      "authors": [
+        "Alexander Forrester",
+        "András Sóbester",
+        "Andy Keane"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Machine learning–accelerated computational fluid dynamics",
+      "authors": [
+        "Dmitrii Kochkov",
+        "Jamie A. Smith",
+        "Ayya Alieva",
+        "Qing Wang",
+        "Michael P. Brenner",
+        "Stephan Hoyer"
+      ],
+      "year": 2021,
+      "type": "article",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "doi": "10.1073/pnas.2101784118",
+      "peerReviewed": true
+    },
+    {
+      "title": "Machine learning for fluid mechanics",
+      "authors": [
+        "Steven L. Brunton",
+        "Bernd R. Noack",
+        "Petros Koumoutsakos"
+      ],
+      "year": 2020,
+      "type": "review",
+      "venue": "Annual Review of Fluid Mechanics",
+      "doi": "10.1146/annurev-fluid-010719-060214",
+      "peerReviewed": true
+    },
+    {
+      "title": "Learning mesh-based simulation with graph networks",
+      "authors": [
+        "Tobias Pfaff",
+        "Meire Fortunato",
+        "Alvaro Sanchez-Gonzalez",
+        "Peter W. Battaglia"
+      ],
+      "year": 2021,
+      "type": "article",
+      "venue": "International Conference on Learning Representations (ICLR)",
+      "peerReviewed": true
+    },
+    {
+      "title": "Generalized neural-network representation of high-dimensional potential-energy surfaces",
+      "authors": [
+        "Jörg Behler",
+        "Michele Parrinello"
+      ],
+      "year": 2007,
+      "type": "article",
+      "venue": "Physical Review Letters",
+      "doi": "10.1103/PhysRevLett.98.146401",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Hybrid solver with learned correction",
+      "latex": "\\mathbf u^{n+1}=\\mathcal S_{\\Delta t}\\big(\\mathbf u^{n}\\big)+\\mathcal C_\\theta\\big(\\mathbf u^{n}\\big)",
+      "description": "A coarse numerical step is corrected by a learned model of unresolved physics or discretization error.",
+      "variables": [
+        {
+          "symbol": "\\mathcal S_{\\Delta t}",
+          "meaning": "classical coarse solver step"
+        },
+        {
+          "symbol": "\\mathcal C_\\theta",
+          "meaning": "learned correction (closure)"
+        },
+        {
+          "symbol": "\\mathbf u^{n}",
+          "meaning": "discrete state at step n"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-scientific-machine-learning",
+    "engine-simulation",
+    "engine-uncertainty-quantification",
+    "engine-model-validation"
+  ],
+  "keywords": [
+    "surrogate modeling",
+    "learned closures",
+    "ML potentials",
+    "hybrid simulation",
+    "MeshGraphNets",
+    "simulation acceleration",
+    "digital twins"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

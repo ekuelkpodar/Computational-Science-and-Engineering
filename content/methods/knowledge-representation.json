@@ -1,0 +1,244 @@
+{
+  "id": "method-knowledge-representation",
+  "number": 36,
+  "slug": "knowledge-representation",
+  "name": "Knowledge representation",
+  "icon": "BookOpen",
+  "definition": "Knowledge representation and reasoning encodes facts, concepts and relationships about a domain in formal, machine-interpretable structures—logic, ontologies, knowledge graphs and rules—so that computers can store, query, integrate and infer new knowledge.",
+  "whatItDoes": "Knowledge representation methods give data explicit meaning. Ontologies written in description logics (OWL) define classes, properties and constraints; knowledge graphs store entities and typed relations as RDF triples or property graphs queried with SPARQL or Cypher; rule systems and logic programs derive conclusions; and reasoners check consistency and infer implicit facts such as class membership. Knowledge graph embeddings and graph neural networks add statistical reasoning for link prediction. These methods underpin semantic data integration in science, FAIR data, search engines and explainable AI.",
+  "whenToUse": [
+    "Heterogeneous data sources must be integrated under shared, explicit semantics",
+    "Domain knowledge (taxonomies, part–whole relations, rules) must be reusable and machine-checkable",
+    "Complex queries span many linked entities, such as drugs, targets, diseases and pathways",
+    "Explainable inferences or consistency checking are required"
+  ],
+  "whenNotToUse": [
+    "The task is purely perceptual or statistical (image recognition) with no need for explicit symbolic knowledge",
+    "Domain concepts are unstable or contested, making ontology maintenance cost exceed its benefit",
+    "Very large-scale reasoning in highly expressive logics that is computationally intractable"
+  ],
+  "requiredData": [
+    "Domain concepts, definitions and relationships (often from experts and standards)",
+    "Instance data from databases, literature or sensors",
+    "Identifier mappings between sources",
+    "Rules and constraints"
+  ],
+  "assumptions": [
+    "The ontology's conceptual commitments match how the domain is understood by its users",
+    "Open-world semantics (OWL) or closed-world semantics (databases, SHACL) is chosen appropriately for the queries",
+    "Source data are mapped to the ontology consistently, with provenance tracked"
+  ],
+  "mathematicalFoundationIds": [
+    "math-mathematical-logic",
+    "math-set-theory",
+    "math-graph-theory",
+    "math-discrete-mathematics",
+    "math-category-theory"
+  ],
+  "costConsiderations": "Reasoning complexity depends on logic expressivity: OWL 2 DL reasoning is N2EXPTIME-complete in the worst case, while profiles such as OWL 2 EL and QL are polynomial or offer efficient query rewriting. Triple stores and property graph databases scale to billions of edges with indexing; complex SPARQL joins can be expensive. Embedding training scales with the number of triples and embedding dimension, typically on GPUs.",
+  "outputs": [
+    "Ontologies and controlled vocabularies",
+    "Knowledge graphs of linked entities",
+    "Inferred facts and class hierarchies",
+    "Query results and consistency reports",
+    "Entity and relation embeddings"
+  ],
+  "applications": [
+    "Biomedical ontologies such as Gene Ontology for annotating gene function",
+    "Drug repurposing via biomedical knowledge graph link prediction",
+    "Enterprise data integration and semantic search",
+    "Building information models with semantic product data",
+    "Materials and chemistry data FAIRification",
+    "Question answering and retrieval-augmented generation grounded in knowledge graphs"
+  ],
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-biotechnology",
+    "industry-enterprise-technology",
+    "industry-artificial-intelligence",
+    "industry-healthcare",
+    "industry-legal-services",
+    "industry-government"
+  ],
+  "toolIds": [
+    "tool-protege",
+    "tool-owlready2",
+    "tool-rdflib",
+    "tool-apache-jena",
+    "tool-sparqlwrapper",
+    "tool-neo4j",
+    "tool-pytorch-geometric",
+    "tool-dgl"
+  ],
+  "educationalExamples": [
+    "Build a small pizza ontology in Protégé and let a reasoner classify vegetarian pizzas",
+    "Query Wikidata with SPARQL for all Nobel laureates in chemistry and their birthplaces",
+    "Train TransE embeddings on a toy family knowledge graph and predict missing relations"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-description-logic-reasoning",
+      "name": "Description logic reasoning (tableau algorithms)",
+      "description": "Decides satisfiability, subsumption and instance checking in OWL ontologies using tableau or hypertableau calculi.",
+      "useCase": "Ontology classification and consistency checking",
+      "complexity": "Worst case N2EXPTIME for OWL 2 DL"
+    },
+    {
+      "id": "algorithm-rdf-triple-modeling",
+      "name": "RDF triples and SPARQL querying",
+      "description": "Represents knowledge as subject–predicate–object triples with global IRIs and queries graph patterns with SPARQL.",
+      "useCase": "Linked open data and scientific data integration"
+    },
+    {
+      "id": "algorithm-property-graph-modeling",
+      "name": "Property graph modeling",
+      "description": "Stores nodes and relationships with key–value properties, queried with Cypher or Gremlin traversals.",
+      "useCase": "Enterprise knowledge graphs, fraud detection, recommendation"
+    },
+    {
+      "id": "algorithm-rule-based-inference",
+      "name": "Rule-based and logic programming inference",
+      "description": "Derives new facts by forward or backward chaining over rules (Datalog, Prolog, SWRL).",
+      "useCase": "Expert systems, compliance checking and policy reasoning"
+    },
+    {
+      "id": "algorithm-shacl-validation",
+      "name": "SHACL shape validation",
+      "description": "Checks RDF data against closed-world shape constraints (cardinalities, datatypes, value ranges).",
+      "useCase": "Data quality assurance in knowledge graphs"
+    },
+    {
+      "id": "algorithm-ontology-alignment",
+      "name": "Ontology alignment and entity resolution",
+      "description": "Matches equivalent classes and entities across ontologies and data sets using lexical, structural and embedding similarity.",
+      "useCase": "Integrating vocabularies from different communities"
+    },
+    {
+      "id": "algorithm-knowledge-graph-embedding",
+      "name": "Knowledge graph embeddings",
+      "description": "Learns vector representations of entities and relations (TransE, DistMult, RotatE) so plausible triples score highly.",
+      "useCase": "Link prediction and knowledge graph completion"
+    },
+    {
+      "id": "algorithm-graph-neural-network-reasoning",
+      "name": "Graph neural networks for relational reasoning",
+      "description": "Message-passing networks (e.g. R-GCN) learn over multi-relational graphs for node classification and link prediction.",
+      "useCase": "Drug–target interaction and biomedical discovery"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-network-modeling",
+    "method-machine-learning",
+    "method-constraint-programming",
+    "method-symbolic-computation",
+    "method-process-mining"
+  ],
+  "equations": [
+    {
+      "name": "Description logic subsumption example",
+      "latex": "\\mathrm{Parent} \\equiv \\mathrm{Person} \\sqcap \\exists\\, \\mathrm{hasChild}.\\mathrm{Person}",
+      "description": "A class is defined as the intersection of persons who have at least one child who is a person; reasoners use such definitions to infer class membership.",
+      "variables": [
+        {
+          "symbol": "\\sqcap",
+          "meaning": "class intersection"
+        },
+        {
+          "symbol": "\\exists r.C",
+          "meaning": "existential restriction over role r to class C"
+        }
+      ]
+    },
+    {
+      "name": "TransE scoring function",
+      "latex": "f(h, r, t) = -\\|\\mathbf{e}_h + \\mathbf{r} - \\mathbf{e}_t\\|",
+      "description": "A triple is plausible when the head embedding translated by the relation vector lands near the tail embedding.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{e}_h, \\mathbf{e}_t",
+          "meaning": "head and tail entity embeddings"
+        },
+        {
+          "symbol": "\\mathbf{r}",
+          "meaning": "relation embedding"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Knowledge Representation and Reasoning",
+      "authors": [
+        "Ronald J. Brachman",
+        "Hector J. Levesque"
+      ],
+      "year": 2004,
+      "type": "book",
+      "publisher": "Morgan Kaufmann"
+    },
+    {
+      "title": "The Description Logic Handbook: Theory, Implementation, and Applications",
+      "authors": [
+        "Franz Baader",
+        "Diego Calvanese",
+        "Deborah L. McGuinness",
+        "Daniele Nardi",
+        "Peter F. Patel-Schneider"
+      ],
+      "year": 2003,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "Knowledge Graphs",
+      "authors": [
+        "Aidan Hogan",
+        "Eva Blomqvist",
+        "Michael Cochez",
+        "Claudia d'Amato",
+        "Gerard de Melo",
+        "Claudio Gutierrez",
+        "Sabrina Kirrane",
+        "José Emilio Labra Gayo",
+        "Roberto Navigli",
+        "Sebastian Neumaier",
+        "Axel-Cyrille Ngonga Ngomo",
+        "Axel Polleres",
+        "Sabbir M. Rashid",
+        "Anisa Rula",
+        "Lukas Schmelzeisen",
+        "Juan Sequeda",
+        "Steffen Staab",
+        "Antoine Zimmermann"
+      ],
+      "year": 2021,
+      "type": "review",
+      "venue": "ACM Computing Surveys",
+      "peerReviewed": true,
+      "doi": "10.1145/3447772"
+    },
+    {
+      "title": "A translation approach to portable ontology specifications",
+      "authors": [
+        "Thomas R. Gruber"
+      ],
+      "year": 1993,
+      "type": "article",
+      "venue": "Knowledge Acquisition",
+      "peerReviewed": true,
+      "doi": "10.1006/knac.1993.1008"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "ontology",
+    "knowledge graph",
+    "OWL",
+    "RDF",
+    "semantic web",
+    "reasoning"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

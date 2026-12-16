@@ -1,0 +1,78 @@
+{
+  "id": "concept-lattice-basis-reduction",
+  "slug": "lattice-basis-reduction",
+  "name": "Lattice basis reduction",
+  "aliases": [
+    "LLL algorithm",
+    "Lenstra–Lenstra–Lovász reduction"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-algebra",
+    "discipline-computational-number-theory"
+  ],
+  "plainDefinition": "A procedure that takes a set of long, nearly parallel vectors describing a grid of points and replaces it with shorter, nearly perpendicular vectors describing the same grid.",
+  "scientificDefinition": "Lattice basis reduction transforms a basis b₁, …, b_n of a lattice L = ℤb₁ + … + ℤb_n into a reduced basis of short, nearly orthogonal vectors; the LLL algorithm achieves the Lovász condition in polynomial time and guarantees a first vector within a factor 2^{(n−1)/2} of the shortest nonzero lattice vector.",
+  "purpose": "Reduced bases reveal small integer relations, enable polynomial factorization over the integers, solve simultaneous Diophantine approximation and are central to analyzing lattice-based cryptography.",
+  "howItWorks": "LLL maintains a Gram–Schmidt orthogonalization of the basis. It size-reduces each vector by subtracting integer multiples of earlier ones, then checks the Lovász condition between consecutive vectors; if violated, the two are swapped and the process backs up. Block Korkine–Zolotarev (BKZ) generalizes this by solving exact shortest-vector problems in small blocks.",
+  "whyItMatters": "It turned many problems once considered intractable into routine computations and, conversely, defines the attacks against which post-quantum lattice cryptosystems are parameterized.",
+  "example": "Given a decimal approximation of a number suspected to be algebraic, LLL applied to a lattice built from its powers recovers the integer coefficients of its minimal polynomial, e.g. identifying 1.4142135… as a root of x² − 2.",
+  "industryIds": [
+    "industry-cybersecurity",
+    "industry-telecommunications"
+  ],
+  "relatedConceptIds": [
+    "concept-polynomial-factorization",
+    "concept-integer-factorization",
+    "concept-smith-normal-form"
+  ],
+  "methodIds": [
+    "method-symbolic-computation",
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Lovász condition",
+    "latex": "\\delta\\,\\lVert b_{k-1}^{*}\\rVert^2 \\le \\lVert b_k^{*}\\rVert^2 + \\mu_{k,k-1}^2 \\lVert b_{k-1}^{*}\\rVert^2, \\qquad \\tfrac14 < \\delta \\le 1",
+    "description": "Consecutive Gram–Schmidt vectors of an LLL-reduced basis may not shrink too quickly; the classic choice is δ = 3/4.",
+    "variables": [
+      {
+        "symbol": "b_k^{*}",
+        "meaning": "Gram–Schmidt orthogonalized basis vectors"
+      },
+      {
+        "symbol": "\\mu_{k,k-1}",
+        "meaning": "Gram–Schmidt coefficient"
+      },
+      {
+        "symbol": "\\delta",
+        "meaning": "reduction parameter"
+      }
+    ]
+  },
+  "limitations": "LLL only approximates the shortest vector, with an exponential approximation factor in the worst case; finding the exact shortest vector is NP-hard under randomized reductions, and stronger reductions such as BKZ cost exponentially more in the block size.",
+  "references": [
+    {
+      "title": "Factoring polynomials with rational coefficients",
+      "authors": [
+        "Arjen K. Lenstra",
+        "Hendrik W. Lenstra Jr.",
+        "László Lovász"
+      ],
+      "year": 1982,
+      "type": "article",
+      "venue": "Mathematische Annalen",
+      "peerReviewed": true,
+      "doi": "10.1007/BF01457454"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "LLL",
+    "BKZ",
+    "shortest vector problem",
+    "lattice cryptography"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

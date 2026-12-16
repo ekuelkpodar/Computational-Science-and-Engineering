@@ -1,0 +1,108 @@
+{
+  "id": "concept-text-scaling-model",
+  "slug": "text-scaling-model",
+  "name": "Text scaling model",
+  "aliases": [
+    "Wordfish",
+    "Wordscores"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-legislation-analysis",
+    "discipline-computational-policy-analysis"
+  ],
+  "plainDefinition": "A statistical model that places speeches, party manifestos or bills on a scale — such as left to right — based only on the words they use.",
+  "scientificDefinition": "Text scaling models estimate latent positions of documents from word frequencies. Wordscores (Laver, Benoit and Garry, 2003) scores words from reference texts with known positions and scores virgin texts by averaging; Wordfish (Slapin and Proksch, 2008) is an unsupervised Poisson model y_{ij} ~ Poisson(λ_{ij}), log λ_{ij} = α_i + ψ_j + β_jθ_i, estimating document positions θ_i and word discrimination parameters β_j. Embedding-based and supervised variants extend these.",
+  "purpose": "They measure ideology and policy positions of legislators, parties and texts where roll-call votes are unavailable or uninformative.",
+  "howItWorks": "Build a document–term matrix (removing stop words, stemming); for Wordfish, estimate parameters by alternating conditional maximum likelihood or Bayesian MCMC with identification constraints (θ mean zero, unit variance, direction fixed); validate positions against external measures (expert surveys, votes); and inspect β_j to see which words separate positions.",
+  "whyItMatters": "They turn large text collections into interpretable position estimates, complementing vote-based ideal points.",
+  "example": "Applying Wordfish to German party manifestos over several elections produced left–right positions broadly consistent with expert surveys.",
+  "industryIds": [
+    "industry-government",
+    "industry-media-and-entertainment"
+  ],
+  "relatedConceptIds": [
+    "concept-ideal-point-estimation",
+    "concept-latent-dirichlet-allocation",
+    "concept-text-reuse-detection",
+    "concept-tf-idf"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Wordfish model",
+    "latex": "y_{ij}\\sim\\mathrm{Poisson}(\\lambda_{ij}),\\qquad \\log\\lambda_{ij} = \\alpha_i + \\psi_j + \\beta_j\\,\\theta_i",
+    "description": "Word counts depend on document length effect α, word frequency ψ, word discrimination β and document position θ.",
+    "variables": [
+      {
+        "symbol": "y_{ij}",
+        "meaning": "count of word j in document i"
+      },
+      {
+        "symbol": "\\theta_i",
+        "meaning": "latent position of document i"
+      },
+      {
+        "symbol": "\\beta_j",
+        "meaning": "word discrimination"
+      },
+      {
+        "symbol": "\\alpha_i, \\psi_j",
+        "meaning": "document and word fixed effects"
+      }
+    ]
+  },
+  "limitations": "Assumes a single dominant dimension (which may be topic rather than ideology); sensitive to preprocessing and document length; and positions are relative to the corpus, complicating comparisons across time and languages.",
+  "references": [
+    {
+      "title": "A Scaling Model for Estimating Time-Series Party Positions from Texts",
+      "authors": [
+        "Jonathan B. Slapin",
+        "Sven-Oliver Proksch"
+      ],
+      "type": "article",
+      "year": 2008,
+      "venue": "American Journal of Political Science",
+      "doi": "10.1111/j.1540-5907.2008.00338.x",
+      "peerReviewed": true
+    },
+    {
+      "title": "Extracting Policy Positions from Political Texts Using Words as Data",
+      "authors": [
+        "Michael Laver",
+        "Kenneth Benoit",
+        "John Garry"
+      ],
+      "type": "article",
+      "year": 2003,
+      "venue": "American Political Science Review",
+      "doi": "10.1017/S0003055403000698",
+      "peerReviewed": true
+    },
+    {
+      "title": "Text as Data: The Promise and Pitfalls of Automatic Content Analysis Methods for Political Texts",
+      "authors": [
+        "Justin Grimmer",
+        "Brandon M. Stewart"
+      ],
+      "type": "article",
+      "year": 2013,
+      "venue": "Political Analysis",
+      "doi": "10.1093/pan/mps028",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "Wordfish",
+    "Wordscores",
+    "ideology",
+    "political text",
+    "text as data"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

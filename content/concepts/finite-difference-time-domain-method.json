@@ -1,0 +1,78 @@
+{
+  "id": "concept-finite-difference-time-domain-method",
+  "slug": "finite-difference-time-domain-method",
+  "name": "Finite-difference time-domain method",
+  "aliases": [
+    "FDTD",
+    "Yee algorithm"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-electrodynamics"
+  ],
+  "plainDefinition": "A simulation technique that fills space with a grid and repeatedly updates electric and magnetic field values at each point, letting electromagnetic waves ripple through the grid step by step like a movie.",
+  "scientificDefinition": "The finite-difference time-domain (FDTD) method discretizes Maxwell's curl equations with central differences on a staggered (Yee) grid and leapfrog time integration, yielding an explicit, second-order accurate, non-dissipative scheme whose stability is bounded by the Courant condition; broadband frequency responses are obtained by Fourier transforming time-domain results.",
+  "purpose": "It simulates wave propagation, scattering and resonances in complex, inhomogeneous and dispersive media over wide frequency ranges in a single run.",
+  "howItWorks": "Electric field components sit on cell edges and magnetic components on face centers. Each time step updates H from the curl of E, then E from the curl of H, using material parameters stored per cell. Sources inject pulses, perfectly matched layers absorb outgoing waves, and near-to-far-field transforms compute radiation patterns.",
+  "whyItMatters": "Its simplicity, robustness and natural parallelism (including on GPUs) made it a dominant tool in antenna, photonics, bioelectromagnetics and EMC simulation.",
+  "example": "An FDTD simulation of a mobile phone next to an anatomical head model computes the specific absorption rate distribution needed for regulatory compliance.",
+  "industryIds": [
+    "industry-telecommunications",
+    "industry-medical-devices",
+    "industry-electronics",
+    "industry-semiconductor-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-yee-lattice",
+    "concept-maxwells-equations",
+    "concept-perfectly-matched-layer",
+    "concept-cfl-condition"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "1D FDTD update equations",
+    "latex": "H_y^{n+1/2}(i+\\tfrac12) = H_y^{n-1/2}(i+\\tfrac12) - \\frac{\\Delta t}{\\mu\\Delta x}\\left[E_z^n(i+1) - E_z^n(i)\\right],\\quad E_z^{n+1}(i) = E_z^n(i) - \\frac{\\Delta t}{\\varepsilon\\Delta x}\\left[H_y^{n+1/2}(i+\\tfrac12) - H_y^{n+1/2}(i-\\tfrac12)\\right]",
+    "description": "Leapfrog updates of staggered electric and magnetic fields in one dimension.",
+    "variables": [
+      {
+        "symbol": "E_z, H_y",
+        "meaning": "field components"
+      },
+      {
+        "symbol": "\\Delta t, \\Delta x",
+        "meaning": "time step and grid spacing"
+      },
+      {
+        "symbol": "\\varepsilon, \\mu",
+        "meaning": "permittivity and permeability"
+      }
+    ]
+  },
+  "limitations": "Staircase approximation of curved surfaces, numerical dispersion requiring 10–20 cells per wavelength, and small time steps for fine features make some problems expensive.",
+  "references": [
+    {
+      "title": "Numerical solution of initial boundary value problems involving Maxwell's equations in isotropic media",
+      "authors": [
+        "Kane S. Yee"
+      ],
+      "year": 1966,
+      "type": "article",
+      "venue": "IEEE Transactions on Antennas and Propagation",
+      "doi": "10.1109/TAP.1966.1138693",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "electromagnetic simulation",
+    "time domain",
+    "finite differences",
+    "antennas"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

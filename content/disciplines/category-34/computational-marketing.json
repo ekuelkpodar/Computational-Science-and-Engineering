@@ -1,0 +1,106 @@
+{
+  "id": "discipline-computational-marketing",
+  "slug": "computational-marketing",
+  "name": "Computational marketing",
+  "aliases": ["Marketing analytics", "Quantitative marketing", "Marketing science", "Marketing engineering"],
+  "primaryCategoryId": "category-34",
+  "categoryIds": ["category-34"],
+  "summary": "Computational marketing models how customers respond to products, prices, promotions and media so that firms can forecast adoption, measure marketing effectiveness and allocate marketing budgets.",
+  "beginnerExplanation": "When a company launches a new phone, it has to decide the price, which features to include and how much to spend on TV, search ads and social media. Computational marketing uses data and models to answer those questions: surveys reveal which features people value, sales histories show how much each advertising channel moved sales, and adoption models forecast how quickly a new product will spread. Instead of guessing, marketers can test 'what if we moved money from TV to online video?' on a computer before committing the budget.",
+  "technicalExplanation": "Marketing science develops quantitative models of market response. Marketing-mix models regress sales on media spend transformed by adstock (carry-over) and saturation functions, controlling for price, distribution, seasonality and macro factors, increasingly in Bayesian hierarchical form so priors can regularize correlated channels; the fitted response curves feed budget-allocation optimizers. Choice-based conjoint analysis estimates part-worth utilities with hierarchical Bayes multinomial logit models to simulate market shares and willingness to pay. Diffusion models such as the Bass model forecast adoption of new products from innovation and imitation coefficients. Price-response and elasticity estimation, customer-lifetime-value models (BG/NBD, gamma–gamma) and RFM segmentation guide pricing and customer management, while randomized experiments and geo-experiments provide causal ground truth to calibrate observational models. Endogeneity — firms spend more when they expect higher demand — is the central econometric challenge, addressed with instruments, experiments and structural demand models; identification is often weak because channels move together, so results must be presented with honest uncertainty.",
+  "studies": "How prices, product attributes, advertising, distribution and promotions influence awareness, choice, adoption and long-run customer value, and how to allocate marketing resources accordingly.",
+  "uses": [
+    "Allocating media budgets across TV, search, social and other channels",
+    "Designing products and price points from conjoint-survey preferences",
+    "Forecasting adoption curves for new products and technologies",
+    "Estimating price elasticities for pricing and promotion planning",
+    "Valuing and targeting customers by expected lifetime value"
+  ],
+  "problemsSolved": [
+    "Inability to tell which marketing channels actually drive sales",
+    "Launching products with features or prices customers do not value",
+    "Over- or under-producing for a new product because adoption speed is unknown",
+    "Promotions that shift sales in time without raising total profit"
+  ],
+  "buildIdeas": [
+    "A Bayesian marketing-mix model with geometric adstock and Hill saturation on simulated weekly sales",
+    "A Bass diffusion fit to historical adoption data for a consumer technology",
+    "A choice-based conjoint survey with a multinomial logit market simulator",
+    "A price-elasticity estimator from store-level scanner data with promotion controls"
+  ],
+  "inputs": ["Weekly sales and media spend by channel", "Price and promotion calendars", "Conjoint or survey choice data", "Customer transaction histories", "Geo-experiment or holdout test results"],
+  "outputs": ["Channel return-on-investment and response curves", "Optimized budget allocations", "Part-worth utilities and simulated market shares", "Adoption forecasts", "Price elasticities"],
+  "howItWorks": {
+    "inputs": "Sales, spend, price, distribution and survey data are assembled at a consistent time and geography grain.",
+    "model": "Response models with adstock and saturation, choice models with random utility, and diffusion models describe how marketing actions translate into demand.",
+    "processing": "Parameters are estimated with Bayesian or likelihood methods, calibrated against experiments, and used in simulators and optimizers.",
+    "outputs": "Estimated effects, response curves and recommended budgets or prices are reported with uncertainty to marketing managers."
+  },
+  "conceptIds": ["concept-marketing-mix-modeling", "concept-adstock-effect", "concept-bass-diffusion-model", "concept-conjoint-analysis", "concept-price-elasticity-of-demand", "concept-customer-lifetime-value", "concept-rfm-segmentation"],
+  "mathematicalFoundationIds": ["math-statistics", "math-bayesian-statistics", "math-ordinary-differential-equations", "math-optimization-theory", "math-probability-theory"],
+  "algorithms": ["Hierarchical Bayesian regression with MCMC", "Multinomial logit maximum likelihood", "Nonlinear least squares for diffusion models", "Constrained budget optimization over response curves"],
+  "models": ["Marketing-mix (media-mix) models", "Bass diffusion model", "Hierarchical Bayes multinomial logit (conjoint)", "BG/NBD and gamma–gamma customer models"],
+  "methodIds": ["method-statistical-inference", "method-causal-inference", "method-mathematical-optimization", "method-time-series-modeling", "method-machine-learning"],
+  "industries": [
+    { "id": "industry-consumer-goods", "explanation": "Packaged-goods makers spend heavily on mass media and trade promotions, so marketing-mix models are their main tool for judging which spending raises sales." },
+    { "id": "industry-retail", "explanation": "Retailers estimate price and promotion elasticities to plan markdowns and weekly promotional calendars." },
+    { "id": "industry-automotive", "explanation": "Carmakers use conjoint studies to choose trim levels, option bundles and price points before production commitments." },
+    { "id": "industry-telecommunications", "explanation": "Operators model plan choice and customer lifetime value to design tariffs and retention offers." },
+    { "id": "industry-pharmaceuticals", "explanation": "Drug companies model the effect of sales-representative visits and medical advertising on prescriptions to allocate promotional effort." }
+  ],
+  "applications": [
+    "Annual media-budget planning",
+    "New-product demand forecasting",
+    "Pricing and promotion optimization",
+    "Product-line and feature design",
+    "Customer-base valuation"
+  ],
+  "toolIds": ["tool-pymc", "tool-stan", "tool-statsmodels", "tool-scikit-learn", "tool-r", "tool-scipy", "tool-cvxpy"],
+  "datasets": ["Retail scanner panel data (e.g. Nielsen or IRI data available to academic researchers)", "Public marketing-mix modeling example datasets shipped with open-source MMM packages", "Diffusion series of consumer technology adoption"],
+  "relatedDisciplines": [
+    { "id": "discipline-computational-advertising", "explanation": "Computational advertising handles the real-time, per-impression delivery problem, while marketing models measure aggregate channel effects and set budgets." },
+    { "id": "discipline-computational-consumer-behavior", "explanation": "Models of consumer choice and decision processes provide the behavioral foundations for marketing response models." },
+    { "id": "discipline-computational-econometrics", "explanation": "Marketing-mix and demand models rely on econometric tools for endogeneity, panel data and identification." },
+    { "id": "discipline-computational-business-analytics", "explanation": "Business analytics provides the data infrastructure and predictive tools that marketing analysts build on." },
+    { "id": "discipline-computational-diffusion-dynamics", "explanation": "Product-adoption models are a special case of diffusion processes on populations and networks." }
+  ],
+  "prerequisites": ["Statistics and regression", "Microeconomics of demand", "Python or R", "Basic marketing principles"],
+  "prerequisiteIds": ["math-statistics", "math-bayesian-statistics", "discipline-computational-econometrics"],
+  "limitations": [
+    "Media channels move together and spend responds to expected demand, so marketing-mix effects are often weakly identified without experiments.",
+    "Conjoint surveys measure stated choices in simplified scenarios, which can differ from real purchase behavior.",
+    "Diffusion forecasts made before the sales peak are highly uncertain because parameters are poorly constrained by early data.",
+    "Privacy regulation and the loss of third-party tracking reduce the individual-level data many models assumed."
+  ],
+  "difficulty": "intermediate",
+  "careers": ["Marketing scientist", "Marketing-mix modeling analyst", "Pricing analyst", "Consumer insights data scientist"],
+  "computationalRequirements": "Aggregate models run on a laptop; Bayesian hierarchical MMMs across many regions and hierarchical Bayes conjoint estimation can take minutes to hours of MCMC sampling.",
+  "learningResources": [
+    { "title": "Marketing Engineering", "type": "book", "authors": ["Gary L. Lilien", "Arvind Rangaswamy"] },
+    { "title": "Market Response Models: Econometric and Time Series Analysis", "type": "book", "authors": ["Dominique M. Hanssens", "Leonard J. Parsons", "Randall L. Schultz"] },
+    { "title": "PyMC documentation and examples", "type": "documentation", "provider": "PyMC" }
+  ],
+  "references": [
+    { "title": "A new product growth for model consumer durables", "authors": ["Frank M. Bass"], "year": 1969, "type": "article", "venue": "Management Science", "doi": "10.1287/mnsc.15.5.215", "peerReviewed": true },
+    { "title": "Market Response Models: Econometric and Time Series Analysis", "authors": ["Dominique M. Hanssens", "Leonard J. Parsons", "Randall L. Schultz"], "year": 2001, "type": "book", "publisher": "Kluwer Academic Publishers" },
+    { "title": "Marketing Engineering", "authors": ["Gary L. Lilien", "Arvind Rangaswamy"], "type": "book", "publisher": "Prentice Hall" }
+  ],
+  "equations": [
+    {
+      "name": "Bass diffusion model",
+      "latex": "\\frac{dN(t)}{dt} = \\left(p + \\frac{q}{m} N(t)\\right)\\bigl(m - N(t)\\bigr)",
+      "description": "New adoptions come from innovators (rate p) and from imitators whose influence grows with the number who have already adopted.",
+      "variables": [
+        { "symbol": "N(t)", "meaning": "cumulative adopters at time t" },
+        { "symbol": "m", "meaning": "market potential" },
+        { "symbol": "p", "meaning": "coefficient of innovation" },
+        { "symbol": "q", "meaning": "coefficient of imitation" }
+      ]
+    }
+  ],
+  "engineIds": ["engine-statistical", "engine-causal-inference", "engine-optimization", "engine-decision-intelligence"],
+  "keywords": ["marketing mix", "media mix", "conjoint", "diffusion", "pricing", "elasticity"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

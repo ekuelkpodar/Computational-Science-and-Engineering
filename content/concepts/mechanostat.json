@@ -1,0 +1,84 @@
+{
+  "id": "concept-mechanostat",
+  "slug": "mechanostat",
+  "name": "Mechanostat",
+  "aliases": [
+    "Frost's mechanostat",
+    "Wolff's law (computational form)",
+    "Strain-adaptive bone remodeling"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-mechanobiology",
+    "discipline-computational-biomechanics"
+  ],
+  "plainDefinition": "The idea that bone acts like a thermostat for strain: it adds material where it is overloaded and removes it where it is hardly used.",
+  "scientificDefinition": "The mechanostat is a feedback model of bone adaptation, proposed by Harold Frost, in which bone mass increases when a mechanical stimulus exceeds a modeling threshold, decreases below a disuse threshold and remains stable within a 'lazy zone'; computational remodeling laws implement it as a density-evolution equation driven by strain energy density or similar stimuli.",
+  "purpose": "It predicts how bone density and architecture will change in response to altered loading, such as after implant insertion, spaceflight or exercise.",
+  "howItWorks": "A finite element model computes a mechanical stimulus (often strain energy per unit mass) in each element. The stimulus is compared with a reference value; if outside a dead zone, the element's apparent density is increased or decreased at a prescribed rate. Stiffness is updated from density through a power law, the model is re-solved and the loop repeats until density stabilizes.",
+  "whyItMatters": "Stress shielding around stiff implants causes bone loss and late loosening; remodeling simulations let designers compare stem stiffness and coatings for long-term bone preservation.",
+  "example": "Simulating a cemented titanium hip stem with an adaptive remodeling law predicts density loss in the proximal femur (Gruen zones 1 and 7), matching patterns seen in follow-up DEXA scans.",
+  "industryIds": [
+    "industry-medical-devices",
+    "industry-space-exploration",
+    "industry-healthcare"
+  ],
+  "relatedConceptIds": [
+    "concept-mechanotransduction",
+    "concept-hyperelasticity"
+  ],
+  "methodIds": [
+    "method-dynamical-systems",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Strain-energy-driven remodeling rate with lazy zone",
+    "latex": "\\frac{d\\rho}{dt} = \\begin{cases} B\\,\\left(\\frac{U}{\\rho} - (1+s)\\,k\\right), & \\frac{U}{\\rho} > (1+s)k \\\\ 0, & (1-s)k \\le \\frac{U}{\\rho} \\le (1+s)k \\\\ B\\,\\left(\\frac{U}{\\rho} - (1-s)\\,k\\right), & \\frac{U}{\\rho} < (1-s)k \\end{cases}",
+    "description": "Apparent density changes only when the stimulus (strain energy per unit mass) leaves a band of width s around the reference value k.",
+    "variables": [
+      {
+        "symbol": "\\rho",
+        "meaning": "apparent bone density"
+      },
+      {
+        "symbol": "U",
+        "meaning": "strain energy density"
+      },
+      {
+        "symbol": "k",
+        "meaning": "reference stimulus"
+      },
+      {
+        "symbol": "s",
+        "meaning": "half-width of the lazy zone"
+      },
+      {
+        "symbol": "B",
+        "meaning": "remodeling rate constant"
+      }
+    ]
+  },
+  "limitations": "Thresholds and rate constants are fitted rather than measured; phenomenological laws ignore cellular biology, hormones and damage repair, and element-based density updates can produce mesh-dependent checkerboard patterns.",
+  "references": [
+    {
+      "title": "Bone \"mass\" and the \"mechanostat\": a proposal",
+      "authors": [
+        "Harold M. Frost"
+      ],
+      "year": 1987,
+      "type": "article",
+      "venue": "The Anatomical Record",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "bone remodeling",
+    "stress shielding",
+    "adaptation",
+    "Wolff's law"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

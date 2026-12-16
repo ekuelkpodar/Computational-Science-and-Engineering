@@ -1,0 +1,98 @@
+{
+  "id": "concept-perturbation-method",
+  "slug": "perturbation-method",
+  "name": "Perturbation method",
+  "aliases": [
+    "log-linearization",
+    "local approximation"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-macroeconomics",
+    "discipline-computational-economics"
+  ],
+  "plainDefinition": "A way of solving a complicated economic model approximately by zooming in on its calm long-run state and describing how the economy behaves for small departures from it.",
+  "scientificDefinition": "Perturbation methods compute Taylor-series approximations of a dynamic model's policy functions around its deterministic steady state with respect to state variables and a perturbation parameter σ scaling shock variance. First order yields the linear state-space solution, obtained via generalized Schur (QZ) decomposition under the Blanchard–Kahn conditions (the number of unstable eigenvalues equals the number of forward-looking variables); higher orders capture precautionary and risk effects, with pruning to avoid explosive simulated paths.",
+  "purpose": "It is the standard solution method for medium- and large-scale DSGE models used in central banks because it is fast even with dozens of state variables.",
+  "howItWorks": "Compute the steady state; differentiate the equilibrium conditions (automatic or symbolic differentiation); solve the first-order matrix quadratic system with QZ; solve higher-order terms as linear systems; simulate or compute impulse responses and moments; feed the linear state space into a Kalman filter for likelihood-based estimation. Dynare automates these steps.",
+  "whyItMatters": "Speed and scalability make likelihood-based estimation of rich DSGE models possible, which underpins policy forecasting at central banks.",
+  "example": "A first-order approximation of a New Keynesian model gives linear impulse responses of output and inflation to a monetary-policy shock in a fraction of a second.",
+  "industryIds": [
+    "industry-government",
+    "industry-banking"
+  ],
+  "relatedConceptIds": [
+    "concept-dynamic-stochastic-general-equilibrium-model",
+    "concept-projection-method",
+    "concept-impulse-response-function",
+    "concept-kalman-filter",
+    "concept-rational-expectations",
+    "concept-automatic-differentiation"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-linear-algebra",
+    "method-dynamical-systems"
+  ],
+  "mathematicalRepresentation": {
+    "name": "First-order (linear) solution",
+    "latex": "\\hat{\\mathbf x}_{t+1} = h_x\\,\\hat{\\mathbf x}_t + \\eta\\,\\sigma\\,\\boldsymbol\\varepsilon_{t+1},\\qquad \\hat{\\mathbf y}_t = g_x\\,\\hat{\\mathbf x}_t",
+    "description": "States and controls in deviation from steady state evolve linearly under the first-order policy matrices.",
+    "variables": [
+      {
+        "symbol": "\\hat{\\mathbf x}_t",
+        "meaning": "state deviations"
+      },
+      {
+        "symbol": "\\hat{\\mathbf y}_t",
+        "meaning": "control deviations"
+      },
+      {
+        "symbol": "h_x, g_x",
+        "meaning": "first-order policy matrices"
+      },
+      {
+        "symbol": "\\sigma",
+        "meaning": "perturbation scale of shocks"
+      }
+    ]
+  },
+  "limitations": "Accuracy is local: it degrades for large shocks, occasionally binding constraints (zero lower bound) and strongly nonlinear dynamics; first-order solutions imply certainty equivalence and cannot study risk premia.",
+  "references": [
+    {
+      "title": "The Solution of Linear Difference Models under Rational Expectations",
+      "authors": [
+        "Olivier Jean Blanchard",
+        "Charles M. Kahn"
+      ],
+      "type": "article",
+      "year": 1980,
+      "venue": "Econometrica",
+      "doi": "10.2307/1912186",
+      "peerReviewed": true
+    },
+    {
+      "title": "Solution and Estimation Methods for DSGE Models",
+      "authors": [
+        "Jesús Fernández-Villaverde",
+        "Juan F. Rubio-Ramírez",
+        "Frank Schorfheide"
+      ],
+      "type": "article",
+      "year": 2016,
+      "venue": "Handbook of Macroeconomics, Volume 2 (Elsevier)",
+      "peerReviewed": false
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "linearization",
+    "Blanchard–Kahn",
+    "QZ decomposition",
+    "Dynare",
+    "pruning"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,64 @@
+{
+  "id": "concept-inverted-index",
+  "slug": "inverted-index",
+  "name": "Inverted index",
+  "aliases": [],
+  "conceptType": "data-structure",
+  "parentDisciplineIds": [
+    "discipline-information-retrieval"
+  ],
+  "plainDefinition": "The data structure behind search engines: for every word, a list of the documents that contain it, like the index at the back of a book.",
+  "scientificDefinition": "An inverted index maps each term in a vocabulary to a postings list of the documents (and often positions and frequencies) in which it occurs; postings are sorted by document identifier and compressed (gap encoding with variable-byte, Elias-γ or SIMD-friendly codes), and query processing intersects or merges lists using algorithms such as WAND or block-max WAND for top-k ranking.",
+  "purpose": "It makes keyword search over billions of documents fast, because a query only touches the postings of its terms rather than scanning every document.",
+  "howItWorks": "Documents are tokenized and normalized (lowercasing, stemming); for each term, the document identifiers and term frequencies are appended to its postings list. At query time, the lists for the query terms are retrieved, traversed in parallel and scored, often with early-termination optimizations so that only promising documents are fully evaluated.",
+  "whyItMatters": "Nearly every text search system — web search, e-commerce, log search, digital libraries — uses inverted indexes, often alongside vector indexes in hybrid retrieval.",
+  "example": "For the query 'solar battery', the engine fetches the postings for 'solar' (say 2 million documents) and 'battery' (3 million) and intersects them to find documents containing both, instead of scanning a billion-document collection.",
+  "industryIds": [
+    "industry-digital-commerce",
+    "industry-media-and-entertainment",
+    "industry-software-engineering"
+  ],
+  "relatedConceptIds": [
+    "concept-tf-idf",
+    "concept-bm25",
+    "concept-dense-retrieval"
+  ],
+  "methodIds": [
+    "method-knowledge-representation"
+  ],
+  "limitations": "Inverted indexes match terms lexically and miss synonyms and paraphrases unless combined with query expansion or dense retrieval; updates to compressed indexes are costly, and very long postings lists for common terms slow queries.",
+  "references": [
+    {
+      "title": "Introduction to Information Retrieval",
+      "authors": [
+        "Christopher D. Manning",
+        "Prabhakar Raghavan",
+        "Hinrich Schütze"
+      ],
+      "year": 2008,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "Inverted files for text search engines",
+      "authors": [
+        "Justin Zobel",
+        "Alistair Moffat"
+      ],
+      "year": 2006,
+      "type": "review",
+      "venue": "ACM Computing Surveys",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "postings list",
+    "search engine",
+    "index compression",
+    "query processing"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

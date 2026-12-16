@@ -1,0 +1,79 @@
+{
+  "id": "concept-continual-reassessment-method",
+  "slug": "continual-reassessment-method",
+  "name": "Continual reassessment method",
+  "aliases": [
+    "CRM"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-clinical-trial-modeling"
+  ],
+  "plainDefinition": "A way of choosing doses in first-in-human cancer trials in which a statistical model of side-effect risk is updated after each group of patients to decide the next dose.",
+  "scientificDefinition": "The continual reassessment method (CRM) is a model-based Bayesian (or likelihood) dose-finding design for phase 1 trials that assumes a parametric dose–toxicity curve, updates the posterior of its parameter after each cohort's dose-limiting toxicity outcomes, and assigns the next cohort to the dose whose estimated toxicity probability is closest to a target rate.",
+  "purpose": "It identifies the maximum tolerated dose more accurately and treats more participants near it than rule-based designs like 3+3.",
+  "howItWorks": "A skeleton of prior toxicity probabilities is specified for each dose, linked by a one-parameter model such as the power model p_d = skeleton_d^exp(a). After each cohort, the posterior of a is computed from observed toxicities, giving updated estimates for every dose. The next cohort receives the dose closest to the target (e.g. 25–33%), usually with safety constraints such as no dose skipping. The final recommended dose is selected the same way.",
+  "whyItMatters": "Model-based dose-finding designs like the CRM use all accumulated data and have well-studied operating characteristics.",
+  "example": "If the first cohorts at the second dose level show no dose-limiting toxicities, the updated model lowers the estimated toxicity curve and may recommend escalating to the third dose.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-hospitals"
+  ],
+  "relatedConceptIds": [
+    "concept-adaptive-trial-design",
+    "concept-dose-response-curve",
+    "concept-clinical-trial-simulation"
+  ],
+  "methodIds": [
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "CRM power model",
+    "latex": "p_d(a) = \\pi_d^{\\exp(a)}, \\qquad d^{*} = \\arg\\min_d \\left| \\hat{p}_d - \\phi \\right|",
+    "description": "Toxicity probability at dose d from a prior skeleton, and the next dose chosen as closest to the target toxicity rate.",
+    "variables": [
+      {
+        "symbol": "\\pi_d",
+        "meaning": "prior skeleton probability at dose d"
+      },
+      {
+        "symbol": "a",
+        "meaning": "model parameter updated by the data"
+      },
+      {
+        "symbol": "\\hat{p}_d",
+        "meaning": "posterior estimate of toxicity probability"
+      },
+      {
+        "symbol": "\\phi",
+        "meaning": "target toxicity rate"
+      }
+    ]
+  },
+  "limitations": "Performance depends on skeleton and prior choices, and the simple dose–toxicity model ignores late-onset toxicities and efficacy unless extended.",
+  "references": [
+    {
+      "title": "Continual reassessment method: a practical design for phase 1 clinical trials in cancer",
+      "authors": [
+        "John O'Quigley",
+        "Margaret Pepe",
+        "Lloyd Fisher"
+      ],
+      "type": "article",
+      "year": 1990,
+      "venue": "Biometrics",
+      "doi": "10.2307/2531628",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "dose finding",
+    "maximum tolerated dose",
+    "phase 1",
+    "Bayesian design"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

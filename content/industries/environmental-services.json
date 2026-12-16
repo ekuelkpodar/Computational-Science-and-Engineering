@@ -1,0 +1,159 @@
+{
+  "id": "industry-environmental-services",
+  "number": 21,
+  "slug": "environmental-services",
+  "name": "Environmental services",
+  "icon": "Recycle",
+  "overview": "Environmental services firms and agencies monitor, assess and remediate environmental contamination, manage waste and recycling, and prepare the impact assessments and permits that industrial projects require. Their work is quantitative by regulation: contaminant transport in groundwater and air must be modeled to predict exposure, monitoring networks must be designed to detect change with limited sampling, remediation options must be compared on cost and residual risk, and waste logistics must be optimized across collection and processing networks.",
+  "problems": [
+    "Predicting how contaminants move through groundwater, soil and air toward receptors",
+    "Designing monitoring networks that detect contamination with limited sampling budgets",
+    "Comparing remediation alternatives on cost, duration and residual risk",
+    "Assessing human and ecological exposure and risk from measured concentrations",
+    "Optimizing waste collection, sorting and recycling logistics",
+    "Quantifying emissions and environmental impacts for permits and reporting"
+  ],
+  "datasets": [
+    "Groundwater monitoring well concentration time series",
+    "Soil and sediment sampling results with laboratory analytics",
+    "Air quality monitoring networks and emission inventories",
+    "Hydrogeologic data: borehole logs, pumping tests, hydraulic heads",
+    "Waste composition studies and collection route records",
+    "Land use, receptor locations and ecological survey data"
+  ],
+  "models": [
+    "Groundwater flow and solute transport models (MODFLOW and transport codes)",
+    "Atmospheric dispersion models for stack and fugitive emissions",
+    "Geostatistical interpolation and uncertainty models (kriging, sequential simulation)",
+    "Exposure and dose-response risk assessment models",
+    "Vehicle routing and facility location models for waste logistics",
+    "Life-cycle assessment models of waste treatment options"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-spatial-modeling",
+    "method-inverse-problems",
+    "method-uncertainty-quantification",
+    "method-mathematical-optimization",
+    "method-monte-carlo-simulation",
+    "method-statistical-inference"
+  ],
+  "toolIds": [
+    "tool-modflow",
+    "tool-flopy",
+    "tool-qgis",
+    "tool-geopandas",
+    "tool-pysal",
+    "tool-or-tools",
+    "tool-openturns",
+    "tool-rasterio"
+  ],
+  "implementationIdeas": [
+    "Build a MODFLOW/FloPy model of a contaminated site and simulate plume capture by a pump-and-treat well field",
+    "Use kriging with cross-validation to map soil contaminant concentrations and identify where new samples reduce uncertainty most",
+    "Run a probabilistic human health risk assessment with Monte Carlo exposure parameters",
+    "Optimize waste collection routes with time windows and vehicle capacity constraints"
+  ],
+  "researchOpportunities": [
+    "Joint inversion of geophysical and chemical data to characterize subsurface heterogeneity",
+    "Optimal monitoring network design under budget constraints and detection-probability targets",
+    "Modeling persistent and emerging contaminants whose transport and degradation are poorly parameterized",
+    "Integrating circular-economy material flow analysis with facility and logistics optimization"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-water-and-wastewater",
+      "explanation": "Groundwater protection, treatment and discharge compliance connect environmental assessment directly to water utilities."
+    },
+    {
+      "id": "industry-mining",
+      "explanation": "Mine water, tailings and closure planning require the same contaminant transport, geochemical and risk modeling."
+    },
+    {
+      "id": "industry-chemicals",
+      "explanation": "Chemical plants generate emissions and waste streams that must be modeled, treated and reported under permits."
+    },
+    {
+      "id": "industry-public-health",
+      "explanation": "Exposure assessment links environmental concentrations to population health outcomes studied by public health agencies."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-environmental-services-groundwater-transport",
+      "title": "Groundwater contaminant transport modeling",
+      "disciplineId": "discipline-computational-subsurface-science",
+      "explanation": "Plume movement is governed by subsurface flow, dispersion and reaction processes that must be simulated because wells only sample a few points of an invisible system.",
+      "description": "Builds a calibrated flow and transport model from hydrogeologic data and monitoring records, predicts plume migration toward receptors, and evaluates containment and treatment designs.",
+      "method": "Finite-difference groundwater flow with advection–dispersion–reaction transport and inverse calibration",
+      "methodIds": ["method-differential-equations", "method-inverse-problems", "method-uncertainty-quantification"],
+      "inputs": ["Hydrogeologic stratigraphy and conductivity estimates", "Hydraulic head and pumping records", "Source history and concentration measurements", "Recharge and boundary conditions"],
+      "outputs": ["Calibrated flow and transport model", "Plume migration forecasts", "Capture-zone and remediation performance predictions"],
+      "toolIds": ["tool-modflow", "tool-flopy", "tool-qgis"]
+    },
+    {
+      "id": "application-environmental-services-air-dispersion",
+      "title": "Air dispersion and emissions impact assessment",
+      "disciplineId": "discipline-computational-pollution-modeling",
+      "explanation": "Permit limits are written in terms of ground-level concentrations at receptors, which depend on stack parameters, terrain and meteorology and therefore require dispersion modeling.",
+      "description": "Simulates dispersion of stack and fugitive emissions over meteorological records to predict concentration statistics at sensitive receptors and test stack height and control options.",
+      "method": "Gaussian and Lagrangian dispersion modeling driven by multi-year meteorology",
+      "methodIds": ["method-differential-equations", "method-spatial-modeling", "method-statistical-inference"],
+      "inputs": ["Emission rates and stack parameters", "Hourly meteorological records", "Terrain and building geometry", "Receptor locations"],
+      "outputs": ["Concentration percentile maps", "Receptor-level compliance statistics", "Control option comparison"],
+      "toolIds": ["tool-metpy", "tool-xarray", "tool-rasterio"]
+    },
+    {
+      "id": "application-environmental-services-geostatistical-mapping",
+      "title": "Geostatistical contamination mapping and sampling design",
+      "disciplineId": "discipline-spatial-statistics",
+      "explanation": "Sampling is expensive and contamination is spatially correlated, so spatial statistics both interpolates between samples and shows where additional samples would most reduce uncertainty.",
+      "description": "Fits variogram models to sample data, produces concentration and exceedance-probability maps with uncertainty, and proposes additional sample locations that maximize information gain.",
+      "method": "Variogram modeling with kriging, conditional simulation and sampling-design optimization",
+      "methodIds": ["method-spatial-modeling", "method-statistical-inference", "method-mathematical-optimization"],
+      "inputs": ["Sample locations and concentrations", "Site boundaries and land use", "Regulatory threshold values", "Sampling budget"],
+      "outputs": ["Concentration and exceedance probability maps", "Volume estimates above thresholds", "Proposed sampling locations"],
+      "toolIds": ["tool-pysal", "tool-geopandas", "tool-r"]
+    },
+    {
+      "id": "application-environmental-services-risk-assessment",
+      "title": "Human health and ecological risk assessment",
+      "disciplineId": "discipline-computational-environmental-toxicology",
+      "explanation": "Regulatory decisions rest on estimated dose to receptors through multiple pathways, which environmental toxicology combines with dose-response relationships to express as risk.",
+      "description": "Models exposure through ingestion, inhalation and dermal pathways with distributions for behavior and physiology, and computes probabilistic cancer and non-cancer risk estimates.",
+      "method": "Probabilistic multi-pathway exposure modeling with dose-response characterization",
+      "methodIds": ["method-monte-carlo-simulation", "method-uncertainty-quantification", "method-statistical-inference"],
+      "inputs": ["Measured or modeled concentrations", "Exposure parameter distributions", "Toxicity reference values", "Receptor scenarios"],
+      "outputs": ["Risk distributions by pathway and receptor", "Risk driver identification", "Cleanup target concentrations"],
+      "toolIds": ["tool-openturns", "tool-numpy", "tool-pandas"]
+    },
+    {
+      "id": "application-environmental-services-remediation-optimization",
+      "title": "Remediation design optimization",
+      "disciplineId": "discipline-computational-natural-resource-management",
+      "explanation": "Cleanup options trade capital cost, operating duration and residual risk against one another, and optimization coupled to transport models finds designs that meet targets at least cost.",
+      "description": "Searches over well locations, pumping rates and treatment configurations using a transport model in the loop to meet concentration targets within a required timeframe at minimum net present cost.",
+      "method": "Simulation-optimization with surrogate-assisted search over remediation designs",
+      "methodIds": ["method-mathematical-optimization", "method-model-reduction", "method-evolutionary-computation"],
+      "inputs": ["Calibrated transport model", "Candidate well and treatment configurations", "Cost data", "Cleanup targets and deadlines"],
+      "outputs": ["Optimized remediation design", "Cost and duration estimates", "Residual risk projections"],
+      "toolIds": ["tool-flopy", "tool-pymoo", "tool-pyomo"]
+    },
+    {
+      "id": "application-environmental-services-waste-logistics",
+      "title": "Waste collection and recycling network optimization",
+      "disciplineId": "discipline-computational-logistics",
+      "explanation": "Collection vehicles, transfer stations and processing plants form a network whose cost and emissions are dominated by routing and facility placement decisions that logistics optimization addresses.",
+      "description": "Determines collection routes, bin service frequencies and facility locations that minimize cost and emissions while meeting service levels and processing capacities.",
+      "method": "Vehicle routing with time windows combined with facility location optimization",
+      "methodIds": ["method-mathematical-optimization", "method-network-modeling", "method-discrete-event-simulation"],
+      "inputs": ["Collection point locations and fill rates", "Vehicle capacities and shift limits", "Facility capacities and processing costs", "Road network travel times"],
+      "outputs": ["Collection routes and schedules", "Facility siting recommendations", "Cost and emissions per tonne"],
+      "toolIds": ["tool-or-tools", "tool-osmnx", "tool-networkx"]
+    }
+  ],
+  "keywords": ["contaminant transport", "dispersion modeling", "geostatistics", "risk assessment", "remediation", "waste logistics"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

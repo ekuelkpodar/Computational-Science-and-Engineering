@@ -1,0 +1,276 @@
+{
+  "id": "discipline-computational-anatomy",
+  "slug": "computational-anatomy",
+  "name": "Computational anatomy",
+  "aliases": [
+    "Computational neuroanatomy and shape analysis",
+    "Statistical shape analysis of anatomy"
+  ],
+  "primaryCategoryId": "category-11",
+  "categoryIds": [
+    "category-11"
+  ],
+  "summary": "Computational anatomy quantifies the shape and variability of anatomical structures by mapping medical images onto templates with deformations and analyzing those deformations statistically.",
+  "beginnerExplanation": "No two brains, hearts or bones are exactly the same shape, yet doctors need to compare them to spot disease. Computational anatomy treats each person's anatomy as a smoothly stretched and bent version of a standard template. A computer finds the stretching that best lines up a scan with the template, and that stretching becomes a precise description of the person's shape. Comparing these descriptions across many people reveals, for example, how the hippocampus shrinks in Alzheimer's disease.",
+  "technicalExplanation": "Computational anatomy, formalized by Grenander and Miller, models anatomical variation as the action of a group of diffeomorphisms on a template. Large deformation diffeomorphic metric mapping (LDDMM) finds a time-varying velocity field whose flow maps the template onto a target image or surface while minimizing a Riemannian kinetic energy plus a data-matching term; the resulting geodesic distance defines a metric on shape space, and initial momenta provide linear coordinates for statistics. Related approaches include stationary velocity fields with log-Euclidean statistics, symmetric normalization (ANTs), and B-spline free-form deformations. Statistical shape models represent landmark or surface point distributions via Procrustes alignment and principal component analysis, and are used as priors for segmentation. Unbiased population atlases are built by iteratively estimating a mean template. Deformation-based and tensor-based morphometry analyze Jacobian determinants voxel-wise, while surface-based methods quantify cortical thickness and shape. Deep-learning registration networks (e.g., VoxelMorph-style) now provide fast approximations. Challenges include topology changes such as tumors or lesions, choice of metric and regularization, multiple-comparison control in high-dimensional statistics, and anatomical correspondence ambiguity.",
+  "studies": "The geometry and population variability of anatomical structures, how shapes differ between groups, change with development, aging and disease, and correspond across individuals.",
+  "uses": [
+    "Measuring brain structure changes in neurodegenerative disease",
+    "Building population atlases of organs for reference and segmentation",
+    "Tracking growth and development of anatomy in children",
+    "Designing patient-specific implants from statistical shape models",
+    "Aligning images across subjects for group-level analysis"
+  ],
+  "problemsSolved": [
+    "Establishing point-to-point correspondence between different people's anatomy",
+    "Detecting subtle localized shape differences that volume measurements miss",
+    "Automatically segmenting organs using prior knowledge of plausible shapes",
+    "Separating normal variability from pathological change in longitudinal scans"
+  ],
+  "buildIdeas": [
+    "A Procrustes alignment and PCA shape model of hand or bone outlines",
+    "An image registration pipeline with SimpleITK that warps brain MRIs to a template and maps Jacobian determinants",
+    "A small LDDMM implementation for 2D images using a velocity-field gradient descent",
+    "A cortical-thickness comparison between two groups using FreeSurfer outputs"
+  ],
+  "inputs": [
+    "MRI, CT and ultrasound volumes",
+    "Segmented surfaces and landmarks",
+    "Templates and atlases",
+    "Clinical and demographic covariates"
+  ],
+  "outputs": [
+    "Deformation fields and transformations",
+    "Population atlases and mean templates",
+    "Shape statistics and principal modes of variation",
+    "Maps of local volume change and group differences"
+  ],
+  "howItWorks": {
+    "inputs": "Medical images or segmented surfaces are acquired for individuals or populations.",
+    "model": "Shapes are represented as deformations of a template within a group of diffeomorphisms, or as landmark point distributions.",
+    "processing": "Variational registration, geodesic shooting or learned registration networks estimate deformations, followed by statistical analysis in shape space.",
+    "outputs": "Atlases, shape modes and localized group differences are reported and used for diagnosis, segmentation or design."
+  },
+  "conceptIds": [
+    "concept-large-deformation-diffeomorphic-metric-mapping",
+    "concept-statistical-shape-model",
+    "concept-anatomical-atlas",
+    "concept-principal-component-analysis"
+  ],
+  "mathematicalFoundationIds": [
+    "math-differential-geometry",
+    "math-calculus-of-variations",
+    "math-functional-analysis",
+    "math-statistics",
+    "math-group-theory"
+  ],
+  "algorithms": [
+    "LDDMM geodesic shooting",
+    "Symmetric normalization (SyN) registration",
+    "Generalized Procrustes analysis",
+    "Iterative unbiased template construction",
+    "Learned deformable registration networks"
+  ],
+  "models": [
+    "Diffeomorphic deformation models",
+    "Active shape and appearance models",
+    "Deformation- and tensor-based morphometry",
+    "Point distribution models"
+  ],
+  "methodIds": [
+    "method-computational-geometry",
+    "method-inverse-problems",
+    "method-mathematical-optimization",
+    "method-statistical-inference",
+    "method-machine-learning"
+  ],
+  "industries": [
+    {
+      "id": "industry-healthcare",
+      "explanation": "Radiology and neurology services use atlas-based segmentation and morphometry to quantify atrophy and plan treatment."
+    },
+    {
+      "id": "industry-medical-devices",
+      "explanation": "Orthopedic and dental device makers use statistical shape models to size implants and design patient-specific guides."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Neuroscience drug trials use morphometric imaging endpoints to measure disease progression."
+    },
+    {
+      "id": "industry-hospitals",
+      "explanation": "Radiotherapy departments use deformable registration to propagate contours between planning and treatment scans."
+    }
+  ],
+  "applications": [
+    "Hippocampal atrophy measurement in Alzheimer's disease",
+    "Atlas-based organ segmentation for radiotherapy",
+    "Patient-specific orthopedic implant design",
+    "Pediatric brain development atlases"
+  ],
+  "toolIds": [
+    "tool-simpleitk",
+    "tool-3d-slicer",
+    "tool-freesurfer",
+    "tool-scikit-image",
+    "tool-pytorch",
+    "tool-numpy"
+  ],
+  "datasets": [
+    "Alzheimer's Disease Neuroimaging Initiative (ADNI)",
+    "OASIS brain MRI datasets",
+    "Human Connectome Project structural MRI",
+    "MNI brain templates"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-neuroanatomy",
+      "explanation": "Neuroanatomy applies computational anatomy methods specifically to brain structure."
+    },
+    {
+      "id": "discipline-computational-biomedical-imaging",
+      "explanation": "Biomedical imaging provides the reconstructed scans that anatomy methods register and analyze."
+    },
+    {
+      "id": "discipline-computational-radiology",
+      "explanation": "Radiology uses morphometric measures and atlas segmentation clinically."
+    },
+    {
+      "id": "discipline-computational-differential-geometry",
+      "explanation": "Differential geometry supplies the Riemannian framework for shape spaces."
+    },
+    {
+      "id": "discipline-computational-biomechanics",
+      "explanation": "Shape models provide geometries for patient-specific biomechanical simulation."
+    }
+  ],
+  "prerequisites": [
+    "Linear algebra and multivariable calculus",
+    "Image processing",
+    "Statistics",
+    "Programming in Python or C++"
+  ],
+  "prerequisiteIds": [
+    "math-linear-algebra",
+    "math-differential-geometry",
+    "math-statistics"
+  ],
+  "limitations": [
+    "Diffeomorphic models assume smooth, invertible correspondence and break down when lesions, resections or topology changes occur.",
+    "Results depend on the template, regularization and similarity metric chosen, complicating comparisons between studies.",
+    "Voxel-wise statistics over millions of locations require strict multiple-comparison control and large samples.",
+    "Image artifacts, scanner differences and segmentation errors propagate into shape measurements."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Medical image analysis scientist",
+    "Neuroimaging researcher",
+    "Orthopedic design engineer",
+    "Radiotherapy physics software developer"
+  ],
+  "computationalRequirements": "2D shape models run on a laptop; 3D diffeomorphic registration of high-resolution scans takes minutes to hours per pair on multicore CPUs or GPUs, and atlas building over large cohorts needs clusters.",
+  "learningResources": [
+    {
+      "title": "Shape Analysis in Medical Image Analysis",
+      "type": "book",
+      "authors": [
+        "Shuo Li",
+        "João Manuel R. S. Tavares"
+      ]
+    },
+    {
+      "title": "SimpleITK notebooks",
+      "type": "tutorial",
+      "provider": "SimpleITK project"
+    },
+    {
+      "title": "FreeSurfer documentation",
+      "type": "documentation",
+      "provider": "Martinos Center for Biomedical Imaging"
+    }
+  ],
+  "references": [
+    {
+      "title": "Computational anatomy: an emerging discipline",
+      "authors": [
+        "Ulf Grenander",
+        "Michael I. Miller"
+      ],
+      "year": 1998,
+      "type": "article",
+      "venue": "Quarterly of Applied Mathematics",
+      "peerReviewed": true
+    },
+    {
+      "title": "Computing large deformation metric mappings via geodesic flows of diffeomorphisms",
+      "authors": [
+        "M. Faisal Beg",
+        "Michael I. Miller",
+        "Alain Trouvé",
+        "Laurent Younes"
+      ],
+      "year": 2005,
+      "type": "article",
+      "venue": "International Journal of Computer Vision",
+      "peerReviewed": true
+    },
+    {
+      "title": "Active shape models—their training and application",
+      "authors": [
+        "T. F. Cootes",
+        "C. J. Taylor",
+        "D. H. Cooper",
+        "J. Graham"
+      ],
+      "year": 1995,
+      "type": "article",
+      "venue": "Computer Vision and Image Understanding",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "LDDMM variational problem",
+      "latex": "\\min_{v}\\ \\frac{1}{2}\\int_0^1 \\lVert v_t\\rVert_V^2\\,dt + \\frac{1}{2\\sigma^2}\\left\\lVert I_0\\circ\\phi_1^{-1} - I_1\\right\\rVert_{L^2}^2, \\qquad \\dot\\phi_t = v_t\\circ\\phi_t,\\ \\phi_0=\\mathrm{id}",
+      "description": "Find the smooth time-varying velocity field whose flow deforms the template image onto the target with minimal deformation energy, trading smoothness against image mismatch.",
+      "variables": [
+        {
+          "symbol": "v_t",
+          "meaning": "time-dependent velocity field"
+        },
+        {
+          "symbol": "\\lVert\\cdot\\rVert_V",
+          "meaning": "norm of a reproducing-kernel Hilbert space of smooth vector fields"
+        },
+        {
+          "symbol": "\\phi_t",
+          "meaning": "diffeomorphic flow generated by v"
+        },
+        {
+          "symbol": "I_0, I_1",
+          "meaning": "template and target images"
+        },
+        {
+          "symbol": "\\sigma",
+          "meaning": "weight on the image-matching term"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-optimization",
+    "engine-statistical",
+    "engine-visualization"
+  ],
+  "keywords": [
+    "shape analysis",
+    "image registration",
+    "diffeomorphisms",
+    "morphometry",
+    "atlas",
+    "statistical shape model"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

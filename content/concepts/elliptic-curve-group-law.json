@@ -1,0 +1,63 @@
+{
+  "id": "concept-elliptic-curve-group-law",
+  "slug": "elliptic-curve-group-law",
+  "name": "Elliptic curve group law",
+  "aliases": [
+    "Chord-and-tangent law"
+  ],
+  "conceptType": "law",
+  "parentDisciplineIds": [
+    "discipline-computational-number-theory",
+    "discipline-computational-algebraic-geometry"
+  ],
+  "plainDefinition": "A rule for 'adding' two points on a special cubic curve to get a third point on the same curve, which turns the curve into a number system used in modern encryption.",
+  "scientificDefinition": "For an elliptic curve E: y² = x³ + ax + b over a field K with 4a³ + 27b² ≠ 0, the chord-and-tangent construction defines an abelian group on E(K) with the point at infinity O as identity: P + Q + R = O whenever P, Q, R are collinear.",
+  "purpose": "It provides finite abelian groups in which discrete logarithms are believed hard, enabling compact keys for ECDH and ECDSA, and is central to elliptic-curve factoring and primality proving.",
+  "howItWorks": "To add distinct points, draw the line through them; it meets the curve in a third point, whose reflection across the x-axis is the sum. Doubling uses the tangent line. Algebraically the slope λ gives x₃ = λ² − x₁ − x₂ and y₃ = λ(x₁ − x₃) − y₁. Projective or Jacobian coordinates avoid field inversions, and scalar multiplication kP uses double-and-add.",
+  "whyItMatters": "Elliptic-curve cryptography achieves security comparable to 3072-bit RSA with 256-bit keys, which matters for bandwidth- and power-constrained devices.",
+  "example": "On y² = x³ + 2x + 3 over the integers modulo 97, adding the point (3, 6) to itself with λ = (3·3² + 2)/(2·6) mod 97 = 59 gives the point (80, 10) — computed entirely with modular arithmetic.",
+  "industryIds": [
+    "industry-cybersecurity",
+    "industry-banking",
+    "industry-telecommunications"
+  ],
+  "relatedConceptIds": [
+    "concept-discrete-logarithm-problem",
+    "concept-modular-exponentiation",
+    "concept-bezout-theorem"
+  ],
+  "methodIds": [
+    "method-symbolic-computation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Point addition formulas",
+    "latex": "\\lambda = \\frac{y_2 - y_1}{x_2 - x_1},\\quad x_3 = \\lambda^2 - x_1 - x_2,\\quad y_3 = \\lambda(x_1 - x_3) - y_1",
+    "description": "Coordinates of P + Q for distinct points P = (x₁, y₁), Q = (x₂, y₂); for doubling use λ = (3x₁² + a)/(2y₁).",
+    "variables": [
+      {
+        "symbol": "\\lambda",
+        "meaning": "slope of the chord or tangent"
+      },
+      {
+        "symbol": "(x_3, y_3)",
+        "meaning": "coordinates of P + Q"
+      },
+      {
+        "symbol": "a",
+        "meaning": "curve coefficient"
+      }
+    ]
+  },
+  "limitations": "Exceptional cases (P = −Q, doubling, the point at infinity) complicate implementations and are a source of side-channel and invalid-curve attacks; some curves have special structure that makes discrete logarithms easy.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "ECC",
+    "ECDSA",
+    "point addition",
+    "scalar multiplication"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

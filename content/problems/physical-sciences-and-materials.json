@@ -1,0 +1,1965 @@
+[
+  {
+    "id": "problem-compute-electronic-structure-of-materials",
+    "slug": "compute-electronic-structure-of-materials",
+    "title": "Compute the electronic structure of a material",
+    "theme": "physical-sciences-and-materials",
+    "description": "Whether a material conducts, absorbs light or binds a molecule follows from its electrons. Density functional theory and beyond-DFT methods solve the quantum many-electron problem approximately on a crystal lattice or cluster, giving band structures, formation energies and optical response without synthesizing anything.",
+    "synonyms": [
+      "How do I calculate a material's band structure?",
+      "density functional theory calculation setup",
+      "DFT band gap underestimation",
+      "plane wave pseudopotential calculation",
+      "formation energy from first principles",
+      "electronic structure simulation software"
+    ],
+    "keywords": [
+      "density functional theory",
+      "band structure",
+      "exchange-correlation functional",
+      "pseudopotential",
+      "k-point sampling",
+      "formation energy"
+    ],
+    "disciplineIds": [
+      "discipline-computational-condensed-matter-physics",
+      "discipline-computational-quantum-chemistry",
+      "discipline-computational-materials-science",
+      "discipline-computational-electronic-materials",
+      "discipline-computational-quantum-mechanics"
+    ],
+    "methodIds": [
+      "method-numerical-methods",
+      "method-linear-algebra",
+      "method-molecular-simulation",
+      "method-multiscale-modeling",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Solve the Kohn-Sham equations self-consistently with a plane-wave or localized basis and appropriate pseudopotentials",
+      "Converge the cutoff energy, k-point mesh and smearing before comparing any energies between systems",
+      "Correct known functional failures: use hybrid functionals or GW for band gaps, and dispersion corrections for layered and molecular solids",
+      "Add Hubbard U or use dynamical mean-field theory when correlated d and f electrons dominate the physics"
+    ],
+    "algorithms": [
+      "self-consistent field iteration with density mixing",
+      "plane-wave pseudopotential and projector augmented wave methods",
+      "hybrid functionals and GW quasiparticle corrections",
+      "DFT+U for localized d and f states",
+      "phonon calculation by density functional perturbation theory"
+    ],
+    "inputs": [
+      "Crystal structure or molecular geometry with lattice parameters",
+      "choice of exchange-correlation functional and pseudopotentials",
+      "convergence parameters: plane-wave cutoff, k-point grid",
+      "magnetic configuration and spin settings",
+      "experimental reference data for benchmarking"
+    ],
+    "outputs": [
+      "Total energies and formation enthalpies",
+      "band structures and densities of states",
+      "optimized geometries and lattice constants",
+      "phonon spectra and elastic constants",
+      "charge densities and optical absorption spectra"
+    ],
+    "dataRequirements": "Needs an accurate starting structure and systematically converged numerical parameters; energies are only comparable between calculations sharing functional, pseudopotentials and convergence settings, and magnetic or correlated systems need the correct spin configuration to be specified rather than discovered.",
+    "toolIds": [
+      "tool-quantum-espresso",
+      "tool-vasp",
+      "tool-ase",
+      "tool-pymatgen",
+      "tool-psi4",
+      "tool-pyscf",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "Convergence of total energy with cutoff and k-point density",
+      "lattice constant error against experiment",
+      "formation energy error against measured thermochemistry",
+      "band gap error against optical or photoemission measurements",
+      "phonon stability (absence of spurious imaginary modes)"
+    ],
+    "limitations": [
+      "Semilocal functionals systematically underestimate band gaps, sometimes by a factor of two",
+      "Van der Waals interactions are absent from standard functionals and must be added empirically",
+      "Strongly correlated materials are not well described by standard DFT, and DFT+U introduces a tuned parameter",
+      "Calculations are at zero temperature and zero pressure unless phonons and thermodynamics are added explicitly",
+      "Results are for the idealized periodic crystal: real defects, grain boundaries and surfaces often dominate the measured property"
+    ],
+    "exampleProject": "Compute the band structure and equilibrium lattice constant of silicon with a semilocal and a hybrid functional, perform systematic cutoff and k-point convergence studies, then compare the two band gaps and the lattice constant against experimental values and quantify the functional-dependent error.",
+    "alternatives": [
+      "Semi-empirical tight-binding for large systems where first-principles cost is prohibitive",
+      "Quantum Monte Carlo for benchmark-accuracy total energies of small systems",
+      "Machine-learned interatomic potentials trained on first-principles data for large-scale dynamics"
+    ],
+    "industryIds": [
+      "industry-materials-science",
+      "industry-semiconductor-manufacturing",
+      "industry-chemicals",
+      "industry-electronics",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-discover-materials-with-target-properties",
+    "slug": "discover-materials-with-target-properties",
+    "title": "Search for materials with a target property",
+    "theme": "physical-sciences-and-materials",
+    "description": "Instead of testing candidates one at a time, materials discovery screens large structural spaces computationally. High-throughput first-principles calculations, machine-learned property predictors and generative or optimization-based search narrow millions of candidates to a handful worth synthesizing.",
+    "synonyms": [
+      "How do I find a material with a specific property?",
+      "high throughput materials screening",
+      "machine learning property prediction materials",
+      "inverse materials design generative",
+      "materials informatics featurization",
+      "virtual screening of crystal structures"
+    ],
+    "keywords": [
+      "materials informatics",
+      "high-throughput screening",
+      "property prediction",
+      "inverse design",
+      "surrogate model",
+      "synthesizability"
+    ],
+    "disciplineIds": [
+      "discipline-computational-materials-discovery",
+      "discipline-materials-informatics",
+      "discipline-computational-materials-science",
+      "discipline-machine-learning",
+      "discipline-automated-scientific-discovery"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-mathematical-optimization",
+      "method-statistical-inference",
+      "method-evolutionary-computation",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Build a training set from computed and measured property databases, with consistent calculation settings and clear provenance",
+      "Train property predictors on composition and structure descriptors or graph neural networks on crystal graphs",
+      "Screen candidate spaces with the surrogate, then verify top candidates with first-principles calculation",
+      "Use Bayesian optimization or active learning to choose the next calculations rather than screening exhaustively"
+    ],
+    "algorithms": [
+      "crystal graph convolutional networks and equivariant message-passing models",
+      "composition-based featurization such as Magpie descriptors",
+      "Bayesian optimization with Gaussian process surrogates",
+      "genetic algorithms over composition and structure space",
+      "convex hull construction for thermodynamic stability screening"
+    ],
+    "inputs": [
+      "Structure and property databases from first-principles calculation and experiment",
+      "candidate composition or structure space definition",
+      "target property and acceptable ranges",
+      "synthesizability and element-availability constraints",
+      "validation data measured experimentally where possible"
+    ],
+    "outputs": [
+      "Ranked candidate materials with predicted properties and uncertainty",
+      "stability assessment against the convex hull",
+      "first-principles verification results for top candidates",
+      "model feature importance and applicability-domain maps",
+      "a shortlist with proposed synthesis routes"
+    ],
+    "dataRequirements": "Requires property data computed with consistent settings or measured under comparable conditions; mixing functionals or measurement conditions injects noise exceeding the differences being screened, and negative results (materials that failed) are almost never recorded, biasing every model trained on the literature.",
+    "toolIds": [
+      "tool-pymatgen",
+      "tool-matminer",
+      "tool-scikit-learn",
+      "tool-pytorch-geometric",
+      "tool-ase",
+      "tool-quantum-espresso",
+      "tool-optuna"
+    ],
+    "metrics": [
+      "Mean absolute error on a held-out, composition-disjoint test set",
+      "enrichment of true positives in the screened shortlist",
+      "success rate of first-principles verification of predicted candidates",
+      "calibration of predicted uncertainties",
+      "experimental confirmation rate where follow-up occurred"
+    ],
+    "limitations": [
+      "Training databases are heavily biased toward well-studied chemistries, so models extrapolate poorly to novel ones",
+      "Random test splits leak information through near-duplicate structures; composition- or structure-disjoint splits give much worse and more honest numbers",
+      "Thermodynamic stability on the convex hull does not imply a material can actually be synthesized",
+      "Computed target properties inherit all the approximations of the underlying functional",
+      "Processing, defects and microstructure often control real device performance and are absent from the screening"
+    ],
+    "exampleProject": "Using a public computed materials database, train a crystal-graph model to predict formation energy, evaluate it under a random split and a composition-disjoint split to expose the difference, then screen a candidate chemical space and verify the ten best candidates with first-principles calculations.",
+    "alternatives": [
+      "Exhaustive high-throughput first-principles screening when the search space is small enough",
+      "Physics-based descriptors and design rules derived from theory",
+      "Self-driving laboratory loops that close prediction and synthesis experimentally"
+    ],
+    "industryIds": [
+      "industry-materials-science",
+      "industry-semiconductor-manufacturing",
+      "industry-chemicals",
+      "industry-renewable-energy",
+      "industry-industrial-manufacturing"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-predict-crystal-structures",
+    "slug": "predict-crystal-structures",
+    "title": "Predict the crystal structure a compound will adopt",
+    "theme": "physical-sciences-and-materials",
+    "description": "Knowing a composition does not tell you the arrangement of its atoms, yet almost every property depends on it. Crystal structure prediction searches the potential energy landscape with evolutionary algorithms, random sampling or template substitution, ranking candidates by computed energy and lattice dynamics.",
+    "synonyms": [
+      "What crystal structure will a compound form?",
+      "crystal structure prediction algorithm",
+      "evolutionary structure search USPEX",
+      "random structure searching ab initio",
+      "polymorph prediction energy ranking",
+      "structure prediction from composition"
+    ],
+    "keywords": [
+      "crystal structure prediction",
+      "energy landscape",
+      "polymorphism",
+      "evolutionary search",
+      "lattice dynamics",
+      "structure ranking"
+    ],
+    "disciplineIds": [
+      "discipline-computational-crystallography",
+      "discipline-computational-materials-discovery",
+      "discipline-computational-condensed-matter-physics",
+      "discipline-computational-inorganic-chemistry",
+      "discipline-computational-materials-science"
+    ],
+    "methodIds": [
+      "method-evolutionary-computation",
+      "method-mathematical-optimization",
+      "method-molecular-simulation",
+      "method-monte-carlo-simulation",
+      "method-machine-learning"
+    ],
+    "approaches": [
+      "Generate candidate structures by random sampling with symmetry constraints, evolutionary operations or substitution into known prototypes",
+      "Relax candidates with increasingly accurate energy models, using cheap potentials first and first-principles methods for survivors",
+      "Rank final candidates by enthalpy and check dynamical stability through phonon calculations",
+      "Include finite-temperature free energy and pressure terms when comparing polymorphs close in energy"
+    ],
+    "algorithms": [
+      "evolutionary algorithms with structure-specific crossover and mutation",
+      "ab initio random structure searching with symmetry-constrained generation",
+      "basin hopping and minima hopping on the energy landscape",
+      "machine-learned interatomic potentials for fast pre-screening",
+      "phonon-based dynamical stability screening"
+    ],
+    "inputs": [
+      "Target composition and stoichiometry range",
+      "pressure and temperature conditions of interest",
+      "energy model: first-principles settings or interatomic potential",
+      "known prototype structures for substitution approaches",
+      "experimental diffraction data where available for comparison"
+    ],
+    "outputs": [
+      "Ranked candidate structures with relative energies",
+      "convex hull of stable compositions",
+      "predicted diffraction patterns for comparison with experiment",
+      "phonon spectra indicating dynamical stability",
+      "identified metastable polymorphs and their energy above hull"
+    ],
+    "dataRequirements": "Needs a reliable energy model for the chemistry involved and substantial compute, since the search space grows steeply with the number of atoms per cell; comparison with experiment requires simulated diffraction patterns, and hydrogen positions are often poorly determined in reference data.",
+    "toolIds": [
+      "tool-ase",
+      "tool-pymatgen",
+      "tool-quantum-espresso",
+      "tool-vasp",
+      "tool-lammps",
+      "tool-deap",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "Recovery rate of known structures in blind tests",
+      "energy difference between predicted and experimental structure",
+      "agreement of simulated and measured diffraction patterns",
+      "fraction of candidates that are dynamically stable",
+      "search convergence as a function of generated structures"
+    ],
+    "limitations": [
+      "The search is exponential in cell size, so predictions become unreliable for large or complex unit cells",
+      "Energy ranking of near-degenerate polymorphs is within the error of common functionals",
+      "Zero-temperature enthalpy ranking can invert once entropy and anharmonicity are included",
+      "Kinetically trapped phases that experiment actually produces may never be the computed ground state",
+      "Disordered, incommensurate and defect-rich structures fall outside the periodic-cell framework entirely"
+    ],
+    "exampleProject": "Run an evolutionary crystal structure search for a simple binary compound at ambient pressure using a machine-learned potential for screening and first-principles relaxation for the best candidates, then check whether the known experimental structure appears among the top results and compare simulated diffraction patterns.",
+    "alternatives": [
+      "Prototype substitution into known structure types, which is fast and often sufficient",
+      "Data-mined substitution probability models from structure databases",
+      "Experimental structure solution from powder or single-crystal diffraction"
+    ],
+    "industryIds": [
+      "industry-materials-science",
+      "industry-chemicals",
+      "industry-pharmaceuticals",
+      "industry-semiconductor-manufacturing",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-compute-phase-diagrams",
+    "slug": "compute-phase-diagrams",
+    "title": "Compute phase diagrams for alloys and compounds",
+    "theme": "physical-sciences-and-materials",
+    "description": "Which phases coexist at a given composition and temperature determines how an alloy or ceramic can be processed. Thermodynamic assessment fits Gibbs energy models to experimental and first-principles data, and minimizing total Gibbs energy yields phase diagrams and driving forces for transformation.",
+    "synonyms": [
+      "How do I calculate a phase diagram?",
+      "CALPHAD thermodynamic assessment",
+      "Gibbs energy minimization phase equilibrium",
+      "alloy phase stability calculation",
+      "solubility limit computation",
+      "first principles convex hull phase diagram"
+    ],
+    "keywords": [
+      "phase diagram",
+      "CALPHAD",
+      "Gibbs energy",
+      "phase equilibrium",
+      "convex hull",
+      "thermodynamic assessment"
+    ],
+    "disciplineIds": [
+      "discipline-computational-materials-thermodynamics",
+      "discipline-computational-metallurgy",
+      "discipline-computational-thermodynamics",
+      "discipline-computational-materials-science",
+      "discipline-integrated-computational-materials-engineering"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-numerical-methods",
+      "method-statistical-inference",
+      "method-multiscale-modeling",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Represent each phase with a sublattice Gibbs energy model and assess parameters against measured and computed data",
+      "Compute equilibrium by global Gibbs energy minimization across candidate phase sets at each condition",
+      "Supplement sparse experimental data with first-principles formation energies and the computed convex hull",
+      "Propagate parameter uncertainty to the phase boundaries instead of reporting a single deterministic diagram"
+    ],
+    "algorithms": [
+      "Gibbs energy minimization with phase amount and composition as variables",
+      "compound energy formalism sublattice models",
+      "least-squares parameter assessment against heterogeneous data",
+      "convex hull construction from first-principles formation energies",
+      "cluster expansion and Monte Carlo for configurational entropy"
+    ],
+    "inputs": [
+      "Experimental phase boundary, activity and calorimetry data",
+      "first-principles formation energies for candidate phases",
+      "crystallographic descriptions of each phase for sublattice modeling",
+      "existing assessed thermodynamic databases for subsystems",
+      "estimates of measurement uncertainty"
+    ],
+    "outputs": [
+      "Binary, ternary and higher-order phase diagrams",
+      "assessed Gibbs energy parameter sets",
+      "phase fractions and compositions as functions of temperature",
+      "driving forces for precipitation and transformation",
+      "uncertainty bands on phase boundaries"
+    ],
+    "dataRequirements": "Needs experimental thermochemistry and phase-boundary measurements with documented conditions, plus consistent first-principles energies for phases lacking data; assessments are only as good as the underlying measurements, and extrapolating a binary assessment into multicomponent space introduces errors that grow with the number of components.",
+    "toolIds": [
+      "tool-thermo-calc",
+      "tool-pymatgen",
+      "tool-ase",
+      "tool-scipy",
+      "tool-cantera",
+      "tool-quantum-espresso"
+    ],
+    "metrics": [
+      "Residuals against assessed experimental data points",
+      "reproduction of invariant reaction temperatures and compositions",
+      "consistency of extrapolated higher-order systems with measurements",
+      "uncertainty width on critical phase boundaries",
+      "agreement of computed and measured heat capacity"
+    ],
+    "limitations": [
+      "Assessments encode the data available at the time, and parameters are not unique: different sets reproduce the same measurements",
+      "Metastable phase extensions used in simulation are extrapolations with little direct experimental support",
+      "First-principles formation energies carry functional-dependent errors comparable to small phase-stability differences",
+      "Configurational and vibrational entropy contributions are approximated, affecting high-temperature boundaries",
+      "Equilibrium diagrams say nothing about kinetics, and real processing often produces non-equilibrium phases"
+    ],
+    "exampleProject": "Reassess a simple binary system using published phase-boundary and calorimetric data together with first-principles formation energies, compute the resulting phase diagram by Gibbs energy minimization, and compare the predicted eutectic temperature and composition with the measured values.",
+    "alternatives": [
+      "Direct experimental determination by diffusion couples and differential scanning calorimetry",
+      "First-principles convex hull calculations alone for ground-state stability at zero temperature",
+      "Machine-learned phase classifiers trained on composition-processing-phase data"
+    ],
+    "industryIds": [
+      "industry-materials-science",
+      "industry-industrial-manufacturing",
+      "industry-aerospace",
+      "industry-automotive",
+      "industry-mining"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-simulate-microstructure-evolution",
+    "slug": "simulate-microstructure-evolution",
+    "title": "Simulate how microstructure evolves during processing",
+    "theme": "physical-sciences-and-materials",
+    "description": "Grain size, precipitates and dendrites set the strength and lifetime of a metal or ceramic, and they form during solidification and heat treatment. Phase-field, cellular automaton and Monte Carlo Potts models simulate interface motion and coarsening, linking processing conditions to the resulting microstructure.",
+    "synonyms": [
+      "How does grain structure form during solidification?",
+      "phase field simulation microstructure",
+      "grain growth simulation Potts model",
+      "dendrite growth solidification model",
+      "precipitate coarsening simulation",
+      "recrystallization modeling"
+    ],
+    "keywords": [
+      "phase-field model",
+      "grain growth",
+      "solidification",
+      "dendrite",
+      "coarsening",
+      "microstructure"
+    ],
+    "disciplineIds": [
+      "discipline-computational-materials-science",
+      "discipline-computational-metallurgy",
+      "discipline-computational-materials-mechanics",
+      "discipline-integrated-computational-materials-engineering",
+      "discipline-computational-pattern-formation"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-numerical-methods",
+      "method-monte-carlo-simulation",
+      "method-cellular-automata",
+      "method-multiscale-modeling"
+    ],
+    "approaches": [
+      "Use phase-field models with diffuse interfaces to track solidification fronts and precipitate evolution without explicit front tracking",
+      "Couple to thermodynamic databases so that driving forces come from assessed Gibbs energies rather than invented parameters",
+      "Use Monte Carlo Potts or cellular automaton models when statistical grain-growth behavior over large volumes is the target",
+      "Validate against measured grain size distributions, dendrite arm spacings and precipitate statistics from micrographs"
+    ],
+    "algorithms": [
+      "Cahn-Hilliard and Allen-Cahn phase-field equations",
+      "thin-interface asymptotics and anti-trapping current corrections",
+      "Monte Carlo Potts grain growth with curvature-driven boundary motion",
+      "cellular automaton solidification with nucleation rules",
+      "adaptive mesh refinement around moving interfaces"
+    ],
+    "inputs": [
+      "Thermodynamic and kinetic data: Gibbs energies, diffusion coefficients, interfacial energies",
+      "processing conditions: cooling rate, temperature profile, strain history",
+      "initial grain structure or nucleation statistics",
+      "anisotropy parameters for interfacial energy and mobility",
+      "micrographs for quantitative validation"
+    ],
+    "outputs": [
+      "Simulated microstructures over time",
+      "grain size and precipitate size distributions",
+      "dendrite arm spacing and segregation profiles",
+      "predicted effects of changing cooling rate or heat treatment",
+      "statistics comparable to quantitative metallography"
+    ],
+    "dataRequirements": "Needs interfacial energies, mobilities and diffusion coefficients that are rarely all measured for the same alloy, together with quantitative micrographs for validation; interface width in phase-field models is numerical rather than physical, so convergence with respect to it must be demonstrated.",
+    "toolIds": [
+      "tool-moose",
+      "tool-fenicsx",
+      "tool-petsc",
+      "tool-paraview",
+      "tool-thermo-calc",
+      "tool-numpy",
+      "tool-pymatgen"
+    ],
+    "metrics": [
+      "Convergence with interface width and mesh resolution",
+      "agreement of simulated and measured dendrite arm spacing",
+      "match of grain size distribution shape and mean",
+      "coarsening exponent compared with theory",
+      "segregation profile agreement with microprobe measurements"
+    ],
+    "limitations": [
+      "Simulated interface widths are orders of magnitude larger than physical ones, requiring asymptotic corrections whose validity is limited",
+      "Interfacial energies and mobilities are often fitted to the target microstructure, weakening predictive claims",
+      "Representative volumes large enough for grain statistics are computationally expensive in three dimensions",
+      "Nucleation is treated phenomenologically although it controls the final grain count",
+      "Two-dimensional simulations give systematically different coarsening statistics from three-dimensional reality"
+    ],
+    "exampleProject": "Simulate isothermal grain growth with a phase-field model in two and three dimensions, extract the mean grain size as a function of time, verify the expected coarsening exponent, then compare the simulated grain size distribution with published quantitative metallography for the same material.",
+    "alternatives": [
+      "Analytical coarsening and solidification theory for scaling estimates",
+      "Cellular automaton finite element coupling for casting-scale predictions",
+      "Direct experimental characterization by in-situ synchrotron imaging"
+    ],
+    "industryIds": [
+      "industry-materials-science",
+      "industry-industrial-manufacturing",
+      "industry-automotive",
+      "industry-aerospace",
+      "industry-semiconductor-manufacturing"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-simulate-quantum-many-body-systems",
+    "slug": "simulate-quantum-many-body-systems",
+    "title": "Simulate strongly interacting quantum systems",
+    "theme": "physical-sciences-and-materials",
+    "description": "Magnetism, superconductivity and Mott insulation arise from electrons interacting too strongly for independent-particle pictures. Quantum Monte Carlo, tensor network and dynamical mean-field methods compute ground states and correlation functions of lattice models, each limited by a different computational obstacle.",
+    "synonyms": [
+      "How do I simulate a strongly correlated quantum system?",
+      "quantum Monte Carlo sign problem",
+      "DMRG tensor network simulation",
+      "Hubbard model ground state calculation",
+      "exact diagonalization spin chain",
+      "dynamical mean field theory explained"
+    ],
+    "keywords": [
+      "quantum many-body",
+      "Hubbard model",
+      "sign problem",
+      "tensor network",
+      "entanglement entropy",
+      "correlation function"
+    ],
+    "disciplineIds": [
+      "discipline-computational-many-body-physics",
+      "discipline-computational-condensed-matter-physics",
+      "discipline-computational-statistical-mechanics",
+      "discipline-computational-quantum-mechanics",
+      "discipline-computational-quantum-field-theory"
+    ],
+    "methodIds": [
+      "method-monte-carlo-simulation",
+      "method-linear-algebra",
+      "method-numerical-methods",
+      "method-model-reduction",
+      "method-statistical-inference"
+    ],
+    "approaches": [
+      "Diagonalize exactly for small clusters to get unbiased reference results and to validate approximate methods",
+      "Use matrix product state and density matrix renormalization group methods for one-dimensional and quasi-one-dimensional systems",
+      "Apply determinant or variational quantum Monte Carlo where the sign problem is absent or controllable",
+      "Use dynamical mean-field theory and its cluster extensions for higher-dimensional correlated models, checking impurity solver convergence"
+    ],
+    "algorithms": [
+      "Lanczos exact diagonalization",
+      "density matrix renormalization group with matrix product states",
+      "determinantal and variational quantum Monte Carlo",
+      "dynamical mean-field theory with continuous-time quantum Monte Carlo impurity solvers",
+      "finite-size scaling and extrapolation analysis"
+    ],
+    "inputs": [
+      "Lattice model definition: hopping, interaction and field parameters",
+      "system size, boundary conditions and filling",
+      "convergence controls such as bond dimension or imaginary-time step",
+      "symmetry sectors to exploit",
+      "reference results from exact methods for benchmarking"
+    ],
+    "outputs": [
+      "Ground-state energies and order parameters",
+      "correlation functions and structure factors",
+      "spectral functions and densities of states",
+      "phase boundaries from finite-size scaling",
+      "entanglement entropy and spectrum diagnostics"
+    ],
+    "dataRequirements": "Needs a precisely specified model Hamiltonian and systematic convergence studies in bond dimension, system size and imaginary-time discretization; results without finite-size scaling or extrapolation of the truncation parameter cannot be interpreted as thermodynamic-limit physics.",
+    "toolIds": [
+      "tool-numpy",
+      "tool-scipy",
+      "tool-julia",
+      "tool-qiskit",
+      "tool-cupy",
+      "tool-cuda"
+    ],
+    "metrics": [
+      "Truncation error and energy convergence with bond dimension",
+      "finite-size scaling collapse of order parameters",
+      "agreement with exact diagonalization on small clusters",
+      "average sign in quantum Monte Carlo",
+      "statistical error bars from autocorrelation-corrected sampling"
+    ],
+    "limitations": [
+      "The fermion sign problem makes unbiased quantum Monte Carlo exponentially costly for many interesting models",
+      "Tensor network methods scale badly with entanglement, limiting them in two and three dimensions",
+      "Dynamical mean-field theory neglects spatial correlations unless expensive cluster extensions are used",
+      "Analytic continuation from imaginary to real frequency is ill-posed and spectral features are not uniquely determined",
+      "Lattice models are idealizations: mapping a real material onto one introduces uncontrolled approximations"
+    ],
+    "exampleProject": "Study a one-dimensional Hubbard chain with exact diagonalization on small clusters and with the density matrix renormalization group on longer chains, verify agreement where both apply, then extract the charge gap as a function of interaction strength with controlled bond-dimension extrapolation.",
+    "alternatives": [
+      "Mean-field and random phase approximation treatments for qualitative phase diagrams",
+      "Quantum simulation on cold-atom platforms or quantum hardware as an experimental alternative",
+      "Machine-learned variational wavefunctions such as neural network quantum states"
+    ],
+    "industryIds": [
+      "industry-quantum-technology",
+      "industry-materials-science",
+      "industry-electronics",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-simulate-quantum-circuits",
+    "slug": "simulate-quantum-circuits",
+    "title": "Simulate quantum circuits on classical computers",
+    "theme": "physical-sciences-and-materials",
+    "description": "Developing quantum algorithms requires running them before fault-tolerant hardware exists. State-vector, tensor-network and stabilizer simulators execute circuits classically with different scaling, and noise models let researchers estimate what current devices can actually achieve.",
+    "synonyms": [
+      "How do I simulate a quantum algorithm?",
+      "quantum circuit simulator state vector",
+      "noisy quantum simulation density matrix",
+      "tensor network circuit simulation",
+      "stabilizer Clifford simulation",
+      "quantum algorithm benchmarking classical"
+    ],
+    "keywords": [
+      "quantum circuit",
+      "state vector simulation",
+      "noise model",
+      "tensor network",
+      "stabilizer formalism",
+      "quantum algorithm"
+    ],
+    "disciplineIds": [
+      "discipline-quantum-computation",
+      "discipline-computational-quantum-mechanics",
+      "discipline-algorithm-engineering",
+      "discipline-high-performance-computing",
+      "discipline-computational-complexity-theory"
+    ],
+    "methodIds": [
+      "method-linear-algebra",
+      "method-monte-carlo-simulation",
+      "method-numerical-methods",
+      "method-information-theory",
+      "method-model-reduction"
+    ],
+    "approaches": [
+      "Use dense state-vector simulation for circuits up to roughly thirty qubits, exploiting gate fusion and parallelism",
+      "Use tensor-network contraction when the circuit has limited entanglement or shallow depth, regardless of qubit count",
+      "Use stabilizer simulation for Clifford-dominated circuits, which is efficient even for thousands of qubits",
+      "Add realistic noise channels and sample trajectories to estimate performance on actual hardware"
+    ],
+    "algorithms": [
+      "state-vector evolution with gate fusion",
+      "matrix product state and tensor-network contraction with optimized contraction order",
+      "Gottesman-Knill stabilizer simulation",
+      "density matrix and Monte Carlo trajectory simulation of noise channels",
+      "variational quantum eigensolver and quantum approximate optimization loops"
+    ],
+    "inputs": [
+      "Circuit description with gate sequence and qubit connectivity",
+      "noise model parameters: gate errors, decoherence times, readout error",
+      "target observables or measurement specification",
+      "hardware topology for transpilation studies",
+      "reference results for validation"
+    ],
+    "outputs": [
+      "Output state amplitudes or sampled measurement outcomes",
+      "expectation values of observables with statistical error",
+      "fidelity estimates under the noise model",
+      "resource estimates: gate counts, depth, qubit requirements",
+      "comparison of noiseless and noisy performance"
+    ],
+    "dataRequirements": "Needs a precise circuit specification and, for hardware-relevant studies, calibrated noise parameters for the target device; memory scales exponentially with qubit count for state-vector methods, so method choice must be matched to circuit structure rather than qubit number alone.",
+    "toolIds": [
+      "tool-qiskit",
+      "tool-cirq",
+      "tool-pennylane",
+      "tool-numpy",
+      "tool-jax",
+      "tool-cuda",
+      "tool-pytorch"
+    ],
+    "metrics": [
+      "Fidelity against exact or reference results",
+      "maximum simulable qubit count and depth within memory limits",
+      "sampling error of estimated expectation values",
+      "runtime scaling with qubit number and depth",
+      "agreement with hardware results where available"
+    ],
+    "limitations": [
+      "State-vector memory doubles with each additional qubit, hard-capping exact simulation",
+      "Tensor-network efficiency depends on entanglement structure, so worst-case circuits remain intractable",
+      "Noise models are simplified: correlated and non-Markovian errors on real devices are poorly captured",
+      "Simulated algorithm performance often overstates hardware performance because compilation overheads are omitted",
+      "Variational algorithm results can depend as much on classical optimizer behavior as on the quantum circuit"
+    ],
+    "exampleProject": "Implement a variational quantum eigensolver for a small molecular Hamiltonian on a state-vector simulator, reproduce the known ground-state energy, then rerun under a depolarizing and amplitude-damping noise model calibrated to published device parameters and quantify the energy error introduced.",
+    "alternatives": [
+      "Analytical and symbolic analysis of circuit structure for small cases",
+      "Running on real quantum hardware through cloud access for genuine device behavior",
+      "Classical algorithms such as tensor networks or quantum-inspired methods when the goal is solving the underlying problem"
+    ],
+    "industryIds": [
+      "industry-quantum-technology",
+      "industry-cloud-computing",
+      "industry-artificial-intelligence",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-predict-reaction-mechanisms-and-rates",
+    "slug": "predict-reaction-mechanisms-and-rates",
+    "title": "Predict chemical reaction pathways and rates",
+    "theme": "physical-sciences-and-materials",
+    "description": "Understanding why a reaction gives one product rather than another requires locating transition states on a potential energy surface and computing rate constants. Electronic structure calculations combined with transition state theory and kinetic modeling connect molecular-level barriers to observable kinetics.",
+    "synonyms": [
+      "How do I calculate a reaction barrier and rate constant?",
+      "transition state search computational chemistry",
+      "reaction mechanism DFT study",
+      "transition state theory rate constant calculation",
+      "nudged elastic band pathway",
+      "microkinetic model reaction network"
+    ],
+    "keywords": [
+      "transition state",
+      "activation energy",
+      "reaction coordinate",
+      "transition state theory",
+      "potential energy surface",
+      "microkinetics"
+    ],
+    "disciplineIds": [
+      "discipline-computational-reaction-kinetics",
+      "discipline-computational-quantum-chemistry",
+      "discipline-computational-theoretical-chemistry",
+      "discipline-computational-organic-chemistry",
+      "discipline-computational-chemical-engineering"
+    ],
+    "methodIds": [
+      "method-molecular-simulation",
+      "method-differential-equations",
+      "method-numerical-methods",
+      "method-statistical-inference",
+      "method-mathematical-optimization"
+    ],
+    "approaches": [
+      "Optimize reactant, product and intermediate geometries, then locate transition states with saddle-point search methods",
+      "Confirm each transition state by a single imaginary frequency and by following the intrinsic reaction coordinate to both minima",
+      "Compute rate constants with transition state theory including tunneling corrections where hydrogen transfer is involved",
+      "Assemble elementary steps into a microkinetic model and compare predicted selectivity with experiment"
+    ],
+    "algorithms": [
+      "nudged elastic band and dimer methods for saddle-point search",
+      "quasi-Newton geometry optimization with Hessian updates",
+      "harmonic transition state theory with Eckart or Wigner tunneling corrections",
+      "intrinsic reaction coordinate following",
+      "microkinetic modeling by stiff ordinary differential equation integration"
+    ],
+    "inputs": [
+      "Molecular structures of reactants, products and proposed intermediates",
+      "level of theory and basis set choice",
+      "solvent model specification where relevant",
+      "temperature and pressure conditions",
+      "experimental rate or selectivity data for validation"
+    ],
+    "outputs": [
+      "Reaction energy profiles with barrier heights",
+      "optimized transition state geometries and frequencies",
+      "rate constants as a function of temperature",
+      "predicted product selectivity",
+      "sensitivity of predicted kinetics to the rate-determining step"
+    ],
+    "dataRequirements": "Needs a level of theory benchmarked for the reaction type, since barrier errors of a few kilocalories per mole change rates by orders of magnitude; solvent and conformational sampling must be handled explicitly, and experimental kinetics are needed to validate the proposed mechanism.",
+    "toolIds": [
+      "tool-gaussian",
+      "tool-orca",
+      "tool-psi4",
+      "tool-ase",
+      "tool-cantera",
+      "tool-rdkit",
+      "tool-pyscf"
+    ],
+    "metrics": [
+      "Barrier height error against benchmark or experiment",
+      "agreement of computed and measured rate constants (often compared logarithmically)",
+      "predicted versus observed product ratios",
+      "verification that each transition state connects the intended minima",
+      "sensitivity analysis of the microkinetic model"
+    ],
+    "limitations": [
+      "A few kilocalories per mole of barrier error translates into orders of magnitude in rate, so method choice dominates the result",
+      "Conformational flexibility means the located transition state may not be the lowest one accessible",
+      "Implicit solvent models poorly describe specific hydrogen bonding and ion pairing",
+      "Harmonic transition state theory fails for loose transition states, recrossing and anharmonic modes",
+      "Finding a plausible pathway does not prove it is the operative one; alternative mechanisms must be tested explicitly"
+    ],
+    "exampleProject": "Compute the energy profile for a well-studied organic rearrangement at two levels of theory, locate and verify the transition state, calculate the rate constant with tunneling correction, and compare the predicted activation energy against published experimental kinetics.",
+    "alternatives": [
+      "Empirical linear free-energy relationships for rapid estimates within a reaction family",
+      "Machine-learned reaction-outcome and barrier prediction trained on reaction databases",
+      "Experimental kinetic measurement and isotope labeling to distinguish mechanisms"
+    ],
+    "industryIds": [
+      "industry-chemicals",
+      "industry-pharmaceuticals",
+      "industry-materials-science",
+      "industry-oil-and-gas",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-model-catalysis-at-surfaces",
+    "slug": "model-catalysis-at-surfaces",
+    "title": "Model how catalysts work at surfaces",
+    "theme": "physical-sciences-and-materials",
+    "description": "Industrial catalysts work by binding intermediates neither too strongly nor too weakly on specific surface sites. First-principles surface calculations compute adsorption energies and barriers, and microkinetic and scaling-relation analysis turns them into predicted activity and selectivity trends across candidate materials.",
+    "synonyms": [
+      "How do I model a catalyst surface computationally?",
+      "adsorption energy DFT slab calculation",
+      "volcano plot catalyst screening",
+      "scaling relations heterogeneous catalysis",
+      "microkinetic model turnover frequency",
+      "surface reaction barrier computation"
+    ],
+    "keywords": [
+      "heterogeneous catalysis",
+      "adsorption energy",
+      "slab model",
+      "scaling relations",
+      "volcano plot",
+      "turnover frequency"
+    ],
+    "disciplineIds": [
+      "discipline-computational-catalysis",
+      "discipline-computational-quantum-chemistry",
+      "discipline-computational-reaction-engineering",
+      "discipline-computational-materials-science",
+      "discipline-computational-physical-chemistry"
+    ],
+    "methodIds": [
+      "method-molecular-simulation",
+      "method-numerical-methods",
+      "method-machine-learning",
+      "method-mathematical-optimization",
+      "method-multiscale-modeling"
+    ],
+    "approaches": [
+      "Build periodic slab models with enough layers and vacuum, and verify surface energy convergence before adsorbing anything",
+      "Compute adsorption energies and reaction barriers for the elementary steps on relevant facets and sites",
+      "Exploit scaling relations between adsorbate binding energies to screen many materials from a few descriptors",
+      "Feed computed energetics into a microkinetic model under realistic coverage, pressure and temperature to predict turnover frequency"
+    ],
+    "algorithms": [
+      "periodic slab calculations with dipole correction",
+      "nudged elastic band barrier calculation on surfaces",
+      "Bronsted-Evans-Polanyi and adsorbate scaling relations",
+      "mean-field and kinetic Monte Carlo microkinetic modeling",
+      "computational hydrogen electrode analysis for electrocatalysis"
+    ],
+    "inputs": [
+      "Surface structures and facet orientations",
+      "adsorbate species and candidate reaction network",
+      "first-principles settings including functional and dispersion treatment",
+      "operating conditions: temperature, partial pressures or potential",
+      "experimental activity and selectivity data for comparison"
+    ],
+    "outputs": [
+      "Adsorption energies and reaction barriers per site",
+      "predicted turnover frequencies and selectivities",
+      "activity volcano plots across candidate materials",
+      "rate-controlling steps and surface coverage under operating conditions",
+      "ranked catalyst candidates for experimental testing"
+    ],
+    "dataRequirements": "Needs converged slab models, a functional that handles the relevant bonding and dispersion, and experimental activity data for calibration; real catalysts are nanoparticles with defects, steps and support interactions, so single-facet calculations must be interpreted as one contribution rather than the whole picture.",
+    "toolIds": [
+      "tool-quantum-espresso",
+      "tool-vasp",
+      "tool-ase",
+      "tool-pymatgen",
+      "tool-cantera",
+      "tool-scikit-learn"
+    ],
+    "metrics": [
+      "Convergence of adsorption energy with slab thickness and vacuum",
+      "agreement of predicted and measured activity trends across materials",
+      "accuracy of predicted rate-controlling step compared with kinetic experiments",
+      "degree of coverage dependence captured",
+      "correlation between descriptor-based and explicit microkinetic rankings"
+    ],
+    "limitations": [
+      "Computed adsorption energies carry functional-dependent errors that shift volcano peaks",
+      "Idealized single-crystal facets differ fundamentally from working nanoparticle catalysts with defects and supports",
+      "Coverage effects, lateral interactions and surface reconstruction under reaction conditions are often neglected",
+      "Scaling relations constrain achievable performance and also limit how much screening can discover",
+      "Deactivation by poisoning, sintering and coking dominates industrial performance and is usually outside the model"
+    ],
+    "exampleProject": "Compute carbon monoxide and oxygen adsorption energies on several transition metal surfaces, verify slab convergence, construct a simple activity descriptor plot, then build a mean-field microkinetic model and compare the predicted activity ordering with published experimental rates.",
+    "alternatives": [
+      "Experimental surface science on single crystals under ultra-high vacuum",
+      "Machine-learned interatomic potentials for large-scale nanoparticle simulation",
+      "Empirical screening of catalyst libraries with high-throughput reactors"
+    ],
+    "industryIds": [
+      "industry-chemicals",
+      "industry-oil-and-gas",
+      "industry-renewable-energy",
+      "industry-industrial-manufacturing",
+      "industry-materials-science"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-identify-molecules-from-spectra",
+    "slug": "identify-molecules-from-spectra",
+    "title": "Identify molecules from their spectra",
+    "theme": "physical-sciences-and-materials",
+    "description": "Spectrometers produce peaks, not structures. Assigning a mass spectrum, infrared band or nuclear magnetic resonance pattern to a molecular structure combines library matching, computed reference spectra and combinatorial structure generation with scoring against the observed data.",
+    "synonyms": [
+      "How do I identify an unknown compound from a mass spectrum?",
+      "spectral library matching identification",
+      "computational NMR chemical shift prediction",
+      "structure elucidation from spectra",
+      "fragmentation prediction mass spectrometry",
+      "infrared spectrum simulation assignment"
+    ],
+    "keywords": [
+      "spectral identification",
+      "mass spectrometry",
+      "NMR prediction",
+      "fragmentation",
+      "library matching",
+      "structure elucidation"
+    ],
+    "disciplineIds": [
+      "discipline-computational-spectroscopy",
+      "discipline-computational-analytical-chemistry",
+      "discipline-cheminformatics",
+      "discipline-computational-quantum-chemistry",
+      "discipline-computational-metabolomics"
+    ],
+    "methodIds": [
+      "method-signal-processing",
+      "method-machine-learning",
+      "method-molecular-simulation",
+      "method-statistical-inference",
+      "method-information-theory"
+    ],
+    "approaches": [
+      "Match against curated spectral libraries first, with explicit scoring and false-discovery control",
+      "Predict spectra for candidate structures: fragmentation trees for mass spectrometry, or computed shieldings and frequencies from electronic structure",
+      "Generate candidate structures combinatorially from the molecular formula when no library match exists, then rank by predicted-spectrum agreement",
+      "Combine orthogonal evidence such as retention time, isotope pattern and multiple spectroscopies before asserting an identification"
+    ],
+    "algorithms": [
+      "cosine and modified-cosine spectral similarity scoring",
+      "in-silico fragmentation and fragmentation tree computation",
+      "gauge-including atomic orbital nuclear magnetic resonance shielding calculation",
+      "harmonic frequency calculation with empirical scaling factors",
+      "machine-learned spectrum-to-structure and structure-to-spectrum models"
+    ],
+    "inputs": [
+      "Measured spectra with instrument and acquisition parameters",
+      "molecular formula or accurate mass with isotope pattern",
+      "reference spectral libraries",
+      "candidate structure databases",
+      "orthogonal measurements such as retention index"
+    ],
+    "outputs": [
+      "Ranked candidate structures with confidence scores",
+      "assigned peaks and fragments",
+      "predicted reference spectra for comparison",
+      "confidence level of the identification on a standard scale",
+      "flagged unknowns requiring further experiment"
+    ],
+    "dataRequirements": "Needs spectra with documented acquisition parameters and calibration, since library matching is instrument- and energy-dependent; reference libraries cover only a small fraction of chemical space, so most unknowns in environmental and metabolomic samples remain unidentified however good the algorithm.",
+    "toolIds": [
+      "tool-rdkit",
+      "tool-open-babel",
+      "tool-orca",
+      "tool-gaussian",
+      "tool-scikit-learn",
+      "tool-psi4",
+      "tool-pandas"
+    ],
+    "metrics": [
+      "Top-1 and top-5 identification accuracy on benchmark spectra",
+      "false discovery rate controlled by decoy searching",
+      "mean absolute error of predicted chemical shifts in parts per million",
+      "spectral similarity score distributions for true and false matches",
+      "fraction of spectra confidently annotated"
+    ],
+    "limitations": [
+      "Reference libraries cover a small fraction of known chemistry and almost none of the unknown space",
+      "Isomers often give nearly indistinguishable spectra, so formula-level identification is frequently the honest limit",
+      "Fragmentation depends on instrument type and collision energy, breaking cross-instrument matching",
+      "Computed nuclear magnetic resonance shifts require conformational averaging and solvent treatment to be useful",
+      "High similarity scores to a library entry are not proof of identity without orthogonal confirmation against an authentic standard"
+    ],
+    "exampleProject": "Take a public tandem mass spectrometry dataset with known compounds, run library matching with decoy-based false discovery control, then for the unmatched spectra generate candidate structures from the formula and rank them with an in-silico fragmentation model, reporting top-5 accuracy.",
+    "alternatives": [
+      "Authentic standard comparison, which remains the definitive identification method",
+      "Orthogonal separation and detection such as ion mobility for isomer discrimination",
+      "Targeted assays when the compounds of interest are known in advance"
+    ],
+    "industryIds": [
+      "industry-chemicals",
+      "industry-pharmaceuticals",
+      "industry-environmental-services",
+      "industry-food-and-beverage",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-determine-structure-from-diffraction-data",
+    "slug": "determine-structure-from-diffraction-data",
+    "title": "Determine atomic structure from diffraction data",
+    "theme": "physical-sciences-and-materials",
+    "description": "Diffraction measures intensities but loses the phases needed to reconstruct a structure directly. Phase retrieval, structure solution and refinement algorithms recover atomic positions from X-ray, neutron or electron diffraction, with refinement statistics and difference maps deciding whether a model is correct.",
+    "synonyms": [
+      "How do I solve a crystal structure from diffraction data?",
+      "phase problem crystallography solution",
+      "Rietveld refinement powder diffraction",
+      "direct methods structure solution",
+      "pair distribution function analysis",
+      "electron diffraction structure determination"
+    ],
+    "keywords": [
+      "phase problem",
+      "structure refinement",
+      "Rietveld method",
+      "direct methods",
+      "pair distribution function",
+      "diffraction"
+    ],
+    "disciplineIds": [
+      "discipline-computational-crystallography",
+      "discipline-computational-condensed-matter-physics",
+      "discipline-computational-mineralogy",
+      "discipline-computational-structural-biology",
+      "discipline-computational-materials-science"
+    ],
+    "methodIds": [
+      "method-inverse-problems",
+      "method-numerical-methods",
+      "method-statistical-inference",
+      "method-signal-processing",
+      "method-mathematical-optimization"
+    ],
+    "approaches": [
+      "Index the pattern and determine the unit cell and space group before attempting any structure solution",
+      "Solve the phase problem with direct methods, charge flipping or molecular replacement depending on data type and prior knowledge",
+      "Refine the structure by least squares or Rietveld refinement against the full pattern, monitoring residuals and difference maps",
+      "For disordered or nanoscale materials, analyze total scattering and the pair distribution function rather than Bragg peaks alone"
+    ],
+    "algorithms": [
+      "direct methods and charge flipping for phase retrieval",
+      "Rietveld whole-pattern refinement with profile functions",
+      "Le Bail and Pawley fitting for cell and profile parameters",
+      "maximum entropy and difference Fourier map analysis",
+      "pair distribution function computation by Fourier transform of total scattering"
+    ],
+    "inputs": [
+      "Measured diffraction intensities with uncertainties",
+      "instrument parameters: wavelength, geometry, resolution function",
+      "chemical composition and expected coordination",
+      "background and absorption corrections",
+      "reference structures for comparison or starting models"
+    ],
+    "outputs": [
+      "Refined atomic coordinates, occupancies and displacement parameters",
+      "space group and unit cell determination",
+      "refinement statistics and difference maps",
+      "phase quantification for mixtures",
+      "local structure information from pair distribution function analysis"
+    ],
+    "dataRequirements": "Needs well-calibrated data with accurate instrument resolution functions and correct absorption and background treatment; preferred orientation, peak overlap in powder data and radiation damage in biological crystals are the main obstacles, and composition constraints are essential to avoid chemically absurd refinements.",
+    "toolIds": [
+      "tool-pymatgen",
+      "tool-ase",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-matplotlib",
+      "tool-obspy"
+    ],
+    "metrics": [
+      "Weighted profile and expected residual factors in refinement",
+      "goodness of fit and residual electron density in difference maps",
+      "bond length and angle deviation from chemically expected values",
+      "agreement factor for independent reflections",
+      "reproducibility across datasets from different samples"
+    ],
+    "limitations": [
+      "Low residual factors can be achieved by overparameterized models that are chemically wrong",
+      "Powder data suffer severe peak overlap, so solutions are often not unique without chemical constraints",
+      "Light atoms, particularly hydrogen, are poorly located by X-ray diffraction",
+      "Preferred orientation and microabsorption systematically bias refined occupancies",
+      "Bragg analysis describes average long-range structure and can completely miss local disorder"
+    ],
+    "exampleProject": "Take a public powder diffraction pattern for a known oxide, index the cell, solve the structure by charge flipping, refine it by the Rietveld method, then examine the difference curve and compare refined bond lengths against the published single-crystal structure.",
+    "alternatives": [
+      "Pair distribution function and total-scattering analysis for disordered and nanostructured materials",
+      "Cryo-electron microscopy or electron diffraction for crystals too small for X-rays",
+      "First-principles structure prediction to generate candidate models when data are ambiguous"
+    ],
+    "industryIds": [
+      "industry-materials-science",
+      "industry-pharmaceuticals",
+      "industry-mining",
+      "industry-semiconductor-manufacturing",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-simulate-polymers-and-soft-matter",
+    "slug": "simulate-polymers-and-soft-matter",
+    "title": "Simulate polymers and soft matter behavior",
+    "theme": "physical-sciences-and-materials",
+    "description": "Polymers, gels, colloids and membranes derive their properties from entropy and weak interactions across scales from monomers to microns. Coarse-grained molecular dynamics, Monte Carlo and field-theoretic methods reach these scales where all-atom simulation cannot, predicting viscosity, self-assembly and mechanical response.",
+    "synonyms": [
+      "How do I simulate a polymer melt?",
+      "coarse grained polymer simulation",
+      "self consistent field theory block copolymer",
+      "dissipative particle dynamics soft matter",
+      "entanglement reptation polymer dynamics",
+      "colloidal self assembly simulation"
+    ],
+    "keywords": [
+      "polymer physics",
+      "coarse graining",
+      "self-assembly",
+      "reptation",
+      "self-consistent field theory",
+      "viscoelasticity"
+    ],
+    "disciplineIds": [
+      "discipline-computational-soft-matter-physics",
+      "discipline-computational-polymer-science",
+      "discipline-computational-soft-materials",
+      "discipline-computational-rheology",
+      "discipline-computational-statistical-mechanics"
+    ],
+    "methodIds": [
+      "method-molecular-simulation",
+      "method-monte-carlo-simulation",
+      "method-multiscale-modeling",
+      "method-differential-equations",
+      "method-statistical-inference"
+    ],
+    "approaches": [
+      "Coarse-grain the chemistry into beads whose interactions are parameterized to reproduce chosen structural or thermodynamic targets",
+      "Simulate dynamics with Langevin or dissipative particle dynamics thermostats that preserve hydrodynamics where needed",
+      "Use self-consistent field theory for equilibrium morphologies of block copolymers and blends at large scales",
+      "Extract mechanical and rheological properties through Green-Kubo relations or non-equilibrium deformation protocols"
+    ],
+    "algorithms": [
+      "bead-spring models with finitely extensible springs",
+      "iterative Boltzmann inversion and force matching for coarse-grained potentials",
+      "dissipative particle dynamics and Langevin thermostats",
+      "self-consistent field theory solved by pseudo-spectral methods",
+      "Green-Kubo evaluation of viscosity and stress autocorrelation"
+    ],
+    "inputs": [
+      "Chemical structure and molecular weight distribution",
+      "target thermodynamic or structural data for coarse-grained parameterization",
+      "temperature, concentration and solvent quality",
+      "box size and chain number sufficient for the correlation lengths involved",
+      "experimental scattering or rheology data for validation"
+    ],
+    "outputs": [
+      "Chain conformation statistics and radius of gyration scaling",
+      "self-assembled morphologies and phase diagrams",
+      "viscoelastic moduli and relaxation spectra",
+      "diffusion coefficients and relaxation times",
+      "structure factors comparable with scattering experiments"
+    ],
+    "dataRequirements": "Needs experimental scattering or rheological data to parameterize and validate coarse-grained models, plus simulation boxes larger than the longest correlation length; entangled polymer relaxation times grow steeply with chain length, so direct simulation of long chains is often infeasible.",
+    "toolIds": [
+      "tool-lammps",
+      "tool-gromacs",
+      "tool-openmm",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-paraview",
+      "tool-matplotlib"
+    ],
+    "metrics": [
+      "Agreement of simulated and measured structure factors",
+      "radius of gyration scaling exponent versus theory",
+      "viscosity and modulus comparison with rheometry",
+      "finite-size and chain-length convergence",
+      "equilibration verification from autocorrelation times"
+    ],
+    "limitations": [
+      "Coarse-grained potentials are state-point dependent and transfer poorly to other temperatures or concentrations",
+      "Coarse graining speeds dynamics by an unknown factor, so simulated times are not physical times without calibration",
+      "Entanglement effects require very long chains and times, which remain computationally out of reach",
+      "Equilibration of dense polymer melts is slow and under-equilibrated configurations are easy to mistake for results",
+      "Chemical specificity is lost, so comparisons between similar polymers may not be meaningful"
+    ],
+    "exampleProject": "Simulate bead-spring polymer melts of increasing chain length, verify that the radius of gyration scales as expected and that the chains are equilibrated, then compute the zero-shear viscosity by Green-Kubo integration and test how it scales with chain length against the Rouse and reptation predictions.",
+    "alternatives": [
+      "Analytical polymer theories such as Rouse and tube models for scaling behavior",
+      "All-atom simulation for short chains where chemical detail matters",
+      "Experimental rheology and small-angle scattering for direct measurement"
+    ],
+    "industryIds": [
+      "industry-chemicals",
+      "industry-consumer-goods",
+      "industry-materials-science",
+      "industry-pharmaceuticals",
+      "industry-industrial-manufacturing"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-simulate-plasma-dynamics",
+    "slug": "simulate-plasma-dynamics",
+    "title": "Simulate plasma behavior",
+    "theme": "physical-sciences-and-materials",
+    "description": "Plasmas in fusion devices, propulsion thrusters and space are governed by charged particles coupled to self-generated electromagnetic fields. Particle-in-cell, gyrokinetic and magnetohydrodynamic models describe different regimes, and the choice determines which instabilities and transport processes can be captured.",
+    "synonyms": [
+      "How do I simulate a plasma?",
+      "particle in cell plasma simulation",
+      "magnetohydrodynamics plasma model",
+      "gyrokinetic turbulence simulation",
+      "plasma instability growth rate calculation",
+      "sheath simulation plasma boundary"
+    ],
+    "keywords": [
+      "plasma simulation",
+      "particle-in-cell",
+      "magnetohydrodynamics",
+      "gyrokinetics",
+      "instability",
+      "turbulent transport"
+    ],
+    "disciplineIds": [
+      "discipline-computational-plasma-physics",
+      "discipline-computational-electrodynamics",
+      "discipline-computational-fluid-physics",
+      "discipline-computational-fusion-energy-science",
+      "discipline-computational-space-physics"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-numerical-methods",
+      "method-monte-carlo-simulation",
+      "method-multiscale-modeling",
+      "method-multiphysics-modeling"
+    ],
+    "approaches": [
+      "Choose the model by the physics regime: magnetohydrodynamics for large-scale equilibrium and stability, kinetic models for wave-particle interaction",
+      "Use particle-in-cell methods with careful attention to grid resolution relative to the Debye length and time step relative to the plasma frequency",
+      "Use gyrokinetic formulations to study microturbulence by averaging over fast gyromotion",
+      "Verify against analytical dispersion relations and benchmark problems before applying to a device configuration"
+    ],
+    "algorithms": [
+      "explicit and implicit particle-in-cell with charge-conserving current deposition",
+      "finite-volume resistive and ideal magnetohydrodynamics solvers",
+      "gyrokinetic Vlasov solvers in field-aligned coordinates",
+      "Monte Carlo collision operators for partially ionized plasmas",
+      "linear eigenvalue solvers for instability growth rates"
+    ],
+    "inputs": [
+      "Plasma parameters: density, temperature, composition, magnetization",
+      "device or domain geometry and boundary conditions",
+      "external field configuration and drive",
+      "collision cross sections for partially ionized cases",
+      "experimental diagnostics for validation"
+    ],
+    "outputs": [
+      "Particle distributions and electromagnetic field evolution",
+      "instability growth rates and saturated amplitudes",
+      "turbulent transport coefficients",
+      "equilibrium profiles and stability boundaries",
+      "synthetic diagnostic output comparable with experiment"
+    ],
+    "dataRequirements": "Needs plasma parameters spanning the regime of interest, device geometry, and resolution satisfying stability constraints: particle-in-cell requires resolving the Debye length and plasma period, which forces either small domains or very large computations.",
+    "toolIds": [
+      "tool-petsc",
+      "tool-openfoam",
+      "tool-numpy",
+      "tool-cuda",
+      "tool-paraview",
+      "tool-mpi",
+      "tool-scipy"
+    ],
+    "metrics": [
+      "Energy and charge conservation error over the run",
+      "growth rate agreement with analytical dispersion relations",
+      "convergence with grid spacing, time step and particles per cell",
+      "numerical heating diagnostics in particle-in-cell runs",
+      "comparison with experimental diagnostics through synthetic measurements"
+    ],
+    "limitations": [
+      "Explicit particle-in-cell requires resolving the Debye length and plasma frequency, restricting achievable system sizes",
+      "Finite particle numbers create numerical heating and artificial collisionality",
+      "Magnetohydrodynamics cannot capture kinetic effects such as Landau damping and energetic particle physics",
+      "Gyrokinetics assumes scale separation that breaks down in edge and pedestal regions",
+      "Validation against experiment requires synthetic diagnostics whose own assumptions complicate interpretation"
+    ],
+    "exampleProject": "Simulate a two-stream instability with an explicit particle-in-cell code, measure the linear growth rate and compare it with the analytical dispersion relation, then vary particles per cell and grid spacing to document numerical heating and the resolution needed for an accurate growth rate.",
+    "alternatives": [
+      "Reduced transport and equilibrium codes for device design iterations",
+      "Hybrid kinetic-ion fluid-electron models when electron kinetics are not essential",
+      "Experimental measurement with Langmuir probes, interferometry and spectroscopy"
+    ],
+    "industryIds": [
+      "industry-energy",
+      "industry-aerospace",
+      "industry-space-exploration",
+      "industry-semiconductor-manufacturing",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-model-radiation-transport-through-matter",
+    "slug": "model-radiation-transport-through-matter",
+    "title": "Model how radiation travels through matter",
+    "theme": "physical-sciences-and-materials",
+    "description": "Designing shielding, detectors and dosimetry requires knowing how photons, neutrons and charged particles scatter, slow and deposit energy. Monte Carlo transport simulates individual particle histories through geometry and materials, while deterministic transport solves the Boltzmann equation on a discretized phase space.",
+    "synonyms": [
+      "How do I simulate radiation shielding?",
+      "Monte Carlo radiation transport simulation",
+      "neutron transport criticality calculation",
+      "photon dose deposition simulation",
+      "variance reduction techniques transport",
+      "detector response simulation particles"
+    ],
+    "keywords": [
+      "radiation transport",
+      "Monte Carlo",
+      "cross sections",
+      "variance reduction",
+      "dose deposition",
+      "criticality"
+    ],
+    "disciplineIds": [
+      "discipline-computational-nuclear-physics",
+      "discipline-computational-nuclear-energy-engineering",
+      "discipline-computational-particle-physics",
+      "discipline-computational-medical-device-modeling",
+      "discipline-computational-electrodynamics"
+    ],
+    "methodIds": [
+      "method-monte-carlo-simulation",
+      "method-differential-equations",
+      "method-numerical-methods",
+      "method-uncertainty-quantification",
+      "method-statistical-inference"
+    ],
+    "approaches": [
+      "Build an explicit geometry and material composition model, including densities and isotopic abundances",
+      "Simulate particle histories with Monte Carlo transport using evaluated nuclear and atomic cross-section libraries",
+      "Apply variance reduction such as importance weighting and weight windows for deep-penetration shielding problems",
+      "Use deterministic discrete-ordinates transport where full-domain flux distributions rather than local tallies are needed"
+    ],
+    "algorithms": [
+      "Monte Carlo particle history simulation with analog and non-analog sampling",
+      "weight windows, splitting and Russian roulette variance reduction",
+      "discrete ordinates and method of characteristics deterministic transport",
+      "condensed-history electron transport",
+      "k-eigenvalue criticality calculation"
+    ],
+    "inputs": [
+      "Geometry and material definitions with densities and compositions",
+      "source definition: particle type, energy spectrum, angular distribution",
+      "evaluated cross-section libraries",
+      "tally specifications: what quantity, where",
+      "measured benchmark data for validation"
+    ],
+    "outputs": [
+      "Flux, dose and energy deposition tallies with statistical uncertainties",
+      "shielding attenuation factors",
+      "detector response functions and efficiencies",
+      "criticality eigenvalues for fissile systems",
+      "spectra at points of interest"
+    ],
+    "dataRequirements": "Needs accurate geometry and material composition, evaluated cross-section data for all relevant isotopes and energies, and benchmark measurements for validation; deep-penetration problems need variance reduction or they simply will not converge within any practical runtime.",
+    "toolIds": [
+      "tool-geant4",
+      "tool-openmc",
+      "tool-root",
+      "tool-numpy",
+      "tool-paraview",
+      "tool-mpi"
+    ],
+    "metrics": [
+      "Relative statistical error and the standard tally convergence checks",
+      "figure of merit for variance reduction efficiency",
+      "agreement with benchmark experiment measurements",
+      "eigenvalue agreement with critical experiments",
+      "sensitivity to cross-section library choice"
+    ],
+    "limitations": [
+      "Monte Carlo statistical error falls only as the square root of history count, making rare-event tallies very expensive",
+      "Variance reduction can introduce bias if importance parameters are poorly chosen, and the error is not always visible",
+      "Cross-section evaluations carry uncertainties that propagate into results, particularly for less-studied isotopes",
+      "Geometry simplifications such as homogenized materials can shift results significantly in streaming paths",
+      "Agreement with one benchmark does not establish accuracy for a different spectrum or geometry"
+    ],
+    "exampleProject": "Model a simple shielding benchmark with a well-documented source and slab geometry, compute transmitted dose with analog Monte Carlo, then repeat with weight windows and report the figure of merit improvement and agreement with the benchmark measurement.",
+    "alternatives": [
+      "Point-kernel and buildup-factor methods for fast shielding estimates",
+      "Deterministic discrete-ordinates transport for full-field flux solutions",
+      "Direct measurement with calibrated dosimeters and spectrometers"
+    ],
+    "industryIds": [
+      "industry-energy",
+      "industry-medical-devices",
+      "industry-aerospace",
+      "industry-space-exploration",
+      "industry-government"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-analyze-particle-collision-data",
+    "slug": "analyze-particle-collision-data",
+    "title": "Analyze particle collision data for rare signals",
+    "theme": "physical-sciences-and-materials",
+    "description": "Collider experiments record enormous numbers of events in which the interesting processes are extremely rare. Reconstruction, event selection, background modeling and statistical inference extract signals and limits, with blinding and look-elsewhere corrections protecting against finding structure in noise.",
+    "synonyms": [
+      "How do physicists find new particles in collider data?",
+      "collider event selection analysis",
+      "background estimation particle physics",
+      "profile likelihood limit setting",
+      "look elsewhere effect significance",
+      "jet reconstruction algorithm"
+    ],
+    "keywords": [
+      "event reconstruction",
+      "background modeling",
+      "profile likelihood",
+      "look-elsewhere effect",
+      "blind analysis",
+      "signal extraction"
+    ],
+    "disciplineIds": [
+      "discipline-computational-particle-physics",
+      "discipline-computational-nuclear-physics",
+      "discipline-computational-inference",
+      "discipline-statistical-learning",
+      "discipline-high-performance-computing"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-monte-carlo-simulation",
+      "method-machine-learning",
+      "method-signal-processing",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Reconstruct physics objects from detector signals: tracks, calorimeter clusters, jets and missing transverse momentum",
+      "Simulate signal and background processes with event generators plus detector simulation, and validate against control regions",
+      "Train classifiers to separate signal from background, keeping the selection blind to the signal region until frozen",
+      "Extract results with profile likelihood fits that treat systematic uncertainties as nuisance parameters"
+    ],
+    "algorithms": [
+      "sequential recombination jet clustering algorithms",
+      "Kalman filter track fitting",
+      "boosted decision trees and deep networks for event classification",
+      "profile likelihood ratio test statistics with asymptotic formulae",
+      "CLs method for exclusion limits and trial-factor corrections"
+    ],
+    "inputs": [
+      "Reconstructed event data with object kinematics",
+      "simulated signal and background samples",
+      "detector calibration and efficiency measurements",
+      "control region data for background validation",
+      "systematic uncertainty definitions and variations"
+    ],
+    "outputs": [
+      "Measured cross sections or exclusion limits",
+      "signal significance with look-elsewhere correction",
+      "background estimates with uncertainties",
+      "selection efficiency and acceptance tables",
+      "distributions in validation and control regions"
+    ],
+    "dataRequirements": "Needs simulated samples large enough that statistical uncertainty on backgrounds is smaller than the signal being sought, calibrated detector performance, and control regions enriched in each background; data volumes require distributed storage and batch processing rather than single-machine analysis.",
+    "toolIds": [
+      "tool-root",
+      "tool-geant4",
+      "tool-pytorch",
+      "tool-scikit-learn",
+      "tool-numpy",
+      "tool-apache-spark",
+      "tool-dask"
+    ],
+    "metrics": [
+      "Expected and observed significance",
+      "coverage of confidence intervals from toy studies",
+      "background prediction agreement in validation regions",
+      "classifier performance (area under curve) and its stability under systematic variations",
+      "fit goodness of fit and pull distributions of nuisance parameters"
+    ],
+    "limitations": [
+      "Background simulation relies on theoretical calculations with their own uncertainties, which can dominate the result",
+      "Classifiers can learn features that simulation models incorrectly, so simulation-trained selections need data validation",
+      "Searching many channels and mass points inflates the chance of a fluctuation, requiring trial-factor correction",
+      "Systematic uncertainties are often estimated from limited variations and may be underestimated",
+      "Unblinding discipline is essential: selections tuned after seeing the signal region invalidate the stated significance"
+    ],
+    "exampleProject": "Using a public collider dataset, reconstruct a known resonance in a dilepton channel, estimate the background from a sideband fit, extract the signal yield with a profile likelihood fit, and compute the significance including a trial factor for scanning a mass range.",
+    "alternatives": [
+      "Cut-based selections, which are less powerful but easier to validate and interpret",
+      "Model-independent anomaly searches using unsupervised methods",
+      "Precision measurement of known processes when discovery reach is limited"
+    ],
+    "industryIds": [
+      "industry-scientific-research",
+      "industry-education",
+      "industry-quantum-technology",
+      "industry-cloud-computing"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-detect-gravitational-wave-signals",
+    "slug": "detect-gravitational-wave-signals",
+    "title": "Detect gravitational wave signals in detector noise",
+    "theme": "physical-sciences-and-materials",
+    "description": "Merging black holes and neutron stars produce strain signals far below the noise floor of kilometer-scale interferometers. Matched filtering against template banks, coherent multi-detector analysis and Bayesian parameter estimation extract these signals and infer the masses, spins and distance of the source.",
+    "synonyms": [
+      "How are gravitational waves detected in noisy data?",
+      "matched filter template bank gravitational wave",
+      "Bayesian parameter estimation compact binary",
+      "detector noise characterization glitch",
+      "coherent multi detector search",
+      "waveform model inspiral merger ringdown"
+    ],
+    "keywords": [
+      "gravitational waves",
+      "matched filtering",
+      "template bank",
+      "Bayesian inference",
+      "detector noise",
+      "waveform models"
+    ],
+    "disciplineIds": [
+      "discipline-computational-gravitational-physics",
+      "discipline-computational-relativity",
+      "discipline-computational-astrophysics",
+      "discipline-computational-signal-processing",
+      "discipline-computational-inference"
+    ],
+    "methodIds": [
+      "method-signal-processing",
+      "method-statistical-inference",
+      "method-monte-carlo-simulation",
+      "method-numerical-methods",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Characterize and whiten the detector noise, identifying and vetoing instrumental glitches with auxiliary channels",
+      "Search with matched filtering against template banks covering the mass and spin parameter space, requiring coincidence between detectors",
+      "Estimate significance empirically from time-shifted background rather than assuming Gaussian noise",
+      "Infer source parameters with Bayesian posterior sampling using calibrated waveform models"
+    ],
+    "algorithms": [
+      "matched filtering with frequency-domain templates",
+      "stochastic placement and geometric template bank construction",
+      "time-slide background estimation for false alarm rates",
+      "Markov chain Monte Carlo and nested sampling for posterior estimation",
+      "numerical relativity surrogate and effective-one-body waveform models"
+    ],
+    "inputs": [
+      "Calibrated detector strain time series",
+      "power spectral density estimates and noise characterization",
+      "auxiliary channel data for veto construction",
+      "waveform model libraries covering the target parameter space",
+      "detector network configuration and duty cycle"
+    ],
+    "outputs": [
+      "Candidate event list with false alarm rates",
+      "signal-to-noise ratio and chi-squared consistency statistics",
+      "posterior distributions over masses, spins, distance and sky location",
+      "sky localization maps for follow-up",
+      "upper limits on event rates when no detection is made"
+    ],
+    "dataRequirements": "Needs calibrated strain data with characterized noise, auxiliary channels for glitch vetoing, and waveform models accurate across the searched parameter space; non-Gaussian, non-stationary noise means background must be estimated empirically rather than analytically.",
+    "toolIds": [
+      "tool-numpy",
+      "tool-scipy",
+      "tool-astropy",
+      "tool-pytorch",
+      "tool-matplotlib",
+      "tool-dask"
+    ],
+    "metrics": [
+      "False alarm rate and inverse false alarm period for candidates",
+      "recovered signal-to-noise ratio for injected signals",
+      "parameter estimation accuracy on injection campaigns",
+      "posterior credible interval coverage",
+      "search sensitivity in terms of detectable volume-time"
+    ],
+    "limitations": [
+      "Detector noise is non-Gaussian and non-stationary, so analytic significance estimates fail and empirical background is required",
+      "Template banks cover a limited parameter space; sources outside it, including eccentric or highly precessing binaries, may be missed or mismeasured",
+      "Waveform model systematic errors become comparable to statistical errors for loud signals",
+      "Mass and distance estimates are degenerate with inclination and calibration uncertainty",
+      "Sky localization with few detectors is poor, limiting electromagnetic follow-up"
+    ],
+    "exampleProject": "Using public gravitational wave strain data around a known event, estimate the noise power spectral density, implement matched filtering with a small template bank, recover the event's signal-to-noise ratio, then run a simplified Bayesian parameter estimation for chirp mass and compare with the published value.",
+    "alternatives": [
+      "Unmodeled burst searches using wavelet and coherent excess-power methods when waveforms are unknown",
+      "Machine-learning classifiers for rapid candidate triage and glitch identification",
+      "Electromagnetic and neutrino observations for multi-messenger confirmation"
+    ],
+    "industryIds": [
+      "industry-scientific-research",
+      "industry-space-exploration",
+      "industry-education",
+      "industry-quantum-technology"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-simulate-galaxy-and-structure-formation",
+    "slug": "simulate-galaxy-and-structure-formation",
+    "title": "Simulate how cosmic structure forms",
+    "theme": "physical-sciences-and-materials",
+    "description": "The distribution of galaxies grew from tiny density fluctuations through gravitational collapse, gas cooling and feedback. Cosmological N-body and hydrodynamic simulations evolve dark matter and gas from early conditions to the present, testing cosmological parameters and galaxy formation physics against surveys.",
+    "synonyms": [
+      "How do galaxies form in simulations?",
+      "cosmological N-body simulation dark matter",
+      "hydrodynamic galaxy formation simulation",
+      "subgrid feedback model galaxies",
+      "halo mass function simulation",
+      "initial conditions cosmological simulation"
+    ],
+    "keywords": [
+      "N-body simulation",
+      "dark matter halo",
+      "subgrid physics",
+      "feedback",
+      "power spectrum",
+      "cosmological hydrodynamics"
+    ],
+    "disciplineIds": [
+      "discipline-computational-cosmology",
+      "discipline-computational-astrophysics",
+      "discipline-computational-galactic-dynamics",
+      "discipline-computational-fluid-physics",
+      "discipline-astroinformatics"
+    ],
+    "methodIds": [
+      "method-numerical-methods",
+      "method-monte-carlo-simulation",
+      "method-multiscale-modeling",
+      "method-statistical-inference",
+      "method-multiphysics-modeling"
+    ],
+    "approaches": [
+      "Generate initial conditions from a cosmological power spectrum with a chosen set of cosmological parameters",
+      "Evolve gravity with tree, particle-mesh or hybrid solvers, and gas with smoothed particle hydrodynamics or moving-mesh methods",
+      "Include subgrid models for star formation, stellar feedback and black hole growth, calibrated against chosen observables",
+      "Compare with surveys using mock catalogs that apply the same selection effects as the observations"
+    ],
+    "algorithms": [
+      "tree and particle-mesh gravity solvers with adaptive time stepping",
+      "smoothed particle hydrodynamics and moving-mesh finite-volume schemes",
+      "friends-of-friends and spherical overdensity halo finders",
+      "subgrid star formation and feedback prescriptions",
+      "halo occupation and semi-analytic galaxy modeling"
+    ],
+    "inputs": [
+      "Cosmological parameters and initial power spectrum",
+      "simulation volume, resolution and particle counts",
+      "subgrid physics parameters and calibration targets",
+      "observational survey data for comparison",
+      "cooling and chemistry tables"
+    ],
+    "outputs": [
+      "Dark matter and gas density fields over cosmic time",
+      "halo and galaxy catalogs with masses and star formation rates",
+      "clustering statistics such as correlation functions and power spectra",
+      "mock observational catalogs",
+      "predicted scaling relations for comparison with surveys"
+    ],
+    "dataRequirements": "Requires substantial high-performance computing and storage, since resolving galaxies inside a cosmologically representative volume spans a wide dynamic range; comparisons with surveys require mock catalogs that replicate the survey selection, not raw simulation output.",
+    "toolIds": [
+      "tool-yt",
+      "tool-astropy",
+      "tool-rebound",
+      "tool-mpi",
+      "tool-dask",
+      "tool-paraview",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "Convergence of halo mass function with resolution",
+      "agreement with observed galaxy stellar mass function and clustering",
+      "energy and momentum conservation diagnostics",
+      "robustness of results to subgrid parameter variation",
+      "match of mock and observed survey statistics"
+    ],
+    "limitations": [
+      "Star formation and feedback happen below the resolution limit and are modeled with calibrated prescriptions, not derived physics",
+      "Subgrid parameters are tuned to reproduce some observables, so agreement with those observables is not a test",
+      "Resolution and volume trade off against each other, so no single simulation serves all questions",
+      "Different hydrodynamic schemes give different answers for the same physics, especially for mixing and instabilities",
+      "Comparing to observations requires modeling selection and observational systematics, which can dominate the comparison"
+    ],
+    "exampleProject": "Run a modest dark-matter-only cosmological simulation, identify halos with a friends-of-friends finder, measure the halo mass function and compare it with a published analytic fit, then repeat at lower resolution to document where the measured mass function becomes incomplete.",
+    "alternatives": [
+      "Semi-analytic galaxy formation models run on halo merger trees, which are far cheaper",
+      "Analytic halo models and perturbation theory for large-scale clustering",
+      "Zoom-in simulations of individual galaxies when resolution matters more than volume"
+    ],
+    "industryIds": [
+      "industry-space-exploration",
+      "industry-scientific-research",
+      "industry-education",
+      "industry-cloud-computing"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-model-stellar-evolution",
+    "slug": "model-stellar-evolution",
+    "title": "Model the life cycle of stars",
+    "theme": "physical-sciences-and-materials",
+    "description": "A star's fate follows from its mass and composition through nuclear burning, energy transport and mass loss over billions of years. Stellar evolution codes solve the structure equations with nuclear reaction networks and opacity tables, producing tracks compared against observed clusters and asteroseismic measurements.",
+    "synonyms": [
+      "How do stars evolve over time?",
+      "stellar structure equations numerical solution",
+      "stellar evolution track simulation",
+      "nuclear reaction network star",
+      "asteroseismology model fitting",
+      "convective overshoot mixing length stellar model"
+    ],
+    "keywords": [
+      "stellar structure",
+      "nuclear burning",
+      "mixing length theory",
+      "opacity",
+      "evolutionary track",
+      "asteroseismology"
+    ],
+    "disciplineIds": [
+      "discipline-computational-stellar-evolution",
+      "discipline-computational-astrophysics",
+      "discipline-computational-nuclear-physics",
+      "discipline-computational-astronomy",
+      "discipline-computational-thermodynamics"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-numerical-methods",
+      "method-statistical-inference",
+      "method-multiphysics-modeling",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Solve the coupled stellar structure equations implicitly with adaptive meshes as the star evolves through burning phases",
+      "Couple nuclear reaction networks of the appropriate size to the structure solution, with opacity and equation-of-state tables",
+      "Treat convection with mixing-length theory and parameterized overshoot, acknowledging these are calibrated approximations",
+      "Fit model grids to observations such as cluster color-magnitude diagrams and asteroseismic frequencies to constrain parameters"
+    ],
+    "algorithms": [
+      "Henyey relaxation method for the structure equations",
+      "implicit nuclear reaction network integration",
+      "mixing-length and convective overshoot parameterizations",
+      "Rotation and magnetic braking prescriptions for angular momentum evolution",
+      "grid-based and Bayesian fitting of models to asteroseismic frequencies"
+    ],
+    "inputs": [
+      "Initial mass, composition and rotation rate",
+      "nuclear reaction rate libraries",
+      "opacity and equation-of-state tables",
+      "mass loss prescriptions",
+      "observational constraints: luminosities, temperatures, oscillation frequencies"
+    ],
+    "outputs": [
+      "Evolutionary tracks in luminosity and temperature",
+      "interior profiles of composition, temperature and density",
+      "predicted lifetimes of each burning phase",
+      "surface abundances and mass loss histories",
+      "oscillation frequency predictions for comparison with asteroseismology"
+    ],
+    "dataRequirements": "Needs nuclear reaction rate and opacity tables appropriate to the composition, plus observational constraints such as cluster photometry or asteroseismic frequencies; convection and mass-loss parameters are calibrated rather than derived, so grids over them are needed to represent the real uncertainty.",
+    "toolIds": [
+      "tool-astropy",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-matplotlib",
+      "tool-fortran",
+      "tool-pandas"
+    ],
+    "metrics": [
+      "Agreement of isochrones with observed cluster color-magnitude diagrams",
+      "match of predicted and measured oscillation frequencies",
+      "reproduction of the solar model calibration",
+      "numerical convergence with mesh and time step",
+      "sensitivity of lifetimes to reaction rate uncertainties"
+    ],
+    "limitations": [
+      "Convection is treated with mixing-length theory, a one-parameter approximation to an inherently three-dimensional process",
+      "Convective overshoot and semiconvection are parameterized, and these parameters substantially change evolved-star predictions",
+      "Mass-loss rates for evolved and massive stars are uncertain by factors of several",
+      "Rotation, magnetic fields and binarity are often omitted though they alter evolution significantly",
+      "Nuclear reaction rates at stellar energies are extrapolated from higher-energy laboratory measurements"
+    ],
+    "exampleProject": "Compute evolutionary tracks for solar-mass and three-solar-mass stars with a stellar evolution code, verify that the solar model reproduces the present-day Sun's radius and luminosity, then vary the mixing-length and overshoot parameters and quantify the change in main-sequence lifetime and turnoff position.",
+    "alternatives": [
+      "Analytic polytropic models and scaling relations for structural intuition",
+      "Three-dimensional hydrodynamic simulations of convection zones to calibrate mixing-length parameters",
+      "Empirical isochrone fitting to clusters without full evolutionary modeling"
+    ],
+    "industryIds": [
+      "industry-space-exploration",
+      "industry-scientific-research",
+      "industry-education",
+      "industry-aerospace"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-simulate-light-in-nanostructures",
+    "slug": "simulate-light-in-nanostructures",
+    "title": "Simulate how light interacts with nanostructures",
+    "theme": "physical-sciences-and-materials",
+    "description": "Photonic crystals, metasurfaces and waveguides control light with features comparable to its wavelength, where ray optics fails. Full-wave Maxwell solvers, mode solvers and inverse design optimize structures for resonance, confinement and directional emission before fabrication.",
+    "synonyms": [
+      "How do I simulate light in a photonic device?",
+      "FDTD simulation nanophotonics",
+      "waveguide mode solver computation",
+      "photonic crystal band structure simulation",
+      "metasurface design electromagnetic simulation",
+      "inverse design photonics adjoint"
+    ],
+    "keywords": [
+      "nanophotonics",
+      "Maxwell solver",
+      "finite-difference time-domain",
+      "waveguide modes",
+      "resonance",
+      "inverse design"
+    ],
+    "disciplineIds": [
+      "discipline-computational-photonics",
+      "discipline-computational-optics",
+      "discipline-computational-electromagnetics",
+      "discipline-computational-nanoscience",
+      "discipline-computational-nanoelectronics"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-numerical-methods",
+      "method-mathematical-optimization",
+      "method-inverse-problems",
+      "method-model-reduction"
+    ],
+    "approaches": [
+      "Solve Maxwell's equations in the time domain with finite-difference methods for broadband response, or in the frequency domain for resonances",
+      "Use eigenmode solvers for guided modes and band structures of periodic structures",
+      "Apply rigorous coupled-wave analysis for layered periodic structures where it is far faster than full-wave methods",
+      "Use adjoint-based inverse design to optimize geometry against a figure of merit, with fabrication constraints imposed"
+    ],
+    "algorithms": [
+      "finite-difference time-domain with perfectly matched layer boundaries",
+      "finite-element frequency-domain Maxwell solvers",
+      "plane-wave expansion for photonic band structures",
+      "rigorous coupled-wave analysis for gratings and stacks",
+      "adjoint-gradient topology optimization with fabrication constraints"
+    ],
+    "inputs": [
+      "Geometry definition and material dispersion data",
+      "excitation specification: source type, wavelength range, polarization",
+      "boundary condition and symmetry settings",
+      "mesh or grid resolution relative to wavelength and feature size",
+      "measured device spectra for validation"
+    ],
+    "outputs": [
+      "Transmission, reflection and absorption spectra",
+      "field distributions and mode profiles",
+      "quality factors and resonance wavelengths",
+      "band structures of periodic structures",
+      "optimized geometries meeting fabrication constraints"
+    ],
+    "dataRequirements": "Needs accurate dispersive material data over the wavelength range of interest and resolution fine enough for the smallest feature and the shortest wavelength in the medium; metals with plasmonic resonances demand especially fine meshes and careful dispersion fitting.",
+    "toolIds": [
+      "tool-comsol-multiphysics",
+      "tool-fenicsx",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-matplotlib",
+      "tool-cuda",
+      "tool-jax"
+    ],
+    "metrics": [
+      "Convergence of transmission spectra with grid resolution",
+      "agreement with analytical solutions for canonical geometries",
+      "quality factor convergence and boundary reflection levels",
+      "measured versus simulated spectra for fabricated devices",
+      "robustness of optimized designs to fabrication tolerance"
+    ],
+    "limitations": [
+      "Staircasing of curved and angled interfaces on structured grids biases resonance wavelengths",
+      "Dispersive and lossy materials require fitted models whose accuracy outside the fitted range is poor",
+      "High quality-factor resonances need very long simulations and are sensitive to boundary absorption quality",
+      "Inverse-designed geometries often contain features that cannot be fabricated without explicit constraints",
+      "Simulations assume ideal geometry and material; roughness, deposition variation and defects shift real device performance"
+    ],
+    "exampleProject": "Simulate a silicon photonic crystal cavity with a finite-difference time-domain solver, extract the resonance wavelength and quality factor, verify convergence with grid resolution, then compare the band structure of the surrounding lattice with a plane-wave expansion calculation.",
+    "alternatives": [
+      "Transfer-matrix and analytical methods for layered structures",
+      "Ray tracing and physical optics for structures much larger than the wavelength",
+      "Experimental characterization of fabricated test structures"
+    ],
+    "industryIds": [
+      "industry-electronics",
+      "industry-semiconductor-manufacturing",
+      "industry-telecommunications",
+      "industry-quantum-technology",
+      "industry-medical-devices"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  }
+]

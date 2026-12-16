@@ -1,0 +1,81 @@
+{
+  "id": "concept-spectral-bias",
+  "slug": "spectral-bias",
+  "name": "Spectral bias",
+  "aliases": [
+    "Frequency principle"
+  ],
+  "conceptType": "phenomenon",
+  "parentDisciplineIds": [
+    "discipline-physics-informed-machine-learning",
+    "discipline-deep-learning",
+    "discipline-neural-operators"
+  ],
+  "plainDefinition": "The tendency of neural networks to learn smooth, slowly varying patterns first and fine, rapidly varying details much later — or not at all.",
+  "scientificDefinition": "Spectral bias (the frequency principle) is the empirical and theoretically supported observation that gradient-trained neural networks fit low-frequency components of a target function faster than high-frequency components; neural tangent kernel analysis shows that convergence rates along kernel eigenfunctions decay with their frequency.",
+  "purpose": "It explains why networks struggle with sharp gradients, oscillatory solutions and multiscale physics, and motivates remedies such as Fourier features.",
+  "howItWorks": "Under gradient descent, the error component along each eigenfunction of the network's tangent kernel decays at a rate proportional to its eigenvalue; for typical architectures the eigenvalues shrink rapidly with frequency. Mapping inputs through random Fourier features γ(x) = [sin(2πBx), cos(2πBx)], using sinusoidal activations (SIREN) or multiscale architectures shifts the spectrum and accelerates learning of fine detail.",
+  "whyItMatters": "In scientific machine learning, spectral bias causes PINNs to miss boundary layers and high wavenumbers, so understanding it is essential for reliable results.",
+  "example": "A plain MLP trained to represent a photograph quickly captures the blurred shapes but needs vastly more iterations to recover edges; adding Fourier feature encoding yields sharp results in the same training time.",
+  "industryIds": [
+    "industry-artificial-intelligence",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-physics-informed-neural-network",
+    "concept-neural-network",
+    "concept-fourier-neural-operator"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-scientific-machine-learning"
+  ],
+  "limitations": "The bias depends on architecture, initialization and input encoding, and high-frequency remedies can introduce noise and overfitting if the frequency scale is chosen poorly.",
+  "references": [
+    {
+      "title": "On the spectral bias of neural networks",
+      "authors": [
+        "Nasim Rahaman",
+        "Aristide Baratin",
+        "Devansh Arpit",
+        "Felix Draxler",
+        "Min Lin",
+        "Fred Hamprecht",
+        "Yoshua Bengio",
+        "Aaron Courville"
+      ],
+      "year": 2019,
+      "type": "article",
+      "venue": "Proceedings of the 36th International Conference on Machine Learning (ICML)",
+      "peerReviewed": true
+    },
+    {
+      "title": "Fourier features let networks learn high frequency functions in low dimensional domains",
+      "authors": [
+        "Matthew Tancik",
+        "Pratul P. Srinivasan",
+        "Ben Mildenhall",
+        "Sara Fridovich-Keil",
+        "Nithin Raghavan",
+        "Utkarsh Singhal",
+        "Ravi Ramamoorthi",
+        "Jonathan T. Barron",
+        "Ren Ng"
+      ],
+      "year": 2020,
+      "type": "article",
+      "venue": "Advances in Neural Information Processing Systems 33",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "frequency principle",
+    "Fourier features",
+    "neural tangent kernel",
+    "multiscale"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

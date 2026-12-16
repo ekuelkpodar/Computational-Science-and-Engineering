@@ -1,0 +1,78 @@
+{
+  "id": "concept-negative-binomial-count-model",
+  "slug": "negative-binomial-count-model",
+  "name": "Negative binomial count model",
+  "aliases": [
+    "Gamma–Poisson model",
+    "Overdispersed count model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-transcriptomics",
+    "discipline-computational-single-cell-biology",
+    "discipline-computational-microbiomics"
+  ],
+  "plainDefinition": "A statistical model for counts, such as sequencing reads per gene, that allows the counts to vary more from sample to sample than simple random counting would predict.",
+  "scientificDefinition": "The negative binomial distribution models overdispersed counts with mean μ and variance μ + αμ², arising as a gamma–Poisson mixture; in genomics it is used inside generalized linear models with a log link, where the dispersion α captures biological variability between replicates.",
+  "purpose": "It provides valid p-values for count-based comparisons where a Poisson model would drastically understate variability.",
+  "howItWorks": "For each feature, the mean is linked to covariates through log μ = Xβ plus an offset for library size; α is estimated by maximum likelihood with empirical-Bayes shrinkage toward a mean–dispersion trend; Wald or likelihood-ratio tests compare models.",
+  "whyItMatters": "Nearly all RNA-seq, ChIP-seq differential binding and many single-cell and microbiome analyses rest on this model.",
+  "example": "A gene with mean 100 reads and dispersion 0.1 has variance 100 + 0.1·100² = 1,100, eleven times the Poisson variance.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-biotechnology"
+  ],
+  "relatedConceptIds": [
+    "concept-differential-expression-analysis",
+    "concept-expression-normalization"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Negative binomial mean–variance relation",
+    "latex": "K\\sim\\mathrm{NB}(\\mu,\\alpha),\\qquad \\mathrm{Var}(K)=\\mu+\\alpha\\mu^2",
+    "description": "Quadratic mean–variance relationship; α → 0 recovers the Poisson distribution.",
+    "variables": [
+      {
+        "symbol": "K",
+        "meaning": "observed count"
+      },
+      {
+        "symbol": "\\mu",
+        "meaning": "expected count"
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "dispersion parameter"
+      }
+    ]
+  },
+  "limitations": "Excess zeros, outliers and heterogeneous dispersion can violate the model, and dispersion estimates are unreliable with very few replicates without shrinkage.",
+  "references": [
+    {
+      "title": "edgeR: a Bioconductor package for differential expression analysis of digital gene expression data",
+      "authors": [
+        "Mark D. Robinson",
+        "Davis J. McCarthy",
+        "Gordon K. Smyth"
+      ],
+      "year": 2010,
+      "type": "article",
+      "venue": "Bioinformatics",
+      "doi": "10.1093/bioinformatics/btp616",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "overdispersion",
+    "GLM",
+    "dispersion shrinkage",
+    "count data"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

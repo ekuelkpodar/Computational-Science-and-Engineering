@@ -1,0 +1,66 @@
+{
+  "id": "concept-permutation-test",
+  "slug": "permutation-test",
+  "name": "Permutation test",
+  "aliases": [
+    "Randomization test",
+    "Exact test"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-statistics",
+    "discipline-computational-experimental-design"
+  ],
+  "plainDefinition": "A test that checks whether a difference between groups is real by shuffling the group labels many times and seeing how often chance alone produces a difference as large.",
+  "scientificDefinition": "A permutation (randomization) test computes the null distribution of a test statistic T by evaluating it over all (or a Monte Carlo sample of) permutations of the data consistent with the null hypothesis of exchangeability; the p-value is the proportion of permuted statistics at least as extreme as the observed one, giving an exact level-α test under exchangeability.",
+  "purpose": "It provides distribution-free hypothesis tests for comparing groups, testing associations and evaluating classifiers.",
+  "howItWorks": "Compute the statistic on the observed data, then repeatedly shuffle labels (or residuals, or within blocks to respect the design), recompute the statistic each time, and compare. With M random permutations, the p-value estimate (1 + #{T* ≥ T_obs})/(M + 1) is valid. Restricted permutations handle paired, blocked or clustered designs.",
+  "whyItMatters": "It avoids normality assumptions and follows directly from the randomization used in experiments, making conclusions robust and easy to justify.",
+  "example": "In an experiment with 12 treated and 12 control plants, a permutation test shuffles the 24 growth values into two groups 100,000 times; if only 0.8% of shuffles produce a mean difference as large as observed, p ≈ 0.008.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-digital-commerce",
+    "industry-scientific-research",
+    "industry-agriculture"
+  ],
+  "relatedConceptIds": [
+    "concept-bootstrap-method",
+    "concept-statistical-power",
+    "concept-randomized-block-design"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Monte Carlo permutation p-value",
+    "latex": "\\hat p = \\frac{1 + \\sum_{m=1}^{M} \\mathbb{1}\\{T(\\pi_m(\\mathbf{x})) \\ge T(\\mathbf{x})\\}}{M + 1}",
+    "description": "Proportion of random permutations giving a statistic at least as extreme as the observed one.",
+    "variables": [
+      {
+        "symbol": "T",
+        "meaning": "test statistic"
+      },
+      {
+        "symbol": "\\pi_m",
+        "meaning": "m-th random permutation"
+      },
+      {
+        "symbol": "M",
+        "meaning": "number of permutations"
+      }
+    ]
+  },
+  "limitations": "It requires exchangeability under the null, which fails for unequal variances or dependent data unless the scheme is adapted; it tests a sharp null rather than giving effect-size intervals, and can be computationally heavy for complex statistics.",
+  "references": [],
+  "difficulty": "beginner",
+  "keywords": [
+    "nonparametric test",
+    "p-value",
+    "exchangeability",
+    "shuffling"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

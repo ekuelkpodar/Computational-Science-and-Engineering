@@ -1,0 +1,79 @@
+{
+  "id": "concept-particle-in-cell-method",
+  "slug": "particle-in-cell-method",
+  "name": "Particle-in-cell method",
+  "aliases": [
+    "PIC",
+    "Particle-mesh plasma simulation"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-plasma-physics",
+    "discipline-computational-space-physics"
+  ],
+  "plainDefinition": "A plasma simulation technique that represents the plasma by many 'super-particles', each standing for a huge number of real electrons or ions, which move through a grid on which electric and magnetic fields are calculated.",
+  "scientificDefinition": "The particle-in-cell (PIC) method solves the Vlasov–Maxwell or Vlasov–Poisson system by sampling the distribution function with macro-particles; each step interpolates particle charge and current to a mesh, solves the field equations on the mesh, interpolates fields back to particle positions and advances particles with a pusher such as the Boris algorithm.",
+  "purpose": "It captures kinetic plasma physics — Landau damping, beam instabilities, reconnection, laser–plasma interaction — that fluid models cannot.",
+  "howItWorks": "Particles carry position, velocity, charge and weight. Shape functions (nearest-grid-point, cloud-in-cell or higher order) deposit charge and current; Poisson or Maxwell solvers (often FDTD on a Yee grid) compute fields; fields are gathered back to particles. Charge-conserving deposition and energy-conserving variants improve fidelity.",
+  "whyItMatters": "PIC is the main tool for kinetic simulations in fusion, space, astrophysical and accelerator plasmas and scales well on GPUs.",
+  "example": "A 2D PIC simulation of an intense laser hitting an underdense plasma shows a wake whose electric fields accelerate electrons to GeV energies over centimeters.",
+  "industryIds": [
+    "industry-energy",
+    "industry-semiconductor-manufacturing",
+    "industry-space-exploration",
+    "industry-medical-devices"
+  ],
+  "relatedConceptIds": [
+    "concept-vlasov-equation",
+    "concept-debye-length",
+    "concept-yee-lattice",
+    "concept-hybrid-kinetic-plasma-model",
+    "concept-particle-mesh-method"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Boris particle push (velocity update)",
+    "latex": "\\mathbf{v}^{n+1/2} = \\mathbf{v}^{n-1/2} + \\frac{q\\Delta t}{m}\\left(\\mathbf{E}^n + \\frac{\\mathbf{v}^{n+1/2}+\\mathbf{v}^{n-1/2}}{2}\\times\\mathbf{B}^n\\right)",
+    "description": "Implicit-midpoint Lorentz-force update solved exactly by the Boris rotation; it conserves energy in a pure magnetic field.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{v}",
+        "meaning": "particle velocity"
+      },
+      {
+        "symbol": "q, m",
+        "meaning": "charge and mass"
+      },
+      {
+        "symbol": "\\mathbf{E}, \\mathbf{B}",
+        "meaning": "fields interpolated to the particle"
+      }
+    ]
+  },
+  "limitations": "Statistical noise scales with 1/√(particles per cell); explicit schemes must resolve the Debye length and plasma frequency, and numerical Cherenkov or finite-grid instabilities can appear.",
+  "references": [
+    {
+      "title": "Plasma Physics via Computer Simulation",
+      "authors": [
+        "C. K. Birdsall",
+        "A. B. Langdon"
+      ],
+      "year": 1991,
+      "type": "book",
+      "publisher": "Institute of Physics Publishing"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "plasma simulation",
+    "kinetic",
+    "macro-particles",
+    "Boris pusher"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

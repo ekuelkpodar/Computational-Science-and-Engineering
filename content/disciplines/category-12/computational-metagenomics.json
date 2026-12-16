@@ -1,0 +1,250 @@
+{
+  "id": "discipline-computational-metagenomics",
+  "slug": "computational-metagenomics",
+  "name": "Computational metagenomics",
+  "aliases": [
+    "Shotgun metagenomics analysis",
+    "Environmental genomics"
+  ],
+  "primaryCategoryId": "category-12",
+  "categoryIds": [
+    "category-12"
+  ],
+  "summary": "Computational metagenomics reconstructs genomes, genes and metabolic functions directly from shotgun sequencing of mixed microbial communities without culturing individual organisms.",
+  "beginnerExplanation": "A spoonful of soil contains thousands of kinds of microbes, and most have never been grown in a lab. Shotgun metagenomics sequences all the DNA in the sample at once, producing a jumble of reads from every organism together. Computational metagenomics sorts out this jumble: it identifies which organisms the reads came from, stitches reads into longer pieces, groups those pieces into draft genomes of individual species, and lists the genes they carry, such as genes for digesting plastic or resisting antibiotics.",
+  "technicalExplanation": "Where marker-gene microbiomics profiles community membership, metagenomics recovers genomic content. Reads are classified taxonomically by exact k-mer matching (Kraken2) or marker-gene and protein-level alignment (MetaPhlAn, DIAMOND), and profiled functionally against KEGG, eggNOG or CARD for antibiotic resistance genes. De novo co-assembly with metagenome-specific de Bruijn graph assemblers (metaSPAdes, MEGAHIT) must cope with uneven coverage and strain variation. Contigs are binned into metagenome-assembled genomes (MAGs) using tetranucleotide frequency and differential coverage across samples (MetaBAT2, CONCOCT, ensemble refinement with DAS Tool), then assessed for completeness and contamination with single-copy marker genes (CheckM) and placed taxonomically with GTDB-Tk. Strain-level analysis uses SNV profiles in marker genes, and long reads or Hi-C proximity ligation improve binning and plasmid–host linkage. Viromes, mobile genetic elements and CRISPR spacers are detected with specialized classifiers. Challenges include incomplete reference databases, cross-sample contamination, host DNA depletion and the computational cost of assembling terabase-scale environmental datasets.",
+  "studies": "The collective genomes of microbial communities — their taxa, strains, genes, mobile elements and metabolic potential — recovered from DNA sequenced directly from environmental or host samples.",
+  "uses": [
+    "Recovering genomes of uncultured bacteria and archaea",
+    "Detecting antibiotic resistance genes in clinical and environmental samples",
+    "Pathogen detection by unbiased clinical metagenomic sequencing",
+    "Discovering novel enzymes and biosynthetic gene clusters",
+    "Profiling functional potential of soil, ocean and gut communities"
+  ],
+  "problemsSolved": [
+    "Assigning reads from mixed organisms to the correct taxa",
+    "Assembling genomes with highly uneven abundance and strain variation",
+    "Grouping contigs into genomes of individual organisms",
+    "Estimating genome completeness and contamination without isolates"
+  ],
+  "buildIdeas": [
+    "A k-mer taxonomic classifier tested on a simulated mock community",
+    "A binning experiment comparing tetranucleotide-only and coverage-aware clustering",
+    "An antibiotic-resistance gene screen of public wastewater metagenomes",
+    "A MAG quality dashboard using CheckM-style marker genes"
+  ],
+  "inputs": [
+    "Shotgun metagenomic reads (short or long)",
+    "Reference genome and protein databases",
+    "Functional annotation databases (KEGG, CARD)",
+    "Multi-sample coverage information",
+    "Host reference genomes for depletion"
+  ],
+  "outputs": [
+    "Taxonomic and functional profiles",
+    "Metagenomic assemblies",
+    "Metagenome-assembled genomes with quality estimates",
+    "Gene catalogs and resistance gene inventories",
+    "Strain-level variant profiles"
+  ],
+  "howItWorks": {
+    "inputs": "Shotgun reads from complex communities, reference databases and coverage across related samples.",
+    "model": "k-mer and alignment classification models, de Bruijn graph assembly and compositional/coverage clustering models.",
+    "processing": "Host removal, read classification, co-assembly, binning, quality assessment and functional annotation.",
+    "outputs": "Community profiles, draft genomes of uncultured organisms and catalogs of genes and pathways."
+  },
+  "conceptIds": [
+    "concept-k-mer-taxonomic-classification",
+    "concept-metagenomic-binning",
+    "concept-metagenome-assembled-genome",
+    "concept-genome-assembly",
+    "concept-de-bruijn-graph",
+    "concept-sequencing-coverage"
+  ],
+  "mathematicalFoundationIds": [
+    "math-graph-theory",
+    "math-statistics",
+    "math-probability-theory",
+    "math-combinatorics"
+  ],
+  "algorithms": [
+    "Exact k-mer lowest-common-ancestor classification",
+    "Metagenomic de Bruijn graph assembly",
+    "Tetranucleotide-frequency and coverage binning",
+    "Single-copy marker gene completeness estimation",
+    "Translated protein alignment with DIAMOND"
+  ],
+  "models": [
+    "Lowest common ancestor taxonomic model",
+    "Gaussian mixture binning models",
+    "Marker-gene lineage-specific quality model"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-network-modeling",
+    "method-statistical-inference"
+  ],
+  "industries": [
+    {
+      "id": "industry-healthcare",
+      "explanation": "Clinical metagenomic sequencing can identify unexpected pathogens in cerebrospinal fluid or sepsis cases when cultures fail."
+    },
+    {
+      "id": "industry-public-health",
+      "explanation": "Wastewater metagenomics tracks antimicrobial resistance genes and pathogens circulating in communities."
+    },
+    {
+      "id": "industry-biotechnology",
+      "explanation": "Enzyme discovery programs mine environmental metagenomes for novel biocatalysts such as cellulases and PET hydrolases."
+    },
+    {
+      "id": "industry-environmental-services",
+      "explanation": "Bioremediation projects use metagenomics to assess whether communities carry genes to degrade pollutants."
+    },
+    {
+      "id": "industry-agriculture",
+      "explanation": "Soil metagenomics characterizes nutrient-cycling genes relevant to fertility and nitrogen management."
+    }
+  ],
+  "applications": [
+    "Clinical metagenomic pathogen detection",
+    "Wastewater antimicrobial resistance surveillance",
+    "Ocean microbiome genome recovery (e.g. Tara Oceans)",
+    "Biosynthetic gene cluster discovery for antibiotics"
+  ],
+  "toolIds": [
+    "tool-blast",
+    "tool-samtools",
+    "tool-biopython",
+    "tool-snakemake",
+    "tool-nextflow",
+    "tool-python"
+  ],
+  "datasets": [
+    "Tara Oceans metagenomes",
+    "Human Microbiome Project metagenomes",
+    "GTDB reference genomes",
+    "CARD antibiotic resistance database",
+    "MGnify"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-microbiomics",
+      "explanation": "Microbiomics answers community-composition questions that metagenomics extends to genes and genomes."
+    },
+    {
+      "id": "discipline-computational-genomics",
+      "explanation": "Assembly and annotation algorithms are adapted from single-genome genomics."
+    },
+    {
+      "id": "discipline-computational-microbiology",
+      "explanation": "Microbiology interprets recovered genomes in terms of physiology and ecology."
+    },
+    {
+      "id": "discipline-computational-epidemiological-surveillance",
+      "explanation": "Metagenomic sequencing supports pathogen and resistance surveillance systems."
+    },
+    {
+      "id": "discipline-computational-biogeochemistry",
+      "explanation": "Functional gene inventories inform models of carbon, nitrogen and sulfur cycling."
+    }
+  ],
+  "prerequisites": [
+    "Microbiology and microbial ecology",
+    "Genome assembly and alignment concepts",
+    "Programming and Unix workflows",
+    "Statistics"
+  ],
+  "prerequisiteIds": [
+    "math-graph-theory",
+    "discipline-computational-genomics"
+  ],
+  "limitations": [
+    "Reference databases are biased toward well-studied, culturable organisms, leaving many reads unclassified.",
+    "MAGs are composite consensus genomes that can mix closely related strains and miss mobile elements.",
+    "Gene presence indicates functional potential, not actual activity, which needs transcriptomic or proteomic evidence.",
+    "Low-biomass samples are vulnerable to reagent contamination and index hopping."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Metagenomics bioinformatician",
+    "Microbial genomics scientist",
+    "Clinical metagenomics analyst"
+  ],
+  "computationalRequirements": "Read classification needs tens of gigabytes of RAM for large databases; co-assembly of large environmental datasets can require hundreds of gigabytes to terabytes of memory on HPC nodes.",
+  "learningResources": [
+    {
+      "title": "MGnify documentation",
+      "type": "documentation",
+      "provider": "EMBL-EBI"
+    },
+    {
+      "title": "Anvi'o tutorials for metagenomics",
+      "type": "tutorial",
+      "provider": "Anvi'o developers"
+    }
+  ],
+  "references": [
+    {
+      "title": "Kraken: ultrafast metagenomic sequence classification using exact alignments",
+      "authors": [
+        "Derrick E. Wood",
+        "Steven L. Salzberg"
+      ],
+      "year": 2014,
+      "type": "article",
+      "venue": "Genome Biology",
+      "doi": "10.1186/gb-2014-15-3-r46",
+      "peerReviewed": true
+    },
+    {
+      "title": "CheckM: assessing the quality of microbial genomes recovered from isolates, single cells, and metagenomes",
+      "authors": [
+        "Donovan H. Parks",
+        "Michael Imelfort",
+        "Connor T. Skennerton",
+        "Philip Hugenholtz",
+        "Gene W. Tyson"
+      ],
+      "year": 2015,
+      "type": "article",
+      "venue": "Genome Research",
+      "doi": "10.1101/gr.186072.114",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Tetranucleotide frequency vector",
+      "latex": "f_w = \\frac{n_w}{\\sum_{w' \\in \\{A,C,G,T\\}^4} n_{w'}}",
+      "description": "Normalized count of each of the 256 four-letter words in a contig; contigs from the same genome share similar composition signatures, which binning algorithms exploit.",
+      "variables": [
+        {
+          "symbol": "f_w",
+          "meaning": "relative frequency of tetranucleotide w"
+        },
+        {
+          "symbol": "n_w",
+          "meaning": "count of w in the contig"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-graph",
+    "engine-pattern-discovery",
+    "engine-machine-learning"
+  ],
+  "keywords": [
+    "metagenomics",
+    "shotgun sequencing",
+    "MAGs",
+    "binning",
+    "antimicrobial resistance",
+    "Kraken",
+    "microbial dark matter"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,78 @@
+{
+  "id": "concept-chemical-master-equation",
+  "slug": "chemical-master-equation",
+  "name": "Chemical master equation",
+  "aliases": [
+    "CME",
+    "stochastic chemical kinetics"
+  ],
+  "conceptType": "equation",
+  "parentDisciplineIds": [
+    "discipline-computational-reaction-kinetics",
+    "discipline-computational-biochemistry"
+  ],
+  "plainDefinition": "An equation that tracks the probability of a reacting system having each possible number of molecules, needed when there are so few molecules that random chance matters.",
+  "scientificDefinition": "The chemical master equation (CME) is a forward Kolmogorov equation for a continuous-time Markov jump process describing the time evolution of the probability P(x,t) of a well-mixed reacting system being in copy-number state x, with transition rates given by reaction propensities; its sample paths are generated exactly by Gillespie's stochastic simulation algorithm.",
+  "purpose": "It describes stochastic kinetics in small volumes such as cells, nanoreactors and surface sites, where deterministic rate equations miss fluctuations and rare events.",
+  "howItWorks": "For each reaction j a propensity a_j(x) and state-change vector ν_j are defined. The CME balances probability flow into and out of each state. Because the state space is huge, it is usually sampled with the Gillespie algorithm (draw the time to next reaction from an exponential distribution and choose which reaction fires in proportion to propensity), approximated with tau-leaping, or solved by finite-state projection or moment closure. In the large-number limit it reduces to the deterministic rate equations.",
+  "whyItMatters": "Gene-expression noise, bistable switches and small-copy-number chemistry are inherently stochastic, and only the CME captures their probability distributions.",
+  "example": "A gene expressed in bursts with only a few mRNA copies per cell shows a broad, non-Poisson protein distribution predicted by the CME but absent from ODE models.",
+  "industryIds": [
+    "industry-biotechnology",
+    "industry-pharmaceuticals",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-kinetic-monte-carlo",
+    "concept-michaelis-menten-kinetics",
+    "concept-rate-law",
+    "concept-rrkm-theory"
+  ],
+  "methodIds": [
+    "method-stochastic-modeling",
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Chemical master equation",
+    "latex": "\\frac{\\partial P(\\mathbf{x},t)}{\\partial t} = \\sum_j \\left[a_j(\\mathbf{x}-\\boldsymbol\\nu_j)P(\\mathbf{x}-\\boldsymbol\\nu_j,t) - a_j(\\mathbf{x})P(\\mathbf{x},t)\\right]",
+    "description": "Probability gain from states that react into x minus loss from x reacting away.",
+    "variables": [
+      {
+        "symbol": "P(\\mathbf{x},t)",
+        "meaning": "probability of copy-number state x at time t"
+      },
+      {
+        "symbol": "a_j",
+        "meaning": "propensity of reaction j"
+      },
+      {
+        "symbol": "\\boldsymbol\\nu_j",
+        "meaning": "state-change vector of reaction j"
+      }
+    ]
+  },
+  "limitations": "It assumes a well-mixed system and Markovian reactions; the state space explodes combinatorially, and exact simulation is slow for stiff systems with widely separated rates.",
+  "references": [
+    {
+      "title": "Exact stochastic simulation of coupled chemical reactions",
+      "authors": [
+        "Daniel T. Gillespie"
+      ],
+      "year": 1977,
+      "type": "article",
+      "venue": "The Journal of Physical Chemistry",
+      "doi": "10.1021/j100540a008",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "CME",
+    "Gillespie algorithm",
+    "stochastic kinetics",
+    "Markov jump process"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

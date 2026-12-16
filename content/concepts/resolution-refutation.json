@@ -1,0 +1,64 @@
+{
+  "id": "concept-resolution-refutation",
+  "slug": "resolution-refutation",
+  "name": "Resolution refutation",
+  "aliases": [],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-automated-reasoning"
+  ],
+  "plainDefinition": "A proof method that shows a set of logical statements contradicts itself by repeatedly combining pairs of statements until it derives an obviously impossible empty statement.",
+  "scientificDefinition": "Resolution is a sound and refutation-complete inference rule for clausal logic: from clauses C ∨ ℓ and D ∨ ¬ℓ infer C ∨ D. To prove that F entails G, one negates G, converts F ∧ ¬G to clause form and derives the empty clause. In first-order logic it is combined with unification of literals (Robinson, 1965).",
+  "purpose": "It provides a single uniform rule that underlies automated theorem provers, logic programming (SLD resolution in Prolog) and the proof certificates emitted by SAT solvers.",
+  "howItWorks": "Pick two clauses containing a complementary pair of literals, remove the pair and merge the rest into a resolvent. Strategies such as set-of-support, ordered resolution and subsumption deletion control which pairs are resolved, and first-order resolution uses most general unifiers to match literals with variables.",
+  "whyItMatters": "Because it is refutation-complete, any unsatisfiable clause set will eventually yield the empty clause, giving theorem provers such as Vampire and E a firm logical foundation.",
+  "example": "From 'every human is mortal' (¬Human(x) ∨ Mortal(x)), 'Socrates is human' (Human(socrates)) and the negated goal ¬Mortal(socrates), resolving with x := socrates gives Mortal(socrates), which resolves with the negated goal to the empty clause, proving Socrates is mortal.",
+  "industryIds": [],
+  "relatedConceptIds": [
+    "concept-unification-algorithm",
+    "concept-boolean-satisfiability",
+    "concept-conflict-driven-clause-learning",
+    "concept-first-order-logic"
+  ],
+  "methodIds": [
+    "method-symbolic-computation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Resolution rule",
+    "latex": "\\frac{C \\lor \\ell \\qquad D \\lor \\neg \\ell}{C \\lor D}",
+    "description": "From two clauses containing complementary literals, infer the clause containing all remaining literals.",
+    "variables": [
+      {
+        "symbol": "C, D",
+        "meaning": "clauses (disjunctions of literals)"
+      },
+      {
+        "symbol": "\\ell",
+        "meaning": "a literal"
+      }
+    ]
+  },
+  "limitations": "Resolution proofs can be exponentially long (e.g. for pigeonhole formulas), the search space of possible resolutions grows explosively in first-order logic, and equality and arithmetic need special treatment such as paramodulation or theory solvers.",
+  "references": [
+    {
+      "title": "A machine-oriented logic based on the resolution principle",
+      "authors": [
+        "John Alan Robinson"
+      ],
+      "year": 1965,
+      "type": "article",
+      "venue": "Journal of the ACM",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "resolution principle",
+    "refutation",
+    "clausal logic",
+    "theorem proving"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

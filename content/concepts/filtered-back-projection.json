@@ -1,0 +1,72 @@
+{
+  "id": "concept-filtered-back-projection",
+  "slug": "filtered-back-projection",
+  "name": "Filtered back-projection",
+  "aliases": [
+    "FBP"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-radiology"
+  ],
+  "plainDefinition": "The classic recipe a CT scanner uses to rebuild a cross-sectional picture of the body from many X-ray shadows taken at different angles.",
+  "scientificDefinition": "An analytic inversion of the Radon transform: each projection is filtered in the frequency domain with a ramp filter |ω| (often apodized, e.g. Shepp–Logan or Hann windows) and then smeared back across the image along its acquisition direction, with contributions summed over all angles.",
+  "purpose": "To reconstruct attenuation images quickly and deterministically from projection data.",
+  "howItWorks": "Projections at angles θ are Fourier-transformed, multiplied by a ramp filter, inverse-transformed and back-projected; the filter compensates for the oversampling of low frequencies that plain back-projection would cause. Fan- and cone-beam geometries use weighted variants such as the Feldkamp algorithm.",
+  "whyItMatters": "FBP is fast and well understood and remains a reference against which iterative and deep-learning reconstruction methods are compared.",
+  "example": "Reconstructing the Shepp–Logan phantom from 180 simulated projections with FBP produces a sharp image, whereas plain unfiltered back-projection produces a blurred one.",
+  "industryIds": [
+    "industry-medical-devices",
+    "industry-hospitals"
+  ],
+  "relatedConceptIds": [
+    "concept-hounsfield-unit",
+    "concept-dicom"
+  ],
+  "methodIds": [
+    "method-inverse-problems",
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Filtered back-projection formula",
+    "latex": "f(x,y) = \\int_0^{\\pi} \\left[ p_\\theta * h \\right](x\\cos\\theta + y\\sin\\theta)\\, d\\theta",
+    "description": "Each projection is convolved with the ramp-filter kernel h and back-projected over all angles.",
+    "variables": [
+      {
+        "symbol": "p_\\theta",
+        "meaning": "projection at angle θ"
+      },
+      {
+        "symbol": "h",
+        "meaning": "ramp-filter impulse response"
+      },
+      {
+        "symbol": "f(x,y)",
+        "meaning": "reconstructed attenuation image"
+      }
+    ]
+  },
+  "limitations": "FBP amplifies noise at low radiation dose and produces streak artifacts with sparse views or metal, which motivates iterative and learned reconstruction.",
+  "references": [
+    {
+      "title": "Principles of Computerized Tomographic Imaging",
+      "authors": [
+        "Avinash C. Kak",
+        "Malcolm Slaney"
+      ],
+      "year": 1988,
+      "type": "book",
+      "publisher": "IEEE Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "CT reconstruction",
+    "Radon transform",
+    "ramp filter",
+    "tomography"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

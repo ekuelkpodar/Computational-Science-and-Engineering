@@ -1,0 +1,82 @@
+{
+  "id": "concept-diffusion-monte-carlo",
+  "slug": "diffusion-monte-carlo",
+  "name": "Diffusion Monte Carlo",
+  "aliases": [
+    "DMC",
+    "Fixed-node diffusion Monte Carlo"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-many-body-physics"
+  ],
+  "plainDefinition": "A quantum simulation method that finds the lowest-energy state of electrons by letting a crowd of random walkers diffuse and multiply or die according to the local energy, until their distribution settles on the ground state.",
+  "scientificDefinition": "Diffusion Monte Carlo (DMC) solves the imaginary-time Schrödinger equation −∂Ψ/∂τ = (Ĥ − E_T)Ψ by a stochastic population of walkers undergoing drift–diffusion and branching, with importance sampling from a trial wavefunction; for fermions the fixed-node approximation constrains walkers to the nodal regions of the trial function, giving a variational upper bound on the ground-state energy.",
+  "purpose": "It provides some of the most accurate total energies available for molecules and solids, including systems too large for high-level quantum chemistry.",
+  "howItWorks": "Start from walkers sampled from a variationally optimized Slater–Jastrow (or more advanced) trial function; each step moves walkers by a drift toward high probability plus Gaussian diffusion, then replicates or removes them by weights exp[−Δτ(E_L − E_T)]; average the local energy after equilibration and extrapolate to zero time step.",
+  "whyItMatters": "DMC benchmarks are used to test DFT functionals and determine energies of hydrogen phases, molecular crystals and adsorption where small errors matter.",
+  "example": "Fixed-node DMC of the homogeneous electron gas by Ceperley and Alder provided the correlation energies on which the local-density approximation in DFT is built.",
+  "industryIds": [
+    "industry-materials-science",
+    "industry-chemicals",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-fermion-sign-problem",
+    "concept-density-functional-theory",
+    "concept-hubbard-model",
+    "concept-schrodinger-equation"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Imaginary-time Schrödinger equation",
+    "latex": "-\\frac{\\partial \\Psi(\\mathbf{R},\\tau)}{\\partial \\tau} = \\left[-\\frac{1}{2}\\nabla^2_{\\mathbf{R}} + V(\\mathbf{R}) - E_T\\right]\\Psi(\\mathbf{R},\\tau)",
+    "description": "Projection to the ground state: excited components decay exponentially in imaginary time (atomic units).",
+    "variables": [
+      {
+        "symbol": "\\Psi",
+        "meaning": "walker density / wavefunction"
+      },
+      {
+        "symbol": "\\mathbf{R}",
+        "meaning": "all-electron coordinates"
+      },
+      {
+        "symbol": "\\tau",
+        "meaning": "imaginary time"
+      },
+      {
+        "symbol": "E_T",
+        "meaning": "trial (reference) energy"
+      }
+    ]
+  },
+  "limitations": "Fixed-node error depends on trial-function nodes and is hard to remove; pseudopotential locality approximations and statistical cost scaling as N³–N⁴ limit system size.",
+  "references": [
+    {
+      "title": "Ground State of the Electron Gas by a Stochastic Method",
+      "authors": [
+        "D. M. Ceperley",
+        "B. J. Alder"
+      ],
+      "year": 1980,
+      "type": "article",
+      "venue": "Physical Review Letters",
+      "doi": "10.1103/PhysRevLett.45.566",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "expert",
+  "keywords": [
+    "quantum Monte Carlo",
+    "ground state",
+    "random walk",
+    "fixed node"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

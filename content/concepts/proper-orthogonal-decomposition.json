@@ -1,0 +1,66 @@
+{
+  "id": "concept-proper-orthogonal-decomposition",
+  "slug": "proper-orthogonal-decomposition",
+  "name": "Proper orthogonal decomposition",
+  "aliases": [
+    "POD",
+    "Karhunen–Loève decomposition",
+    "Principal component analysis of fields"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-numerical-linear-algebra",
+    "discipline-computational-approximation-theory"
+  ],
+  "plainDefinition": "A method that finds the handful of shapes that best capture most of the variation in a large collection of simulation or measurement snapshots.",
+  "scientificDefinition": "Proper orthogonal decomposition computes an orthonormal basis {φᵢ} that maximizes the captured energy of a snapshot ensemble, equivalently the left singular vectors of the snapshot matrix; truncation after r modes minimizes the mean-squared projection error, and Galerkin projection onto these modes yields reduced-order models.",
+  "purpose": "POD compresses high-dimensional fields and enables fast reduced-order models for design, control and uncertainty quantification.",
+  "howItWorks": "Collect snapshots of a field as columns of a matrix, subtract the mean if desired, and compute the SVD (or the eigenvectors of the snapshot correlation matrix when snapshots are few — the method of snapshots). Choose r so the sum of retained squared singular values reaches a target fraction of the total, then project governing equations onto the r modes.",
+  "whyItMatters": "Reduced models built from a few POD modes can run thousands of times faster than full simulations, making many-query tasks such as optimization and UQ feasible.",
+  "example": "In a turbulent channel-flow simulation with 10⁶ grid values per snapshot, the first 20 POD modes may capture most of the fluctuation energy, and a Galerkin model on them reproduces the dominant coherent structures.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-energy",
+    "industry-automotive"
+  ],
+  "relatedConceptIds": [
+    "concept-singular-value-decomposition",
+    "concept-dynamic-mode-decomposition",
+    "concept-surrogate-model"
+  ],
+  "methodIds": [
+    "method-model-reduction",
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "POD optimality",
+    "latex": "\\min_{\\{\\phi_i\\}_{i=1}^{r}\\ \\text{orthonormal}} \\sum_{j=1}^{m} \\Big\\lVert u_j - \\sum_{i=1}^{r} \\langle u_j, \\phi_i\\rangle \\phi_i \\Big\\rVert^2 = \\sum_{i > r} \\sigma_i^2",
+    "description": "The POD basis minimizes total squared projection error of the snapshots; the error equals the sum of discarded squared singular values.",
+    "variables": [
+      {
+        "symbol": "u_j",
+        "meaning": "snapshots"
+      },
+      {
+        "symbol": "\\phi_i",
+        "meaning": "POD modes"
+      },
+      {
+        "symbol": "\\sigma_i",
+        "meaning": "singular values of the snapshot matrix"
+      }
+    ]
+  },
+  "limitations": "POD bases are optimal only for the snapshot data; reduced models may be inaccurate or unstable outside the training regime, and energy ranking can discard dynamically important low-energy modes.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "model reduction",
+    "snapshots",
+    "Galerkin projection",
+    "SVD"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,63 @@
+{
+  "id": "concept-holonomic-constraint",
+  "slug": "holonomic-constraint",
+  "name": "Holonomic constraint",
+  "aliases": [
+    "Kinematic constraint"
+  ],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-computational-multibody-dynamics",
+    "discipline-computational-spacecraft-dynamics"
+  ],
+  "plainDefinition": "A rule that restricts how parts of a machine can be positioned relative to each other — for example, the two ends of a rigid rod must always stay the same distance apart.",
+  "scientificDefinition": "A holonomic constraint is a relation among generalized coordinates and possibly time, Φ(q, t) = 0, that can be integrated to a position-level condition; each independent holonomic constraint removes one degree of freedom, in contrast to non-holonomic (velocity-level, non-integrable) constraints such as rolling without slipping.",
+  "purpose": "Holonomic constraints model joints (revolute, prismatic, spherical) and determine the mobility of mechanisms and the reaction forces in multibody simulations.",
+  "howItWorks": "Each joint contributes algebraic equations, e.g. a revolute joint in 3D forces two points to coincide and two axes to remain parallel (five equations). Differentiating once and twice gives velocity and acceleration constraints Φ_q q̇ = −Φ_t and Φ_q q̈ = γ used in the DAE solution; the Jacobian Φ_q also maps Lagrange multipliers to joint forces. The Grübler–Kutzbach count of coordinates minus independent constraints gives degrees of freedom.",
+  "whyItMatters": "Correct constraint formulation determines whether a mechanism model moves, locks, or becomes over-constrained with indeterminate forces.",
+  "example": "A pendulum written in Cartesian coordinates (x, y) has the holonomic constraint x² + y² − L² = 0, reducing two coordinates to one degree of freedom, the swing angle.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-automotive",
+    "industry-aerospace"
+  ],
+  "relatedConceptIds": [
+    "concept-differential-algebraic-equations",
+    "concept-baumgarte-stabilization",
+    "concept-rigid-body-equations-of-motion"
+  ],
+  "methodIds": [
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Holonomic constraint and its acceleration form",
+    "latex": "\\boldsymbol{\\Phi}(\\mathbf{q},t)=\\mathbf{0}\\ \\Rightarrow\\ \\boldsymbol{\\Phi}_{\\mathbf{q}}\\ddot{\\mathbf{q}}=-\\left(\\boldsymbol{\\Phi}_{\\mathbf{q}}\\dot{\\mathbf{q}}\\right)_{\\mathbf{q}}\\dot{\\mathbf{q}}-2\\boldsymbol{\\Phi}_{\\mathbf{q}t}\\dot{\\mathbf{q}}-\\boldsymbol{\\Phi}_{tt}",
+    "description": "Position-level constraint and its twice-differentiated acceleration form used in dynamic solution.",
+    "variables": [
+      {
+        "symbol": "\\boldsymbol{\\Phi}",
+        "meaning": "constraint vector"
+      },
+      {
+        "symbol": "\\boldsymbol{\\Phi}_{\\mathbf{q}}",
+        "meaning": "constraint Jacobian"
+      },
+      {
+        "symbol": "\\mathbf{q}",
+        "meaning": "generalized coordinates"
+      }
+    ]
+  },
+  "limitations": "Ideal joints ignore clearance, compliance and friction; redundant constraints common in real mechanisms (e.g. parallel linkages) make reaction forces statically indeterminate unless flexibility is modeled.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "kinematic constraint",
+    "joints",
+    "degrees of freedom",
+    "Grübler–Kutzbach"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,62 @@
+{
+  "id": "concept-conjugate-prior",
+  "slug": "conjugate-prior",
+  "name": "Conjugate prior",
+  "aliases": [
+    "Conjugate distribution"
+  ],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-bayesian-computation"
+  ],
+  "plainDefinition": "A choice of starting belief that, after combining with data, gives updated beliefs of the same mathematical family — making the Bayesian update a simple formula.",
+  "scientificDefinition": "A family of prior distributions is conjugate to a likelihood if the posterior belongs to the same family for every data set; exponential-family likelihoods admit conjugate priors whose hyperparameters update additively with sufficient statistics (e.g. Beta–Binomial, Gamma–Poisson, Normal–Normal, Dirichlet–Multinomial).",
+  "purpose": "Conjugacy yields closed-form posteriors, enables fast sequential updating and provides the full conditionals that make Gibbs sampling efficient.",
+  "howItWorks": "Write the likelihood in exponential-family form; the conjugate prior has the same functional dependence on the parameter. The posterior hyperparameters equal prior hyperparameters plus data summaries, interpretable as pseudo-observations. In hierarchical models, conditionally conjugate pieces are sampled exactly within Gibbs or variational updates.",
+  "whyItMatters": "It gives intuition about how priors and data combine and supports lightweight online inference in recommendation, A/B testing and filtering.",
+  "example": "With a Beta(2, 2) prior for a conversion rate and 30 conversions in 200 visits, the posterior is Beta(32, 172), whose mean 32/204 ≈ 0.157 can be updated instantly as new visits arrive.",
+  "industryIds": [
+    "industry-digital-commerce",
+    "industry-insurance",
+    "industry-healthcare"
+  ],
+  "relatedConceptIds": [
+    "concept-bayes-theorem",
+    "concept-gibbs-sampling",
+    "concept-multi-armed-bandit"
+  ],
+  "methodIds": [
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Beta–Binomial update",
+    "latex": "\\theta \\sim \\mathrm{Beta}(\\alpha, \\beta),\\ \\ y \\mid \\theta \\sim \\mathrm{Bin}(n, \\theta) \\ \\Rightarrow\\ \\theta \\mid y \\sim \\mathrm{Beta}(\\alpha + y,\\ \\beta + n - y)",
+    "description": "Successes and failures are added to the prior's pseudo-counts.",
+    "variables": [
+      {
+        "symbol": "\\alpha, \\beta",
+        "meaning": "prior pseudo-counts"
+      },
+      {
+        "symbol": "y",
+        "meaning": "number of successes"
+      },
+      {
+        "symbol": "n",
+        "meaning": "number of trials"
+      }
+    ]
+  },
+  "limitations": "Conjugate families can be too restrictive to express real prior knowledge, may imply unintended prior behavior (e.g. inverse-gamma priors on variances), and exist only for limited likelihoods.",
+  "references": [],
+  "difficulty": "beginner",
+  "keywords": [
+    "Beta–Binomial",
+    "exponential family",
+    "closed-form posterior",
+    "pseudo-counts"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

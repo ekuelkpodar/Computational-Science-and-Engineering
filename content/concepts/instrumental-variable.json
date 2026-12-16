@@ -1,0 +1,79 @@
+{
+  "id": "concept-instrumental-variable",
+  "slug": "instrumental-variable",
+  "name": "Instrumental variable",
+  "aliases": [
+    "IV",
+    "two-stage least squares"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-econometrics",
+    "discipline-computational-industrial-organization",
+    "discipline-computational-policy-analysis"
+  ],
+  "plainDefinition": "A way to measure cause and effect when the variable you care about is tangled up with hidden factors, by using a third variable that shifts it but affects the outcome only through it.",
+  "scientificDefinition": "An instrument z for an endogenous regressor x in y = βx + u satisfies relevance (Cov(z, x) ≠ 0) and exogeneity (Cov(z, u) = 0); then β = Cov(z, y)/Cov(z, x). With several instruments and regressors, two-stage least squares regresses x on z and then y on the fitted x̂; under heterogeneous effects IV identifies a local average treatment effect for compliers.",
+  "purpose": "It identifies causal effects in observational data where regressors are endogenous because of omitted variables, simultaneity (supply and demand) or measurement error.",
+  "howItWorks": "First stage: regress x on z and controls; check strength with the first-stage F-statistic (weak-instrument concerns below conventional thresholds; Anderson–Rubin tests remain valid with weak instruments). Second stage: regress y on fitted x̂, with corrected standard errors. Test overidentifying restrictions when possible. In demand estimation, cost shifters or rival product characteristics instrument for price.",
+  "whyItMatters": "Much of empirical economics and policy evaluation depends on IV to separate causation from correlation when experiments are unavailable.",
+  "example": "To estimate the effect of schooling on earnings, quarter of birth (which affects schooling through compulsory-attendance laws) has been used as an instrument.",
+  "industryIds": [
+    "industry-government",
+    "industry-business-consulting",
+    "industry-healthcare"
+  ],
+  "relatedConceptIds": [
+    "concept-generalized-method-of-moments",
+    "concept-difference-in-differences",
+    "concept-blp-demand-estimation",
+    "concept-regression-discontinuity-design"
+  ],
+  "methodIds": [
+    "method-causal-inference",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "IV estimator",
+    "latex": "\\hat\\beta_{IV} = \\frac{\\widehat{\\operatorname{Cov}}(z,y)}{\\widehat{\\operatorname{Cov}}(z,x)},\\qquad \\hat\\beta_{2SLS} = (X^{\\top}P_ZX)^{-1}X^{\\top}P_Zy",
+    "description": "Ratio of reduced-form to first-stage covariance; 2SLS uses the projection onto instruments P_Z.",
+    "variables": [
+      {
+        "symbol": "z",
+        "meaning": "instrument"
+      },
+      {
+        "symbol": "x",
+        "meaning": "endogenous regressor"
+      },
+      {
+        "symbol": "P_Z",
+        "meaning": "projection matrix Z(Z^TZ)^{-1}Z^T"
+      }
+    ]
+  },
+  "limitations": "Exogeneity is untestable and often contested; weak instruments produce biased, misleading estimates; and the LATE may not generalize to the population of policy interest.",
+  "references": [
+    {
+      "title": "Mostly Harmless Econometrics: An Empiricist's Companion",
+      "authors": [
+        "Joshua D. Angrist",
+        "Jörn-Steffen Pischke"
+      ],
+      "type": "book",
+      "year": 2009,
+      "publisher": "Princeton University Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "2SLS",
+    "endogeneity",
+    "LATE",
+    "weak instruments",
+    "causal inference"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

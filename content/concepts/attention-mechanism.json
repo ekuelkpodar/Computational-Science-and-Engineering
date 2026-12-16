@@ -1,0 +1,91 @@
+{
+  "id": "concept-attention-mechanism",
+  "slug": "attention-mechanism",
+  "name": "Attention mechanism",
+  "aliases": [
+    "Self-attention",
+    "Scaled dot-product attention"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-deep-learning",
+    "discipline-generative-artificial-intelligence",
+    "discipline-neural-operators"
+  ],
+  "plainDefinition": "A way for a neural network to decide, for each piece of its input, which other pieces are most relevant and to mix information from them accordingly — like highlighting the important words in a sentence.",
+  "scientificDefinition": "An attention mechanism computes a weighted combination of value vectors, where the weights are a normalized similarity between a query and a set of keys; scaled dot-product attention is Attention(Q,K,V) = softmax(QKᵀ/√d_k)V, and self-attention uses queries, keys and values derived from the same sequence via learned projections.",
+  "purpose": "It lets models capture long-range, content-dependent interactions without recurrence or fixed receptive fields, and is the core operation of transformers.",
+  "howItWorks": "Each token produces a query ('what am I looking for'), a key ('what do I contain') and a value ('what I will pass on'). Dot products between a query and all keys measure relevance; a softmax turns them into weights that sum to one; the output is the weighted sum of values. Multi-head attention runs several such operations in parallel on different learned subspaces. The cost is quadratic in sequence length, motivating sparse, linear and kernelized variants.",
+  "whyItMatters": "Attention made machine translation, large language models and vision transformers possible and is now used for PDE operators, protein structure and weather models.",
+  "example": "Translating 'The animal didn't cross the street because it was too tired', self-attention lets the representation of 'it' assign high weight to 'animal' rather than 'street', resolving the pronoun.",
+  "industryIds": [
+    "industry-artificial-intelligence",
+    "industry-telecommunications",
+    "industry-pharmaceuticals"
+  ],
+  "relatedConceptIds": [
+    "concept-transformer-architecture",
+    "concept-large-language-model",
+    "concept-recurrent-neural-network"
+  ],
+  "methodIds": [
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Scaled dot-product attention",
+    "latex": "\\mathrm{Attention}(\\mathbf Q,\\mathbf K,\\mathbf V) = \\mathrm{softmax}\\!\\left(\\frac{\\mathbf Q\\mathbf K^{\\top}}{\\sqrt{d_k}}\\right)\\mathbf V",
+    "description": "Outputs are softmax-weighted averages of values, weighted by query–key similarity.",
+    "variables": [
+      {
+        "symbol": "\\mathbf Q,\\mathbf K,\\mathbf V",
+        "meaning": "query, key and value matrices"
+      },
+      {
+        "symbol": "d_k",
+        "meaning": "key dimension used for scaling"
+      }
+    ]
+  },
+  "limitations": "Standard attention has O(n²) time and memory in sequence length n, attention weights are not reliable explanations of model reasoning, and the mechanism has no built-in notion of order without positional encodings.",
+  "references": [
+    {
+      "title": "Neural machine translation by jointly learning to align and translate",
+      "authors": [
+        "Dzmitry Bahdanau",
+        "Kyunghyun Cho",
+        "Yoshua Bengio"
+      ],
+      "year": 2015,
+      "type": "article",
+      "venue": "International Conference on Learning Representations (ICLR)",
+      "peerReviewed": true
+    },
+    {
+      "title": "Attention is all you need",
+      "authors": [
+        "Ashish Vaswani",
+        "Noam Shazeer",
+        "Niki Parmar",
+        "Jakob Uszkoreit",
+        "Llion Jones",
+        "Aidan N. Gomez",
+        "Łukasz Kaiser",
+        "Illia Polosukhin"
+      ],
+      "year": 2017,
+      "type": "article",
+      "venue": "Advances in Neural Information Processing Systems 30",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "self-attention",
+    "multi-head attention",
+    "query key value",
+    "softmax"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

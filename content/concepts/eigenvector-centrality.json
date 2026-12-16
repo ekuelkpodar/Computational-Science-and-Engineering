@@ -1,0 +1,75 @@
+{
+  "id": "concept-eigenvector-centrality",
+  "slug": "eigenvector-centrality",
+  "name": "Eigenvector centrality",
+  "aliases": [],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-network-science",
+    "discipline-computational-information-propagation"
+  ],
+  "plainDefinition": "Eigenvector centrality says a node is important if it is connected to other important nodes — it rewards being friends with influential friends.",
+  "scientificDefinition": "Eigenvector centrality x is the leading eigenvector of the adjacency matrix: A x = λ_max x, with x_i ≥ 0 by the Perron–Frobenius theorem for connected undirected networks. Katz centrality adds attenuated contributions of all walks, x = (I − αA)^{−1}𝟏, and remains well defined on directed acyclic parts.",
+  "purpose": "It captures recursive, network-wide influence that degree misses, which is relevant for prestige, spreading power and systemic importance.",
+  "howItWorks": "Start from a uniform score vector, repeatedly multiply by A and renormalize (power iteration) until convergence; the rate depends on the gap between the first and second eigenvalues. On directed networks with nodes that have no incoming links, scores collapse to zero, motivating Katz centrality or PageRank.",
+  "whyItMatters": "The leading eigenvalue and eigenvector also control dynamics: they determine epidemic thresholds and which nodes are most infected near threshold, linking structure to function.",
+  "example": "In an interbank lending network, a bank with modest direct exposure but links to heavily connected banks can have high eigenvector centrality and be systemically important.",
+  "industryIds": [
+    "industry-financial-services",
+    "industry-social-media",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-adjacency-matrix",
+    "concept-pagerank",
+    "concept-degree-centrality",
+    "concept-epidemic-threshold"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Eigenvector centrality",
+    "latex": "\\lambda_{\\max}\\, x_i = \\sum_{j} A_{ij}\\, x_j",
+    "description": "Each node's score is proportional to the sum of its neighbors' scores; the solution is the Perron eigenvector of A.",
+    "variables": [
+      {
+        "symbol": "x_i",
+        "meaning": "centrality of node i"
+      },
+      {
+        "symbol": "A_{ij}",
+        "meaning": "adjacency matrix"
+      },
+      {
+        "symbol": "\\lambda_{\\max}",
+        "meaning": "largest eigenvalue of A"
+      }
+    ]
+  },
+  "limitations": "On networks with hubs the eigenvector can localize on a few nodes, giving almost zero scores elsewhere; it is ill-defined for many directed networks and sensitive to a handful of edges around the hub.",
+  "references": [
+    {
+      "title": "Power and centrality: A family of measures",
+      "authors": [
+        "Phillip Bonacich"
+      ],
+      "year": 1987,
+      "type": "article",
+      "venue": "American Journal of Sociology",
+      "doi": "10.1086/228631",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "Perron-Frobenius",
+    "Katz centrality",
+    "spectral centrality",
+    "prestige"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,235 @@
+{
+  "id": "method-differential-equations",
+  "number": 2,
+  "slug": "differential-equations",
+  "name": "Differential equations",
+  "icon": "Waves",
+  "definition": "Differential-equation methods model how a system changes in time or space by relating unknown functions to their derivatives—ordinary differential equations (ODEs) for lumped systems and partial differential equations (PDEs) for fields—and solve them numerically by discretization.",
+  "whatItDoes": "This method family turns physical laws (conservation of mass, momentum, energy, charge, population balance) into ODE or PDE models and then discretizes them with time integrators and spatial schemes such as finite differences, finite volumes or finite elements. The discrete system is marched forward or solved as a large algebraic system, yielding trajectories or fields whose accuracy is controlled by mesh size, time step and the stability properties of the scheme.",
+  "whenToUse": [
+    "The system obeys known mechanistic laws expressible as rates of change, such as heat conduction, fluid flow or reaction kinetics",
+    "You need predictions in time or space at resolutions not observable experimentally",
+    "Parameters have physical meaning and the model must extrapolate beyond calibration data",
+    "Engineering design requires evaluating many what-if scenarios of a physical device"
+  ],
+  "whenNotToUse": [
+    "The governing mechanisms are unknown and only large observational data sets exist; data-driven models may be more appropriate",
+    "Discrete, individual-level heterogeneity dominates (few interacting agents, discrete events) and continuum averaging is invalid",
+    "Intrinsic randomness at small population sizes matters; deterministic ODEs then miss extinction or fluctuation effects"
+  ],
+  "requiredData": [
+    "Governing equations and constitutive relations",
+    "Initial conditions",
+    "Boundary conditions",
+    "Physical parameters and material properties",
+    "Geometry or computational mesh for PDEs"
+  ],
+  "assumptions": [
+    "The continuum hypothesis holds and quantities vary smoothly enough to define derivatives",
+    "The problem is well-posed (existence, uniqueness, continuous dependence on data)",
+    "Discretization error decreases as the mesh and time step are refined (consistency plus stability implies convergence)"
+  ],
+  "mathematicalFoundationIds": [
+    "math-ordinary-differential-equations",
+    "math-partial-differential-equations",
+    "math-numerical-analysis",
+    "math-functional-analysis",
+    "math-vector-calculus",
+    "math-conservation-laws"
+  ],
+  "costConsiderations": "Explicit schemes are cheap per step but limited by stability (CFL) conditions; stiff problems need implicit methods requiring nonlinear and linear solves each step. 3D PDE simulations can involve 10^6–10^10 unknowns and are dominated by sparse linear algebra and memory bandwidth, motivating multigrid, domain decomposition and GPU parallelism.",
+  "outputs": [
+    "Time trajectories of state variables",
+    "Spatial fields (temperature, velocity, stress, concentration)",
+    "Derived quantities such as fluxes, forces and eigenfrequencies",
+    "Discretization-error estimates"
+  ],
+  "applications": [
+    "Simulating airflow over wings and through turbines with the Navier–Stokes equations",
+    "Predicting structural deformation and stress with linear elasticity finite element models",
+    "Modeling drug concentration over time with compartmental pharmacokinetic ODEs",
+    "Weather and climate prediction by integrating the primitive equations of the atmosphere",
+    "Modeling epidemic spread with SIR-type compartment ODEs"
+  ],
+  "industryIds": [
+    "industry-aerospace",
+    "industry-automotive",
+    "industry-energy",
+    "industry-pharmaceuticals",
+    "industry-weather-forecasting",
+    "industry-civil-engineering",
+    "industry-semiconductor-manufacturing"
+  ],
+  "toolIds": [
+    "tool-scipy",
+    "tool-fenicsx",
+    "tool-openfoam",
+    "tool-deal-ii",
+    "tool-firedrake",
+    "tool-petsc",
+    "tool-diffrax",
+    "tool-comsol-multiphysics",
+    "tool-sciml"
+  ],
+  "educationalExamples": [
+    "Integrate a pendulum ODE with forward Euler and Runge–Kutta 4 and observe energy drift versus a symplectic integrator",
+    "Solve the 1D heat equation with explicit finite differences and watch the scheme blow up when the time step violates the stability limit",
+    "Solve a Poisson equation on an L-shaped domain with FEniCSx and refine the mesh near the re-entrant corner"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-runge-kutta-methods",
+      "name": "Runge–Kutta methods",
+      "description": "One-step ODE integrators that combine several stage evaluations of the right-hand side per step; RK4 and embedded pairs such as Dormand–Prince provide adaptive step-size control.",
+      "useCase": "Non-stiff ODE initial value problems in mechanics, kinetics and control",
+      "complexity": "s function evaluations per step for an s-stage method"
+    },
+    {
+      "id": "algorithm-bdf-implicit-integrators",
+      "name": "Backward differentiation formulas (BDF)",
+      "description": "Implicit linear multistep methods with large stability regions that solve a nonlinear system each step; used in stiff solvers such as CVODE and ode15s.",
+      "useCase": "Stiff chemical kinetics, circuit simulation and reaction networks",
+      "complexity": "One Newton solve with a Jacobian factorization per step"
+    },
+    {
+      "id": "algorithm-symplectic-integrators",
+      "name": "Symplectic integrators",
+      "description": "Geometric integrators such as Störmer–Verlet/leapfrog that preserve the symplectic structure of Hamiltonian flows, giving bounded energy error over very long times.",
+      "useCase": "Molecular dynamics, celestial mechanics and particle accelerators",
+      "complexity": "One force evaluation per step for velocity Verlet"
+    },
+    {
+      "id": "algorithm-finite-difference-method",
+      "name": "Finite difference method",
+      "description": "Replaces derivatives on a structured grid with Taylor-series difference stencils, producing sparse algebraic systems.",
+      "useCase": "PDEs on simple geometries: heat, wave and Poisson problems, seismic and atmospheric models"
+    },
+    {
+      "id": "algorithm-finite-volume-method",
+      "name": "Finite volume method",
+      "description": "Integrates conservation laws over control volumes and balances numerical fluxes through faces, guaranteeing discrete conservation; combined with Riemann solvers and limiters for shocks.",
+      "useCase": "Computational fluid dynamics and hyperbolic conservation laws"
+    },
+    {
+      "id": "algorithm-finite-element-method",
+      "name": "Finite element method",
+      "description": "Solves the weak (variational) form of a PDE using piecewise polynomial basis functions on an unstructured mesh, giving systematic error estimates and natural handling of complex geometry.",
+      "useCase": "Structural mechanics, electromagnetics, heat transfer and multiphysics on complex domains"
+    },
+    {
+      "id": "algorithm-spectral-methods",
+      "name": "Spectral methods",
+      "description": "Expand the solution in global basis functions (Fourier, Chebyshev) and achieve exponential convergence for smooth solutions.",
+      "useCase": "Turbulence simulation in periodic boxes, weather models, quantum dynamics",
+      "complexity": "O(N log N) per step using FFT"
+    },
+    {
+      "id": "algorithm-method-of-lines",
+      "name": "Method of lines",
+      "description": "Discretizes space only, turning a PDE into a large ODE system that is then handed to a mature adaptive time integrator.",
+      "useCase": "Parabolic reaction–diffusion and transport problems"
+    },
+    {
+      "id": "algorithm-discontinuous-galerkin-method",
+      "name": "Discontinuous Galerkin method",
+      "description": "A finite element approach with discontinuous polynomial spaces coupled through numerical fluxes, combining high order with local conservation.",
+      "useCase": "High-order simulations of wave propagation, aeroacoustics and shocks"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-numerical-methods",
+    "method-linear-algebra",
+    "method-dynamical-systems",
+    "method-multiphysics-modeling",
+    "method-scientific-machine-learning"
+  ],
+  "equations": [
+    {
+      "name": "Initial value problem",
+      "latex": "\\frac{d\\mathbf{y}}{dt} = \\mathbf{f}(t, \\mathbf{y}), \\quad \\mathbf{y}(t_0) = \\mathbf{y}_0",
+      "description": "The general first-order ODE system; any higher-order ODE can be rewritten in this form and passed to a time integrator.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{y}",
+          "meaning": "state vector"
+        },
+        {
+          "symbol": "\\mathbf{f}",
+          "meaning": "right-hand side describing rates of change"
+        },
+        {
+          "symbol": "\\mathbf{y}_0",
+          "meaning": "initial state"
+        }
+      ]
+    },
+    {
+      "name": "CFL condition",
+      "latex": "\\frac{|u|\\,\\Delta t}{\\Delta x} \\le C_{\\max}",
+      "description": "For explicit schemes for advection, information must not travel more than a fraction of a cell per time step, otherwise the scheme becomes unstable.",
+      "variables": [
+        {
+          "symbol": "u",
+          "meaning": "wave or advection speed"
+        },
+        {
+          "symbol": "\\Delta t",
+          "meaning": "time step"
+        },
+        {
+          "symbol": "\\Delta x",
+          "meaning": "grid spacing"
+        },
+        {
+          "symbol": "C_{\\max}",
+          "meaning": "scheme-dependent maximum Courant number"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Solving Ordinary Differential Equations I: Nonstiff Problems",
+      "authors": [
+        "Ernst Hairer",
+        "Syvert P. Nørsett",
+        "Gerhard Wanner"
+      ],
+      "year": 1993,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Finite Difference Methods for Ordinary and Partial Differential Equations",
+      "authors": [
+        "Randall J. LeVeque"
+      ],
+      "year": 2007,
+      "type": "book",
+      "publisher": "SIAM"
+    },
+    {
+      "title": "The Mathematical Theory of Finite Element Methods",
+      "authors": [
+        "Susanne C. Brenner",
+        "L. Ridgway Scott"
+      ],
+      "year": 2008,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "ODE",
+    "PDE",
+    "time integration",
+    "finite element",
+    "finite volume",
+    "stiffness",
+    "stability"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

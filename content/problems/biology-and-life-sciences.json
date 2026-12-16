@@ -1,0 +1,1946 @@
+[
+  {
+    "id": "problem-model-population-dynamics",
+    "slug": "model-population-dynamics",
+    "title": "Model population dynamics",
+    "theme": "biology-and-life-sciences",
+    "description": "Populations of animals, plants, microbes or cells grow, decline and oscillate under density dependence, predation, harvesting and environmental noise. Difference and differential equation models, matrix projection models and individual-based simulations fitted to census or capture-recapture data estimate growth rates, carrying capacity and extinction risk.",
+    "synonyms": [
+      "How do I model how a population grows over time?",
+      "population growth model logistic",
+      "predator prey model Lotka-Volterra",
+      "matrix population model projection",
+      "extinction risk population viability analysis",
+      "fitting a population model to census data"
+    ],
+    "keywords": [
+      "population dynamics",
+      "density dependence",
+      "matrix projection model",
+      "carrying capacity",
+      "stochastic population model",
+      "population viability"
+    ],
+    "disciplineIds": [
+      "discipline-computational-population-biology",
+      "discipline-computational-population-ecology",
+      "discipline-mathematical-biology",
+      "discipline-computational-ecosystem-dynamics",
+      "discipline-computational-adaptive-dynamics"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-dynamical-systems",
+      "method-stochastic-modeling",
+      "method-statistical-inference",
+      "method-agent-based-modeling"
+    ],
+    "approaches": [
+      "Start with exponential, logistic and Ricker models and compare them against observed census series before adding structure",
+      "Use stage- or age-structured matrix projection models when vital rates differ strongly between life stages",
+      "Add demographic and environmental stochasticity to estimate quasi-extinction probabilities rather than a single trajectory",
+      "Fit with state-space models that separate process noise from observation error, since counts are never exact"
+    ],
+    "algorithms": [
+      "Leslie and Lefkovitch matrix projection with eigenvalue analysis",
+      "Ricker and Beverton-Holt discrete recruitment models",
+      "Gillespie simulation for small-population demographic stochasticity",
+      "Kalman and particle filtering of state-space population models",
+      "elasticity and life-table response experiment analysis"
+    ],
+    "inputs": [
+      "Time series of abundance counts or indices",
+      "stage- or age-specific survival and fecundity estimates",
+      "capture-recapture or mark-resight histories",
+      "environmental covariates such as rainfall or temperature",
+      "harvest or removal records"
+    ],
+    "outputs": [
+      "Estimated intrinsic growth rate and carrying capacity",
+      "projected abundance trajectories with uncertainty",
+      "population growth rate and stable stage distribution",
+      "elasticities showing which vital rate matters most",
+      "quasi-extinction probability over a defined horizon"
+    ],
+    "dataRequirements": "Needs an abundance series long enough to see density dependence (typically ten or more time points), with a documented and ideally constant survey protocol; capture-recapture data are required to separate survival from emigration, and observation error must be estimated rather than assumed zero.",
+    "toolIds": [
+      "tool-r",
+      "tool-pymc",
+      "tool-scipy",
+      "tool-mesa",
+      "tool-stan",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "One-step-ahead prediction error on held-out census years",
+      "coverage of posterior predictive intervals",
+      "estimated population growth rate with confidence bounds",
+      "elasticity ranking stability across resampled datasets",
+      "comparison of candidate models by information criteria"
+    ],
+    "limitations": [
+      "Short, noisy census series rarely distinguish density dependence from observation error; both fit equally well",
+      "Survey effort changes over time and is often undocumented, creating trends that are purely methodological",
+      "Deterministic models ignore demographic stochasticity, which dominates behavior in small populations",
+      "Vital rates estimated in one period are assumed constant, but they shift with climate and management",
+      "Extinction probabilities are extremely sensitive to assumed noise structure and should be reported as ranges, not points"
+    ],
+    "exampleProject": "Fit exponential, logistic and Ricker models to a long-running public bird or fish abundance series within a state-space framework that separates process and observation noise, compare the three by information criteria, then project 50 years forward with environmental stochasticity and report quasi-extinction probability under two harvest levels.",
+    "alternatives": [
+      "Individual-based simulation when spatial structure and individual variation drive the dynamics",
+      "Integral projection models when a continuous trait such as size, not discrete stage, governs vital rates",
+      "Simple trend regression when only the direction of change is needed"
+    ],
+    "industryIds": [
+      "industry-environmental-services",
+      "industry-agriculture",
+      "industry-government",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-predict-protein-structure",
+    "slug": "predict-protein-structure",
+    "title": "Predict the three-dimensional structure of a protein",
+    "theme": "biology-and-life-sciences",
+    "description": "A protein's function follows from its fold, but experimental structure determination is slow and fails for many targets. Deep-learning structure predictors infer coordinates from sequence and evolutionary coupling information, and the resulting models must be judged by their own confidence estimates and by whether the region of interest is well determined.",
+    "synonyms": [
+      "How do I predict a protein's 3D structure from its sequence?",
+      "AlphaFold structure prediction",
+      "protein folding prediction deep learning",
+      "homology modeling protein structure",
+      "predicted aligned error interpretation",
+      "coevolution contact prediction"
+    ],
+    "keywords": [
+      "protein structure prediction",
+      "multiple sequence alignment",
+      "coevolution",
+      "model confidence",
+      "homology modeling",
+      "structural bioinformatics"
+    ],
+    "disciplineIds": [
+      "discipline-computational-structural-biology",
+      "discipline-bioinformatics",
+      "discipline-computational-biophysics",
+      "discipline-deep-learning",
+      "discipline-computational-molecular-biology"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-molecular-simulation",
+      "method-statistical-inference",
+      "method-computational-geometry"
+    ],
+    "approaches": [
+      "Build a deep multiple sequence alignment and run a deep-learning predictor, reading per-residue and pairwise confidence rather than just the coordinates",
+      "Fall back on template-based homology modeling when close homologs of known structure exist",
+      "Use coevolutionary contact prediction to sanity-check long-range contacts in low-confidence regions",
+      "Relax and validate the model with molecular dynamics or geometry checks before using it for docking or design"
+    ],
+    "algorithms": [
+      "AlphaFold-style evoformer and structure-module architectures",
+      "direct coupling analysis and pseudo-likelihood contact prediction",
+      "template-based comparative modeling with loop refinement",
+      "Rosetta energy minimization and side-chain repacking",
+      "MolProbity-style stereochemical validation"
+    ],
+    "inputs": [
+      "Target protein sequence",
+      "multiple sequence alignment from large sequence databases",
+      "homologous structural templates where available",
+      "known cofactors, ligands and oligomeric state",
+      "experimental restraints such as crosslinks or small-angle scattering, when available"
+    ],
+    "outputs": [
+      "Predicted atomic coordinates",
+      "per-residue confidence scores and predicted aligned error matrices",
+      "predicted contact and distance maps",
+      "assessment of which domains and interfaces are reliable",
+      "validated model ready for downstream docking or design"
+    ],
+    "dataRequirements": "Requires a sequence with a sufficiently deep alignment; orphan sequences and rapidly evolving regions yield low-confidence models. Experimental validation data, cofactor information and oligomeric state must be supplied separately, since predictors return a single apo-like conformation by default.",
+    "toolIds": [
+      "tool-alphafold",
+      "tool-pymol",
+      "tool-rosetta",
+      "tool-biopython",
+      "tool-pytorch",
+      "tool-ase",
+      "tool-gromacs"
+    ],
+    "metrics": [
+      "Template modeling score and global distance test against experimental structures",
+      "per-residue confidence score distribution",
+      "predicted aligned error in the region of interest",
+      "stereochemical quality from geometry validation",
+      "contact precision for long-range contacts"
+    ],
+    "limitations": [
+      "Confident predictions describe one conformation; proteins that switch between states are represented by whichever state training data favored",
+      "Intrinsically disordered regions are predicted with low confidence by design and must not be interpreted as folded",
+      "Accuracy degrades sharply for sequences with shallow alignments, including many viral and orphan proteins",
+      "Predicted complexes and interfaces are substantially less reliable than single-chain folds",
+      "Effects of point mutations on stability are not reliably captured, so predicted structures cannot substitute for mutational experiments"
+    ],
+    "exampleProject": "Take a protein with a recently released experimental structure, generate a prediction, then compute the template modeling score overall and per domain, and check whether the regions where the prediction disagrees most with experiment are also the regions the model flagged as low confidence.",
+    "alternatives": [
+      "Experimental determination by cryo-electron microscopy, crystallography or NMR, which remains the reference standard",
+      "Coarse-grained or threading-based fold recognition for very large or repetitive proteins",
+      "Molecular dynamics with enhanced sampling when conformational ensembles rather than a single fold are needed"
+    ],
+    "industryIds": [
+      "industry-biotechnology",
+      "industry-pharmaceuticals",
+      "industry-scientific-research",
+      "industry-healthcare"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-assemble-and-annotate-a-genome",
+    "slug": "assemble-and-annotate-a-genome",
+    "title": "Assemble and annotate a genome from sequencing reads",
+    "theme": "biology-and-life-sciences",
+    "description": "Sequencers produce millions of short or long reads that must be assembled into contiguous sequence and then annotated with genes, repeats and regulatory features. Assembly algorithms trade contiguity against accuracy, and annotation quality depends heavily on available evidence from related species and expression data.",
+    "synonyms": [
+      "How do I assemble a genome from sequencing reads?",
+      "de novo genome assembly pipeline",
+      "long read assembly algorithm",
+      "genome annotation gene prediction",
+      "scaffolding and polishing assembly",
+      "assembly quality assessment BUSCO"
+    ],
+    "keywords": [
+      "de novo assembly",
+      "de Bruijn graph",
+      "long reads",
+      "scaffolding",
+      "gene prediction",
+      "assembly quality"
+    ],
+    "disciplineIds": [
+      "discipline-computational-genomics",
+      "discipline-bioinformatics",
+      "discipline-computational-molecular-biology",
+      "discipline-algorithm-engineering",
+      "discipline-computational-genetics"
+    ],
+    "methodIds": [
+      "method-numerical-methods",
+      "method-statistical-inference",
+      "method-machine-learning",
+      "method-information-theory"
+    ],
+    "approaches": [
+      "Assemble short reads with de Bruijn graph assemblers, or long reads with overlap-layout-consensus and string-graph approaches",
+      "Scaffold contigs using long-range information such as Hi-C or optical maps, then polish with high-accuracy reads",
+      "Annotate protein-coding genes by combining ab initio prediction, protein homology and assembled transcript evidence",
+      "Assess completeness and correctness with single-copy ortholog benchmarks and read remapping before publishing the assembly"
+    ],
+    "algorithms": [
+      "de Bruijn graph assembly with k-mer error correction",
+      "overlap-layout-consensus and string-graph long-read assembly",
+      "Hi-C scaffolding by contact-frequency clustering and ordering",
+      "hidden Markov model gene prediction (Augustus-style)",
+      "repeat identification and masking by library and de novo methods"
+    ],
+    "inputs": [
+      "Raw sequencing reads with quality scores",
+      "estimated genome size and ploidy from k-mer spectra",
+      "long-range linking data (Hi-C, linked reads or optical maps)",
+      "RNA sequencing data for annotation evidence",
+      "protein sequences from related species"
+    ],
+    "outputs": [
+      "Assembled contigs and scaffolds in FASTA format",
+      "assembly statistics: contiguity, size and duplication",
+      "gene and repeat annotation files",
+      "completeness assessment against conserved orthologs",
+      "flagged misassemblies and collapsed repeats"
+    ],
+    "dataRequirements": "Needs sufficient sequencing depth for the chosen technology, a k-mer-based genome size and heterozygosity estimate before assembly, long-range data for chromosome-scale scaffolding, and transcript or protein evidence for annotation; highly repetitive or polyploid genomes require long reads and much greater care.",
+    "toolIds": [
+      "tool-samtools",
+      "tool-blast",
+      "tool-biopython",
+      "tool-nextflow",
+      "tool-snakemake",
+      "tool-gatk",
+      "tool-bioconductor"
+    ],
+    "metrics": [
+      "Contig and scaffold N50 and L50",
+      "proportion of complete, duplicated and missing single-copy orthologs",
+      "read mapping rate back to the assembly",
+      "base-level consensus accuracy estimate",
+      "number of structural discrepancies against a reference or linkage map"
+    ],
+    "limitations": [
+      "Repeats longer than the read length collapse, silently shortening the assembly and merging paralogs",
+      "High heterozygosity produces duplicated haplotypes that inflate assembly size and ortholog duplication counts",
+      "Contiguity statistics such as N50 reward large scaffolds even when they are misjoined",
+      "Annotation inherits bias from related-species evidence, so lineage-specific genes are systematically missed",
+      "Assemblies of polyploid and highly repetitive genomes remain fundamentally ambiguous with current data types"
+    ],
+    "exampleProject": "Assemble a small public bacterial or fungal long-read dataset, polish it with high-accuracy reads, then quantify completeness with a conserved single-copy ortholog benchmark and compare against a short-read-only assembly of the same organism to show how contiguity and gene completeness differ.",
+    "alternatives": [
+      "Reference-guided mapping and variant calling when a good reference exists and a new assembly is unnecessary",
+      "Metagenome-assembled genome binning when the sample is a community rather than an isolate",
+      "Targeted sequencing of specific loci when the whole genome is not required"
+    ],
+    "industryIds": [
+      "industry-biotechnology",
+      "industry-agriculture",
+      "industry-healthcare",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-identify-cell-types-from-single-cell-data",
+    "slug": "identify-cell-types-from-single-cell-data",
+    "title": "Identify cell types from single-cell measurements",
+    "theme": "biology-and-life-sciences",
+    "description": "Single-cell RNA sequencing measures thousands of genes in tens of thousands of individual cells, and the first task is deciding which cells are which type or state. Normalization, dimensionality reduction, clustering and marker-based or reference-based annotation turn a sparse count matrix into an interpretable cell atlas.",
+    "synonyms": [
+      "How do I annotate cell types in single-cell RNA-seq data?",
+      "scRNA-seq clustering pipeline",
+      "cell type annotation reference mapping",
+      "batch effect correction single cell",
+      "marker gene identification clusters",
+      "UMAP embedding single cell analysis"
+    ],
+    "keywords": [
+      "single-cell RNA sequencing",
+      "clustering",
+      "dimensionality reduction",
+      "batch correction",
+      "marker genes",
+      "cell atlas"
+    ],
+    "disciplineIds": [
+      "discipline-computational-single-cell-biology",
+      "discipline-computational-transcriptomics",
+      "discipline-bioinformatics",
+      "discipline-computational-cellular-biology",
+      "discipline-statistical-learning"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-statistical-inference",
+      "method-topological-data-analysis",
+      "method-information-theory"
+    ],
+    "approaches": [
+      "Filter low-quality cells and ambient RNA, normalize counts, and select highly variable genes before any embedding",
+      "Reduce dimensionality with principal components, then cluster on a shared nearest-neighbor graph with Leiden or Louvain",
+      "Annotate clusters by canonical marker expression and by label transfer from an existing reference atlas, and reconcile disagreements",
+      "Integrate samples with batch-aware methods and verify that biological signal survives rather than being removed with the batch"
+    ],
+    "algorithms": [
+      "Leiden and Louvain community detection on k-nearest-neighbor graphs",
+      "principal component analysis and UMAP for structure visualization",
+      "Harmony and mutual nearest neighbor batch integration",
+      "Wilcoxon rank-sum and negative-binomial differential expression for markers",
+      "reference-based label transfer by anchor matching"
+    ],
+    "inputs": [
+      "Cell-by-gene count matrix with barcodes",
+      "sample, donor and batch metadata",
+      "quality metrics: mitochondrial fraction, detected genes, doublet scores",
+      "reference atlas or curated marker gene lists",
+      "experimental design including dissociation protocol"
+    ],
+    "outputs": [
+      "Cluster assignments and cell-type labels per cell",
+      "marker gene lists per cluster with statistics",
+      "two-dimensional embeddings for inspection",
+      "cell-type composition per sample",
+      "doublet and low-quality cell flags"
+    ],
+    "dataRequirements": "Needs raw count matrices with per-cell quality metrics and complete batch and donor metadata; dissociation protocol differences change which cell types survive, so composition comparisons between samples processed differently are not interpretable without explicit controls.",
+    "toolIds": [
+      "tool-scanpy",
+      "tool-seurat",
+      "tool-bioconductor",
+      "tool-scikit-learn",
+      "tool-r",
+      "tool-pandas",
+      "tool-pytorch"
+    ],
+    "metrics": [
+      "Cluster stability under resampling and parameter changes",
+      "silhouette score in the integrated embedding",
+      "agreement with reference-atlas label transfer",
+      "fraction of cells confidently annotated",
+      "mixing metrics showing batch integration without loss of cell-type separation"
+    ],
+    "limitations": [
+      "Clustering resolution is a free parameter: the same data yields five or fifty cell types depending on the setting",
+      "UMAP distances and cluster shapes are not quantitatively meaningful and routinely over-interpreted",
+      "Batch correction can remove genuine biological differences between conditions along with technical effects",
+      "Dissociation stress and ambient RNA create artifactual clusters and marker genes",
+      "Rare cell types fall below detection in standard experiments, so their absence is not evidence of absence"
+    ],
+    "exampleProject": "Process a public peripheral blood single-cell dataset from two donors: filter cells, integrate the donors, cluster at three resolutions, annotate with canonical markers and with reference label transfer, and report where the two annotation routes disagree and what resolution choice does to the inferred number of T cell subtypes.",
+    "alternatives": [
+      "Flow and mass cytometry when a defined protein marker panel is sufficient and throughput matters",
+      "Spatial transcriptomics when tissue location is part of the question",
+      "Bulk RNA sequencing with deconvolution when only composition shifts are of interest"
+    ],
+    "industryIds": [
+      "industry-biotechnology",
+      "industry-pharmaceuticals",
+      "industry-healthcare",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-reconstruct-phylogenetic-trees",
+    "slug": "reconstruct-phylogenetic-trees",
+    "title": "Reconstruct evolutionary relationships from sequences",
+    "theme": "biology-and-life-sciences",
+    "description": "Inferring how species, genes or pathogen lineages are related requires turning aligned sequences into a tree with branch lengths and support values. Maximum likelihood and Bayesian methods under explicit substitution models dominate, but alignment error, model misspecification and incomplete lineage sorting all distort the result.",
+    "synonyms": [
+      "How do I build a phylogenetic tree from DNA sequences?",
+      "maximum likelihood phylogeny inference",
+      "Bayesian phylogenetics MCMC",
+      "molecular clock divergence time estimation",
+      "species tree versus gene tree",
+      "bootstrap support phylogenetic tree"
+    ],
+    "keywords": [
+      "phylogenetics",
+      "substitution model",
+      "maximum likelihood",
+      "molecular clock",
+      "bootstrap support",
+      "coalescent"
+    ],
+    "disciplineIds": [
+      "discipline-computational-evolutionary-biology",
+      "discipline-bioinformatics",
+      "discipline-computational-population-genetics",
+      "discipline-computational-molecular-biology",
+      "discipline-computational-inference"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-monte-carlo-simulation",
+      "method-network-modeling"
+    ],
+    "approaches": [
+      "Align sequences carefully and trim ambiguously aligned regions, since alignment error propagates directly into topology",
+      "Select a substitution and partition model by information criteria, then infer the tree by maximum likelihood with bootstrap support",
+      "Use Bayesian inference with relaxed molecular clocks when divergence times and their uncertainty are needed",
+      "Reconcile gene trees into a species tree with coalescent methods when loci disagree, rather than concatenating blindly"
+    ],
+    "algorithms": [
+      "maximum likelihood tree search with subtree pruning and regrafting",
+      "Markov chain Monte Carlo over tree space with Metropolis-coupling",
+      "general time-reversible substitution models with rate heterogeneity",
+      "ultrafast bootstrap and approximate likelihood ratio support",
+      "multispecies coalescent summary methods for species-tree estimation"
+    ],
+    "inputs": [
+      "Homologous sequences from the taxa of interest",
+      "a reliable multiple sequence alignment",
+      "outgroup sequences for rooting",
+      "calibration points such as fossil ages or sampling dates for dated trees",
+      "locus partitioning information"
+    ],
+    "outputs": [
+      "Tree topology with branch lengths",
+      "node support values",
+      "estimated divergence times with credible intervals",
+      "substitution rate estimates per partition",
+      "measures of gene tree discordance"
+    ],
+    "dataRequirements": "Requires orthologous sequences with sufficient variable sites for the timescale involved, a defensible alignment, and independent calibrations for dated analyses; paralogs mistaken for orthologs are the single most damaging data problem, and poorly sampled taxa produce long-branch artifacts.",
+    "toolIds": [
+      "tool-blast",
+      "tool-biopython",
+      "tool-r",
+      "tool-bioconductor",
+      "tool-numpy",
+      "tool-nextflow"
+    ],
+    "metrics": [
+      "Bootstrap and posterior support at key nodes",
+      "likelihood or marginal likelihood comparison across models",
+      "topological distance between trees from independent loci",
+      "effective sample size and convergence diagnostics for Bayesian runs",
+      "concordance factors across gene trees"
+    ],
+    "limitations": [
+      "Alignment errors create spurious support for wrong topologies, and support values do not reveal this",
+      "Long-branch attraction groups rapidly evolving taxa together regardless of true relationships",
+      "High bootstrap support measures repeatability under resampling, not correctness",
+      "Divergence time estimates depend heavily on calibration priors, which are often loosely justified",
+      "Gene trees genuinely differ from species trees through incomplete lineage sorting and introgression, so a single tree can be the wrong representation"
+    ],
+    "exampleProject": "Assemble a public multi-gene dataset for a well-studied clade, infer per-gene maximum likelihood trees and a concatenated tree, quantify discordance with concordance factors, then compare the concatenated topology against a coalescent species tree and discuss which nodes are sensitive to the choice.",
+    "alternatives": [
+      "Distance-based neighbor-joining for very large datasets where likelihood is infeasible",
+      "Phylogenetic networks when reticulation, hybridization or recombination is expected",
+      "Morphological and combined-evidence phylogenetics for taxa with fossil data"
+    ],
+    "industryIds": [
+      "industry-biotechnology",
+      "industry-public-health",
+      "industry-environmental-services",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-infer-gene-regulatory-networks",
+    "slug": "infer-gene-regulatory-networks",
+    "title": "Infer gene regulatory networks from expression data",
+    "theme": "biology-and-life-sciences",
+    "description": "Which transcription factors control which genes is rarely measured directly, so networks are inferred from expression variation across conditions, time or perturbations. Correlation, information-theoretic, regression and dynamic Bayesian approaches each recover different aspects, and validation against perturbation data is what separates signal from co-expression.",
+    "synonyms": [
+      "How do I infer which genes regulate which from expression data?",
+      "gene regulatory network inference methods",
+      "transcription factor target prediction expression",
+      "mutual information network ARACNE",
+      "dynamic Bayesian network gene expression",
+      "regulon inference single cell"
+    ],
+    "keywords": [
+      "gene regulatory network",
+      "network inference",
+      "mutual information",
+      "transcription factor",
+      "perturbation",
+      "regulon"
+    ],
+    "disciplineIds": [
+      "discipline-computational-systems-biology",
+      "discipline-computational-transcriptomics",
+      "discipline-bioinformatics",
+      "discipline-network-medicine",
+      "discipline-computational-molecular-biology"
+    ],
+    "methodIds": [
+      "method-network-modeling",
+      "method-statistical-inference",
+      "method-machine-learning",
+      "method-information-theory",
+      "method-causal-inference"
+    ],
+    "approaches": [
+      "Estimate pairwise association with mutual information or correlation, then prune indirect edges with data-processing-inequality arguments",
+      "Use tree-based or regularized regression to predict each gene's expression from candidate regulators, ranking edges by importance",
+      "Fit dynamic Bayesian or ordinary differential equation models when time-course data allow directionality to be estimated",
+      "Constrain the search space with motif and chromatin-accessibility evidence, and validate edges against independent perturbation experiments"
+    ],
+    "algorithms": [
+      "ARACNE-style mutual information networks with data processing inequality pruning",
+      "GENIE3 and GRNBoost random-forest regression on regulators",
+      "dynamic Bayesian network structure learning",
+      "ordinary differential equation-based network identification with sparsity penalties",
+      "motif enrichment scanning for transcription-factor binding sites"
+    ],
+    "inputs": [
+      "Expression matrices across many conditions, time points or single cells",
+      "list of candidate transcription factors",
+      "perturbation data such as knockouts or overexpression",
+      "chromatin accessibility or binding data where available",
+      "experimental design and batch structure"
+    ],
+    "outputs": [
+      "Ranked regulator-target edge list with scores",
+      "inferred network topology and regulatory modules",
+      "predicted direction of regulation where identifiable",
+      "network hubs and bottleneck regulators",
+      "validation performance against held-out perturbations"
+    ],
+    "dataRequirements": "Needs expression measured across enough independent conditions or perturbations to break correlation ties; time courses need dense sampling relative to regulatory timescales, and a held-out perturbation set is essential because co-expression alone cannot establish regulation.",
+    "toolIds": [
+      "tool-scanpy",
+      "tool-bioconductor",
+      "tool-scikit-learn",
+      "tool-networkx",
+      "tool-pgmpy",
+      "tool-r",
+      "tool-copasi"
+    ],
+    "metrics": [
+      "Area under the precision-recall curve against curated gold-standard edges",
+      "recovery rate of known perturbation responses",
+      "network sparsity and degree distribution plausibility",
+      "stability of inferred edges across bootstrap resamples",
+      "predictive accuracy on held-out conditions"
+    ],
+    "limitations": [
+      "Co-expression does not imply regulation; indirect and confounded edges dominate most inferred networks",
+      "Gold-standard interaction sets are small and biased toward well-studied regulators, inflating apparent precision for those",
+      "Steady-state data cannot resolve direction without perturbations or time resolution",
+      "Single-cell data are sparse and dropout-prone, which distorts mutual information estimates",
+      "Transcription-factor activity, not transcript abundance, drives regulation, and the two are often decoupled"
+    ],
+    "exampleProject": "Use a public prokaryotic expression compendium with a curated regulatory network, run a mutual-information method and a random-forest regression method, compare area under the precision-recall curve against the curated edges, then test whether edges unique to each method are supported by binding-motif enrichment.",
+    "alternatives": [
+      "Direct measurement of binding by chromatin immunoprecipitation sequencing",
+      "Perturb-seq style pooled CRISPR screens with single-cell readout for causal edges",
+      "Mechanistic pathway models curated from literature when the system is small and well studied"
+    ],
+    "industryIds": [
+      "industry-biotechnology",
+      "industry-pharmaceuticals",
+      "industry-healthcare",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-design-a-synthetic-gene-circuit",
+    "slug": "design-a-synthetic-gene-circuit",
+    "title": "Design a synthetic gene circuit that behaves predictably",
+    "theme": "biology-and-life-sciences",
+    "description": "Engineering cells to sense, compute and respond requires circuits of promoters, regulators and reporters whose behavior can be predicted before building them. Deterministic and stochastic kinetic models, part characterization data and design automation tools turn a desired input-output behavior into a candidate DNA design and a testable prediction.",
+    "synonyms": [
+      "How do I design a genetic circuit like a toggle switch?",
+      "synthetic biology circuit modeling",
+      "genetic toggle switch repressilator simulation",
+      "biological part characterization model",
+      "genetic design automation",
+      "stochastic gene expression noise model"
+    ],
+    "keywords": [
+      "synthetic biology",
+      "genetic circuit",
+      "toggle switch",
+      "stochastic gene expression",
+      "part characterization",
+      "design automation"
+    ],
+    "disciplineIds": [
+      "discipline-computational-synthetic-biology",
+      "discipline-computational-systems-biology",
+      "discipline-computational-biochemical-engineering",
+      "discipline-mathematical-biology",
+      "discipline-computational-molecular-biology"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-stochastic-modeling",
+      "method-dynamical-systems",
+      "method-mathematical-optimization",
+      "method-monte-carlo-simulation"
+    ],
+    "approaches": [
+      "Model transcription and translation with Hill-function ordinary differential equations to predict steady states and bistability",
+      "Switch to the chemical master equation or Gillespie simulation when low copy numbers make noise functionally important",
+      "Characterize each part's transfer function experimentally and compose circuits from measured response curves",
+      "Analyze the design for host burden, retroactivity and context dependence before committing to synthesis"
+    ],
+    "algorithms": [
+      "Gillespie stochastic simulation algorithm and tau-leaping",
+      "bifurcation analysis and continuation for bistable circuit design",
+      "Hill-function transfer-function composition for logic design",
+      "parameter sensitivity and robustness analysis",
+      "constraint-based part selection and sequence design"
+    ],
+    "inputs": [
+      "Characterized part transfer functions (promoter strength, repressor dissociation constants)",
+      "desired input-output specification",
+      "host chassis growth and resource parameters",
+      "reporter calibration data in absolute units",
+      "intended induction and measurement protocol"
+    ],
+    "outputs": [
+      "Predicted steady-state and dynamic circuit responses",
+      "parameter regions giving the desired behavior (for example bistability)",
+      "predicted expression noise distributions",
+      "candidate DNA designs with part assignments",
+      "robustness and burden assessment"
+    ],
+    "dataRequirements": "Needs part characterization measured in the intended host and growth condition in calibrated units; strengths measured in a different chassis or medium transfer poorly, and single-cell distributions rather than population means are required for any noise prediction.",
+    "toolIds": [
+      "tool-copasi",
+      "tool-tellurium",
+      "tool-scipy",
+      "tool-numpy",
+      "tool-pymc",
+      "tool-rdkit"
+    ],
+    "metrics": [
+      "Agreement between predicted and measured transfer functions",
+      "fold change between circuit states",
+      "size of the parameter region supporting the target behavior",
+      "predicted versus observed expression noise (coefficient of variation)",
+      "growth burden relative to a control strain"
+    ],
+    "limitations": [
+      "Part behavior is highly context dependent: the same promoter behaves differently with a different ribosome binding site or neighboring sequence",
+      "Host resource competition couples circuits that the model treats as independent",
+      "Parameters are often fitted to population averages and then used to predict single-cell behavior, which does not follow",
+      "Evolutionary instability degrades burdensome circuits over generations, a failure mode models usually ignore",
+      "Predictions guide design and are not a substitute for staged experimental validation under institutional biosafety oversight"
+    ],
+    "exampleProject": "Implement the classic two-repressor toggle switch as both an ordinary differential equation model and a Gillespie stochastic model, map the parameter region where bistability exists, then show how reducing plasmid copy number changes the predicted switching rate between states.",
+    "alternatives": [
+      "Directed evolution and screening of circuit libraries when predictive models are unreliable",
+      "Cell-free expression prototyping for fast part characterization before in-vivo testing",
+      "Empirical combinatorial assembly with high-throughput measurement instead of model-driven design"
+    ],
+    "industryIds": [
+      "industry-biotechnology",
+      "industry-pharmaceuticals",
+      "industry-chemicals",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-analyze-microbiome-composition",
+    "slug": "analyze-microbiome-composition",
+    "title": "Analyze microbial community composition and function",
+    "theme": "biology-and-life-sciences",
+    "description": "Communities of bacteria, archaea and fungi in a gut, soil or ocean sample are characterized by sequencing rather than culture. Marker-gene and shotgun metagenomic pipelines estimate who is present and what they can do, but compositional data, variable sequencing depth and database bias make naive statistics misleading.",
+    "synonyms": [
+      "How do I analyze 16S microbiome sequencing data?",
+      "metagenomics taxonomic profiling",
+      "compositional data analysis microbiome",
+      "differential abundance testing microbiome",
+      "alpha and beta diversity analysis",
+      "functional potential prediction metagenome"
+    ],
+    "keywords": [
+      "metagenomics",
+      "16S rRNA",
+      "compositional data",
+      "diversity metrics",
+      "differential abundance",
+      "taxonomic profiling"
+    ],
+    "disciplineIds": [
+      "discipline-computational-microbiomics",
+      "discipline-computational-metagenomics",
+      "discipline-computational-microbiology",
+      "discipline-bioinformatics",
+      "discipline-computational-community-ecology"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-machine-learning",
+      "method-information-theory",
+      "method-network-modeling"
+    ],
+    "approaches": [
+      "Resolve marker-gene reads into amplicon sequence variants with an error model rather than clustering at an arbitrary identity threshold",
+      "Profile shotgun data against reference genomes or assemble and bin metagenome-assembled genomes for novel taxa",
+      "Treat abundances as compositional, using log-ratio transformations before any distance or regression analysis",
+      "Separate functional potential inferred from gene content from actual activity, which needs transcriptomics or metabolomics"
+    ],
+    "algorithms": [
+      "DADA2-style amplicon sequence variant inference",
+      "k-mer and marker-gene taxonomic classification of shotgun reads",
+      "metagenome assembly with coverage-and-composition binning",
+      "centered log-ratio transformation with Aitchison distance",
+      "PERMANOVA and compositional differential abundance testing"
+    ],
+    "inputs": [
+      "Raw amplicon or shotgun sequencing reads",
+      "negative and mock-community controls",
+      "sample metadata including collection, storage and extraction batch",
+      "sequencing depth per sample",
+      "reference databases for taxonomy and gene function"
+    ],
+    "outputs": [
+      "Taxonomic abundance tables at multiple ranks",
+      "alpha and beta diversity estimates",
+      "differentially abundant taxa with effect sizes",
+      "inferred functional pathway profiles",
+      "metagenome-assembled genomes for uncultured members"
+    ],
+    "dataRequirements": "Requires negative extraction and sequencing controls to identify contamination, mock communities for calibration, and complete batch metadata; low-biomass samples are dominated by reagent contaminants, and comparisons across studies with different primers or extraction kits are generally not valid.",
+    "toolIds": [
+      "tool-samtools",
+      "tool-biopython",
+      "tool-bioconductor",
+      "tool-r",
+      "tool-scikit-learn",
+      "tool-nextflow",
+      "tool-scanpy"
+    ],
+    "metrics": [
+      "Rarefaction curve saturation per sample",
+      "contamination fraction identified from negative controls",
+      "accuracy on mock community composition",
+      "effect size and false discovery rate in differential abundance tests",
+      "fraction of reads classified at genus level"
+    ],
+    "limitations": [
+      "Sequencing yields relative, not absolute, abundances, so an increase in one taxon forces apparent decreases in others",
+      "Extraction kits and primer choices change observed composition more than many biological effects of interest",
+      "Reference databases are biased toward cultured and clinically relevant organisms, leaving much of soil and ocean diversity unclassifiable",
+      "Functional inference from marker genes assumes gene content from relatives, which fails for strain-level variation",
+      "Associations with host phenotype are almost always observational and confounded by diet, medication and geography"
+    ],
+    "exampleProject": "Reanalyze a public gut 16S dataset end to end: infer amplicon sequence variants, remove contaminants identified from negative controls, then compare differential abundance results between a naive relative-abundance test and a compositional log-ratio method to see how many findings survive.",
+    "alternatives": [
+      "Culture-based isolation and phenotyping when specific organisms must be characterized",
+      "Quantitative PCR with spike-ins for absolute abundance",
+      "Metatranscriptomics and metabolomics when activity rather than membership is the question"
+    ],
+    "industryIds": [
+      "industry-biotechnology",
+      "industry-healthcare",
+      "industry-agriculture",
+      "industry-environmental-services",
+      "industry-food-and-beverage"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-find-genetic-variants-associated-with-traits",
+    "slug": "find-genetic-variants-associated-with-traits",
+    "title": "Find genetic variants associated with a trait",
+    "theme": "biology-and-life-sciences",
+    "description": "Linking genotype to phenotype across hundreds of thousands of individuals requires testing millions of variants while controlling population structure, relatedness and multiple comparisons. Association testing, fine-mapping and polygenic scoring together move from a significant locus to a plausible causal variant and gene.",
+    "synonyms": [
+      "How do I run a genome-wide association study?",
+      "GWAS analysis pipeline",
+      "population stratification correction mixed model",
+      "fine mapping causal variants locus",
+      "polygenic risk score construction",
+      "heritability estimation from SNP data"
+    ],
+    "keywords": [
+      "genome-wide association",
+      "population stratification",
+      "linkage disequilibrium",
+      "fine mapping",
+      "polygenic score",
+      "heritability"
+    ],
+    "disciplineIds": [
+      "discipline-computational-genetics",
+      "discipline-computational-population-genetics",
+      "discipline-computational-genomics",
+      "discipline-bioinformatics",
+      "discipline-computational-statistics"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-linear-algebra",
+      "method-machine-learning",
+      "method-causal-inference"
+    ],
+    "approaches": [
+      "Quality-control genotypes and samples, impute to a reference panel, and compute principal components of ancestry",
+      "Test association with linear or logistic mixed models that account for relatedness and population structure",
+      "Fine-map each significant locus with linkage-disequilibrium-aware methods to get credible sets of causal variants",
+      "Build and evaluate polygenic scores in a cohort of the same ancestry, reporting the drop in performance across ancestries"
+    ],
+    "algorithms": [
+      "linear and logistic mixed models with genetic relatedness matrices",
+      "principal component analysis of genotype for ancestry adjustment",
+      "genotype imputation against a haplotype reference panel",
+      "Bayesian fine-mapping with credible-set construction",
+      "LD score regression for heritability and confounding estimation"
+    ],
+    "inputs": [
+      "Genotype array or sequencing data with quality metrics",
+      "harmonized phenotype definitions and covariates",
+      "ancestry and relatedness information",
+      "a haplotype reference panel for imputation",
+      "functional annotations for variant prioritization"
+    ],
+    "outputs": [
+      "Association summary statistics per variant",
+      "genome-wide significant loci with effect sizes",
+      "credible sets of candidate causal variants",
+      "heritability estimates and evidence of confounding",
+      "polygenic scores with validated predictive performance"
+    ],
+    "dataRequirements": "Needs large, well-genotyped cohorts with consistently defined phenotypes, documented ancestry, and genotyping batch information; phenotype definition inconsistency and cryptic relatedness are common sources of false positives, and consent and data-access governance apply throughout.",
+    "toolIds": [
+      "tool-r",
+      "tool-scikit-learn",
+      "tool-pandas",
+      "tool-bioconductor",
+      "tool-statsmodels",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "Genomic inflation factor and LD score regression intercept",
+      "replication rate of loci in an independent cohort",
+      "credible set size from fine-mapping",
+      "variance explained by the polygenic score",
+      "cross-ancestry transferability of score performance"
+    ],
+    "limitations": [
+      "Population structure and assortative mating produce associations with no biological mechanism, and corrections are imperfect",
+      "Linkage disequilibrium means the associated variant is usually not the causal one, and credible sets often span many genes",
+      "Cohorts are overwhelmingly of European ancestry, so polygenic scores transfer poorly and can widen health inequities if deployed",
+      "Effect sizes from discovery cohorts are inflated by winner's curse",
+      "Associations are population-level and probabilistic: they do not diagnose individuals or establish causation without further evidence"
+    ],
+    "exampleProject": "Using a public genotype-phenotype resource, run a mixed-model association analysis for a quantitative trait, check the genomic inflation factor and LD score intercept, fine-map the top locus to a credible set, and then evaluate a polygenic score built from the summary statistics in a held-out subset.",
+    "alternatives": [
+      "Family-based and within-sibship designs that are robust to population structure",
+      "Mendelian randomization when the goal is causal effect of an exposure rather than variant discovery",
+      "Rare-variant burden testing from sequencing when common-variant signals are absent"
+    ],
+    "industryIds": [
+      "industry-biotechnology",
+      "industry-pharmaceuticals",
+      "industry-healthcare",
+      "industry-scientific-research",
+      "industry-public-health"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-model-cellular-metabolism",
+    "slug": "model-cellular-metabolism",
+    "title": "Model cellular metabolism and predict growth",
+    "theme": "biology-and-life-sciences",
+    "description": "A cell's metabolic network contains thousands of reactions whose fluxes cannot all be measured. Constraint-based modeling predicts feasible flux distributions from stoichiometry, thermodynamics and uptake limits, enabling predictions of growth rate, gene-knockout viability and engineered product yield without kinetic parameters.",
+    "synonyms": [
+      "How do I predict metabolic fluxes in a cell?",
+      "flux balance analysis tutorial",
+      "genome scale metabolic model reconstruction",
+      "knockout prediction metabolic model",
+      "metabolic engineering yield optimization",
+      "13C flux analysis"
+    ],
+    "keywords": [
+      "flux balance analysis",
+      "genome-scale metabolic model",
+      "stoichiometric matrix",
+      "metabolic engineering",
+      "gene knockout prediction",
+      "constraint-based modeling"
+    ],
+    "disciplineIds": [
+      "discipline-computational-systems-biology",
+      "discipline-computational-biochemical-engineering",
+      "discipline-computational-metabolomics",
+      "discipline-bioinformatics",
+      "discipline-computational-microbiology"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-linear-algebra",
+      "method-differential-equations",
+      "method-statistical-inference"
+    ],
+    "approaches": [
+      "Reconstruct or curate a genome-scale stoichiometric model from annotation, then check mass and charge balance and blocked reactions",
+      "Solve flux balance analysis as a linear program maximizing biomass or product flux under uptake and thermodynamic constraints",
+      "Explore alternate optima with flux variability analysis instead of reporting a single flux vector",
+      "Use dynamic or kinetic extensions when time-varying substrate depletion or regulation matters"
+    ],
+    "algorithms": [
+      "flux balance analysis by linear programming",
+      "flux variability analysis and loopless constraints",
+      "minimization of metabolic adjustment for knockout prediction",
+      "OptKnock-style bilevel strain design",
+      "13C metabolic flux analysis by isotopomer balancing"
+    ],
+    "inputs": [
+      "Genome-scale reaction network with gene-protein-reaction associations",
+      "measured substrate uptake and product secretion rates",
+      "biomass composition for the organism",
+      "growth-rate measurements for validation",
+      "isotope labeling data for flux validation where available"
+    ],
+    "outputs": [
+      "Predicted flux distributions and growth rates",
+      "essential gene and reaction predictions",
+      "flux ranges from variability analysis",
+      "engineered strain designs with predicted yields",
+      "comparison of predicted and measured exchange fluxes"
+    ],
+    "dataRequirements": "Requires a curated, mass-balanced network with organism-specific biomass composition and measured exchange fluxes to constrain uptake; without measured uptake rates, predicted growth rates are arbitrary, and knockout predictions need experimental essentiality data for validation.",
+    "toolIds": [
+      "tool-copasi",
+      "tool-cvxpy",
+      "tool-pyomo",
+      "tool-scipy",
+      "tool-tellurium",
+      "tool-biopython"
+    ],
+    "metrics": [
+      "Correlation of predicted and measured growth rates across conditions",
+      "accuracy of essential gene prediction against knockout screens",
+      "agreement with 13C-derived fluxes",
+      "number of blocked or unbalanced reactions in the model",
+      "fraction of flux uniquely determined by variability analysis"
+    ],
+    "limitations": [
+      "Flux balance analysis has no kinetics or regulation, so it predicts capability rather than actual behavior",
+      "The objective function (usually biomass maximization) is an assumption that does not hold for stressed or engineered cells",
+      "Many flux distributions achieve the same optimum, and the reported solution is solver-dependent",
+      "Model quality depends on genome annotation, which carries propagated errors and gaps filled by guesswork",
+      "Predicted engineered yields routinely exceed achieved yields because burden, toxicity and regulation are absent from the model"
+    ],
+    "exampleProject": "Take a published genome-scale model of a well-studied bacterium, reproduce predicted growth on several carbon sources, compare predicted single-gene essentiality against a published knockout screen, and quantify how much of the discrepancy is explained by missing uptake constraints.",
+    "alternatives": [
+      "Detailed kinetic models of central metabolism when parameters and time-resolved data exist",
+      "13C flux analysis for direct experimental flux measurement",
+      "Machine-learning growth prediction from media composition when mechanism is not required"
+    ],
+    "industryIds": [
+      "industry-biotechnology",
+      "industry-pharmaceuticals",
+      "industry-chemicals",
+      "industry-food-and-beverage",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-simulate-biomolecular-dynamics",
+    "slug": "simulate-biomolecular-dynamics",
+    "title": "Simulate the motion of biomolecules",
+    "theme": "biology-and-life-sciences",
+    "description": "Proteins, nucleic acids and membranes function through motion on timescales from picoseconds to milliseconds. Molecular dynamics integrates Newton's equations for every atom under a force field, and enhanced sampling or Markov state modeling is required to reach the slow conformational changes that matter biologically.",
+    "synonyms": [
+      "How do I run a molecular dynamics simulation of a protein?",
+      "molecular dynamics protein simulation setup",
+      "enhanced sampling metadynamics umbrella",
+      "Markov state model conformational dynamics",
+      "force field selection biomolecular simulation",
+      "membrane protein simulation lipid bilayer"
+    ],
+    "keywords": [
+      "molecular dynamics",
+      "force field",
+      "enhanced sampling",
+      "free energy landscape",
+      "Markov state model",
+      "conformational change"
+    ],
+    "disciplineIds": [
+      "discipline-molecular-dynamics",
+      "discipline-computational-biophysics",
+      "discipline-computational-structural-biology",
+      "discipline-computational-biochemistry",
+      "discipline-computational-statistical-mechanics"
+    ],
+    "methodIds": [
+      "method-molecular-simulation",
+      "method-monte-carlo-simulation",
+      "method-statistical-inference",
+      "method-numerical-methods",
+      "method-machine-learning"
+    ],
+    "approaches": [
+      "Prepare the system carefully: protonation states, solvation, ions, and equilibration under restraints before production",
+      "Integrate with a validated biomolecular force field and a thermostat and barostat appropriate to the ensemble",
+      "Apply enhanced sampling such as replica exchange, metadynamics or umbrella sampling to reach slow transitions",
+      "Build Markov state models from many short trajectories to extract metastable states and transition rates"
+    ],
+    "algorithms": [
+      "velocity Verlet integration with constraint algorithms for bonds",
+      "particle mesh Ewald electrostatics",
+      "replica exchange and well-tempered metadynamics",
+      "umbrella sampling with weighted histogram analysis",
+      "time-lagged independent component analysis and Markov state model construction"
+    ],
+    "inputs": [
+      "Starting structure with resolved or modeled missing regions",
+      "force-field and water-model parameters, plus ligand parameterization",
+      "simulation conditions: temperature, pressure, ionic strength",
+      "collective variables for enhanced sampling",
+      "experimental observables such as NMR order parameters for validation"
+    ],
+    "outputs": [
+      "Atomic trajectories over time",
+      "free energy landscapes along chosen collective variables",
+      "metastable states with populations and transition rates",
+      "binding or unbinding pathways",
+      "computed observables comparable to experiment"
+    ],
+    "dataRequirements": "Needs a well-resolved starting structure, validated parameters for any non-standard residue or ligand, and substantial compute: biologically relevant transitions usually require aggregate microsecond to millisecond sampling, so convergence must be demonstrated rather than assumed.",
+    "toolIds": [
+      "tool-gromacs",
+      "tool-openmm",
+      "tool-lammps",
+      "tool-pymol",
+      "tool-ase",
+      "tool-pytorch",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "Convergence of free energy estimates across independent runs",
+      "implied timescale plateaus in Markov state models",
+      "agreement with NMR order parameters or scattering data",
+      "energy conservation and temperature stability diagnostics",
+      "sampling coverage of the collective variable space"
+    ],
+    "limitations": [
+      "Force fields are empirical approximations, and known biases in disordered-region compactness and ion binding persist",
+      "Classical simulations cannot describe bond breaking, proton transfer or electronic polarization without special treatment",
+      "Apparent convergence is often just trapping in one basin; independent replicas regularly disagree",
+      "Timescale gap: milliseconds of biology remain out of reach for all-atom simulation of large systems",
+      "Starting-structure bias, including from predicted structures, propagates through the whole trajectory"
+    ],
+    "exampleProject": "Simulate a small, well-characterized protein in explicit solvent for several independent replicas, compute root-mean-square fluctuation per residue, compare it against published NMR order parameters, then build a Markov state model from the pooled trajectories and check whether implied timescales plateau.",
+    "alternatives": [
+      "Coarse-grained simulation when length and time scales exceed all-atom feasibility",
+      "Normal-mode and elastic-network analysis for fast estimates of collective motions",
+      "Machine-learned interatomic potentials for systems needing near-quantum accuracy"
+    ],
+    "industryIds": [
+      "industry-pharmaceuticals",
+      "industry-biotechnology",
+      "industry-materials-science",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-track-animal-movement-and-space-use",
+    "slug": "track-animal-movement-and-space-use",
+    "title": "Infer animal movement and space use from tracking data",
+    "theme": "biology-and-life-sciences",
+    "description": "GPS and satellite tags produce irregular, error-prone location series that must be turned into statements about home ranges, migration routes, habitat selection and behavioral states. State-space movement models and resource selection functions handle the observation error and autocorrelation that naive mapping ignores.",
+    "synonyms": [
+      "How do I analyze GPS tracking data from animals?",
+      "animal movement modeling state space",
+      "home range estimation kernel density",
+      "step selection function habitat use",
+      "hidden Markov model behavioral states movement",
+      "migration route analysis telemetry"
+    ],
+    "keywords": [
+      "movement ecology",
+      "state-space model",
+      "home range",
+      "resource selection",
+      "hidden Markov model",
+      "telemetry"
+    ],
+    "disciplineIds": [
+      "discipline-computational-behavioral-ecology",
+      "discipline-computational-landscape-ecology",
+      "discipline-spatial-statistics",
+      "discipline-computational-biogeography",
+      "discipline-computational-conservation-biology"
+    ],
+    "methodIds": [
+      "method-spatial-modeling",
+      "method-statistical-inference",
+      "method-time-series-modeling",
+      "method-stochastic-modeling"
+    ],
+    "approaches": [
+      "Fit continuous-time or discrete-time state-space movement models that explicitly separate location error from movement process",
+      "Classify behavioral states with hidden Markov models on step lengths and turning angles",
+      "Quantify habitat selection with step-selection or resource-selection functions against matched available points",
+      "Estimate space use with autocorrelation-aware home range estimators rather than naive kernel density"
+    ],
+    "algorithms": [
+      "hidden Markov models of step length and turning angle",
+      "continuous-time correlated random walk state-space models",
+      "integrated step-selection analysis with conditional logistic regression",
+      "autocorrelated kernel density estimation for home range",
+      "first-passage time and residence-time analysis"
+    ],
+    "inputs": [
+      "Time-stamped location fixes with error estimates",
+      "tag deployment metadata and duty cycle",
+      "environmental covariate layers: land cover, elevation, temperature",
+      "individual attributes such as sex, age and body condition",
+      "fix-success and tag-failure records"
+    ],
+    "outputs": [
+      "Estimated movement tracks with uncertainty",
+      "behavioral state sequences",
+      "home range and utilization distributions",
+      "habitat selection coefficients",
+      "migration timing and corridor identification"
+    ],
+    "dataRequirements": "Needs location data with known error characteristics and documented fix schedules; irregular and missing fixes are informative because failures correlate with dense cover, and environmental covariate layers must match the spatial and temporal resolution of the tracking.",
+    "toolIds": [
+      "tool-r",
+      "tool-geopandas",
+      "tool-rasterio",
+      "tool-qgis",
+      "tool-pymc",
+      "tool-scikit-learn",
+      "tool-shapely"
+    ],
+    "metrics": [
+      "Prediction error of held-out locations under the movement model",
+      "behavioral state classification agreement with direct observation or accelerometry",
+      "coverage of home range estimates",
+      "cross-validated accuracy of selection functions",
+      "sensitivity to fix interval subsampling"
+    ],
+    "limitations": [
+      "Tag effects alter behavior, especially in small-bodied species, biasing exactly what is being measured",
+      "Missing fixes are not random: dense canopy and burrow use suppress satellite contact",
+      "Inferred behavioral states are statistical clusters, not validated behaviors, unless ground-truthed",
+      "Habitat selection results depend strongly on how availability is defined, a choice with no objectively correct answer",
+      "Small numbers of tagged individuals support population-level conclusions only weakly"
+    ],
+    "exampleProject": "Take a public ungulate GPS dataset, fit a hidden Markov model to classify resting, foraging and travelling states, estimate home ranges with an autocorrelation-aware method, then run an integrated step-selection analysis for land-cover preference and test how results change when the fix interval is thinned by half.",
+    "alternatives": [
+      "Direct observation and camera trapping where tagging is impractical or ethically unacceptable",
+      "Accelerometry and biologging for fine-grained behavior without location inference",
+      "Occupancy modeling from detection-nondetection surveys when individual tracking is unnecessary"
+    ],
+    "industryIds": [
+      "industry-environmental-services",
+      "industry-agriculture",
+      "industry-government",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-predict-species-distributions",
+    "slug": "predict-species-distributions",
+    "title": "Predict where species can live",
+    "theme": "biology-and-life-sciences",
+    "description": "Conservation planning and invasion risk assessment need maps of suitable habitat beyond the places a species has been observed. Species distribution models relate occurrence records to environmental predictors, but presence-only data, sampling bias and extrapolation to novel conditions make honest uncertainty reporting essential.",
+    "synonyms": [
+      "Where can a species live?",
+      "species distribution model habitat suitability",
+      "MaxEnt presence only modeling",
+      "ecological niche model projection",
+      "invasive species risk map",
+      "range shift projection"
+    ],
+    "keywords": [
+      "species distribution model",
+      "ecological niche",
+      "presence-only data",
+      "sampling bias",
+      "habitat suitability",
+      "extrapolation"
+    ],
+    "disciplineIds": [
+      "discipline-computational-biogeography",
+      "discipline-computational-biodiversity-science",
+      "discipline-computational-conservation-biology",
+      "discipline-spatial-statistics",
+      "discipline-computational-landscape-ecology"
+    ],
+    "methodIds": [
+      "method-spatial-modeling",
+      "method-machine-learning",
+      "method-statistical-inference",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Assemble occurrence records, clean duplicates and georeferencing errors, and correct for spatial sampling bias with target-group background points",
+      "Fit presence-background models such as MaxEnt and regularized regression, plus tree ensembles, and compare them",
+      "Evaluate with spatially blocked cross-validation rather than random splits, which leak spatially autocorrelated information",
+      "Quantify and map where projections require extrapolation beyond the environmental range of the training data"
+    ],
+    "algorithms": [
+      "maximum entropy presence-background modeling",
+      "boosted regression trees and random forests on environmental predictors",
+      "generalized additive models with spatial smooths",
+      "spatial block cross-validation",
+      "multivariate environmental similarity surface for extrapolation detection"
+    ],
+    "inputs": [
+      "Georeferenced occurrence records with dates",
+      "environmental raster layers: climate, topography, soil, land cover",
+      "survey effort or target-group background information",
+      "species biology constraints such as dispersal ability",
+      "projection-period climate layers for forecasting"
+    ],
+    "outputs": [
+      "Habitat suitability maps with uncertainty",
+      "variable importance and response curves",
+      "binary range maps under chosen thresholds",
+      "extrapolation and novelty maps",
+      "projected range change under scenarios"
+    ],
+    "dataRequirements": "Needs occurrence records with reliable coordinates and dates, environmental layers at a resolution matching the species' ecology, and some representation of survey effort; presence-only data without bias correction mostly map where people have looked rather than where the species occurs.",
+    "toolIds": [
+      "tool-geopandas",
+      "tool-rasterio",
+      "tool-scikit-learn",
+      "tool-r",
+      "tool-qgis",
+      "tool-google-earth-engine",
+      "tool-xarray"
+    ],
+    "metrics": [
+      "Area under the ROC curve and Boyce index under spatial block cross-validation",
+      "sensitivity and specificity at the chosen threshold",
+      "calibration of predicted suitability against observed prevalence",
+      "proportion of projection area flagged as extrapolation",
+      "agreement between algorithms in ensemble projections"
+    ],
+    "limitations": [
+      "Presence-only records reflect observer effort, roads and protected areas as much as species biology",
+      "Correlative models capture the realized niche, so they mispredict ranges when competition or dispersal limits change",
+      "Random cross-validation inflates performance because nearby points are not independent",
+      "Projections into future climates require extrapolation where the models have no training support",
+      "Biotic interactions and evolutionary adaptation are absent, both of which shift real ranges"
+    ],
+    "exampleProject": "Download cleaned occurrence records for one species from a public biodiversity database, fit maximum-entropy and boosted-regression-tree models with target-group background points, evaluate both under spatial block cross-validation, then project to a future climate scenario and map where the projection is extrapolating.",
+    "alternatives": [
+      "Mechanistic niche models built from measured physiological tolerances",
+      "Occupancy models using detection-nondetection survey data with explicit detection probability",
+      "Expert range maps when occurrence data are too sparse for modeling"
+    ],
+    "industryIds": [
+      "industry-environmental-services",
+      "industry-agriculture",
+      "industry-government",
+      "industry-climate-technology",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-simulate-neural-circuits",
+    "slug": "simulate-neural-circuits",
+    "title": "Simulate the activity of neural circuits",
+    "theme": "biology-and-life-sciences",
+    "description": "Understanding how networks of neurons generate rhythms, representations and decisions requires models at the right level of abstraction. Spiking network simulations with biophysical or integrate-and-fire neurons, constrained by connectivity and recorded activity, link cellular properties to circuit-level dynamics.",
+    "synonyms": [
+      "How do I simulate a network of neurons?",
+      "spiking neural network simulation biology",
+      "integrate and fire network model",
+      "cortical microcircuit simulation",
+      "balanced excitation inhibition network",
+      "Hodgkin-Huxley neuron model simulation"
+    ],
+    "keywords": [
+      "spiking network",
+      "integrate-and-fire",
+      "Hodgkin-Huxley",
+      "synaptic plasticity",
+      "balanced network",
+      "neural dynamics"
+    ],
+    "disciplineIds": [
+      "discipline-computational-neuroscience",
+      "discipline-computational-neurobiology",
+      "discipline-computational-neurodynamics",
+      "discipline-computational-biophysics",
+      "discipline-brain-network-science"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-dynamical-systems",
+      "method-stochastic-modeling",
+      "method-network-modeling",
+      "method-numerical-methods"
+    ],
+    "approaches": [
+      "Choose the abstraction level deliberately: multi-compartment biophysical neurons, point integrate-and-fire units, or rate-based populations",
+      "Build connectivity from anatomical statistics or connectomic data, including distance-dependent and cell-type-specific rules",
+      "Simulate with event-driven or fixed-step solvers, and verify that results are robust to time-step and solver choice",
+      "Validate against recorded firing rates, irregularity and correlation statistics before interpreting emergent dynamics"
+    ],
+    "algorithms": [
+      "Hodgkin-Huxley and adaptive exponential integrate-and-fire neuron models",
+      "event-driven spike propagation with synaptic delay queues",
+      "spike-timing-dependent plasticity rules",
+      "mean-field and Fokker-Planck analysis of balanced networks",
+      "cable-equation solvers for multi-compartment morphologies"
+    ],
+    "inputs": [
+      "Neuron model parameters and morphologies",
+      "connectivity statistics or connectome data",
+      "synaptic strengths, delays and short-term plasticity parameters",
+      "external input statistics",
+      "experimental recordings for validation (spike trains, local field potentials)"
+    ],
+    "outputs": [
+      "Spike trains for every simulated neuron",
+      "population firing rates and oscillatory spectra",
+      "correlation and synchrony measures",
+      "response to simulated stimuli or perturbations",
+      "parameter sensitivity of emergent dynamics"
+    ],
+    "dataRequirements": "Needs cell-type-specific electrophysiological parameters, connectivity statistics for the circuit, and recordings for validation; connectivity is the least constrained input and the one dynamics are most sensitive to, so results should be reported across plausible connectivity ensembles.",
+    "toolIds": [
+      "tool-brian2",
+      "tool-nest-simulator",
+      "tool-neuron",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-matplotlib"
+    ],
+    "metrics": [
+      "Match of simulated firing rate distributions to recordings",
+      "coefficient of variation of inter-spike intervals",
+      "pairwise spike-count correlation",
+      "oscillation frequency and power compared with local field potentials",
+      "robustness of results across random connectivity realizations"
+    ],
+    "limitations": [
+      "Connectivity is estimated from sparse anatomical sampling, and plausible alternatives give qualitatively different dynamics",
+      "Many parameter sets reproduce the same summary statistics, so matching rates does not validate the mechanism",
+      "Scaling down network size changes correlation structure in ways that are easy to misinterpret",
+      "Neuromodulation, glia and metabolic constraints are typically omitted though they shape real circuit behavior",
+      "Linking simulated circuit activity to behavior or perception requires assumptions the simulation cannot test"
+    ],
+    "exampleProject": "Build a balanced excitatory-inhibitory integrate-and-fire network of a few thousand neurons, reproduce asynchronous irregular firing, then sweep the inhibitory-to-excitatory coupling ratio and document where the network transitions to synchronous oscillation, comparing the resulting statistics with published cortical recordings.",
+    "alternatives": [
+      "Mean-field and neural-mass models when population-level dynamics suffice",
+      "Detailed single-neuron modeling when dendritic computation is the question",
+      "Data-driven latent dynamical models fitted directly to population recordings"
+    ],
+    "industryIds": [
+      "industry-healthcare",
+      "industry-medical-devices",
+      "industry-artificial-intelligence",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-measure-biodiversity-from-environmental-dna",
+    "slug": "measure-biodiversity-from-environmental-dna",
+    "title": "Measure biodiversity from environmental DNA",
+    "theme": "biology-and-life-sciences",
+    "description": "Water, soil and air carry DNA shed by the organisms that passed through, allowing species to be detected without being seen or caught. Metabarcoding pipelines and occupancy models convert sequence reads into detections, but primer bias, DNA transport and contamination make quantitative inference difficult.",
+    "synonyms": [
+      "How do I detect species from environmental DNA?",
+      "eDNA metabarcoding analysis",
+      "species detection water samples DNA",
+      "occupancy model eDNA false positives",
+      "biodiversity monitoring sequencing",
+      "primer bias metabarcoding"
+    ],
+    "keywords": [
+      "environmental DNA",
+      "metabarcoding",
+      "detection probability",
+      "occupancy model",
+      "primer bias",
+      "biomonitoring"
+    ],
+    "disciplineIds": [
+      "discipline-computational-biodiversity-science",
+      "discipline-computational-marine-ecology",
+      "discipline-bioinformatics",
+      "discipline-computational-conservation-biology",
+      "discipline-environmental-informatics"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-spatial-modeling",
+      "method-machine-learning",
+      "method-information-theory"
+    ],
+    "approaches": [
+      "Process reads into amplicon sequence variants and assign taxonomy against a curated reference barcode database with explicit confidence thresholds",
+      "Model detection explicitly with multi-scale occupancy models that separate site occupancy, sample capture and PCR detection",
+      "Include field, extraction and PCR negative controls at every stage and quantify contamination and index hopping",
+      "Treat read counts as semi-quantitative at best, calibrating with mock communities or quantitative PCR if abundance is needed"
+    ],
+    "algorithms": [
+      "amplicon sequence variant inference with error modeling",
+      "multi-scale hierarchical occupancy models",
+      "taxonomic assignment by naive Bayes classifiers and phylogenetic placement",
+      "mock-community calibration of primer amplification bias",
+      "quantitative PCR and digital PCR for targeted single-species detection"
+    ],
+    "inputs": [
+      "Sequencing reads from environmental samples with full control set",
+      "sampling metadata: location, volume, depth, filtration, preservation",
+      "reference barcode database for the target taxa",
+      "mock community and negative control sequences",
+      "co-located conventional survey data for validation"
+    ],
+    "outputs": [
+      "Species detection and occupancy estimates with detection probabilities",
+      "community composition profiles per site",
+      "taxon richness estimates corrected for detection",
+      "contamination and false-positive assessment",
+      "comparison with conventional survey results"
+    ],
+    "dataRequirements": "Requires a reference barcode database covering the regional fauna for the chosen marker, replicated samples and PCR replicates per site to estimate detection, and a complete control hierarchy; gaps in the reference database mean whole clades simply disappear from the result.",
+    "toolIds": [
+      "tool-biopython",
+      "tool-bioconductor",
+      "tool-r",
+      "tool-samtools",
+      "tool-geopandas",
+      "tool-nextflow",
+      "tool-pymc"
+    ],
+    "metrics": [
+      "Detection probability per sample and per PCR replicate",
+      "false-positive rate estimated from negative controls",
+      "concordance with conventional survey species lists",
+      "proportion of reads assignable to species level",
+      "recovery of mock community members"
+    ],
+    "limitations": [
+      "DNA persists and travels, so a detection is evidence of DNA presence at the sampling point, not of a living organism there",
+      "Primer bias amplifies some taxa far more efficiently than others, so read counts do not reflect abundance",
+      "Reference database gaps cause systematic blind spots that look like genuine absence",
+      "Index hopping and low-level contamination generate false positives for rare and invasive species, where stakes are highest",
+      "Negative results are hard to interpret without a detection-probability estimate from replicated sampling"
+    ],
+    "exampleProject": "Analyze a public freshwater eDNA metabarcoding dataset with paired conventional fish survey data: infer amplicon sequence variants, assign taxonomy, fit a multi-scale occupancy model to estimate per-replicate detection probability, then compare the eDNA species list with the netting survey and explain the mismatches.",
+    "alternatives": [
+      "Conventional surveys such as netting, trapping and visual census for verified presence and abundance",
+      "Targeted quantitative PCR assays for single high-priority species",
+      "Acoustic and camera monitoring for taxa poorly represented in barcode databases"
+    ],
+    "industryIds": [
+      "industry-environmental-services",
+      "industry-government",
+      "industry-water-and-wastewater",
+      "industry-agriculture",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-model-antimicrobial-resistance-evolution",
+    "slug": "model-antimicrobial-resistance-evolution",
+    "title": "Model how antimicrobial resistance evolves and spreads",
+    "theme": "biology-and-life-sciences",
+    "description": "Resistance emerges through mutation and horizontal gene transfer and spreads through selection pressure, transmission and treatment practice. Evolutionary and transmission models fitted to genomic surveillance data estimate fitness costs, emergence probabilities and the effect of stewardship policies on resistance prevalence.",
+    "synonyms": [
+      "How does antibiotic resistance spread through a population?",
+      "antimicrobial resistance evolution model",
+      "fitness cost of resistance mutation modeling",
+      "antibiotic stewardship policy simulation",
+      "horizontal gene transfer plasmid dynamics model",
+      "resistance surveillance genomic epidemiology"
+    ],
+    "keywords": [
+      "antimicrobial resistance",
+      "fitness cost",
+      "horizontal gene transfer",
+      "selection pressure",
+      "stewardship",
+      "genomic surveillance"
+    ],
+    "disciplineIds": [
+      "discipline-computational-microbiology",
+      "discipline-computational-evolutionary-dynamics",
+      "discipline-computational-epidemiology",
+      "discipline-computational-population-genetics",
+      "discipline-computational-disease-modeling"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-stochastic-modeling",
+      "method-statistical-inference",
+      "method-agent-based-modeling",
+      "method-network-modeling"
+    ],
+    "approaches": [
+      "Model within-host emergence as a stochastic birth-death process with mutation supply and drug-concentration-dependent selection",
+      "Model between-host spread with compartmental or network transmission models carrying sensitive and resistant strains",
+      "Estimate fitness costs and transmission advantages from genomic surveillance using phylodynamic inference",
+      "Evaluate stewardship interventions such as cycling, mixing and combination therapy on resistance prevalence and treatment failure"
+    ],
+    "algorithms": [
+      "Wright-Fisher and Moran models of resistant allele frequency change",
+      "branching-process estimates of resistance emergence probability",
+      "coupled sensitive-resistant transmission compartment models",
+      "phylodynamic inference from pathogen genomes (birth-death and coalescent models)",
+      "pharmacokinetic-pharmacodynamic mutant selection window analysis"
+    ],
+    "inputs": [
+      "Resistance prevalence time series by organism and drug",
+      "antimicrobial consumption data",
+      "pathogen genome sequences with collection dates",
+      "minimum inhibitory concentration distributions",
+      "transmission setting data such as contact or admission networks"
+    ],
+    "outputs": [
+      "Estimated fitness costs and selection coefficients",
+      "projected resistance prevalence under drug-use scenarios",
+      "probability of resistance emergence per treated patient",
+      "ranking of stewardship strategies",
+      "inferred transmission clusters from genomic data"
+    ],
+    "dataRequirements": "Needs standardized susceptibility testing over time with consistent breakpoints, matched antimicrobial consumption data, and sequenced isolates with collection metadata; changing laboratory breakpoints and sampling of only severe cases are the most common sources of spurious prevalence trends.",
+    "toolIds": [
+      "tool-epimodel",
+      "tool-pymc",
+      "tool-r",
+      "tool-biopython",
+      "tool-scipy",
+      "tool-mesa",
+      "tool-samtools"
+    ],
+    "metrics": [
+      "Fit to observed resistance prevalence trajectories",
+      "posterior credible intervals on fitness cost estimates",
+      "predictive accuracy for held-out surveillance years",
+      "concordance of inferred clusters with epidemiological linkage",
+      "robustness of strategy ranking to parameter uncertainty"
+    ],
+    "limitations": [
+      "Surveillance samples the sickest patients and the best-resourced laboratories, biasing prevalence estimates upward or downward unpredictably",
+      "Fitness costs measured in vitro rarely match in-host or in-community fitness",
+      "Horizontal gene transfer rates are poorly constrained and vary by setting, yet dominate some projections",
+      "Compartmental models assume well-mixed populations, while resistance spreads through highly structured hospital and community networks",
+      "Policy conclusions are sensitive to assumptions about prescribing behavior that models cannot observe directly"
+    ],
+    "exampleProject": "Fit a two-strain transmission model to a public national surveillance series of resistance prevalence alongside antimicrobial consumption data, estimate the implied fitness cost and transmission advantage, then compare projected prevalence under a 20 percent consumption reduction against a combination-therapy scenario.",
+    "alternatives": [
+      "Pure statistical trend analysis of surveillance series when mechanism is not needed",
+      "Within-host pharmacodynamic modeling of the mutant selection window for dosing design",
+      "Experimental evolution studies to measure fitness costs and compensatory mutation directly"
+    ],
+    "industryIds": [
+      "industry-public-health",
+      "industry-hospitals",
+      "industry-pharmaceuticals",
+      "industry-agriculture",
+      "industry-government"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-simulate-tissue-pattern-formation",
+    "slug": "simulate-tissue-pattern-formation",
+    "title": "Simulate how tissues form patterns and shapes",
+    "theme": "biology-and-life-sciences",
+    "description": "Embryos and regenerating tissues turn uniform cell populations into stripes, branches and organs through signaling, mechanics and differential adhesion. Reaction-diffusion, cell-based and continuum mechanical models test whether a proposed mechanism can actually produce the observed pattern and how robust it is.",
+    "synonyms": [
+      "How do patterns like stripes form in an embryo?",
+      "reaction diffusion Turing pattern simulation",
+      "morphogen gradient model development",
+      "cell based model tissue mechanics",
+      "vertex model epithelium simulation",
+      "morphogenesis computational model"
+    ],
+    "keywords": [
+      "pattern formation",
+      "Turing instability",
+      "morphogen gradient",
+      "vertex model",
+      "differential adhesion",
+      "morphogenesis"
+    ],
+    "disciplineIds": [
+      "discipline-computational-morphogenesis",
+      "discipline-computational-developmental-biology",
+      "discipline-computational-mechanobiology",
+      "discipline-mathematical-biology",
+      "discipline-computational-pattern-formation"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-agent-based-modeling",
+      "method-dynamical-systems",
+      "method-multiphysics-modeling",
+      "method-numerical-methods"
+    ],
+    "approaches": [
+      "Analyze reaction-diffusion systems for Turing instability to find which parameter regimes admit spontaneous patterning",
+      "Model morphogen gradients with production, diffusion and degradation, and test readout mechanisms against measured gradient profiles",
+      "Use vertex, Cellular Potts or phase-field models when cell shape, adhesion and rearrangement drive the morphology",
+      "Couple chemical signaling to tissue mechanics when growth and deformation feed back on the pattern"
+    ],
+    "algorithms": [
+      "linear stability analysis of reaction-diffusion systems",
+      "finite-difference and finite-element solvers for coupled reaction-diffusion",
+      "Cellular Potts model with Metropolis dynamics",
+      "vertex models of epithelial mechanics",
+      "phase-field models of interface and tissue boundary evolution"
+    ],
+    "inputs": [
+      "Measured or hypothesized signaling network topology and kinetics",
+      "diffusion coefficients and degradation rates for morphogens",
+      "cell adhesion and cortical tension parameters",
+      "imaging data of the developing tissue for comparison",
+      "initial and boundary conditions reflecting tissue geometry"
+    ],
+    "outputs": [
+      "Simulated spatial pattern evolution over time",
+      "parameter regions producing the observed pattern",
+      "predicted response to perturbations such as morphogen knockdown",
+      "cell trajectories and tissue deformation fields",
+      "robustness and scaling analysis of the pattern"
+    ],
+    "dataRequirements": "Needs quantitative imaging of the pattern with absolute or at least relative concentration measurements, plus independent estimates of diffusion and degradation rates; kinetic parameters are rarely measured in vivo, so models should be presented as mechanism tests rather than fitted predictions.",
+    "toolIds": [
+      "tool-fenicsx",
+      "tool-copasi",
+      "tool-mesa",
+      "tool-scipy",
+      "tool-paraview",
+      "tool-scikit-image",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "Qualitative match of pattern wavelength and orientation to imaging",
+      "quantitative agreement of gradient decay length",
+      "robustness of the pattern to parameter perturbation",
+      "agreement of predicted and observed perturbation phenotypes",
+      "mesh and time-step convergence of the simulated pattern"
+    ],
+    "limitations": [
+      "Many distinct mechanisms produce visually identical patterns, so matching a pattern does not identify the mechanism",
+      "Turing models require parameter combinations, especially differential diffusivity, that are often implausible for real morphogens",
+      "In-vivo diffusion and degradation rates are hard to measure and vary with tissue state",
+      "Cell-based models have many unconstrained mechanical parameters that are tuned to the target outcome",
+      "Developmental patterning is remarkably robust in reality, while models frequently are not, pointing to missing regulation"
+    ],
+    "exampleProject": "Implement a two-component reaction-diffusion system on a growing domain, derive the Turing instability condition analytically, then compare the simulated stripe wavelength against the analytical prediction and against published measurements of a model organism's pattern as the domain grows.",
+    "alternatives": [
+      "Gene regulatory network models without spatial structure when timing rather than geometry is the question",
+      "Continuum tissue growth mechanics when the question is organ shape rather than molecular pattern",
+      "Quantitative imaging and perturbation experiments to distinguish mechanisms the models cannot separate"
+    ],
+    "industryIds": [
+      "industry-biotechnology",
+      "industry-healthcare",
+      "industry-medical-devices",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-analyze-food-web-stability",
+    "slug": "analyze-food-web-stability",
+    "title": "Analyze the stability of food webs",
+    "theme": "biology-and-life-sciences",
+    "description": "Ecosystems are networks of feeding relationships, and whether they persist under species loss or harvesting depends on network structure and interaction strengths. Community matrix analysis, dynamic consumer-resource models and network metrics together estimate robustness to extinctions and the risk of trophic cascades.",
+    "synonyms": [
+      "Which species loss would collapse an ecosystem?",
+      "food web stability analysis",
+      "trophic cascade simulation model",
+      "community matrix local stability ecology",
+      "secondary extinction robustness network",
+      "consumer resource dynamics model"
+    ],
+    "keywords": [
+      "food web",
+      "trophic cascade",
+      "community matrix",
+      "interaction strength",
+      "secondary extinction",
+      "network robustness"
+    ],
+    "disciplineIds": [
+      "discipline-computational-food-web-analysis",
+      "discipline-computational-ecological-network-science",
+      "discipline-computational-community-ecology",
+      "discipline-computational-ecosystem-dynamics",
+      "discipline-computational-network-science"
+    ],
+    "methodIds": [
+      "method-network-modeling",
+      "method-dynamical-systems",
+      "method-differential-equations",
+      "method-statistical-inference",
+      "method-mathematical-optimization"
+    ],
+    "approaches": [
+      "Build the interaction network from diet data and assess structural properties such as connectance, nestedness and modularity",
+      "Perform local stability analysis on the community matrix, examining the dominant eigenvalue under plausible interaction-strength distributions",
+      "Run dynamic consumer-resource simulations with functional responses to test persistence rather than only local stability",
+      "Simulate sequential species removals to measure robustness and identify keystone species"
+    ],
+    "algorithms": [
+      "community matrix eigenvalue stability analysis",
+      "bioenergetic consumer-resource models with type II and III functional responses",
+      "sequential extinction simulation for robustness curves",
+      "allometric scaling of metabolic and attack rates",
+      "ecological network metrics: connectance, trophic level, modularity"
+    ],
+    "inputs": [
+      "Species interaction or diet matrix",
+      "body masses and metabolic parameters",
+      "abundance or biomass estimates per species",
+      "interaction strength estimates or proxies",
+      "environmental drivers such as temperature and productivity"
+    ],
+    "outputs": [
+      "Stability classification and dominant eigenvalue",
+      "robustness curves against species removal order",
+      "identified keystone and highly connected species",
+      "simulated biomass trajectories after perturbation",
+      "predicted cascade pathways and magnitudes"
+    ],
+    "dataRequirements": "Requires a diet or interaction matrix built from gut-content, isotope or observational data, with body masses for allometric parameterization; interaction strengths are almost never measured directly, so results must be presented across distributions of plausible strengths rather than one matrix.",
+    "toolIds": [
+      "tool-networkx",
+      "tool-igraph",
+      "tool-scipy",
+      "tool-r",
+      "tool-numpy",
+      "tool-mesa"
+    ],
+    "metrics": [
+      "Dominant eigenvalue of the community matrix",
+      "fraction of species persisting in dynamic simulations",
+      "robustness measured as removals needed for 50 percent secondary extinction",
+      "sensitivity of conclusions to interaction-strength distribution",
+      "agreement between static stability and dynamic persistence"
+    ],
+    "limitations": [
+      "Food web data are incomplete and biased toward large, charismatic species, with microbes and parasites usually missing",
+      "Local stability analysis says nothing about behavior far from equilibrium, where real perturbations operate",
+      "Interaction strengths are inferred rather than measured, and conclusions hinge on their assumed distribution",
+      "Adaptive foraging, behavioral switching and evolution are usually omitted but strongly stabilize real systems",
+      "Keystone rankings vary substantially with the removal sequence and the metric chosen"
+    ],
+    "exampleProject": "Take a published empirical food web, compute connectance and trophic structure, run community-matrix stability analysis across many random interaction-strength draws, then simulate sequential removal of species by degree and by trophic level and compare the resulting robustness curves.",
+    "alternatives": [
+      "Empirical press and pulse perturbation experiments in mesocosms",
+      "Ecosystem mass-balance models such as those used in fisheries management",
+      "Structural equation and time-series causal analysis on long-term monitoring data"
+    ],
+    "industryIds": [
+      "industry-environmental-services",
+      "industry-agriculture",
+      "industry-government",
+      "industry-climate-technology",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-design-crispr-guide-rnas",
+    "slug": "design-crispr-guide-rnas",
+    "title": "Design CRISPR guide RNAs with predictable activity",
+    "theme": "biology-and-life-sciences",
+    "description": "Genome editing experiments depend on choosing guide sequences that cut the intended site efficiently and not similar sites elsewhere. Alignment-based off-target search combined with machine-learned activity prediction ranks candidate guides, and the trade-off between efficiency and specificity must be made explicit.",
+    "synonyms": [
+      "How do I choose a CRISPR guide RNA?",
+      "sgRNA design off-target prediction",
+      "CRISPR guide efficiency machine learning",
+      "genome editing specificity analysis",
+      "guide RNA scoring algorithm",
+      "off-target site search genome"
+    ],
+    "keywords": [
+      "guide RNA design",
+      "off-target prediction",
+      "on-target efficiency",
+      "genome editing",
+      "sequence features",
+      "specificity score"
+    ],
+    "disciplineIds": [
+      "discipline-bioinformatics",
+      "discipline-computational-genomics",
+      "discipline-computational-synthetic-biology",
+      "discipline-computational-molecular-biology",
+      "discipline-machine-learning"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-statistical-inference",
+      "method-information-theory"
+    ],
+    "approaches": [
+      "Enumerate candidate protospacers with the correct adjacent motif in the target region and filter by sequence composition rules",
+      "Search the genome for mismatch- and bulge-tolerant off-target sites with specialized alignment algorithms",
+      "Score on-target activity with models trained on large guide-efficiency screens, and check feature relevance for the nuclease variant used",
+      "Rank guides by a combined efficiency and specificity criterion, then validate empirically with sequencing-based editing assays"
+    ],
+    "algorithms": [
+      "seed-and-extend mismatch-tolerant genome search for off-targets",
+      "cutting frequency determination and MIT specificity scoring",
+      "gradient-boosted and convolutional models of on-target efficiency",
+      "chromatin accessibility feature integration",
+      "amplicon sequencing analysis of editing outcomes"
+    ],
+    "inputs": [
+      "Target gene or locus sequence and the reference genome",
+      "nuclease variant and its protospacer adjacent motif requirement",
+      "chromatin accessibility data for the target cell type where available",
+      "training data from published guide efficiency screens",
+      "known variant sites in the target genome or cell line"
+    ],
+    "outputs": [
+      "Ranked guide RNA candidates with efficiency and specificity scores",
+      "annotated potential off-target sites with mismatch patterns",
+      "predicted editing outcome distributions where models support it",
+      "experimental validation plan for top candidates",
+      "flagged guides overlapping common variants or repeats"
+    ],
+    "dataRequirements": "Needs the correct reference genome and, ideally, the variant profile of the specific cell line, since private variants create or destroy target sites; efficiency models are nuclease- and cell-type-specific, so applying a model trained on one system to another requires recalibration.",
+    "toolIds": [
+      "tool-biopython",
+      "tool-blast",
+      "tool-scikit-learn",
+      "tool-pytorch",
+      "tool-samtools",
+      "tool-bioconductor"
+    ],
+    "metrics": [
+      "Spearman correlation between predicted and measured editing efficiency",
+      "recall of experimentally validated off-target sites",
+      "precision at the top-ranked guide positions",
+      "indel frequency at target versus off-target sites from sequencing",
+      "model transferability across cell types"
+    ],
+    "limitations": [
+      "Efficiency models trained on one nuclease, delivery method and cell type transfer poorly to another",
+      "Computational off-target prediction misses sites caused by bulges, chromatin context and non-canonical adjacent motifs",
+      "Reference-genome search ignores the private variants of the actual cells being edited",
+      "Predicted cut efficiency says little about the repair outcome, which determines the actual phenotype",
+      "This is research design support: any genome-editing work is subject to institutional biosafety and ethics oversight, and human germline editing is prohibited in most jurisdictions"
+    ],
+    "exampleProject": "For a chosen target gene, enumerate candidate guides, run mismatch-tolerant genome-wide off-target search, score on-target efficiency with a published model, then compare the ranking against measured efficiencies from a public screen covering the same gene and report rank correlation.",
+    "alternatives": [
+      "Empirical tiling screens that test many guides experimentally rather than predicting",
+      "Base and prime editing design when a precise substitution rather than a cut is required",
+      "RNA interference knockdown when permanent genome modification is not needed"
+    ],
+    "industryIds": [
+      "industry-biotechnology",
+      "industry-pharmaceuticals",
+      "industry-agriculture",
+      "industry-healthcare",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  }
+]

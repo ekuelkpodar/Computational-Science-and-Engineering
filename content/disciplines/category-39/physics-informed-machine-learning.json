@@ -1,0 +1,303 @@
+{
+  "id": "discipline-physics-informed-machine-learning",
+  "slug": "physics-informed-machine-learning",
+  "name": "Physics-informed machine learning",
+  "acronym": "PIML",
+  "aliases": [
+    "Physics-guided machine learning",
+    "Theory-guided data science",
+    "Physics-constrained machine learning"
+  ],
+  "primaryCategoryId": "category-39",
+  "categoryIds": [
+    "category-39"
+  ],
+  "summary": "Physics-informed machine learning embeds known physical laws, symmetries and constraints into machine learning models so they learn from scarce data while respecting conservation and governing equations.",
+  "beginnerExplanation": "Purely data-driven AI can make predictions that break the laws of physics, such as energy appearing from nowhere, and it needs huge datasets. Physics-informed machine learning gives the model a head start by teaching it the rules we already know. For instance, a neural network predicting airflow can be penalized whenever its answer violates the equations of fluid motion. This lets scientists reconstruct a full temperature or flow field from just a few sensors, or infer hidden material properties, with results that stay physically sensible.",
+  "technicalExplanation": "Physics-informed machine learning (PIML) incorporates prior physical knowledge into learning through three routes. Observational biases use data that embody physics, such as simulation outputs or symmetry-augmented samples. Learning biases add physics to the loss: physics-informed neural networks (PINNs) penalize PDE, boundary and initial-condition residuals computed by automatic differentiation at collocation points, enabling mesh-free forward solves and inverse estimation of coefficients and sources; variational (hp-VPINN) and conservative (cPINN, XPINN) formulations improve accuracy and parallelism. Inductive biases hard-code structure into architectures: Hamiltonian and Lagrangian neural networks guarantee energy conservation, equivariant networks enforce symmetries, neural ODEs and universal differential equations embed learned terms inside mechanistic models, and hard constraints are imposed by output transformations or projection. Training pathologies — spectral bias toward low frequencies, stiff gradient imbalance among loss terms, failure on convection-dominated or multiscale problems — are addressed with Fourier features, adaptive loss weighting, residual-based adaptive sampling, causal training and second-order optimizers. Bayesian PINNs and ensembles provide uncertainty; benchmarks such as PDEBench compare methods with classical solvers.",
+  "studies": "Methods for embedding differential equations, conservation laws, symmetries and other physical knowledge into machine learning models, losses and architectures for forward and inverse problems.",
+  "uses": [
+    "Reconstructing flow, temperature or stress fields from sparse sensors",
+    "Inferring unknown material parameters, sources or boundary conditions (inverse problems)",
+    "Learning energy-conserving models of mechanical systems",
+    "Hybrid mechanistic–ML models for pharmacokinetics and biological dynamics",
+    "Digital twins that combine sensor data with governing equations"
+  ],
+  "problemsSolved": [
+    "Data are too sparse or noisy for purely data-driven models",
+    "Black-box models violate conservation laws and extrapolate poorly",
+    "Inverse problems require many repeated solves with classical solvers",
+    "Some physics is known while some terms are missing or uncertain"
+  ],
+  "buildIdeas": [
+    "A PINN solving the 1D heat equation compared with a finite-difference solution",
+    "A PINN that infers the viscosity in Burgers' equation from sparse noisy data",
+    "A Hamiltonian neural network for a pendulum with energy-drift comparison",
+    "A universal differential equation recovering a missing interaction term in a predator–prey model"
+  ],
+  "inputs": [
+    "Governing equations (ODE/PDE) and boundary/initial conditions",
+    "Sparse measurements or simulation data",
+    "Known symmetries and conservation laws",
+    "Collocation points in the space–time domain"
+  ],
+  "outputs": [
+    "Continuous surrogate solutions of differential equations",
+    "Estimated physical parameters and hidden fields",
+    "Learned physically consistent dynamics models",
+    "Uncertainty estimates on reconstructions"
+  ],
+  "howItWorks": {
+    "inputs": "Measurements are combined with the governing equations and constraints known for the system.",
+    "model": "A neural network or hybrid model represents the solution or missing physics, with physics embedded in the loss or architecture.",
+    "processing": "Automatic differentiation evaluates equation residuals; data and physics losses are jointly minimized with Adam and L-BFGS, often with adaptive weighting and sampling.",
+    "outputs": "The trained model provides fields, parameters or dynamics that fit data and approximately satisfy the physics, validated against independent solutions."
+  },
+  "conceptIds": [
+    "concept-physics-informed-neural-network",
+    "concept-automatic-differentiation",
+    "concept-hamiltonian-neural-network",
+    "concept-neural-ordinary-differential-equation",
+    "concept-universal-differential-equation",
+    "concept-spectral-bias",
+    "concept-equivariant-neural-network",
+    "concept-bayesian-neural-network",
+    "concept-regularization"
+  ],
+  "mathematicalFoundationIds": [
+    "math-partial-differential-equations",
+    "math-ordinary-differential-equations",
+    "math-calculus-of-variations",
+    "math-functional-analysis",
+    "math-classical-mechanics",
+    "math-optimization-theory"
+  ],
+  "algorithms": [
+    "Physics-informed neural network training with collocation",
+    "Residual-based adaptive refinement of collocation points",
+    "Adaptive loss weighting (NTK- or gradient-based)",
+    "Adjoint sensitivity for neural/universal differential equations",
+    "Adam followed by L-BFGS optimization"
+  ],
+  "models": [
+    "Physics-informed neural networks",
+    "Hamiltonian and Lagrangian neural networks",
+    "Neural ODEs and universal differential equations",
+    "Bayesian PINNs"
+  ],
+  "methodIds": [
+    "method-scientific-machine-learning",
+    "method-differential-equations",
+    "method-inverse-problems",
+    "method-uncertainty-quantification"
+  ],
+  "industries": [
+    {
+      "id": "industry-healthcare",
+      "explanation": "Biomedical engineers reconstruct blood pressure and wall shear stress from 4D-MRI velocity data using Navier–Stokes-constrained networks."
+    },
+    {
+      "id": "industry-oil-and-gas",
+      "explanation": "Reservoir engineers estimate permeability fields from sparse well data with physics-constrained inverse models."
+    },
+    {
+      "id": "industry-aerospace",
+      "explanation": "Engineers combine sparse wind-tunnel and flight data with flow equations to reconstruct full aerodynamic fields."
+    },
+    {
+      "id": "industry-energy",
+      "explanation": "Battery and power-system engineers build hybrid physics–ML models for state estimation that remain consistent with electrochemistry and circuit laws."
+    },
+    {
+      "id": "industry-materials-science",
+      "explanation": "Researchers infer constitutive parameters of materials from full-field deformation measurements."
+    }
+  ],
+  "applications": [
+    "Hemodynamic field reconstruction",
+    "Parameter identification in PDE models",
+    "Energy-conserving dynamics learning",
+    "Hybrid pharmacokinetic models",
+    "Sparse-sensor field reconstruction"
+  ],
+  "toolIds": [
+    "tool-deepxde",
+    "tool-nvidia-physicsnemo",
+    "tool-jax",
+    "tool-pytorch",
+    "tool-sciml",
+    "tool-torchdiffeq",
+    "tool-diffrax"
+  ],
+  "datasets": [
+    "PDEBench",
+    "Johns Hopkins Turbulence Databases",
+    "Synthetic Burgers, Navier–Stokes and Allen–Cahn benchmark problems"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-scientific-machine-learning",
+      "explanation": "Scientific machine learning is the broader field; PIML focuses specifically on embedding physical laws into models."
+    },
+    {
+      "id": "discipline-neural-operators",
+      "explanation": "Neural operators learn solution maps across families of PDEs and can be trained with physics-informed losses."
+    },
+    {
+      "id": "discipline-ai-assisted-simulation",
+      "explanation": "AI-assisted simulation deploys physics-informed components inside production solvers and workflows."
+    },
+    {
+      "id": "discipline-numerical-differential-equations",
+      "explanation": "Classical PDE discretization provides baselines, collocation ideas and error analysis for PIML."
+    },
+    {
+      "id": "discipline-uncertainty-quantification",
+      "explanation": "Bayesian PIML connects to UQ for calibrated reconstructions and parameter estimates."
+    }
+  ],
+  "prerequisites": [
+    "Ordinary and partial differential equations",
+    "Deep learning and automatic differentiation",
+    "Numerical methods for PDEs",
+    "Python with JAX or PyTorch"
+  ],
+  "prerequisiteIds": [
+    "math-partial-differential-equations",
+    "discipline-deep-learning",
+    "discipline-numerical-differential-equations"
+  ],
+  "limitations": [
+    "PINNs are typically slower and less accurate than mature numerical solvers for well-posed forward problems.",
+    "Training is ill-conditioned for stiff, multiscale, chaotic or high-frequency solutions.",
+    "Results depend on loss weights, sampling and architecture choices with limited theory.",
+    "Embedded physics may itself be incomplete or wrong, and the model cannot reveal that by itself."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Scientific machine learning engineer",
+    "Computational scientist",
+    "Simulation and digital-twin engineer",
+    "Biomedical modeling researcher"
+  ],
+  "computationalRequirements": "Small 1D/2D problems train on a laptop GPU in minutes to hours; 3D time-dependent problems and Bayesian variants need high-memory GPUs and many training iterations.",
+  "learningResources": [
+    {
+      "title": "DeepXDE documentation and examples",
+      "type": "documentation",
+      "provider": "DeepXDE"
+    },
+    {
+      "title": "Data-Driven Science and Engineering",
+      "type": "book",
+      "authors": [
+        "Steven L. Brunton",
+        "J. Nathan Kutz"
+      ]
+    },
+    {
+      "title": "SciML tutorials",
+      "type": "tutorial",
+      "provider": "SciML (Julia)"
+    }
+  ],
+  "references": [
+    {
+      "title": "Physics-informed neural networks: a deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations",
+      "authors": [
+        "Maziar Raissi",
+        "Paris Perdikaris",
+        "George E. Karniadakis"
+      ],
+      "year": 2019,
+      "type": "article",
+      "venue": "Journal of Computational Physics",
+      "doi": "10.1016/j.jcp.2018.10.045",
+      "peerReviewed": true
+    },
+    {
+      "title": "Physics-informed machine learning",
+      "authors": [
+        "George Em Karniadakis",
+        "Ioannis G. Kevrekidis",
+        "Lu Lu",
+        "Paris Perdikaris",
+        "Sifan Wang",
+        "Liu Yang"
+      ],
+      "year": 2021,
+      "type": "review",
+      "venue": "Nature Reviews Physics",
+      "doi": "10.1038/s42254-021-00314-5",
+      "peerReviewed": true
+    },
+    {
+      "title": "Hamiltonian neural networks",
+      "authors": [
+        "Samuel Greydanus",
+        "Misko Dzamba",
+        "Jason Yosinski"
+      ],
+      "year": 2019,
+      "type": "article",
+      "venue": "Advances in Neural Information Processing Systems 32",
+      "peerReviewed": true
+    },
+    {
+      "title": "Neural ordinary differential equations",
+      "authors": [
+        "Ricky T. Q. Chen",
+        "Yulia Rubanova",
+        "Jesse Bettencourt",
+        "David Duvenaud"
+      ],
+      "year": 2018,
+      "type": "article",
+      "venue": "Advances in Neural Information Processing Systems 31",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Physics-informed loss",
+      "latex": "\\mathcal L(\\theta)=\\lambda_d\\,\\big\\|u_\\theta-u^{\\text{obs}}\\big\\|_{\\mathcal D}^2+\\lambda_r\\,\\big\\|\\mathcal N[u_\\theta]-f\\big\\|_{\\Omega}^2+\\lambda_b\\,\\big\\|\\mathcal B[u_\\theta]-g\\big\\|_{\\partial\\Omega}^2",
+      "description": "Data misfit plus PDE-residual and boundary-condition penalties, evaluated at sample points.",
+      "variables": [
+        {
+          "symbol": "u_\\theta",
+          "meaning": "neural approximation of the solution"
+        },
+        {
+          "symbol": "\\mathcal N",
+          "meaning": "differential operator with source f"
+        },
+        {
+          "symbol": "\\mathcal B",
+          "meaning": "boundary operator with data g"
+        },
+        {
+          "symbol": "\\lambda_d,\\lambda_r,\\lambda_b",
+          "meaning": "loss weights"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-scientific-machine-learning",
+    "engine-numerical",
+    "engine-uncertainty-quantification",
+    "engine-dynamical-systems"
+  ],
+  "keywords": [
+    "PINN",
+    "physics-informed",
+    "inverse problems",
+    "Hamiltonian neural network",
+    "neural ODE",
+    "hybrid modeling",
+    "scientific machine learning"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

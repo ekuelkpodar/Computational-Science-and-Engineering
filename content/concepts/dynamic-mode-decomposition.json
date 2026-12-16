@@ -1,0 +1,80 @@
+{
+  "id": "concept-dynamic-mode-decomposition",
+  "slug": "dynamic-mode-decomposition",
+  "name": "Dynamic mode decomposition",
+  "aliases": [
+    "DMD"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-dynamical-systems",
+    "discipline-computational-time-series-analysis"
+  ],
+  "plainDefinition": "A data-driven method that breaks complicated time-evolving data — such as video of a flow — into a few patterns, each oscillating and growing or decaying at its own rate.",
+  "scientificDefinition": "Dynamic mode decomposition (DMD) fits a best-fit linear operator A with X' ≈ AX to snapshot matrices X = [x₁ … x_{m−1}], X' = [x₂ … x_m], computing its leading eigenvalues and eigenvectors (DMD modes) through a truncated SVD of X; it approximates eigenpairs of the Koopman operator for observables spanned by the data.",
+  "purpose": "DMD extracts coherent spatiotemporal structures and their frequencies and growth rates from simulation or measurement data, and builds reduced-order models for forecasting and control.",
+  "howItWorks": "Compute the truncated SVD X ≈ UΣVᵀ, form the reduced operator Ã = UᵀX'VΣ⁻¹, and compute its eigen-decomposition ÃW = WΛ. DMD modes are Φ = X'VΣ⁻¹W, and continuous-time frequencies follow from ωᵢ = ln(λᵢ)/Δt. Variants include exact, optimized, sparsity-promoting and kernel/extended DMD.",
+  "whyItMatters": "It connects linear algebra with nonlinear dynamics through Koopman theory and works directly on high-dimensional data such as PIV fields or video.",
+  "example": "Applied to snapshots of flow past a cylinder, DMD isolates the vortex-shedding mode and its harmonics with eigenvalues on the unit circle at the shedding frequency.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-energy",
+    "industry-healthcare"
+  ],
+  "relatedConceptIds": [
+    "concept-singular-value-decomposition",
+    "concept-proper-orthogonal-decomposition",
+    "concept-lyapunov-exponent"
+  ],
+  "methodIds": [
+    "method-model-reduction",
+    "method-dynamical-systems"
+  ],
+  "mathematicalRepresentation": {
+    "name": "DMD regression",
+    "latex": "A = \\arg\\min_{A} \\lVert X' - A X \\rVert_F \\approx X' X^{+}, \\qquad \\mathbf{x}(t) \\approx \\sum_i b_i \\boldsymbol{\\phi}_i e^{\\omega_i t}",
+    "description": "DMD finds the best linear map between successive snapshots and expands the data in modes with exponential time dynamics.",
+    "variables": [
+      {
+        "symbol": "X, X'",
+        "meaning": "snapshot matrices shifted by one step"
+      },
+      {
+        "symbol": "X^{+}",
+        "meaning": "pseudoinverse"
+      },
+      {
+        "symbol": "\\boldsymbol\\phi_i",
+        "meaning": "DMD modes"
+      },
+      {
+        "symbol": "\\omega_i",
+        "meaning": "complex frequencies"
+      }
+    ]
+  },
+  "limitations": "DMD assumes approximately linear dynamics in the chosen observables, struggles with transients, translational structures and strongly nonlinear behavior, and is sensitive to noise and truncation rank.",
+  "references": [
+    {
+      "title": "Dynamic mode decomposition of numerical and experimental data",
+      "authors": [
+        "Peter J. Schmid"
+      ],
+      "year": 2010,
+      "type": "article",
+      "venue": "Journal of Fluid Mechanics",
+      "peerReviewed": true,
+      "doi": "10.1017/S0022112010001217"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "Koopman operator",
+    "reduced-order model",
+    "modal analysis",
+    "data-driven dynamics"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

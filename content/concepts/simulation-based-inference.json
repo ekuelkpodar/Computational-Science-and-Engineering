@@ -1,0 +1,81 @@
+{
+  "id": "concept-simulation-based-inference",
+  "slug": "simulation-based-inference",
+  "name": "Simulation-based inference",
+  "aliases": [
+    "Likelihood-free inference",
+    "Neural posterior estimation"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-inference",
+    "discipline-bayesian-computation"
+  ],
+  "plainDefinition": "Methods that learn which model parameters explain observed data by running a simulator many times and comparing its outputs with reality, without needing a formula for the probability of the data.",
+  "scientificDefinition": "Simulation-based (likelihood-free) inference estimates posteriors or likelihoods for models defined implicitly by a stochastic simulator x ~ p(x | θ), using approximate Bayesian computation, synthetic likelihood, or neural density estimators (neural posterior, likelihood or ratio estimation) trained on simulated pairs (θ, x), often amortized across observations.",
+  "purpose": "It enables principled inference for complex simulators in cosmology, particle physics, neuroscience, epidemiology and population genetics.",
+  "howItWorks": "Draw parameters from a prior, simulate data, and train a conditional density estimator (e.g. a normalizing flow) q(θ | x) or a classifier estimating likelihood ratios. Evaluate the trained network at the observed data to obtain the posterior; sequential variants focus simulations near the observed data. Calibration is checked with simulation-based calibration and coverage tests.",
+  "whyItMatters": "It makes inference possible where likelihoods are intractable and, once trained, delivers posteriors in milliseconds for new data.",
+  "example": "Neuroscientists infer ion-channel parameters of a Hodgkin–Huxley neuron model from recorded voltage traces by training a neural posterior estimator on hundreds of thousands of simulated traces.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-public-health",
+    "industry-healthcare"
+  ],
+  "relatedConceptIds": [
+    "concept-approximate-bayesian-computation",
+    "concept-normalizing-flow",
+    "concept-likelihood-function",
+    "concept-surrogate-model"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-machine-learning",
+    "method-inverse-problems"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Neural posterior estimation objective",
+    "latex": "\\min_{\\phi}\\ \\mathbb{E}_{\\theta \\sim p(\\theta),\\, x \\sim p(x \\mid \\theta)} \\big[ -\\log q_{\\phi}(\\theta \\mid x) \\big]",
+    "description": "Training a conditional density estimator on simulated pairs approximates the posterior for any observation.",
+    "variables": [
+      {
+        "symbol": "q_\\phi",
+        "meaning": "neural conditional density estimator"
+      },
+      {
+        "symbol": "p(\\theta)",
+        "meaning": "prior"
+      },
+      {
+        "symbol": "p(x \\mid \\theta)",
+        "meaning": "simulator"
+      }
+    ]
+  },
+  "limitations": "Results depend on simulator fidelity and can be badly miscalibrated under misspecification; training needs many simulations and careful summary statistics or network architectures, and neural approximations can be overconfident.",
+  "references": [
+    {
+      "title": "The frontier of simulation-based inference",
+      "authors": [
+        "Kyle Cranmer",
+        "Johann Brehmer",
+        "Gilles Louppe"
+      ],
+      "year": 2020,
+      "type": "article",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "peerReviewed": true,
+      "doi": "10.1073/pnas.1912789117"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "likelihood-free",
+    "simulator",
+    "amortized inference",
+    "neural density estimation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

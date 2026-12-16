@@ -1,0 +1,71 @@
+{
+  "id": "concept-particle-mesh-method",
+  "slug": "particle-mesh-method",
+  "name": "Particle-mesh method",
+  "aliases": [
+    "PM method",
+    "Particle-mesh gravity solver"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-cosmology"
+  ],
+  "plainDefinition": "A fast way to calculate gravity (or electric forces) for many particles by spreading their mass onto a grid, solving for the force field on the grid with Fourier transforms, and reading forces back at the particles.",
+  "scientificDefinition": "The particle-mesh (PM) method assigns particle masses to a regular mesh with a kernel (NGP, CIC, TSC), solves Poisson's equation ∇²φ = 4πGρ in Fourier space by multiplying by −4πG/k² (with appropriate Green's function corrections), differentiates to obtain forces, and interpolates forces back with the same kernel to conserve momentum; cost scales as O(N + M log M) for M mesh cells.",
+  "purpose": "It provides efficient long-range force calculations for cosmological, plasma and stellar-dynamical simulations with periodic boundaries.",
+  "howItWorks": "Deposit mass, FFT the density, apply the Green's function and gradient operator, inverse FFT to get force components, and interpolate to particles. Force resolution is limited to a few mesh cells, so P³M and TreePM methods add short-range particle–particle or tree forces.",
+  "whyItMatters": "PM is the long-range engine of most cosmological codes and the basis of fast approximate simulations used to generate thousands of mock catalogs.",
+  "example": "A PM simulation with 512³ particles on a 1024³ mesh can evolve a cosmological box from z = 50 to today in minutes on a GPU, accurately on large scales.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-gravitational-n-body-problem",
+    "concept-barnes-hut-algorithm",
+    "concept-particle-in-cell-method",
+    "concept-zeldovich-approximation"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Poisson equation in Fourier space",
+    "latex": "\\tilde\\phi(\\mathbf{k}) = -\\frac{4\\pi G\\,\\tilde\\rho(\\mathbf{k})}{k^2}",
+    "description": "Potential obtained by dividing the transformed density by k² (k ≠ 0).",
+    "variables": [
+      {
+        "symbol": "\\tilde\\phi, \\tilde\\rho",
+        "meaning": "Fourier-transformed potential and density"
+      },
+      {
+        "symbol": "k",
+        "meaning": "wavenumber"
+      }
+    ]
+  },
+  "limitations": "Resolution is limited by the mesh, forces are anisotropic at grid scale, and memory grows with mesh size; small-scale clustering requires hybrid methods.",
+  "references": [
+    {
+      "title": "Computer Simulation Using Particles",
+      "authors": [
+        "R. W. Hockney",
+        "J. W. Eastwood"
+      ],
+      "year": 1988,
+      "type": "book",
+      "publisher": "Adam Hilger"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "FFT",
+    "Poisson solver",
+    "N-body",
+    "cosmological simulation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

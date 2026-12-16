@@ -1,0 +1,76 @@
+{
+  "id": "concept-perfectly-matched-layer",
+  "slug": "perfectly-matched-layer",
+  "name": "Perfectly matched layer",
+  "aliases": [
+    "PML",
+    "C-PML"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-seismology",
+    "discipline-computational-geophysics"
+  ],
+  "plainDefinition": "A special sponge-like zone placed at the edges of a wave simulation that soaks up outgoing waves so they don't bounce back and spoil the result.",
+  "scientificDefinition": "A perfectly matched layer (PML) is an artificial absorbing boundary region in which the governing equations are analytically continued to complex coordinates, so that waves enter without reflection at any angle or frequency (in the continuous limit) and decay exponentially; convolutional PML (C-PML) improves behavior for grazing incidence and evanescent waves.",
+  "purpose": "It truncates an infinite or very large domain to a manageable computational box in seismic, acoustic and electromagnetic simulations.",
+  "howItWorks": "Spatial derivatives normal to the boundary are stretched by a complex factor s = 1 + d(x)/(iω), where the damping profile d(x) increases smoothly into the layer. In the time domain this requires auxiliary memory variables, and the layer is typically 10–20 grid points thick.",
+  "whyItMatters": "Simple damping zones or first-order absorbing conditions leave reflections that contaminate seismograms; PMLs suppress them by orders of magnitude at modest cost.",
+  "example": "A regional earthquake simulation surrounds a 300 km × 300 km box with C-PML layers so surface waves leaving the box do not reflect back into the study area.",
+  "industryIds": [
+    "industry-oil-and-gas",
+    "industry-telecommunications",
+    "industry-electronics"
+  ],
+  "relatedConceptIds": [
+    "concept-elastic-wave-equation",
+    "concept-spectral-element-method",
+    "concept-boundary-conditions"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Complex coordinate stretching",
+    "latex": "\\frac{\\partial}{\\partial x} \\;\\rightarrow\\; \\frac{1}{s_x(x)}\\frac{\\partial}{\\partial x}, \\qquad s_x(x) = 1 + \\frac{d_x(x)}{i\\omega}",
+    "description": "Derivatives normal to the boundary are rescaled so waves decay inside the layer without reflection.",
+    "variables": [
+      {
+        "symbol": "s_x",
+        "meaning": "complex stretching factor"
+      },
+      {
+        "symbol": "d_x",
+        "meaning": "damping profile"
+      },
+      {
+        "symbol": "\\omega",
+        "meaning": "angular frequency"
+      }
+    ]
+  },
+  "limitations": "Discretization makes the PML only approximately reflectionless, classical PMLs can become unstable in some anisotropic media, and the layers add computational cost.",
+  "references": [
+    {
+      "title": "A perfectly matched layer for the absorption of electromagnetic waves",
+      "authors": [
+        "Jean-Pierre Berenger"
+      ],
+      "year": 1994,
+      "type": "article",
+      "venue": "Journal of Computational Physics",
+      "doi": "10.1006/jcph.1994.1159",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "absorbing boundary",
+    "wave simulation",
+    "domain truncation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

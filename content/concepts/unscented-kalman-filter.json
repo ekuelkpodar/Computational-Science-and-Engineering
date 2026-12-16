@@ -1,0 +1,76 @@
+{
+  "id": "concept-unscented-kalman-filter",
+  "slug": "unscented-kalman-filter",
+  "name": "Unscented Kalman filter",
+  "aliases": [
+    "UKF",
+    "Sigma-point Kalman filter"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-sensor-fusion"
+  ],
+  "plainDefinition": "A nonlinear estimator that passes a small set of carefully chosen sample points through the model instead of approximating it with straight lines.",
+  "scientificDefinition": "The unscented Kalman filter (UKF) propagates 2n+1 deterministically chosen sigma points through the nonlinear process and measurement functions and recovers mean and covariance from weighted statistics (the unscented transform), capturing them accurately to second order without Jacobians.",
+  "purpose": "It improves estimation accuracy over the EKF for moderately nonlinear systems while keeping Kalman-filter cost.",
+  "howItWorks": "Generate sigma points from the current mean and a matrix square root of the covariance scaled by parameters α, β, κ; propagate through f; compute predicted mean and covariance; repeat through h for measurement statistics and cross-covariance; compute the gain and update.",
+  "whyItMatters": "It avoids error-prone Jacobian derivations and handles nonlinearities such as bearing-only measurements better than the EKF.",
+  "example": "Tracking a maneuvering aircraft from radar range and bearing, a UKF maintains consistent covariance where an EKF underestimates uncertainty after sharp turns.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-automotive",
+    "industry-robotics"
+  ],
+  "relatedConceptIds": [
+    "concept-extended-kalman-filter",
+    "concept-kalman-filter",
+    "concept-particle-filter"
+  ],
+  "methodIds": [
+    "method-data-assimilation",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Sigma points",
+    "latex": "\\mathcal{X}_0 = \\hat{x},\\quad \\mathcal{X}_{i} = \\hat{x} \\pm \\left(\\sqrt{(n+\\lambda)P}\\right)_i,\\ i = 1,\\dots,n",
+    "description": "Symmetric sigma-point set capturing mean and covariance.",
+    "variables": [
+      {
+        "symbol": "n",
+        "meaning": "state dimension"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "scaling parameter"
+      },
+      {
+        "symbol": "P",
+        "meaning": "state covariance"
+      }
+    ]
+  },
+  "limitations": "Still assumes Gaussian posteriors and cannot represent multimodal beliefs; tuning parameters and covariance square roots can cause numerical issues.",
+  "references": [
+    {
+      "title": "Unscented filtering and nonlinear estimation",
+      "authors": [
+        "Simon J. Julier",
+        "Jeffrey K. Uhlmann"
+      ],
+      "year": 2004,
+      "type": "article",
+      "venue": "Proceedings of the IEEE",
+      "doi": "10.1109/JPROC.2003.823141",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "unscented transform",
+    "sigma points",
+    "nonlinear filtering"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,292 @@
+{
+  "id": "industry-renewable-energy",
+  "number": 41,
+  "slug": "renewable-energy",
+  "name": "Renewable energy",
+  "icon": "Wind",
+  "overview": "The renewable energy industry develops, builds and operates wind farms, solar photovoltaic and thermal plants, hydropower, geothermal systems and the storage that firms their variable output. Because wind and sunshine fluctuate, value depends on predicting resource and output, siting and laying out plants well, and integrating them with grids and batteries. Computation is used to assess resources from meteorological data, model wakes and aerodynamic loads, simulate photovoltaic performance, forecast production hours to days ahead, schedule storage, and monitor turbines and inverters for faults.",
+  "problems": [
+    "Estimating long-term energy yield at candidate sites",
+    "Laying out turbines to limit wake losses",
+    "Forecasting wind and solar output for grid scheduling and trading",
+    "Designing blades and support structures that survive fatigue loads",
+    "Sizing and dispatching batteries alongside variable generation",
+    "Detecting underperformance and faults across thousands of assets"
+  ],
+  "datasets": [
+    "Met-mast and lidar wind measurements",
+    "Satellite-derived solar irradiance",
+    "Numerical weather prediction and reanalysis data",
+    "SCADA data from turbines and inverters",
+    "Plant production and curtailment records",
+    "Electricity market prices"
+  ],
+  "models": [
+    "Wind wake models (Jensen/Park, Gaussian, LES)",
+    "Blade element momentum theory",
+    "Photovoltaic single-diode and irradiance transposition models",
+    "Probabilistic power forecasting models",
+    "Battery degradation and state-of-charge models",
+    "Capacity-expansion and production-cost models"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-multiphysics-modeling",
+    "method-time-series-modeling",
+    "method-machine-learning",
+    "method-mathematical-optimization",
+    "method-uncertainty-quantification",
+    "method-spatial-modeling"
+  ],
+  "toolIds": [
+    "tool-pvlib",
+    "tool-system-advisor-model",
+    "tool-openfoam",
+    "tool-pypsa",
+    "tool-pybamm",
+    "tool-xarray",
+    "tool-lightgbm",
+    "tool-pyomo",
+    "tool-wrf",
+    "tool-scikit-learn"
+  ],
+  "implementationIdeas": [
+    "Model a rooftop PV system with pvlib using typical meteorological year data and compare tilt angles",
+    "Implement a Jensen wake model for a small wind farm layout and estimate wake losses for each wind direction",
+    "Train a day-ahead solar forecast model from weather forecasts and measured output with LightGBM",
+    "Optimize battery charge and discharge against hourly prices in Pyomo"
+  ],
+  "researchOpportunities": [
+    "Probabilistic forecasting of ramp events for grid operators",
+    "High-fidelity wake and blade-load simulation for floating offshore wind",
+    "Physics-informed degradation models for PV modules and batteries",
+    "Co-optimization of hybrid wind–solar–storage plants with grid constraints"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-electricity",
+      "explanation": "Renewable plants feed power grids, and their variability drives grid planning, balancing and market design."
+    },
+    {
+      "id": "industry-weather-forecasting",
+      "explanation": "Weather forecasts are the primary input to wind and solar production forecasts."
+    },
+    {
+      "id": "industry-climate-technology",
+      "explanation": "Renewable generation is a central pillar of decarbonization strategies developed in climate technology."
+    },
+    {
+      "id": "industry-materials-science",
+      "explanation": "Advances in photovoltaic absorbers, blade composites and battery materials come from materials research."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-renewable-energy-wind-farm-layout",
+      "title": "Wind farm wake modeling and layout optimization",
+      "disciplineId": "discipline-computational-wind-energy",
+      "explanation": "Upstream turbines slow and disturb the wind for downstream ones, and the resulting wake losses depend strongly on spacing and direction, so turbine positions must be chosen with flow models.",
+      "description": "Predicts wake interactions across a farm and optimizes turbine positions to maximize annual energy production within site boundaries and spacing rules.",
+      "method": "Engineering wake models with large-eddy simulation checks, coupled to gradient-free layout optimization",
+      "methodIds": [
+        "method-differential-equations",
+        "method-mathematical-optimization",
+        "method-evolutionary-computation"
+      ],
+      "inputs": [
+        "Wind rose and speed distributions",
+        "Turbine power and thrust curves",
+        "Site boundary and terrain"
+      ],
+      "outputs": [
+        "Optimized turbine coordinates",
+        "Annual energy production",
+        "Wake loss per turbine"
+      ],
+      "toolIds": [
+        "tool-numpy",
+        "tool-pymoo",
+        "tool-openfoam"
+      ]
+    },
+    {
+      "id": "application-renewable-energy-pv-yield",
+      "title": "Solar plant energy yield modeling",
+      "disciplineId": "discipline-computational-solar-engineering",
+      "explanation": "Investors need bankable yield estimates, and the energy a PV plant produces depends on irradiance geometry, temperature, shading and electrical losses that must be modeled hour by hour.",
+      "description": "Simulates hourly output of PV systems from weather data to estimate annual yield, choose tilt, tracking and inverter sizing, and quantify loss factors.",
+      "method": "Irradiance transposition, cell temperature and single-diode electrical models",
+      "methodIds": [
+        "method-numerical-methods",
+        "method-uncertainty-quantification"
+      ],
+      "inputs": [
+        "Irradiance and temperature time series",
+        "Module and inverter specifications",
+        "Array layout and shading geometry"
+      ],
+      "outputs": [
+        "Hourly and annual energy yield",
+        "Loss breakdown",
+        "Exceedance estimates (P50, P90)"
+      ],
+      "toolIds": [
+        "tool-pvlib",
+        "tool-system-advisor-model",
+        "tool-pandas"
+      ]
+    },
+    {
+      "id": "application-renewable-energy-power-forecasting",
+      "title": "Short-term wind and solar power forecasting",
+      "disciplineId": "discipline-numerical-weather-prediction",
+      "explanation": "Grid operators and traders schedule other resources based on expected renewable output, and those expectations come from weather prediction converted to power.",
+      "description": "Produces probabilistic forecasts of plant output from minutes to days ahead by combining weather model outputs with plant data.",
+      "method": "Numerical weather prediction post-processed with gradient-boosted and quantile regression models",
+      "methodIds": [
+        "method-time-series-modeling",
+        "method-machine-learning",
+        "method-uncertainty-quantification"
+      ],
+      "inputs": [
+        "Weather model forecasts",
+        "Historical plant production",
+        "Plant availability"
+      ],
+      "outputs": [
+        "Point and quantile power forecasts",
+        "Ramp event warnings",
+        "Forecast skill metrics"
+      ],
+      "toolIds": [
+        "tool-wrf",
+        "tool-xarray",
+        "tool-lightgbm",
+        "tool-sktime"
+      ]
+    },
+    {
+      "id": "application-renewable-energy-blade-loads",
+      "title": "Turbine blade aeroelastic load analysis",
+      "disciplineId": "discipline-computational-aeroelasticity",
+      "explanation": "Long flexible blades bend and twist under turbulent wind, and coupled aerodynamic–structural analysis is needed to certify that they survive extreme and fatigue loads over their lifetime.",
+      "description": "Simulates turbines in turbulent wind fields to compute blade and tower loads, deflections and fatigue damage for design and certification load cases.",
+      "method": "Blade element momentum aerodynamics coupled with structural dynamics and rainflow fatigue counting",
+      "methodIds": [
+        "method-multiphysics-modeling",
+        "method-differential-equations",
+        "method-stochastic-modeling"
+      ],
+      "inputs": [
+        "Blade geometry and airfoil data",
+        "Structural stiffness and mass",
+        "Turbulent wind fields"
+      ],
+      "outputs": [
+        "Time-series of loads and deflections",
+        "Fatigue damage equivalent loads",
+        "Extreme load envelopes"
+      ],
+      "toolIds": [
+        "tool-numpy",
+        "tool-scipy",
+        "tool-calculix"
+      ]
+    },
+    {
+      "id": "application-renewable-energy-storage-dispatch",
+      "title": "Battery storage sizing and dispatch",
+      "disciplineId": "discipline-computational-energy-storage",
+      "explanation": "Batteries earn value by shifting energy and providing grid services, but degradation and price uncertainty mean that sizing and dispatch must be optimized rather than set by rules of thumb.",
+      "description": "Determines battery size and hourly charge–discharge schedules for a renewable plant that maximize revenue while respecting state-of-charge and degradation limits.",
+      "method": "Linear and mixed-integer optimization with electrochemical degradation models",
+      "methodIds": [
+        "method-mathematical-optimization",
+        "method-differential-equations",
+        "method-stochastic-modeling"
+      ],
+      "inputs": [
+        "Generation forecasts",
+        "Market price forecasts",
+        "Battery technical parameters"
+      ],
+      "outputs": [
+        "Optimal battery size",
+        "Dispatch schedule",
+        "Revenue and degradation estimates"
+      ],
+      "toolIds": [
+        "tool-pyomo",
+        "tool-pybamm",
+        "tool-highs"
+      ]
+    },
+    {
+      "id": "application-renewable-energy-fleet-monitoring",
+      "title": "Turbine and inverter fault detection",
+      "disciplineId": "discipline-computational-anomaly-detection",
+      "explanation": "Large portfolios contain thousands of turbines and inverters, and small performance losses or developing faults are invisible without automated comparison against expected behavior.",
+      "description": "Models normal behavior from SCADA data and flags deviations such as power-curve underperformance, gearbox temperature rise or inverter clipping.",
+      "method": "Normal-behavior regression models with residual-based anomaly detection",
+      "methodIds": [
+        "method-machine-learning",
+        "method-time-series-modeling",
+        "method-statistical-inference"
+      ],
+      "inputs": [
+        "SCADA sensor time series",
+        "Maintenance logs",
+        "Weather measurements"
+      ],
+      "outputs": [
+        "Anomaly alerts per asset",
+        "Estimated lost production",
+        "Maintenance recommendations"
+      ],
+      "toolIds": [
+        "tool-pyod",
+        "tool-scikit-learn",
+        "tool-pandas"
+      ]
+    },
+    {
+      "id": "application-renewable-energy-grid-integration",
+      "title": "Renewable integration and capacity expansion planning",
+      "disciplineId": "discipline-computational-energy-systems-optimization",
+      "explanation": "How much wind, solar and storage a region should build depends on weather correlations, transmission limits and demand patterns, which only system-wide optimization models capture.",
+      "description": "Optimizes investment in generation, storage and transmission across a region over many weather years to meet demand at least cost under emissions targets.",
+      "method": "Linear capacity-expansion and unit-commitment models over hourly time series",
+      "methodIds": [
+        "method-mathematical-optimization",
+        "method-network-modeling",
+        "method-uncertainty-quantification"
+      ],
+      "inputs": [
+        "Hourly demand and weather-based capacity factors",
+        "Technology costs",
+        "Network topology and limits"
+      ],
+      "outputs": [
+        "Optimal capacity mix",
+        "Hourly dispatch",
+        "System costs and emissions"
+      ],
+      "toolIds": [
+        "tool-pypsa",
+        "tool-highs",
+        "tool-gurobi"
+      ]
+    }
+  ],
+  "keywords": [
+    "wind energy",
+    "solar photovoltaics",
+    "energy forecasting",
+    "wake modeling",
+    "energy storage",
+    "resource assessment"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

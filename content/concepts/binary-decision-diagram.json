@@ -1,0 +1,69 @@
+{
+  "id": "concept-binary-decision-diagram",
+  "slug": "binary-decision-diagram",
+  "name": "Binary decision diagram",
+  "aliases": [
+    "BDD",
+    "ROBDD"
+  ],
+  "conceptType": "data-structure",
+  "parentDisciplineIds": [
+    "discipline-computational-logic",
+    "discipline-computational-graph-theory"
+  ],
+  "plainDefinition": "A compact flowchart-like graph that represents a yes/no function of many inputs by sharing identical sub-decisions.",
+  "scientificDefinition": "A reduced ordered binary decision diagram (ROBDD) is a rooted directed acyclic graph representing a Boolean function f: {0,1}ⁿ → {0,1}, in which each internal node tests a variable in a fixed global order, has low and high children, and no two nodes are isomorphic and no node has identical children; for a fixed order the ROBDD of a function is canonical.",
+  "purpose": "Canonicity makes equivalence checking a pointer comparison and allows symbolic manipulation of huge sets of states or configurations.",
+  "howItWorks": "Build BDDs bottom-up with the apply operation, which combines two diagrams under a Boolean operator by recursive Shannon expansion with memoization in a unique table and computed cache. Existential quantification and relational products compute images of state sets in symbolic model checking. Dynamic variable reordering (sifting) keeps diagrams small.",
+  "whyItMatters": "BDDs enabled the first verification of systems with more than 10²⁰ states and remain used in hardware verification, configuration, and probabilistic inference.",
+  "example": "The function 'x₁ = y₁ and x₂ = y₂ and … and xₙ = yₙ' has a BDD of size linear in n with interleaved order x₁, y₁, x₂, y₂, …, but exponential size if all x variables come before all y variables.",
+  "industryIds": [
+    "industry-semiconductor-manufacturing",
+    "industry-software-engineering"
+  ],
+  "relatedConceptIds": [
+    "concept-model-checking",
+    "concept-boolean-satisfiability"
+  ],
+  "methodIds": [
+    "method-symbolic-computation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Shannon expansion",
+    "latex": "f = (\\lnot x \\land f|_{x=0}) \\lor (x \\land f|_{x=1})",
+    "description": "Every Boolean function splits on a variable into its two cofactors, which become the node's low and high children.",
+    "variables": [
+      {
+        "symbol": "x",
+        "meaning": "decision variable"
+      },
+      {
+        "symbol": "f|_{x=c}",
+        "meaning": "cofactor with x fixed to c"
+      }
+    ]
+  },
+  "limitations": "Size depends critically on the variable order, finding an optimal order is NP-hard, and some functions (such as multiplication's middle bits) have exponential-size BDDs under every order.",
+  "references": [
+    {
+      "title": "Graph-based algorithms for Boolean function manipulation",
+      "authors": [
+        "Randal E. Bryant"
+      ],
+      "year": 1986,
+      "type": "article",
+      "venue": "IEEE Transactions on Computers",
+      "peerReviewed": true,
+      "doi": "10.1109/TC.1986.1676819"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "Boolean function",
+    "symbolic model checking",
+    "variable ordering"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

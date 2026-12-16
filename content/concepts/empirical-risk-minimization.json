@@ -1,0 +1,83 @@
+{
+  "id": "concept-empirical-risk-minimization",
+  "slug": "empirical-risk-minimization",
+  "name": "Empirical risk minimization",
+  "aliases": [
+    "ERM"
+  ],
+  "conceptType": "principle",
+  "parentDisciplineIds": [
+    "discipline-machine-learning"
+  ],
+  "plainDefinition": "The basic recipe of supervised learning: pick the model that makes the fewest or smallest mistakes on the training examples, hoping this also works on new data.",
+  "scientificDefinition": "Empirical risk minimization (ERM) selects f̂ = argmin_{f∈F} (1/n) Σ ℓ(f(x_i), y_i) over a hypothesis class F as a proxy for minimizing the true risk E[ℓ(f(X),Y)]; statistical learning theory bounds the gap between empirical and true risk through capacity measures such as VC dimension or Rademacher complexity.",
+  "purpose": "It formalizes learning as optimization and connects the size of the hypothesis class and dataset to guarantees on generalization.",
+  "howItWorks": "Because the data distribution is unknown, the expected loss is replaced by an average over the n observed samples. Uniform convergence arguments show that if F is not too rich relative to n, the empirical risk of every f ∈ F is close to its true risk, so the empirical minimizer is nearly optimal. Structural risk minimization adds a complexity penalty to choose among nested classes.",
+  "whyItMatters": "It is the theoretical backbone that justifies training on samples and explains why capacity control is needed.",
+  "example": "Training a linear classifier to separate fraudulent from genuine card transactions by minimizing the logistic loss averaged over last year's labeled transactions is ERM; VC theory says the generalization gap shrinks roughly like the square root of (dimension/n).",
+  "industryIds": [
+    "industry-financial-services",
+    "industry-artificial-intelligence"
+  ],
+  "relatedConceptIds": [
+    "concept-loss-function",
+    "concept-overfitting",
+    "concept-regularization",
+    "concept-bias-variance-tradeoff"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Empirical risk",
+    "latex": "\\hat R_n(f) = \\frac{1}{n}\\sum_{i=1}^{n} \\ell\\big(f(x_i), y_i\\big), \\qquad \\hat f = \\arg\\min_{f\\in\\mathcal F} \\hat R_n(f)",
+    "description": "Average training loss and its minimizer over the hypothesis class.",
+    "variables": [
+      {
+        "symbol": "\\mathcal F",
+        "meaning": "hypothesis class"
+      },
+      {
+        "symbol": "n",
+        "meaning": "number of training samples"
+      },
+      {
+        "symbol": "\\ell",
+        "meaning": "loss function"
+      }
+    ]
+  },
+  "limitations": "Guarantees assume training and test data are drawn i.i.d. from the same distribution; under distribution shift, adversarial inputs or label noise, ERM can fail badly, and classical capacity bounds are vacuous for large neural networks.",
+  "references": [
+    {
+      "title": "The Nature of Statistical Learning Theory",
+      "authors": [
+        "Vladimir N. Vapnik"
+      ],
+      "year": 1995,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Understanding Machine Learning: From Theory to Algorithms",
+      "authors": [
+        "Shai Shalev-Shwartz",
+        "Shai Ben-David"
+      ],
+      "year": 2014,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "ERM",
+    "statistical learning theory",
+    "VC dimension",
+    "generalization bound"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

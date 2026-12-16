@@ -1,0 +1,66 @@
+{
+  "id": "concept-poisson-yield-model",
+  "slug": "poisson-yield-model",
+  "name": "Poisson yield model",
+  "aliases": [
+    "Defect-limited yield model",
+    "Negative binomial yield model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-semiconductor-engineering"
+  ],
+  "plainDefinition": "A simple formula that estimates what fraction of chips on a wafer will work, based on how many random tiny defects land on each chip — bigger chips are more likely to be hit and therefore fail.",
+  "scientificDefinition": "The Poisson yield model assumes randomly and independently distributed killer defects with average density D₀ per unit area, so the probability that a die of critical area A_c contains zero defects is Y = exp(−A_c D₀); clustering of defects is captured by the negative-binomial model Y = (1 + A_c D₀/α)^(−α), with critical area computed from layout geometry and defect size distributions.",
+  "purpose": "Yield models connect defect densities measured in the fab to manufacturing cost and guide decisions on die size, redundancy and design-for-manufacturability.",
+  "howItWorks": "Critical area analysis computes, for each defect size, the area in which a defect's center would cause a short or open, then integrates over the defect size distribution. The resulting effective critical area, combined with measured defect densities per layer, gives predicted yield per layer and overall. Spatial wafer-map data are analyzed to estimate clustering parameters and separate random from systematic yield loss. Yield ramp tracking compares predicted and actual yield to prioritize process improvements.",
+  "whyItMatters": "Large chips such as GPUs and AI accelerators are especially yield-sensitive, which motivates chiplet architectures and redundancy.",
+  "example": "With D₀ = 0.1 defects/cm², a 1 cm² die has Poisson yield e^(−0.1) ≈ 90 percent, while a 6 cm² die has e^(−0.6) ≈ 55 percent.",
+  "industryIds": [
+    "industry-semiconductor-manufacturing",
+    "industry-electronics"
+  ],
+  "relatedConceptIds": [
+    "concept-statistical-process-control",
+    "concept-design-rule-checking"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Poisson and negative-binomial yield",
+    "latex": "Y_{Poisson} = e^{-A_c D_0}, \\qquad Y_{NB} = \\left(1 + \\frac{A_c D_0}{\\alpha}\\right)^{-\\alpha}",
+    "description": "Probability of zero killer defects on a die; the negative-binomial form accounts for defect clustering through α.",
+    "variables": [
+      {
+        "symbol": "Y",
+        "meaning": "die yield"
+      },
+      {
+        "symbol": "A_c",
+        "meaning": "critical area of the die"
+      },
+      {
+        "symbol": "D_0",
+        "meaning": "average killer defect density"
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "clustering parameter (α → ∞ recovers Poisson)"
+      }
+    ]
+  },
+  "limitations": "The Poisson model is pessimistic for large dies because real defects cluster; neither model captures systematic, layout-dependent or parametric yield loss.",
+  "references": [],
+  "difficulty": "beginner",
+  "keywords": [
+    "wafer yield",
+    "defect density",
+    "critical area",
+    "semiconductor manufacturing"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

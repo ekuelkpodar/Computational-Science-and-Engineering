@@ -1,0 +1,232 @@
+{
+  "id": "method-causal-inference",
+  "number": 15,
+  "slug": "causal-inference",
+  "name": "Causal inference",
+  "icon": "GitBranch",
+  "definition": "Causal inference is the set of methods for estimating the effects of interventions and answering cause-and-effect questions from experimental or observational data, using explicit causal assumptions encoded as potential outcomes or causal graphs.",
+  "whatItDoes": "Correlation alone cannot tell whether a treatment, policy or exposure causes an outcome. Causal inference makes the needed assumptions explicit—no unmeasured confounding, valid instruments, parallel trends—and then identifies and estimates causal effects using randomized experiments, matching and weighting on propensity scores, regression adjustment, instrumental variables, difference-in-differences, regression discontinuity, synthetic controls and machine-learning-based estimators. Structural causal models and do-calculus determine which effects are identifiable, and causal discovery algorithms search for graph structures consistent with data.",
+  "whenToUse": [
+    "Decisions depend on what would happen under an intervention, not merely on prediction",
+    "Randomized experiments are infeasible, unethical or too costly and observational data must be used",
+    "Heterogeneous treatment effects need to be estimated for targeting (personalized medicine, uplift modeling)",
+    "Policy evaluation requires credible counterfactuals for treated units"
+  ],
+  "whenNotToUse": [
+    "The goal is pure prediction with a stable data distribution and no interventions planned",
+    "Key confounders are unmeasured and no design-based identification strategy (instrument, discontinuity, panel) is available",
+    "Units interfere strongly with each other and the interference structure cannot be modeled"
+  ],
+  "requiredData": [
+    "Treatment or exposure, outcome and covariate data",
+    "Domain knowledge to build a causal graph or justify assumptions",
+    "Timing information (pre/post periods, panel structure)",
+    "Instruments, cutoffs or control units for quasi-experimental designs"
+  ],
+  "assumptions": [
+    "Consistency and the stable unit treatment value assumption (no interference, well-defined treatment)",
+    "Conditional exchangeability (no unmeasured confounding) or the specific assumptions of the chosen design",
+    "Positivity: every unit has a nonzero probability of receiving each treatment level"
+  ],
+  "mathematicalFoundationIds": [
+    "math-probability-theory",
+    "math-statistics",
+    "math-graph-theory",
+    "math-bayesian-statistics",
+    "math-decision-theory"
+  ],
+  "costConsiderations": "Classical estimators are inexpensive; costs grow with machine-learning nuisance models (cross-fitting in double machine learning multiplies training runs), bootstrap inference, sensitivity analysis and causal discovery, whose search over graphs is super-exponential in the number of variables and is handled by constraint-based (PC) or score-based greedy (GES) heuristics.",
+  "outputs": [
+    "Average and conditional treatment effect estimates with intervals",
+    "Causal graphs and identification formulas",
+    "Counterfactual predictions",
+    "Sensitivity analyses to unmeasured confounding",
+    "Balance diagnostics"
+  ],
+  "applications": [
+    "Estimating real-world effectiveness of drugs from electronic health records",
+    "Evaluating labor-market and education policies",
+    "Marketing uplift modeling to target customers who respond to campaigns",
+    "Attributing changes in air quality to regulations",
+    "Root-cause analysis of failures in complex engineered and IT systems"
+  ],
+  "industryIds": [
+    "industry-healthcare",
+    "industry-pharmaceuticals",
+    "industry-government",
+    "industry-digital-commerce",
+    "industry-public-health",
+    "industry-financial-services"
+  ],
+  "toolIds": [
+    "tool-dowhy",
+    "tool-econml",
+    "tool-pgmpy",
+    "tool-r",
+    "tool-statsmodels",
+    "tool-scikit-learn"
+  ],
+  "educationalExamples": [
+    "Simulate data with a confounder and show that naive regression is biased while adjustment recovers the true effect",
+    "Draw a DAG for smoking, genotype and lung cancer and identify which variables to adjust for using the backdoor criterion",
+    "Estimate the effect of a minimum-wage increase with difference-in-differences on simulated county data"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-randomized-controlled-trial-analysis",
+      "name": "Randomized experiment analysis",
+      "description": "Random assignment makes treatment independent of potential outcomes, so the difference in means is unbiased; regression adjustment and stratification improve precision.",
+      "useCase": "Clinical trials, A/B tests and field experiments"
+    },
+    {
+      "id": "algorithm-propensity-score-methods",
+      "name": "Propensity score matching and weighting",
+      "description": "Estimates each unit's probability of treatment given covariates and balances groups by matching, stratification or inverse probability weighting.",
+      "useCase": "Observational studies with many measured confounders"
+    },
+    {
+      "id": "algorithm-instrumental-variables",
+      "name": "Instrumental variables",
+      "description": "Uses a variable that affects treatment but influences the outcome only through treatment to identify effects despite unmeasured confounding, estimated by two-stage least squares.",
+      "useCase": "Economics, Mendelian randomization in epidemiology"
+    },
+    {
+      "id": "algorithm-difference-in-differences",
+      "name": "Difference-in-differences",
+      "description": "Compares outcome changes before and after a treatment between treated and control groups under a parallel-trends assumption.",
+      "useCase": "Evaluating policies introduced in some regions or times"
+    },
+    {
+      "id": "algorithm-regression-discontinuity",
+      "name": "Regression discontinuity design",
+      "description": "Exploits a threshold rule assigning treatment and compares units just above and below the cutoff.",
+      "useCase": "Scholarship cutoffs, eligibility thresholds, close elections"
+    },
+    {
+      "id": "algorithm-synthetic-control-method",
+      "name": "Synthetic control method",
+      "description": "Constructs a weighted combination of untreated units that tracks the treated unit before intervention to serve as its counterfactual.",
+      "useCase": "Case studies of a single treated region or country"
+    },
+    {
+      "id": "algorithm-double-machine-learning",
+      "name": "Double/debiased machine learning",
+      "description": "Uses flexible ML models for nuisance functions with Neyman-orthogonal scores and cross-fitting, yielding root-n consistent effect estimates.",
+      "useCase": "High-dimensional confounding in observational data"
+    },
+    {
+      "id": "algorithm-causal-discovery-pc-algorithm",
+      "name": "Causal discovery (PC and GES algorithms)",
+      "description": "Infers causal graph structure from conditional independence tests (PC) or by greedy search over equivalence classes with a score (GES).",
+      "useCase": "Hypothesis generation about causal structure in biology and systems monitoring",
+      "complexity": "Worst case exponential in number of variables"
+    },
+    {
+      "id": "algorithm-do-calculus-identification",
+      "name": "Structural causal models and do-calculus",
+      "description": "Pearl's rules transform interventional distributions into observational expressions, deciding identifiability via backdoor and front-door criteria.",
+      "useCase": "Determining which adjustment set or formula identifies an effect"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-statistical-inference",
+    "method-machine-learning",
+    "method-time-series-modeling",
+    "method-knowledge-representation",
+    "method-game-theory"
+  ],
+  "equations": [
+    {
+      "name": "Backdoor adjustment formula",
+      "latex": "P(y \\mid do(x)) = \\sum_{z} P(y \\mid x, z)\\, P(z)",
+      "description": "If Z blocks all backdoor paths from X to Y, the interventional distribution is obtained by averaging conditional outcome distributions over the covariate distribution.",
+      "variables": [
+        {
+          "symbol": "do(x)",
+          "meaning": "intervention setting X to x"
+        },
+        {
+          "symbol": "Z",
+          "meaning": "adjustment set satisfying the backdoor criterion"
+        }
+      ]
+    },
+    {
+      "name": "Average treatment effect",
+      "latex": "\\tau = \\mathbb{E}[Y(1) - Y(0)]",
+      "description": "The average difference between potential outcomes under treatment and control across the population.",
+      "variables": [
+        {
+          "symbol": "Y(1), Y(0)",
+          "meaning": "potential outcomes under treatment and control"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Causality: Models, Reasoning, and Inference",
+      "authors": [
+        "Judea Pearl"
+      ],
+      "year": 2009,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "Causal Inference for Statistics, Social, and Biomedical Sciences: An Introduction",
+      "authors": [
+        "Guido W. Imbens",
+        "Donald B. Rubin"
+      ],
+      "year": 2015,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "The central role of the propensity score in observational studies for causal effects",
+      "authors": [
+        "Paul R. Rosenbaum",
+        "Donald B. Rubin"
+      ],
+      "year": 1983,
+      "type": "article",
+      "venue": "Biometrika",
+      "peerReviewed": true,
+      "doi": "10.1093/biomet/70.1.41"
+    },
+    {
+      "title": "Causal Inference: What If",
+      "authors": [
+        "Miguel A. Hernán",
+        "James M. Robins"
+      ],
+      "year": 2020,
+      "type": "book",
+      "publisher": "Chapman & Hall/CRC"
+    },
+    {
+      "title": "Causation, Prediction, and Search",
+      "authors": [
+        "Peter Spirtes",
+        "Clark Glymour",
+        "Richard Scheines"
+      ],
+      "year": 2000,
+      "type": "book",
+      "publisher": "MIT Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "counterfactuals",
+    "potential outcomes",
+    "DAG",
+    "confounding",
+    "treatment effect",
+    "quasi-experiments"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,95 @@
+{
+  "id": "concept-blp-demand-estimation",
+  "slug": "blp-demand-estimation",
+  "name": "BLP demand estimation",
+  "aliases": [
+    "BLP",
+    "random coefficients logit demand"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-industrial-organization",
+    "discipline-computational-econometrics",
+    "discipline-computational-microeconomics"
+  ],
+  "plainDefinition": "A method for working out how consumers choose among differentiated products — cars, cereals, phones — from market shares and prices, allowing different consumers to value features differently.",
+  "scientificDefinition": "The Berry–Levinsohn–Pakes (1995) method estimates random-coefficients logit demand from aggregate market shares: utility u_ijt = δ_jt + μ_ijt + ε_ijt with mean utility δ_jt = x_jtβ − αp_jt + ξ_jt and consumer-specific deviations μ_ijt; δ is recovered by inverting the share equation with a contraction mapping δ ← δ + ln s_obs − ln s(δ, θ), and parameters are estimated by GMM using instruments for price, which is correlated with unobserved quality ξ.",
+  "purpose": "It produces realistic substitution patterns and elasticities for merger simulation, welfare analysis of new products and pricing studies.",
+  "howItWorks": "For a trial θ, simulate individual heterogeneity (draws from demographics or normals) to compute predicted shares; solve the inner contraction for δ; regress δ on characteristics with instruments to get ξ; evaluate the GMM objective; optimize θ in an outer loop (or solve jointly as MPEC). Packages such as PyBLP implement best practices (optimal instruments, tight tolerances, supply-side moments).",
+  "whyItMatters": "Plain logit implies unrealistic substitution (independence of irrelevant alternatives); BLP's random coefficients let close substitutes compete more, making counterfactual prices credible.",
+  "example": "In the original application to U.S. automobiles, BLP estimated markups and showed that buyers of luxury cars substitute mainly to other luxury cars when prices rise.",
+  "industryIds": [
+    "industry-retail",
+    "industry-automotive",
+    "industry-consumer-goods",
+    "industry-government"
+  ],
+  "relatedConceptIds": [
+    "concept-multinomial-logit-model",
+    "concept-merger-simulation",
+    "concept-generalized-method-of-moments",
+    "concept-instrumental-variable"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-mathematical-optimization",
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "BLP share inversion contraction",
+    "latex": "\\delta^{(k+1)}_{jt} = \\delta^{(k)}_{jt} + \\ln s^{\\text{obs}}_{jt} - \\ln s_{jt}\\big(\\delta^{(k)},\\theta_2\\big)",
+    "description": "Mean utilities are found by iterating until predicted shares match observed shares.",
+    "variables": [
+      {
+        "symbol": "\\delta_{jt}",
+        "meaning": "mean utility of product j in market t"
+      },
+      {
+        "symbol": "s^{obs}_{jt}",
+        "meaning": "observed market share"
+      },
+      {
+        "symbol": "\\theta_2",
+        "meaning": "random-coefficient parameters"
+      }
+    ]
+  },
+  "limitations": "Results are sensitive to instruments, numerical tolerances and starting values; weak instruments are common; and estimates rely on functional-form and equilibrium assumptions.",
+  "references": [
+    {
+      "title": "Automobile Prices in Market Equilibrium",
+      "authors": [
+        "Steven Berry",
+        "James Levinsohn",
+        "Ariel Pakes"
+      ],
+      "type": "article",
+      "year": 1995,
+      "venue": "Econometrica",
+      "doi": "10.2307/2171802",
+      "peerReviewed": true
+    },
+    {
+      "title": "Best Practices for Differentiated Products Demand Estimation with PyBLP",
+      "authors": [
+        "Christopher Conlon",
+        "Jeff Gortmaker"
+      ],
+      "type": "article",
+      "year": 2020,
+      "venue": "RAND Journal of Economics",
+      "doi": "10.1111/1756-2171.12352",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "expert",
+  "keywords": [
+    "random coefficients logit",
+    "differentiated products",
+    "structural IO",
+    "PyBLP"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

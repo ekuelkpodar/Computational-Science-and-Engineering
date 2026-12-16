@@ -1,0 +1,66 @@
+{
+  "id": "concept-split-operator-method",
+  "slug": "split-operator-method",
+  "name": "Split-operator method",
+  "aliases": [
+    "Split-step Fourier method",
+    "Strang splitting propagator"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-nonlinear-physics",
+    "discipline-computational-quantum-mechanics"
+  ],
+  "plainDefinition": "A fast way to simulate waves — quantum wavefunctions or light beams — by alternating between handling the spreading part in frequency space and the potential or medium part in ordinary space.",
+  "scientificDefinition": "The split-operator (split-step Fourier) method approximates the propagator e^{−iĤΔt/ħ} for Ĥ = T̂ + V̂ by the symmetric Strang factorization e^{−iV̂Δt/2ħ}e^{−iT̂Δt/ħ}e^{−iV̂Δt/2ħ}, applying the kinetic factor diagonally in momentum space via FFTs and the potential factor diagonally in position space; it is unitary and second-order accurate.",
+  "purpose": "It propagates time-dependent Schrödinger, paraxial wave and nonlinear Schrödinger equations efficiently with exact norm conservation.",
+  "howItWorks": "Multiply the wavefunction by a half-step potential phase, Fourier transform, multiply by the kinetic phase exp(−iħk²Δt/2m), inverse transform, and apply the second half-step potential phase. Repeat for each time step; nonlinear terms are included in the position-space step.",
+  "whyItMatters": "With O(N log N) cost per step and unconditional stability, it is the workhorse for wave-packet dynamics, fiber-optic pulse propagation and Bose–Einstein condensate simulations.",
+  "example": "Simulating a Gaussian wave packet hitting a rectangular barrier with 4096 grid points and FFTs shows partial transmission and reflection whose probabilities match analytic tunneling formulas.",
+  "industryIds": [
+    "industry-telecommunications",
+    "industry-quantum-technology",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-schrodinger-equation",
+    "concept-beam-propagation-method",
+    "concept-soliton",
+    "concept-spectral-method"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Strang splitting of the propagator",
+    "latex": "e^{-i(\\hat T + \\hat V)\\Delta t/\\hbar} \\approx e^{-i\\hat V \\Delta t/2\\hbar}\\, e^{-i\\hat T\\Delta t/\\hbar}\\, e^{-i\\hat V\\Delta t/2\\hbar} + \\mathcal{O}(\\Delta t^3)",
+    "description": "Symmetric factorization of the short-time propagator into exactly applicable pieces.",
+    "variables": [
+      {
+        "symbol": "\\hat T",
+        "meaning": "kinetic-energy operator"
+      },
+      {
+        "symbol": "\\hat V",
+        "meaning": "potential-energy operator"
+      },
+      {
+        "symbol": "\\Delta t",
+        "meaning": "time step"
+      }
+    ]
+  },
+  "limitations": "Requires periodic or absorbing boundaries, uniform grids and smooth potentials; splitting error grows for stiff or rapidly varying potentials and large time steps.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "FFT",
+    "wave packet",
+    "propagation",
+    "unitary"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

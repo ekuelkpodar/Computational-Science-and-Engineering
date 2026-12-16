@@ -1,0 +1,73 @@
+{
+  "id": "concept-environmental-data-quality-control",
+  "slug": "environmental-data-quality-control",
+  "name": "Environmental data quality control",
+  "aliases": [
+    "QA/QC of environmental data"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-environmental-informatics",
+    "discipline-computational-pollution-modeling"
+  ],
+  "plainDefinition": "Automatic and manual checks that catch bad readings from environmental sensors — stuck values, spikes, drift or impossible numbers — before the data are used.",
+  "scientificDefinition": "Environmental data quality control (QC) comprises procedures that detect, flag and where possible correct erroneous observations in environmental time series and spatial data, including range and plausibility tests, rate-of-change (spike) tests, persistence (flat-line) tests, internal and spatial consistency checks against neighboring stations or models, drift detection against reference measurements, and statistical or machine-learning anomaly detection, with results recorded as standardized quality flags.",
+  "purpose": "QC protects models, compliance reports and scientific conclusions from instrument faults, fouling, telemetry errors and calibration drift.",
+  "howItWorks": "Incoming data pass through automated tests with thresholds tuned to site climatology (e.g. QARTOD-style tests for ocean data). Values are flagged as good, suspect or bad rather than deleted. Spatial tests compare with interpolated values from neighbors; model-based tests use forecasts or seasonal regressions. Flagged data receive expert review; corrections (drift adjustment, gap filling) are documented in metadata and versioned.",
+  "whyItMatters": "Environmental decisions such as beach closures, flood warnings and air-quality alerts rely on real-time data that must be trustworthy.",
+  "example": "A dissolved-oxygen sensor in a river shows a slow downward drift from biofouling; comparison with discrete samples triggers a drift flag and correction between cleaning visits.",
+  "industryIds": [
+    "industry-environmental-services",
+    "industry-water-and-wastewater",
+    "industry-government",
+    "industry-weather-forecasting"
+  ],
+  "relatedConceptIds": [
+    "concept-fair-data-principles",
+    "concept-climate-and-forecast-conventions",
+    "concept-kriging"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-time-series-modeling",
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Spike test statistic",
+    "latex": "S_t = \\left|x_t - \\frac{x_{t-1} + x_{t+1}}{2}\\right| - \\left|\\frac{x_{t+1} - x_{t-1}}{2}\\right|",
+    "description": "A value is flagged if S_t exceeds a threshold, indicating a sharp departure from neighboring observations.",
+    "variables": [
+      {
+        "symbol": "x_t",
+        "meaning": "observation at time t"
+      },
+      {
+        "symbol": "S_t",
+        "meaning": "spike magnitude"
+      }
+    ]
+  },
+  "limitations": "Fixed thresholds may flag real extreme events as errors or miss subtle drift; spatial tests fail in sparse networks; automated corrections can introduce artifacts without documentation.",
+  "references": [
+    {
+      "title": "Manual for Real-Time Quality Control of Dissolved Oxygen Observations",
+      "authors": [
+        "U.S. Integrated Ocean Observing System"
+      ],
+      "year": 2015,
+      "type": "report",
+      "publisher": "NOAA Integrated Ocean Observing System"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "QA/QC",
+    "quality flags",
+    "anomaly detection",
+    "sensor drift",
+    "QARTOD"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,293 @@
+{
+  "id": "discipline-computational-cascading-failures",
+  "slug": "computational-cascading-failures",
+  "name": "Computational cascading failures",
+  "aliases": [
+    "Cascade modeling",
+    "Failure propagation modeling",
+    "Systemic cascade analysis"
+  ],
+  "primaryCategoryId": "category-38",
+  "categoryIds": [
+    "category-38"
+  ],
+  "summary": "Computational cascading failures simulates how an initial breakdown propagates through interconnected systems by overloads, lost support or dependencies, to find critical components and limit systemic collapse.",
+  "beginnerExplanation": "Sometimes one small failure sets off a chain reaction: a tripped power line pushes extra electricity onto its neighbors, which overheat and trip too, until a whole region goes dark. Banks that owe each other money, factories that depend on single suppliers and computer servers sharing traffic can fail the same way. This field builds computer models of these domino effects. By triggering thousands of virtual failures, researchers learn which parts are most dangerous to lose, how big blackouts or crises can get, and where extra capacity or firebreaks would help most.",
+  "technicalExplanation": "Cascade modeling represents a system as a network whose components carry loads, provide support or depend on one another, and iterates failure rules until a stable state is reached. Topological models include the Motter–Lai betweenness-load model with tolerance α, the Watts threshold cascade (global cascades when vulnerable nodes percolate), fiber-bundle load sharing with power-law avalanche statistics, sandpile models exhibiting self-organized criticality, and interdependent-network mutual percolation with abrupt collapse. Physics-based models replace shortest-path load with DC or AC power flow plus protection relays (e.g. OPA and Manchester models) or with balance-sheet and clearing-vector mechanics (Eisenberg–Noe) for financial networks. Analyses produce cascade-size distributions, often heavy-tailed near critical loading, branching-process approximations of propagation, N−1 and N−k contingency screening, and rankings of critical components by expected cascade size. Computational issues include combinatorial explosion of multi-failure contingencies, expensive repeated flow solves, rare-event estimation (importance sampling, splitting) and validation against sparse historical outage data.",
+  "studies": "Propagation of failures through interconnected technological, financial, ecological and organizational systems via load redistribution, loss of connectivity and interdependency, and the statistics of resulting cascades.",
+  "uses": [
+    "Contingency screening of power grids for line and generator outages",
+    "Stress-testing interbank exposure networks for default contagion",
+    "Identifying chokepoint suppliers in multi-tier supply chains",
+    "Designing load margins, islanding and firebreaks that stop cascades",
+    "Estimating the risk of rare, large outages from simulated cascade distributions"
+  ],
+  "problemsSolved": [
+    "Finding components whose failure triggers disproportionate system-wide damage",
+    "Explaining heavy-tailed blackout and crisis size statistics",
+    "Quantifying how capacity margins and coupling affect systemic fragility",
+    "Prioritizing investment in protection and redundancy"
+  ],
+  "buildIdeas": [
+    "A Motter–Lai cascade simulator on the IEEE 118-bus topology comparing random and targeted initial failures",
+    "A DC power-flow cascade model with pandapower that trips overloaded lines iteratively",
+    "An Eisenberg–Noe clearing-vector simulator for a synthetic interbank network",
+    "A sandpile cascade-size distribution plot showing power-law avalanches"
+  ],
+  "inputs": [
+    "Network topology of components and connections",
+    "Component loads, capacities and failure thresholds",
+    "Dependency and support relationships",
+    "Initial failure scenarios or hazard models",
+    "Historical outage or default records for validation"
+  ],
+  "outputs": [
+    "Cascade-size distributions and risk curves",
+    "Rankings of critical components by expected cascade damage",
+    "Critical loading levels and tolerance thresholds",
+    "Post-cascade surviving network and served demand"
+  ],
+  "howItWorks": {
+    "inputs": "Topology, loads, capacities and dependencies are assembled, together with sets of initial failures.",
+    "model": "Failure rules — load redistribution, threshold activation, power flow with protection, or dependency propagation — define the cascade dynamics.",
+    "processing": "For each scenario the model iterates failures and recomputes loads or flows until stable; ensembles and rare-event sampling estimate statistics.",
+    "outputs": "Cascade-size statistics, critical components and the effect of mitigation measures."
+  },
+  "conceptIds": [
+    "concept-cascading-failure",
+    "concept-motter-lai-model",
+    "concept-fiber-bundle-model",
+    "concept-watts-threshold-model",
+    "concept-interdependent-network",
+    "concept-betweenness-centrality",
+    "concept-network-robustness",
+    "concept-self-organized-criticality",
+    "concept-sandpile-model"
+  ],
+  "mathematicalFoundationIds": [
+    "math-graph-theory",
+    "math-probability-theory",
+    "math-stochastic-processes",
+    "math-statistical-mechanics",
+    "math-linear-algebra"
+  ],
+  "algorithms": [
+    "Iterative load-redistribution cascade simulation",
+    "DC/AC power-flow cascade with relay tripping",
+    "Branching-process estimation of cascade propagation",
+    "Importance sampling and splitting for rare large cascades",
+    "N−1 / N−k contingency enumeration"
+  ],
+  "models": [
+    "Motter–Lai load model",
+    "Watts threshold model",
+    "Fiber bundle model",
+    "Bak–Tang–Wiesenfeld sandpile",
+    "Interdependent-network mutual percolation",
+    "Eisenberg–Noe clearing model"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-monte-carlo-simulation",
+    "method-stochastic-modeling",
+    "method-uncertainty-quantification"
+  ],
+  "industries": [
+    {
+      "id": "industry-electricity",
+      "explanation": "Grid operators and planners simulate line-trip cascades to set operating limits, design remedial action schemes and prevent wide-area blackouts."
+    },
+    {
+      "id": "industry-financial-services",
+      "explanation": "Central banks and regulators run contagion models on exposure networks to identify banks whose default would spread losses through the system."
+    },
+    {
+      "id": "industry-supply-chains",
+      "explanation": "Manufacturers simulate supplier failures propagating through bill-of-materials networks to find single-source chokepoints."
+    },
+    {
+      "id": "industry-telecommunications",
+      "explanation": "Network operators model rerouting-induced overloads after link failures to dimension spare capacity."
+    },
+    {
+      "id": "industry-cloud-computing",
+      "explanation": "Cloud providers analyze how retries and load shifting after a server or zone failure can overload remaining capacity and cause cascading outages."
+    }
+  ],
+  "applications": [
+    "Blackout risk assessment and remedial action design",
+    "Financial systemic-risk stress testing",
+    "Supply-chain disruption propagation analysis",
+    "Data-center and cloud outage post-mortems",
+    "Infrastructure interdependency planning"
+  ],
+  "toolIds": [
+    "tool-networkx",
+    "tool-pandapower",
+    "tool-matpower",
+    "tool-pypsa",
+    "tool-python",
+    "tool-numpy"
+  ],
+  "datasets": [
+    "IEEE test cases (14-, 118-, 300-bus systems)",
+    "NERC disturbance and outage reports",
+    "BPA transmission outage data",
+    "Synthetic interbank networks calibrated to published exposure statistics"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-power-systems",
+      "explanation": "Power-system analysis supplies the power-flow physics and protection models needed for realistic blackout cascades."
+    },
+    {
+      "id": "discipline-computational-systemic-risk",
+      "explanation": "Systemic-risk research applies cascade models to finance and the economy."
+    },
+    {
+      "id": "discipline-computational-multilayer-networks",
+      "explanation": "Interdependent-network models describe cascades that jump between coupled infrastructures."
+    },
+    {
+      "id": "discipline-computational-resilience-science",
+      "explanation": "Resilience science studies recovery and adaptation after the disruptions that cascades produce."
+    },
+    {
+      "id": "discipline-computational-percolation-theory",
+      "explanation": "Percolation theory explains connectivity loss and abrupt collapse in many cascade models."
+    },
+    {
+      "id": "discipline-computational-self-organization",
+      "explanation": "Self-organized criticality offers an explanation for power-law cascade-size statistics."
+    }
+  ],
+  "prerequisites": [
+    "Network science fundamentals",
+    "Probability and statistics",
+    "Basic circuit or power-flow theory for grid applications",
+    "Programming in Python"
+  ],
+  "prerequisiteIds": [
+    "discipline-computational-network-science",
+    "math-probability-theory",
+    "math-graph-theory"
+  ],
+  "limitations": [
+    "Purely topological load models can misidentify critical components compared with physics-based flow models.",
+    "Component capacities, dependency links and operator actions are uncertain or confidential.",
+    "Large cascades are rare, so validation against historical data is statistically weak.",
+    "Enumerating multiple simultaneous failures is combinatorially expensive."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Power-system reliability engineer",
+    "Systemic-risk analyst",
+    "Supply-chain risk modeler",
+    "Site reliability engineer"
+  ],
+  "computationalRequirements": "Topological cascades on networks with thousands of nodes run quickly; physics-based cascade ensembles with repeated AC power-flow solutions or rare-event sampling need parallel computing.",
+  "learningResources": [
+    {
+      "title": "Complex Networks: Structure, Robustness and Function",
+      "type": "book",
+      "authors": [
+        "Reuven Cohen",
+        "Shlomo Havlin"
+      ]
+    },
+    {
+      "title": "pandapower documentation",
+      "type": "documentation",
+      "provider": "pandapower"
+    }
+  ],
+  "references": [
+    {
+      "title": "Cascade-based attacks on complex networks",
+      "authors": [
+        "Adilson E. Motter",
+        "Ying-Cheng Lai"
+      ],
+      "year": 2002,
+      "type": "article",
+      "venue": "Physical Review E",
+      "doi": "10.1103/PhysRevE.66.065102",
+      "peerReviewed": true
+    },
+    {
+      "title": "A simple model of global cascades on random networks",
+      "authors": [
+        "Duncan J. Watts"
+      ],
+      "year": 2002,
+      "type": "article",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "doi": "10.1073/pnas.082090499",
+      "peerReviewed": true
+    },
+    {
+      "title": "Catastrophic cascade of failures in interdependent networks",
+      "authors": [
+        "Sergey V. Buldyrev",
+        "Roni Parshani",
+        "Gerald Paul",
+        "H. Eugene Stanley",
+        "Shlomo Havlin"
+      ],
+      "year": 2010,
+      "type": "article",
+      "venue": "Nature",
+      "doi": "10.1038/nature08932",
+      "peerReviewed": true
+    },
+    {
+      "title": "Globally networked risks and how to respond",
+      "authors": [
+        "Dirk Helbing"
+      ],
+      "year": 2013,
+      "type": "article",
+      "venue": "Nature",
+      "doi": "10.1038/nature12047",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Motter–Lai capacity rule",
+      "latex": "C_i = (1 + \\alpha)\\,L_i(0)",
+      "description": "Each node can carry up to (1 + α) times its initial load; nodes whose load exceeds capacity after redistribution fail.",
+      "variables": [
+        {
+          "symbol": "C_i",
+          "meaning": "capacity of node i"
+        },
+        {
+          "symbol": "L_i(0)",
+          "meaning": "initial load (e.g. betweenness)"
+        },
+        {
+          "symbol": "\\alpha",
+          "meaning": "tolerance margin"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-propagation",
+    "engine-network-dynamics",
+    "engine-simulation",
+    "engine-uncertainty-quantification"
+  ],
+  "keywords": [
+    "cascading failure",
+    "blackout",
+    "systemic risk",
+    "load redistribution",
+    "domino effect",
+    "interdependency"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

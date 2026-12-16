@@ -1,0 +1,90 @@
+{
+  "id": "concept-recursive-newton-euler-algorithm",
+  "slug": "recursive-newton-euler-algorithm",
+  "name": "Recursive Newton–Euler algorithm",
+  "aliases": [
+    "RNEA",
+    "Newton–Euler inverse dynamics"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-robot-dynamics"
+  ],
+  "plainDefinition": "A fast step-by-step method that computes the joint torques a robot needs for a given motion by sweeping out along the arm and back.",
+  "scientificDefinition": "The recursive Newton–Euler algorithm (RNEA) solves inverse dynamics τ = ID(q, q̇, q̈) in O(n) time: a forward pass propagates link velocities and accelerations from base to tips, and a backward pass propagates spatial forces from tips to base, projecting them onto joint axes.",
+  "purpose": "It makes real-time model-based control and fast dynamics evaluation feasible for robots with many joints.",
+  "howItWorks": "Using spatial vectors, each link's velocity and acceleration are computed from its parent's plus joint contributions; Newton–Euler equations give net link forces; the backward recursion accumulates child forces to obtain joint torques. Calling RNEA with q̈ = 0 gives gravity and Coriolis terms.",
+  "whyItMatters": "It is the inner loop of computed-torque control, trajectory optimization and many simulators.",
+  "example": "For a 7-DOF arm, RNEA computes feedforward torques in microseconds, enabling 1 kHz model-based control on standard processors.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-aerospace",
+    "industry-artificial-intelligence"
+  ],
+  "relatedConceptIds": [
+    "concept-manipulator-equation",
+    "concept-articulated-body-algorithm",
+    "concept-inverse-dynamics",
+    "concept-computed-torque-control"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Backward force recursion",
+    "latex": "f_i = I_i a_i + v_i \\times^{*} I_i v_i + \\sum_{j\\in\\mathrm{child}(i)} f_j,\\qquad \\tau_i = S_i^{\\top} f_i",
+    "description": "Spatial force on link i and its projection onto the joint motion subspace.",
+    "variables": [
+      {
+        "symbol": "I_i",
+        "meaning": "spatial inertia"
+      },
+      {
+        "symbol": "a_i, v_i",
+        "meaning": "spatial acceleration and velocity"
+      },
+      {
+        "symbol": "S_i",
+        "meaning": "joint motion subspace"
+      },
+      {
+        "symbol": "f_i",
+        "meaning": "spatial force transmitted by joint i"
+      }
+    ]
+  },
+  "limitations": "Computes only inverse dynamics; forward dynamics needs CRBA plus a linear solve or the articulated-body algorithm.",
+  "references": [
+    {
+      "title": "On-line computational scheme for mechanical manipulators",
+      "authors": [
+        "J. Y. S. Luh",
+        "M. W. Walker",
+        "R. P. C. Paul"
+      ],
+      "year": 1980,
+      "type": "article",
+      "venue": "Journal of Dynamic Systems, Measurement, and Control",
+      "doi": "10.1115/1.3149599",
+      "peerReviewed": true
+    },
+    {
+      "title": "Rigid Body Dynamics Algorithms",
+      "authors": [
+        "Roy Featherstone"
+      ],
+      "year": 2008,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "inverse dynamics",
+    "spatial vectors",
+    "O(n) algorithm"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

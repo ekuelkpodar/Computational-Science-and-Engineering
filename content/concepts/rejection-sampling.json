@@ -1,0 +1,62 @@
+{
+  "id": "concept-rejection-sampling",
+  "slug": "rejection-sampling",
+  "name": "Rejection sampling",
+  "aliases": [
+    "Acceptance–rejection method"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-stochastic-simulation",
+    "discipline-bayesian-computation"
+  ],
+  "plainDefinition": "A sampling method that proposes random candidates from an easy distribution and keeps each one with a probability that makes the accepted ones follow the harder target distribution.",
+  "scientificDefinition": "Acceptance–rejection sampling draws X ~ g from a proposal density and U ~ Uniform(0, 1), accepting X if U ≤ f(X)/(M g(X)), where f is the target density (possibly unnormalized) and M bounds f/g; accepted values are exact draws from f, and the acceptance rate is 1/M for normalized densities.",
+  "purpose": "It produces exact independent samples from distributions known only up to a constant, and underlies many standard variate generators (e.g. ziggurat for normals).",
+  "howItWorks": "Pick a proposal g that is easy to sample and covers the target, find the envelope constant M ≥ sup f/g, then repeat propose–accept until a sample is accepted. Adaptive rejection sampling builds piecewise-exponential envelopes for log-concave densities, and squeeze functions avoid expensive evaluations of f.",
+  "whyItMatters": "It is conceptually simple and exact, making it a building block within Gibbs samplers and random variate libraries.",
+  "example": "To sample a truncated normal restricted to x > 2, propose from a shifted exponential and accept with a probability given by the density ratio, achieving high acceptance compared with drawing normals and discarding those below 2.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-financial-services"
+  ],
+  "relatedConceptIds": [
+    "concept-inverse-transform-sampling",
+    "concept-importance-sampling",
+    "concept-approximate-bayesian-computation",
+    "concept-gibbs-sampling"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Acceptance condition",
+    "latex": "\\text{accept } X \\sim g \\ \\text{ if } \\ U \\le \\frac{f(X)}{M\\, g(X)}, \\qquad M \\ge \\sup_x \\frac{f(x)}{g(x)}",
+    "description": "Accepted proposals are distributed according to f; the expected number of proposals per sample is M (for normalized f).",
+    "variables": [
+      {
+        "symbol": "f",
+        "meaning": "target density"
+      },
+      {
+        "symbol": "g",
+        "meaning": "proposal density"
+      },
+      {
+        "symbol": "M",
+        "meaning": "envelope constant"
+      }
+    ]
+  },
+  "limitations": "Efficiency collapses in high dimensions because the envelope constant M grows exponentially, and finding a tight bound M may itself be hard.",
+  "references": [],
+  "difficulty": "beginner",
+  "keywords": [
+    "exact sampling",
+    "envelope",
+    "proposal distribution"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

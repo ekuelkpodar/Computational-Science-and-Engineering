@@ -1,0 +1,74 @@
+{
+  "id": "concept-model-checking",
+  "slug": "model-checking",
+  "name": "Model checking",
+  "aliases": [
+    "Temporal-logic model checking"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-logic"
+  ],
+  "plainDefinition": "An automatic way of checking that a system — a chip, protocol or program — behaves correctly in every possible situation, by exploring all its reachable states.",
+  "scientificDefinition": "Model checking decides whether a finite-state model M (a Kripke structure or transition system) satisfies a temporal-logic specification φ, written M ⊨ φ, by exhaustive explicit or symbolic exploration of the state space; when the property fails it returns a counterexample trace.",
+  "purpose": "It verifies safety (nothing bad happens) and liveness (something good eventually happens) properties of hardware, protocols and concurrent software automatically.",
+  "howItWorks": "Explicit-state checkers such as SPIN traverse states by depth-first search, checking LTL properties via Büchi automata products. Symbolic checkers represent sets of states as BDDs and compute fixed points of the transition relation for CTL. SAT-based bounded model checking unrolls the system k steps into a formula, and IC3/PDR incrementally learns inductive invariants. Partial-order reduction, symmetry and abstraction combat state explosion.",
+  "whyItMatters": "Counterexamples make failures concrete and debuggable, which is why model checking became standard in hardware design and protocol engineering; its inventors received the 2007 Turing Award.",
+  "example": "Checking a mutual-exclusion protocol for two processes, a model checker can explore every interleaving and produce the exact sequence of steps in which both processes enter the critical section if the protocol is flawed.",
+  "industryIds": [
+    "industry-semiconductor-manufacturing",
+    "industry-aerospace",
+    "industry-cloud-computing"
+  ],
+  "relatedConceptIds": [
+    "concept-binary-decision-diagram",
+    "concept-boolean-satisfiability",
+    "concept-satisfiability-modulo-theories"
+  ],
+  "methodIds": [
+    "method-verification-and-validation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Model-checking problem",
+    "latex": "M, s_0 \\models \\varphi \\quad\\text{e.g.}\\quad \\varphi = \\mathbf{G}\\,\\lnot(\\mathit{crit}_1 \\land \\mathit{crit}_2)",
+    "description": "Does every execution from the initial state satisfy the temporal formula? The example states that the two processes are never simultaneously in the critical section.",
+    "variables": [
+      {
+        "symbol": "M",
+        "meaning": "finite-state model"
+      },
+      {
+        "symbol": "s_0",
+        "meaning": "initial state"
+      },
+      {
+        "symbol": "\\mathbf{G}",
+        "meaning": "temporal 'globally' operator"
+      }
+    ]
+  },
+  "limitations": "State-space explosion limits explicit enumeration; infinite-state systems need abstraction that can produce spurious counterexamples; and results are only as good as the model and specification.",
+  "references": [
+    {
+      "title": "Principles of Model Checking",
+      "authors": [
+        "Christel Baier",
+        "Joost-Pieter Katoen"
+      ],
+      "year": 2008,
+      "type": "book",
+      "publisher": "MIT Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "LTL",
+    "CTL",
+    "state explosion",
+    "counterexample",
+    "SPIN"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

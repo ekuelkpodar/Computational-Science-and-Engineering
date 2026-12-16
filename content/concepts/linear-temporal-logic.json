@@ -1,0 +1,87 @@
+{
+  "id": "concept-linear-temporal-logic",
+  "slug": "linear-temporal-logic",
+  "name": "Linear temporal logic",
+  "aliases": [],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-formal-verification"
+  ],
+  "plainDefinition": "A precise language for stating how a system should behave over time, with words like 'always', 'eventually' and 'until'.",
+  "scientificDefinition": "Linear temporal logic (LTL), introduced into computer science by Pnueli in 1977, extends propositional logic with temporal operators interpreted over infinite sequences of states: X (next), G (globally/always), F (finally/eventually) and U (until). Safety properties assert that nothing bad ever happens (G ¬bad), liveness properties that something good eventually happens (G(request → F grant)).",
+  "purpose": "It gives engineers an unambiguous way to specify requirements of concurrent and reactive systems — protocols, controllers, operating systems — that model checkers can verify automatically.",
+  "howItWorks": "An LTL formula is translated into a Büchi automaton accepting exactly the behaviors that violate it; the model checker builds the product of this automaton with the system's state graph and searches for an accepting cycle. If one exists, it is a counterexample trace; if not, the property holds for all executions.",
+  "whyItMatters": "LTL specifications are used in hardware verification, robot mission planning and runtime monitoring, and they clarify requirements that natural-language documents leave ambiguous.",
+  "example": "For a traffic-light controller, G ¬(greenNS ∧ greenEW) expresses safety (never both green), and G(carWaiting → F green) expresses liveness (every waiting car eventually gets a green light).",
+  "industryIds": [
+    "industry-semiconductor-manufacturing",
+    "industry-aerospace",
+    "industry-automotive",
+    "industry-robotics"
+  ],
+  "relatedConceptIds": [
+    "concept-model-checking",
+    "concept-hoare-logic",
+    "concept-first-order-logic"
+  ],
+  "methodIds": [
+    "method-verification-and-validation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "LTL syntax and the 'until' operator",
+    "latex": "\\varphi ::= p \\mid \\neg\\varphi \\mid \\varphi\\land\\varphi \\mid \\mathbf{X}\\varphi \\mid \\varphi\\,\\mathbf{U}\\,\\varphi, \\qquad \\mathbf{F}\\varphi \\equiv \\mathrm{true}\\,\\mathbf{U}\\,\\varphi,\\quad \\mathbf{G}\\varphi \\equiv \\neg\\mathbf{F}\\neg\\varphi",
+    "description": "Grammar of LTL formulas; eventually and always are derived from until.",
+    "variables": [
+      {
+        "symbol": "p",
+        "meaning": "atomic proposition"
+      },
+      {
+        "symbol": "\\mathbf{X}",
+        "meaning": "next"
+      },
+      {
+        "symbol": "\\mathbf{U}",
+        "meaning": "until"
+      },
+      {
+        "symbol": "\\mathbf{F}, \\mathbf{G}",
+        "meaning": "eventually and always"
+      }
+    ]
+  },
+  "limitations": "LTL cannot express branching properties ('there exists a path where…', handled by CTL), quantitative timing or probabilities without extensions; writing correct specifications is itself error-prone, and model checking LTL is PSPACE-complete in the formula size.",
+  "references": [
+    {
+      "title": "The temporal logic of programs",
+      "authors": [
+        "Amir Pnueli"
+      ],
+      "year": 1977,
+      "type": "article",
+      "venue": "18th Annual Symposium on Foundations of Computer Science",
+      "peerReviewed": true
+    },
+    {
+      "title": "Principles of Model Checking",
+      "authors": [
+        "Christel Baier",
+        "Joost-Pieter Katoen"
+      ],
+      "year": 2008,
+      "type": "book",
+      "publisher": "MIT Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "LTL",
+    "temporal logic",
+    "safety",
+    "liveness",
+    "specification"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

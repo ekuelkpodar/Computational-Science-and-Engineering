@@ -1,0 +1,242 @@
+{
+  "id": "method-data-assimilation",
+  "number": 33,
+  "slug": "data-assimilation",
+  "name": "Data assimilation",
+  "icon": "Satellite",
+  "definition": "Data assimilation combines a dynamical model with sequential observations to estimate the evolving state of a system—and its uncertainty—optimally, providing initial conditions for forecasts in weather, ocean, climate and engineering systems.",
+  "whatItDoes": "Neither models nor observations alone give a complete picture: models drift and observations are sparse and noisy. Data assimilation blends them using Bayesian estimation. Sequential filters (Kalman filter, ensemble Kalman filter, particle filter) update a forecast with each new observation according to their relative uncertainties; variational methods (3D-Var, 4D-Var) find the model trajectory that best fits observations over a time window by minimizing a cost function with adjoint gradients. Hybrid ensemble–variational schemes, localization and inflation make these methods work for systems with 10^8–10^9 state variables, as in operational numerical weather prediction.",
+  "whenToUse": [
+    "A predictive model exists and observations arrive continually, so the state must be tracked over time",
+    "Initial conditions for forecasts must be estimated from incomplete, heterogeneous observations",
+    "Unobserved state variables must be inferred from observed ones through model dynamics",
+    "Model parameters and state must be estimated jointly in real time (digital twins)"
+  ],
+  "whenNotToUse": [
+    "No dynamical model is available; purely statistical forecasting or interpolation may suffice",
+    "Observations are so dense and accurate that the model adds little",
+    "Strongly non-Gaussian, multimodal posteriors in high dimensions where Kalman-type methods fail and particle filters collapse, unless specialized methods are used"
+  ],
+  "requiredData": [
+    "Dynamical forecast model",
+    "Observations with error statistics",
+    "Observation operators mapping model state to observed quantities",
+    "Background (prior) error covariances or an ensemble"
+  ],
+  "assumptions": [
+    "Model and observation errors are approximately Gaussian and unbiased, or biases are corrected",
+    "Error covariances are adequately specified (via ensembles, localization and inflation)",
+    "Model dynamics are close enough to linear over the assimilation window for Kalman or incremental variational updates"
+  ],
+  "mathematicalFoundationIds": [
+    "math-bayesian-statistics",
+    "math-linear-algebra",
+    "math-optimization-theory",
+    "math-stochastic-processes",
+    "math-partial-differential-equations",
+    "math-control-theory"
+  ],
+  "costConsiderations": "Operational systems are among the largest computations performed routinely: 4D-Var requires repeated runs of tangent-linear and adjoint models over the window, and ensemble Kalman filters require propagating tens to hundreds of model members. The exact Kalman filter's O(n^3) covariance updates are infeasible for large n, hence low-rank ensemble representations with localization. Observation processing and quality control for millions of satellite observations add data-handling costs.",
+  "outputs": [
+    "Analysis (best-estimate) states",
+    "Analysis uncertainty or ensemble spread",
+    "Initial conditions for forecasts",
+    "Estimated parameters and model biases",
+    "Reanalysis data sets"
+  ],
+  "applications": [
+    "Operational numerical weather prediction initial conditions",
+    "Ocean state estimation and reanalysis (e.g. ECCO)",
+    "Reservoir history matching in petroleum engineering",
+    "Epidemic nowcasting combining case data with transmission models",
+    "Hydrological forecasting with river gauges and soil moisture satellites",
+    "State estimation for power grids and digital twins of structures"
+  ],
+  "industryIds": [
+    "industry-weather-forecasting",
+    "industry-oil-and-gas",
+    "industry-climate-technology",
+    "industry-public-health",
+    "industry-water-and-wastewater",
+    "industry-electricity",
+    "industry-environmental-services"
+  ],
+  "toolIds": [
+    "tool-dapper",
+    "tool-wrf",
+    "tool-cesm",
+    "tool-mitgcm",
+    "tool-numpy",
+    "tool-scipy",
+    "tool-julia"
+  ],
+  "educationalExamples": [
+    "Track a falling object from noisy altimeter readings with a Kalman filter",
+    "Assimilate synthetic observations into the Lorenz-96 model with an ensemble Kalman filter in DAPPER and study the effect of ensemble size",
+    "Compare 3D-Var and ensemble Kalman filter analyses on a toy advection model"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-kalman-filter-da",
+      "name": "Kalman filter and smoother",
+      "description": "Optimal sequential estimator for linear Gaussian systems; the Rauch–Tung–Striebel smoother adds backward refinement using future data.",
+      "useCase": "Small linear systems, navigation and tracking",
+      "complexity": "O(n^3) per update for state dimension n"
+    },
+    {
+      "id": "algorithm-ensemble-kalman-filter",
+      "name": "Ensemble Kalman filter",
+      "description": "Represents forecast uncertainty with an ensemble of model runs and updates each member using sample covariances; square-root variants (ETKF, LETKF) avoid perturbed observations.",
+      "useCase": "High-dimensional geophysical models and reservoir history matching",
+      "complexity": "O(N_e) model runs per cycle for N_e members"
+    },
+    {
+      "id": "algorithm-three-dimensional-variational",
+      "name": "3D-Var",
+      "description": "Minimizes a cost combining distance to the background and to observations at a single time, with static background error covariance.",
+      "useCase": "Operational atmospheric and ocean analysis"
+    },
+    {
+      "id": "algorithm-four-dimensional-variational",
+      "name": "4D-Var",
+      "description": "Finds the initial state whose model trajectory best fits all observations in a time window, using tangent-linear and adjoint models for gradients.",
+      "useCase": "Global numerical weather prediction at major centers"
+    },
+    {
+      "id": "algorithm-particle-filter-da",
+      "name": "Particle filters for data assimilation",
+      "description": "Represent the posterior with weighted particles; handle nonlinearity and non-Gaussianity but suffer weight collapse in high dimensions without localization or proposals.",
+      "useCase": "Low-dimensional nonlinear systems, hydrology and tracking"
+    },
+    {
+      "id": "algorithm-covariance-localization-inflation",
+      "name": "Covariance localization and inflation",
+      "description": "Taper spurious long-range sample correlations and inflate ensemble spread to counter sampling error and model error.",
+      "useCase": "Making ensemble filters work with small ensembles"
+    },
+    {
+      "id": "algorithm-hybrid-ensemble-variational",
+      "name": "Hybrid ensemble–variational assimilation",
+      "description": "Blends flow-dependent ensemble covariances with static covariances inside a variational minimization.",
+      "useCase": "State-of-the-art operational weather prediction"
+    },
+    {
+      "id": "algorithm-joint-state-parameter-estimation",
+      "name": "Joint state–parameter estimation",
+      "description": "Augments the state vector with uncertain parameters so the filter estimates them alongside the state.",
+      "useCase": "Calibrating models online in hydrology, epidemiology and digital twins"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-inverse-problems",
+    "method-uncertainty-quantification",
+    "method-control-theory",
+    "method-monte-carlo-simulation",
+    "method-digital-twins",
+    "method-time-series-modeling"
+  ],
+  "equations": [
+    {
+      "name": "4D-Var cost function",
+      "latex": "J(\\mathbf{x}_0) = \\tfrac{1}{2}(\\mathbf{x}_0 - \\mathbf{x}_b)^{\\top} B^{-1} (\\mathbf{x}_0 - \\mathbf{x}_b) + \\tfrac{1}{2}\\sum_{k=0}^{K} (\\mathbf{y}_k - H_k(\\mathbf{x}_k))^{\\top} R_k^{-1} (\\mathbf{y}_k - H_k(\\mathbf{x}_k))",
+      "description": "The analysis initial state balances closeness to the background with fit to observations over the window, where states evolve under the model.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{x}_b",
+          "meaning": "background state"
+        },
+        {
+          "symbol": "B",
+          "meaning": "background error covariance"
+        },
+        {
+          "symbol": "\\mathbf{y}_k",
+          "meaning": "observations at time k"
+        },
+        {
+          "symbol": "H_k",
+          "meaning": "observation operator"
+        },
+        {
+          "symbol": "R_k",
+          "meaning": "observation error covariance"
+        }
+      ]
+    },
+    {
+      "name": "Kalman analysis update",
+      "latex": "\\mathbf{x}^a = \\mathbf{x}^f + K(\\mathbf{y} - H\\mathbf{x}^f), \\qquad K = P^f H^{\\top} (H P^f H^{\\top} + R)^{-1}",
+      "description": "The forecast is corrected by the innovation weighted by the Kalman gain, which balances forecast and observation uncertainties.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{x}^f, \\mathbf{x}^a",
+          "meaning": "forecast and analysis states"
+        },
+        {
+          "symbol": "P^f",
+          "meaning": "forecast error covariance"
+        },
+        {
+          "symbol": "K",
+          "meaning": "Kalman gain"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Atmospheric Modeling, Data Assimilation and Predictability",
+      "authors": [
+        "Eugenia Kalnay"
+      ],
+      "year": 2003,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "Sequential data assimilation with a nonlinear quasi-geostrophic model using Monte Carlo methods to forecast error statistics",
+      "authors": [
+        "Geir Evensen"
+      ],
+      "year": 1994,
+      "type": "article",
+      "venue": "Journal of Geophysical Research: Oceans",
+      "peerReviewed": true,
+      "doi": "10.1029/94JC00572"
+    },
+    {
+      "title": "Data Assimilation: Methods, Algorithms, and Applications",
+      "authors": [
+        "Mark Asch",
+        "Marc Bocquet",
+        "Maëlle Nodet"
+      ],
+      "year": 2016,
+      "type": "book",
+      "publisher": "SIAM"
+    },
+    {
+      "title": "Data Assimilation: A Mathematical Introduction",
+      "authors": [
+        "Kody Law",
+        "Andrew Stuart",
+        "Konstantinos Zygalakis"
+      ],
+      "year": 2015,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "Kalman filter",
+    "ensemble Kalman filter",
+    "4D-Var",
+    "state estimation",
+    "numerical weather prediction",
+    "reanalysis"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

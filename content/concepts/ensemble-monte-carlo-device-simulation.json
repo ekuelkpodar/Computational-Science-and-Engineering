@@ -1,0 +1,77 @@
+{
+  "id": "concept-ensemble-monte-carlo-device-simulation",
+  "slug": "ensemble-monte-carlo-device-simulation",
+  "name": "Ensemble Monte Carlo device simulation",
+  "aliases": [
+    "EMC device simulation",
+    "Particle Monte Carlo transport"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-electronics"
+  ],
+  "plainDefinition": "A way of simulating a transistor by following thousands of individual virtual electrons as they speed up in electric fields and randomly bump into vibrating atoms and impurities, then averaging their behavior.",
+  "scientificDefinition": "Ensemble Monte Carlo solves the semiclassical Boltzmann transport equation stochastically by tracking an ensemble of particles that undergo free flights governed by Newton's law in reciprocal space, ħ dk/dt = −qE, interrupted by instantaneous scattering events (phonons, ionized impurities, surface roughness) selected randomly according to quantum-mechanically computed scattering rates; in device simulation it is coupled self-consistently with Poisson's equation.",
+  "purpose": "It captures hot-carrier, velocity-overshoot and quasi-ballistic transport in short devices that drift–diffusion cannot, and provides reference results for calibrating simpler models.",
+  "howItWorks": "Free-flight durations are drawn with the self-scattering technique (adding fictitious scattering so the total rate is constant). After each flight, a scattering mechanism is chosen by comparing a random number with cumulative rate tables, and the final state is sampled. Full-band implementations use band structures from empirical pseudopotential calculations. Particles are assigned to a mesh with cloud-in-cell charge assignment, Poisson's equation is solved every few femtoseconds, and statistical enhancement techniques reduce noise in low-density regions.",
+  "whyItMatters": "It has long been the benchmark for understanding transport in submicron transistors and is used to extract mobility and saturation-velocity parameters.",
+  "example": "An ensemble Monte Carlo simulation of bulk silicon at an electric field of 10⁵ V/cm reproduces the electron drift velocity saturating near 10⁷ cm/s, matching measurements.",
+  "industryIds": [
+    "industry-semiconductor-manufacturing",
+    "industry-electronics"
+  ],
+  "relatedConceptIds": [
+    "concept-boltzmann-transport-equation",
+    "concept-drift-diffusion-model",
+    "concept-kinetic-monte-carlo"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Free-flight time with self-scattering",
+    "latex": "t_f = -\\frac{\\ln r}{\\Gamma_0}, \\qquad \\Gamma_0 \\ge \\sum_i \\Gamma_i(\\mathbf{k})",
+    "description": "Flight durations are sampled from an exponential distribution with a constant total rate that includes fictitious self-scattering.",
+    "variables": [
+      {
+        "symbol": "t_f",
+        "meaning": "free-flight time"
+      },
+      {
+        "symbol": "r",
+        "meaning": "uniform random number in (0,1]"
+      },
+      {
+        "symbol": "\\Gamma_0",
+        "meaning": "constant total scattering rate"
+      },
+      {
+        "symbol": "\\Gamma_i(\\mathbf{k})",
+        "meaning": "rate of real scattering mechanism i"
+      }
+    ]
+  },
+  "limitations": "Results are statistically noisy, long simulations are needed for small currents, and quantum effects such as tunneling and confinement require additional corrections.",
+  "references": [
+    {
+      "title": "Fundamentals of Carrier Transport",
+      "authors": [
+        "Mark Lundstrom"
+      ],
+      "type": "book",
+      "year": 2000,
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "Boltzmann transport",
+    "hot carriers",
+    "scattering",
+    "device simulation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

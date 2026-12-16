@@ -1,0 +1,104 @@
+{
+  "id": "discipline-computational-advertising",
+  "slug": "computational-advertising",
+  "name": "Computational advertising",
+  "aliases": ["Ad tech science", "Programmatic advertising science", "Online advertising systems"],
+  "primaryCategoryId": "category-34",
+  "categoryIds": ["category-34"],
+  "summary": "Computational advertising designs the auctions, prediction models and optimization algorithms that decide, in milliseconds, which ad each user sees and what advertisers pay for it.",
+  "beginnerExplanation": "Every time you open a search engine or a news site, an automatic auction may decide which ad appears, often in less than a tenth of a second. Computer programs estimate how likely you are to click each candidate ad, combine that with what each advertiser is willing to pay, pick the winners and set the prices. Computational advertising is the science behind that process: building click predictors, designing fair and efficient auctions, spreading a campaign's budget across the day and working out which ads actually caused a purchase.",
+  "technicalExplanation": "Computational advertising sits at the intersection of mechanism design, large-scale machine learning and online optimization. Sponsored search uses position auctions such as the generalized second-price (GSP) auction, ranking ads by bid times predicted click-through rate; display advertising runs real-time bidding through ad exchanges using second-price or, increasingly, first-price auctions with bid shading. Click-through and conversion prediction use logistic regression with feature hashing, factorization machines and deep models trained on billions of impressions, where calibration matters because predictions set prices. Advertisers' bidding agents solve budget-constrained optimization through pacing and bid-shading algorithms, often formulated with Lagrangian duals or as online learning problems. Exploration of new ads uses multi-armed bandits. Attribution and incrementality measurement estimate the causal effect of exposure through holdout and ghost-ad experiments, since last-click heuristics misassign credit. Further issues include delayed and sparse conversions, auction-induced selection bias in training data, fraud detection, privacy constraints that remove cross-site identifiers, and fairness of ad delivery.",
+  "studies": "How to match ads to users and contexts, price ad slots through auctions, predict user responses, pace budgets and measure the causal effect of ad exposure.",
+  "uses": [
+    "Predicting click-through and conversion probabilities for ad ranking",
+    "Designing and running ad auctions on search and display platforms",
+    "Automating bids and pacing budgets for advertisers",
+    "Measuring incremental lift from advertising with experiments",
+    "Detecting invalid traffic and click fraud"
+  ],
+  "problemsSolved": [
+    "Showing irrelevant ads that waste advertiser money and annoy users",
+    "Campaigns that exhaust their budget by mid-morning or underspend",
+    "Crediting sales to ads that did not cause them",
+    "Pricing ad inventory without a market mechanism that reflects value"
+  ],
+  "buildIdeas": [
+    "A click-through-rate model on a public ad-click dataset with calibration plots",
+    "A GSP versus VCG auction simulator comparing revenue and advertiser utility",
+    "A budget-pacing controller that spreads spend across a simulated day of traffic",
+    "A Thompson-sampling bandit for choosing among ad creatives"
+  ],
+  "inputs": ["Impression, click and conversion logs", "Advertiser bids, budgets and targeting criteria", "User and context features (query, page, device)", "Ad creative metadata", "Experiment holdout assignments"],
+  "outputs": ["Predicted click and conversion probabilities", "Auction allocations and prices", "Bid and pacing decisions", "Incremental lift and return-on-ad-spend estimates", "Fraud and invalid-traffic flags"],
+  "howItWorks": {
+    "inputs": "Each ad request carries context and user signals; advertisers supply bids, budgets and targeting.",
+    "model": "Response-prediction models estimate click and conversion probabilities; auction mechanisms convert bids and predictions into allocations and prices.",
+    "processing": "Within tens of milliseconds candidates are retrieved, scored, auctioned and served, while bidding agents adjust bids to meet budget and goal constraints.",
+    "outputs": "Served ads, prices and logged outcomes feed back into model retraining, pacing and incrementality measurement."
+  },
+  "conceptIds": ["concept-generalized-second-price-auction", "concept-real-time-bidding", "concept-click-through-rate-prediction", "concept-multi-touch-attribution", "concept-multi-armed-bandit", "concept-budget-pacing", "concept-ab-testing"],
+  "mathematicalFoundationIds": ["math-game-theory", "math-probability-theory", "math-statistics", "math-optimization-theory", "math-convex-analysis"],
+  "algorithms": ["Logistic regression with feature hashing", "Factorization machines and deep CTR models", "Thompson sampling and UCB bandits", "Lagrangian dual budget pacing", "Bid shading for first-price auctions"],
+  "models": ["Generalized second-price auction", "Vickrey–Clarke–Groves auction", "Click-through-rate prediction models", "Data-driven attribution models"],
+  "methodIds": ["method-machine-learning", "method-game-theory", "method-mathematical-optimization", "method-causal-inference", "method-statistical-inference"],
+  "industries": [
+    { "id": "industry-social-media", "explanation": "Social platforms fund their services through targeted ad auctions whose prediction and pacing systems determine revenue and user experience." },
+    { "id": "industry-digital-commerce", "explanation": "Online retailers run sponsored-product auctions on their own sites and buy ads elsewhere, so bidding and attribution directly affect margins." },
+    { "id": "industry-media-and-entertainment", "explanation": "Publishers and streaming services sell inventory programmatically and need yield-optimization and floor-price models." },
+    { "id": "industry-software-engineering", "explanation": "Ad-tech firms build the low-latency serving, bidding and logging infrastructure that executes billions of auctions per day." }
+  ],
+  "applications": [
+    "Sponsored search ad ranking and pricing",
+    "Programmatic display and video ad buying",
+    "Automated bidding products for advertisers",
+    "Incrementality testing and attribution",
+    "Ad fraud detection"
+  ],
+  "toolIds": ["tool-pytorch", "tool-tensorflow", "tool-xgboost", "tool-lightgbm", "tool-apache-spark", "tool-scikit-learn", "tool-cvxpy"],
+  "datasets": ["Criteo display advertising click logs", "Avazu click-through-rate prediction dataset", "Criteo attribution modeling dataset"],
+  "relatedDisciplines": [
+    { "id": "discipline-computational-mechanism-design", "explanation": "Ad auctions are among the largest deployed applications of mechanism design and auction theory." },
+    { "id": "discipline-computational-marketing", "explanation": "Marketing science sets channel budgets and measures aggregate effects that computational advertising then executes per impression." },
+    { "id": "discipline-information-retrieval", "explanation": "Sponsored search shares query understanding, candidate retrieval and relevance ranking with web search." },
+    { "id": "discipline-reinforcement-learning", "explanation": "Bidding and exploration under budgets are sequential decision problems tackled with bandits and reinforcement learning." },
+    { "id": "discipline-computational-fraud-detection", "explanation": "Invalid-traffic detection applies fraud-detection techniques to clicks and impressions." }
+  ],
+  "prerequisites": ["Probability and statistics", "Machine learning", "Basic game theory and auctions", "Programming and data engineering"],
+  "prerequisiteIds": ["math-game-theory", "discipline-machine-learning", "math-probability-theory"],
+  "limitations": [
+    "Training data are generated by previous auctions and models, creating feedback loops and selection bias.",
+    "Conversions are delayed, sparse and increasingly unobservable as privacy rules limit cross-site tracking.",
+    "Click prediction accuracy does not guarantee causal incrementality; many conversions would have happened without the ad.",
+    "Targeting can produce discriminatory delivery of housing, job or credit ads even without explicit intent."
+  ],
+  "difficulty": "advanced",
+  "careers": ["Ads ranking machine-learning engineer", "Auction and marketplace economist", "Ad-tech data scientist", "Measurement and attribution analyst"],
+  "computationalRequirements": "Production systems need distributed training on billions of examples and serving infrastructure answering auctions in tens of milliseconds; research prototypes run on a single GPU with public click logs.",
+  "learningResources": [
+    { "title": "Internet advertising and the generalized second-price auction", "type": "paper", "authors": ["Benjamin Edelman", "Michael Ostrovsky", "Michael Schwarz"] },
+    { "title": "Twenty Lectures on Algorithmic Game Theory", "type": "book", "authors": ["Tim Roughgarden"] },
+    { "title": "Display Advertising with Real-Time Bidding (RTB) and Behavioural Targeting", "type": "book", "authors": ["Jun Wang", "Weinan Zhang", "Shuai Yuan"] }
+  ],
+  "references": [
+    { "title": "Internet advertising and the generalized second-price auction: Selling billions of dollars worth of keywords", "authors": ["Benjamin Edelman", "Michael Ostrovsky", "Michael Schwarz"], "year": 2007, "type": "article", "venue": "American Economic Review", "doi": "10.1257/aer.97.1.242", "peerReviewed": true },
+    { "title": "Position auctions", "authors": ["Hal R. Varian"], "year": 2007, "type": "article", "venue": "International Journal of Industrial Organization", "doi": "10.1016/j.ijindorg.2006.10.002", "peerReviewed": true },
+    { "title": "Ad click prediction: a view from the trenches", "authors": ["H. Brendan McMahan", "Gary Holt", "D. Sculley", "et al."], "year": 2013, "type": "article", "venue": "Proceedings of the 19th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining", "peerReviewed": true }
+  ],
+  "equations": [
+    {
+      "name": "GSP price per click",
+      "latex": "p_i = \\frac{b_{i+1}\\, \\hat{q}_{i+1}}{\\hat{q}_i}",
+      "description": "With ads ranked by bid times quality, the advertiser in position i pays the minimum amount per click needed to keep its rank.",
+      "variables": [
+        { "symbol": "p_i", "meaning": "price per click for the ad in position i" },
+        { "symbol": "b_{i+1}", "meaning": "bid of the next-ranked ad" },
+        { "symbol": "\\hat{q}_i", "meaning": "quality score or predicted click-through rate of ad i" }
+      ]
+    }
+  ],
+  "engineIds": ["engine-machine-learning", "engine-optimization", "engine-causal-inference"],
+  "keywords": ["ad auctions", "real-time bidding", "click-through rate", "programmatic", "attribution", "sponsored search"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,282 @@
+{
+  "id": "discipline-computational-aerothermodynamics",
+  "slug": "computational-aerothermodynamics",
+  "name": "Computational aerothermodynamics",
+  "aliases": [],
+  "primaryCategoryId": "category-20",
+  "categoryIds": [
+    "category-20"
+  ],
+  "summary": "Computational aerothermodynamics predicts high-speed and hypersonic flows with intense heating, chemical reactions and rarefaction, to design thermal protection for re-entry and hypersonic vehicles.",
+  "beginnerExplanation": "When a spacecraft returns from orbit, it hits the atmosphere at more than twenty times the speed of sound. The air in front of it is squeezed and heated so much that it glows and its molecules break apart. Computational aerothermodynamics simulates these extreme conditions to predict how hot each part of the vehicle gets and how the heat shield will burn away. These predictions decide the shape and thickness of heat shields for capsules, planetary probes and hypersonic aircraft, where tests on the ground can only partly copy real flight.",
+  "technicalExplanation": "Computational aerothermodynamics extends compressible CFD to hypersonic regimes where real-gas effects dominate. The governing equations are the reacting Navier–Stokes equations with species continuity for multi-component air (or CO₂-rich atmospheres), finite-rate chemistry, and multi-temperature energy equations (e.g. Park's two-temperature model with Landau–Teller vibrational relaxation and Millikan–White relaxation times). Transport properties use Gupta–Yos/Wilke mixing rules or Chapman–Enskog theory. Shock-capturing finite volume schemes with robust flux functions (AUSM+-up, HLLC, modified Steger–Warming), carbuncle fixes and shock-aligned grids are needed for accurate stagnation heating; point- or fully-implicit integration handles chemical stiffness. Wall boundary conditions model surface catalysis and radiative equilibrium. At high altitude, rarefaction (Knudsen numbers above about 0.01) requires slip conditions or direct simulation Monte Carlo, with hybrid CFD–DSMC methods. Radiative heating is computed with line-by-line or band models coupled to the flow, and ablative thermal-protection materials are simulated with material-response codes (pyrolysis, char, surface recession via B′ tables) coupled to the flow. Engineering correlations (Fay–Riddell, Sutton–Graves) provide trajectory-wide heating estimates and anchor high-fidelity results.",
+  "studies": "Hypersonic and high-enthalpy flows around flight vehicles, including shock layers, nonequilibrium chemistry, rarefaction, surface heating, radiation and thermal-protection response.",
+  "uses": [
+    "Heat-shield design for re-entry capsules and planetary entry probes",
+    "Thermal environment prediction for hypersonic vehicles and scramjets",
+    "Launch-vehicle ascent and plume heating",
+    "Rarefied flow and drag analysis at very high altitude",
+    "Interpretation of arc-jet and shock-tunnel experiments"
+  ],
+  "problemsSolved": [
+    "Predicting peak heat flux and total heat load along entry trajectories",
+    "Sizing ablative or reusable thermal-protection materials",
+    "Estimating shock-layer chemistry and radiation",
+    "Accounting for rarefaction where continuum CFD fails"
+  ],
+  "buildIdeas": [
+    "A stagnation-point heating calculator along a ballistic entry trajectory using Sutton–Graves",
+    "A 2D axisymmetric Euler simulation of hypersonic flow over a sphere measuring shock standoff",
+    "A DSMC simulation of rarefied flow over a flat plate with a simple open-source code",
+    "A 1D ablation material-response model with pyrolysis and surface recession"
+  ],
+  "inputs": [
+    "Vehicle geometry and trajectory",
+    "Atmospheric composition and properties",
+    "Chemical kinetics and relaxation data",
+    "Surface catalysis and thermal-protection material properties"
+  ],
+  "outputs": [
+    "Surface heat flux and pressure distributions",
+    "Shock-layer temperature and species fields",
+    "Radiative heating estimates",
+    "Thermal-protection recession and in-depth temperatures"
+  ],
+  "howItWorks": {
+    "inputs": "Trajectory points, geometry, atmosphere composition and material data.",
+    "model": "Reacting Navier–Stokes with multi-temperature thermochemistry, DSMC for rarefied regimes, and material-response models.",
+    "processing": "Shock-capturing implicit CFD, particle simulation and coupled radiation and ablation solvers at key trajectory points.",
+    "outputs": "Heating environments, margins and thermal-protection sizing for the vehicle."
+  },
+  "conceptIds": [
+    "concept-stagnation-point-heating",
+    "concept-thermochemical-nonequilibrium",
+    "concept-direct-simulation-monte-carlo",
+    "concept-knudsen-number",
+    "concept-ablation",
+    "concept-shock-wave",
+    "concept-mach-number",
+    "concept-riemann-solver",
+    "concept-boundary-layer"
+  ],
+  "mathematicalFoundationIds": [
+    "math-partial-differential-equations",
+    "math-statistical-mechanics",
+    "math-thermodynamics",
+    "math-numerical-analysis",
+    "math-probability-theory"
+  ],
+  "algorithms": [
+    "AUSM and HLLC flux schemes with carbuncle fixes",
+    "Point-implicit chemistry integration",
+    "DSMC with no-time-counter collision selection",
+    "Line-by-line and band radiation models",
+    "Coupled flow–material response iteration"
+  ],
+  "models": [
+    "Park two-temperature thermochemical model",
+    "Finite-rate air chemistry (5- and 11-species)",
+    "Variable hard sphere collision model",
+    "Pyrolyzing ablator material response"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-multiphysics-modeling",
+    "method-monte-carlo-simulation",
+    "method-uncertainty-quantification",
+    "method-verification-and-validation"
+  ],
+  "industries": [
+    {
+      "id": "industry-space-exploration",
+      "explanation": "Capsules and planetary probes depend on aerothermal predictions to size heat shields that protect crews and instruments."
+    },
+    {
+      "id": "industry-aerospace",
+      "explanation": "Hypersonic aircraft, missiles and reusable launchers face extreme heating that drives material choice and shape."
+    },
+    {
+      "id": "industry-government",
+      "explanation": "Defense and space agencies fund hypersonic research where flight tests are rare and costly, making simulation essential."
+    }
+  ],
+  "applications": [
+    "Re-entry capsule heat-shield sizing",
+    "Mars and Venus entry probe design",
+    "Hypersonic vehicle thermal analysis",
+    "Satellite drag at very high altitude",
+    "Arc-jet test rebuilding"
+  ],
+  "toolIds": [
+    "tool-su2",
+    "tool-openfoam",
+    "tool-cantera",
+    "tool-python",
+    "tool-paraview",
+    "tool-fortran"
+  ],
+  "datasets": [
+    "NASA Fire II and Apollo flight heating data",
+    "Published shock-tube radiation measurements (e.g. EAST facility)",
+    "Arc-jet thermal-protection test data in literature"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-aerodynamics",
+      "explanation": "Aerothermodynamics extends aerodynamic CFD into the hypersonic, chemically reacting regime."
+    },
+    {
+      "id": "discipline-computational-heat-transfer",
+      "explanation": "Surface heating and in-depth conduction in thermal-protection systems are heat-transfer problems."
+    },
+    {
+      "id": "discipline-computational-thermodynamics",
+      "explanation": "High-temperature gas properties and equilibrium chemistry come from thermodynamic modeling."
+    },
+    {
+      "id": "discipline-computational-astronautics",
+      "explanation": "Entry trajectories from astronautics define the flight conditions to analyze."
+    },
+    {
+      "id": "discipline-computational-plasma-physics",
+      "explanation": "Ionized shock layers and communications blackout involve plasma physics."
+    }
+  ],
+  "prerequisites": [
+    "Compressible flow and gas dynamics",
+    "Thermodynamics and chemical kinetics",
+    "Numerical methods for hyperbolic PDEs",
+    "Heat transfer"
+  ],
+  "prerequisiteIds": [
+    "discipline-computational-fluid-dynamics",
+    "math-thermodynamics",
+    "math-statistical-mechanics"
+  ],
+  "limitations": [
+    "Reaction rates, relaxation times and surface catalysis are highly uncertain at extreme temperatures.",
+    "Ground facilities cannot replicate all flight conditions simultaneously, limiting validation.",
+    "Coupled flow, radiation and ablation simulations are computationally expensive and numerically stiff.",
+    "Transition to turbulence in hypersonic boundary layers is difficult to predict."
+  ],
+  "difficulty": "expert",
+  "careers": [
+    "Aerothermodynamics engineer",
+    "Thermal-protection-system engineer",
+    "Hypersonics CFD researcher",
+    "Entry systems engineer"
+  ],
+  "computationalRequirements": "Engineering correlations are instant; reacting Navier–Stokes and DSMC simulations at a single trajectory point require hundreds to thousands of core-hours.",
+  "learningResources": [
+    {
+      "title": "Hypersonic and High-Temperature Gas Dynamics",
+      "type": "book",
+      "authors": [
+        "John D. Anderson Jr."
+      ]
+    },
+    {
+      "title": "Nonequilibrium Hypersonic Aerothermodynamics",
+      "type": "book",
+      "authors": [
+        "Chul Park"
+      ]
+    },
+    {
+      "title": "Molecular Gas Dynamics and the Direct Simulation of Gas Flows",
+      "type": "book",
+      "authors": [
+        "G. A. Bird"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Hypersonic and High-Temperature Gas Dynamics",
+      "authors": [
+        "John D. Anderson Jr."
+      ],
+      "year": 2006,
+      "type": "book",
+      "publisher": "AIAA"
+    },
+    {
+      "title": "Nonequilibrium Hypersonic Aerothermodynamics",
+      "authors": [
+        "Chul Park"
+      ],
+      "year": 1990,
+      "type": "book",
+      "publisher": "Wiley"
+    },
+    {
+      "title": "Molecular Gas Dynamics and the Direct Simulation of Gas Flows",
+      "authors": [
+        "G. A. Bird"
+      ],
+      "year": 1994,
+      "type": "book",
+      "publisher": "Oxford University Press"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Species continuity with finite-rate chemistry",
+      "latex": "\\frac{\\partial\\rho_s}{\\partial t}+\\nabla\\cdot\\left(\\rho_s\\mathbf{u}+\\mathbf{J}_s\\right)=\\dot{\\omega}_s",
+      "description": "Mass conservation for each chemical species with diffusion and reaction source terms.",
+      "variables": [
+        {
+          "symbol": "\\rho_s",
+          "meaning": "density of species s"
+        },
+        {
+          "symbol": "\\mathbf{u}",
+          "meaning": "mixture velocity"
+        },
+        {
+          "symbol": "\\mathbf{J}_s",
+          "meaning": "diffusive mass flux"
+        },
+        {
+          "symbol": "\\dot{\\omega}_s",
+          "meaning": "chemical production rate"
+        }
+      ]
+    },
+    {
+      "name": "Sutton–Graves stagnation heating",
+      "latex": "\\dot{q}_s=k\\sqrt{\\rho_\\infty/R_n}\\,V_\\infty^{3}",
+      "description": "Engineering estimate of convective stagnation-point heat flux.",
+      "variables": [
+        {
+          "symbol": "k",
+          "meaning": "atmosphere constant"
+        },
+        {
+          "symbol": "R_n",
+          "meaning": "nose radius"
+        },
+        {
+          "symbol": "\\rho_\\infty,V_\\infty",
+          "meaning": "freestream density and velocity"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-numerical",
+    "engine-simulation",
+    "engine-uncertainty-quantification"
+  ],
+  "keywords": [
+    "hypersonic",
+    "re-entry",
+    "heat shield",
+    "nonequilibrium",
+    "DSMC",
+    "ablation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

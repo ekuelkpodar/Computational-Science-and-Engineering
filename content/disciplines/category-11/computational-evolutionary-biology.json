@@ -1,0 +1,282 @@
+{
+  "id": "discipline-computational-evolutionary-biology",
+  "slug": "computational-evolutionary-biology",
+  "name": "Computational evolutionary biology",
+  "aliases": [
+    "Computational molecular evolution",
+    "Computational phylogenetics"
+  ],
+  "primaryCategoryId": "category-11",
+  "categoryIds": [
+    "category-11"
+  ],
+  "summary": "Computational evolutionary biology reconstructs the history of life and measures how mutation, selection and drift shaped genes and genomes, using statistical models of sequence change on trees.",
+  "beginnerExplanation": "All living things are related, like branches on a giant family tree. Computational evolutionary biology compares DNA from different species or virus samples to rebuild that tree and to estimate when branches split. Because DNA changes slowly over generations, the number of differences between two sequences acts like a clock. Researchers also detect genes that changed unusually fast, which hints that natural selection was at work—for example, in genes that help viruses dodge our immune system.",
+  "technicalExplanation": "The core is probabilistic modeling of sequence evolution along phylogenies. Nucleotide, amino-acid and codon substitution is described by continuous-time Markov chains (Jukes–Cantor, HKY, GTR with gamma-distributed rate heterogeneity), and the likelihood of an alignment given a tree is computed with Felsenstein's pruning algorithm. Tree search uses heuristic maximum-likelihood moves (NNI, SPR) in RAxML and IQ-TREE or Bayesian Markov chain Monte Carlo in MrBayes and BEAST, with model selection by information criteria. Relaxed molecular clocks calibrated with fossils or sampling dates estimate divergence times, and phylodynamic models link tree shape to epidemic growth. Selection is detected with codon models estimating ω = dN/dS across sites and branches. Further topics include gene-tree/species-tree discordance under the multispecies coalescent, horizontal gene transfer, gene duplication–loss reconciliation and ancestral sequence reconstruction. Challenges include long-branch attraction and model misspecification, alignment uncertainty, computational cost of Bayesian inference on thousands of taxa, and the difficulty of separating selection from demographic effects.",
+  "studies": "Phylogenetic relationships, divergence times, molecular evolution rates, natural selection on genes, genome evolution and the evolutionary dynamics of pathogens.",
+  "uses": [
+    "Building species and gene trees from DNA and protein sequences",
+    "Dating evolutionary divergences with molecular clocks",
+    "Tracking the spread and evolution of viral outbreaks in near real time",
+    "Detecting positive selection in genes involved in immunity or drug resistance",
+    "Reconstructing ancestral protein sequences for experimental resurrection"
+  ],
+  "problemsSolved": [
+    "Resolving evolutionary relationships where morphology is ambiguous or absent",
+    "Estimating when and where an outbreak lineage emerged from sampled genomes",
+    "Identifying amino-acid sites under adaptive evolution",
+    "Distinguishing orthologs from paralogs for functional annotation"
+  ],
+  "buildIdeas": [
+    "An implementation of Felsenstein's pruning algorithm for a four-taxon tree under Jukes–Cantor",
+    "A neighbor-joining tree builder compared with IQ-TREE on a small viral alignment",
+    "A dN/dS calculator for pairs of aligned coding sequences",
+    "A dated phylogeny of a public influenza or SARS-CoV-2 dataset using sampling times"
+  ],
+  "inputs": [
+    "Multiple sequence alignments",
+    "Sampling dates and locations",
+    "Fossil calibrations",
+    "Substitution model specifications",
+    "Genome annotations"
+  ],
+  "outputs": [
+    "Phylogenetic trees with branch support",
+    "Divergence time estimates with credible intervals",
+    "Selection estimates (dN/dS) per site or branch",
+    "Ancestral sequence reconstructions"
+  ],
+  "howItWorks": {
+    "inputs": "Homologous sequences are aligned, and calibration information such as fossils or sampling dates is collected.",
+    "model": "Continuous-time Markov substitution models on a tree, optionally with clock and coalescent priors, define a likelihood.",
+    "processing": "Maximum-likelihood tree search or Bayesian MCMC explores tree topologies, branch lengths and model parameters.",
+    "outputs": "Consensus trees, time estimates and selection statistics summarize the evolutionary history with uncertainty."
+  },
+  "conceptIds": [
+    "concept-phylogenetic-tree",
+    "concept-nucleotide-substitution-model",
+    "concept-felsenstein-pruning-algorithm",
+    "concept-molecular-clock",
+    "concept-dn-ds-ratio",
+    "concept-kingman-coalescent"
+  ],
+  "mathematicalFoundationIds": [
+    "math-stochastic-processes",
+    "math-probability-theory",
+    "math-bayesian-statistics",
+    "math-graph-theory",
+    "math-combinatorics"
+  ],
+  "algorithms": [
+    "Felsenstein pruning algorithm",
+    "Neighbor joining",
+    "Nearest-neighbor interchange and subtree prune-and-regraft search",
+    "Metropolis-coupled MCMC",
+    "Bootstrap and ultrafast bootstrap support"
+  ],
+  "models": [
+    "Jukes–Cantor, HKY and GTR substitution models",
+    "Gamma rate heterogeneity",
+    "Goldman–Yang and Muse–Gaut codon models",
+    "Uncorrelated relaxed clock models",
+    "Birth–death and coalescent tree priors"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-stochastic-modeling",
+    "method-monte-carlo-simulation",
+    "method-mathematical-optimization"
+  ],
+  "industries": [
+    {
+      "id": "industry-public-health",
+      "explanation": "Genomic surveillance teams build time-scaled phylogenies of pathogens to trace transmission routes and detect new variants."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Vaccine developers analyze antigen evolution to choose strains and predict escape mutations."
+    },
+    {
+      "id": "industry-agriculture",
+      "explanation": "Breeders and plant pathologists use phylogenies to track crop pathogen lineages and the origin of resistance genes."
+    },
+    {
+      "id": "industry-biotechnology",
+      "explanation": "Protein engineers use ancestral sequence reconstruction to obtain stable, promiscuous enzymes as design starting points."
+    }
+  ],
+  "applications": [
+    "Real-time genomic epidemiology of viral outbreaks",
+    "Seasonal influenza vaccine strain selection support",
+    "Ancestral enzyme resurrection for biocatalysis",
+    "Tree of life reconstruction from genomes"
+  ],
+  "toolIds": [
+    "tool-biopython",
+    "tool-r",
+    "tool-bioconductor",
+    "tool-python",
+    "tool-nextflow"
+  ],
+  "datasets": [
+    "NCBI GenBank and RefSeq",
+    "GISAID and Nextstrain pathogen genome collections",
+    "TimeTree divergence time database",
+    "Open Tree of Life synthetic tree"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-population-biology",
+      "explanation": "Population-level coalescent and drift models explain within-species variation that phylogenetics summarizes across species."
+    },
+    {
+      "id": "discipline-computational-evolutionary-ecology",
+      "explanation": "Evolutionary ecology models how ecological interactions shape trait evolution, complementing sequence-based histories."
+    },
+    {
+      "id": "discipline-bioinformatics",
+      "explanation": "Alignment and homology search from bioinformatics are prerequisites for every phylogenetic analysis."
+    },
+    {
+      "id": "discipline-computational-epidemiology",
+      "explanation": "Phylodynamics links pathogen trees to epidemic transmission models."
+    },
+    {
+      "id": "discipline-computational-biogeography",
+      "explanation": "Biogeography uses dated phylogenies to infer how lineages dispersed among regions."
+    },
+    {
+      "id": "discipline-computational-population-genetics",
+      "explanation": "Population genetics provides the genome-scale theory of allele frequency change that complements tree-based inference."
+    }
+  ],
+  "prerequisites": [
+    "Genetics and evolution",
+    "Probability and Markov chains",
+    "Statistics including likelihood and Bayesian inference",
+    "Programming and command-line tools"
+  ],
+  "prerequisiteIds": [
+    "math-stochastic-processes",
+    "math-bayesian-statistics",
+    "discipline-bioinformatics"
+  ],
+  "limitations": [
+    "Model misspecification, such as ignoring compositional heterogeneity, can produce confidently wrong trees through long-branch attraction.",
+    "Bayesian phylogenetics scales poorly to tens of thousands of sequences, forcing approximations.",
+    "Divergence time estimates depend heavily on calibration choices and clock-model assumptions.",
+    "Alignment errors and recombination violate the single-tree assumption and can bias selection tests."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Phylogeneticist",
+    "Genomic epidemiologist",
+    "Evolutionary bioinformatician",
+    "Protein engineering scientist using ancestral reconstruction"
+  ],
+  "computationalRequirements": "Small trees take seconds; maximum-likelihood analyses of thousands of genomes need multicore servers, and large Bayesian dating analyses can run for days to weeks.",
+  "learningResources": [
+    {
+      "title": "Inferring Phylogenies",
+      "type": "book",
+      "authors": [
+        "Joseph Felsenstein"
+      ]
+    },
+    {
+      "title": "Computational Molecular Evolution",
+      "type": "book",
+      "authors": [
+        "Ziheng Yang"
+      ]
+    },
+    {
+      "title": "BEAST 2 tutorials (Taming the BEAST)",
+      "type": "tutorial",
+      "provider": "Taming the BEAST"
+    }
+  ],
+  "references": [
+    {
+      "title": "Evolutionary trees from DNA sequences: a maximum likelihood approach",
+      "authors": [
+        "Joseph Felsenstein"
+      ],
+      "year": 1981,
+      "type": "article",
+      "venue": "Journal of Molecular Evolution",
+      "peerReviewed": true,
+      "doi": "10.1007/BF01734359"
+    },
+    {
+      "title": "Computational Molecular Evolution",
+      "authors": [
+        "Ziheng Yang"
+      ],
+      "type": "book",
+      "year": 2006,
+      "publisher": "Oxford University Press"
+    },
+    {
+      "title": "Inferring Phylogenies",
+      "authors": [
+        "Joseph Felsenstein"
+      ],
+      "type": "book",
+      "year": 2004,
+      "publisher": "Sinauer Associates"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Transition probabilities of a substitution model",
+      "latex": "\\mathbf{P}(t) = e^{\\mathbf{Q}t}",
+      "description": "For a continuous-time Markov chain with rate matrix Q, the matrix of probabilities that one nucleotide is replaced by another along a branch of length t is the matrix exponential of Qt.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{P}(t)",
+          "meaning": "matrix of substitution probabilities over time t"
+        },
+        {
+          "symbol": "\\mathbf{Q}",
+          "meaning": "instantaneous rate matrix of the substitution model"
+        },
+        {
+          "symbol": "t",
+          "meaning": "branch length in time or expected substitutions"
+        }
+      ]
+    },
+    {
+      "name": "Jukes–Cantor distance",
+      "latex": "d = -\\frac{3}{4}\\ln\\!\\left(1 - \\frac{4}{3}p\\right)",
+      "description": "Corrects the observed proportion of differing sites p for multiple hits to estimate the expected number of substitutions per site.",
+      "variables": [
+        {
+          "symbol": "d",
+          "meaning": "evolutionary distance in substitutions per site"
+        },
+        {
+          "symbol": "p",
+          "meaning": "observed proportion of differing sites"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-statistical",
+    "engine-probability",
+    "engine-scientific-inference"
+  ],
+  "keywords": [
+    "phylogenetics",
+    "molecular evolution",
+    "molecular clock",
+    "natural selection",
+    "phylodynamics",
+    "substitution models"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

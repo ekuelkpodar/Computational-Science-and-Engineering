@@ -1,0 +1,80 @@
+{
+  "id": "concept-byzantine-fault-tolerance",
+  "slug": "byzantine-fault-tolerance",
+  "name": "Byzantine fault tolerance",
+  "aliases": [],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-distributed-computing"
+  ],
+  "plainDefinition": "The ability of a group of computers to keep working correctly even when some members behave arbitrarily — sending wrong, inconsistent or malicious messages.",
+  "scientificDefinition": "A system is Byzantine fault tolerant if it satisfies its specification despite up to f Byzantine (arbitrarily faulty) components; Lamport, Shostak and Pease showed agreement requires n ≥ 3f + 1 processes with oral messages. Practical protocols such as PBFT and its successors (e.g. HotStuff) achieve state-machine replication with quorums of 2f + 1 under partial synchrony.",
+  "purpose": "It protects safety-critical and adversarial systems — avionics, blockchains, critical infrastructure control — against faults that crash-tolerant protocols cannot handle, including compromised nodes.",
+  "howItWorks": "Replicas exchange signed or authenticated messages in multiple phases (pre-prepare, prepare, commit in PBFT). A replica acts only after hearing matching messages from a quorum of 2f + 1 replicas, so any two quorums overlap in at least f + 1 replicas, at least one of which is honest; view changes replace a faulty leader.",
+  "whyItMatters": "Byzantine failures do occur in practice through hardware bit flips, software bugs and attacks, and BFT consensus is the foundation of permissioned blockchains and of redundant flight-control computers.",
+  "example": "With four replicas (f = 1), a client's request is committed only when three replicas agree; a single compromised replica sending conflicting values to different peers cannot cause disagreement.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-financial-services",
+    "industry-cybersecurity"
+  ],
+  "relatedConceptIds": [
+    "concept-distributed-consensus",
+    "concept-cap-theorem"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-verification-and-validation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Byzantine resilience bound",
+    "latex": "n \\ge 3f + 1",
+    "description": "Minimum number of processes needed to reach agreement when up to f of them may be Byzantine.",
+    "variables": [
+      {
+        "symbol": "n",
+        "meaning": "total number of processes"
+      },
+      {
+        "symbol": "f",
+        "meaning": "number of Byzantine processes"
+      }
+    ]
+  },
+  "limitations": "BFT protocols cost more messages and cryptography than crash-tolerant ones, scale poorly to large replica counts in classical forms, and assume faulty replicas are independent — a shared software bug can compromise more than f replicas at once.",
+  "references": [
+    {
+      "title": "The Byzantine generals problem",
+      "authors": [
+        "Leslie Lamport",
+        "Robert Shostak",
+        "Marshall Pease"
+      ],
+      "year": 1982,
+      "type": "article",
+      "venue": "ACM Transactions on Programming Languages and Systems",
+      "peerReviewed": true
+    },
+    {
+      "title": "Practical Byzantine fault tolerance",
+      "authors": [
+        "Miguel Castro",
+        "Barbara Liskov"
+      ],
+      "year": 1999,
+      "type": "article",
+      "venue": "Proceedings of the Third Symposium on Operating Systems Design and Implementation (OSDI)",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "Byzantine generals",
+    "PBFT",
+    "blockchain consensus",
+    "fault tolerance"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

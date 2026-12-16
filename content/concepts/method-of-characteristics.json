@@ -1,0 +1,81 @@
+{
+  "id": "concept-method-of-characteristics",
+  "slug": "method-of-characteristics",
+  "name": "Method of characteristics",
+  "aliases": [
+    "MOC",
+    "Characteristic method"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-hydraulic-engineering"
+  ],
+  "plainDefinition": "A way of solving wave-like equations by following the paths along which information travels, so that a hard partial differential equation becomes a set of easier equations along those paths.",
+  "scientificDefinition": "The method of characteristics transforms a hyperbolic system of partial differential equations into ordinary differential equations (compatibility relations) that hold along characteristic curves dx/dt = λ_i given by the eigenvalues of the system's flux Jacobian; numerically, these relations are integrated on a grid, often with fixed time steps and interpolation (specified-time-interval method).",
+  "purpose": "It is an exact or highly accurate way to model wave propagation in pipes, channels and gas dynamics and provides physically correct boundary conditions for hyperbolic problems.",
+  "howItWorks": "For water hammer, the two characteristics dx/dt = ±a carry the combinations H ± (a/gA) Q. At each new time level, the head and flow at an interior node are found by intersecting the C+ characteristic from the upstream neighbor and the C− from the downstream neighbor, giving two linear equations. Boundaries such as valves or reservoirs supply one equation that combines with the one incoming characteristic. The Courant condition Δt = Δx/a aligns characteristics with grid nodes and avoids interpolation error.",
+  "whyItMatters": "It is the standard algorithm in hydraulic transient software and underlies characteristic-based boundary conditions and upwind schemes in CFD.",
+  "example": "In a 1200 m pipeline discretized into 12 reaches with a = 1200 m/s, the method of characteristics advances in 0.1 s steps, computing the pressure history at the valve after a 2-second closure.",
+  "industryIds": [
+    "industry-water-and-wastewater",
+    "industry-energy",
+    "industry-oil-and-gas",
+    "industry-aerospace"
+  ],
+  "relatedConceptIds": [
+    "concept-water-hammer",
+    "concept-cfl-condition",
+    "concept-saint-venant-equations"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Water-hammer characteristic compatibility equations",
+    "latex": "C^{\\pm}: \\; \\frac{dH}{dt} \\pm \\frac{a}{gA}\\frac{dQ}{dt} \\pm \\frac{a f Q|Q|}{2 g D A^2} = 0 \\quad \\text{along} \\quad \\frac{dx}{dt} = \\pm a",
+    "description": "Head and discharge combinations that are transported along the two characteristic directions, including a friction term.",
+    "variables": [
+      {
+        "symbol": "H",
+        "meaning": "piezometric head"
+      },
+      {
+        "symbol": "Q",
+        "meaning": "discharge"
+      },
+      {
+        "symbol": "a",
+        "meaning": "wave speed"
+      },
+      {
+        "symbol": "A",
+        "meaning": "pipe area"
+      },
+      {
+        "symbol": "D",
+        "meaning": "pipe diameter"
+      },
+      {
+        "symbol": "f",
+        "meaning": "Darcy–Weisbach friction factor"
+      },
+      {
+        "symbol": "g",
+        "meaning": "gravitational acceleration"
+      }
+    ]
+  },
+  "limitations": "Grid alignment constraints make networks with very different pipe lengths awkward; interpolation introduces numerical damping, and the method is less suited to problems with many interacting nonlinear waves and shocks.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "hyperbolic PDE",
+    "wave propagation",
+    "hydraulic transients",
+    "characteristics"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

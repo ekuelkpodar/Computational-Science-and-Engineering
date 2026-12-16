@@ -1,0 +1,69 @@
+{
+  "id": "concept-strong-and-weak-scaling",
+  "slug": "strong-and-weak-scaling",
+  "name": "Strong and weak scaling",
+  "aliases": [],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-high-performance-computing",
+    "discipline-parallel-computing"
+  ],
+  "plainDefinition": "Two ways to test a parallel program: keep the problem the same and add processors to see how much faster it gets (strong), or grow the problem with the processors and see if the time stays constant (weak).",
+  "scientificDefinition": "Strong scaling measures speed-up S(N) = T(1)/T(N) and efficiency E = S(N)/N for a fixed total problem size; weak scaling measures efficiency E_w = T(1)/T(N) when the problem size per processor is fixed. They correspond to Amdahl's and Gustafson's models respectively.",
+  "purpose": "Scaling studies are the standard evidence that a code can use a supercomputer allocation effectively and reveal which component — communication, serial sections, load imbalance — limits performance.",
+  "howItWorks": "Run the code at a range of processor counts. For strong scaling, plot time versus processors against the ideal 1/N line; for weak scaling, plot time versus processors against a flat line. Departures are attributed using profiling of communication, synchronization and memory traffic.",
+  "whyItMatters": "Allocation committees and code developers rely on scaling plots to decide job sizes, and poor scaling often motivates algorithmic changes such as communication-avoiding solvers.",
+  "example": "A finite-volume ocean model may weak-scale at 90% efficiency from 64 to 4,096 nodes while its strong scaling for a fixed grid flattens beyond 512 nodes because each node's subdomain becomes too small to hide communication.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-weather-forecasting"
+  ],
+  "relatedConceptIds": [
+    "concept-amdahls-law",
+    "concept-gustafsons-law",
+    "concept-load-balancing",
+    "concept-roofline-model"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-verification-and-validation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Parallel efficiency",
+    "latex": "E_{\\mathrm{strong}}(N) = \\frac{T(1)}{N\\,T(N)}, \\qquad E_{\\mathrm{weak}}(N) = \\frac{T(1)}{T(N)}\\Big|_{\\text{work}/N\\ \\text{fixed}}",
+    "description": "Strong-scaling efficiency compares against ideal speed-up for fixed work; weak-scaling efficiency compares run times with fixed work per processor.",
+    "variables": [
+      {
+        "symbol": "T(N)",
+        "meaning": "wall-clock time on N processors"
+      },
+      {
+        "symbol": "N",
+        "meaning": "number of processors or nodes"
+      }
+    ]
+  },
+  "limitations": "Results depend on the baseline (a single core versus a single node), problem size and input; superlinear speed-ups from cache effects can mislead, and good scaling of an inefficient code does not imply good time-to-solution.",
+  "references": [
+    {
+      "title": "Introduction to High Performance Computing for Scientists and Engineers",
+      "authors": [
+        "Georg Hager",
+        "Gerhard Wellein"
+      ],
+      "year": 2010,
+      "type": "book",
+      "publisher": "CRC Press"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "speedup",
+    "parallel efficiency",
+    "scaling study",
+    "supercomputing"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

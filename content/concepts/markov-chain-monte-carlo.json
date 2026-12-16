@@ -1,0 +1,87 @@
+{
+  "id": "concept-markov-chain-monte-carlo",
+  "slug": "markov-chain-monte-carlo",
+  "name": "Markov chain Monte Carlo",
+  "aliases": [],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-probabilistic-programming"
+  ],
+  "plainDefinition": "A way to explore a complicated probability distribution by taking a long, cleverly designed random walk whose visited points end up being representative samples from it.",
+  "scientificDefinition": "Markov chain Monte Carlo (MCMC) constructs a Markov chain with the target distribution π as its stationary distribution — e.g. via the Metropolis–Hastings acceptance rule, Gibbs sampling or Hamiltonian dynamics — and uses ergodic averages of chain states to estimate expectations under π, with error governed by the chain's autocorrelation.",
+  "purpose": "It made Bayesian inference practical for models with many parameters whose posteriors cannot be computed analytically.",
+  "howItWorks": "From the current state, propose a move; accept it with probability min(1, π(x′)q(x|x′) / [π(x)q(x′|x)]), otherwise stay. Only ratios of the target density are needed, so the intractable normalizing constant cancels. After discarding warm-up iterations, the states approximate draws from the posterior; diagnostics such as R̂ and effective sample size check convergence.",
+  "whyItMatters": "MCMC underlies Bayesian analyses in epidemiology, phylogenetics, cosmology, ecology and econometrics, and it is the default inference engine of probabilistic programming systems such as Stan.",
+  "example": "Estimating the reproduction number of an epidemic from daily case counts, an MCMC sampler draws thousands of plausible parameter sets whose spread gives credible intervals for the reproduction number.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-public-health",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-hamiltonian-monte-carlo",
+    "concept-effective-sample-size",
+    "concept-bayes-theorem",
+    "concept-variational-inference"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Metropolis–Hastings acceptance probability",
+    "latex": "\\alpha(x \\to x') = \\min\\!\\left(1,\\ \\frac{\\pi(x')\\, q(x \\mid x')}{\\pi(x)\\, q(x' \\mid x)}\\right)",
+    "description": "Probability of accepting a proposed move, chosen so that π is the stationary distribution of the chain.",
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "meaning": "target (e.g. posterior) density, known up to a constant"
+      },
+      {
+        "symbol": "q",
+        "meaning": "proposal distribution"
+      },
+      {
+        "symbol": "x, x'",
+        "meaning": "current and proposed states"
+      }
+    ]
+  },
+  "limitations": "Chains can mix slowly in high dimensions or multimodal posteriors, convergence cannot be proven from finite output, and computational cost can be high for large data sets or expensive likelihoods.",
+  "references": [
+    {
+      "title": "Equation of state calculations by fast computing machines",
+      "authors": [
+        "Nicholas Metropolis",
+        "Arianna W. Rosenbluth",
+        "Marshall N. Rosenbluth",
+        "Augusta H. Teller",
+        "Edward Teller"
+      ],
+      "year": 1953,
+      "type": "article",
+      "venue": "Journal of Chemical Physics",
+      "peerReviewed": true
+    },
+    {
+      "title": "Monte Carlo sampling methods using Markov chains and their applications",
+      "authors": [
+        "W. Keith Hastings"
+      ],
+      "year": 1970,
+      "type": "article",
+      "venue": "Biometrika",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "MCMC",
+    "Metropolis-Hastings",
+    "Gibbs sampling",
+    "Bayesian computation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

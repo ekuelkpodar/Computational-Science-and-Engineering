@@ -1,0 +1,81 @@
+{
+  "id": "concept-expectation-maximization-algorithm",
+  "slug": "expectation-maximization-algorithm",
+  "name": "Expectation–maximization algorithm",
+  "aliases": [
+    "EM algorithm"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-statistics",
+    "discipline-computational-inference",
+    "discipline-statistical-learning"
+  ],
+  "plainDefinition": "An iterative method for fitting models when some information is hidden or missing: guess the hidden parts, refit the model, and repeat until things stop changing.",
+  "scientificDefinition": "The EM algorithm maximizes a likelihood p(x | θ) = ∫ p(x, z | θ) dz with latent variables z by alternating an E-step computing Q(θ | θ⁽ᵗ⁾) = E_{z|x,θ⁽ᵗ⁾}[log p(x, z | θ)] and an M-step setting θ⁽ᵗ⁺¹⁾ = argmax_θ Q(θ | θ⁽ᵗ⁾); each iteration does not decrease the observed-data likelihood.",
+  "purpose": "It fits mixture models, hidden Markov models, factor analysis and missing-data problems where direct likelihood maximization is awkward.",
+  "howItWorks": "In a Gaussian mixture, the E-step computes each point's responsibility (posterior probability of belonging to each component) given current parameters; the M-step updates component weights, means and covariances as responsibility-weighted averages. Iterate until the log-likelihood change is below a tolerance, from several random starts to avoid poor local maxima.",
+  "whyItMatters": "It turns hard optimization problems into sequences of simple, often closed-form steps and is a template for many algorithms in statistics and machine learning (Baum–Welch, k-means as a limiting case).",
+  "example": "Given flow-cytometry measurements from a blood sample, EM fits a three-component Gaussian mixture that separates lymphocytes, monocytes and granulocytes without labeled training data.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-biotechnology",
+    "industry-telecommunications",
+    "industry-financial-services"
+  ],
+  "relatedConceptIds": [
+    "concept-maximum-likelihood-estimation",
+    "concept-k-means-clustering",
+    "concept-hidden-markov-model",
+    "concept-likelihood-function"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "EM iteration",
+    "latex": "\\theta^{(t+1)} = \\arg\\max_{\\theta}\\ \\mathbb{E}_{z \\sim p(z \\mid x, \\theta^{(t)})}\\big[\\log p(x, z \\mid \\theta)\\big]",
+    "description": "Each iteration maximizes the expected complete-data log-likelihood under the current posterior of the latent variables.",
+    "variables": [
+      {
+        "symbol": "\\theta",
+        "meaning": "parameters"
+      },
+      {
+        "symbol": "z",
+        "meaning": "latent variables"
+      },
+      {
+        "symbol": "x",
+        "meaning": "observed data"
+      }
+    ]
+  },
+  "limitations": "Convergence can be very slow when much information is missing, it finds only local maxima and depends on initialization, and it does not directly provide standard errors (Louis' method or bootstrap is needed).",
+  "references": [
+    {
+      "title": "Maximum likelihood from incomplete data via the EM algorithm",
+      "authors": [
+        "Arthur P. Dempster",
+        "Nan M. Laird",
+        "Donald B. Rubin"
+      ],
+      "year": 1977,
+      "type": "article",
+      "venue": "Journal of the Royal Statistical Society: Series B",
+      "peerReviewed": true,
+      "doi": "10.1111/j.2517-6161.1977.tb01600.x"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "latent variables",
+    "mixture models",
+    "missing data",
+    "Baum–Welch"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

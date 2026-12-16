@@ -1,0 +1,75 @@
+{
+  "id": "concept-lagrangian-relaxation",
+  "slug": "lagrangian-relaxation",
+  "name": "Lagrangian relaxation",
+  "aliases": [
+    "Lagrangean relaxation"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-operations-research",
+    "discipline-computational-supply-chain-engineering"
+  ],
+  "plainDefinition": "Making a hard problem easier by turning some of its rules into penalties, then tuning the penalties to get a good bound and solution.",
+  "scientificDefinition": "Lagrangian relaxation dualizes complicating constraints Ax ≤ b into the objective with multipliers λ ≥ 0, yielding a relaxed problem whose optimal value L(λ) bounds the original optimum; the Lagrangian dual max_λ L(λ) is solved by subgradient, bundle or cutting-plane methods, often combined with heuristics that repair relaxed solutions into feasible ones.",
+  "purpose": "It decomposes large structured problems into easy subproblems and provides strong bounds for branch-and-bound.",
+  "howItWorks": "Choose constraints whose removal makes the problem decompose (e.g. capacity coupling in facility location); for given λ solve the subproblems; update λ along the subgradient b − Ax(λ); track the best bound and feasible solution.",
+  "whyItMatters": "It enables near-optimal solution of very large scheduling, location and unit-commitment problems.",
+  "example": "In unit commitment, relaxing the demand-balance constraint decomposes the problem into one small dynamic program per generator, coordinated by electricity-price multipliers.",
+  "industryIds": [
+    "industry-electricity",
+    "industry-logistics",
+    "industry-industrial-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-column-generation",
+    "concept-branch-and-bound",
+    "concept-facility-location-problem"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Lagrangian dual function",
+    "latex": "L(\\lambda) = \\min_{x\\in X}\\ c^{\\top}x + \\lambda^{\\top}(Ax - b),\\quad \\lambda \\ge 0",
+    "description": "Relaxed objective whose maximum over λ gives the Lagrangian bound.",
+    "variables": [
+      {
+        "symbol": "\\lambda",
+        "meaning": "Lagrange multipliers"
+      },
+      {
+        "symbol": "X",
+        "meaning": "feasible set of the easy constraints"
+      },
+      {
+        "symbol": "A,b",
+        "meaning": "complicating constraints"
+      }
+    ]
+  },
+  "limitations": "Subgradient optimization converges slowly and does not directly produce feasible primal solutions; bound quality is limited by the integrality of the subproblems.",
+  "references": [
+    {
+      "title": "The Lagrangian relaxation method for solving integer programming problems",
+      "authors": [
+        "Marshall L. Fisher"
+      ],
+      "year": 1981,
+      "type": "article",
+      "venue": "Management Science",
+      "doi": "10.1287/mnsc.27.1.1",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "decomposition",
+    "duality",
+    "subgradient",
+    "bounds"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

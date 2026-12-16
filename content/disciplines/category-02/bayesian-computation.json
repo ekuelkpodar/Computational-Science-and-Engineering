@@ -1,0 +1,318 @@
+{
+  "id": "discipline-bayesian-computation",
+  "slug": "bayesian-computation",
+  "name": "Bayesian computation",
+  "aliases": [
+    "Computational Bayesian statistics",
+    "Bayesian inference algorithms",
+    "Probabilistic programming"
+  ],
+  "primaryCategoryId": "category-02",
+  "categoryIds": [
+    "category-02"
+  ],
+  "summary": "Bayesian computation develops algorithms — Markov chain Monte Carlo, variational inference, sequential Monte Carlo and likelihood-free methods — that compute posterior distributions for Bayesian models.",
+  "beginnerExplanation": "Bayesian statistics updates beliefs with evidence: you start with what you think is plausible, observe data, and end with revised beliefs that express both the best estimate and how uncertain it is. The math for this update is simple to write but usually impossible to compute directly for realistic models with many unknowns. Bayesian computation provides the algorithms that do it — most famously Markov chain Monte Carlo, which wanders randomly through the possible parameter values, spending more time where they are more believable. Tools like Stan and PyMC put these algorithms into everyday use.",
+  "technicalExplanation": "Bayesian computation targets the posterior p(θ | y) ∝ p(y | θ)p(θ), whose normalizing constant (the evidence) is an intractable integral. Markov chain Monte Carlo constructs ergodic chains with the posterior as stationary distribution: random-walk and adaptive Metropolis–Hastings, Gibbs sampling exploiting conditional conjugacy, slice sampling, and gradient-based Hamiltonian Monte Carlo with the No-U-Turn Sampler, which scales to thousands of parameters using automatic differentiation. Convergence and efficiency are assessed with rank-normalized R̂, effective sample size and divergence diagnostics, while reparameterization (non-centered hierarchies) addresses pathological geometries. Deterministic approximations include Laplace approximations, INLA for latent Gaussian models, expectation propagation and variational inference, which optimizes the evidence lower bound with stochastic gradients. Sequential Monte Carlo and particle methods handle dynamic models and tempering; approximate Bayesian computation and neural simulation-based inference treat models with intractable likelihoods. Model evaluation uses posterior predictive checks, cross-validation (PSIS-LOO) and marginal likelihood estimation by bridge or nested sampling. Probabilistic programming languages automate these computations from model specifications.",
+  "studies": "Algorithms for computing, approximating and checking posterior distributions, marginal likelihoods and posterior predictive quantities in Bayesian models.",
+  "uses": [
+    "Fitting hierarchical models in medicine, ecology and social science",
+    "Quantifying parameter uncertainty in physical and epidemiological models",
+    "Bayesian clinical trial analysis and adaptive designs",
+    "Calibrating computer simulators to data",
+    "Probabilistic forecasting with full predictive distributions"
+  ],
+  "problemsSolved": [
+    "Computing posteriors whose normalizing constants are intractable",
+    "Sampling efficiently from high-dimensional, correlated posteriors",
+    "Diagnosing whether sampling has converged",
+    "Performing inference when only a simulator, not a likelihood, is available"
+  ],
+  "buildIdeas": [
+    "A hand-written random-walk Metropolis sampler for a logistic regression, compared with Stan's NUTS",
+    "A hierarchical model of hospital mortality rates in PyMC with posterior predictive checks",
+    "A Gibbs sampler for a Gaussian mixture model with label-switching diagnostics",
+    "An ABC rejection sampler that infers parameters of a stochastic epidemic simulator"
+  ],
+  "inputs": [
+    "Likelihood or generative model",
+    "Prior distributions",
+    "Observed data",
+    "Sampler settings (chains, iterations, step sizes)"
+  ],
+  "outputs": [
+    "Posterior samples or approximations",
+    "Credible intervals and posterior summaries",
+    "Convergence diagnostics (R̂, ESS)",
+    "Posterior predictive distributions and model comparison metrics"
+  ],
+  "howItWorks": {
+    "inputs": "A generative model specifies priors for parameters and a likelihood for data.",
+    "model": "Bayes' theorem defines the posterior up to a normalizing constant.",
+    "processing": "MCMC, variational, sequential Monte Carlo or likelihood-free algorithms draw samples or optimize approximations, typically using gradients from automatic differentiation.",
+    "outputs": "Samples are checked with diagnostics and posterior predictive checks, then summarized into estimates, intervals and predictions."
+  },
+  "conceptIds": [
+    "concept-bayes-theorem",
+    "concept-markov-chain-monte-carlo",
+    "concept-metropolis-hastings-algorithm",
+    "concept-gibbs-sampling",
+    "concept-hamiltonian-monte-carlo",
+    "concept-variational-inference",
+    "concept-gelman-rubin-diagnostic",
+    "concept-effective-sample-size",
+    "concept-conjugate-prior",
+    "concept-approximate-bayesian-computation"
+  ],
+  "mathematicalFoundationIds": [
+    "math-bayesian-statistics",
+    "math-probability-theory",
+    "math-stochastic-processes",
+    "math-measure-theory",
+    "math-information-theory"
+  ],
+  "algorithms": [
+    "Metropolis–Hastings",
+    "Gibbs sampling",
+    "Hamiltonian Monte Carlo and NUTS",
+    "Variational inference (ADVI, stochastic VI)",
+    "Sequential Monte Carlo samplers",
+    "Approximate Bayesian computation",
+    "Nested and bridge sampling"
+  ],
+  "models": [
+    "Hierarchical (multilevel) models",
+    "Latent Gaussian models",
+    "Bayesian generalized linear models",
+    "State-space models"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-monte-carlo-simulation",
+    "method-uncertainty-quantification",
+    "method-inverse-problems"
+  ],
+  "industries": [
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Bayesian methods borrow strength across trials and patient subgroups, support adaptive designs and quantify dose–response uncertainty in drug development."
+    },
+    {
+      "id": "industry-public-health",
+      "explanation": "Epidemic nowcasting and burden estimation combine noisy surveillance data with hierarchical models fit by MCMC."
+    },
+    {
+      "id": "industry-insurance",
+      "explanation": "Actuaries use hierarchical Bayesian models for loss reserving and credibility rating with full uncertainty."
+    },
+    {
+      "id": "industry-scientific-research",
+      "explanation": "Physicists, astronomers and ecologists calibrate models to data and compare hypotheses through posterior distributions."
+    },
+    {
+      "id": "industry-digital-commerce",
+      "explanation": "Bayesian A/B testing and demand models provide probability statements that guide business decisions."
+    }
+  ],
+  "applications": [
+    "Hierarchical models of clinical and epidemiological data",
+    "Bayesian calibration of simulation models",
+    "Cosmological and gravitational-wave parameter estimation",
+    "Marketing mix and demand modeling",
+    "Probabilistic forecasting"
+  ],
+  "toolIds": [
+    "tool-stan",
+    "tool-pymc",
+    "tool-numpyro",
+    "tool-arviz",
+    "tool-pyro",
+    "tool-emcee"
+  ],
+  "datasets": [
+    "posteriordb benchmark posteriors",
+    "Eight schools and radon example datasets",
+    "Stan case-study datasets"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-statistics",
+      "explanation": "Bayesian computation builds on the Monte Carlo and optimization machinery of computational statistics."
+    },
+    {
+      "id": "discipline-computational-probability",
+      "explanation": "Convergence of MCMC samplers is analyzed through Markov chain theory."
+    },
+    {
+      "id": "discipline-computational-inference",
+      "explanation": "Likelihood-free and simulation-based inference extend Bayesian computation to intractable models."
+    },
+    {
+      "id": "discipline-uncertainty-quantification",
+      "explanation": "Bayesian calibration and inverse problems are central to UQ for simulation models."
+    },
+    {
+      "id": "discipline-stochastic-simulation",
+      "explanation": "Sampling algorithms rely on random variate generation and variance reduction."
+    }
+  ],
+  "prerequisites": [
+    "Probability and Bayesian statistics",
+    "Multivariable calculus and linear algebra",
+    "Markov chains",
+    "Programming in Python or R"
+  ],
+  "prerequisiteIds": [
+    "math-bayesian-statistics",
+    "math-probability-theory",
+    "discipline-computational-statistics"
+  ],
+  "limitations": [
+    "MCMC can mix poorly on multimodal or strongly correlated posteriors and give misleading results without diagnostics.",
+    "Computational cost grows with data size and model complexity; each likelihood evaluation may be expensive.",
+    "Variational approximations typically underestimate posterior variance and may miss modes.",
+    "Results depend on priors, which must be justified and checked through sensitivity analysis."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Bayesian statistician",
+    "Biostatistician",
+    "Probabilistic programming engineer",
+    "Research scientist"
+  ],
+  "computationalRequirements": "Small models sample in seconds on a laptop; large hierarchical models or expensive likelihoods use multi-core chains, GPUs (NumPyro, JAX) or clusters.",
+  "learningResources": [
+    {
+      "title": "Bayesian Data Analysis",
+      "type": "book",
+      "authors": [
+        "Andrew Gelman",
+        "John B. Carlin",
+        "Hal S. Stern",
+        "David B. Dunson",
+        "Aki Vehtari",
+        "Donald B. Rubin"
+      ]
+    },
+    {
+      "title": "Statistical Rethinking",
+      "type": "book",
+      "authors": [
+        "Richard McElreath"
+      ]
+    },
+    {
+      "title": "Stan User's Guide",
+      "type": "documentation",
+      "provider": "Stan Development Team",
+      "url": "https://mc-stan.org/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Bayesian Data Analysis",
+      "authors": [
+        "Andrew Gelman",
+        "John B. Carlin",
+        "Hal S. Stern",
+        "David B. Dunson",
+        "Aki Vehtari",
+        "Donald B. Rubin"
+      ],
+      "year": 2013,
+      "type": "book",
+      "publisher": "CRC Press"
+    },
+    {
+      "title": "Equation of state calculations by fast computing machines",
+      "authors": [
+        "Nicholas Metropolis",
+        "Arianna W. Rosenbluth",
+        "Marshall N. Rosenbluth",
+        "Augusta H. Teller",
+        "Edward Teller"
+      ],
+      "year": 1953,
+      "type": "article",
+      "venue": "The Journal of Chemical Physics",
+      "peerReviewed": true,
+      "doi": "10.1063/1.1699114"
+    },
+    {
+      "title": "Stan: A probabilistic programming language",
+      "authors": [
+        "Bob Carpenter",
+        "et al."
+      ],
+      "year": 2017,
+      "type": "article",
+      "venue": "Journal of Statistical Software",
+      "peerReviewed": true,
+      "doi": "10.18637/jss.v076.i01"
+    },
+    {
+      "title": "The No-U-Turn Sampler: adaptively setting path lengths in Hamiltonian Monte Carlo",
+      "authors": [
+        "Matthew D. Hoffman",
+        "Andrew Gelman"
+      ],
+      "year": 2014,
+      "type": "article",
+      "venue": "Journal of Machine Learning Research",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Bayes' theorem",
+      "latex": "p(\\theta \\mid y) = \\frac{p(y \\mid \\theta)\\, p(\\theta)}{\\int p(y \\mid \\theta')\\, p(\\theta')\\, d\\theta'}",
+      "description": "The posterior is proportional to likelihood times prior; the denominator (evidence) is usually intractable, which is why sampling and approximation are needed.",
+      "variables": [
+        {
+          "symbol": "\\theta",
+          "meaning": "parameters"
+        },
+        {
+          "symbol": "y",
+          "meaning": "data"
+        },
+        {
+          "symbol": "p(\\theta)",
+          "meaning": "prior"
+        },
+        {
+          "symbol": "p(y \\mid \\theta)",
+          "meaning": "likelihood"
+        }
+      ]
+    },
+    {
+      "name": "Metropolis–Hastings acceptance probability",
+      "latex": "\\alpha(\\theta, \\theta') = \\min\\!\\left(1, \\frac{p(\\theta' \\mid y)\\, q(\\theta \\mid \\theta')}{p(\\theta \\mid y)\\, q(\\theta' \\mid \\theta)}\\right)",
+      "description": "A proposed move from θ to θ′ is accepted with this probability, which only requires the posterior up to a constant.",
+      "variables": [
+        {
+          "symbol": "q",
+          "meaning": "proposal distribution"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-statistical",
+    "engine-probability",
+    "engine-uncertainty-quantification",
+    "engine-scientific-inference"
+  ],
+  "keywords": [
+    "MCMC",
+    "posterior",
+    "Stan",
+    "PyMC",
+    "variational inference",
+    "probabilistic programming"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

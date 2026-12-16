@@ -1,0 +1,159 @@
+{
+  "id": "industry-business-consulting",
+  "number": 8,
+  "slug": "business-consulting",
+  "name": "Business consulting",
+  "icon": "Briefcase",
+  "overview": "Consulting firms are hired to diagnose and solve problems that client organizations cannot resolve internally: where margin is leaking, which markets to enter, how to reorganize operations, what a merger is worth. Analytical work that once rested on spreadsheets and interviews now draws on transaction-level data, process-mining of enterprise system logs, discrete-event simulation of operations and causal analysis of past interventions. The distinguishing requirement is speed and defensibility: models must be built in weeks, rest on client data of uneven quality, and withstand scrutiny from executives who will act on them.",
+  "problems": [
+    "Quantifying where cost and margin are lost across products, channels and customers",
+    "Estimating the true effect of a past pricing, marketing or operational change",
+    "Finding bottlenecks and rework loops in business processes",
+    "Sizing markets and forecasting demand for a new offer with sparse data",
+    "Valuing merger synergies and modeling integration scenarios",
+    "Designing organizational structures and capacity plans that meet service levels"
+  ],
+  "datasets": [
+    "Enterprise resource planning transaction extracts (orders, invoices, costs)",
+    "Event logs from ERP, CRM and ticketing systems",
+    "Customer surveys and conjoint-study responses",
+    "Industry statistics, trade data and public company filings",
+    "Workforce rosters, time-tracking and service-level records",
+    "Price lists, discount structures and realized margins"
+  ],
+  "models": [
+    "Activity-based costing and profitability decomposition models",
+    "Difference-in-differences and synthetic control models of interventions",
+    "Process mining models discovered from event logs (Petri nets, directly-follows graphs)",
+    "Discrete-event simulation of service and back-office operations",
+    "Discrete choice and conjoint demand models",
+    "Scenario-based financial and valuation models"
+  ],
+  "methodIds": [
+    "method-process-mining",
+    "method-causal-inference",
+    "method-discrete-event-simulation",
+    "method-statistical-inference",
+    "method-mathematical-optimization",
+    "method-machine-learning",
+    "method-system-dynamics"
+  ],
+  "toolIds": [
+    "tool-pm4py",
+    "tool-pandas",
+    "tool-dowhy",
+    "tool-simpy",
+    "tool-statsmodels",
+    "tool-scikit-learn",
+    "tool-duckdb",
+    "tool-plotly"
+  ],
+  "implementationIdeas": [
+    "Mine a purchase-to-pay event log with pm4py to quantify rework and deviation cost",
+    "Build a synthetic control analysis of a regional price change using DoWhy and panel sales data",
+    "Simulate a shared-service center with SimPy to test staffing scenarios against service-level targets",
+    "Create a margin waterfall dashboard that decomposes price, mix and cost effects by product line"
+  ],
+  "researchOpportunities": [
+    "Causal inference methods robust to the short, confounded observational panels typical of client engagements",
+    "Combining process mining with simulation to produce executable digital twins of business processes",
+    "Transfer of benchmark models across clients without exposing confidential data",
+    "Measuring and validating the realized impact of consulting recommendations after implementation"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-enterprise-technology",
+      "explanation": "Consulting work depends on data extracted from ERP, CRM and data-platform systems, and often recommends changes to those systems."
+    },
+    {
+      "id": "industry-financial-services",
+      "explanation": "Valuation, risk and profitability modeling for financial clients makes up a large share of consulting analytics."
+    },
+    {
+      "id": "industry-supply-chains",
+      "explanation": "Cost and service improvement projects frequently reduce to network design, inventory and routing optimization problems."
+    },
+    {
+      "id": "industry-retail",
+      "explanation": "Pricing, assortment and store-network studies are standard consulting engagements that use retail transaction analytics."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-business-consulting-process-mining",
+      "title": "Process diagnostics from enterprise event logs",
+      "disciplineId": "discipline-computational-operations-management",
+      "explanation": "Operations management explains how work actually flows through an organization, and event logs let consultants replace anecdote with a measured picture of variants, waiting time and rework.",
+      "description": "Reconstructs the real process from timestamped system events, quantifies cycle time and rework loops per variant, and identifies the deviations that drive most of the excess cost.",
+      "method": "Process discovery and conformance checking on event logs",
+      "methodIds": ["method-process-mining", "method-statistical-inference"],
+      "inputs": ["Case, activity and timestamp event logs", "Reference process model", "Cost per activity"],
+      "outputs": ["Discovered process models", "Bottleneck and rework metrics", "Prioritized improvement opportunities"],
+      "toolIds": ["tool-pm4py", "tool-duckdb", "tool-plotly"]
+    },
+    {
+      "id": "application-business-consulting-impact-evaluation",
+      "title": "Causal evaluation of business interventions",
+      "disciplineId": "discipline-computational-causal-inference",
+      "explanation": "Clients need to know whether a change caused an outcome, not merely that the two moved together; causal inference supplies designs that separate the effect from trend and selection.",
+      "description": "Builds comparison groups from untreated units, estimates treatment effects with difference-in-differences or synthetic control, and runs placebo and sensitivity checks before recommending a rollout.",
+      "method": "Difference-in-differences and synthetic control estimation with robustness testing",
+      "methodIds": ["method-causal-inference", "method-statistical-inference"],
+      "inputs": ["Panel outcome data by unit and period", "Treatment timing and coverage", "Covariates for matching"],
+      "outputs": ["Estimated treatment effects with confidence intervals", "Placebo and sensitivity results", "Rollout recommendation"],
+      "toolIds": ["tool-dowhy", "tool-econml", "tool-statsmodels"]
+    },
+    {
+      "id": "application-business-consulting-service-operations",
+      "title": "Service operations capacity simulation",
+      "disciplineId": "discipline-computational-industrial-engineering",
+      "explanation": "Queues in call centers, claims teams and back offices behave nonlinearly, so staffing decisions need queueing and simulation models rather than averages.",
+      "description": "Models arrivals, skills and handling times of a service operation, simulates staffing and routing scenarios, and finds the configuration that meets service levels at lowest cost.",
+      "method": "Discrete-event simulation with queueing analysis and staffing optimization",
+      "methodIds": ["method-discrete-event-simulation", "method-mathematical-optimization", "method-stochastic-modeling"],
+      "inputs": ["Arrival volumes by interval", "Handling-time distributions", "Staff skills and shift rules", "Service-level targets"],
+      "outputs": ["Predicted wait times and abandonment", "Staffing plans by interval", "Cost-to-serve estimates"],
+      "toolIds": ["tool-simpy", "tool-or-tools", "tool-pandas"]
+    },
+    {
+      "id": "application-business-consulting-pricing-analytics",
+      "title": "Price and margin analytics",
+      "disciplineId": "discipline-computational-marketing",
+      "explanation": "Price changes affect volume, mix and competitor response simultaneously; marketing analytics estimates elasticities and willingness to pay from transaction and survey data.",
+      "description": "Decomposes realized margin into price, volume, mix and cost effects, estimates elasticities by segment and simulates revenue and profit under alternative price structures.",
+      "method": "Elasticity estimation with hierarchical regression and discrete-choice conjoint analysis",
+      "methodIds": ["method-statistical-inference", "method-machine-learning"],
+      "inputs": ["Transaction-level prices and volumes", "Discount and rebate structures", "Cost data", "Conjoint survey responses"],
+      "outputs": ["Segment price elasticities", "Margin waterfall", "Simulated profit under price scenarios"],
+      "toolIds": ["tool-statsmodels", "tool-pymc", "tool-pandas"]
+    },
+    {
+      "id": "application-business-consulting-growth-strategy",
+      "title": "Market sizing and growth scenario modeling",
+      "disciplineId": "discipline-computational-strategic-management",
+      "explanation": "Strategy choices hinge on how a market will evolve under competition and adoption dynamics, which strategic management models represent as feedback systems rather than straight-line projections.",
+      "description": "Builds a system-dynamics model of adoption, churn and competitive response, calibrates it to available market data, and compares entry, pricing and investment strategies under uncertainty.",
+      "method": "System dynamics simulation with Monte Carlo scenario analysis",
+      "methodIds": ["method-system-dynamics", "method-monte-carlo-simulation", "method-game-theory"],
+      "inputs": ["Market size and penetration estimates", "Adoption and churn rates", "Competitor behavior assumptions", "Investment options"],
+      "outputs": ["Market trajectory scenarios", "Revenue and share projections with ranges", "Strategy comparison"],
+      "toolIds": ["tool-pysd", "tool-vensim", "tool-numpy"]
+    },
+    {
+      "id": "application-business-consulting-organizational-network",
+      "title": "Organizational network analysis",
+      "disciplineId": "discipline-computational-organizational-science",
+      "explanation": "Formal org charts rarely describe how work and information actually move; organizational science uses network measures on collaboration data to find brokers, silos and overload.",
+      "description": "Builds a collaboration network from meeting, email metadata or survey responses, measures centrality and community structure, and highlights structural risks such as single points of coordination.",
+      "method": "Social network construction with centrality and community-detection analysis",
+      "methodIds": ["method-network-modeling", "method-statistical-inference"],
+      "inputs": ["Collaboration or survey tie data", "Organizational roles and units", "Project assignments"],
+      "outputs": ["Network maps", "Centrality and silo metrics", "Reorganization recommendations"],
+      "toolIds": ["tool-networkx", "tool-gephi", "tool-igraph"]
+    }
+  ],
+  "keywords": ["process mining", "impact evaluation", "pricing analytics", "operations improvement", "strategy modeling"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

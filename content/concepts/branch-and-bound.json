@@ -1,0 +1,74 @@
+{
+  "id": "concept-branch-and-bound",
+  "slug": "branch-and-bound",
+  "name": "Branch and bound",
+  "aliases": [
+    "B&B",
+    "Branch and cut"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-operations-research",
+    "discipline-computational-scheduling"
+  ],
+  "plainDefinition": "A smart search that splits a big problem into smaller ones and throws away any part that provably cannot contain a better answer than one already found.",
+  "scientificDefinition": "Branch and bound is an implicit-enumeration algorithm for discrete optimization that recursively partitions the feasible set (branching), computes relaxation bounds for each subproblem (e.g. LP relaxations), and prunes nodes whose bound is no better than the incumbent solution or that are infeasible.",
+  "purpose": "It finds provably optimal solutions to NP-hard problems and reports an optimality gap when stopped early.",
+  "howItWorks": "Solve the relaxation at the root; if the solution violates integrality, branch on a fractional variable into two subproblems; keep the best feasible solution; prune by bound; choose the next node by best-bound or depth-first search. Cutting planes and heuristics strengthen it into branch-and-cut.",
+  "whyItMatters": "It is the engine of every modern mixed-integer programming solver.",
+  "example": "Solving a knapsack problem, the LP bound at a node is 97 while the incumbent is 98, so the entire subtree is discarded without enumeration.",
+  "industryIds": [
+    "industry-logistics",
+    "industry-airlines",
+    "industry-electricity",
+    "industry-industrial-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-mixed-integer-linear-programming",
+    "concept-column-generation",
+    "concept-lagrangian-relaxation"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Pruning condition (minimization)",
+    "latex": "\\underline{z}(N) \\ge \\bar{z}^{\\ast} \\ \\Rightarrow\\ \\text{prune node } N",
+    "description": "A node is discarded when its lower bound is no better than the best known solution value.",
+    "variables": [
+      {
+        "symbol": "\\underline{z}(N)",
+        "meaning": "lower bound at node N"
+      },
+      {
+        "symbol": "\\bar{z}^{\\ast}",
+        "meaning": "incumbent objective value"
+      }
+    ]
+  },
+  "limitations": "Worst-case exponential; performance depends critically on bound strength, branching rules and problem formulation.",
+  "references": [
+    {
+      "title": "An automatic method of solving discrete programming problems",
+      "authors": [
+        "A. H. Land",
+        "A. G. Doig"
+      ],
+      "year": 1960,
+      "type": "article",
+      "venue": "Econometrica",
+      "doi": "10.2307/1910129",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "integer programming",
+    "enumeration",
+    "bounding",
+    "optimality gap"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

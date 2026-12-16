@@ -1,0 +1,75 @@
+{
+  "id": "concept-autoencoder-anomaly-detection",
+  "slug": "autoencoder-anomaly-detection",
+  "name": "Autoencoder anomaly detection",
+  "aliases": [
+    "Reconstruction-error anomaly score",
+    "Deep anomaly detection"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-anomaly-detection",
+    "discipline-computational-fraud-detection"
+  ],
+  "plainDefinition": "Training a neural network to compress and rebuild normal data; when it struggles to rebuild a new example, that example is probably unusual.",
+  "scientificDefinition": "Autoencoder-based anomaly detection trains an encoder–decoder network to minimize reconstruction error on predominantly normal data, then scores new observations by reconstruction error or, for variational autoencoders, by negative evidence lower bound or reconstruction probability; thresholds are set from validation error quantiles.",
+  "purpose": "It detects anomalies in high-dimensional, structured data such as sensor streams, images and logs without labeled anomalies.",
+  "howItWorks": "An encoder maps inputs to a low-dimensional latent code and a decoder reconstructs them; training on normal data forces the network to capture typical structure. Anomalous inputs lie off the learned manifold and reconstruct poorly. For time series, recurrent or convolutional autoencoders process sliding windows, and per-feature errors help explain which channels are abnormal.",
+  "whyItMatters": "Modern monitoring produces multivariate, nonlinear data where linear or distance-based methods miss complex anomalies.",
+  "example": "An autoencoder trained on normal multivariate turbine sensor windows flags a window with high reconstruction error, traced to an unusual vibration–temperature combination before a bearing fault.",
+  "industryIds": [
+    "industry-industrial-manufacturing",
+    "industry-energy",
+    "industry-cybersecurity"
+  ],
+  "relatedConceptIds": [
+    "concept-variational-autoencoder",
+    "concept-isolation-forest",
+    "concept-mahalanobis-distance"
+  ],
+  "methodIds": [
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Reconstruction-error score",
+    "latex": "a(\\mathbf{x}) = \\lVert \\mathbf{x} - g_{\\phi}(f_{\\theta}(\\mathbf{x})) \\rVert_2^2",
+    "description": "Squared error between input and its reconstruction through encoder f and decoder g.",
+    "variables": [
+      {
+        "symbol": "f_{\\theta}",
+        "meaning": "encoder network"
+      },
+      {
+        "symbol": "g_{\\phi}",
+        "meaning": "decoder network"
+      }
+    ]
+  },
+  "limitations": "Overly expressive autoencoders can reconstruct anomalies well too; contamination of training data, threshold selection and concept drift reduce reliability.",
+  "references": [
+    {
+      "title": "Deep learning for anomaly detection: A review",
+      "authors": [
+        "Guansong Pang",
+        "Chunhua Shen",
+        "Longbing Cao",
+        "Anton van den Hengel"
+      ],
+      "year": 2021,
+      "type": "review",
+      "venue": "ACM Computing Surveys",
+      "doi": "10.1145/3439950",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "autoencoder",
+    "reconstruction error",
+    "deep anomaly detection",
+    "condition monitoring"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

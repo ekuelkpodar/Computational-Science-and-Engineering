@@ -1,0 +1,60 @@
+{
+  "id": "concept-pade-approximant",
+  "slug": "pade-approximant",
+  "name": "Padé approximant",
+  "aliases": [
+    "Padé approximation",
+    "Rational approximation"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-approximation-theory"
+  ],
+  "plainDefinition": "An approximation of a function by a fraction of two polynomials, which can capture features like spikes and poles that ordinary polynomials cannot.",
+  "scientificDefinition": "The [m/n] Padé approximant of a function f with power series Σcₖxᵏ is the rational function R = P_m/Q_n with deg P ≤ m, deg Q ≤ n, Q(0) = 1, whose Taylor expansion agrees with f through order m + n; its coefficients solve a linear Toeplitz/Hankel system in the series coefficients.",
+  "purpose": "It accelerates convergence of series, extends functions beyond the radius of convergence, and approximates transfer functions, matrix exponentials and delays.",
+  "howItWorks": "Write f(x)Q(x) − P(x) = O(x^{m+n+1}), giving n linear equations for the denominator coefficients from cₖ, then obtain numerator coefficients directly. In practice, robust variants use SVD-based least squares to avoid spurious pole–zero pairs (Froissart doublets). Scaling-and-squaring with Padé approximants is the standard algorithm for the matrix exponential.",
+  "whyItMatters": "Rational functions approximate functions with poles, branch points or steep fronts far more efficiently than polynomials.",
+  "example": "Control engineers replace a time delay e^{−sτ} with the [1/1] Padé approximant (1 − sτ/2)/(1 + sτ/2), giving a rational transfer function that standard linear-control tools can handle.",
+  "industryIds": [
+    "industry-electronics",
+    "industry-aerospace",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-remez-algorithm",
+    "concept-chebyshev-interpolation",
+    "concept-resultant"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-control-theory"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Padé matching condition",
+    "latex": "f(x) - \\frac{P_m(x)}{Q_n(x)} = O\\!\\left(x^{m+n+1}\\right), \\qquad Q_n(0) = 1",
+    "description": "The rational approximant matches the function's Taylor series to as high an order as its degrees allow.",
+    "variables": [
+      {
+        "symbol": "P_m, Q_n",
+        "meaning": "numerator and denominator polynomials"
+      },
+      {
+        "symbol": "m, n",
+        "meaning": "degrees"
+      }
+    ]
+  },
+  "limitations": "Padé approximants can have spurious poles inside the region of interest, may not exist or be unique for degenerate series, and the defining linear systems are often ill-conditioned.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "rational functions",
+    "series acceleration",
+    "matrix exponential",
+    "time delay"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

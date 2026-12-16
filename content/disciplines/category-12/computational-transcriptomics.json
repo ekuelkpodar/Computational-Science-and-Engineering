@@ -1,0 +1,275 @@
+{
+  "id": "discipline-computational-transcriptomics",
+  "slug": "computational-transcriptomics",
+  "name": "Computational transcriptomics",
+  "aliases": [
+    "RNA-seq analysis",
+    "Expression informatics"
+  ],
+  "primaryCategoryId": "category-12",
+  "categoryIds": [
+    "category-12"
+  ],
+  "summary": "Computational transcriptomics quantifies and compares the RNA molecules expressed in cells and tissues, revealing which genes and isoforms are active under different conditions.",
+  "beginnerExplanation": "If the genome is a cookbook, the transcriptome is the list of recipes a cell is actually cooking right now. Scientists capture the RNA copies of genes, sequence them and get millions of short reads. Computational transcriptomics counts how many reads come from each gene, corrects for differences in sequencing depth, and then asks which genes are turned up or down — for example, which genes switch on when a plant faces drought or when a tumor becomes drug-resistant.",
+  "technicalExplanation": "Bulk RNA-seq analysis maps reads with splice-aware aligners (STAR, HISAT2) or quantifies transcripts directly by pseudoalignment or selective alignment against a transcriptome (kallisto, Salmon), resolving multi-mapping reads with an expectation–maximization estimate of isoform abundances. Counts are normalized for library size and composition (DESeq2 median-of-ratios, edgeR TMM) or expressed as TPM for within-sample comparisons. Differential expression is tested with negative-binomial generalized linear models that share information across genes through empirical-Bayes dispersion shrinkage, or with limma-voom precision weights, followed by Benjamini–Hochberg false-discovery-rate control. Downstream analyses include gene-set enrichment, co-expression network inference (WGCNA), alternative splicing quantification (percent spliced in) and de novo transcriptome assembly (Trinity) for non-model organisms. Long-read sequencing now resolves full-length isoforms directly. Pitfalls include batch effects, RNA degradation, GC and 3′ coverage biases, low replicate numbers and confounding by cell-type composition.",
+  "studies": "The abundance, structure and regulation of RNA transcripts — messenger RNAs, isoforms and noncoding RNAs — across samples, tissues, time points and experimental conditions.",
+  "uses": [
+    "Finding genes differentially expressed between disease and healthy tissue",
+    "Discovering novel transcripts and splice isoforms",
+    "Classifying tumors by expression signatures",
+    "Assembling transcriptomes of organisms without a reference genome",
+    "Inferring gene co-expression networks and pathways"
+  ],
+  "problemsSolved": [
+    "Assigning reads that map ambiguously to multiple isoforms",
+    "Comparing counts across libraries of different depth and composition",
+    "Testing thousands of genes with only a few replicates",
+    "Separating biological signal from batch and technical effects"
+  ],
+  "buildIdeas": [
+    "A DESeq2 analysis of a public RNA-seq dataset with volcano and MA plots",
+    "A small EM-based isoform quantifier tested on simulated reads",
+    "A co-expression network of yeast stress-response genes",
+    "A batch-effect diagnostic dashboard using PCA of normalized counts"
+  ],
+  "inputs": [
+    "RNA-seq FASTQ reads",
+    "Reference genome and transcript annotation",
+    "Sample metadata and experimental design",
+    "Gene-set databases"
+  ],
+  "outputs": [
+    "Gene- and transcript-level count matrices",
+    "Normalized expression values (TPM, CPM)",
+    "Differential expression tables with adjusted p-values",
+    "Enriched pathways and co-expression modules",
+    "Splicing and isoform usage estimates"
+  ],
+  "howItWorks": {
+    "inputs": "Sequenced cDNA reads from RNA samples, a reference transcriptome and an experimental design matrix.",
+    "model": "Probabilistic read-assignment models and negative-binomial generalized linear models of counts.",
+    "processing": "Alignment or pseudoalignment, EM abundance estimation, normalization, dispersion shrinkage, hypothesis testing and FDR control.",
+    "outputs": "Ranked lists of changed genes and isoforms with effect sizes, plus pathway and network interpretations."
+  },
+  "conceptIds": [
+    "concept-differential-expression-analysis",
+    "concept-transcript-quantification",
+    "concept-expression-normalization",
+    "concept-negative-binomial-count-model",
+    "concept-alternative-splicing",
+    "concept-false-discovery-rate",
+    "concept-gene-set-enrichment-analysis"
+  ],
+  "mathematicalFoundationIds": [
+    "math-statistics",
+    "math-probability-theory",
+    "math-linear-algebra",
+    "math-bayesian-statistics"
+  ],
+  "algorithms": [
+    "Splice-aware alignment",
+    "Pseudoalignment with k-mer compatibility classes",
+    "Expectation–maximization isoform quantification",
+    "Empirical-Bayes dispersion shrinkage",
+    "Benjamini–Hochberg procedure"
+  ],
+  "models": [
+    "Negative-binomial generalized linear model",
+    "limma-voom weighted linear model",
+    "Weighted gene co-expression network model"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-machine-learning",
+    "method-network-modeling"
+  ],
+  "industries": [
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Expression profiling reveals a compound's mechanism of action and off-target effects during preclinical development."
+    },
+    {
+      "id": "industry-healthcare",
+      "explanation": "Expression-based signatures help stratify cancers into subtypes with different prognosis and treatment options."
+    },
+    {
+      "id": "industry-agriculture",
+      "explanation": "Plant scientists compare transcriptomes under drought, heat or pathogen attack to find candidate genes for breeding."
+    },
+    {
+      "id": "industry-biotechnology",
+      "explanation": "Bioprocess engineers measure host-cell transcription to optimize protein-production strains and culture conditions."
+    }
+  ],
+  "applications": [
+    "Tumor subtype classification from expression profiles",
+    "Host response profiling in infectious disease",
+    "Stress-response gene discovery in crops",
+    "Toxicogenomic screening of chemicals"
+  ],
+  "toolIds": [
+    "tool-bioconductor",
+    "tool-r",
+    "tool-python",
+    "tool-snakemake",
+    "tool-nextflow",
+    "tool-pandas"
+  ],
+  "datasets": [
+    "GTEx tissue expression atlas",
+    "NCBI Gene Expression Omnibus (GEO)",
+    "TCGA RNA-seq",
+    "ArrayExpress"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-genomics",
+      "explanation": "Genome assemblies and gene annotations define the reference against which RNA reads are quantified."
+    },
+    {
+      "id": "discipline-computational-single-cell-biology",
+      "explanation": "Single-cell RNA-seq extends transcriptomics from tissue averages to individual cells."
+    },
+    {
+      "id": "discipline-computational-spatial-omics",
+      "explanation": "Spatial transcriptomics adds tissue coordinates to expression measurements."
+    },
+    {
+      "id": "discipline-computational-epigenomics",
+      "explanation": "Chromatin and methylation data help explain the regulatory causes of expression changes."
+    },
+    {
+      "id": "discipline-computational-systems-biology",
+      "explanation": "Expression data parameterize and test models of gene regulatory networks."
+    }
+  ],
+  "prerequisites": [
+    "Molecular biology of gene expression",
+    "Generalized linear models and hypothesis testing",
+    "Programming in R or Python",
+    "Unix command line"
+  ],
+  "prerequisiteIds": [
+    "math-statistics",
+    "discipline-bioinformatics"
+  ],
+  "limitations": [
+    "mRNA abundance is only a partial proxy for protein levels and activity.",
+    "Small numbers of biological replicates limit power and make variance estimates unstable.",
+    "Batch effects and RNA quality differences can dominate biological signal if the design is unbalanced.",
+    "Short reads rarely span whole transcripts, so isoform-level estimates carry substantial uncertainty."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Transcriptomics bioinformatician",
+    "Genomics data scientist",
+    "Computational biologist in drug discovery"
+  ],
+  "computationalRequirements": "Pseudoalignment quantifies a sample in minutes on a laptop; splice-aware alignment of a human sample needs roughly 30 GB of RAM, and large cohorts are processed with workflow managers on clusters.",
+  "learningResources": [
+    {
+      "title": "RNA-seq workflow: gene-level exploratory analysis and differential expression",
+      "type": "tutorial",
+      "provider": "Bioconductor"
+    },
+    {
+      "title": "DESeq2 vignette",
+      "type": "documentation",
+      "provider": "Bioconductor"
+    }
+  ],
+  "references": [
+    {
+      "title": "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2",
+      "authors": [
+        "Michael I. Love",
+        "Wolfgang Huber",
+        "Simon Anders"
+      ],
+      "year": 2014,
+      "type": "article",
+      "venue": "Genome Biology",
+      "doi": "10.1186/s13059-014-0550-8",
+      "peerReviewed": true
+    },
+    {
+      "title": "edgeR: a Bioconductor package for differential expression analysis of digital gene expression data",
+      "authors": [
+        "Mark D. Robinson",
+        "Davis J. McCarthy",
+        "Gordon K. Smyth"
+      ],
+      "year": 2010,
+      "type": "article",
+      "venue": "Bioinformatics",
+      "doi": "10.1093/bioinformatics/btp616",
+      "peerReviewed": true
+    },
+    {
+      "title": "Near-optimal probabilistic RNA-seq quantification",
+      "authors": [
+        "Nicolas L. Bray",
+        "Harold Pimentel",
+        "Páll Melsted",
+        "Lior Pachter"
+      ],
+      "year": 2016,
+      "type": "article",
+      "venue": "Nature Biotechnology",
+      "doi": "10.1038/nbt.3519",
+      "peerReviewed": true
+    },
+    {
+      "title": "RNA-Seq: a revolutionary tool for transcriptomics",
+      "authors": [
+        "Zhong Wang",
+        "Mark Gerstein",
+        "Michael Snyder"
+      ],
+      "year": 2009,
+      "type": "review",
+      "venue": "Nature Reviews Genetics",
+      "doi": "10.1038/nrg2484",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Transcripts per million",
+      "latex": "\\mathrm{TPM}_i = \\frac{c_i/\\ell_i}{\\sum_j c_j/\\ell_j}\\times 10^6",
+      "description": "Length- and depth-normalized abundance: reads per base for each transcript, rescaled so that all transcripts in a sample sum to one million.",
+      "variables": [
+        {
+          "symbol": "c_i",
+          "meaning": "reads assigned to transcript i"
+        },
+        {
+          "symbol": "\\ell_i",
+          "meaning": "effective length of transcript i"
+        },
+        {
+          "symbol": "\\mathrm{TPM}_i",
+          "meaning": "transcripts per million"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-statistical",
+    "engine-machine-learning",
+    "engine-pattern-discovery"
+  ],
+  "keywords": [
+    "RNA-seq",
+    "gene expression",
+    "differential expression",
+    "isoforms",
+    "DESeq2",
+    "TPM",
+    "splicing"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

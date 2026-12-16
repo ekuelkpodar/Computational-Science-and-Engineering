@@ -1,0 +1,91 @@
+{
+  "id": "concept-blade-element-momentum-theory",
+  "slug": "blade-element-momentum-theory",
+  "name": "Blade element momentum theory",
+  "aliases": [
+    "BEM theory",
+    "Blade-element/momentum method"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-wind-energy"
+  ],
+  "plainDefinition": "A way to calculate the forces on a spinning wind-turbine blade by slicing it into small pieces, working out the lift and drag on each piece, and balancing them with how much the rotor slows the wind.",
+  "scientificDefinition": "Blade element momentum theory couples blade-element analysis — sectional lift and drag from 2D airfoil polars at the local inflow angle — with annular momentum theory, solving iteratively for axial and tangential induction factors in each radial annulus, with empirical corrections for tip/hub loss, high induction (Glauert), dynamic inflow, skewed wake and dynamic stall.",
+  "purpose": "It is the standard fast aerodynamic model in wind turbine design and aeroelastic load simulation.",
+  "howItWorks": "For each annulus, guess induction factors, compute the relative velocity and inflow angle, look up lift and drag coefficients, compute thrust and torque from the element forces, and equate them to the momentum-theory thrust and torque to update the induction factors. Iterate to convergence, then integrate along the span to obtain rotor thrust, torque and power. In time-domain aeroelastic codes this is repeated every timestep with blade motion and turbulent inflow.",
+  "whyItMatters": "Certification requires thousands of turbulent load simulations; BEM's speed makes this feasible, so its accuracy and corrections strongly influence turbine designs.",
+  "example": "Running BEM across tip-speed ratios for a 3-bladed rotor yields a C_p curve peaking near 0.48 at a tip-speed ratio around 8, guiding controller design.",
+  "industryIds": [
+    "industry-renewable-energy",
+    "industry-aerospace"
+  ],
+  "relatedConceptIds": [
+    "concept-betz-limit",
+    "concept-wind-turbine-power-curve"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Annular momentum and blade-element thrust balance",
+    "latex": "dT = 4\\pi r \\rho U^2 a(1-a)F\\,dr = \\tfrac{1}{2}\\rho W^2 B c\\,\\left(C_l\\cos\\phi + C_d\\sin\\phi\\right) dr",
+    "description": "Thrust on an annulus from momentum theory (with tip-loss factor F) equals the thrust from blade-element forces.",
+    "variables": [
+      {
+        "symbol": "r",
+        "meaning": "radial position"
+      },
+      {
+        "symbol": "a",
+        "meaning": "axial induction"
+      },
+      {
+        "symbol": "F",
+        "meaning": "Prandtl tip-loss factor"
+      },
+      {
+        "symbol": "W",
+        "meaning": "relative velocity at the element"
+      },
+      {
+        "symbol": "B",
+        "meaning": "number of blades"
+      },
+      {
+        "symbol": "c",
+        "meaning": "chord"
+      },
+      {
+        "symbol": "C_l, C_d",
+        "meaning": "lift and drag coefficients"
+      },
+      {
+        "symbol": "\\phi",
+        "meaning": "inflow angle"
+      }
+    ]
+  },
+  "limitations": "Annuli are assumed independent and flow steady; accuracy degrades for yawed flow, heavily loaded rotors, large blade deflections and 3D stall, requiring empirical corrections or higher-fidelity vortex or CFD methods.",
+  "references": [
+    {
+      "title": "Aerodynamics of Wind Turbines",
+      "authors": [
+        "Martin O. L. Hansen"
+      ],
+      "year": 2015,
+      "type": "book",
+      "publisher": "Routledge"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "rotor aerodynamics",
+    "induction factor",
+    "airfoil polars",
+    "aeroelastic simulation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

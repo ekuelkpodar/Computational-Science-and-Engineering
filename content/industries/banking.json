@@ -1,0 +1,159 @@
+{
+  "id": "industry-banking",
+  "number": 6,
+  "slug": "banking",
+  "name": "Banking",
+  "icon": "Banknote",
+  "overview": "Banks take deposits, make loans, process payments and manage the risks of holding long-term assets funded by short-term liabilities. Computation is central to every part of this: credit scoring decides who receives loans, real-time models screen payments for fraud and money laundering, asset–liability models measure interest-rate and liquidity risk, and regulators require stress tests that project capital under severe scenarios. Because these models affect people's access to credit and the stability of the financial system, interpretability, fairness and model risk management are as important as accuracy.",
+  "problems": [
+    "Estimating probability of default and expected credit loss for loans",
+    "Detecting fraudulent card and account-to-account payments in milliseconds",
+    "Identifying money laundering patterns across networks of accounts",
+    "Measuring interest-rate risk in the banking book and liquidity risk under stress",
+    "Projecting capital adequacy under regulatory stress scenarios",
+    "Ensuring lending models are fair, explainable and compliant"
+  ],
+  "datasets": [
+    "Loan application, bureau and repayment histories",
+    "Card and wire transaction streams with merchant and device data",
+    "Customer due diligence and know-your-customer records",
+    "Deposit balances and behavioral cash-flow histories",
+    "Macroeconomic time series and supervisory stress scenarios",
+    "Suspicious activity case outcomes"
+  ],
+  "models": [
+    "Logistic regression scorecards and gradient-boosted credit models",
+    "Probability of default, loss given default and exposure at default (PD/LGD/EAD) models",
+    "Graph-based anomaly detection for transaction networks",
+    "Short-rate term-structure models (e.g. Hull–White) for interest-rate risk",
+    "Vector autoregressions linking macro variables to credit losses",
+    "Survival models for prepayment and deposit run-off"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-statistical-inference",
+    "method-network-modeling",
+    "method-stochastic-modeling",
+    "method-time-series-modeling",
+    "method-monte-carlo-simulation",
+    "method-causal-inference"
+  ],
+  "toolIds": [
+    "tool-scikit-learn",
+    "tool-xgboost",
+    "tool-lightgbm",
+    "tool-statsmodels",
+    "tool-quantlib",
+    "tool-neo4j",
+    "tool-apache-spark",
+    "tool-pyod"
+  ],
+  "implementationIdeas": [
+    "Build a credit scorecard with weight-of-evidence binning and compare it with a gradient-boosted model using SHAP explanations",
+    "Create a streaming fraud detector that scores transactions with an isolation forest and a supervised model",
+    "Model a synthetic transaction network and detect circular fund flows with graph algorithms",
+    "Simulate economic value of equity sensitivity under parallel and twist yield-curve shocks"
+  ],
+  "researchOpportunities": [
+    "Fairness-aware credit models and methods to audit disparate impact without access to protected attributes",
+    "Graph neural networks for money laundering detection under extreme class imbalance and adversarial adaptation",
+    "Behavioral models of deposit outflows in digital-era bank runs",
+    "Privacy-preserving collaborative fraud detection across institutions"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-financial-services",
+      "explanation": "Banking is the core of financial services and shares payment infrastructure, risk models and regulators with brokers, payment firms and lenders."
+    },
+    {
+      "id": "industry-cybersecurity",
+      "explanation": "Banks are prime targets for account takeover and cyber fraud, so fraud analytics and security operations are tightly linked."
+    },
+    {
+      "id": "industry-investment-management",
+      "explanation": "Banks' treasury and trading desks use the same market-risk, pricing and portfolio models as asset managers."
+    },
+    {
+      "id": "industry-legal-services",
+      "explanation": "Regulatory compliance, sanctions screening and documentation create demand for legal analytics and regulatory text processing."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-banking-credit-risk-scoring",
+      "title": "Credit risk scoring and expected credit loss",
+      "disciplineId": "discipline-computational-risk-management",
+      "explanation": "Lending profitability and regulatory capital depend on accurately estimating how likely borrowers are to default and how much would be lost; risk management turns repayment data into these estimates.",
+      "description": "Builds probability-of-default and loss-given-default models from application and behavioral data, then projects lifetime expected credit loss under macroeconomic scenarios for provisioning.",
+      "method": "Logistic and gradient-boosted classification with scenario-conditioned PD/LGD projection",
+      "methodIds": ["method-machine-learning", "method-statistical-inference", "method-time-series-modeling"],
+      "inputs": ["Application and bureau data", "Repayment histories", "Collateral values", "Macroeconomic scenarios"],
+      "outputs": ["Credit scores", "PD and LGD estimates", "Expected credit loss provisions"],
+      "toolIds": ["tool-scikit-learn", "tool-xgboost", "tool-statsmodels"]
+    },
+    {
+      "id": "application-banking-payment-fraud-detection",
+      "title": "Real-time payment fraud detection",
+      "disciplineId": "discipline-computational-fraud-detection",
+      "explanation": "Fraudsters adapt quickly and genuine customers must not be blocked, so fraud detection needs models that score each transaction within milliseconds using behavioral context.",
+      "description": "Scores card and instant-payment transactions using customer spending profiles, device signals and merchant risk, routing high-risk payments to step-up authentication or review.",
+      "method": "Gradient-boosted classifiers with streaming feature aggregation and unsupervised anomaly scores",
+      "methodIds": ["method-machine-learning", "method-time-series-modeling"],
+      "inputs": ["Transaction stream", "Customer behavioral aggregates", "Device and location signals", "Confirmed fraud labels"],
+      "outputs": ["Fraud risk score per transaction", "Decline or challenge decisions", "Investigator alerts"],
+      "toolIds": ["tool-lightgbm", "tool-pyod", "tool-apache-spark"]
+    },
+    {
+      "id": "application-banking-aml-network-analysis",
+      "title": "Anti-money-laundering network analytics",
+      "disciplineId": "discipline-computational-social-network-analysis",
+      "explanation": "Laundering is visible less in individual transactions than in patterns of flows among many accounts, which network analysis can expose through structure such as cycles and fan-in/fan-out.",
+      "description": "Builds an account-transaction graph, computes structural features and communities, and ranks subgraphs that resemble layering or smurfing typologies for investigation.",
+      "method": "Graph construction, community detection and graph-based anomaly scoring",
+      "methodIds": ["method-network-modeling", "method-machine-learning"],
+      "inputs": ["Transfers between accounts", "Customer and entity relationships", "Sanctions and watch lists", "Historical case outcomes"],
+      "outputs": ["Suspicious subnetworks", "Entity risk rankings", "Alert case files"],
+      "toolIds": ["tool-neo4j", "tool-networkx", "tool-pytorch-geometric"]
+    },
+    {
+      "id": "application-banking-interest-rate-risk",
+      "title": "Interest-rate risk in the banking book",
+      "disciplineId": "discipline-computational-financial-engineering",
+      "explanation": "Banks fund long fixed-rate loans with short deposits, so rate changes alter both earnings and economic value; financial engineering prices these exposures including embedded options like prepayment.",
+      "description": "Projects cash flows of loans and deposits including behavioral assumptions, revalues them under simulated yield-curve paths and computes earnings-at-risk and economic value of equity sensitivity.",
+      "method": "Short-rate term-structure modeling with Monte Carlo cash-flow simulation",
+      "methodIds": ["method-stochastic-modeling", "method-monte-carlo-simulation"],
+      "inputs": ["Balance-sheet positions", "Yield curves", "Prepayment and deposit behavior models", "Rate shock scenarios"],
+      "outputs": ["Net interest income projections", "Economic value of equity sensitivity", "Hedging recommendations"],
+      "toolIds": ["tool-quantlib", "tool-numpy", "tool-pandas"]
+    },
+    {
+      "id": "application-banking-stress-testing",
+      "title": "Macroeconomic stress testing of capital",
+      "disciplineId": "discipline-computational-econometrics",
+      "explanation": "Regulators require banks to show they remain solvent in severe recessions; econometric models link unemployment, rates and prices to losses and revenues.",
+      "description": "Estimates satellite models connecting macro variables to default rates, margins and fees, projects them through supervisory scenarios and computes capital ratios over the horizon.",
+      "method": "Panel regressions and vector autoregressions with scenario projection",
+      "methodIds": ["method-time-series-modeling", "method-statistical-inference"],
+      "inputs": ["Historical portfolio performance", "Macroeconomic time series", "Supervisory scenarios", "Balance-sheet plans"],
+      "outputs": ["Projected losses and revenues", "Capital ratio paths", "Model documentation for regulators"],
+      "toolIds": ["tool-statsmodels", "tool-r", "tool-arch"]
+    },
+    {
+      "id": "application-banking-fair-lending-audit",
+      "title": "Fair lending and model explainability audits",
+      "disciplineId": "discipline-computational-ethics",
+      "explanation": "Credit decisions affect people's lives and are subject to anti-discrimination law, so banks need computational methods to measure disparate impact and explain individual decisions.",
+      "description": "Measures approval and pricing disparities across groups, decomposes them into legitimate and problematic drivers, and generates reason codes and counterfactual explanations for declined applicants.",
+      "method": "Fairness metrics, SHAP attribution and causal mediation analysis",
+      "methodIds": ["method-causal-inference", "method-machine-learning"],
+      "inputs": ["Model scores and decisions", "Applicant attributes or proxies", "Model features"],
+      "outputs": ["Disparity metrics", "Adverse-action reason codes", "Mitigation options"],
+      "toolIds": ["tool-dowhy", "tool-scikit-learn", "tool-pandas"]
+    }
+  ],
+  "keywords": ["credit risk", "fraud detection", "anti-money laundering", "stress testing", "interest-rate risk"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

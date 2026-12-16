@@ -1,0 +1,59 @@
+{
+  "id": "concept-inherent-strain-method",
+  "slug": "inherent-strain-method",
+  "name": "Inherent strain method",
+  "aliases": [
+    "Eigenstrain method"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-additive-manufacturing"
+  ],
+  "plainDefinition": "A shortcut for predicting how a printed or welded part will warp by applying pre-calculated shrinkage strains layer by layer instead of simulating every laser pass.",
+  "scientificDefinition": "The inherent strain method represents the cumulative plastic, thermal and phase-transformation strains left after a local heating cycle as an eigenstrain tensor, calibrated from detailed simulations or test coupons, and applies it to each deposited layer in a quasi-static elastic or elasto-plastic finite element analysis to predict distortion and residual stress.",
+  "purpose": "It makes part-scale distortion prediction fast enough for design iterations and automatic geometry compensation.",
+  "howItWorks": "Inherent strains are extracted from a small detailed thermomechanical model or from measured cantilever deflections; the part mesh is activated layer by layer with these strains, and a static solve after each layer yields accumulated distortion.",
+  "whyItMatters": "Whole-build thermal-mechanical simulation is often prohibitively slow, so inherent strain is the workhorse of commercial AM distortion tools.",
+  "example": "Calibrating inherent strains on a cantilever coupon, an engineer predicts a 0.4 mm upward warp of a bracket and pre-deforms the CAD model to compensate.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-automotive",
+    "industry-medical-devices"
+  ],
+  "relatedConceptIds": [
+    "concept-residual-stress",
+    "concept-finite-element-method",
+    "concept-melt-pool"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-model-reduction"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Total strain decomposition",
+    "latex": "\\boldsymbol{\\varepsilon} = \\boldsymbol{\\varepsilon}^{e} + \\boldsymbol{\\varepsilon}^{*}",
+    "description": "Total strain is split into elastic strain and the prescribed inherent strain; stress follows from the elastic part only.",
+    "variables": [
+      {
+        "symbol": "\\boldsymbol{\\varepsilon}^{e}",
+        "meaning": "elastic strain"
+      },
+      {
+        "symbol": "\\boldsymbol{\\varepsilon}^{*}",
+        "meaning": "inherent (eigen) strain"
+      }
+    ]
+  },
+  "limitations": "Calibrated strains depend on scan strategy, geometry and local heat accumulation, so predictions degrade for thin walls, overhangs or parameters different from calibration.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "distortion",
+    "eigenstrain",
+    "compensation",
+    "layer activation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

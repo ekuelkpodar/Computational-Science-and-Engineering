@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens: near-white light mode, deep navy dark mode, restrained blue/teal/violet accents. */
+:root {
+  --bg: #fbfcfe;
+  --bg-subtle: #f3f6fa;
+  --surface: #ffffff;
+  --surface-2: #f6f8fb;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --fg: #0f172a;
+  --fg-muted: #475569;
+  --fg-subtle: #64748b;
+  --accent: #1d4ed8;
+  --accent-fg: #ffffff;
+  --accent-soft: #e8efff;
+  --teal: #0f766e;
+  --violet: #6d28d9;
+  --ring: #2563eb;
+  --grid: rgba(15, 23, 42, 0.045);
+}
+.dark {
+  --bg: #0a1022;
+  --bg-subtle: #0d152b;
+  --surface: #0f1830;
+  --surface-2: #131e3a;
+  --border: #1f2c4d;
+  --border-strong: #2d3d66;
+  --fg: #e6ecf7;
+  --fg-muted: #a9b6cf;
+  --fg-subtle: #8796b3;
+  --accent: #7aa2ff;
+  --accent-fg: #0a1022;
+  --accent-soft: #16234a;
+  --teal: #5eead4;
+  --violet: #c4b5fd;
+  --ring: #93b4ff;
+  --grid: rgba(148, 163, 184, 0.06);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-teal: var(--teal);
+  --color-violet: var(--violet);
+  --color-ring: var(--ring);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+.bg-grid {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+.prose-atlas p { line-height: 1.7; }
+.prose-atlas p + p { margin-top: 0.75rem; }
+.katex { font-size: 1.05em; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+mark { background: color-mix(in oklab, var(--accent) 22%, transparent); color: inherit; border-radius: 2px; padding: 0 1px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+.skip-link { position: absolute; left: -9999px; top: 0.5rem; z-index: 100; }
+.skip-link:focus { left: 0.5rem; background: var(--surface); padding: 0.5rem 0.75rem; border: 1px solid var(--border-strong); }

@@ -1,0 +1,77 @@
+{
+  "id": "concept-variational-inference",
+  "slug": "variational-inference",
+  "name": "Variational inference",
+  "aliases": [
+    "Variational Bayes"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-probabilistic-artificial-intelligence",
+    "discipline-generative-artificial-intelligence"
+  ],
+  "plainDefinition": "A way of approximating a complicated probability distribution by finding the closest member of a simpler family of distributions, turning a hard integration problem into an optimization problem.",
+  "scientificDefinition": "Variational inference (VI) approximates an intractable posterior p(z|x) by q_φ(z) ∈ Q minimizing KL(q_φ ‖ p(·|x)), equivalently maximizing the evidence lower bound ELBO(φ) = E_q[log p(x,z)] − E_q[log q_φ(z)]; mean-field, structured, amortized and normalizing-flow families trade accuracy for tractability, and stochastic gradients via reparameterization scale VI to large data.",
+  "purpose": "It provides fast, scalable approximate Bayesian inference for large models and datasets where Markov chain Monte Carlo is too slow.",
+  "howItWorks": "A family of tractable distributions (e.g. independent Gaussians for each parameter) is chosen. Their parameters are optimized to maximize the ELBO, computed with Monte Carlo samples from q and differentiated with the reparameterization trick or score-function estimator. Mini-batches of data give stochastic VI. Amortized VI trains an encoder network to output q's parameters for any data point, as in variational autoencoders.",
+  "whyItMatters": "VI makes Bayesian deep learning, topic models and large hierarchical models practical, and it underpins VAEs and many probabilistic programming systems.",
+  "example": "Fitting a Bayesian topic model to a million scientific abstracts, stochastic VI processes mini-batches of documents and converges in hours where MCMC would take weeks.",
+  "industryIds": [
+    "industry-artificial-intelligence",
+    "industry-media-and-entertainment",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-variational-autoencoder",
+    "concept-bayesian-neural-network",
+    "concept-normalizing-flow",
+    "concept-probabilistic-programming"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-mathematical-optimization",
+    "method-uncertainty-quantification"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Evidence lower bound",
+    "latex": "\\log p(\\mathbf x) = \\underbrace{\\mathbb E_{q}\\big[\\log p(\\mathbf x,\\mathbf z) - \\log q(\\mathbf z)\\big]}_{\\mathrm{ELBO}(q)} + \\mathrm{KL}\\big(q(\\mathbf z)\\,\\|\\,p(\\mathbf z\\mid\\mathbf x)\\big)",
+    "description": "Maximizing the ELBO is equivalent to minimizing the KL divergence from q to the true posterior.",
+    "variables": [
+      {
+        "symbol": "q(\\mathbf z)",
+        "meaning": "variational approximation"
+      },
+      {
+        "symbol": "p(\\mathbf x,\\mathbf z)",
+        "meaning": "joint model of data and latent variables"
+      }
+    ]
+  },
+  "limitations": "The reverse-KL objective tends to underestimate posterior variance and miss modes, results depend on the variational family, and the ELBO provides no direct measure of approximation error.",
+  "references": [
+    {
+      "title": "Variational inference: a review for statisticians",
+      "authors": [
+        "David M. Blei",
+        "Alp Kucukelbir",
+        "Jon D. McAuliffe"
+      ],
+      "year": 2017,
+      "type": "review",
+      "venue": "Journal of the American Statistical Association",
+      "doi": "10.1080/01621459.2017.1285773",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "VI",
+    "ELBO",
+    "mean field",
+    "KL divergence",
+    "approximate inference"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

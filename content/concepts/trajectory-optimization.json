@@ -1,0 +1,84 @@
+{
+  "id": "concept-trajectory-optimization",
+  "slug": "trajectory-optimization",
+  "name": "Trajectory optimization",
+  "aliases": [],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-atmospheric-flight-modeling",
+    "discipline-computational-astronautics",
+    "discipline-computational-flight-dynamics"
+  ],
+  "plainDefinition": "Finding the best path and control settings for a vehicle — such as the climb that burns the least fuel or the rocket ascent that delivers the most payload — while respecting all its limits.",
+  "scientificDefinition": "Trajectory optimization solves optimal control problems minimizing a cost J = Φ(x(t_f)) + ∫ L(x, u, t) dt subject to vehicle dynamics ẋ = f(x, u, t), path and boundary constraints; indirect methods use Pontryagin's minimum principle, while direct methods (shooting, collocation, pseudospectral) transcribe the problem into a large nonlinear program.",
+  "purpose": "It produces fuel-optimal climbs, minimum-time maneuvers, launch ascent profiles, re-entry trajectories and low-thrust interplanetary transfers.",
+  "howItWorks": "Direct collocation discretizes states and controls at nodes, enforces dynamics as equality constraints between nodes, and passes the sparse problem to NLP solvers such as IPOPT or SNOPT. Good initial guesses (often from simpler models) and scaling are critical. Results are verified by propagating the optimal control with an independent integrator. Multi-phase formulations handle staging and mode changes.",
+  "whyItMatters": "Optimal trajectories can significantly reduce fuel burn, flight time or thermal loads, and they define the reference trajectories that guidance systems track.",
+  "example": "Continuous-descent approaches for airliners are designed by optimizing vertical profiles that minimize fuel and noise subject to air-traffic constraints.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-space-exploration",
+    "industry-airlines",
+    "industry-robotics"
+  ],
+  "relatedConceptIds": [
+    "concept-tsiolkovsky-rocket-equation",
+    "concept-lamberts-problem",
+    "concept-rigid-body-equations-of-motion",
+    "concept-adjoint-state-method"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-control-theory",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Bolza optimal control problem",
+    "latex": "\\min_{\\mathbf{u}(t)}\\ \\Phi(\\mathbf{x}(t_f))+\\int_{t_0}^{t_f}L(\\mathbf{x},\\mathbf{u},t)\\,dt\\quad\\text{s.t.}\\ \\dot{\\mathbf{x}}=\\mathbf{f}(\\mathbf{x},\\mathbf{u},t),\\ \\mathbf{g}(\\mathbf{x},\\mathbf{u})\\le\\mathbf{0}",
+    "description": "Minimize terminal plus running cost subject to dynamics and path constraints.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{x}",
+        "meaning": "state"
+      },
+      {
+        "symbol": "\\mathbf{u}",
+        "meaning": "control"
+      },
+      {
+        "symbol": "\\Phi",
+        "meaning": "terminal cost"
+      },
+      {
+        "symbol": "L",
+        "meaning": "running cost"
+      },
+      {
+        "symbol": "\\mathbf{g}",
+        "meaning": "path constraints"
+      }
+    ]
+  },
+  "limitations": "Nonconvex problems have many local optima and are sensitive to initial guesses; model errors and uncertainties mean nominally optimal trajectories may be fragile without robust or closed-loop guidance.",
+  "references": [
+    {
+      "title": "Practical Methods for Optimal Control and Estimation Using Nonlinear Programming",
+      "authors": [
+        "John T. Betts"
+      ],
+      "year": 2010,
+      "type": "book",
+      "publisher": "SIAM"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "optimal control",
+    "direct collocation",
+    "pseudospectral method",
+    "Pontryagin's principle"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

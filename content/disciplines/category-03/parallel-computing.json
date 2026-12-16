@@ -1,0 +1,302 @@
+{
+  "id": "discipline-parallel-computing",
+  "slug": "parallel-computing",
+  "name": "Parallel computing",
+  "aliases": [
+    "Parallel processing",
+    "Concurrent computing"
+  ],
+  "primaryCategoryId": "category-03",
+  "categoryIds": [
+    "category-03"
+  ],
+  "summary": "Parallel computing divides computations among many processing units working simultaneously — cores, GPUs or cluster nodes — to solve problems faster or to solve larger problems.",
+  "beginnerExplanation": "If one person needs ten hours to paint a fence, ten people might finish in about an hour — as long as they do not get in each other's way and someone has not been left mixing all the paint alone. Parallel computing applies this idea to computers. Programs are split into pieces that run at the same time on many processor cores or graphics cards. The hard parts are dividing the work fairly, sharing data safely and avoiding steps that everyone must wait for.",
+  "technicalExplanation": "Parallel computing exploits concurrency at the instruction, data, task and node levels. Theory uses the PRAM and work–span (work–depth) models, with Brent's bound T_P ≤ W/P + D, while Amdahl's and Gustafson's laws describe strong and weak scaling limits. Shared-memory programming uses threads with OpenMP or task runtimes, requiring synchronization (locks, atomics, barriers) and awareness of memory consistency models, cache coherence and false sharing; distributed-memory programming uses MPI point-to-point and collective communication with domain decomposition, halo exchange and latency–bandwidth (α–β) cost models. Accelerators expose massive SIMT parallelism through CUDA, HIP or SYCL, emphasizing coalesced memory access and occupancy. Parallel algorithm design covers prefix sums, parallel sorting, graph algorithms, parallel linear algebra and Krylov solvers, with load balancing via partitioning or work stealing. Correctness hazards include data races, deadlocks and nondeterministic floating-point reductions, addressed by race detectors, deterministic runtimes and verification tools.",
+  "studies": "Models, algorithms, programming paradigms and performance of computations executed simultaneously on multiple processing elements with shared or distributed memory.",
+  "uses": [
+    "Accelerating simulations by decomposing meshes and particles across cores and nodes",
+    "Training and running neural networks on GPUs",
+    "Processing images, video and signals with data-parallel kernels",
+    "Speeding up search, sorting and graph analytics on multicore machines",
+    "Running large ensembles and parameter sweeps concurrently"
+  ],
+  "problemsSolved": [
+    "Single-core performance no longer increasing fast enough for growing workloads",
+    "Simulations too large or slow to run on one processor",
+    "Incorrect results from data races and deadlocks in concurrent code",
+    "Poor speed-up caused by serial bottlenecks and load imbalance"
+  ],
+  "buildIdeas": [
+    "An OpenMP-parallel 2D heat-equation solver with a strong-scaling plot",
+    "An MPI halo-exchange stencil code with domain decomposition",
+    "A CUDA or CuPy parallel prefix-sum compared with a CPU version",
+    "A Monte Carlo π estimator using mpi4py and a reduction"
+  ],
+  "inputs": [
+    "Sequential algorithms or problem decompositions",
+    "Target hardware architecture (cores, GPUs, interconnect)",
+    "Data distributions and problem sizes",
+    "Programming model choices (OpenMP, MPI, CUDA)"
+  ],
+  "outputs": [
+    "Parallel programs and libraries",
+    "Speed-up, efficiency and scaling measurements",
+    "Parallel algorithm designs with work and span analyses",
+    "Profiling reports identifying bottlenecks"
+  ],
+  "howItWorks": {
+    "inputs": "A computation and its data are decomposed into tasks or subdomains.",
+    "model": "Work–span, PRAM and latency–bandwidth cost models together with Amdahl's and Gustafson's laws.",
+    "processing": "Tasks are mapped to threads, processes or GPU blocks, synchronized and communicating via shared memory or messages.",
+    "outputs": "Results are combined by reductions or gathers, and performance is assessed with scaling studies."
+  },
+  "conceptIds": [
+    "concept-amdahls-law",
+    "concept-gustafsons-law",
+    "concept-race-condition",
+    "concept-load-balancing",
+    "concept-strong-and-weak-scaling",
+    "concept-mapreduce",
+    "concept-memory-hierarchy"
+  ],
+  "mathematicalFoundationIds": [
+    "math-discrete-mathematics",
+    "math-graph-theory",
+    "math-linear-algebra",
+    "math-numerical-analysis",
+    "math-probability-theory"
+  ],
+  "algorithms": [
+    "Parallel prefix sum (scan)",
+    "Parallel merge sort and samplesort",
+    "Domain decomposition with halo exchange",
+    "Work stealing",
+    "Parallel reductions and all-reduce collectives"
+  ],
+  "models": [
+    "PRAM model",
+    "Work–span (fork–join) model",
+    "Bulk-synchronous parallel (BSP) model",
+    "Latency–bandwidth (α–β) communication model"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-linear-algebra",
+    "method-monte-carlo-simulation",
+    "method-machine-learning"
+  ],
+  "industries": [
+    {
+      "id": "industry-artificial-intelligence",
+      "explanation": "Training large neural networks is only feasible by parallelizing over thousands of GPUs with data, tensor and pipeline parallelism."
+    },
+    {
+      "id": "industry-media-and-entertainment",
+      "explanation": "Rendering farms and GPU shaders parallelize frame and pixel computations to produce visual effects and games."
+    },
+    {
+      "id": "industry-oil-and-gas",
+      "explanation": "Seismic imaging codes parallelize wave-equation solves across large clusters to process survey data in practical time."
+    },
+    {
+      "id": "industry-financial-services",
+      "explanation": "Risk engines run large Monte Carlo valuations in parallel to meet overnight and intraday deadlines."
+    },
+    {
+      "id": "industry-scientific-research",
+      "explanation": "Nearly all large simulations in physics, chemistry and climate depend on parallel algorithms to finish within allocations."
+    }
+  ],
+  "applications": [
+    "GPU-accelerated molecular dynamics",
+    "Parallel finite-element and CFD solvers",
+    "Distributed deep-learning training",
+    "Real-time image and video processing",
+    "Parallel Monte Carlo risk analysis"
+  ],
+  "toolIds": [
+    "tool-openmp",
+    "tool-mpi",
+    "tool-cuda",
+    "tool-mpi4py",
+    "tool-cupy",
+    "tool-numba"
+  ],
+  "datasets": [
+    "NAS Parallel Benchmarks",
+    "Graph500 benchmark graphs"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-high-performance-computing",
+      "explanation": "HPC applies parallel computing at the largest scales and adds concerns about interconnects, I/O and job scheduling."
+    },
+    {
+      "id": "discipline-distributed-computing",
+      "explanation": "Distributed computing addresses loosely coupled, failure-prone systems, whereas parallel computing focuses on performance of tightly coupled computations."
+    },
+    {
+      "id": "discipline-algorithm-engineering",
+      "explanation": "Practical parallel algorithms require engineering for memory locality, synchronization cost and load balance."
+    },
+    {
+      "id": "discipline-numerical-linear-algebra",
+      "explanation": "Parallel dense and sparse linear algebra is the computational core of many parallel applications."
+    },
+    {
+      "id": "discipline-scientific-computing",
+      "explanation": "Scientific computing codes are the main consumers of parallel programming models and libraries."
+    }
+  ],
+  "prerequisites": [
+    "Programming in C, C++ or Fortran",
+    "Computer architecture basics",
+    "Algorithms and data structures",
+    "Numerical methods"
+  ],
+  "prerequisiteIds": [
+    "math-linear-algebra",
+    "math-numerical-analysis",
+    "discipline-algorithm-engineering"
+  ],
+  "limitations": [
+    "Serial sections, communication and synchronization overheads limit speed-up, as Amdahl's law quantifies.",
+    "Concurrent programs are prone to nondeterministic bugs that are hard to reproduce and debug.",
+    "Parallel floating-point reductions can change results between runs because addition is not associative.",
+    "Code tuned for one architecture (e.g. a specific GPU) may perform poorly on another."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Parallel software engineer",
+    "GPU programmer",
+    "HPC application developer",
+    "Performance engineer"
+  ],
+  "computationalRequirements": "Ranges from multicore laptops and single GPUs to clusters with fast interconnects; scaling experiments require access to multiple nodes.",
+  "learningResources": [
+    {
+      "title": "Introduction to Parallel Computing",
+      "type": "book",
+      "authors": [
+        "Ananth Grama",
+        "Anshul Gupta",
+        "George Karypis",
+        "Vipin Kumar"
+      ]
+    },
+    {
+      "title": "Structured Parallel Programming",
+      "type": "book",
+      "authors": [
+        "Michael McCool",
+        "Arch D. Robison",
+        "James Reinders"
+      ]
+    },
+    {
+      "title": "OpenMP and MPI documentation",
+      "type": "documentation",
+      "provider": "OpenMP Architecture Review Board / MPI Forum"
+    }
+  ],
+  "references": [
+    {
+      "title": "Validity of the single processor approach to achieving large scale computing capabilities",
+      "authors": [
+        "Gene M. Amdahl"
+      ],
+      "year": 1967,
+      "type": "article",
+      "venue": "AFIPS Spring Joint Computer Conference Proceedings",
+      "peerReviewed": true
+    },
+    {
+      "title": "Reevaluating Amdahl's law",
+      "authors": [
+        "John L. Gustafson"
+      ],
+      "year": 1988,
+      "type": "article",
+      "venue": "Communications of the ACM",
+      "peerReviewed": true
+    },
+    {
+      "title": "Introduction to Parallel Computing",
+      "authors": [
+        "Ananth Grama",
+        "Anshul Gupta",
+        "George Karypis",
+        "Vipin Kumar"
+      ],
+      "year": 2003,
+      "type": "book",
+      "publisher": "Addison-Wesley"
+    },
+    {
+      "title": "A bridging model for parallel computation",
+      "authors": [
+        "Leslie G. Valiant"
+      ],
+      "year": 1990,
+      "type": "article",
+      "venue": "Communications of the ACM",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Amdahl's law",
+      "latex": "S(N) = \\frac{1}{(1-p) + p/N}",
+      "description": "Maximum speed-up of a fixed workload with parallel fraction p on N processors.",
+      "variables": [
+        {
+          "symbol": "p",
+          "meaning": "parallelizable fraction"
+        },
+        {
+          "symbol": "N",
+          "meaning": "processors"
+        }
+      ]
+    },
+    {
+      "name": "Brent's bound (work–span model)",
+      "latex": "\\frac{W}{P} \\le T_P \\le \\frac{W}{P} + D",
+      "description": "Running time with P processors of a computation with total work W and span (critical-path length) D under a greedy scheduler.",
+      "variables": [
+        {
+          "symbol": "W",
+          "meaning": "total work"
+        },
+        {
+          "symbol": "D",
+          "meaning": "span or depth"
+        },
+        {
+          "symbol": "P",
+          "meaning": "number of processors"
+        },
+        {
+          "symbol": "T_P",
+          "meaning": "parallel running time"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-numerical",
+    "engine-simulation"
+  ],
+  "keywords": [
+    "multicore",
+    "GPU",
+    "MPI",
+    "OpenMP",
+    "speedup",
+    "concurrency"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

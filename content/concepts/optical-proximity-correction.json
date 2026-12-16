@@ -1,0 +1,82 @@
+{
+  "id": "concept-optical-proximity-correction",
+  "slug": "optical-proximity-correction",
+  "name": "Optical proximity correction",
+  "aliases": [
+    "OPC",
+    "Model-based OPC",
+    "Computational lithography correction"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-semiconductor-engineering"
+  ],
+  "plainDefinition": "Deliberately distorting the patterns on a chip's photomask — adding little serifs, bumps and extra bars — so that after light blurs them during printing, the shapes on the wafer come out as the designer intended.",
+  "scientificDefinition": "Optical proximity correction (OPC) is a resolution-enhancement technique that modifies mask layouts to pre-compensate for diffraction, interference and resist and etch effects in optical lithography; model-based OPC iteratively moves fragmented polygon edges to minimize edge placement error between simulated printed contours and target shapes, using calibrated compact optical and resist models.",
+  "purpose": "Without OPC, features near and below the exposure wavelength would print with rounded corners, shortened line ends and size errors dependent on neighbors, making modern chips unmanufacturable.",
+  "howItWorks": "Layout edges are split into fragments with evaluation points. Aerial images are computed with Hopkins partially coherent imaging, typically via the sum-of-coherent-systems decomposition into a few convolution kernels, and a resist model thresholds the image into printed contours. Each fragment is moved in proportion to its edge placement error, iterating until convergence within tolerances, while mask rule constraints are enforced. Sub-resolution assist features are inserted to improve process window. Inverse lithography treats the full mask as an optimization variable and uses gradient-based methods, often accelerated on GPUs.",
+  "whyItMatters": "OPC runs over every critical layer of every advanced chip and is among the largest computational workloads in semiconductor manufacturing.",
+  "example": "Without correction, the end of a 40 nm line can print noticeably short; OPC adds a hammerhead to the line end in the mask so the printed line reaches its target length.",
+  "industryIds": [
+    "industry-semiconductor-manufacturing",
+    "industry-electronics"
+  ],
+  "relatedConceptIds": [
+    "concept-fast-fourier-transform",
+    "concept-level-set-method",
+    "concept-design-rule-checking"
+  ],
+  "methodIds": [
+    "method-inverse-problems",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Hopkins partially coherent image (SOCS form)",
+    "latex": "I(\\mathbf{x}) \\approx \\sum_{k=1}^{K} \\lambda_k \\left| (\\phi_k * M)(\\mathbf{x}) \\right|^2",
+    "description": "The aerial image intensity is approximated by a sum of coherent images obtained by convolving the mask transmission with eigen-kernels of the transmission cross-coefficient operator.",
+    "variables": [
+      {
+        "symbol": "I(\\mathbf{x})",
+        "meaning": "aerial image intensity"
+      },
+      {
+        "symbol": "M",
+        "meaning": "mask transmission function"
+      },
+      {
+        "symbol": "\\phi_k",
+        "meaning": "k-th imaging kernel"
+      },
+      {
+        "symbol": "\\lambda_k",
+        "meaning": "corresponding eigenvalue weight"
+      },
+      {
+        "symbol": "K",
+        "meaning": "number of retained kernels"
+      }
+    ]
+  },
+  "limitations": "Accuracy depends on compact resist and etch models calibrated on limited test patterns; full-chip correction is computationally enormous and can fail at unusual layout configurations (hot spots).",
+  "references": [
+    {
+      "title": "Fundamental Principles of Optical Lithography: The Science of Microfabrication",
+      "authors": [
+        "Chris Mack"
+      ],
+      "type": "book",
+      "year": 2007,
+      "publisher": "Wiley"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "lithography",
+    "photomask",
+    "resolution enhancement",
+    "inverse lithography"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

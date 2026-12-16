@@ -1,0 +1,94 @@
+{
+  "id": "concept-value-at-risk",
+  "slug": "value-at-risk",
+  "name": "Value at risk",
+  "aliases": [
+    "VaR"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-risk-management",
+    "discipline-computational-finance",
+    "discipline-quantitative-finance",
+    "discipline-computational-actuarial-science"
+  ],
+  "plainDefinition": "A single number answering: over the next day (or ten days), what loss will we not exceed with, say, 99% confidence?",
+  "scientificDefinition": "Value-at-risk at confidence level α over horizon h is the α-quantile of the portfolio loss distribution: VaR_α(L) = inf{ℓ : P(L > ℓ) ≤ 1 − α}. It is estimated by historical simulation (empirical quantile of revalued historical scenarios), parametric variance–covariance methods, or Monte Carlo simulation from a fitted risk-factor model.",
+  "purpose": "Banks, asset managers and regulators use it to set trading limits, compare risk across desks and, historically, to determine market-risk capital.",
+  "howItWorks": "Map the portfolio to risk factors (rates, spreads, equity prices, FX, volatilities). Generate scenarios of factor changes — the last 250–500 days of history, draws from a fitted multivariate distribution (often with GARCH volatility and fat-tailed innovations), or filtered historical simulation. Revalue the portfolio in each scenario (fully or with sensitivity approximations) and read off the empirical quantile of losses. Longer horizons are obtained by simulation or, crudely, by √h scaling.",
+  "whyItMatters": "It condensed heterogeneous risks into a comparable dollar figure, became the basis of Basel market-risk rules from the 1990s and is still universal in internal risk reporting.",
+  "example": "A one-day 99% VaR of 10 million means that on roughly one trading day in a hundred the desk should expect to lose more than 10 million — and VaR says nothing about how much more.",
+  "industryIds": [
+    "industry-banking",
+    "industry-investment-management",
+    "industry-insurance",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-expected-shortfall",
+    "concept-coherent-risk-measure",
+    "concept-var-backtesting",
+    "concept-garch-model",
+    "concept-extreme-value-theory",
+    "concept-copula",
+    "concept-correlation-matrix"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-statistical-inference",
+    "method-uncertainty-quantification"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Value-at-risk",
+    "latex": "\\mathrm{VaR}_\\alpha(L) = \\inf\\{\\ell\\in\\mathbb R : \\mathbb P(L>\\ell)\\le 1-\\alpha\\} = F_L^{-1}(\\alpha)",
+    "description": "The α-quantile of the loss distribution over a given horizon.",
+    "variables": [
+      {
+        "symbol": "L",
+        "meaning": "portfolio loss over the horizon"
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "confidence level, e.g. 0.99"
+      },
+      {
+        "symbol": "F_L",
+        "meaning": "loss distribution function"
+      }
+    ]
+  },
+  "limitations": "VaR ignores the size of losses beyond the quantile, is not subadditive (diversification can appear to increase it), and is only as good as its scenarios: historical windows that omit crises, normal-distribution assumptions and correlation estimates from calm periods all produced VaR figures that badly understated 2008 losses. Square-root-of-time scaling fails under volatility clustering.",
+  "references": [
+    {
+      "title": "Quantitative Risk Management: Concepts, Techniques and Tools",
+      "authors": [
+        "Alexander J. McNeil",
+        "Rüdiger Frey",
+        "Paul Embrechts"
+      ],
+      "type": "book",
+      "year": 2015,
+      "publisher": "Princeton University Press"
+    },
+    {
+      "title": "Value at Risk: The New Benchmark for Managing Financial Risk",
+      "authors": [
+        "Philippe Jorion"
+      ],
+      "type": "book",
+      "year": 2006,
+      "publisher": "McGraw-Hill"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "market risk",
+    "quantile",
+    "historical simulation",
+    "risk limits",
+    "Basel"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

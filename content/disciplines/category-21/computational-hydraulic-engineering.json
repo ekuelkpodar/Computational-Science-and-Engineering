@@ -1,0 +1,119 @@
+{
+  "id": "discipline-computational-hydraulic-engineering",
+  "slug": "computational-hydraulic-engineering",
+  "name": "Computational hydraulic engineering",
+  "aliases": ["Computational hydraulics", "Numerical hydraulics", "Hydraulic modeling"],
+  "primaryCategoryId": "category-21",
+  "categoryIds": ["category-21"],
+  "summary": "Computational hydraulic engineering simulates water flow in rivers, canals, pipes, sewers, spillways and floodplains to design water infrastructure and to predict floods and pressure surges.",
+  "beginnerExplanation": "Water always flows downhill, but how deep a river gets in a storm, whether a city's taps keep good pressure at breakfast time, or whether a dam's spillway can pass a huge flood are hard questions. Computational hydraulic engineering answers them by turning rivers, pipes and channels into computer models. The software calculates water depths, speeds and pressures along every reach and junction, hour by hour. Engineers use the results to draw flood maps, size pipes and pumps, and design dams and drains that handle extreme events safely.",
+  "technicalExplanation": "Open-channel flow is modeled with the one-dimensional Saint-Venant equations for river networks and the two-dimensional depth-averaged shallow-water equations for floodplains and urban inundation, with bed friction closed by Manning or Chézy laws. Implicit Preissmann four-point schemes dominate 1D river models, while 2D models use Godunov-type finite volume methods with approximate Riemann solvers (Roe, HLL/HLLC), well-balanced source-term treatment and robust wetting–drying algorithms to capture moving shorelines, hydraulic jumps and dam-break bores. Pressurized pipe networks are steady-state nonlinear systems of nodal continuity and head-loss equations (Hazen–Williams, Darcy–Weisbach) solved with the global gradient algorithm used in EPANET, extended to extended-period simulation and water-quality transport. Hydraulic transients (water hammer) follow the 1D compressible pipe-flow equations solved by the method of characteristics. Local three-dimensional problems — spillways, stilling basins, pump intakes, scour around bridge piers — use RANS CFD with volume-of-fluid free surfaces or smoothed-particle hydrodynamics. Sediment transport and morphodynamics couple Exner-type bed evolution to the flow. Calibration against gauge records and uncertainty in roughness, topography and boundary inflows dominate model accuracy.",
+  "studies": "Free-surface and pressurized water flow in engineered and natural conveyance systems — rivers, floodplains, canals, pipes, sewers, culverts and hydraulic structures — including transients and sediment transport.",
+  "uses": [
+    "Producing flood hazard maps and evaluating flood-defense schemes",
+    "Designing and operating water distribution networks",
+    "Sizing storm sewers, culverts and detention basins",
+    "Designing spillways, energy dissipators and intakes for dams",
+    "Assessing water-hammer risk and surge protection in pipelines"
+  ],
+  "problemsSolved": [
+    "Flooding of homes and infrastructure due to undersized channels and drains",
+    "Low pressure, leaks and pipe bursts in water supply networks",
+    "Destructive pressure surges after pump trips or rapid valve closures",
+    "Spillway overtopping and erosion during extreme floods",
+    "Scour that undermines bridge piers and riverbank structures"
+  ],
+  "buildIdeas": [
+    "A 1D dam-break solver for the shallow-water equations with an HLL Riemann solver, compared with Ritter's analytical solution",
+    "A water-distribution model of a small town in EPANET driven from Python with WNTR",
+    "A method-of-characteristics water-hammer simulator for a pipe–valve–reservoir system",
+    "A HEC-RAS floodplain model of a local river reach using public lidar terrain"
+  ],
+  "inputs": ["Channel cross-sections and digital terrain models", "Pipe network topology, diameters and roughness", "Inflow hydrographs, rainfall and boundary water levels", "Demand patterns and pump or valve operating rules", "Roughness and structure coefficients"],
+  "outputs": ["Water surface elevations and depths", "Velocities and discharges", "Inundation extents and arrival times", "Nodal pressures and pipe flows", "Transient pressure envelopes"],
+  "howItWorks": {
+    "inputs": "Terrain or network geometry, hydraulic structures, roughness and boundary conditions such as flood hydrographs or demand patterns are assembled, often from GIS data.",
+    "model": "Saint-Venant or shallow-water equations for free-surface flow, energy and continuity equations for pipe networks, or transient pipe-flow equations for surges.",
+    "processing": "Finite volume, finite difference or characteristic methods advance the solution in time or iterate to steady state; models are calibrated against gauge and pressure records.",
+    "outputs": "Depth, velocity and pressure results are mapped and summarized as flood maps, design flows, pressure compliance and surge envelopes."
+  },
+  "conceptIds": [
+    "concept-saint-venant-equations",
+    "concept-manning-equation",
+    "concept-water-hammer",
+    "concept-global-gradient-algorithm",
+    "concept-shallow-water-equations",
+    "concept-finite-volume-method",
+    "concept-method-of-characteristics"
+  ],
+  "mathematicalFoundationIds": ["math-partial-differential-equations", "math-conservation-laws", "math-numerical-analysis", "math-linear-algebra", "math-graph-theory"],
+  "algorithms": ["Preissmann implicit four-point scheme", "Godunov finite volume with HLLC Riemann solver", "Global gradient (Todini–Pilati) algorithm", "Method of characteristics for transients", "Wetting–drying front tracking"],
+  "models": ["1D Saint-Venant river network models", "2D depth-averaged shallow-water flood models", "Extended-period pipe network models", "Water-hammer transient models", "Exner sediment-morphodynamic models"],
+  "methodIds": ["method-differential-equations", "method-numerical-methods", "method-inverse-problems", "method-uncertainty-quantification", "method-spatial-modeling"],
+  "industries": [
+    { "id": "industry-water-and-wastewater", "explanation": "Water utilities depend on calibrated network models to plan supply for growth, control pressure, reduce leakage and protect pipes against surges." },
+    { "id": "industry-civil-engineering", "explanation": "Consultants use river and drainage models to design culverts, bridges, levees and stormwater systems that meet flood-risk regulations." },
+    { "id": "industry-insurance", "explanation": "Flood-risk insurers use hydraulic inundation models to estimate depths and losses at the property level." },
+    { "id": "industry-energy", "explanation": "Hydropower operators model spillways, penstocks and surge tanks to ensure safe operation and avoid transient damage." },
+    { "id": "industry-government", "explanation": "Environmental and flood agencies publish regulatory flood maps and evaluate flood-defense investments with hydraulic models." }
+  ],
+  "applications": [
+    "Regulatory floodplain mapping",
+    "Urban pluvial flood modeling with coupled sewer and surface flow",
+    "Water distribution network design and leak management",
+    "Dam-break consequence analysis",
+    "Bridge-pier scour and river-training works"
+  ],
+  "toolIds": ["tool-hec-ras", "tool-openfoam", "tool-swat", "tool-qgis", "tool-gdal", "tool-python", "tool-numpy"],
+  "datasets": ["USGS National Water Information System streamflow data", "Lidar-derived digital elevation models", "Benchmark networks distributed with EPANET", "Published dam-break and flood benchmark test cases (e.g. UK Environment Agency 2D benchmarks)"],
+  "relatedDisciplines": [
+    { "id": "discipline-computational-hydrology", "explanation": "Hydrological models turn rainfall into the runoff hydrographs that hydraulic models route through channels and structures." },
+    { "id": "discipline-computational-fluid-dynamics", "explanation": "Detailed 3D analysis of spillways, intakes and scour uses general CFD with free-surface models." },
+    { "id": "discipline-computational-coastal-engineering", "explanation": "Coastal engineering applies similar shallow-water and wave models to estuaries, harbors and storm surge." },
+    { "id": "discipline-computational-hydrodynamics", "explanation": "Hydrodynamics provides the theoretical basis for free-surface flow and wave modeling used in hydraulics." },
+    { "id": "discipline-computational-infrastructure-engineering", "explanation": "Water network models feed asset management decisions on pipe renewal and pressure management." }
+  ],
+  "prerequisites": ["Fluid mechanics and open-channel hydraulics", "Partial differential equations", "Numerical methods", "GIS basics"],
+  "prerequisiteIds": ["math-partial-differential-equations", "math-conservation-laws", "discipline-computational-fluid-dynamics"],
+  "limitations": [
+    "Roughness coefficients are calibration parameters that compensate for many unresolved processes, so models may not extrapolate to extreme floods.",
+    "Flood predictions are highly sensitive to terrain resolution, buildings and small features such as walls and culverts.",
+    "Depth-averaged models cannot represent strongly three-dimensional flows near structures without separate CFD.",
+    "Network models depend on demand estimates and valve states that are often poorly known in real utilities."
+  ],
+  "difficulty": "intermediate",
+  "careers": ["Hydraulic engineer", "Flood risk modeler", "Water network analyst", "Dam safety engineer", "Stormwater engineer"],
+  "computationalRequirements": "Pipe network and 1D river models run in seconds; city-scale 2D flood models with millions of cells often use GPU-accelerated solvers or clusters for hours per event.",
+  "learningResources": [
+    { "title": "Open-Channel Hydraulics", "type": "book", "authors": ["Ven Te Chow"] },
+    { "title": "HEC-RAS user and hydraulic reference manuals", "type": "documentation", "provider": "US Army Corps of Engineers Hydrologic Engineering Center" },
+    { "title": "EPANET 2 Users Manual", "type": "documentation", "provider": "US Environmental Protection Agency", "authors": ["Lewis A. Rossman"] }
+  ],
+  "references": [
+    { "title": "Open-Channel Hydraulics", "authors": ["Ven Te Chow"], "year": 1959, "type": "book", "publisher": "McGraw-Hill" },
+    { "title": "Practical Aspects of Computational River Hydraulics", "authors": ["J. A. Cunge", "F. M. Holly", "A. Verwey"], "year": 1980, "type": "book", "publisher": "Pitman" },
+    { "title": "Fluid Transients in Systems", "authors": ["E. Benjamin Wylie", "Victor L. Streeter"], "year": 1993, "type": "book", "publisher": "Prentice Hall" },
+    { "title": "EPANET 2 Users Manual", "authors": ["Lewis A. Rossman"], "year": 2000, "type": "report", "publisher": "US Environmental Protection Agency" }
+  ],
+  "equations": [
+    {
+      "name": "One-dimensional Saint-Venant equations",
+      "latex": "\\frac{\\partial A}{\\partial t} + \\frac{\\partial Q}{\\partial x} = q_l, \\qquad \\frac{\\partial Q}{\\partial t} + \\frac{\\partial}{\\partial x}\\left(\\frac{Q^2}{A}\\right) + gA\\frac{\\partial h}{\\partial x} = gA\\,(S_0 - S_f)",
+      "description": "Conservation of mass and momentum for gradually varied unsteady flow in a channel, with gravity, bed slope and friction slope.",
+      "variables": [
+        { "symbol": "A", "meaning": "wetted cross-sectional area" },
+        { "symbol": "Q", "meaning": "discharge" },
+        { "symbol": "h", "meaning": "water depth" },
+        { "symbol": "q_l", "meaning": "lateral inflow per unit length" },
+        { "symbol": "S_0", "meaning": "bed slope" },
+        { "symbol": "S_f", "meaning": "friction slope, e.g. from Manning's equation" },
+        { "symbol": "g", "meaning": "gravitational acceleration" }
+      ]
+    }
+  ],
+  "engineIds": ["engine-numerical", "engine-simulation", "engine-visualization"],
+  "keywords": ["hydraulics", "flood modeling", "open-channel flow", "pipe networks", "water hammer", "shallow water equations", "HEC-RAS", "EPANET"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

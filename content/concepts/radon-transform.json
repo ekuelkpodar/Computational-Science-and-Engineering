@@ -1,0 +1,75 @@
+{
+  "id": "concept-radon-transform",
+  "slug": "radon-transform",
+  "name": "Radon transform",
+  "aliases": [
+    "Projection transform",
+    "Sinogram transform"
+  ],
+  "conceptType": "equation",
+  "parentDisciplineIds": [
+    "discipline-computational-biomedical-imaging"
+  ],
+  "plainDefinition": "The mathematical description of what a CT scanner measures: the total amount of material along every straight line through the body, taken from many angles.",
+  "scientificDefinition": "The Radon transform maps a function f(x, y) to its line integrals, Rf(θ, s) = ∫ f(x, y) δ(x cos θ + y sin θ − s) dx dy, over all lines parameterized by angle θ and signed distance s; X-ray CT measurements, after log-transforming attenuation, approximate samples of this transform.",
+  "purpose": "It is the forward model of transmission tomography and the starting point for deriving analytic and iterative reconstruction algorithms.",
+  "howItWorks": "For each projection angle, the scanner records attenuation along parallel or fan-beam rays; stacking the projections over angles produces a sinogram, where each point of the object traces a sinusoid. The Fourier slice theorem shows that the 1D Fourier transform of a projection equals a radial line of the object's 2D Fourier transform, which is why inversion is possible when enough angles are sampled.",
+  "whyItMatters": "Every CT, PET and SPECT reconstruction algorithm either inverts the Radon transform analytically or uses its discretization as the system matrix in iterative methods.",
+  "example": "A single small metal bead in the scanner appears in the sinogram as a bright sine curve whose amplitude equals its distance from the rotation center.",
+  "industryIds": [
+    "industry-medical-devices",
+    "industry-hospitals",
+    "industry-industrial-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-filtered-back-projection",
+    "concept-k-space",
+    "concept-point-spread-function"
+  ],
+  "methodIds": [
+    "method-inverse-problems",
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "2D Radon transform",
+    "latex": "\\mathcal{R}f(\\theta, s) = \\int_{-\\infty}^{\\infty}\\!\\int_{-\\infty}^{\\infty} f(x,y)\\,\\delta(x\\cos\\theta + y\\sin\\theta - s)\\,dx\\,dy",
+    "description": "Line integral of the object along the line at angle θ and offset s.",
+    "variables": [
+      {
+        "symbol": "f(x,y)",
+        "meaning": "attenuation coefficient map"
+      },
+      {
+        "symbol": "\\theta",
+        "meaning": "projection angle"
+      },
+      {
+        "symbol": "s",
+        "meaning": "detector coordinate (signed distance from origin)"
+      }
+    ]
+  },
+  "limitations": "Real scanners deviate from ideal line integrals because of polychromatic beams (beam hardening), scatter, finite detector size and photon noise; limited-angle or sparse-view data make inversion ill-posed.",
+  "references": [
+    {
+      "title": "Principles of Computerized Tomographic Imaging",
+      "authors": [
+        "Avinash C. Kak",
+        "Malcolm Slaney"
+      ],
+      "year": 1988,
+      "type": "book",
+      "publisher": "IEEE Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "computed tomography",
+    "sinogram",
+    "Fourier slice theorem",
+    "line integral"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

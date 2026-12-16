@@ -1,0 +1,87 @@
+{
+  "id": "concept-node-embedding",
+  "slug": "node-embedding",
+  "name": "Node embedding",
+  "aliases": [
+    "Graph embedding",
+    "Network embedding"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-graph-machine-learning"
+  ],
+  "plainDefinition": "Turning each node of a network into a list of numbers so that nodes that are close or play similar roles in the network get similar lists, which machine learning models can then use.",
+  "scientificDefinition": "A node embedding is a map z: V → ℝ^d learned so that geometric relations between embeddings reflect graph structure; shallow methods such as DeepWalk and node2vec optimize a skip-gram objective on random-walk co-occurrences, matrix-factorization methods factor proximity matrices, and GNN encoders produce inductive embeddings from features and neighborhoods.",
+  "purpose": "Embeddings convert graph data into feature vectors usable for classification, clustering, visualization, link prediction and recommendation.",
+  "howItWorks": "In node2vec, many biased random walks are generated from each node; walks are treated like sentences, and an embedding is learned so that nodes appearing near each other in walks have high dot-product similarity, using negative sampling. Walk biases interpolate between capturing community membership (BFS-like) and structural roles (DFS-like). Embeddings are then fed to downstream models.",
+  "whyItMatters": "They underlie large-scale recommendation, protein-function prediction and knowledge-base completion.",
+  "example": "Embedding a protein–protein interaction network with node2vec places proteins of the same pathway close together, so a classifier trained on known functions can predict functions of uncharacterized proteins.",
+  "industryIds": [
+    "industry-social-media",
+    "industry-biotechnology",
+    "industry-digital-commerce"
+  ],
+  "relatedConceptIds": [
+    "concept-link-prediction",
+    "concept-graph-neural-network",
+    "concept-latent-space",
+    "concept-knowledge-graph-embedding"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-network-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Skip-gram objective for random walks",
+    "latex": "\\max_{z}\\ \\sum_{u\\in V}\\ \\sum_{v\\in N_R(u)} \\log\\frac{\\exp(\\mathbf z_u^{\\top}\\mathbf z_v)}{\\sum_{w\\in V}\\exp(\\mathbf z_u^{\\top}\\mathbf z_w)}",
+    "description": "Nodes co-occurring on random walks should have similar embeddings.",
+    "variables": [
+      {
+        "symbol": "\\mathbf z_u",
+        "meaning": "embedding of node u"
+      },
+      {
+        "symbol": "N_R(u)",
+        "meaning": "nodes visited near u on random walks"
+      }
+    ]
+  },
+  "limitations": "Shallow embeddings are transductive (new nodes require retraining), ignore node features, have one parameter vector per node and can be unstable across runs.",
+  "references": [
+    {
+      "title": "DeepWalk: online learning of social representations",
+      "authors": [
+        "Bryan Perozzi",
+        "Rami Al-Rfou",
+        "Steven Skiena"
+      ],
+      "year": 2014,
+      "type": "article",
+      "venue": "Proceedings of the 20th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+      "doi": "10.1145/2623330.2623732",
+      "peerReviewed": true
+    },
+    {
+      "title": "node2vec: scalable feature learning for networks",
+      "authors": [
+        "Aditya Grover",
+        "Jure Leskovec"
+      ],
+      "year": 2016,
+      "type": "article",
+      "venue": "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+      "doi": "10.1145/2939672.2939754",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "graph embedding",
+    "node2vec",
+    "DeepWalk",
+    "representation learning"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

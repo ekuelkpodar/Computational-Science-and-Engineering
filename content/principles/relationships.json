@@ -1,0 +1,123 @@
+{
+  "id": "principle-relationships",
+  "slug": "relationships",
+  "name": "Relationships",
+  "icon": "Link",
+  "summary": "Relationships are the dependencies, correlations and connections between entities, and modeling them explicitly is often more informative than studying entities in isolation.",
+  "explanation": "Many scientific questions are fundamentally about relationships rather than individual objects: which genes regulate which, which variables co-vary, which species eat which, which documents cite which. Relationships can be physical interactions, statistical associations, causal dependencies, flows, or semantic links, and each type requires different mathematics. Statistical relationships are captured by correlation, covariance, mutual information and regression; structural relationships by graphs, hypergraphs and knowledge graphs; functional relationships by equations linking variables. A central lesson across fields is that relationships are not symmetric by default, may be indirect or confounded, and may change with context or over time. Distinguishing association from mechanism, and direct from mediated dependence, is a recurring computational challenge addressed by partial correlation, graphical models and causal inference.",
+  "applications": [
+    {
+      "domain": "Biology",
+      "title": "Gene regulatory and co-expression networks",
+      "disciplineId": "discipline-computational-systems-biology",
+      "modeled": "Which genes activate or repress others, inferred from expression data across conditions or single cells.",
+      "systemRepresentation": "A directed or undirected graph of genes, with edges estimated from correlation, mutual information, or regression of each gene on candidate regulators.",
+      "changesOverTime": "Expression levels change over development, cell cycle or perturbations, and inferred relationships can differ between cell types.",
+      "assumptions": "Steady-state or time-series measurements adequately sample the regulatory dynamics; association reflects regulation after accounting for confounders.",
+      "sharedProperties": "Relationships are learned from co-variation, the same statistical logic used in finance and social science.",
+      "analogyBreaksDown": "Co-expression can arise from shared upstream regulators or cell-type mixtures rather than direct regulation; molecular mechanisms (binding sites, chromatin) give relationships a physical basis absent in purely statistical domains."
+    },
+    {
+      "domain": "Finance",
+      "title": "Correlation structure of asset returns",
+      "disciplineId": "discipline-computational-risk-management",
+      "modeled": "How the returns of stocks, bonds and other assets move together, which governs portfolio diversification and systemic risk.",
+      "systemRepresentation": "A covariance or correlation matrix of returns, sometimes filtered into a minimum spanning tree or factor model.",
+      "changesOverTime": "Correlations drift and typically rise sharply during market crises.",
+      "assumptions": "Stationary joint distribution over the estimation window, enough observations relative to the number of assets, linear dependence captures the relevant co-movement.",
+      "sharedProperties": "Pairwise association matrices are the same objects used for gene co-expression and brain functional connectivity.",
+      "analogyBreaksDown": "Financial relationships are partly created by traders reacting to the same information and to each other, so they change when observed and exploited, and tail dependence differs from average correlation."
+    },
+    {
+      "domain": "Ecology",
+      "title": "Food webs and species interactions",
+      "disciplineId": "discipline-computational-food-web-analysis",
+      "modeled": "Who eats whom, and which species compete or cooperate, in an ecological community.",
+      "systemRepresentation": "A directed graph of species with weighted trophic links, often coupled to population dynamics such as generalized Lotka-Volterra equations.",
+      "changesOverTime": "Interaction strengths and even presence of links shift with seasons, abundances and invasions.",
+      "assumptions": "Interactions are pairwise and roughly constant, sampling captures the important links, population dynamics are well described by mass-action terms.",
+      "sharedProperties": "Directed, weighted relationships whose structure governs stability, as in supply chains and regulatory networks.",
+      "analogyBreaksDown": "Trophic links represent physical energy transfer through consumption, unlike statistical correlations; higher-order interactions (one species modifying the interaction between two others) violate the pairwise assumption."
+    },
+    {
+      "domain": "Computer science",
+      "title": "Knowledge graphs and relational data",
+      "disciplineId": "discipline-knowledge-graph-computation",
+      "modeled": "Facts about entities and their typed relationships, used for search, question answering and reasoning.",
+      "systemRepresentation": "A labeled multigraph of subject-predicate-object triples, often embedded into vector spaces for link prediction.",
+      "changesOverTime": "New facts are added, outdated ones revised; inferred links are proposed by reasoning or embeddings.",
+      "assumptions": "Relationships are discrete, typed and either true or false; the schema or ontology is fixed enough to support inference.",
+      "sharedProperties": "Explicit relational representation and link prediction mirror inference of missing edges in biological and social networks.",
+      "analogyBreaksDown": "Edges are human-defined semantic assertions, not measured physical or statistical dependencies; their 'truth' depends on curation and conventions, and link-prediction scores are not evidence of real-world mechanisms."
+    },
+    {
+      "domain": "Social science",
+      "title": "Social ties and homophily",
+      "disciplineId": "discipline-computational-sociology",
+      "modeled": "How relationships among people form and how they correlate with shared attributes such as beliefs, age or location.",
+      "systemRepresentation": "A social network with node attributes; statistical models such as exponential random graph models or stochastic actor-oriented models.",
+      "changesOverTime": "Ties and attributes co-evolve through selection (choosing similar friends) and influence (becoming similar).",
+      "assumptions": "Observed ties are complete and accurately measured; the model specification captures the main tie-formation mechanisms.",
+      "sharedProperties": "Dependence among connected units mirrors correlated genes or assets and complicates independent-sample statistics in all three.",
+      "analogyBreaksDown": "Selection and influence produce the same observed correlation and are notoriously hard to separate in observational social data, a confound that has no direct counterpart in correlations among inert physical variables."
+    }
+  ],
+  "mathematicalForms": [
+    {
+      "name": "Pearson correlation",
+      "latex": "\\rho_{XY} = \\frac{\\operatorname{Cov}(X,Y)}{\\sigma_X\\,\\sigma_Y}",
+      "description": "Measures linear association between two variables; the basis of correlation networks in genomics, finance and neuroscience.",
+      "variables": [
+        {
+          "symbol": "\\rho_{XY}",
+          "meaning": "correlation coefficient"
+        },
+        {
+          "symbol": "\\sigma_X, \\sigma_Y",
+          "meaning": "standard deviations"
+        }
+      ]
+    },
+    {
+      "name": "Mutual information",
+      "latex": "I(X;Y) = \\sum_{x,y} p(x,y)\\,\\log\\frac{p(x,y)}{p(x)\\,p(y)}",
+      "description": "Measures any statistical dependence, linear or non-linear, between two variables.",
+      "variables": [
+        {
+          "symbol": "p(x,y)",
+          "meaning": "joint probability"
+        },
+        {
+          "symbol": "p(x), p(y)",
+          "meaning": "marginal probabilities"
+        }
+      ]
+    }
+  ],
+  "caution": "A correlation matrix of genes, a covariance matrix of stocks and a social tie network can be analyzed with identical tools, but a statistical relationship is not a mechanism. In biology an edge may reflect molecular binding, in finance shared investor reactions, and in social data either selection or influence. The same numerical relationship strength can arise from entirely different causal structures.",
+  "relatedPrincipleIds": [
+    "principle-structure",
+    "principle-causality",
+    "principle-interaction",
+    "principle-interdependence",
+    "principle-information"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-statistical-inference",
+    "method-causal-inference",
+    "method-knowledge-representation",
+    "method-information-theory"
+  ],
+  "keywords": [
+    "correlation",
+    "dependence",
+    "network",
+    "knowledge graph",
+    "homophily",
+    "mutual information"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

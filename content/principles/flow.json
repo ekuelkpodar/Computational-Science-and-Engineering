@@ -1,0 +1,146 @@
+{
+  "id": "principle-flow",
+  "slug": "flow",
+  "name": "Flow",
+  "icon": "Droplets",
+  "summary": "Flow is the directed movement of matter, energy, information, goods or people through a system, constrained by conservation at nodes and driven by gradients or demands.",
+  "explanation": "Flow describes transport along paths: fluids in pipes and arteries, current in circuits, heat through walls, traffic on roads, data in communication networks, money in economies and nutrients in ecosystems. Continuous flows are described by conservation (continuity) equations combined with constitutive laws that relate flux to driving forces: Darcy's law for porous media, Ohm's law for electrical current, Navier-Stokes for viscous fluids. Network flows are described by conservation at nodes (Kirchhoff's current law) and capacity constraints on edges, leading to max-flow/min-cut theorems and optimal transport problems. Key concepts that transfer between domains include resistance and conductance, bottlenecks, capacity, throughput, and the distinction between laminar and turbulent or free and congested regimes. Computational approaches include computational fluid dynamics, circuit simulation, network flow optimization, input-output analysis and queueing models.",
+  "applications": [
+    {
+      "domain": "Engineering",
+      "title": "Fluid flow in pipes and channels",
+      "disciplineId": "discipline-computational-fluid-dynamics",
+      "modeled": "Pressure drop, velocity profiles and turbulence in pipes, ducts and open channels.",
+      "systemRepresentation": "Velocity and pressure fields governed by the Navier-Stokes and continuity equations, solved with finite-volume methods.",
+      "changesOverTime": "Flow develops, becomes unsteady or turbulent, and responds to changes in inlet conditions.",
+      "assumptions": "Continuum fluid, Newtonian rheology, incompressibility for liquids, turbulence models for high Reynolds numbers.",
+      "sharedProperties": "Conservation of mass plus a constitutive flux law; resistance and bottlenecks, shared with circuits and traffic.",
+      "analogyBreaksDown": "Fluid flow has inertia and turbulence with no counterpart in most network flows; fluid parcels do not choose routes the way drivers or data packets do."
+    },
+    {
+      "domain": "Earth science",
+      "title": "Groundwater flow in aquifers",
+      "disciplineId": "discipline-computational-hydrology",
+      "modeled": "Movement of groundwater toward wells and rivers and spread of contaminants.",
+      "systemRepresentation": "Hydraulic head field obeying Darcy's law and mass conservation in a heterogeneous porous medium.",
+      "changesOverTime": "Head and flow paths change with pumping, recharge and seasons.",
+      "assumptions": "Laminar Darcy flow, known hydraulic conductivity field, saturated or simply modeled unsaturated zone.",
+      "sharedProperties": "Potential-driven flow mathematically identical to heat conduction and electrical current in resistive networks.",
+      "analogyBreaksDown": "Subsurface properties are poorly known and highly heterogeneous, so uncertainty dominates in a way it rarely does for engineered pipes or circuits."
+    },
+    {
+      "domain": "Transportation",
+      "title": "Traffic flow on road networks",
+      "disciplineId": "discipline-computational-transportation-engineering",
+      "modeled": "Vehicle density, speed and throughput on highways and urban networks.",
+      "systemRepresentation": "Macroscopic Lighthill-Whitham-Richards conservation law with a fundamental diagram, or route-choice network assignment models.",
+      "changesOverTime": "Congestion forms and dissolves; shock waves travel through traffic; route choices shift.",
+      "assumptions": "Conservation of vehicles, a density-flow relationship, user equilibrium in route choice.",
+      "sharedProperties": "Conservation law plus constitutive relation, capacity and bottleneck effects similar to fluid and electrical flows.",
+      "analogyBreaksDown": "Drivers make choices and react to information, producing paradoxes (Braess's paradox) in which adding capacity worsens flow, which does not happen in passive resistor networks."
+    },
+    {
+      "domain": "Economics",
+      "title": "Input-output flows between industries",
+      "disciplineId": "discipline-computational-economics",
+      "modeled": "How goods and services flow between sectors of an economy and how demand shocks propagate.",
+      "systemRepresentation": "A Leontief input-output matrix of inter-industry transactions, solved as a linear system.",
+      "changesOverTime": "Sectoral output adjusts to changes in final demand or supply disruptions.",
+      "assumptions": "Fixed technical coefficients, linear production, no price adjustment or substitution in the short run.",
+      "sharedProperties": "Conservation of value at each node and linear network flow analysis, as in Kirchhoff's laws.",
+      "analogyBreaksDown": "Monetary flows are not physically conserved in the same sense (credit can be created), and prices and substitution change the flow coefficients."
+    },
+    {
+      "domain": "Computer science",
+      "title": "Network flow and routing",
+      "disciplineId": "discipline-computational-operations-research",
+      "modeled": "Maximum throughput and optimal routing in communication, logistics or supply networks.",
+      "systemRepresentation": "A directed graph with edge capacities and costs; max-flow, min-cost flow and multicommodity flow problems solved by combinatorial algorithms or linear programming.",
+      "changesOverTime": "Flows are recomputed as demand and capacities change; routing protocols adapt to congestion.",
+      "assumptions": "Static demand, known capacities, divisible flow, linear costs.",
+      "sharedProperties": "Node conservation and capacity bottlenecks (max-flow min-cut) mirror physical constraints in pipes and circuits.",
+      "analogyBreaksDown": "Packets and shipments are discrete, can be queued, dropped or rerouted by protocol logic, and their flow is designed and optimized rather than driven by physical potential gradients."
+    }
+  ],
+  "mathematicalForms": [
+    {
+      "name": "Continuity equation",
+      "latex": "\\frac{\\partial \\rho}{\\partial t} + \\nabla\\cdot(\\rho\\,\\mathbf{v}) = 0",
+      "description": "Local conservation of a flowing quantity; the common backbone of fluid, traffic and transport models.",
+      "variables": [
+        {
+          "symbol": "\\rho",
+          "meaning": "density of the flowing quantity"
+        },
+        {
+          "symbol": "\\mathbf{v}",
+          "meaning": "velocity field"
+        }
+      ]
+    },
+    {
+      "name": "Darcy's law",
+      "latex": "\\mathbf{q} = -\\frac{k}{\\mu}\\,\\nabla p",
+      "description": "Flux through a porous medium is proportional to the pressure gradient, analogous to Ohm's and Fourier's laws.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{q}",
+          "meaning": "volumetric flux"
+        },
+        {
+          "symbol": "k",
+          "meaning": "permeability"
+        },
+        {
+          "symbol": "\\mu",
+          "meaning": "dynamic viscosity"
+        },
+        {
+          "symbol": "p",
+          "meaning": "pressure"
+        }
+      ]
+    },
+    {
+      "name": "Kirchhoff node conservation",
+      "latex": "\\sum_{j} f_{ij} = s_i",
+      "description": "Net flow out of each node equals its supply or demand; used in circuits, pipe networks and network flow optimization.",
+      "variables": [
+        {
+          "symbol": "f_{ij}",
+          "meaning": "flow from node i to node j"
+        },
+        {
+          "symbol": "s_i",
+          "meaning": "net supply at node i"
+        }
+      ]
+    }
+  ],
+  "caution": "Fluid, groundwater, traffic, economic and data flows share conservation laws and capacity bottlenecks, but water does not choose its route, money can be created, and packets follow protocols. Identical network flow equations do not imply identical driving mechanisms, and counterintuitive behaviors such as Braess's paradox arise only when flowing units make choices.",
+  "relatedPrincipleIds": [
+    "principle-conservation",
+    "principle-diffusion",
+    "principle-energy",
+    "principle-constraints",
+    "principle-interdependence"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-network-modeling",
+    "method-mathematical-optimization",
+    "method-numerical-methods",
+    "method-multiphysics-modeling"
+  ],
+  "keywords": [
+    "continuity equation",
+    "network flow",
+    "Darcy's law",
+    "traffic flow",
+    "input-output analysis",
+    "bottleneck"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

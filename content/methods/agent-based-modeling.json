@@ -1,0 +1,217 @@
+{
+  "id": "method-agent-based-modeling",
+  "number": 6,
+  "slug": "agent-based-modeling",
+  "name": "Agent-based modeling",
+  "icon": "Users",
+  "definition": "Agent-based modeling (ABM) simulates a system as a population of autonomous, heterogeneous agents that follow behavioral rules and interact with each other and their environment, so that macroscopic patterns emerge from microscopic decisions.",
+  "whatItDoes": "Instead of writing equations for aggregate quantities, an ABM specifies what each individual—a person, firm, cell, vehicle or animal—perceives, decides and does at each step. Running the simulation many times reveals emergent phenomena such as segregation, traffic jams, market crashes or epidemic waves that arise from local interactions, heterogeneity, networks and adaptation, and lets analysts test interventions that target specific individuals or rules.",
+  "whenToUse": [
+    "Heterogeneity among individuals (age, wealth, location, behavior) strongly shapes system-level outcomes",
+    "Interactions are local, networked or spatially explicit rather than well mixed",
+    "Agents adapt, learn or make bounded-rational decisions that equation-based models struggle to express",
+    "Policy questions target individuals or subgroups, such as vaccinating specific contacts or zoning rules"
+  ],
+  "whenNotToUse": [
+    "The population is large and well mixed so a mean-field ODE gives the same answer far more cheaply",
+    "Behavioral rules cannot be grounded in data or theory; the model becomes an unfalsifiable story with many free parameters",
+    "Precise quantitative forecasts are required but calibration data for micro-behavior are unavailable"
+  ],
+  "requiredData": [
+    "Agent attributes and their distributions (e.g. synthetic population from census data)",
+    "Behavioral and interaction rules",
+    "Environment, spatial layout or contact network",
+    "Macro-level data for calibration and validation (pattern-oriented modeling)"
+  ],
+  "assumptions": [
+    "Agent rules capture the decision processes relevant to the question at the chosen level of abstraction",
+    "Emergent patterns are robust across random seeds and reasonable parameter ranges",
+    "Scheduling (synchronous versus asynchronous updates) does not introduce artifacts, or its effect is tested"
+  ],
+  "mathematicalFoundationIds": [
+    "math-probability-theory",
+    "math-dynamical-systems-theory",
+    "math-game-theory",
+    "math-graph-theory",
+    "math-statistics"
+  ],
+  "costConsiderations": "Cost grows with the number of agents, interactions per step (potentially O(n^2) without spatial indexing) and the many replicate runs needed for stochastic outputs and parameter sweeps. Large-scale ABMs of cities or national epidemics with millions of agents need parallel frameworks and careful memory layout; calibration with approximate Bayesian computation or surrogate models multiplies the run count.",
+  "outputs": [
+    "Time series of aggregate indicators",
+    "Spatial maps and network snapshots of agent states",
+    "Distributions of outcomes across stochastic replicates",
+    "Individual trajectories and event logs",
+    "Sensitivity of emergent patterns to rules and parameters"
+  ],
+  "applications": [
+    "Epidemic models with synthetic populations to evaluate school closures and vaccination targeting",
+    "Pedestrian evacuation and crowd dynamics in stadiums and transit stations",
+    "Artificial financial markets with heterogeneous traders to study bubbles and crashes",
+    "Land-use change and farmer decision models in agricultural economics",
+    "Tumor growth and immune cell interaction models in computational oncology"
+  ],
+  "industryIds": [
+    "industry-public-health",
+    "industry-urban-development",
+    "industry-financial-services",
+    "industry-transportation",
+    "industry-government",
+    "industry-agriculture",
+    "industry-retail"
+  ],
+  "toolIds": [
+    "tool-mesa",
+    "tool-netlogo",
+    "tool-repast-simphony",
+    "tool-anylogic",
+    "tool-matsim",
+    "tool-julia",
+    "tool-salib"
+  ],
+  "educationalExamples": [
+    "Recreate Schelling's segregation model and show that mild individual preferences produce strong neighborhood segregation",
+    "Build a NetLogo wolf–sheep predation model and compare its oscillations with the Lotka–Volterra equations",
+    "Implement the Boids flocking rules (separation, alignment, cohesion) and observe flock formation"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-schelling-segregation-model",
+      "name": "Schelling segregation model",
+      "description": "Agents on a grid relocate when the fraction of like neighbors falls below a tolerance threshold; a canonical demonstration of emergence.",
+      "useCase": "Teaching emergence and studying residential sorting"
+    },
+    {
+      "id": "algorithm-boids-flocking",
+      "name": "Boids flocking rules",
+      "description": "Reynolds' three local steering rules—separation, alignment and cohesion—produce realistic flocking without a leader.",
+      "useCase": "Animal collective motion, crowd animation and swarm robotics prototypes",
+      "complexity": "O(n^2) naive, O(n log n) with spatial hashing"
+    },
+    {
+      "id": "algorithm-synthetic-population-generation",
+      "name": "Synthetic population generation",
+      "description": "Creates statistically representative agents and households by iterative proportional fitting or combinatorial optimization against census marginals.",
+      "useCase": "Initializing realistic city- or nation-scale epidemic and transport ABMs"
+    },
+    {
+      "id": "algorithm-social-force-model",
+      "name": "Social force model",
+      "description": "Treats pedestrians as particles driven by desired velocity plus repulsive forces from other people and walls.",
+      "useCase": "Evacuation planning and pedestrian flow design"
+    },
+    {
+      "id": "algorithm-bounded-rational-decision-rules",
+      "name": "Bounded-rational and learning decision rules",
+      "description": "Agents use heuristics, satisficing, reinforcement learning or imitation instead of full optimization, often calibrated from experiments.",
+      "useCase": "Behavioral economics, technology adoption and farmer decision models"
+    },
+    {
+      "id": "algorithm-pattern-oriented-modeling",
+      "name": "Pattern-oriented modeling",
+      "description": "Calibrates and validates ABMs by requiring them to reproduce several independent observed patterns at different scales simultaneously.",
+      "useCase": "Reducing parameter uncertainty and structural ambiguity in ecological and social ABMs"
+    },
+    {
+      "id": "algorithm-approximate-bayesian-computation-abm",
+      "name": "Approximate Bayesian computation for ABMs",
+      "description": "Accepts parameter draws whose simulated summary statistics fall close to observed statistics, providing posteriors when the likelihood is intractable.",
+      "useCase": "Calibrating stochastic simulators to aggregate data",
+      "complexity": "Many thousands of simulator runs"
+    },
+    {
+      "id": "algorithm-odd-protocol",
+      "name": "ODD protocol documentation",
+      "description": "The Overview, Design concepts, Details protocol standardizes how ABMs are described so they can be reviewed and replicated.",
+      "useCase": "Transparent publication and replication of agent-based models"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-discrete-event-simulation",
+    "method-system-dynamics",
+    "method-cellular-automata",
+    "method-network-modeling",
+    "method-game-theory",
+    "method-swarm-intelligence"
+  ],
+  "equations": [
+    {
+      "name": "Generic agent update",
+      "latex": "s_i(t+1) = F\\big(s_i(t),\\, \\{ s_j(t) : j \\in \\mathcal{N}_i \\},\\, e(t),\\, \\xi_i(t)\\big)",
+      "description": "Each agent's next state depends on its own state, the states of its neighbors, the environment and random influences; macroscopic observables are aggregates over agents.",
+      "variables": [
+        {
+          "symbol": "s_i",
+          "meaning": "state of agent i"
+        },
+        {
+          "symbol": "\\mathcal{N}_i",
+          "meaning": "neighbors of agent i"
+        },
+        {
+          "symbol": "e",
+          "meaning": "environment state"
+        },
+        {
+          "symbol": "\\xi_i",
+          "meaning": "random term"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Dynamic models of segregation",
+      "authors": [
+        "Thomas C. Schelling"
+      ],
+      "year": 1971,
+      "type": "article",
+      "venue": "The Journal of Mathematical Sociology",
+      "peerReviewed": true,
+      "doi": "10.1080/0022250X.1971.9989794"
+    },
+    {
+      "title": "Growing Artificial Societies: Social Science from the Bottom Up",
+      "authors": [
+        "Joshua M. Epstein",
+        "Robert Axtell"
+      ],
+      "year": 1996,
+      "type": "book",
+      "publisher": "Brookings Institution Press and MIT Press"
+    },
+    {
+      "title": "Agent-Based and Individual-Based Modeling: A Practical Introduction",
+      "authors": [
+        "Steven F. Railsback",
+        "Volker Grimm"
+      ],
+      "year": 2019,
+      "type": "book",
+      "publisher": "Princeton University Press"
+    },
+    {
+      "title": "Agent-based modeling: Methods and techniques for simulating human systems",
+      "authors": [
+        "Eric Bonabeau"
+      ],
+      "year": 2002,
+      "type": "article",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "peerReviewed": true,
+      "doi": "10.1073/pnas.082080899"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "agents",
+    "emergence",
+    "heterogeneity",
+    "individual-based model",
+    "complex adaptive systems",
+    "NetLogo"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

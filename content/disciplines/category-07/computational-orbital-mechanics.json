@@ -1,0 +1,302 @@
+{
+  "id": "discipline-computational-orbital-mechanics",
+  "slug": "computational-orbital-mechanics",
+  "name": "Computational orbital mechanics",
+  "aliases": [
+    "Astrodynamics",
+    "Computational astrodynamics",
+    "Spaceflight dynamics"
+  ],
+  "primaryCategoryId": "category-07",
+  "categoryIds": [
+    "category-07"
+  ],
+  "summary": "Computational orbital mechanics computes, predicts and optimizes the trajectories of satellites and spacecraft, including orbit propagation with perturbations, orbit determination, maneuver design and collision avoidance.",
+  "beginnerExplanation": "Thousands of satellites circle Earth, and spacecraft fly to the Moon, Mars and beyond. Getting them where they need to be means calculating paths through space precisely: how Earth's slightly squashed shape and its thin upper atmosphere bend an orbit, how much rocket thrust is needed to change course, and when two objects might collide. Computational orbital mechanics provides these calculations. It turns radar and telescope tracking data into accurate orbits, plans fuel-efficient routes between planets, and warns operators when a satellite needs to dodge a piece of space debris.",
+  "technicalExplanation": "Orbit propagation integrates the perturbed two-body equations using Cowell's method with high-order adaptive or fixed-step integrators (Runge–Kutta–Fehlberg, Dormand–Prince, Gauss–Jackson multistep), Encke's method or element-based variation-of-parameters formulations (equinoctial elements avoid singularities). Force models include spherical-harmonic geopotentials (EGM2008, J2 secular effects), third-body Sun/Moon gravity from JPL ephemerides, atmospheric drag with density models (NRLMSISE-00, JB2008) driven by space weather, solar radiation pressure and relativistic corrections. Analytical and semi-analytical theories such as SGP4/SDP4 propagate two-line element sets for catalog-scale tracking. Orbit determination fits states to radar, optical, laser-ranging and GNSS observations using batch weighted least squares or extended/unscented Kalman filters with covariance realism. Trajectory design solves Lambert's problem for two-point boundary conditions, builds porkchop plots for launch windows, uses patched conics, gravity assists, and circular-restricted three-body dynamics (Lagrange-point halo orbits, invariant manifolds). Low-thrust and optimal-control problems are solved with direct collocation, multiple shooting and indirect (Pontryagin) methods. Conjunction assessment computes probability of collision from propagated covariances.",
+  "studies": "Motion of artificial satellites and spacecraft under gravity and perturbing forces, the estimation of their orbits from tracking data, and the design and optimization of trajectories and maneuvers.",
+  "uses": [
+    "Propagating satellite orbits for operations, coverage and lifetime analysis",
+    "Determining orbits from radar, optical and GNSS tracking measurements",
+    "Designing interplanetary transfers and gravity-assist trajectories",
+    "Planning station-keeping and constellation maintenance maneuvers",
+    "Assessing collision risk between satellites and space debris"
+  ],
+  "problemsSolved": [
+    "Predicting where a spacecraft will be despite perturbations",
+    "Minimizing propellant needed for transfers and station-keeping",
+    "Avoiding collisions in increasingly crowded orbits",
+    "Planning reentry and end-of-life disposal safely"
+  ],
+  "buildIdeas": [
+    "A Cowell propagator with J2 and drag that predicts the decay of a low-Earth-orbit satellite",
+    "A Lambert-solver porkchop plot for Earth–Mars transfers",
+    "An SGP4-based satellite pass predictor for a ground station",
+    "An extended Kalman filter that estimates an orbit from simulated range and angle measurements"
+  ],
+  "inputs": [
+    "Initial state vectors or orbital elements (including TLEs)",
+    "Gravity field, atmosphere and ephemeris models",
+    "Tracking observations with uncertainties",
+    "Spacecraft properties (mass, area, thrust, drag and reflectivity coefficients)"
+  ],
+  "outputs": [
+    "Propagated ephemerides and ground tracks",
+    "Estimated orbits with covariance",
+    "Maneuver plans and Δv budgets",
+    "Conjunction and collision-probability assessments"
+  ],
+  "howItWorks": {
+    "inputs": "Initial states, spacecraft properties, environment models and tracking data define the trajectory problem.",
+    "model": "Perturbed two-body or restricted three-body dynamics with geopotential, drag, third-body and radiation-pressure forces.",
+    "processing": "Numerical or analytical propagation, statistical orbit determination and trajectory optimization are run, often iteratively.",
+    "outputs": "Ephemerides, maneuver plans and risk assessments support mission operations and design."
+  },
+  "conceptIds": [
+    "concept-keplers-equation",
+    "concept-orbital-elements",
+    "concept-lamberts-problem",
+    "concept-hohmann-transfer",
+    "concept-j2-perturbation",
+    "concept-orbit-determination",
+    "concept-sgp4-orbit-propagator",
+    "concept-restricted-three-body-problem"
+  ],
+  "mathematicalFoundationIds": [
+    "math-classical-mechanics",
+    "math-ordinary-differential-equations",
+    "math-control-theory",
+    "math-optimization-theory",
+    "math-statistics",
+    "math-numerical-analysis"
+  ],
+  "algorithms": [
+    "Cowell and Encke propagation",
+    "Gauss–Jackson and Dormand–Prince integrators",
+    "SGP4/SDP4 analytical propagation",
+    "Batch least squares and Kalman filtering",
+    "Lambert solvers (universal variables, Izzo)",
+    "Direct collocation and multiple shooting optimization"
+  ],
+  "models": [
+    "Spherical-harmonic geopotential (EGM2008)",
+    "NRLMSISE-00 and JB2008 atmospheric density",
+    "Circular restricted three-body problem",
+    "Solar radiation pressure models"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-mathematical-optimization",
+    "method-control-theory",
+    "method-data-assimilation",
+    "method-uncertainty-quantification"
+  ],
+  "industries": [
+    {
+      "id": "industry-space-exploration",
+      "explanation": "Interplanetary missions depend on trajectory design and navigation to reach targets with limited propellant and precise timing."
+    },
+    {
+      "id": "industry-telecommunications",
+      "explanation": "Satellite communication constellations require orbit maintenance, coverage analysis and collision avoidance for thousands of spacecraft."
+    },
+    {
+      "id": "industry-aerospace",
+      "explanation": "Launch providers and satellite manufacturers design ascent trajectories, orbit insertion and deorbit maneuvers with astrodynamics software."
+    },
+    {
+      "id": "industry-government",
+      "explanation": "Space surveillance agencies maintain debris catalogs and issue conjunction warnings using orbit determination and propagation."
+    },
+    {
+      "id": "industry-insurance",
+      "explanation": "Satellite insurers assess collision and orbital-lifetime risks informed by conjunction statistics and propagation models."
+    }
+  ],
+  "applications": [
+    "Mission trajectory design",
+    "Satellite operations and station-keeping",
+    "Space-debris tracking and conjunction assessment",
+    "GNSS precise orbit determination"
+  ],
+  "toolIds": [
+    "tool-python",
+    "tool-numpy",
+    "tool-scipy",
+    "tool-astropy",
+    "tool-casadi",
+    "tool-matlab"
+  ],
+  "datasets": [
+    "CelesTrak and Space-Track two-line element catalogs",
+    "JPL planetary ephemerides (DE series)",
+    "EGM2008 Earth gravitational model"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-celestial-mechanics",
+      "explanation": "Celestial mechanics studies natural bodies over long times, while orbital mechanics focuses on engineered trajectories and near-term accuracy."
+    },
+    {
+      "id": "discipline-computational-flight-dynamics",
+      "explanation": "Flight dynamics covers atmospheric and launch-vehicle motion that hands off to orbital phases."
+    },
+    {
+      "id": "discipline-computational-control-engineering",
+      "explanation": "Optimal control and estimation methods drive maneuver design and orbit determination."
+    },
+    {
+      "id": "discipline-computational-space-physics",
+      "explanation": "Space weather changes atmospheric density and hence drag on low-Earth-orbit satellites."
+    },
+    {
+      "id": "discipline-computational-optimization",
+      "explanation": "Trajectory optimization is a demanding nonlinear optimal-control problem."
+    }
+  ],
+  "prerequisites": [
+    "Classical mechanics and the two-body problem",
+    "Linear algebra and ODEs",
+    "Estimation theory and numerical optimization"
+  ],
+  "prerequisiteIds": [
+    "math-classical-mechanics",
+    "math-ordinary-differential-equations",
+    "math-optimization-theory"
+  ],
+  "limitations": [
+    "Atmospheric drag is hard to predict because upper-atmosphere density varies with uncertain space weather.",
+    "Two-line element sets and SGP4 have limited accuracy, so conjunction warnings based on them include many false alarms.",
+    "Covariance realism is difficult to maintain, making collision probabilities uncertain.",
+    "Low-thrust and multi-body trajectory optimization problems are highly nonconvex with many local optima."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Astrodynamics engineer",
+    "Mission design engineer",
+    "Flight dynamics/navigation engineer",
+    "Space situational awareness analyst"
+  ],
+  "computationalRequirements": "Single-orbit propagation and Lambert solutions run instantly on laptops; catalog-wide conjunction screening and Monte Carlo mission analysis use clusters.",
+  "learningResources": [
+    {
+      "title": "Fundamentals of Astrodynamics and Applications",
+      "type": "book",
+      "authors": [
+        "David A. Vallado"
+      ]
+    },
+    {
+      "title": "Orbital Mechanics for Engineering Students",
+      "type": "book",
+      "authors": [
+        "Howard D. Curtis"
+      ]
+    },
+    {
+      "title": "Satellite Orbits: Models, Methods and Applications",
+      "type": "book",
+      "authors": [
+        "Oliver Montenbruck",
+        "Eberhard Gill"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Fundamentals of Astrodynamics and Applications",
+      "authors": [
+        "David A. Vallado"
+      ],
+      "year": 2013,
+      "type": "book",
+      "publisher": "Microcosm Press"
+    },
+    {
+      "title": "Satellite Orbits: Models, Methods and Applications",
+      "authors": [
+        "Oliver Montenbruck",
+        "Eberhard Gill"
+      ],
+      "year": 2000,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Revisiting Lambert's problem",
+      "authors": [
+        "Dario Izzo"
+      ],
+      "year": 2015,
+      "type": "article",
+      "venue": "Celestial Mechanics and Dynamical Astronomy",
+      "doi": "10.1007/s10569-014-9587-y",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Perturbed two-body equation of motion",
+      "latex": "\\ddot{\\mathbf{r}} = -\\frac{\\mu}{r^3}\\mathbf{r} + \\mathbf{a}_{\\mathrm{pert}}",
+      "description": "Keplerian acceleration plus perturbing accelerations from non-spherical gravity, drag, third bodies and radiation pressure.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{r}",
+          "meaning": "position vector"
+        },
+        {
+          "symbol": "\\mu",
+          "meaning": "gravitational parameter GM of the central body"
+        },
+        {
+          "symbol": "\\mathbf{a}_{\\mathrm{pert}}",
+          "meaning": "sum of perturbing accelerations"
+        }
+      ]
+    },
+    {
+      "name": "J2 nodal regression rate",
+      "latex": "\\dot{\\Omega} = -\\frac{3}{2}\\, n\\, J_2 \\left(\\frac{R_E}{p}\\right)^2 \\cos i",
+      "description": "Secular drift of the ascending node caused by Earth's oblateness, exploited for sun-synchronous orbits.",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "mean motion"
+        },
+        {
+          "symbol": "J_2",
+          "meaning": "second zonal harmonic"
+        },
+        {
+          "symbol": "R_E",
+          "meaning": "Earth equatorial radius"
+        },
+        {
+          "symbol": "p",
+          "meaning": "semi-latus rectum"
+        },
+        {
+          "symbol": "i",
+          "meaning": "inclination"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-optimization",
+    "engine-numerical",
+    "engine-uncertainty-quantification"
+  ],
+  "keywords": [
+    "astrodynamics",
+    "orbit propagation",
+    "orbit determination",
+    "Lambert problem",
+    "space debris",
+    "trajectory optimization",
+    "satellites"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

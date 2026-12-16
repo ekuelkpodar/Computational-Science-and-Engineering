@@ -1,0 +1,76 @@
+{
+  "id": "concept-huffman-coding",
+  "slug": "huffman-coding",
+  "name": "Huffman coding",
+  "aliases": [],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-information-theory"
+  ],
+  "plainDefinition": "A method for compressing data by giving short codes to common symbols and longer codes to rare ones, so the total message is as short as possible.",
+  "scientificDefinition": "Huffman coding constructs an optimal prefix-free code for a known symbol distribution by repeatedly merging the two least probable symbols into a node of a binary tree; the expected codeword length L satisfies H(X) ≤ L < H(X) + 1, and no other symbol-by-symbol prefix code has a smaller expected length.",
+  "purpose": "It is a simple, optimal building block for lossless compression in file formats and media codecs, often combined with transforms or dictionary methods.",
+  "howItWorks": "Start with each symbol as a leaf weighted by its frequency. Repeatedly remove the two lowest-weight nodes, join them under a new parent with the summed weight, and reinsert it, using a priority queue for O(n log n) time. Reading the path from root to leaf (0 for left, 1 for right) gives each symbol's codeword; the prefix property allows unambiguous decoding.",
+  "whyItMatters": "Huffman codes appear inside DEFLATE (ZIP, PNG, gzip) and JPEG, and they illustrate how Shannon entropy becomes a practical compression limit.",
+  "example": "For symbols A, B, C, D with probabilities 0.5, 0.25, 0.125, 0.125, Huffman codes 0, 10, 110, 111 give expected length 1.75 bits, exactly equal to the entropy because all probabilities are powers of 1/2.",
+  "industryIds": [
+    "industry-media-and-entertainment",
+    "industry-telecommunications",
+    "industry-software-engineering"
+  ],
+  "relatedConceptIds": [
+    "concept-shannon-entropy",
+    "concept-normalized-compression-distance"
+  ],
+  "methodIds": [
+    "method-information-theory"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Optimality bound",
+    "latex": "H(X) \\le \\bar{L}_{\\mathrm{Huffman}} < H(X) + 1",
+    "description": "Expected Huffman code length lies within one bit of the entropy.",
+    "variables": [
+      {
+        "symbol": "\\bar{L}",
+        "meaning": "expected codeword length"
+      },
+      {
+        "symbol": "H(X)",
+        "meaning": "source entropy"
+      }
+    ]
+  },
+  "limitations": "Codes must use whole bits per symbol, wasting up to one bit per symbol for highly skewed distributions (arithmetic and asymmetric numeral system coding do better), and the symbol distribution must be known or transmitted; it does not exploit dependencies between symbols by itself.",
+  "references": [
+    {
+      "title": "A method for the construction of minimum-redundancy codes",
+      "authors": [
+        "David A. Huffman"
+      ],
+      "year": 1952,
+      "type": "article",
+      "venue": "Proceedings of the IRE",
+      "peerReviewed": true
+    },
+    {
+      "title": "Elements of Information Theory",
+      "authors": [
+        "Thomas M. Cover",
+        "Joy A. Thomas"
+      ],
+      "year": 2006,
+      "type": "book",
+      "publisher": "Wiley-Interscience"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "prefix code",
+    "lossless compression",
+    "entropy coding",
+    "DEFLATE"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

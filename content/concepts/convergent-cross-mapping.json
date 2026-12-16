@@ -1,0 +1,67 @@
+{
+  "id": "concept-convergent-cross-mapping",
+  "slug": "convergent-cross-mapping",
+  "name": "Convergent cross mapping",
+  "aliases": [
+    "CCM",
+    "Empirical dynamic modeling causality test"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-ecosystem-dynamics"
+  ],
+  "plainDefinition": "A method for detecting whether one variable drives another in a nonlinear system using only their time series, by checking whether the effect variable's history can reconstruct the cause.",
+  "scientificDefinition": "Convergent cross mapping (CCM) tests for causal coupling in deterministic nonlinear dynamical systems by reconstructing a shadow attractor from time-delay embeddings of one variable (Takens' theorem) and measuring how well nearest neighbors on that manifold predict another variable; cross-map skill that increases with library length indicates the predicted variable causally influences the embedded one.",
+  "purpose": "It identifies interactions in ecosystems where correlation is misleading because of nonlinearity and state-dependent effects.",
+  "howItWorks": "Choose embedding dimension E and lag; build delay vectors of Y. For each time point, find E+1 nearest neighbors in Y's manifold and use weighted averages of X at those times to estimate X. Compute correlation between estimates and observations for increasing library sizes; convergence signals that X drives Y.",
+  "whyItMatters": "It provides evidence of causation from observational ecological data where experiments are impossible, as part of empirical dynamic modeling.",
+  "example": "CCM applied to sardine, anchovy and sea surface temperature series indicated that temperature influences both fish, while the fish do not influence each other.",
+  "industryIds": [
+    "industry-food-and-beverage",
+    "industry-environmental-services"
+  ],
+  "relatedConceptIds": [
+    "concept-critical-slowing-down",
+    "concept-alternative-stable-states"
+  ],
+  "methodIds": [
+    "method-causal-inference",
+    "method-time-series-modeling",
+    "method-dynamical-systems"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Cross-map estimate",
+    "latex": "\\hat X(t)\\mid M_Y = \\sum_{i=1}^{E+1} w_i\\,X(t_i),\\qquad w_i \\propto \\exp\\!\\left(-\\frac{d(\\mathbf{y}_t,\\mathbf{y}_{t_i})}{d(\\mathbf{y}_t,\\mathbf{y}_{t_1})}\\right)",
+    "description": "X is estimated from its values at the times of the nearest neighbors of the delay vector of Y on its reconstructed manifold.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{y}_t",
+        "meaning": "delay-embedding vector of Y at time t"
+      },
+      {
+        "symbol": "t_i",
+        "meaning": "times of nearest neighbors"
+      },
+      {
+        "symbol": "E",
+        "meaning": "embedding dimension"
+      },
+      {
+        "symbol": "w_i",
+        "meaning": "distance-based weights"
+      }
+    ]
+  },
+  "limitations": "It requires long, deterministic-dominated time series, can fail under strong synchrony or stochastic forcing, and embedding choices affect results.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "causality",
+    "Takens embedding",
+    "nonlinear time series",
+    "empirical dynamic modeling"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

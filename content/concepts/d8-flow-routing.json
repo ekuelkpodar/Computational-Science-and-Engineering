@@ -1,0 +1,80 @@
+{
+  "id": "concept-d8-flow-routing",
+  "slug": "d8-flow-routing",
+  "name": "D8 flow routing",
+  "aliases": [
+    "D8 algorithm",
+    "Flow direction algorithm"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-geomorphology",
+    "discipline-computational-hydrology",
+    "discipline-geoinformatics"
+  ],
+  "plainDefinition": "A simple rule that sends the water from each grid cell of a terrain map to whichever of its eight neighbors is steepest downhill, so rivers and watersheds can be traced automatically.",
+  "scientificDefinition": "The D8 algorithm assigns each DEM cell a single flow direction toward the neighbor (of eight) with the steepest downslope gradient, after which flow accumulation counts upstream contributing cells to delineate channel networks and drainage basins; multiple-flow-direction and D∞ variants partition flow among neighbors.",
+  "purpose": "It extracts stream networks, catchment boundaries and contributing areas for hydrology, erosion modeling and landscape evolution.",
+  "howItWorks": "Pits are filled or breached so every cell drains to an outlet. Slopes to the eight neighbors are computed with diagonal distances of √2 cell sizes, the steepest is selected, and cells are processed from highest to lowest (or by topological sort) to accumulate upslope area. A threshold on accumulation defines channel heads.",
+  "whyItMatters": "Automatic, reproducible drainage extraction replaced manual digitizing and is embedded in nearly every GIS hydrology toolbox.",
+  "example": "Applying D8 to a 10 m DEM and thresholding at 1 km² of contributing area produces a stream network matching mapped rivers for flood-model setup.",
+  "industryIds": [
+    "industry-water-and-wastewater",
+    "industry-agriculture",
+    "industry-government",
+    "industry-civil-engineering"
+  ],
+  "relatedConceptIds": [
+    "concept-digital-elevation-model",
+    "concept-stream-power-law",
+    "concept-rainfall-runoff-model"
+  ],
+  "methodIds": [
+    "method-spatial-modeling",
+    "method-network-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Steepest-descent direction",
+    "latex": "d = \\arg\\max_{k \\in \\{1..8\\}} \\frac{z_0 - z_k}{\\Delta \\ell_k}, \\qquad \\Delta\\ell_k \\in \\{\\Delta x, \\sqrt{2}\\,\\Delta x\\}",
+    "description": "Flow goes to the neighbor with largest elevation drop per unit distance.",
+    "variables": [
+      {
+        "symbol": "z_0",
+        "meaning": "elevation of the cell"
+      },
+      {
+        "symbol": "z_k",
+        "meaning": "elevation of neighbor k"
+      },
+      {
+        "symbol": "\\Delta\\ell_k",
+        "meaning": "distance to neighbor k"
+      }
+    ]
+  },
+  "limitations": "Single-direction routing cannot represent divergent flow on hillslopes, produces parallel artifact channels on flat areas, and is sensitive to pit-filling choices.",
+  "references": [
+    {
+      "title": "The extraction of drainage networks from digital elevation data",
+      "authors": [
+        "John F. O'Callaghan",
+        "David M. Mark"
+      ],
+      "year": 1984,
+      "type": "article",
+      "venue": "Computer Vision, Graphics, and Image Processing",
+      "doi": "10.1016/S0734-189X(84)80011-0",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "flow accumulation",
+    "watershed delineation",
+    "drainage network",
+    "hydrology"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,71 @@
+{
+  "id": "concept-multiple-instance-learning",
+  "slug": "multiple-instance-learning",
+  "name": "Multiple-instance learning",
+  "aliases": [
+    "MIL",
+    "Weakly supervised bag learning"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-pathology",
+    "discipline-computational-radiology"
+  ],
+  "plainDefinition": "A way of training a model when you only know the label of a whole collection of pieces — such as “this slide contains cancer” — but not which pieces are responsible.",
+  "scientificDefinition": "A weakly supervised learning paradigm in which labels are attached to bags of instances; under the standard assumption a bag is positive if at least one instance is positive. Modern variants embed instances with a neural network and aggregate them by max, mean or learned attention pooling to produce bag-level predictions.",
+  "purpose": "To exploit abundant slide- or study-level labels (from reports) instead of expensive pixel-level annotations.",
+  "howItWorks": "Each whole-slide image is split into tiles (instances), encoded into feature vectors, and pooled into a slide representation; a classifier predicts the slide label, and gradients flow back through the pooling. Attention weights provide a heatmap of tiles that most influenced the prediction.",
+  "whyItMatters": "It made training on tens of thousands of clinically labeled slides feasible and underlies most slide-level computational pathology models.",
+  "example": "A model trained only on slide-level “metastasis present/absent” labels learns to assign high attention to the small tumor deposits within lymph-node slides.",
+  "industryIds": [
+    "industry-hospitals",
+    "industry-artificial-intelligence"
+  ],
+  "relatedConceptIds": [
+    "concept-whole-slide-image",
+    "concept-u-net"
+  ],
+  "methodIds": [
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Standard MIL assumption",
+    "latex": "Y_{\\text{bag}} = \\max_{k} y_k",
+    "description": "A bag is positive if any of its instances is positive; neural MIL relaxes this with differentiable pooling.",
+    "variables": [
+      {
+        "symbol": "y_k",
+        "meaning": "latent label of instance k"
+      },
+      {
+        "symbol": "Y_{\\text{bag}}",
+        "meaning": "observed bag label"
+      }
+    ]
+  },
+  "limitations": "Attention maps are not guaranteed to be faithful explanations, and models may exploit spurious bag-level correlates such as slide preparation artifacts.",
+  "references": [
+    {
+      "title": "Attention-based Deep Multiple Instance Learning",
+      "authors": [
+        "Maximilian Ilse",
+        "Jakub M. Tomczak",
+        "Max Welling"
+      ],
+      "year": 2018,
+      "type": "article",
+      "venue": "Proceedings of the 35th International Conference on Machine Learning (PMLR)",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "weak supervision",
+    "attention pooling",
+    "bags",
+    "slide-level labels"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,56 @@
+{
+  "id": "concept-bus-admittance-matrix",
+  "slug": "bus-admittance-matrix",
+  "name": "Bus admittance matrix",
+  "aliases": [
+    "Y-bus",
+    "Nodal admittance matrix"
+  ],
+  "conceptType": "data-structure",
+  "parentDisciplineIds": [
+    "discipline-computational-electrical-grid-modeling"
+  ],
+  "plainDefinition": "A table of numbers that records how easily current can flow between every pair of points (buses) in an electrical network; it is the grid's wiring diagram written as a matrix.",
+  "scientificDefinition": "The bus admittance matrix Y relates nodal current injections to bus voltages, I = Y V; diagonal elements are the sum of admittances connected to a bus and off-diagonal elements are the negatives of branch admittances, with transformer taps and shunts included; it is sparse, complex and symmetric for networks without phase shifters.",
+  "purpose": "It is the core network representation used in power-flow, short-circuit, state-estimation and optimization computations.",
+  "howItWorks": "Each branch's series admittance and line charging (π-model) is 'stamped' into the matrix entries of its two end buses; transformer models modify entries according to tap ratios; shunt devices add to diagonals. Because each bus connects to few others, Y is extremely sparse, and sparse factorization with good ordering makes large networks tractable.",
+  "whyItMatters": "Efficient construction and factorization of Y (and related Jacobians) is what lets operators solve networks with tens of thousands of buses in seconds.",
+  "example": "Switching out a line in a contingency study changes only four entries of Y, which allows fast updates rather than rebuilding the whole matrix.",
+  "industryIds": [
+    "industry-electricity"
+  ],
+  "relatedConceptIds": [
+    "concept-power-flow-equations",
+    "concept-per-unit-system",
+    "concept-dc-power-flow"
+  ],
+  "methodIds": [
+    "method-linear-algebra",
+    "method-network-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Nodal equations",
+    "latex": "\\mathbf{I} = Y\\mathbf{V}, \\qquad Y_{ii} = \\sum_{k \\ne i} y_{ik} + y_{i}^{\\text{sh}}, \\quad Y_{ik} = -y_{ik}",
+    "description": "Current injections related to voltages through the admittance matrix built from branch and shunt admittances.",
+    "variables": [
+      {
+        "symbol": "y_{ik}",
+        "meaning": "series admittance of branch between buses i and k"
+      },
+      {
+        "symbol": "y_i^{\\text{sh}}",
+        "meaning": "total shunt admittance at bus i"
+      }
+    ]
+  },
+  "limitations": "It represents only linear, balanced, steady-state network elements; unbalanced distribution grids require three-phase matrices and nonlinear devices must be modeled separately as injections.",
+  "difficulty": "intermediate",
+  "keywords": [
+    "Y-bus",
+    "sparse matrix",
+    "network model"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

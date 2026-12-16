@@ -1,0 +1,73 @@
+{
+  "id": "concept-read-mapping",
+  "slug": "read-mapping",
+  "name": "Read mapping",
+  "aliases": [
+    "Short-read alignment",
+    "Read alignment"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-genomics",
+    "discipline-computational-transcriptomics",
+    "discipline-computational-epigenomics"
+  ],
+  "plainDefinition": "Finding where each short piece of sequenced DNA or RNA came from in a known reference genome.",
+  "scientificDefinition": "Read mapping is the approximate string-matching task of locating, for each sequencing read, the reference position(s) that minimize edit distance or maximize an alignment score, typically using index-based seeding followed by local alignment and a mapping-quality estimate of placement uncertainty.",
+  "purpose": "Mapping places millions of reads on the reference so that coverage, variants, expression and protein–DNA binding can be measured position by position.",
+  "howItWorks": "The reference is pre-indexed (FM-index, hash table or minimizers). For each read, short seeds are looked up to find candidate locations, which are verified and scored with banded Smith–Waterman alignment. A mapping quality (MAPQ) is computed from the score gap between the best and second-best locations, flagging reads in repeats.",
+  "whyItMatters": "Mapping errors propagate directly into false variant calls and biased expression estimates, so mapper choice and parameters strongly affect downstream results.",
+  "example": "BWA-MEM maps 150-base Illumina reads from a tumor sample to GRCh38 before somatic mutation calling, assigning MAPQ 0 to reads from duplicated gene families.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-biotechnology",
+    "industry-agriculture"
+  ],
+  "relatedConceptIds": [
+    "concept-sequence-alignment",
+    "concept-burrows-wheeler-transform",
+    "concept-sequencing-coverage",
+    "concept-variant-calling"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Mapping quality",
+    "latex": "\\mathrm{MAPQ} = -10\\log_{10} P(\\text{read is mis-placed})",
+    "description": "Phred-scaled probability that the reported mapping location is wrong; reads that align equally well to several locations receive MAPQ near zero.",
+    "variables": [
+      {
+        "symbol": "\\mathrm{MAPQ}",
+        "meaning": "mapping quality score"
+      }
+    ]
+  },
+  "limitations": "Reads from repeats, segmental duplications or highly divergent regions map ambiguously or not at all, and mapping to a single reference biases against non-reference alleles.",
+  "references": [
+    {
+      "title": "Fast and accurate short read alignment with Burrows–Wheeler transform",
+      "authors": [
+        "Heng Li",
+        "Richard Durbin"
+      ],
+      "year": 2009,
+      "type": "article",
+      "venue": "Bioinformatics",
+      "doi": "10.1093/bioinformatics/btp324",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "BWA",
+    "Bowtie2",
+    "minimap2",
+    "MAPQ",
+    "SAM/BAM"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

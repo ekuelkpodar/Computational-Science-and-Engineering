@@ -1,0 +1,138 @@
+{
+  "id": "principle-optimization",
+  "slug": "optimization",
+  "name": "Optimization",
+  "icon": "Target",
+  "summary": "Optimization is the search for the best choice among alternatives according to an objective, subject to constraints, and also a lens for explaining why natural systems take the forms they do.",
+  "explanation": "Optimization appears in two roles. As a tool, it finds designs, schedules, portfolios and model parameters that minimize cost or maximize performance subject to constraints, using linear, nonlinear, integer, stochastic and multi-objective programming, gradient methods, and heuristics such as evolutionary algorithms and simulated annealing. As an explanatory principle, it describes natural behavior: light follows paths of stationary time (Fermat), mechanical systems follow paths of stationary action, physical systems at equilibrium minimize free energy, and organisms are often modeled as approximate optimizers shaped by selection. Key concepts that transfer across fields include objective functions, feasible sets, local versus global optima, convexity, Lagrange multipliers and duality (which in economics become shadow prices), Pareto fronts for trade-offs, and the exploration-exploitation dilemma. The computational difficulty ranges from polynomial-time convex problems to NP-hard combinatorial ones.",
+  "applications": [
+    {
+      "domain": "Physics",
+      "title": "Variational principles and energy minimization",
+      "disciplineId": "discipline-computational-classical-mechanics",
+      "modeled": "Equilibrium configurations and trajectories of physical systems.",
+      "systemRepresentation": "Action or energy functionals minimized or made stationary over configurations; finite-element energy methods.",
+      "changesOverTime": "Systems evolve along stationary-action paths or relax toward minimum-energy states.",
+      "assumptions": "Conservative or dissipative systems with well-defined energy functionals; smooth configuration space.",
+      "sharedProperties": "Objective functions, constraints and Lagrange multipliers are used identically in engineering and economics.",
+      "analogyBreaksDown": "Nature does not 'search' for optima; variational principles are mathematical reformulations of physical laws, and stationary paths need not be minima."
+    },
+    {
+      "domain": "Engineering",
+      "title": "Structural and topology optimization",
+      "disciplineId": "discipline-computational-generative-design",
+      "modeled": "Lightweight structures that meet stiffness and strength requirements.",
+      "systemRepresentation": "Finite-element models with design variables for material distribution; gradient-based optimizers using adjoint sensitivities.",
+      "changesOverTime": "The design is iteratively updated until an optimum material layout emerges.",
+      "assumptions": "Linear elasticity, specified loads, penalization schemes for intermediate densities, manufacturability constraints.",
+      "sharedProperties": "Trade-off between performance and resource use, comparable to biological structures shaped by selection.",
+      "analogyBreaksDown": "Engineering objectives are explicit and chosen by designers; biological forms reflect history and multiple conflicting pressures, so 'optimal bone' analogies are suggestive at best."
+    },
+    {
+      "domain": "Economics",
+      "title": "Utility maximization and market equilibrium",
+      "disciplineId": "discipline-computational-general-equilibrium",
+      "modeled": "Choices of consumers and firms and the prices that clear markets.",
+      "systemRepresentation": "Constrained optimization problems for agents (utility and profit maximization) coupled by market-clearing conditions.",
+      "changesOverTime": "Equilibrium prices and allocations shift in response to policy or technology changes.",
+      "assumptions": "Rational agents, convex preferences and technologies, complete markets.",
+      "sharedProperties": "Lagrange multipliers (shadow prices) and duality appear exactly as in physics and engineering.",
+      "analogyBreaksDown": "Human decisions are bounded, habitual and social; the optimizing agent is a modeling assumption, not an observed mechanism."
+    },
+    {
+      "domain": "Biology",
+      "title": "Optimality in evolved biological systems",
+      "disciplineId": "discipline-computational-evolutionary-biology",
+      "modeled": "Why organisms have particular foraging strategies, metabolic fluxes or vascular branching patterns.",
+      "systemRepresentation": "Optimality models and flux balance analysis maximizing growth or energy efficiency under constraints.",
+      "changesOverTime": "Evolution moves populations toward approximately optimal phenotypes over generations.",
+      "assumptions": "Selection is strong relative to drift; the objective (e.g. growth rate) captures fitness; constraints are known.",
+      "sharedProperties": "Constrained optimization over a feasible set, as in engineering design.",
+      "analogyBreaksDown": "Evolution is not a global optimizer: it is constrained by history, drift and trade-offs, and the 'objective' is inferred after the fact."
+    },
+    {
+      "domain": "Computer science",
+      "title": "Training machine-learning models",
+      "disciplineId": "discipline-computational-optimization",
+      "modeled": "Parameter values that minimize prediction error on data.",
+      "systemRepresentation": "Empirical risk minimization over network weights using stochastic gradient descent and adaptive variants.",
+      "changesOverTime": "Weights are updated over many iterations; loss decreases.",
+      "assumptions": "Differentiable loss, representative training data, regularization to control overfitting.",
+      "sharedProperties": "Gradient-based descent on high-dimensional landscapes, analogous to energy minimization.",
+      "analogyBreaksDown": "The goal is generalization to unseen data, not the minimum of the training loss itself, so the 'optimum' is not the desired end state as it is in design problems."
+    }
+  ],
+  "mathematicalForms": [
+    {
+      "name": "Constrained optimization problem",
+      "latex": "\\min_{\\mathbf{x}} f(\\mathbf{x}) \\quad \\text{s.t.} \\quad g_i(\\mathbf{x}) \\le 0,\\; h_j(\\mathbf{x}) = 0",
+      "description": "General form of minimizing an objective subject to inequality and equality constraints.",
+      "variables": [
+        {
+          "symbol": "f",
+          "meaning": "objective function"
+        },
+        {
+          "symbol": "g_i",
+          "meaning": "inequality constraints"
+        },
+        {
+          "symbol": "h_j",
+          "meaning": "equality constraints"
+        }
+      ]
+    },
+    {
+      "name": "Lagrangian",
+      "latex": "\\mathcal{L}(\\mathbf{x}, \\boldsymbol{\\lambda}) = f(\\mathbf{x}) + \\sum_j \\lambda_j h_j(\\mathbf{x})",
+      "description": "Combines objective and constraints; multipliers measure the sensitivity of the optimum to constraints (shadow prices).",
+      "variables": [
+        {
+          "symbol": "\\lambda_j",
+          "meaning": "Lagrange multipliers"
+        }
+      ]
+    },
+    {
+      "name": "Principle of stationary action",
+      "latex": "\\delta S = \\delta\\int_{t_1}^{t_2} L(q, \\dot{q}, t)\\,dt = 0",
+      "description": "Physical trajectories make the action stationary.",
+      "variables": [
+        {
+          "symbol": "S",
+          "meaning": "action"
+        },
+        {
+          "symbol": "L",
+          "meaning": "Lagrangian (kinetic minus potential energy)"
+        }
+      ]
+    }
+  ],
+  "caution": "Optimization equations describe physical laws, engineering designs, economic choices, evolved organisms and learning algorithms, but only engineers and algorithms actually optimize an explicit objective. Physical variational principles are reformulations of laws, economic optimization is a behavioral assumption, and evolutionary optimality is approximate and historical. Similar Lagrangians do not imply that systems pursue goals.",
+  "relatedPrincipleIds": [
+    "principle-constraints",
+    "principle-control",
+    "principle-evolution",
+    "principle-adaptation",
+    "principle-energy"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-evolutionary-computation",
+    "method-constraint-programming",
+    "method-machine-learning",
+    "method-swarm-intelligence"
+  ],
+  "keywords": [
+    "objective function",
+    "constrained optimization",
+    "Lagrange multiplier",
+    "variational principle",
+    "Pareto optimality",
+    "gradient descent"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

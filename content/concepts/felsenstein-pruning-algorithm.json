@@ -1,0 +1,73 @@
+{
+  "id": "concept-felsenstein-pruning-algorithm",
+  "slug": "felsenstein-pruning-algorithm",
+  "name": "Felsenstein pruning algorithm",
+  "aliases": [
+    "Pruning algorithm",
+    "Felsenstein's algorithm"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-evolutionary-biology"
+  ],
+  "plainDefinition": "An efficient method for calculating how likely a set of DNA sequences is, given a particular evolutionary tree, by working upward from the tips to the root.",
+  "scientificDefinition": "Felsenstein's pruning algorithm computes the likelihood of aligned sequence data on a phylogeny under a Markov substitution model by post-order dynamic programming, storing at each node the conditional likelihood of the descendant data for each possible ancestral state; cost is linear in the number of taxa and sites.",
+  "purpose": "It makes maximum-likelihood and Bayesian phylogenetics computationally feasible by avoiding enumeration of all ancestral state combinations.",
+  "howItWorks": "At the tips, conditional likelihoods are 1 for the observed base and 0 otherwise. At each internal node, for every state, the algorithm multiplies over children the sum over child states of the transition probability times the child's conditional likelihood. At the root, values are weighted by equilibrium frequencies and summed; site likelihoods are multiplied (log-summed) across sites.",
+  "whyItMatters": "Every likelihood-based phylogenetics program evaluates it millions of times, so its efficiency and vectorization determine the speed of tree inference.",
+  "example": "For four taxa and a 1,000-site alignment, the algorithm evaluates each tree's likelihood in milliseconds instead of summing over 4² ancestral states per site at two internal nodes explicitly.",
+  "industryIds": [
+    "industry-public-health",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-nucleotide-substitution-model",
+    "concept-phylogenetic-tree"
+  ],
+  "methodIds": [
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Pruning recursion",
+    "latex": "L_k(s) = \\prod_{c\\in\\{l,r\\}}\\left[\\sum_{s'} P_{s s'}(t_c)\\,L_c(s')\\right]",
+    "description": "Conditional likelihood of the data below node k given state s, computed from its two children.",
+    "variables": [
+      {
+        "symbol": "L_k(s)",
+        "meaning": "conditional likelihood at node k for state s"
+      },
+      {
+        "symbol": "P_{ss'}(t_c)",
+        "meaning": "transition probability along the branch to child c"
+      },
+      {
+        "symbol": "t_c",
+        "meaning": "branch length to child c"
+      }
+    ]
+  },
+  "limitations": "It assumes independent sites and a fixed tree, and numerical underflow requires rescaling on large trees.",
+  "references": [
+    {
+      "title": "Evolutionary trees from DNA sequences: a maximum likelihood approach",
+      "authors": [
+        "Joseph Felsenstein"
+      ],
+      "year": 1981,
+      "type": "article",
+      "venue": "Journal of Molecular Evolution",
+      "peerReviewed": true,
+      "doi": "10.1007/BF01734359"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "phylogenetic likelihood",
+    "dynamic programming",
+    "maximum likelihood",
+    "post-order traversal"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

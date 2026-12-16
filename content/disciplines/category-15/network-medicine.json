@@ -1,0 +1,267 @@
+{
+  "id": "discipline-network-medicine",
+  "slug": "network-medicine",
+  "name": "Network medicine",
+  "aliases": [
+    "Network-based medicine",
+    "Interactome medicine"
+  ],
+  "primaryCategoryId": "category-15",
+  "categoryIds": [
+    "category-15"
+  ],
+  "summary": "Network medicine treats disease as a localized perturbation of the molecular interaction network, using graph analysis of the human interactome to find disease genes, modules, comorbidities and repurposable drugs.",
+  "beginnerExplanation": "Genes and proteins do not work alone; they form a huge web of interactions. Network medicine draws that web as a graph — proteins are dots and their interactions are lines — and then asks where a disease sits in it. Genes linked to the same disease tend to cluster in the same neighborhood of the web. That idea makes it possible to predict new disease genes from their neighbors, to explain why two diseases often occur together when their neighborhoods overlap, and to look for existing drugs whose targets sit close to a disease’s neighborhood, which is a way of proposing drug repurposing candidates for experimental testing.",
+  "technicalExplanation": "The substrate is the human interactome assembled from protein–protein interaction screens, regulatory and metabolic networks and curated literature, acknowledging incompleteness and literature bias. Disease genes are mapped and tested for clustering with measures such as the largest connected component size and shortest-path-based module size against degree-preserving randomizations. Module detection uses community-detection algorithms, diffusion and random-walk-with-restart propagation, and DIAMOnD-style iterative expansion. Disease–disease relationships are quantified by network separation S_AB comparing within- and between-disease distances, which correlates with comorbidity and shared expression. Drug repurposing uses network proximity between drug-target sets and disease modules, with degree-matched null models for significance, and increasingly graph neural networks and knowledge-graph embeddings over multi-relational biomedical graphs. Validation requires experimental follow-up or independent clinical evidence, since proximity is correlative. Confounders include degree bias (well-studied proteins have many edges), tissue-specific rewiring ignored by generic interactomes, and inconsistent disease-gene annotation.",
+  "studies": "The organization of disease-associated genes and drug targets within molecular interaction networks, and what network structure implies about disease mechanisms, comorbidity and therapeutic opportunities.",
+  "uses": [
+    "Predicting new disease-associated genes from network neighborhoods",
+    "Identifying disease modules in the interactome",
+    "Quantifying network overlap between diseases to explain comorbidity",
+    "Prioritizing drug repurposing candidates by network proximity",
+    "Integrating multi-omic data onto network scaffolds"
+  ],
+  "problemsSolved": [
+    "Incomplete lists of genes underlying complex diseases",
+    "Unexplained patterns of comorbidity between apparently unrelated conditions",
+    "High cost and failure rate of developing new drugs from scratch",
+    "Fragmented molecular evidence spread across many data types"
+  ],
+  "buildIdeas": [
+    "A disease-module analysis on a public protein–protein interaction network using NetworkX with degree-preserving randomization",
+    "A random-walk-with-restart gene prioritization from a seed gene set",
+    "A network-proximity screen of drug-target sets against a disease module"
+  ],
+  "inputs": [
+    "Protein–protein interaction and regulatory networks",
+    "Disease–gene association sets (e.g. from GWAS catalogs and OMIM)",
+    "Drug–target annotations",
+    "Expression and multi-omic profiles"
+  ],
+  "outputs": [
+    "Ranked candidate disease genes",
+    "Disease modules and their boundaries",
+    "Network separation scores between diseases",
+    "Ranked repurposing candidates with significance estimates"
+  ],
+  "howItWorks": {
+    "inputs": "Interaction networks, disease–gene associations and drug–target data are assembled and harmonized to common identifiers.",
+    "model": "Graph models of the interactome with diffusion, proximity and community-structure assumptions represent disease localization.",
+    "processing": "Seeds are propagated or modules expanded, distances computed and compared with degree-matched randomized networks for significance.",
+    "outputs": "Ranked genes, modules and drug candidates are produced for experimental or clinical follow-up."
+  },
+  "conceptIds": [
+    "concept-protein-protein-interaction-network",
+    "concept-disease-module",
+    "concept-network-proximity",
+    "concept-network-propagation",
+    "concept-drug-repurposing",
+    "concept-degree-centrality"
+  ],
+  "mathematicalFoundationIds": [
+    "math-graph-theory",
+    "math-linear-algebra",
+    "math-probability-theory",
+    "math-statistics",
+    "math-combinatorics"
+  ],
+  "algorithms": [
+    "Random walk with restart and network propagation",
+    "DIAMOnD iterative module expansion",
+    "Community detection (Louvain, Leiden)",
+    "Degree-preserving network randomization",
+    "Knowledge-graph embedding and graph neural networks"
+  ],
+  "models": [
+    "Human interactome graph models",
+    "Diffusion models of information flow on networks",
+    "Network separation model of disease relationships"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-statistical-inference",
+    "method-machine-learning",
+    "method-knowledge-representation"
+  ],
+  "industries": [
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Target discovery and drug-repurposing programs use network proximity to generate and prioritize hypotheses cheaply."
+    },
+    {
+      "id": "industry-biotechnology",
+      "explanation": "Multi-omic companies integrate measurements onto interactome scaffolds to interpret signatures."
+    },
+    {
+      "id": "industry-scientific-research",
+      "explanation": "Systems-level studies of disease mechanisms rely on interactome analysis to connect disparate findings."
+    },
+    {
+      "id": "industry-healthcare",
+      "explanation": "Comorbidity patterns explained by shared modules inform research on multimorbidity management."
+    }
+  ],
+  "applications": [
+    "Disease gene prioritization",
+    "Comorbidity analysis from shared modules",
+    "Network-based drug repurposing screens",
+    "Interpretation of multi-omic signatures"
+  ],
+  "toolIds": [
+    "tool-networkx",
+    "tool-igraph",
+    "tool-neo4j",
+    "tool-pytorch-geometric",
+    "tool-bioconductor",
+    "tool-cytoscape"
+  ],
+  "datasets": [
+    "STRING protein interaction database",
+    "BioGRID interaction data",
+    "Reactome pathway database",
+    "DrugBank drug–target annotations",
+    "NHGRI-EBI GWAS Catalog"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-network-science",
+      "explanation": "Network medicine applies general network-science theory and algorithms to biomedical graphs."
+    },
+    {
+      "id": "discipline-computational-systems-biology",
+      "explanation": "Systems biology provides the pathway and interaction models that form the interactome."
+    },
+    {
+      "id": "discipline-computational-precision-medicine",
+      "explanation": "Network context helps interpret which variants and targets matter for an individual."
+    },
+    {
+      "id": "discipline-computational-pharmacology",
+      "explanation": "Drug repurposing and polypharmacology predictions require pharmacological validation."
+    },
+    {
+      "id": "discipline-knowledge-graph-computation",
+      "explanation": "Biomedical knowledge graphs generalize the interactome to many entity and relation types."
+    }
+  ],
+  "prerequisites": [
+    "Graph theory and network analysis",
+    "Molecular biology",
+    "Statistics and permutation testing",
+    "Python with NetworkX or R"
+  ],
+  "prerequisiteIds": [
+    "math-graph-theory",
+    "discipline-computational-network-science"
+  ],
+  "limitations": [
+    "The human interactome is incomplete and biased toward well-studied proteins, inflating their apparent importance.",
+    "Generic interactomes ignore tissue, cell-type and condition-specific rewiring.",
+    "Network proximity is correlative; predicted repurposing candidates require experimental and clinical validation.",
+    "Disease-gene annotations are inconsistent across databases and change over time."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Network biologist",
+    "Computational drug-repurposing scientist",
+    "Bioinformatics scientist",
+    "Knowledge-graph engineer in life sciences"
+  ],
+  "computationalRequirements": "Analyses of interactomes with tens of thousands of nodes run on a laptop; permutation testing and graph neural networks benefit from multi-core machines or GPUs.",
+  "learningResources": [
+    {
+      "title": "Network Science",
+      "type": "book",
+      "authors": [
+        "Albert-László Barabási"
+      ],
+      "url": "http://networksciencebook.com/"
+    },
+    {
+      "title": "NetworkX documentation",
+      "type": "documentation",
+      "provider": "NetworkX developers"
+    },
+    {
+      "title": "STRING database documentation",
+      "type": "documentation",
+      "provider": "STRING consortium"
+    }
+  ],
+  "references": [
+    {
+      "title": "Network medicine: a network-based approach to human disease",
+      "authors": [
+        "Albert-László Barabási",
+        "Natali Gulbahce",
+        "Joseph Loscalzo"
+      ],
+      "year": 2011,
+      "type": "review",
+      "venue": "Nature Reviews Genetics",
+      "doi": "10.1038/nrg2918",
+      "peerReviewed": true
+    },
+    {
+      "title": "Uncovering disease-disease relationships through the incomplete interactome",
+      "authors": [
+        "Jörg Menche",
+        "Amitabh Sharma",
+        "Maksim Kitsak",
+        "Albert-László Barabási"
+      ],
+      "year": 2015,
+      "type": "article",
+      "venue": "Science",
+      "doi": "10.1126/science.1257601",
+      "peerReviewed": true
+    },
+    {
+      "title": "Network-based in silico drug efficacy screening",
+      "authors": [
+        "Emre Guney",
+        "Jörg Menche",
+        "Marc Vidal",
+        "Albert-László Barabási"
+      ],
+      "year": 2016,
+      "type": "article",
+      "venue": "Nature Communications",
+      "doi": "10.1038/ncomms10331",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Network separation of two diseases",
+      "latex": "S_{AB} = \\langle d_{AB}\\rangle - \\frac{\\langle d_{AA}\\rangle + \\langle d_{BB}\\rangle}{2}",
+      "description": "Compares the mean shortest-path distance between two disease gene sets with their internal distances; negative values indicate overlapping modules.",
+      "variables": [
+        {
+          "symbol": "\\langle d_{AB}\\rangle",
+          "meaning": "mean shortest distance between genes of diseases A and B"
+        },
+        {
+          "symbol": "\\langle d_{AA}\\rangle",
+          "meaning": "mean internal distance within disease A"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-graph",
+    "engine-network-dynamics",
+    "engine-structural-discovery",
+    "engine-hypothesis-generation"
+  ],
+  "keywords": [
+    "interactome",
+    "disease module",
+    "drug repurposing",
+    "comorbidity",
+    "protein interaction network"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

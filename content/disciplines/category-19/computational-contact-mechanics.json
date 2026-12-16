@@ -1,0 +1,269 @@
+{
+  "id": "discipline-computational-contact-mechanics",
+  "slug": "computational-contact-mechanics",
+  "name": "Computational contact mechanics",
+  "aliases": [],
+  "primaryCategoryId": "category-19",
+  "categoryIds": [
+    "category-19"
+  ],
+  "summary": "Computational contact mechanics simulates how separate bodies touch, press, slide and separate, enforcing non-penetration and friction to predict contact pressures and interaction forces.",
+  "beginnerExplanation": "Whenever gears mesh, tires press on a road, a bolt clamps two plates or a foot hits the ground, two bodies are in contact. The tricky part is that the contact area and pressure are not known in advance: they depend on how the bodies deform. Computational contact mechanics teaches simulations to detect when surfaces touch, stop them from passing through each other, and include friction when they slide. The results show where pressure concentrates, whether joints stay tight and how much wear or heat friction produces.",
+  "technicalExplanation": "Computational contact mechanics treats unilateral constraints between deformable or rigid bodies within finite element and multibody frameworks. The normal problem is governed by the Signorini (Karush–Kuhn–Tucker) conditions g_N ≥ 0, p_N ≤ 0, g_N p_N = 0, and tangential behavior by friction laws such as Coulomb's, giving a non-smooth variational inequality. Enforcement strategies include penalty, Lagrange multiplier, augmented Lagrangian, Nitsche and barrier methods. Discretizations range from node-to-segment schemes to segment-to-segment mortar methods, which pass contact patch tests and provide smooth pressures on non-matching meshes. Nonlinear solution uses active-set or semi-smooth Newton methods with consistent linearization of gap and slip, while explicit dynamics uses penalty or kinematic constraints compatible with the stable time step. Efficient contact search with bounding-volume hierarchies and spatial hashing is essential for large models. Extensions include self-contact, large sliding, wear and thermomechanical contact, rough-surface and adhesive contact, and complementarity formulations for rigid multibody systems.",
+  "studies": "Interaction between contacting bodies: detection of contact, normal pressure distribution, friction, sliding, separation and related phenomena such as wear and frictional heating.",
+  "uses": [
+    "Analysis of bolted, press-fit and clamped joints",
+    "Gear tooth, bearing and wheel–rail contact stress prediction",
+    "Crash and drop-test simulations with many interacting parts",
+    "Seal and gasket sealing-pressure assessment",
+    "Biomechanical joint and implant contact modeling"
+  ],
+  "problemsSolved": [
+    "Predicting contact pressures that cause pitting, fretting or leakage",
+    "Determining whether joints slip or separate under load",
+    "Handling unknown, evolving contact areas in large-deformation problems",
+    "Preventing unphysical penetration in impact simulations"
+  ],
+  "buildIdeas": [
+    "A 2D Hertzian cylinder contact model in FEniCSx compared with the analytic pressure distribution",
+    "A penalty versus augmented Lagrangian comparison for a bolted flange",
+    "A simple explicit impact code with penalty contact between a ball and a wall",
+    "A sliding block with Coulomb friction implemented by return mapping"
+  ],
+  "inputs": [
+    "Geometry of contacting surfaces",
+    "Material properties of both bodies",
+    "Friction coefficients and contact stiffness",
+    "Loads, preloads and motions"
+  ],
+  "outputs": [
+    "Contact pressure and shear traction distributions",
+    "Contact status (stick, slip, open)",
+    "Interface forces and slip distances",
+    "Wear depth and frictional heating"
+  ],
+  "howItWorks": {
+    "inputs": "Surface geometries, materials, friction data and loads define the interacting bodies.",
+    "model": "Signorini non-penetration conditions and friction laws added to the bodies' equilibrium equations.",
+    "processing": "Contact search pairs surfaces; constraints are enforced by penalty, multiplier or mortar methods and solved with active-set or semi-smooth Newton iterations.",
+    "outputs": "Pressure, slip and contact status maps are output to assess joint integrity, wear and stress concentrations."
+  },
+  "conceptIds": [
+    "concept-signorini-conditions",
+    "concept-penalty-method",
+    "concept-augmented-lagrangian-method",
+    "concept-coulomb-friction",
+    "concept-hertzian-contact",
+    "concept-newton-raphson-method",
+    "concept-archard-wear-law"
+  ],
+  "mathematicalFoundationIds": [
+    "math-continuum-mechanics",
+    "math-convex-analysis",
+    "math-optimization-theory",
+    "math-numerical-analysis",
+    "math-linear-algebra"
+  ],
+  "algorithms": [
+    "Penalty and augmented Lagrangian enforcement",
+    "Mortar segment-to-segment discretization",
+    "Semi-smooth Newton / active-set strategy",
+    "Bounding-volume hierarchy contact search",
+    "Linear complementarity solvers for rigid contact"
+  ],
+  "models": [
+    "Hertzian elastic contact",
+    "Coulomb friction with regularized stick",
+    "Mortar finite element contact",
+    "Greenwood–Williamson rough-surface contact"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-mathematical-optimization",
+    "method-computational-geometry",
+    "method-differential-equations"
+  ],
+  "industries": [
+    {
+      "id": "industry-automotive",
+      "explanation": "Gears, bearings, brakes, tires and crash events all involve contact, which governs durability, noise and occupant safety."
+    },
+    {
+      "id": "industry-aerospace",
+      "explanation": "Fasteners, lugs and dovetail blade roots rely on contact analysis to predict fretting fatigue and load transfer."
+    },
+    {
+      "id": "industry-medical-devices",
+      "explanation": "Knee and hip prostheses are evaluated with contact simulations to predict pressures that drive wear and loosening."
+    },
+    {
+      "id": "industry-oil-and-gas",
+      "explanation": "Threaded pipe connections and seals are analyzed to ensure they remain leak-tight under pressure and bending."
+    },
+    {
+      "id": "industry-robotics",
+      "explanation": "Grasping and locomotion simulations depend on contact and friction models to predict stable interaction with objects."
+    }
+  ],
+  "applications": [
+    "Bolted joint and flange analysis",
+    "Gear and bearing contact stress analysis",
+    "Tire–road interaction modeling",
+    "Prosthetic joint contact pressure",
+    "Robotic grasp simulation"
+  ],
+  "toolIds": [
+    "tool-abaqus",
+    "tool-ansys",
+    "tool-code-aster",
+    "tool-calculix",
+    "tool-moose",
+    "tool-mujoco",
+    "tool-fenicsx"
+  ],
+  "datasets": [
+    "Hertz analytic contact benchmarks",
+    "NAFEMS contact benchmarks",
+    "Published contact patch test cases"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-tribology",
+      "explanation": "Tribology extends contact mechanics with lubrication, friction physics and wear."
+    },
+    {
+      "id": "discipline-computational-solid-mechanics",
+      "explanation": "Contacting bodies are solids whose deformation determines the contact area and pressure."
+    },
+    {
+      "id": "discipline-computational-multibody-dynamics",
+      "explanation": "Multibody codes handle contact between rigid or flexible bodies with complementarity methods."
+    },
+    {
+      "id": "discipline-computational-robot-dynamics",
+      "explanation": "Robot dynamics simulation depends on efficient contact and friction modeling."
+    },
+    {
+      "id": "discipline-computational-fracture-mechanics",
+      "explanation": "Cohesive and crack-face contact treatments are shared between contact and fracture analyses."
+    }
+  ],
+  "prerequisites": [
+    "Solid mechanics and elasticity",
+    "Finite element method",
+    "Constrained optimization (Lagrange multipliers, KKT conditions)",
+    "Nonlinear solution methods"
+  ],
+  "prerequisiteIds": [
+    "discipline-computational-solid-mechanics",
+    "math-optimization-theory",
+    "math-convex-analysis"
+  ],
+  "limitations": [
+    "Contact problems are non-smooth, so convergence can be fragile and sensitive to parameters.",
+    "Friction coefficients are uncertain and depend on conditions not captured by simple laws.",
+    "Results near contact edges are sensitive to mesh refinement and discretization type.",
+    "Contact search can dominate computational cost in large models with self-contact."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Contact and joint analysis engineer",
+    "Crash simulation engineer",
+    "Simulation software developer",
+    "Tribology engineer"
+  ],
+  "computationalRequirements": "Small contact problems run quickly but may need many Newton iterations; large assemblies or crash models with self-contact require parallel contact search on HPC systems.",
+  "learningResources": [
+    {
+      "title": "Computational Contact Mechanics",
+      "type": "book",
+      "authors": [
+        "Peter Wriggers"
+      ]
+    },
+    {
+      "title": "Contact Mechanics",
+      "type": "book",
+      "authors": [
+        "K. L. Johnson"
+      ]
+    },
+    {
+      "title": "Computational Contact and Impact Mechanics",
+      "type": "book",
+      "authors": [
+        "Tod A. Laursen"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Computational Contact Mechanics",
+      "authors": [
+        "Peter Wriggers"
+      ],
+      "year": 2006,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Contact Mechanics",
+      "authors": [
+        "K. L. Johnson"
+      ],
+      "year": 1985,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "Computational Contact and Impact Mechanics",
+      "authors": [
+        "Tod A. Laursen"
+      ],
+      "year": 2002,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Frictional contact conditions",
+      "latex": "g_N\\ge 0,\\ \\ p_N\\le 0,\\ \\ p_N g_N=0;\\qquad \\|\\mathbf{t}_T\\|\\le\\mu|p_N|",
+      "description": "Signorini non-penetration and complementarity combined with Coulomb's friction bound.",
+      "variables": [
+        {
+          "symbol": "g_N",
+          "meaning": "normal gap"
+        },
+        {
+          "symbol": "p_N",
+          "meaning": "contact pressure"
+        },
+        {
+          "symbol": "\\mathbf{t}_T",
+          "meaning": "tangential traction"
+        },
+        {
+          "symbol": "\\mu",
+          "meaning": "friction coefficient"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-numerical",
+    "engine-simulation",
+    "engine-optimization"
+  ],
+  "keywords": [
+    "contact",
+    "friction",
+    "mortar method",
+    "penalty",
+    "Hertz",
+    "joints"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

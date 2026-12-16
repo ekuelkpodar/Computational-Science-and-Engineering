@@ -1,0 +1,93 @@
+{
+  "id": "concept-eisenberg-noe-clearing-model",
+  "slug": "eisenberg-noe-clearing-model",
+  "name": "Eisenberg–Noe clearing model",
+  "aliases": [
+    "Eisenberg–Noe model",
+    "clearing payment vector"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-economic-networks",
+    "discipline-computational-risk-management"
+  ],
+  "plainDefinition": "A model that works out how much each bank in a network can actually pay when some cannot meet their debts in full, taking into account that what each receives depends on what others pay.",
+  "scientificDefinition": "In the Eisenberg–Noe model each node i has outside assets e_i and nominal liabilities p̄_i, with relative liabilities matrix Π; a clearing payment vector p* satisfies p* = min(p̄, Π^T p* + e) componentwise. Under mild conditions a greatest (and, with regularity, unique) clearing vector exists by Tarski's fixed-point theorem and can be computed by a fictitious default algorithm in at most n iterations or by linear programming.",
+  "purpose": "It determines losses and defaults in a payment network after a shock, forming the basis of many contagion and stress-testing models.",
+  "howItWorks": "Start with everyone paying in full; identify nodes whose assets fall short; recompute their payments proportionally; repeat until no new defaults (fictitious default algorithm). Alternatively solve max Σp_i subject to p ≤ p̄, p ≤ Π^T p + e. Extensions add bankruptcy costs (Rogers–Veraart), cross-holdings of equity (Elliott–Golub–Jackson), fire sales and seniority.",
+  "whyItMatters": "It provides a consistent, solvable definition of who pays what in a default cascade, turning a circular problem into a well-posed fixed point.",
+  "example": "If bank A owes 10 to B, B owes 10 to C and A has only 6 in outside assets, A pays 6, B then has its own assets plus 6 to pay C, and the cascade stops wherever B's buffer absorbs the shortfall.",
+  "industryIds": [
+    "industry-banking",
+    "industry-government"
+  ],
+  "relatedConceptIds": [
+    "concept-financial-network",
+    "concept-financial-contagion",
+    "concept-debtrank"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Clearing condition",
+    "latex": "\\mathbf p^* = \\min\\!\\big(\\bar{\\mathbf p},\\; \\Pi^{\\top}\\mathbf p^* + \\mathbf e\\big)",
+    "description": "Each institution pays the lesser of what it owes and what it has, including payments received from others.",
+    "variables": [
+      {
+        "symbol": "\\bar{\\mathbf p}",
+        "meaning": "nominal total liabilities"
+      },
+      {
+        "symbol": "\\Pi",
+        "meaning": "relative liabilities matrix"
+      },
+      {
+        "symbol": "\\mathbf e",
+        "meaning": "outside assets"
+      },
+      {
+        "symbol": "\\mathbf p^*",
+        "meaning": "clearing payment vector"
+      }
+    ]
+  },
+  "limitations": "Without bankruptcy costs or fire sales the model tends to produce little contagion; it assumes pro-rata payments and known exposures; and it is static, ignoring timing and liquidity.",
+  "references": [
+    {
+      "title": "Systemic Risk in Financial Systems",
+      "authors": [
+        "Larry Eisenberg",
+        "Thomas H. Noe"
+      ],
+      "type": "article",
+      "year": 2001,
+      "venue": "Management Science",
+      "doi": "10.1287/mnsc.47.2.236.9835",
+      "peerReviewed": true
+    },
+    {
+      "title": "Contagion in Financial Networks",
+      "authors": [
+        "Paul Glasserman",
+        "H. Peyton Young"
+      ],
+      "type": "article",
+      "year": 2016,
+      "venue": "Journal of Economic Literature",
+      "doi": "10.1257/jel.20151228",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "clearing vector",
+    "fixed point",
+    "default cascade",
+    "interbank payments"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

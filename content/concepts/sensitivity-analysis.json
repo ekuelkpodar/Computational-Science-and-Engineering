@@ -1,0 +1,81 @@
+{
+  "id": "concept-sensitivity-analysis",
+  "slug": "sensitivity-analysis",
+  "name": "Sensitivity analysis",
+  "aliases": [
+    "Global sensitivity analysis",
+    "Local sensitivity analysis",
+    "Probabilistic sensitivity analysis"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-disease-modeling",
+    "discipline-computational-health-economics"
+  ],
+  "plainDefinition": "Systematically varying a model’s inputs to see which ones actually matter for its conclusions and how much the answer could change if they are wrong.",
+  "scientificDefinition": "Quantification of how model output varies with inputs: local methods compute partial derivatives or elasticities at a nominal point, while global methods explore the whole plausible input space using variance decomposition (Sobol first-order and total indices), Morris elementary effects screening or regression-based measures on Monte Carlo samples.",
+  "purpose": "To identify influential parameters, test the robustness of conclusions, guide data collection and communicate uncertainty honestly.",
+  "howItWorks": "Input distributions are specified; samples are drawn (Latin hypercube or Sobol sequences); the model is run for each sample; the output variance is apportioned among inputs and their interactions. Deterministic one-way and scenario analyses complement this, and in health economics probabilistic sensitivity analysis propagates full joint uncertainty into cost-effectiveness acceptability curves.",
+  "whyItMatters": "Model conclusions that reverse under plausible parameter changes should not be presented as findings; decision-makers need to know which uncertainties matter.",
+  "example": "A Sobol analysis of a disease model may show that 70% of the variance in predicted outcomes comes from a single poorly measured transmission or progression rate, directing the next study toward measuring it.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-government",
+    "industry-insurance",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-identifiability-analysis",
+    "concept-markov-cohort-model",
+    "concept-incremental-cost-effectiveness-ratio"
+  ],
+  "methodIds": [
+    "method-uncertainty-quantification",
+    "method-monte-carlo-simulation",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Sobol first-order index",
+    "latex": "S_i = \\frac{\\operatorname{Var}_{X_i}\\left(\\mathbb{E}_{\\mathbf{X}_{\\sim i}}[Y \\mid X_i]\\right)}{\\operatorname{Var}(Y)}",
+    "description": "Fraction of output variance explained by input i alone; total-effect indices additionally include its interactions.",
+    "variables": [
+      {
+        "symbol": "Y",
+        "meaning": "model output"
+      },
+      {
+        "symbol": "X_i",
+        "meaning": "input i"
+      },
+      {
+        "symbol": "\\mathbf{X}_{\\sim i}",
+        "meaning": "all other inputs"
+      }
+    ]
+  },
+  "limitations": "Global methods need many model evaluations, which is costly for expensive simulators (often addressed with surrogate models), and results depend entirely on the assumed input distributions and ranges.",
+  "references": [
+    {
+      "title": "Global Sensitivity Analysis: The Primer",
+      "authors": [
+        "Andrea Saltelli",
+        "Marco Ratto",
+        "Terry Andres",
+        "Stefano Tarantola"
+      ],
+      "year": 2008,
+      "type": "book",
+      "publisher": "Wiley"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "Sobol indices",
+    "Monte Carlo",
+    "robustness",
+    "uncertainty"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,90 @@
+{
+  "id": "concept-garch-model",
+  "slug": "garch-model",
+  "name": "GARCH model",
+  "aliases": [
+    "GARCH",
+    "generalized autoregressive conditional heteroskedasticity"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-quantitative-finance",
+    "discipline-computational-econometrics",
+    "discipline-computational-risk-management"
+  ],
+  "plainDefinition": "A statistical model for financial returns in which today's volatility depends on yesterday's surprise and yesterday's volatility, so calm and turbulent periods each tend to persist.",
+  "scientificDefinition": "The generalized autoregressive conditional heteroskedasticity model GARCH(p, q) writes returns as r_t = μ + ε_t, ε_t = σ_t z_t with i.i.d. innovations z_t, and conditional variance σ_t² = ω + Σα_i ε²_{t−i} + Σβ_j σ²_{t−j}; GARCH(1,1) with α + β < 1 is covariance-stationary with unconditional variance ω/(1 − α − β).",
+  "purpose": "It forecasts time-varying volatility for value-at-risk, option pricing, portfolio rebalancing and volatility targeting.",
+  "howItWorks": "Parameters are estimated by (quasi-)maximum likelihood, iterating the variance recursion through the sample. Extensions capture asymmetry (EGARCH, GJR-GARCH, where negative shocks raise volatility more), fat-tailed innovations (Student-t), long memory (FIGARCH) and multiple assets (DCC, BEKK). Forecasts mean-revert geometrically to the long-run variance at rate α + β.",
+  "whyItMatters": "It is one of the most widely used models in empirical finance because it captures volatility clustering cheaply and makes risk forecasts responsive to recent market conditions.",
+  "example": "Fitted to daily equity-index returns, GARCH(1,1) typically yields α + β close to 1, meaning a volatility shock decays only slowly over weeks to months.",
+  "industryIds": [
+    "industry-banking",
+    "industry-investment-management",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-volatility-clustering",
+    "concept-value-at-risk",
+    "concept-stochastic-volatility-model",
+    "concept-heavy-tailed-distribution"
+  ],
+  "methodIds": [
+    "method-time-series-modeling",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "GARCH(1,1) variance recursion",
+    "latex": "\\sigma_t^2 = \\omega + \\alpha\\,\\varepsilon_{t-1}^2 + \\beta\\,\\sigma_{t-1}^2",
+    "description": "Conditional variance as a weighted combination of a constant, last period's squared shock and last period's variance.",
+    "variables": [
+      {
+        "symbol": "\\sigma_t^2",
+        "meaning": "conditional variance at t"
+      },
+      {
+        "symbol": "\\varepsilon_{t-1}",
+        "meaning": "previous return shock"
+      },
+      {
+        "symbol": "\\omega,\\alpha,\\beta",
+        "meaning": "non-negative parameters"
+      }
+    ]
+  },
+  "limitations": "Volatility reacts only after shocks arrive, so GARCH underpredicts risk at the start of a crisis; the persistence estimate can be inflated by unmodeled structural breaks, and multivariate versions scale poorly with the number of assets.",
+  "references": [
+    {
+      "title": "Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kingdom Inflation",
+      "authors": [
+        "Robert F. Engle"
+      ],
+      "type": "article",
+      "year": 1982,
+      "venue": "Econometrica",
+      "doi": "10.2307/1912773",
+      "peerReviewed": true
+    },
+    {
+      "title": "Generalized Autoregressive Conditional Heteroskedasticity",
+      "authors": [
+        "Tim Bollerslev"
+      ],
+      "type": "article",
+      "year": 1986,
+      "venue": "Journal of Econometrics",
+      "doi": "10.1016/0304-4076(86)90063-1",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "volatility forecasting",
+    "ARCH",
+    "heteroskedasticity",
+    "time series"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

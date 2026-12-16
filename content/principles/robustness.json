@@ -1,0 +1,127 @@
+{
+  "id": "principle-robustness",
+  "slug": "robustness",
+  "name": "Robustness",
+  "icon": "Shield",
+  "summary": "Robustness is the ability of a system to maintain its function despite variations in parameters, components, inputs or environmental conditions.",
+  "explanation": "Robustness is distinct from stability and resilience: it concerns insensitivity of function to perturbations of the system itself — parameter variation, component failure, noise, or model error — rather than recovery from a displacement of state. Living systems are robust to mutations and molecular noise through redundancy, feedback and modular design; engineered systems achieve robustness through margins, robust control and fault tolerance; statistical methods are robust if they resist outliers and model misspecification; networks are robust if connectivity survives random failures. A key insight (Carlson and Doyle's 'highly optimized tolerance') is that robustness is always specific: systems optimized to be robust to common perturbations often become fragile to rare or unanticipated ones. Computational tools include sensitivity analysis, robust optimization, H-infinity control, percolation analysis of networks, adversarial testing of machine-learning models and Monte Carlo evaluation under parameter uncertainty.",
+  "applications": [
+    {
+      "domain": "Biology",
+      "title": "Genetic and developmental robustness",
+      "disciplineId": "discipline-computational-developmental-biology",
+      "modeled": "Why organisms develop consistent body plans despite genetic mutations and environmental noise (canalization).",
+      "systemRepresentation": "Gene regulatory network models whose outputs are evaluated across parameter variations and knockouts.",
+      "changesOverTime": "Network parameters vary across individuals and generations; phenotypes remain largely constant.",
+      "assumptions": "Regulatory network topology known; parameter ranges representative; phenotype well defined.",
+      "sharedProperties": "Redundancy and feedback provide robustness, as in fault-tolerant engineering.",
+      "analogyBreaksDown": "Biological robustness evolved and coexists with evolvability, and hidden variation can be released under stress, a phenomenon without a direct counterpart in designed systems."
+    },
+    {
+      "domain": "Engineering",
+      "title": "Robust control design",
+      "disciplineId": "discipline-computational-control-theory",
+      "modeled": "Controllers that maintain performance despite uncertain plant parameters and unmodeled dynamics.",
+      "systemRepresentation": "Plant models with bounded uncertainty sets; H-infinity or mu-synthesis controllers.",
+      "changesOverTime": "Closed-loop performance is evaluated across the uncertainty set.",
+      "assumptions": "Uncertainty can be bounded and described by norm-bounded perturbations.",
+      "sharedProperties": "Explicit trade-off between nominal performance and robustness, analogous to evolutionary trade-offs.",
+      "analogyBreaksDown": "Engineering robustness is guaranteed only for the specified uncertainty set; biological and social systems face perturbations that cannot be enumerated in advance."
+    },
+    {
+      "domain": "Network science",
+      "title": "Robustness of networks to failures and attacks",
+      "disciplineId": "discipline-computational-network-science",
+      "modeled": "Whether the internet, power grids or protein networks stay connected when nodes are removed.",
+      "systemRepresentation": "Graphs with specified degree distributions; percolation analysis of giant-component size under random or targeted removal.",
+      "changesOverTime": "Nodes are removed progressively and connectivity degrades, sometimes abruptly.",
+      "assumptions": "Function equals connectivity; failures are independent of flows; network structure fixed.",
+      "sharedProperties": "Scale-free networks are robust to random failure but fragile to hub attacks, a structural property claimed across domains.",
+      "analogyBreaksDown": "Real failures depend on loads, flows and repair, and different networks with similar degree distributions can have different robustness due to correlations and geography."
+    },
+    {
+      "domain": "Statistics",
+      "title": "Robust statistical estimation",
+      "disciplineId": "discipline-computational-statistics",
+      "modeled": "Estimates that remain reliable in the presence of outliers or departures from model assumptions.",
+      "systemRepresentation": "M-estimators, median-based estimators, Huber loss and breakdown-point analysis.",
+      "changesOverTime": "Estimates computed on data contaminated with varying fractions of outliers.",
+      "assumptions": "Outliers are a minority; the bulk of the data follow the nominal model.",
+      "sharedProperties": "Bounded influence of individual components, like fault tolerance in engineered systems.",
+      "analogyBreaksDown": "Statistical robustness concerns inference about data, not physical survival of a system; a robust estimator can be robustly wrong if the main model is misspecified."
+    },
+    {
+      "domain": "Computer science",
+      "title": "Adversarial robustness of machine-learning models",
+      "disciplineId": "discipline-machine-learning",
+      "modeled": "Whether classifiers keep making correct predictions when inputs are slightly perturbed, possibly adversarially.",
+      "systemRepresentation": "Neural networks evaluated under norm-bounded input perturbations; adversarial training and certified bounds.",
+      "changesOverTime": "Perturbations are optimized against the model; training adjusts weights to resist them.",
+      "assumptions": "Threat model specified by a perturbation set (e.g. small Lp-norm changes).",
+      "sharedProperties": "Robustness to specified perturbations trades off with nominal accuracy, as in robust control.",
+      "analogyBreaksDown": "Adversaries adapt intelligently, unlike random mutations or noise, and robustness to one threat model gives little guarantee against others."
+    }
+  ],
+  "mathematicalForms": [
+    {
+      "name": "Normalized sensitivity coefficient",
+      "latex": "S_{p}^{y} = \\frac{\\partial \\ln y}{\\partial \\ln p} = \\frac{p}{y}\\frac{\\partial y}{\\partial p}",
+      "description": "Relative change of an output per relative change of a parameter; small magnitudes indicate robustness.",
+      "variables": [
+        {
+          "symbol": "y",
+          "meaning": "output or function"
+        },
+        {
+          "symbol": "p",
+          "meaning": "parameter"
+        }
+      ]
+    },
+    {
+      "name": "Robust optimization",
+      "latex": "\\min_{\\mathbf{x}} \\max_{\\boldsymbol{\\xi} \\in \\mathcal{U}} f(\\mathbf{x}, \\boldsymbol{\\xi})",
+      "description": "Choose decisions that perform best under the worst case in an uncertainty set.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{x}",
+          "meaning": "design or decision variables"
+        },
+        {
+          "symbol": "\\boldsymbol{\\xi}",
+          "meaning": "uncertain parameters"
+        },
+        {
+          "symbol": "\\mathcal{U}",
+          "meaning": "uncertainty set"
+        }
+      ]
+    }
+  ],
+  "caution": "Robustness is always robustness to something. Genetic networks, controllers, communication networks, estimators and neural networks may share sensitivity metrics, but the perturbations they face — mutations, parameter drift, targeted attacks, outliers, adversaries — differ in kind. Similar robustness scores do not imply similar mechanisms or similar fragilities to unanticipated disturbances.",
+  "relatedPrincipleIds": [
+    "principle-resilience",
+    "principle-stability",
+    "principle-uncertainty",
+    "principle-modularity",
+    "principle-optimization"
+  ],
+  "methodIds": [
+    "method-uncertainty-quantification",
+    "method-control-theory",
+    "method-network-modeling",
+    "method-statistical-inference",
+    "method-mathematical-optimization"
+  ],
+  "keywords": [
+    "robustness",
+    "sensitivity analysis",
+    "robust control",
+    "fault tolerance",
+    "canalization",
+    "adversarial robustness"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,79 @@
+{
+  "id": "concept-cotangent-laplacian",
+  "slug": "cotangent-laplacian",
+  "name": "Cotangent Laplacian",
+  "aliases": [
+    "Discrete Laplace–Beltrami operator",
+    "Cotan Laplacian"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-differential-geometry"
+  ],
+  "plainDefinition": "A recipe for measuring, on a triangle mesh, how much a value at each corner differs from the values around it, weighting neighbors by the shape of the surrounding triangles.",
+  "scientificDefinition": "The cotangent Laplacian discretizes the Laplace–Beltrami operator on a triangle mesh by (Δu)ᵢ = (1/2Aᵢ) Σ_{j∈N(i)} (cot αᵢⱼ + cot βᵢⱼ)(uⱼ − uᵢ), where αᵢⱼ and βᵢⱼ are the angles opposite edge ij and Aᵢ is a vertex area; it is the stiffness matrix of piecewise-linear finite elements.",
+  "purpose": "It is the workhorse operator of geometry processing, used for smoothing, parameterization, deformation, geodesic distances and spectral shape analysis.",
+  "howItWorks": "For each edge, compute the cotangents of the two angles opposite it in adjacent triangles and use their sum as the edge weight. Assemble the sparse symmetric matrix L with negative row sums on the diagonal and a diagonal mass matrix of vertex areas. Problems such as Lu = f or Lφ = λMφ are then solved with sparse Cholesky factorization or eigensolvers.",
+  "whyItMatters": "It converges to the smooth Laplace–Beltrami operator under mesh refinement in a weak sense and inherits linear precision and symmetry, which simpler graph Laplacians lack.",
+  "example": "Smoothing a noisy scanned statue by solving (M − t L)u = M u₀ with the cotangent Laplacian removes small bumps while preserving the overall shape far better than uniform neighbor averaging.",
+  "industryIds": [
+    "industry-media-and-entertainment",
+    "industry-healthcare",
+    "industry-industrial-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-graph-laplacian",
+    "concept-finite-element-method",
+    "concept-discrete-exterior-calculus",
+    "concept-mean-curvature-flow",
+    "concept-geodesic"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-computational-geometry"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Cotangent formula",
+    "latex": "(\\Delta u)_i = \\frac{1}{2A_i} \\sum_{j \\in N(i)} \\left(\\cot\\alpha_{ij} + \\cot\\beta_{ij}\\right)(u_j - u_i)",
+    "description": "Discrete Laplace–Beltrami operator at vertex i on a triangle mesh.",
+    "variables": [
+      {
+        "symbol": "A_i",
+        "meaning": "area associated with vertex i"
+      },
+      {
+        "symbol": "\\alpha_{ij}, \\beta_{ij}",
+        "meaning": "angles opposite edge ij"
+      },
+      {
+        "symbol": "N(i)",
+        "meaning": "neighboring vertices"
+      }
+    ]
+  },
+  "limitations": "Weights become negative for obtuse triangles, violating the maximum principle and causing artifacts; intrinsic Delaunay remeshing fixes this at extra cost, and the operator assumes a manifold triangle mesh.",
+  "references": [
+    {
+      "title": "Computing discrete minimal surfaces and their conjugates",
+      "authors": [
+        "Ulrich Pinkall",
+        "Konrad Polthier"
+      ],
+      "year": 1993,
+      "type": "article",
+      "venue": "Experimental Mathematics",
+      "peerReviewed": true,
+      "doi": "10.1080/10586458.1993.10504266"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "Laplace–Beltrami",
+    "mesh processing",
+    "finite elements",
+    "smoothing"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

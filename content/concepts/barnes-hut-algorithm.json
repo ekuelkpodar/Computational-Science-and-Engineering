@@ -1,0 +1,77 @@
+{
+  "id": "concept-barnes-hut-algorithm",
+  "slug": "barnes-hut-algorithm",
+  "name": "Barnes–Hut algorithm",
+  "aliases": [
+    "Tree code",
+    "Barnes–Hut tree"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-galactic-dynamics"
+  ],
+  "plainDefinition": "A shortcut for calculating gravity among millions of stars: distant groups of stars are treated as a single heavy point, so the computer needs far fewer calculations than adding up every pair.",
+  "scientificDefinition": "The Barnes–Hut algorithm builds a hierarchical octree over particles, stores each node's total mass and center of mass (optionally higher multipoles), and evaluates the force on each particle by walking the tree, accepting a node's multipole approximation when its size-to-distance ratio is below an opening angle θ; the cost is O(N log N) with error controlled by θ.",
+  "purpose": "It makes gravitational N-body simulations with millions to billions of particles feasible.",
+  "howItWorks": "Recursively subdivide space into eight cubes until each leaf holds at most one (or a few) particles; compute node moments bottom-up; for each particle, traverse from the root, opening nodes that are too close and otherwise adding their approximate force. Parallel versions decompose the domain with space-filling curves.",
+  "whyItMatters": "Tree codes, alone or combined with particle-mesh methods (TreePM), are standard in galaxy and cosmological simulations and also used in molecular and plasma simulation.",
+  "example": "With θ = 0.5, a tree code computes forces for a million-particle galaxy model with typical relative errors around 0.1% at a small fraction of the direct-summation cost.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-media-and-entertainment"
+  ],
+  "relatedConceptIds": [
+    "concept-gravitational-n-body-problem",
+    "concept-particle-mesh-method",
+    "concept-gravitational-softening",
+    "concept-kd-tree"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-computational-geometry"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Opening-angle criterion",
+    "latex": "\\frac{s}{d} < \\theta",
+    "description": "A tree node of size s at distance d is treated as a single multipole if the ratio is below θ.",
+    "variables": [
+      {
+        "symbol": "s",
+        "meaning": "node side length"
+      },
+      {
+        "symbol": "d",
+        "meaning": "distance from particle to node center of mass"
+      },
+      {
+        "symbol": "\\theta",
+        "meaning": "opening angle parameter"
+      }
+    ]
+  },
+  "limitations": "Force errors are anisotropic and correlated; the method has worse asymptotic scaling than the fast multipole method and is less efficient for uniform distributions than PM.",
+  "references": [
+    {
+      "title": "A hierarchical O(N log N) force-calculation algorithm",
+      "authors": [
+        "Josh Barnes",
+        "Piet Hut"
+      ],
+      "year": 1986,
+      "type": "article",
+      "venue": "Nature",
+      "doi": "10.1038/324446a0",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "octree",
+    "N-body",
+    "fast summation",
+    "gravity"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

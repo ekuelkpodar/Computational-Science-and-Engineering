@@ -1,0 +1,62 @@
+{
+  "id": "concept-exact-diagonalization",
+  "slug": "exact-diagonalization",
+  "name": "Exact diagonalization",
+  "aliases": [
+    "ED",
+    "Lanczos diagonalization"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-many-body-physics",
+    "discipline-computational-nuclear-physics",
+    "discipline-computational-quantum-mechanics"
+  ],
+  "plainDefinition": "Solving a quantum system 'exactly' by writing its energy rules as a giant table of numbers and using a computer to find the special states and energies of that table, without approximations beyond the finite system size.",
+  "scientificDefinition": "Exact diagonalization represents a many-body Hamiltonian as a sparse matrix in a complete basis of a finite Hilbert space (e.g. all spin or occupation configurations on a cluster), reduced by symmetries such as particle number, total S_z, translation and point-group symmetries, and computes extremal eigenpairs with Krylov methods like Lanczos or Davidson.",
+  "purpose": "It provides numerically exact benchmarks for small quantum many-body systems and nuclear shell-model spaces against which approximate methods are tested.",
+  "howItWorks": "Enumerate the basis states in each symmetry sector, apply the Hamiltonian on the fly or store it sparsely, then build a Krylov subspace by repeated matrix–vector products; the small tridiagonal Lanczos matrix yields accurate low-lying eigenvalues, and dynamical correlations follow from continued-fraction or kernel polynomial methods.",
+  "whyItMatters": "Because it has no sampling noise or variational bias, it is indispensable for validating quantum Monte Carlo, DMRG and quantum-computer results.",
+  "example": "A 36-site spin-1/2 Heisenberg kagome cluster, reduced by symmetries to sectors of manageable size, can be diagonalized with Lanczos to probe whether the ground state is a spin liquid.",
+  "industryIds": [
+    "industry-quantum-technology",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-hubbard-model",
+    "concept-density-matrix-renormalization-group",
+    "concept-nuclear-shell-model",
+    "concept-hamiltonian"
+  ],
+  "methodIds": [
+    "method-linear-algebra",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Lanczos recursion",
+    "latex": "\\beta_{j+1}\\,|v_{j+1}\\rangle = H|v_j\\rangle - \\alpha_j|v_j\\rangle - \\beta_j|v_{j-1}\\rangle, \\quad \\alpha_j = \\langle v_j|H|v_j\\rangle",
+    "description": "Three-term recursion that builds an orthonormal Krylov basis in which H becomes tridiagonal.",
+    "variables": [
+      {
+        "symbol": "|v_j\\rangle",
+        "meaning": "Lanczos vectors"
+      },
+      {
+        "symbol": "\\alpha_j, \\beta_j",
+        "meaning": "tridiagonal matrix elements"
+      }
+    ]
+  },
+  "limitations": "Hilbert-space dimension grows exponentially (2^N for spins), limiting clusters to roughly 40–50 spins or a few dozen electrons, with strong finite-size effects.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "Lanczos",
+    "many-body",
+    "Hilbert space",
+    "benchmark"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

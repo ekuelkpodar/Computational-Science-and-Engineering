@@ -1,0 +1,158 @@
+{
+  "id": "industry-consumer-goods",
+  "number": 14,
+  "slug": "consumer-goods",
+  "name": "Consumer goods",
+  "icon": "ShoppingBasket",
+  "overview": "Consumer packaged goods companies develop, manufacture and distribute everyday products such as food, beverages, household and personal care items, competing on brand, price, availability and now sustainability. Their computational work spans formulation science and packaging engineering, demand forecasting across thousands of stock-keeping units, trade promotion and media-mix analysis, and supply-chain planning that keeps shelves full without excess inventory. Scale amplifies small improvements: a one-percent forecast gain changes inventory and waste across millions of units.",
+  "problems": [
+    "Forecasting demand for many SKUs with promotions, seasonality and short histories",
+    "Measuring the incremental effect of promotions and advertising spend",
+    "Formulating products that meet sensory, stability, cost and nutrition targets",
+    "Designing packaging that protects products with less material",
+    "Planning production and distribution across plants and distribution centers",
+    "Reducing waste, emissions and water use across product life cycles"
+  ],
+  "datasets": [
+    "Point-of-sale and retailer syndicated scanner data",
+    "Shipment, inventory and production records by SKU and location",
+    "Promotion calendars, price and trade-spend records",
+    "Media exposure and digital campaign logs",
+    "Sensory panel and consumer test results",
+    "Ingredient, nutrition and life-cycle inventory databases"
+  ],
+  "models": [
+    "Hierarchical and intermittent-demand forecasting models",
+    "Marketing mix models with adstock and saturation transformations",
+    "Discrete choice and price-elasticity models from scanner data",
+    "Mixture-design and response-surface models for formulation",
+    "Finite-element drop and compression models for packaging",
+    "Multi-echelon inventory and production planning models"
+  ],
+  "methodIds": [
+    "method-time-series-modeling",
+    "method-statistical-inference",
+    "method-causal-inference",
+    "method-mathematical-optimization",
+    "method-machine-learning",
+    "method-discrete-event-simulation"
+  ],
+  "toolIds": [
+    "tool-statsmodels",
+    "tool-prophet",
+    "tool-sktime",
+    "tool-lightgbm",
+    "tool-pyomo",
+    "tool-pymc",
+    "tool-r",
+    "tool-pandas"
+  ],
+  "implementationIdeas": [
+    "Build a hierarchical forecast with reconciliation across SKU, brand and category levels",
+    "Fit a marketing mix model with adstock and diminishing returns and validate it against a holdout period",
+    "Design a mixture experiment for a formulation and fit a response surface for sensory score versus cost",
+    "Optimize a multi-echelon safety-stock policy against a target service level"
+  ],
+  "researchOpportunities": [
+    "Combining experimental evidence from geo-tests with observational marketing mix models for credible media effects",
+    "Forecasting new product launches with little or no sales history using attribute-based transfer models",
+    "Linking formulation models to life-cycle assessment so reformulation accounts for emissions and water",
+    "Causal demand models that separate price, availability and promotion effects in retailer data"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-retail",
+      "explanation": "Retailers are the channel to consumers, and joint forecasting, assortment and promotion planning depend on shared point-of-sale data."
+    },
+    {
+      "id": "industry-supply-chains",
+      "explanation": "Manufacturing and distribution planning for consumer goods is a canonical multi-echelon supply-chain problem."
+    },
+    {
+      "id": "industry-food-and-beverage",
+      "explanation": "Food and drink products add shelf-life, food safety and process engineering models to consumer goods analytics."
+    },
+    {
+      "id": "industry-digital-commerce",
+      "explanation": "Direct-to-consumer and marketplace channels create new demand signals and pricing decisions for brand owners."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-consumer-goods-demand-forecasting",
+      "title": "Hierarchical SKU demand forecasting",
+      "disciplineId": "discipline-computational-time-series-analysis",
+      "explanation": "Thousands of SKU-location series are short, intermittent and interdependent, so time-series methods with hierarchy and pooling outperform independent forecasts at every level.",
+      "description": "Produces forecasts at SKU-location level and reconciles them with brand, category and national totals, incorporating promotions, seasonality and calendar effects.",
+      "method": "Hierarchical time-series forecasting with reconciliation and gradient-boosted regressors",
+      "methodIds": ["method-time-series-modeling", "method-machine-learning", "method-statistical-inference"],
+      "inputs": ["Historical shipments and point-of-sale series", "Promotion and price calendars", "Holiday and seasonality indicators", "Product hierarchy"],
+      "outputs": ["Coherent forecasts at all hierarchy levels", "Prediction intervals", "Forecast accuracy diagnostics"],
+      "toolIds": ["tool-sktime", "tool-statsmodels", "tool-lightgbm"]
+    },
+    {
+      "id": "application-consumer-goods-promotion-effectiveness",
+      "title": "Promotion and media effectiveness measurement",
+      "disciplineId": "discipline-computational-advertising",
+      "explanation": "Marketing spend competes with price and distribution for credit on sales lifts; advertising analytics separates incremental effect from baseline using exposure dynamics and controls.",
+      "description": "Estimates incremental sales from trade promotions and media with adstock and saturation effects, calibrated where possible against geo-experiments, and recommends spend reallocation.",
+      "method": "Bayesian marketing mix modeling with adstock transformations and experiment calibration",
+      "methodIds": ["method-causal-inference", "method-statistical-inference", "method-time-series-modeling"],
+      "inputs": ["Sales by region and period", "Media spend and impressions by channel", "Promotion depth and mechanics", "Geo-experiment results"],
+      "outputs": ["Incremental sales and return on spend by channel", "Saturation curves", "Recommended budget allocation"],
+      "toolIds": ["tool-pymc", "tool-stan", "tool-arviz"]
+    },
+    {
+      "id": "application-consumer-goods-formulation",
+      "title": "Product formulation optimization",
+      "disciplineId": "discipline-computational-food-science",
+      "explanation": "Formulations must satisfy taste, texture, stability, nutrition and cost simultaneously, and mixture experiment designs with response models explore that space far more efficiently than trial and error.",
+      "description": "Designs mixture and process experiments, fits response surfaces for sensory and physical properties, and finds ingredient combinations that meet specifications at minimum cost.",
+      "method": "Mixture design of experiments with response-surface modeling and constrained optimization",
+      "methodIds": ["method-statistical-inference", "method-mathematical-optimization"],
+      "inputs": ["Ingredient ranges and constraints", "Sensory and analytical measurements", "Ingredient costs", "Nutritional targets"],
+      "outputs": ["Fitted property models", "Optimal formulations", "Trade-off curves between cost and quality"],
+      "toolIds": ["tool-r", "tool-statsmodels", "tool-scipy"]
+    },
+    {
+      "id": "application-consumer-goods-packaging",
+      "title": "Packaging structural design and lightweighting",
+      "disciplineId": "discipline-computational-structural-mechanics",
+      "explanation": "Packaging must survive stacking, drops and transport vibration with as little material as possible, a trade-off that structural simulation quantifies before tooling is cut.",
+      "description": "Simulates top-load compression, drop impact and vibration of bottles, cartons and secondary packaging to reduce material while keeping damage rates acceptable.",
+      "method": "Nonlinear finite-element analysis of compression and impact with material reduction optimization",
+      "methodIds": ["method-numerical-methods", "method-mathematical-optimization"],
+      "inputs": ["Package geometry and wall thickness", "Material properties of resin, board or glass", "Stacking and drop load cases", "Transport vibration spectra"],
+      "outputs": ["Stress and buckling results", "Minimum viable material specification", "Predicted damage risk"],
+      "toolIds": ["tool-abaqus", "tool-calculix", "tool-ansys"]
+    },
+    {
+      "id": "application-consumer-goods-supply-planning",
+      "title": "Production and distribution planning",
+      "disciplineId": "discipline-computational-supply-chain-engineering",
+      "explanation": "Deciding what to make where and when, given plant capacities, changeovers and distribution costs, is a large planning optimization that supply-chain engineering formulates and solves.",
+      "description": "Optimizes multi-period production, inventory and distribution plans across plants and distribution centers to meet forecast demand at minimum cost and target service levels.",
+      "method": "Multi-echelon mixed-integer production and distribution planning",
+      "methodIds": ["method-mathematical-optimization", "method-stochastic-modeling"],
+      "inputs": ["Demand forecasts", "Plant capacities and changeover times", "Transport lane costs and lead times", "Inventory policies and service targets"],
+      "outputs": ["Production plans by plant and period", "Distribution flows", "Inventory projections and cost breakdown"],
+      "toolIds": ["tool-pyomo", "tool-gurobi", "tool-or-tools"]
+    },
+    {
+      "id": "application-consumer-goods-lifecycle-assessment",
+      "title": "Product life-cycle assessment and footprint reduction",
+      "disciplineId": "discipline-computational-sustainability",
+      "explanation": "Most of a consumer product's environmental impact is decided by ingredients, packaging and distribution, so life-cycle models are needed to compare reformulation and packaging options objectively.",
+      "description": "Builds life-cycle inventories for product variants, computes carbon, water and waste footprints with uncertainty, and ranks interventions by impact reduction per unit cost.",
+      "method": "Life-cycle inventory modeling with Monte Carlo uncertainty propagation",
+      "methodIds": ["method-uncertainty-quantification", "method-monte-carlo-simulation", "method-network-modeling"],
+      "inputs": ["Bill of materials and packaging specifications", "Process energy and yield data", "Transport modes and distances", "Emission factor databases"],
+      "outputs": ["Footprint per product variant with ranges", "Hotspot analysis by life-cycle stage", "Prioritized reduction actions"],
+      "toolIds": ["tool-pandas", "tool-numpy", "tool-salib"]
+    }
+  ],
+  "keywords": ["demand forecasting", "marketing mix", "formulation", "packaging", "supply planning", "life-cycle assessment"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,935 @@
+[
+  {
+    "id": "project-weather-forecasting-dashboard",
+    "slug": "weather-forecasting-dashboard",
+    "title": "Weather Forecasting Dashboard with Forecast Verification",
+    "description": "Build a dashboard that ingests public numerical weather prediction output and station observations, displays forecasts for chosen locations, and continuously verifies forecast skill against observations and simple baselines.",
+    "problemStatement": "Forecasts are only useful if we know how good they are. Can a dashboard show not just tomorrow's weather but also how accurate the forecasts have been at each location and lead time?",
+    "learningOutcomes": [
+      "Read gridded meteorological data in GRIB/NetCDF formats",
+      "Interpolate model fields to station locations",
+      "Compute verification scores for continuous and probabilistic forecasts",
+      "Compare forecasts with persistence and climatology baselines",
+      "Design an interactive dashboard for time-series and map views"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-numerical-weather-prediction",
+      "discipline-computational-meteorology",
+      "discipline-environmental-informatics"
+    ],
+    "methodIds": [
+      "method-time-series-modeling",
+      "method-scientific-visualization",
+      "method-statistical-inference"
+    ],
+    "mathPrerequisiteIds": [
+      "math-statistics",
+      "math-probability-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-xarray",
+      "tool-metpy",
+      "tool-cartopy",
+      "tool-pandas",
+      "tool-plotly"
+    ],
+    "datasets": [
+      "NOAA Global Forecast System (GFS) output available via NOAA open-data distributions",
+      "NOAA Integrated Surface Database (ISD) or Global Historical Climatology Network daily (GHCN-Daily) station observations",
+      "ERA5 reanalysis from the Copernicus Climate Data Store as a gridded reference"
+    ],
+    "steps": [
+      "Select a set of stations and download recent observations and archived GFS forecasts for several lead times",
+      "Open forecast fields with xarray (cfgrib engine) and interpolate 2-m temperature and precipitation to stations",
+      "Build persistence and day-of-year climatology baseline forecasts",
+      "Compute bias, RMSE and skill scores by lead time and season; compute Brier scores for precipitation occurrence",
+      "Create maps with Cartopy and interactive time-series plots with Plotly",
+      "Assemble a dashboard showing current forecasts alongside rolling verification statistics",
+      "Schedule daily automatic updates and log data-quality issues"
+    ],
+    "expectedResults": "Forecast error growing with lead time, NWP clearly beating persistence and climatology for the first several days and converging toward climatological skill at longer leads, with location-dependent biases (e.g., in complex terrain).",
+    "metrics": [
+      "Bias and RMSE by lead time",
+      "Skill score relative to climatology",
+      "Brier score for precipitation",
+      "Data latency"
+    ],
+    "extensions": [
+      "Apply statistical post-processing (model output statistics) to correct biases",
+      "Add ensemble forecasts and reliability diagrams",
+      "Add a machine-learning nowcast for the next few hours"
+    ],
+    "industryRelevance": "Forecast verification and tailored dashboards are used by energy traders, agriculture, aviation, event planners and emergency managers.",
+    "industryIds": [
+      "industry-weather-forecasting",
+      "industry-energy",
+      "industry-agriculture",
+      "industry-airlines"
+    ],
+    "effort": "15–25 hours",
+    "keywords": [
+      "weather forecast",
+      "verification",
+      "GFS",
+      "dashboard",
+      "skill score"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-energy-demand-forecasting-model",
+    "slug": "energy-demand-forecasting-model",
+    "title": "Electricity Demand Forecasting Model",
+    "description": "Forecast hourly electricity demand for a power system from historical load, calendar effects and temperature, comparing seasonal-naive, regression, gradient boosting and probabilistic forecasting approaches with rolling-origin evaluation.",
+    "problemStatement": "Grid operators must schedule generation a day ahead. How accurately can next-day hourly demand be predicted, and how much do weather and holidays matter?",
+    "learningOutcomes": [
+      "Explore multiple seasonalities (daily, weekly, annual) in load data",
+      "Engineer calendar, holiday and temperature features including heating and cooling degree hours",
+      "Build seasonal-naive, linear and gradient-boosting forecasters",
+      "Produce quantile forecasts for uncertainty",
+      "Evaluate with rolling-origin backtesting"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-energy-systems",
+      "discipline-computational-time-series-analysis",
+      "discipline-machine-learning"
+    ],
+    "methodIds": [
+      "method-time-series-modeling",
+      "method-machine-learning",
+      "method-statistical-inference"
+    ],
+    "mathPrerequisiteIds": [
+      "math-statistics",
+      "math-linear-algebra",
+      "math-probability-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-pandas",
+      "tool-lightgbm",
+      "tool-statsmodels",
+      "tool-sktime",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "GEFCom2014 load forecasting track data (hourly load plus temperature)",
+      "Hourly demand from the ENTSO-E Transparency Platform or Open Power System Data time series",
+      "Weather observations from NOAA or ERA5 for the same region"
+    ],
+    "steps": [
+      "Load hourly demand and temperature data and visualize daily, weekly and annual cycles",
+      "Build seasonal-naive (same hour last week) and multiple-linear-regression baselines",
+      "Engineer features: hour, weekday, holiday flags, lagged load, temperature and degree-hours",
+      "Train LightGBM point forecasts and quantile forecasts for 10th–90th percentiles",
+      "Set up rolling-origin day-ahead backtests over at least one year",
+      "Compare MAPE and pinball loss across models and seasons",
+      "Analyze errors on holidays and extreme-temperature days"
+    ],
+    "expectedResults": "Gradient boosting with temperature features beats the baselines with low single-digit MAPE on typical days; errors rise on holidays and heat waves; quantile forecasts provide calibrated intervals when backtested.",
+    "metrics": [
+      "MAPE",
+      "RMSE",
+      "Pinball loss for quantiles",
+      "Interval coverage",
+      "Peak-load error"
+    ],
+    "extensions": [
+      "Use weather forecasts instead of observed temperature to reflect real operating conditions",
+      "Forecast at substation level with hierarchical reconciliation",
+      "Add rooftop-solar net-load effects"
+    ],
+    "industryRelevance": "Load forecasts drive unit commitment, market bidding, maintenance scheduling and grid investment planning at utilities and system operators.",
+    "industryIds": [
+      "industry-electricity",
+      "industry-energy",
+      "industry-renewable-energy"
+    ],
+    "effort": "15–20 hours",
+    "keywords": [
+      "load forecasting",
+      "electricity demand",
+      "gradient boosting",
+      "quantile forecast",
+      "GEFCom"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-energy-balance-climate-model",
+    "slug": "energy-balance-climate-model",
+    "title": "Zero- and One-Dimensional Energy Balance Climate Models",
+    "description": "Build simple energy balance models of Earth's climate — from a single global temperature to a latitude-resolved model with ice–albedo feedback — and explore climate sensitivity, feedbacks and the possibility of multiple equilibrium states.",
+    "problemStatement": "What sets Earth's average temperature, why does adding greenhouse gases warm it, and how can a feedback like melting ice lead to abrupt changes?",
+    "learningOutcomes": [
+      "Balance absorbed solar radiation against outgoing longwave radiation",
+      "Compute equilibrium temperature and climate sensitivity from a feedback parameter",
+      "Solve a time-dependent ODE with ocean heat capacity",
+      "Implement a 1D diffusive model with latitude-dependent albedo",
+      "Identify multiple equilibria and hysteresis (snowball Earth)"
+    ],
+    "difficulty": "beginner",
+    "disciplineIds": [
+      "discipline-computational-climatology",
+      "discipline-earth-system-modeling",
+      "discipline-computational-atmospheric-physics"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-dynamical-systems"
+    ],
+    "mathPrerequisiteIds": [
+      "math-calculus",
+      "math-ordinary-differential-equations",
+      "math-thermodynamics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Standard constants: solar constant, Stefan–Boltzmann constant, approximate planetary albedo",
+      "NASA GISS GISTEMP or HadCRUT5 global mean temperature anomalies for qualitative comparison"
+    ],
+    "steps": [
+      "Compute Earth's effective radiating temperature from the solar constant and albedo",
+      "Add a simple greenhouse effect via an effective emissivity or linearized OLR = A + B·T",
+      "Solve C dT/dt = absorbed − emitted + forcing for step and ramp forcings",
+      "Implement a 1D latitude model with meridional diffusion and temperature-dependent albedo",
+      "Vary the solar constant up and down and trace the ice-line position to reveal hysteresis",
+      "Discuss what these models omit compared with general circulation models"
+    ],
+    "expectedResults": "An effective radiating temperature near 255 K, warming responses governed by the feedback parameter, and in the 1D model multiple equilibria including an ice-covered state with a hysteresis loop in solar forcing.",
+    "metrics": [
+      "Equilibrium temperature",
+      "Equilibrium climate sensitivity of the toy model",
+      "Adjustment time scale",
+      "Ice-line latitude"
+    ],
+    "extensions": [
+      "Add a two-layer ocean to capture fast and slow responses",
+      "Fit the feedback parameter to historical temperature and forcing data",
+      "Use the climlab package to compare with radiative-convective models"
+    ],
+    "industryRelevance": "Simple climate models are used to teach and communicate climate science and as fast emulators in integrated assessment and climate-risk studies.",
+    "industryIds": [
+      "industry-education",
+      "industry-climate-technology",
+      "industry-insurance"
+    ],
+    "effort": "6–10 hours",
+    "keywords": [
+      "energy balance model",
+      "climate sensitivity",
+      "ice-albedo feedback",
+      "snowball Earth",
+      "radiative forcing"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-rooftop-solar-pv-yield",
+    "slug": "rooftop-solar-pv-yield",
+    "title": "Rooftop Solar PV Yield Simulation",
+    "description": "Model hourly electricity production of a rooftop photovoltaic system from irradiance and weather data with pvlib, study the effect of tilt, orientation and temperature, and estimate annual yield and self-consumption for a household load profile.",
+    "problemStatement": "How much electricity would solar panels on a particular roof produce over a year, and how should they be oriented to maximize output or match household use?",
+    "learningOutcomes": [
+      "Compute solar position and plane-of-array irradiance",
+      "Apply temperature and inverter models",
+      "Run annual simulations from typical meteorological year data",
+      "Optimize tilt and azimuth",
+      "Compute self-consumption and simple economic indicators"
+    ],
+    "difficulty": "beginner",
+    "disciplineIds": [
+      "discipline-computational-solar-engineering",
+      "discipline-computational-renewable-energy"
+    ],
+    "methodIds": [
+      "method-numerical-methods",
+      "method-mathematical-optimization",
+      "method-time-series-modeling"
+    ],
+    "mathPrerequisiteIds": [
+      "math-calculus",
+      "math-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-pvlib",
+      "tool-pandas",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Typical meteorological year (TMY) data from the EU PVGIS service or the NREL National Solar Radiation Database",
+      "Synthetic household hourly load profile with daily and seasonal patterns"
+    ],
+    "steps": [
+      "Retrieve TMY data for a chosen location with pvlib's PVGIS or NSRDB functions",
+      "Compute solar position, transpose irradiance to the plane of array and apply incidence-angle losses",
+      "Model cell temperature and DC power, then inverter AC output",
+      "Simulate a year and plot monthly yield and typical daily profiles",
+      "Grid-search tilt and azimuth to maximize annual yield and to maximize self-consumption",
+      "Compare annual yield with the PVGIS web estimate for the same configuration"
+    ],
+    "expectedResults": "Annual yield close to the PVGIS estimate, optimal tilt near (but often slightly below) the site latitude, and west-leaning orientations improving evening self-consumption at a small cost in total yield.",
+    "metrics": [
+      "Annual energy yield (kWh/kWp)",
+      "Performance ratio",
+      "Self-consumption and self-sufficiency rates",
+      "Difference from PVGIS estimate"
+    ],
+    "extensions": [
+      "Add a home battery and simulate dispatch",
+      "Model partial shading from nearby objects",
+      "Compute levelized cost of electricity with simple cash flows"
+    ],
+    "industryRelevance": "PV yield modeling is used by installers, developers, financiers and grid planners to size systems and assess investment returns.",
+    "industryIds": [
+      "industry-renewable-energy",
+      "industry-electricity",
+      "industry-construction"
+    ],
+    "effort": "8–12 hours",
+    "keywords": [
+      "solar PV",
+      "pvlib",
+      "irradiance",
+      "tilt optimization",
+      "self-consumption"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-groundwater-flow-modflow",
+    "slug": "groundwater-flow-modflow",
+    "title": "Groundwater Flow and Well Capture Zones with MODFLOW",
+    "description": "Build a groundwater flow model of a synthetic aquifer with MODFLOW through FloPy, simulate pumping wells and a river boundary, trace capture zones with particle tracking, and calibrate hydraulic conductivity to observation heads.",
+    "problemStatement": "Where does the water pumped by a well come from, and could a contaminant source end up in a drinking-water supply? A calibrated groundwater model answers such questions.",
+    "learningOutcomes": [
+      "Formulate the groundwater flow equation and boundary conditions",
+      "Construct grids, layers and stress packages in MODFLOW 6 via FloPy",
+      "Interpret head maps, water budgets and flow directions",
+      "Delineate well capture zones with particle tracking",
+      "Calibrate parameters against observed heads and discuss non-uniqueness"
+    ],
+    "difficulty": "advanced",
+    "disciplineIds": [
+      "discipline-computational-hydrology",
+      "discipline-computational-subsurface-science",
+      "discipline-computational-hydraulic-engineering"
+    ],
+    "methodIds": [
+      "method-numerical-methods",
+      "method-differential-equations",
+      "method-inverse-problems"
+    ],
+    "mathPrerequisiteIds": [
+      "math-partial-differential-equations",
+      "math-numerical-analysis",
+      "math-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-modflow",
+      "tool-flopy",
+      "tool-numpy",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic aquifer with heterogeneous conductivity, recharge, a river and wells; synthetic 'observed' heads generated from a hidden true model plus noise"
+    ],
+    "steps": [
+      "Define a two-layer aquifer grid with recharge, a river (RIV package) and constant-head boundaries",
+      "Run steady-state MODFLOW 6 through FloPy and plot heads and flow vectors",
+      "Add pumping wells and compare drawdown and water budgets with and without pumping",
+      "Trace backward particles with MODPATH to delineate capture zones",
+      "Generate synthetic observations from a hidden heterogeneous field and calibrate zone conductivities with scipy optimization",
+      "Show that different conductivity–recharge combinations fit the heads equally well (non-uniqueness)",
+      "Run a transient simulation of seasonal pumping"
+    ],
+    "expectedResults": "Drawdown cones around wells, capture zones extending upgradient and sometimes drawing river water, and calibrated conductivities close to the hidden truth only when recharge is known.",
+    "metrics": [
+      "Head RMSE at observation wells",
+      "Water-budget closure error",
+      "Capture-zone area",
+      "Parameter recovery error"
+    ],
+    "extensions": [
+      "Add solute transport (MODFLOW 6 GWT) for a contaminant plume",
+      "Quantify uncertainty with an ensemble of conductivity fields",
+      "Use a real regional groundwater model published by a geological survey"
+    ],
+    "industryRelevance": "Groundwater models support wellhead protection, mine dewatering, contaminated-site remediation and sustainable water-resource management.",
+    "industryIds": [
+      "industry-water-and-wastewater",
+      "industry-environmental-services",
+      "industry-mining"
+    ],
+    "effort": "20–30 hours",
+    "keywords": [
+      "groundwater",
+      "MODFLOW",
+      "FloPy",
+      "capture zone",
+      "calibration"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-earthquake-catalog-statistics",
+    "slug": "earthquake-catalog-statistics",
+    "title": "Statistical Seismology with Public Earthquake Catalogs",
+    "description": "Download a regional earthquake catalog and analyze the Gutenberg–Richter magnitude–frequency law, the Omori–Utsu aftershock decay, and the catalog's magnitude of completeness, producing maps and statistical fits.",
+    "problemStatement": "Small earthquakes are far more common than large ones, and aftershocks decay predictably after big events. Do public catalogs follow these empirical laws, and what can they tell us about hazard?",
+    "learningOutcomes": [
+      "Query and clean earthquake catalogs from an online web service",
+      "Estimate the b-value with maximum likelihood and its uncertainty",
+      "Estimate the magnitude of completeness",
+      "Fit the Omori–Utsu law to an aftershock sequence",
+      "Map seismicity and interpret patterns"
+    ],
+    "difficulty": "beginner",
+    "disciplineIds": [
+      "discipline-computational-seismology",
+      "discipline-computational-geophysics",
+      "discipline-computational-statistics"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-spatial-modeling"
+    ],
+    "mathPrerequisiteIds": [
+      "math-probability-theory",
+      "math-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-obspy",
+      "tool-pandas",
+      "tool-scipy",
+      "tool-cartopy"
+    ],
+    "datasets": [
+      "USGS ComCat earthquake catalog queried through the FDSN event web service (via ObsPy)"
+    ],
+    "steps": [
+      "Query a decade of events for a seismically active region with ObsPy's FDSN client",
+      "Map epicenters with Cartopy colored by depth",
+      "Plot magnitude–frequency distributions and estimate completeness magnitude",
+      "Estimate the b-value with the Aki maximum-likelihood estimator and bootstrap intervals",
+      "Select a large mainshock and fit the Omori–Utsu law to aftershock rates",
+      "Compare b-values across depth ranges or subregions and discuss significance"
+    ],
+    "expectedResults": "b-values typically near 1, aftershock rates decaying approximately as a power law in time with p near 1, and incompleteness visible at low magnitudes and immediately after large events.",
+    "metrics": [
+      "b-value with confidence interval",
+      "Completeness magnitude",
+      "Omori p-value and fit quality"
+    ],
+    "extensions": [
+      "Fit an ETAS model for clustered seismicity",
+      "Estimate probabilities of exceeding a magnitude in a time window",
+      "Compare catalogs from different agencies"
+    ],
+    "industryRelevance": "Earthquake statistics underpin probabilistic seismic hazard assessment used in building codes, insurance catastrophe modeling and critical-infrastructure siting.",
+    "industryIds": [
+      "industry-insurance",
+      "industry-civil-engineering",
+      "industry-government"
+    ],
+    "effort": "8–12 hours",
+    "keywords": [
+      "Gutenberg–Richter",
+      "b-value",
+      "Omori law",
+      "earthquake catalog",
+      "statistical seismology"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-flood-frequency-analysis",
+    "slug": "flood-frequency-analysis",
+    "title": "River Flood Frequency Analysis with Extreme Value Theory",
+    "description": "Estimate 50- and 100-year flood magnitudes from long streamflow records by fitting generalized extreme value and log-Pearson Type III distributions to annual maxima, quantify uncertainty and test for nonstationarity.",
+    "problemStatement": "How big is the '100-year flood' at a river gauge, how uncertain is that estimate with only a few decades of data, and is the flood regime changing over time?",
+    "learningOutcomes": [
+      "Extract annual maximum series from daily or peak-flow data",
+      "Fit GEV and log-Pearson III distributions by maximum likelihood and L-moments",
+      "Compute return levels and confidence intervals",
+      "Test for trends with the Mann–Kendall test and nonstationary GEV",
+      "Communicate return periods and their common misinterpretations"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-extreme-value-modeling",
+      "discipline-computational-hydrology",
+      "discipline-climate-risk-modeling"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-uncertainty-quantification",
+      "method-time-series-modeling"
+    ],
+    "mathPrerequisiteIds": [
+      "math-probability-theory",
+      "math-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-scipy",
+      "tool-pandas",
+      "tool-statsmodels",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "USGS National Water Information System (NWIS) annual peak streamflow records for long-record gauges"
+    ],
+    "steps": [
+      "Download annual peak flows for a gauge with more than 50 years of record",
+      "Check data quality codes and plot the series",
+      "Fit GEV and log-Pearson III distributions and compare with probability plots",
+      "Compute 10-, 50- and 100-year return levels with bootstrap or profile-likelihood intervals",
+      "Test for monotonic trends and fit a GEV with time-varying location",
+      "Compute the probability of at least one 100-year flood in a 30-year mortgage period"
+    ],
+    "expectedResults": "Return-level estimates with wide confidence intervals that widen sharply for rarer floods, differences between distributions in the tail, and for some gauges evidence of trends that change design-flood estimates.",
+    "metrics": [
+      "Return levels with confidence intervals",
+      "Goodness of fit (Anderson–Darling, probability-plot correlation)",
+      "Trend test p-value"
+    ],
+    "extensions": [
+      "Pool information regionally across gauges",
+      "Use Bayesian GEV fitting",
+      "Link flood peaks to climate indices such as ENSO"
+    ],
+    "industryRelevance": "Flood frequency estimates define floodplain maps, bridge and culvert designs, dam safety criteria and flood-insurance pricing.",
+    "industryIds": [
+      "industry-civil-engineering",
+      "industry-insurance",
+      "industry-water-and-wastewater",
+      "industry-government"
+    ],
+    "effort": "10–15 hours",
+    "keywords": [
+      "flood frequency",
+      "GEV distribution",
+      "return period",
+      "extreme value theory",
+      "nonstationarity"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-lorenz96-ensemble-kalman-filter",
+    "slug": "lorenz96-ensemble-kalman-filter",
+    "title": "Data Assimilation with the Ensemble Kalman Filter on Lorenz-96",
+    "description": "Implement the ensemble Kalman filter for the chaotic Lorenz-96 model used as a testbed for weather prediction, study the effects of ensemble size, localization and inflation, and compare with a particle filter.",
+    "problemStatement": "Weather forecasts start from an estimate of the current atmosphere built by blending imperfect models with sparse, noisy observations. How well can an ensemble filter track a chaotic system, and what tricks are needed when the ensemble is small?",
+    "learningOutcomes": [
+      "Implement twin experiments with a known truth trajectory",
+      "Implement stochastic and square-root ensemble Kalman filters",
+      "Apply covariance localization and multiplicative inflation",
+      "Diagnose filter performance with RMSE and spread–skill relations",
+      "Understand particle-filter weight degeneracy in higher dimensions"
+    ],
+    "difficulty": "expert",
+    "disciplineIds": [
+      "discipline-numerical-weather-prediction",
+      "discipline-computational-inference",
+      "discipline-computational-dynamical-systems"
+    ],
+    "methodIds": [
+      "method-data-assimilation",
+      "method-uncertainty-quantification",
+      "method-dynamical-systems"
+    ],
+    "mathPrerequisiteIds": [
+      "math-linear-algebra",
+      "math-probability-theory",
+      "math-ordinary-differential-equations",
+      "math-bayesian-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-dapper",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic truth trajectories and noisy partial observations generated from the 40-variable Lorenz-96 model with forcing F = 8"
+    ],
+    "steps": [
+      "Implement Lorenz-96 with RK4 and confirm chaotic behavior with a Lyapunov estimate",
+      "Generate a truth run and observations of every other variable with Gaussian noise",
+      "Implement a perturbed-observation EnKF and compute analysis RMSE versus observation error",
+      "Vary ensemble size and show filter divergence for small ensembles",
+      "Add Gaspari–Cohn localization and multiplicative inflation and tune them",
+      "Implement an ensemble square-root filter (ETKF) and compare",
+      "Implement a bootstrap particle filter and show weight collapse as dimension grows; cross-check results with DAPPER"
+    ],
+    "expectedResults": "Analysis RMSE below observation error with adequate ensembles; small ensembles diverge without localization and inflation; the particle filter works in low dimensions but degenerates for the full 40-variable system.",
+    "metrics": [
+      "Time-averaged analysis RMSE",
+      "Ensemble spread versus RMSE",
+      "Fraction of runs that diverge",
+      "Effective sample size for the particle filter"
+    ],
+    "extensions": [
+      "Implement 4D-Var and compare with the EnKF",
+      "Add model error by perturbing the forcing",
+      "Learn a correction to model error with a neural network"
+    ],
+    "industryRelevance": "Ensemble data assimilation is used operationally in weather and ocean forecasting and increasingly in reservoir engineering, hydrology and digital twins.",
+    "industryIds": [
+      "industry-weather-forecasting",
+      "industry-oil-and-gas",
+      "industry-scientific-research"
+    ],
+    "effort": "25–40 hours",
+    "keywords": [
+      "data assimilation",
+      "ensemble Kalman filter",
+      "Lorenz-96",
+      "localization",
+      "particle filter"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-battery-cell-simulation-pybamm",
+    "slug": "battery-cell-simulation-pybamm",
+    "title": "Lithium-Ion Battery Cell Simulation with PyBaMM",
+    "description": "Simulate lithium-ion cell discharge with the single particle and Doyle–Fuller–Newman models in PyBaMM, compare their predictions across C-rates and temperatures, and fit an equivalent-circuit model for fast state-of-charge estimation.",
+    "problemStatement": "Electric vehicles need accurate predictions of how a battery's voltage and capacity behave under fast discharge and cold conditions. How much physics is needed, and how can a simple model run in real time?",
+    "learningOutcomes": [
+      "Understand the physics in porous-electrode battery models",
+      "Run and compare SPM, SPMe and DFN models",
+      "Interpret voltage curves, overpotentials and lithium concentration profiles",
+      "Fit a reduced equivalent-circuit model to simulated data",
+      "Implement a Kalman-filter state-of-charge estimator"
+    ],
+    "difficulty": "advanced",
+    "disciplineIds": [
+      "discipline-computational-battery-science",
+      "discipline-computational-electrochemistry",
+      "discipline-computational-energy-storage"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-model-reduction",
+      "method-data-assimilation"
+    ],
+    "mathPrerequisiteIds": [
+      "math-partial-differential-equations",
+      "math-ordinary-differential-equations",
+      "math-linear-algebra"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-pybamm",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Published parameter sets bundled with PyBaMM (e.g., Chen2020 for an NMC/graphite cell) and synthetic drive-cycle current profiles"
+    ],
+    "steps": [
+      "Run constant-current discharges at several C-rates with SPM, SPMe and DFN",
+      "Compare voltage curves and identify where the simpler models break down",
+      "Plot electrolyte and particle concentration profiles in the DFN at high C-rate",
+      "Repeat at lower temperatures with a thermal submodel",
+      "Generate a synthetic drive-cycle response and fit a first- or second-order RC equivalent-circuit model",
+      "Implement an extended Kalman filter for state-of-charge estimation using the ECM and test it on DFN-generated data"
+    ],
+    "expectedResults": "All models agree at low C-rates while SPM deviates noticeably at high rates; usable capacity drops at high rate and low temperature; the EKF tracks state of charge closely even from a wrong initial guess.",
+    "metrics": [
+      "Voltage RMSE between models",
+      "Delivered capacity per C-rate",
+      "ECM fit error",
+      "State-of-charge estimation error"
+    ],
+    "extensions": [
+      "Add degradation mechanisms such as SEI growth over cycling",
+      "Optimize a fast-charging protocol subject to lithium-plating constraints",
+      "Perform global sensitivity analysis on uncertain parameters"
+    ],
+    "industryRelevance": "Battery models are used to design cells, battery management systems and charging strategies for electric vehicles and grid storage.",
+    "industryIds": [
+      "industry-automotive",
+      "industry-renewable-energy",
+      "industry-electronics"
+    ],
+    "effort": "15–25 hours",
+    "keywords": [
+      "lithium-ion battery",
+      "PyBaMM",
+      "Doyle–Fuller–Newman",
+      "state of charge",
+      "Kalman filter"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-power-system-economic-dispatch",
+    "slug": "power-system-economic-dispatch",
+    "title": "Economic Dispatch and Renewable Integration with PyPSA",
+    "description": "Build a small multi-bus power system model, solve linear optimal power flow for a year of hourly demand and wind and solar availability, and explore how renewable share, storage and transmission limits affect cost and curtailment.",
+    "problemStatement": "How should power plants be dispatched hour by hour to meet demand at least cost while respecting transmission limits, and what happens to prices and curtailment as more wind and solar are added?",
+    "learningOutcomes": [
+      "Formulate economic dispatch and DC optimal power flow as linear programs",
+      "Build network models with generators, loads, lines and storage in PyPSA",
+      "Interpret dual variables as locational marginal prices",
+      "Analyze curtailment, congestion and storage operation",
+      "Run capacity-expansion scenarios"
+    ],
+    "difficulty": "advanced",
+    "disciplineIds": [
+      "discipline-computational-power-systems",
+      "discipline-computational-energy-systems-optimization",
+      "discipline-computational-renewable-energy"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-network-modeling"
+    ],
+    "mathPrerequisiteIds": [
+      "math-linear-algebra",
+      "math-optimization-theory",
+      "math-graph-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-pypsa",
+      "tool-highs",
+      "tool-pandas",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Hourly demand and renewable capacity factors from Open Power System Data or the Renewables.ninja service",
+      "Synthetic three- to five-bus network with assumed line capacities and generator costs"
+    ],
+    "steps": [
+      "Build a three-bus network with gas, coal-like and nuclear-like generators, wind and solar, and line limits",
+      "Load hourly demand and capacity-factor time series for one year",
+      "Solve linear optimal power flow with HiGHS and inspect dispatch stacks",
+      "Extract nodal prices and identify congestion events",
+      "Increase renewable capacity stepwise and track cost, emissions and curtailment",
+      "Add battery and transmission expansion options and run capacity optimization"
+    ],
+    "expectedResults": "Merit-order dispatch with price spikes during congestion, rising curtailment at high renewable shares, and storage or transmission investments that reduce curtailment and total system cost in the model.",
+    "metrics": [
+      "Total system cost",
+      "CO₂ emissions",
+      "Renewable curtailment fraction",
+      "Locational marginal prices",
+      "Line loading"
+    ],
+    "extensions": [
+      "Add unit-commitment constraints (minimum up/down times) as a MILP",
+      "Use a published open European network dataset",
+      "Model uncertainty in renewable output with scenarios"
+    ],
+    "industryRelevance": "Dispatch and capacity-expansion models are used by system operators, regulators, utilities and energy planners to evaluate decarbonization pathways.",
+    "industryIds": [
+      "industry-electricity",
+      "industry-renewable-energy",
+      "industry-energy",
+      "industry-government"
+    ],
+    "effort": "15–25 hours",
+    "keywords": [
+      "economic dispatch",
+      "optimal power flow",
+      "PyPSA",
+      "curtailment",
+      "locational marginal price"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-wildfire-spread-cellular-automaton",
+    "slug": "wildfire-spread-cellular-automaton",
+    "title": "Wildfire Spread Cellular Automaton with Wind and Terrain",
+    "description": "Model wildfire spread on a landscape grid with a probabilistic cellular automaton that accounts for fuel, moisture, wind and slope, explore the percolation threshold of fire spread, and visualize burned-area distributions from Monte Carlo runs.",
+    "problemStatement": "Why do some fires stay small while others become huge, and how do wind and slope change the shape of the burned area? A stochastic grid model can explore these questions safely and cheaply.",
+    "learningOutcomes": [
+      "Build probabilistic cellular automata on raster landscapes",
+      "Include anisotropic spread due to wind and slope",
+      "Connect fire spread to site percolation",
+      "Run Monte Carlo ensembles to estimate burn probability maps",
+      "Recognize the limitations compared with physics-based fire models"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-disaster-science",
+      "discipline-computational-percolation-theory",
+      "discipline-computational-environmental-modeling"
+    ],
+    "methodIds": [
+      "method-cellular-automata",
+      "method-monte-carlo-simulation",
+      "method-spatial-modeling"
+    ],
+    "mathPrerequisiteIds": [
+      "math-probability-theory",
+      "math-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-rasterio",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic landscapes with fuel and moisture fields generated from Gaussian random fields",
+      "Optional: a public digital elevation model tile (e.g., SRTM) for real terrain slope"
+    ],
+    "steps": [
+      "Create a grid with fuel and non-fuel cells at a given fuel density",
+      "Implement probabilistic ignition of neighbors and burning-to-burned transitions",
+      "Sweep fuel density without wind and locate the percolation-like threshold for large fires",
+      "Add wind-direction and slope multipliers to spread probabilities",
+      "Run hundreds of ignitions to build burn-probability maps",
+      "Load real elevation data, compute slope and repeat on real terrain",
+      "Test fuel breaks of different widths as mitigation"
+    ],
+    "expectedResults": "A sharp transition from small to landscape-spanning fires near the percolation threshold, elongated burn shapes downwind and upslope, and fuel breaks that sharply reduce large-fire probability in the model.",
+    "metrics": [
+      "Mean and distribution of burned area",
+      "Probability of spanning fire",
+      "Burn probability map",
+      "Reduction from fuel breaks"
+    ],
+    "extensions": [
+      "Calibrate against a historical fire perimeter from public data",
+      "Compare with a Rothermel-based spread model",
+      "Couple with a simple weather time series for changing wind"
+    ],
+    "industryRelevance": "Fire spread simulation supports wildfire risk mapping, fuel management planning, insurance and utility power-line risk assessment.",
+    "industryIds": [
+      "industry-insurance",
+      "industry-government",
+      "industry-electricity",
+      "industry-environmental-services"
+    ],
+    "effort": "12–18 hours",
+    "keywords": [
+      "wildfire",
+      "cellular automaton",
+      "percolation",
+      "burn probability",
+      "Monte Carlo"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-global-carbon-cycle-box-model",
+    "slug": "global-carbon-cycle-box-model",
+    "title": "Global Carbon Cycle Box Model",
+    "description": "Build a multi-reservoir box model of the global carbon cycle (atmosphere, surface ocean, deep ocean, land biosphere), drive it with historical fossil emissions, and compare simulated atmospheric CO₂ with the observed record.",
+    "problemStatement": "Only part of the CO₂ humans emit stays in the atmosphere. How do ocean and land sinks share the rest, and how might the airborne fraction change in future emission scenarios?",
+    "learningOutcomes": [
+      "Formulate conservation laws for carbon reservoirs as coupled ODEs",
+      "Represent ocean carbonate chemistry with a buffer (Revelle) factor",
+      "Represent CO₂ fertilization of land uptake",
+      "Calibrate parameters against observations",
+      "Explore future scenarios and long-term persistence of emitted CO₂"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-carbon-cycle-modeling",
+      "discipline-computational-biogeochemistry",
+      "discipline-earth-system-modeling"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-system-dynamics",
+      "method-inverse-problems"
+    ],
+    "mathPrerequisiteIds": [
+      "math-ordinary-differential-equations",
+      "math-conservation-laws",
+      "math-calculus"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-pandas",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Global Carbon Budget fossil-emission and land-use-change time series (Global Carbon Project)",
+      "NOAA Mauna Loa and global-mean atmospheric CO₂ records"
+    ],
+    "steps": [
+      "Define reservoirs, initial preindustrial stocks and exchange-flux formulations",
+      "Implement the ODE system and verify mass conservation with zero emissions",
+      "Drive the model with historical emissions and simulate atmospheric CO₂",
+      "Calibrate ocean exchange and land fertilization parameters to observed CO₂",
+      "Compute the simulated airborne fraction and compare with Global Carbon Budget estimates",
+      "Run idealized future pathways and a pulse-emission experiment to show long CO₂ persistence"
+    ],
+    "expectedResults": "A calibrated model reproducing the observed CO₂ rise to within a few ppm, an airborne fraction in the broad range reported by the Global Carbon Budget, and a pulse response where a substantial fraction remains airborne for centuries.",
+    "metrics": [
+      "RMSE versus observed CO₂",
+      "Airborne fraction",
+      "Ocean and land sink magnitudes",
+      "Mass-conservation error"
+    ],
+    "extensions": [
+      "Couple with an energy balance model to compute temperature",
+      "Add temperature-dependent soil respiration feedback",
+      "Perform Bayesian calibration with uncertainty bounds"
+    ],
+    "industryRelevance": "Reduced-complexity carbon-cycle models are used in integrated assessment, carbon-budget accounting and evaluating carbon-removal strategies.",
+    "industryIds": [
+      "industry-climate-technology",
+      "industry-energy",
+      "industry-government"
+    ],
+    "effort": "10–15 hours",
+    "keywords": [
+      "carbon cycle",
+      "box model",
+      "airborne fraction",
+      "ocean uptake",
+      "emissions"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  }
+]

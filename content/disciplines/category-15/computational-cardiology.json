@@ -1,0 +1,282 @@
+{
+  "id": "discipline-computational-cardiology",
+  "slug": "computational-cardiology",
+  "name": "Computational cardiology",
+  "aliases": [
+    "Cardiac modeling",
+    "Computational cardiac medicine"
+  ],
+  "primaryCategoryId": "category-15",
+  "categoryIds": [
+    "category-15"
+  ],
+  "summary": "Computational cardiology models the heart’s electrical activity, mechanics and blood flow and analyzes cardiac signals and images to understand, diagnose and plan treatment of heart disease.",
+  "beginnerExplanation": "The heart is an electrically controlled pump. Every beat starts as an electrical wave that spreads through the muscle, makes it squeeze, and pushes blood through valves and arteries. Computational cardiology builds computer versions of this process — from single heart cells up to a patient’s whole heart built from their scans — and also teaches algorithms to read heart signals such as the ECG. These tools help researchers understand dangerous rhythms, estimate whether a narrowed artery restricts blood flow without inserting a wire, and test how a device or drug might affect the heart.",
+  "technicalExplanation": "Cardiac electrophysiology is modeled from the cell to the organ: ionic models (Hodgkin–Huxley-type formulations such as ten Tusscher–Panfilov or O’Hara–Rudy) describe transmembrane currents, while tissue propagation is captured by monodomain or bidomain reaction–diffusion PDEs solved with finite elements on image-derived anatomies that include fiber orientation and scar. Electromechanical models couple active tension to hyperelastic myocardium and circulation models such as lumped-parameter Windkessel networks. Hemodynamics in coronary arteries, aorta and valves is computed with 3D Navier–Stokes or reduced-order models; FFR-CT estimates pressure loss across stenoses from coronary CT angiography using boundary conditions derived from allometric scaling of myocardial mass. Patient-specific calibration is an inverse problem using imaging, ECG and pressure data. Signal analysis applies filtering, QRS detection, heart-rate-variability metrics and deep networks to ECG and photoplethysmography for arrhythmia detection. In-silico drug cardiotoxicity assessment (e.g. the CiPA initiative) and virtual ablation planning illustrate translational use. Verification, validation and uncertainty quantification are emphasized, following frameworks such as ASME V&V 40 for medical device models.",
+  "studies": "The electrophysiology, mechanics and hemodynamics of the heart and vessels, and the computational analysis of ECGs, cardiac imaging and blood-flow data in health and disease.",
+  "uses": [
+    "Simulating arrhythmias such as atrial fibrillation and ventricular tachycardia in patient-specific heart models",
+    "Computing fractional flow reserve noninvasively from coronary CT angiography",
+    "Automated ECG interpretation and arrhythmia detection from wearables",
+    "In-silico assessment of drug-induced proarrhythmic risk",
+    "Planning ablation targets and device placement"
+  ],
+  "problemsSolved": [
+    "Invasive pressure-wire measurements needed to judge whether a stenosis limits flow",
+    "Difficulty predicting which patients will develop lethal arrhythmias",
+    "Uncertainty about where to ablate in complex rhythm disorders",
+    "Cardiotoxicity of drug candidates that animal tests may miss"
+  ],
+  "buildIdeas": [
+    "A FitzHugh–Nagumo or Aliev–Panfilov 2D tissue simulation showing spiral-wave reentry",
+    "A three-element Windkessel model fitted to an aortic pressure waveform",
+    "An ECG QRS detector and heart-rate-variability calculator on PhysioNet recordings"
+  ],
+  "inputs": [
+    "Cardiac MRI and CT images",
+    "ECG and intracardiac electrogram recordings",
+    "Blood pressure and flow measurements",
+    "Ion-channel and drug-block data"
+  ],
+  "outputs": [
+    "Simulated activation maps and action potentials",
+    "Pressure and flow fields, FFR values",
+    "Arrhythmia classifications and HRV metrics",
+    "Predicted effects of drugs or interventions"
+  ],
+  "howItWorks": {
+    "inputs": "Imaging defines anatomy and scar, signals and pressures characterize function, and laboratory data parameterize ion channels.",
+    "model": "Ionic cell models coupled to monodomain or bidomain tissue equations, mechanics and Windkessel or 3D flow models represent the heart and circulation.",
+    "processing": "Equations are discretized with finite elements or volumes, personalized by fitting to patient data, and solved on CPUs or GPUs; signal-processing and learning pipelines analyze recordings.",
+    "outputs": "Simulations and classifiers yield activation maps, pressure-derived indices and risk estimates for research and planning."
+  },
+  "conceptIds": [
+    "concept-bidomain-model",
+    "concept-cardiac-ionic-model",
+    "concept-windkessel-model",
+    "concept-fractional-flow-reserve",
+    "concept-electrocardiogram",
+    "concept-heart-rate-variability",
+    "concept-patient-digital-twin",
+    "concept-navier-stokes-equations"
+  ],
+  "mathematicalFoundationIds": [
+    "math-partial-differential-equations",
+    "math-ordinary-differential-equations",
+    "math-continuum-mechanics",
+    "math-fourier-analysis",
+    "math-numerical-analysis"
+  ],
+  "algorithms": [
+    "Operator splitting for reaction–diffusion systems",
+    "Finite element discretization on tetrahedral meshes",
+    "Pan–Tompkins QRS detection",
+    "Rule-based fiber-orientation assignment",
+    "Convolutional networks for ECG classification"
+  ],
+  "models": [
+    "ten Tusscher–Panfilov and O’Hara–Rudy ionic models",
+    "Monodomain and bidomain tissue models",
+    "Three-element Windkessel model",
+    "Reduced-order coronary flow models"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-multiphysics-modeling",
+    "method-multiscale-modeling",
+    "method-signal-processing",
+    "method-inverse-problems",
+    "method-verification-and-validation"
+  ],
+  "industries": [
+    {
+      "id": "industry-medical-devices",
+      "explanation": "Device makers simulate pacing leads, ablation catheters and valves in virtual hearts to inform design and regulatory submissions."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Drug developers run in-silico action-potential simulations to assess proarrhythmic risk alongside in-vitro assays."
+    },
+    {
+      "id": "industry-hospitals",
+      "explanation": "Cardiology services use CT-derived flow analyses and automated ECG reading to triage patients for invasive procedures."
+    },
+    {
+      "id": "industry-healthcare",
+      "explanation": "Wearable ECG and photoplethysmography analysis supports large-scale arrhythmia screening research."
+    }
+  ],
+  "applications": [
+    "FFR-CT analysis of coronary stenoses",
+    "Atrial fibrillation detection on smartwatches",
+    "Virtual-heart ablation planning research",
+    "Cardiotoxicity screening of drug candidates"
+  ],
+  "toolIds": [
+    "tool-fenicsx",
+    "tool-openfoam",
+    "tool-comsol-multiphysics",
+    "tool-pytorch",
+    "tool-scipy",
+    "tool-paraview"
+  ],
+  "datasets": [
+    "PhysioNet MIT-BIH Arrhythmia Database",
+    "PTB-XL ECG dataset",
+    "UK Biobank cardiac MRI (application required)",
+    "Automated Cardiac Diagnosis Challenge (ACDC) MRI dataset"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-cardiovascular-engineering",
+      "explanation": "Cardiovascular engineering develops the device-level and hemodynamic models that computational cardiology applies to patients."
+    },
+    {
+      "id": "discipline-computational-physiology",
+      "explanation": "Physiology provides the cell and organ models that cardiac simulations specialize."
+    },
+    {
+      "id": "discipline-computational-fluid-dynamics",
+      "explanation": "Blood-flow simulations rely on CFD methods adapted to pulsatile flow and compliant vessels."
+    },
+    {
+      "id": "discipline-computational-signal-processing",
+      "explanation": "ECG and electrogram analysis rest on filtering, spectral analysis and detection algorithms."
+    },
+    {
+      "id": "discipline-computational-pharmacodynamics",
+      "explanation": "Drug effects on ion channels are translated into action-potential changes through pharmacodynamic models."
+    }
+  ],
+  "prerequisites": [
+    "Differential equations",
+    "Basic cardiac physiology",
+    "Numerical methods for PDEs",
+    "Signal processing"
+  ],
+  "prerequisiteIds": [
+    "math-partial-differential-equations",
+    "math-ordinary-differential-equations",
+    "discipline-computational-physiology"
+  ],
+  "limitations": [
+    "Ionic model parameters are often derived from animal or in-vitro data and vary between individuals.",
+    "Patient-specific models have many unidentifiable parameters, so personalized predictions carry substantial uncertainty.",
+    "Full electromechanical simulations are computationally expensive for clinical turnaround times.",
+    "ECG algorithms trained on one device or population may misclassify recordings from others."
+  ],
+  "difficulty": "expert",
+  "careers": [
+    "Cardiac modeling scientist",
+    "Biomedical engineer in cardiovascular devices",
+    "ECG algorithm developer",
+    "Clinical scientist in cardiac imaging"
+  ],
+  "computationalRequirements": "Single-cell models run in seconds; whole-heart electromechanical simulations need HPC clusters or GPUs and hours per heartbeat; ECG deep learning needs a single GPU.",
+  "learningResources": [
+    {
+      "title": "Mathematical Physiology",
+      "type": "book",
+      "authors": [
+        "James Keener",
+        "James Sneyd"
+      ]
+    },
+    {
+      "title": "PhysioNet tutorials and databases",
+      "type": "website",
+      "provider": "PhysioNet"
+    },
+    {
+      "title": "openCARP cardiac electrophysiology simulator documentation",
+      "type": "documentation",
+      "provider": "openCARP consortium"
+    }
+  ],
+  "references": [
+    {
+      "title": "Whole-heart modeling: applications to cardiac electrophysiology and electromechanics",
+      "authors": [
+        "Natalia A. Trayanova"
+      ],
+      "year": 2011,
+      "type": "review",
+      "venue": "Circulation Research",
+      "doi": "10.1161/CIRCRESAHA.110.223610",
+      "peerReviewed": true
+    },
+    {
+      "title": "The arterial Windkessel",
+      "authors": [
+        "Nico Westerhof",
+        "Jan-Willem Lankhaar",
+        "Berend E. Westerhof"
+      ],
+      "year": 2009,
+      "type": "review",
+      "venue": "Medical & Biological Engineering & Computing",
+      "doi": "10.1007/s11517-008-0359-2",
+      "peerReviewed": true
+    },
+    {
+      "title": "Cardiologist-level arrhythmia detection and classification in ambulatory electrocardiograms using a deep neural network",
+      "authors": [
+        "Awni Y. Hannun",
+        "Pranav Rajpurkar",
+        "Masoumeh Haghpanahi",
+        "Andrew Y. Ng"
+      ],
+      "year": 2019,
+      "type": "article",
+      "venue": "Nature Medicine",
+      "doi": "10.1038/s41591-018-0268-3",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Monodomain equation",
+      "latex": "\\chi\\left(C_m \\frac{\\partial V_m}{\\partial t} + I_{\\text{ion}}(V_m, \\mathbf{s})\\right) = \\nabla\\cdot(\\boldsymbol{\\sigma}\\nabla V_m) + I_{\\text{stim}}",
+      "description": "Reaction–diffusion equation for the transmembrane potential in cardiac tissue, combining ionic currents with anisotropic electrical conduction.",
+      "variables": [
+        {
+          "symbol": "V_m",
+          "meaning": "transmembrane potential"
+        },
+        {
+          "symbol": "C_m",
+          "meaning": "membrane capacitance per unit area"
+        },
+        {
+          "symbol": "\\chi",
+          "meaning": "membrane surface-to-volume ratio"
+        },
+        {
+          "symbol": "I_{\\text{ion}}",
+          "meaning": "ionic current from a cell model with state variables s"
+        },
+        {
+          "symbol": "\\boldsymbol{\\sigma}",
+          "meaning": "conductivity tensor"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-numerical",
+    "engine-simulation",
+    "engine-dynamical-systems",
+    "engine-uncertainty-quantification"
+  ],
+  "keywords": [
+    "cardiac electrophysiology",
+    "ECG",
+    "arrhythmia",
+    "hemodynamics",
+    "FFR-CT",
+    "virtual heart"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

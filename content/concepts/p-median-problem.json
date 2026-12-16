@@ -1,0 +1,77 @@
+{
+  "id": "concept-p-median-problem",
+  "slug": "p-median-problem",
+  "name": "p-median problem",
+  "aliases": [
+    "p-median location problem",
+    "Location-allocation model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-infrastructure-networks",
+    "discipline-computational-emergency-management"
+  ],
+  "plainDefinition": "The problem of choosing where to place a fixed number of facilities, such as p clinics or warehouses, so that the total distance people must travel to the nearest one is as small as possible.",
+  "scientificDefinition": "The p-median problem selects p facility sites from candidates and assigns each demand point to an open facility to minimize total demand-weighted distance; it is an NP-hard integer program solved exactly for moderate sizes and heuristically (e.g. Teitz–Bart interchange, Lagrangian relaxation) for large instances.",
+  "purpose": "It supports efficient siting of public services, distribution centers and emergency facilities.",
+  "howItWorks": "Binary variables indicate open facilities and assignments. Constraints ensure each demand is assigned once, only to open facilities, and that exactly p are opened. The objective sums demand times network distance. Solvers use branch-and-bound, Lagrangian relaxation or vertex-substitution heuristics; GIS provides demand and distance matrices.",
+  "whyItMatters": "Facility locations are long-lived decisions; optimization can substantially reduce travel burden or response times compared with ad hoc siting.",
+  "example": "A county uses a p-median model to choose 8 sites for ambulance stations from 40 candidates to minimize population-weighted travel time.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-logistics",
+    "industry-government"
+  ],
+  "relatedConceptIds": [
+    "concept-shortest-path",
+    "concept-accessibility-measure",
+    "concept-linear-programming"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-spatial-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "p-median integer program",
+    "latex": "\\min \\sum_{i}\\sum_{j} w_i d_{ij} x_{ij} \\;\\; \\text{s.t.} \\; \\sum_j x_{ij} = 1, \\; x_{ij} \\le y_j, \\; \\sum_j y_j = p, \\; x_{ij}, y_j \\in \\{0,1\\}",
+    "description": "Minimize weighted distance from demands to assigned open facilities, opening exactly p.",
+    "variables": [
+      {
+        "symbol": "w_i",
+        "meaning": "demand at location i"
+      },
+      {
+        "symbol": "d_{ij}",
+        "meaning": "distance from i to candidate site j"
+      },
+      {
+        "symbol": "x_{ij}, y_j",
+        "meaning": "assignment and facility-opening variables"
+      }
+    ]
+  },
+  "limitations": "Minimizing average distance can leave remote populations poorly served; capacity, equity and uncertainty require extended formulations such as maximal covering or p-center models.",
+  "references": [
+    {
+      "title": "Optimum locations of switching centers and the absolute centers and medians of a graph",
+      "authors": [
+        "S. L. Hakimi"
+      ],
+      "year": 1964,
+      "type": "article",
+      "venue": "Operations Research",
+      "doi": "10.1287/opre.12.3.450",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "facility location",
+    "location-allocation",
+    "integer programming",
+    "service planning"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

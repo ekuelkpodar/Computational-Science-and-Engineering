@@ -1,0 +1,104 @@
+{
+  "id": "concept-physics-informed-neural-network",
+  "slug": "physics-informed-neural-network",
+  "name": "Physics-informed neural network",
+  "aliases": [
+    "PINN"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-physics-informed-machine-learning",
+    "discipline-ai-assisted-simulation",
+    "discipline-neural-operators"
+  ],
+  "plainDefinition": "A neural network that is trained not only to match measurements but also to obey known physical laws written as equations, so it can fill gaps in data while respecting physics.",
+  "scientificDefinition": "A physics-informed neural network (PINN) represents the solution u_θ(x, t) of a PDE N[u] = 0 with a neural network and trains it by minimizing a composite loss of data misfit, PDE residuals at collocation points and boundary/initial-condition residuals, with derivatives of u_θ computed by automatic differentiation; unknown PDE coefficients can be included as trainable parameters for inverse problems.",
+  "purpose": "PINNs solve forward and inverse problems with sparse, noisy data in a mesh-free way and blend observations with governing equations.",
+  "howItWorks": "Thousands of collocation points are sampled in the space–time domain. At each point automatic differentiation provides the derivatives needed to evaluate the PDE residual. The loss adds weighted squared residuals, boundary mismatches and data mismatches; Adam followed by L-BFGS minimizes it. Adaptive loss weighting, residual-based resampling, causal training and domain decomposition (XPINNs) address the optimization difficulties that arise for stiff or multiscale problems.",
+  "whyItMatters": "PINNs are attractive for inverse problems — inferring material properties, sources or hidden fields — where traditional solvers need many repeated solves.",
+  "example": "From sparse velocity measurements of blood flow in an aneurysm from 4D-MRI, a PINN constrained by the Navier–Stokes equations reconstructs the full pressure and wall shear stress fields that MRI cannot measure directly.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-energy",
+    "industry-aerospace",
+    "industry-oil-and-gas"
+  ],
+  "relatedConceptIds": [
+    "concept-automatic-differentiation",
+    "concept-neural-network",
+    "concept-spectral-bias",
+    "concept-fourier-neural-operator",
+    "concept-surrogate-model"
+  ],
+  "methodIds": [
+    "method-scientific-machine-learning",
+    "method-inverse-problems",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "PINN composite loss",
+    "latex": "\\mathcal L(\\theta)=\\frac{1}{N_r}\\sum_{i}\\big|\\mathcal N[u_\\theta](\\mathbf x_i^{r})\\big|^2+\\frac{\\lambda_b}{N_b}\\sum_{j}\\big|\\mathcal B[u_\\theta](\\mathbf x_j^{b})\\big|^2+\\frac{\\lambda_d}{N_d}\\sum_{k}\\big|u_\\theta(\\mathbf x_k^{d})-u_k^{\\text{obs}}\\big|^2",
+    "description": "PDE residual, boundary-condition and data-misfit terms are combined into one training objective.",
+    "variables": [
+      {
+        "symbol": "\\mathcal N",
+        "meaning": "differential operator of the PDE"
+      },
+      {
+        "symbol": "\\mathcal B",
+        "meaning": "boundary/initial condition operator"
+      },
+      {
+        "symbol": "\\lambda_b,\\lambda_d",
+        "meaning": "loss weights"
+      },
+      {
+        "symbol": "\\mathbf x^{r},\\mathbf x^{b},\\mathbf x^{d}",
+        "meaning": "residual, boundary and data points"
+      }
+    ]
+  },
+  "limitations": "PINNs are often slower and less accurate than classical solvers for forward problems, training is ill-conditioned for stiff, multiscale or high-frequency solutions, loss weights need tuning, and each new parameter setting usually requires retraining.",
+  "references": [
+    {
+      "title": "Physics-informed neural networks: a deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations",
+      "authors": [
+        "Maziar Raissi",
+        "Paris Perdikaris",
+        "George E. Karniadakis"
+      ],
+      "year": 2019,
+      "type": "article",
+      "venue": "Journal of Computational Physics",
+      "doi": "10.1016/j.jcp.2018.10.045",
+      "peerReviewed": true
+    },
+    {
+      "title": "Physics-informed machine learning",
+      "authors": [
+        "George Em Karniadakis",
+        "Ioannis G. Kevrekidis",
+        "Lu Lu",
+        "Paris Perdikaris",
+        "Sifan Wang",
+        "Liu Yang"
+      ],
+      "year": 2021,
+      "type": "review",
+      "venue": "Nature Reviews Physics",
+      "doi": "10.1038/s42254-021-00314-5",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "PINN",
+    "collocation",
+    "PDE residual",
+    "inverse problem",
+    "scientific machine learning"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

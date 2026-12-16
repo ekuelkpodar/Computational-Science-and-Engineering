@@ -1,0 +1,61 @@
+{
+  "id": "concept-rainflow-cycle-counting",
+  "slug": "rainflow-cycle-counting",
+  "name": "Rainflow cycle counting",
+  "aliases": [
+    "Rainflow counting",
+    "Rainflow algorithm"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-energy-storage",
+    "discipline-computational-wind-energy"
+  ],
+  "plainDefinition": "A method for breaking up an irregular history of ups and downs — in stress on a turbine blade or charge in a battery — into individual cycles of different sizes, so the damage each causes can be added up.",
+  "scientificDefinition": "Rainflow counting, developed by Matsuishi and Endo, extracts closed hysteresis cycles (and residual half-cycles) from a variable-amplitude load or state time series by pairing reversals, yielding a histogram of cycle ranges and means used with S–N curves and Miner's rule, or with depth-of-discharge stress functions for battery aging.",
+  "purpose": "It enables fatigue and cycle-aging assessment for components and batteries subjected to irregular loading or cycling.",
+  "howItWorks": "The time series is reduced to turning points. A stack-based algorithm (e.g. ASTM E1049 four-point method) repeatedly checks whether the most recent range is larger than the previous one; if so, the previous range is counted as a full cycle and removed. Remaining reversals are counted as half-cycles. Each cycle's range and mean are recorded and passed to a damage model.",
+  "whyItMatters": "It is the standard link between simulated or measured load histories and lifetime estimates for wind turbines, structures and storage systems.",
+  "example": "A battery's state-of-charge profile over a day containing one deep 80 percent cycle and several shallow 10 percent cycles is decomposed into those cycles, each assigned a degradation cost based on depth of discharge.",
+  "industryIds": [
+    "industry-renewable-energy",
+    "industry-automotive",
+    "industry-aerospace",
+    "industry-electricity"
+  ],
+  "relatedConceptIds": [
+    "concept-state-of-charge",
+    "concept-palmgren-miner-rule",
+    "concept-goodman-fatigue-criterion"
+  ],
+  "methodIds": [
+    "method-signal-processing",
+    "method-time-series-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Cumulative damage from counted cycles",
+    "latex": "D = \\sum_{i} \\frac{n_i}{N_i(\\Delta S_i)}",
+    "description": "Damage sums the ratio of counted cycles at each range to the cycles to failure at that range; failure is predicted when D reaches one.",
+    "variables": [
+      {
+        "symbol": "n_i",
+        "meaning": "number of counted cycles with range ΔS_i"
+      },
+      {
+        "symbol": "N_i",
+        "meaning": "cycles to failure at that range"
+      }
+    ]
+  },
+  "limitations": "Counting discards sequence and frequency information that can matter for fatigue and battery aging, and linear damage summation is an approximation.",
+  "difficulty": "intermediate",
+  "keywords": [
+    "fatigue",
+    "cycle counting",
+    "battery degradation",
+    "load history"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

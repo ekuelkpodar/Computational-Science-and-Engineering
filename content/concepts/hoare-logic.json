@@ -1,0 +1,78 @@
+{
+  "id": "concept-hoare-logic",
+  "slug": "hoare-logic",
+  "name": "Hoare logic",
+  "aliases": [],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-formal-verification"
+  ],
+  "plainDefinition": "A system of rules for proving that a piece of code does what it should: if certain conditions hold before it runs, certain other conditions will hold after.",
+  "scientificDefinition": "Hoare logic is a formal system whose judgments are triples {P} C {Q}: if precondition P holds and command C terminates, postcondition Q holds (partial correctness). Axioms and rules for assignment ({Q[e/x]} x := e {Q}), sequencing, conditionals, loops with invariants and the rule of consequence allow compositional proofs; Dijkstra's weakest-precondition calculus mechanizes it, and separation logic extends it to heap-manipulating programs.",
+  "purpose": "It is the basis of deductive program verification tools that prove functional correctness of algorithms, libraries and safety-critical code.",
+  "howItWorks": "Annotate a program with pre- and postconditions and loop invariants. A verification-condition generator propagates assertions backward through the code using the rules, producing logical formulas whose validity implies correctness; these are discharged by SMT solvers or interactive provers.",
+  "whyItMatters": "Hoare-style reasoning powers verifiers such as Dafny, Frama-C/WP, Why3 and VeriFast and is how verified components of operating systems, cryptographic libraries and avionics software are proved correct.",
+  "example": "For the triple {x = n ∧ n ≥ 0} y := 1; while x > 0 do (y := y·x; x := x − 1) {y = n!}, the loop invariant y · x! = n! ∧ x ≥ 0 lets the proof go through rule by rule.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-software-engineering",
+    "industry-cybersecurity"
+  ],
+  "relatedConceptIds": [
+    "concept-loop-invariant",
+    "concept-satisfiability-modulo-theories",
+    "concept-abstract-interpretation",
+    "concept-first-order-logic"
+  ],
+  "methodIds": [
+    "method-verification-and-validation",
+    "method-symbolic-computation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Assignment axiom and while rule",
+    "latex": "\\{Q[e/x]\\}\\; x := e\\; \\{Q\\} \\qquad \\frac{\\{I \\land b\\}\\; C\\; \\{I\\}}{\\{I\\}\\; \\mathbf{while}\\ b\\ \\mathbf{do}\\ C\\; \\{I \\land \\neg b\\}}",
+    "description": "The assignment axiom substitutes the assigned expression into the postcondition; the while rule uses a loop invariant I.",
+    "variables": [
+      {
+        "symbol": "P, Q",
+        "meaning": "pre- and postconditions"
+      },
+      {
+        "symbol": "C",
+        "meaning": "command"
+      },
+      {
+        "symbol": "I",
+        "meaning": "loop invariant"
+      },
+      {
+        "symbol": "b",
+        "meaning": "loop guard"
+      }
+    ]
+  },
+  "limitations": "Proofs require annotations — especially loop invariants — that are hard to find automatically; total correctness needs separate termination arguments, and reasoning about pointers, concurrency and floating point requires significantly richer logics.",
+  "references": [
+    {
+      "title": "An axiomatic basis for computer programming",
+      "authors": [
+        "C. A. R. Hoare"
+      ],
+      "year": 1969,
+      "type": "article",
+      "venue": "Communications of the ACM",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "Hoare triple",
+    "preconditions",
+    "postconditions",
+    "deductive verification",
+    "weakest precondition"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,849 @@
+[
+  {
+    "id": "project-financial-portfolio-simulator",
+    "slug": "financial-portfolio-simulator",
+    "title": "Financial Portfolio Simulator and Optimizer",
+    "description": "Build a simulator that constructs portfolios from historical asset returns using equal-weight, mean–variance, minimum-variance and risk-parity rules, backtests them with rebalancing and costs, and projects future outcomes with Monte Carlo.",
+    "problemStatement": "Optimized portfolios look great on the data they were fitted to but often disappoint afterwards. How do different allocation rules compare out of sample once estimation error and trading costs are included?",
+    "learningOutcomes": [
+      "Compute returns, volatility, covariance and drawdowns from price data",
+      "Solve mean–variance and minimum-variance problems with convex optimization",
+      "Run walk-forward backtests with rebalancing and transaction costs",
+      "Recognize estimation error and apply shrinkage covariance estimators",
+      "Simulate wealth paths with Monte Carlo and bootstrapping"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-portfolio-optimization",
+      "discipline-quantitative-finance",
+      "discipline-computational-finance"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-monte-carlo-simulation",
+      "method-statistical-inference"
+    ],
+    "mathPrerequisiteIds": [
+      "math-linear-algebra",
+      "math-probability-theory",
+      "math-optimization-theory",
+      "math-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-pandas",
+      "tool-cvxpy",
+      "tool-pyportfolioopt",
+      "tool-numpy",
+      "tool-plotly"
+    ],
+    "datasets": [
+      "Kenneth R. French Data Library industry and factor portfolio returns (monthly, long history)",
+      "Synthetic multivariate returns with known means and covariance to isolate estimation error"
+    ],
+    "steps": [
+      "Load monthly industry-portfolio returns and compute summary statistics and correlations",
+      "Implement equal-weight, minimum-variance, maximum-Sharpe and risk-parity allocations with CVXPY and PyPortfolioOpt",
+      "Run walk-forward backtests with a rolling estimation window, monthly or quarterly rebalancing and proportional costs",
+      "Compare Sharpe ratio, volatility, maximum drawdown and turnover",
+      "Repeat with Ledoit–Wolf shrinkage covariance and with weight constraints",
+      "Use synthetic data to show how much of the in-sample advantage is due to estimation error",
+      "Project 20-year wealth distributions using block bootstrap of historical returns"
+    ],
+    "expectedResults": "In-sample maximum-Sharpe portfolios dominate, but out-of-sample the equal-weight and minimum-variance rules are often competitive; shrinkage and constraints reduce turnover and improve stability.",
+    "metrics": [
+      "Annualized return and volatility",
+      "Sharpe ratio",
+      "Maximum drawdown",
+      "Turnover",
+      "Out-of-sample vs. in-sample performance gap"
+    ],
+    "extensions": [
+      "Add Black–Litterman views",
+      "Optimize CVaR instead of variance",
+      "Add factor-model covariance estimation"
+    ],
+    "industryRelevance": "Portfolio construction and backtesting are daily activities at asset managers, pension funds and robo-advisors; recognizing overfitting is a key professional skill.",
+    "industryIds": [
+      "industry-investment-management",
+      "industry-financial-services",
+      "industry-banking"
+    ],
+    "effort": "15–20 hours",
+    "keywords": [
+      "portfolio optimization",
+      "mean-variance",
+      "backtesting",
+      "risk parity",
+      "Monte Carlo"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-option-pricing-monte-carlo",
+    "slug": "option-pricing-monte-carlo",
+    "title": "Option Pricing: Black–Scholes, Binomial Trees and Monte Carlo",
+    "description": "Price European and path-dependent options with the Black–Scholes formula, binomial trees, finite differences and Monte Carlo simulation, comparing convergence and applying variance-reduction techniques.",
+    "problemStatement": "What is a fair price today for the right to buy a stock later at a fixed price? Different numerical methods give the same answer for simple contracts — but how quickly, and which one handles exotic payoffs?",
+    "learningOutcomes": [
+      "Simulate geometric Brownian motion under the risk-neutral measure",
+      "Implement the Black–Scholes formula and Greeks",
+      "Implement Cox–Ross–Rubinstein binomial trees including American exercise",
+      "Price Asian and barrier options by Monte Carlo",
+      "Apply antithetic and control variates to reduce variance"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-financial-engineering",
+      "discipline-quantitative-finance",
+      "discipline-stochastic-simulation"
+    ],
+    "methodIds": [
+      "method-monte-carlo-simulation",
+      "method-stochastic-modeling",
+      "method-differential-equations"
+    ],
+    "mathPrerequisiteIds": [
+      "math-stochastic-calculus",
+      "math-probability-theory",
+      "math-partial-differential-equations"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-quantlib",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic market parameters (spot, volatility, rate, maturity); optional public end-of-day option quotes for implied-volatility comparison"
+    ],
+    "steps": [
+      "Implement Black–Scholes prices and Greeks for calls and puts",
+      "Implement CRR binomial trees and show convergence to Black–Scholes",
+      "Price American puts with the tree and quantify the early-exercise premium",
+      "Price European options by Monte Carlo and plot error versus number of paths",
+      "Price arithmetic Asian options and use the geometric Asian closed form as a control variate",
+      "Verify selected prices with QuantLib",
+      "Implement an implicit finite-difference solver of the Black–Scholes PDE"
+    ],
+    "expectedResults": "All methods agree for European options; Monte Carlo error decreases as 1/√N; variance reduction cuts error substantially at equal cost; American puts carry a positive early-exercise premium.",
+    "metrics": [
+      "Pricing error versus analytic value",
+      "Standard error per unit compute time",
+      "Variance-reduction factor",
+      "Tree convergence rate"
+    ],
+    "extensions": [
+      "Calibrate a Heston stochastic-volatility model to an implied-volatility surface",
+      "Implement Longstaff–Schwartz for American options by Monte Carlo",
+      "Use quasi-Monte Carlo (Sobol sequences)"
+    ],
+    "industryRelevance": "Derivatives pricing and risk systems at banks, exchanges and insurers rely on these numerical methods for valuation and hedging.",
+    "industryIds": [
+      "industry-banking",
+      "industry-financial-services",
+      "industry-insurance"
+    ],
+    "effort": "12–18 hours",
+    "keywords": [
+      "option pricing",
+      "Black–Scholes",
+      "binomial tree",
+      "Monte Carlo",
+      "variance reduction"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-value-at-risk-backtesting",
+    "slug": "value-at-risk-backtesting",
+    "title": "Value-at-Risk Estimation and Backtesting",
+    "description": "Estimate daily Value-at-Risk and Expected Shortfall for an equity portfolio with historical simulation, parametric and filtered historical simulation methods, and backtest them with exceedance-based statistical tests.",
+    "problemStatement": "Banks must estimate how much they could lose on a bad day. Which VaR method gives the right number of exceedances, and how do methods behave during crises?",
+    "learningOutcomes": [
+      "Define VaR and Expected Shortfall and their properties",
+      "Implement historical, Gaussian and GARCH-filtered VaR",
+      "Run rolling-window out-of-sample backtests",
+      "Apply Kupiec and Christoffersen tests",
+      "Analyze performance across calm and turbulent periods"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-risk-management",
+      "discipline-quantitative-finance",
+      "discipline-computational-financial-stability"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-time-series-modeling",
+      "method-monte-carlo-simulation"
+    ],
+    "mathPrerequisiteIds": [
+      "math-probability-theory",
+      "math-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-pandas",
+      "tool-arch",
+      "tool-scipy",
+      "tool-statsmodels"
+    ],
+    "datasets": [
+      "Daily index returns from the Kenneth R. French Data Library daily factor files or another public index return series"
+    ],
+    "steps": [
+      "Compute daily log returns for a portfolio and inspect fat tails and volatility clustering",
+      "Implement rolling historical-simulation and Gaussian VaR at 99% and 97.5% levels",
+      "Fit GARCH(1,1) with Student-t innovations using the arch package and compute filtered historical simulation VaR",
+      "Compute Expected Shortfall for each method",
+      "Count exceedances and run Kupiec unconditional and Christoffersen independence tests",
+      "Compare behavior in calm periods and around major market crises"
+    ],
+    "expectedResults": "Gaussian VaR underestimates tail risk; historical simulation reacts slowly after volatility jumps producing clustered exceedances; GARCH-filtered methods adapt faster and pass tests more often.",
+    "metrics": [
+      "Exceedance rate versus nominal",
+      "Kupiec and Christoffersen p-values",
+      "Average VaR level (capital cost)",
+      "Expected Shortfall backtest statistics"
+    ],
+    "extensions": [
+      "Use extreme value theory for tail estimation",
+      "Model multi-asset portfolios with copulas",
+      "Run stress tests with historical scenarios"
+    ],
+    "industryRelevance": "VaR and Expected Shortfall underpin market-risk capital requirements, risk limits and regulatory reporting at banks and asset managers.",
+    "industryIds": [
+      "industry-banking",
+      "industry-investment-management",
+      "industry-financial-services"
+    ],
+    "effort": "12–18 hours",
+    "keywords": [
+      "Value-at-Risk",
+      "Expected Shortfall",
+      "backtesting",
+      "GARCH",
+      "market risk"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-garch-volatility-modeling",
+    "slug": "garch-volatility-modeling",
+    "title": "Volatility Modeling and Forecasting with GARCH",
+    "description": "Model time-varying volatility of financial returns with ARCH, GARCH, EGARCH and GJR-GARCH models, evaluate forecasts against realized-volatility proxies and examine leverage effects and heavy tails.",
+    "problemStatement": "Calm and turbulent periods in markets cluster together. Can volatility models forecast tomorrow's risk better than a simple rolling standard deviation?",
+    "learningOutcomes": [
+      "Detect volatility clustering with autocorrelation of squared returns",
+      "Fit GARCH-family models by maximum likelihood",
+      "Model asymmetry (leverage effect) and heavy tails",
+      "Evaluate volatility forecasts with robust loss functions",
+      "Check model adequacy with standardized-residual diagnostics"
+    ],
+    "difficulty": "advanced",
+    "disciplineIds": [
+      "discipline-computational-econometrics",
+      "discipline-computational-time-series-analysis",
+      "discipline-computational-financial-economics"
+    ],
+    "methodIds": [
+      "method-time-series-modeling",
+      "method-statistical-inference"
+    ],
+    "mathPrerequisiteIds": [
+      "math-probability-theory",
+      "math-statistics",
+      "math-stochastic-processes"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-arch",
+      "tool-pandas",
+      "tool-statsmodels",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Public daily equity index or exchange-rate return series (e.g., Federal Reserve FRED daily exchange rates)"
+    ],
+    "steps": [
+      "Compute returns and test for ARCH effects with the Engle LM test",
+      "Fit GARCH(1,1), EGARCH and GJR-GARCH with normal and Student-t innovations",
+      "Compare models using information criteria and residual diagnostics",
+      "Produce one-step-ahead rolling forecasts out of sample",
+      "Evaluate against squared returns or realized-volatility proxies with QLIKE and MSE losses",
+      "Compute persistence and half-life of volatility shocks"
+    ],
+    "expectedResults": "Strong evidence of ARCH effects, high persistence (α+β close to 1), asymmetric models capturing larger responses to negative shocks in equities, and GARCH forecasts beating rolling standard deviation on QLIKE loss.",
+    "metrics": [
+      "Log-likelihood, AIC/BIC",
+      "QLIKE and MSE forecast loss",
+      "Ljung–Box tests on standardized residuals",
+      "Volatility half-life"
+    ],
+    "extensions": [
+      "Fit multivariate DCC-GARCH for correlation dynamics",
+      "Compare with HAR models on realized volatility",
+      "Use volatility forecasts for volatility-targeting strategies"
+    ],
+    "industryRelevance": "Volatility forecasts feed risk management, option pricing, portfolio volatility targeting and margin setting at exchanges and clearing houses.",
+    "industryIds": [
+      "industry-investment-management",
+      "industry-banking",
+      "industry-financial-services"
+    ],
+    "effort": "12–20 hours",
+    "keywords": [
+      "GARCH",
+      "volatility forecasting",
+      "leverage effect",
+      "heavy tails",
+      "econometrics"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-agent-based-limit-order-book",
+    "slug": "agent-based-limit-order-book",
+    "title": "Agent-Based Limit Order Book Market Simulation",
+    "description": "Implement a continuous double-auction limit order book populated by zero-intelligence, fundamentalist and trend-following agents, and test whether the simulated market reproduces stylized facts such as fat tails and volatility clustering.",
+    "problemStatement": "Real price series share statistical regularities across markets. Which minimal trader behaviors and market mechanisms are needed to generate them in simulation?",
+    "learningOutcomes": [
+      "Implement a price–time priority limit order book",
+      "Design heterogeneous trading agents",
+      "Measure stylized facts: return distribution, autocorrelations, spread dynamics",
+      "Perform sensitivity analysis of emergent properties to agent mix",
+      "Discuss validation challenges for agent-based models"
+    ],
+    "difficulty": "advanced",
+    "disciplineIds": [
+      "discipline-agent-based-computational-economics",
+      "discipline-computational-market-microstructure",
+      "discipline-econophysics"
+    ],
+    "methodIds": [
+      "method-agent-based-modeling",
+      "method-stochastic-modeling",
+      "method-monte-carlo-simulation"
+    ],
+    "mathPrerequisiteIds": [
+      "math-probability-theory",
+      "math-stochastic-processes",
+      "math-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-pandas",
+      "tool-mesa",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic order flow generated by the agents; optional comparison with public daily index returns for stylized facts"
+    ],
+    "steps": [
+      "Implement order book data structures supporting limit, market and cancel orders",
+      "Add zero-intelligence agents submitting random orders and record trades and mid-prices",
+      "Measure spread, depth and return statistics of the zero-intelligence market",
+      "Add fundamentalist and chartist agents with switching between strategies",
+      "Measure kurtosis, absolute-return autocorrelation and return autocorrelation",
+      "Sweep agent proportions and identify regimes that reproduce stylized facts",
+      "Compare simulated statistics with an empirical return series"
+    ],
+    "expectedResults": "Zero-intelligence agents already produce realistic spread behavior; adding chartists and strategy switching generates fat tails and volatility clustering while keeping raw returns nearly uncorrelated.",
+    "metrics": [
+      "Excess kurtosis of returns",
+      "Autocorrelation of absolute returns at several lags",
+      "Average bid–ask spread",
+      "Price deviation from fundamental"
+    ],
+    "extensions": [
+      "Add a market maker with inventory control",
+      "Test policies such as transaction taxes or circuit breakers",
+      "Calibrate parameters with simulated method of moments"
+    ],
+    "industryRelevance": "Agent-based market simulators are used by exchanges, regulators and trading firms to test market rules, execution algorithms and stress scenarios.",
+    "industryIds": [
+      "industry-financial-services",
+      "industry-government",
+      "industry-investment-management"
+    ],
+    "effort": "20–30 hours",
+    "keywords": [
+      "agent-based model",
+      "limit order book",
+      "stylized facts",
+      "market microstructure",
+      "econophysics"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-credit-scoring-model",
+    "slug": "credit-scoring-model",
+    "title": "Interpretable Credit Scoring Model",
+    "description": "Build a credit-default classifier on a public credit dataset, comparing a scorecard-style logistic regression with gradient boosting, and evaluate discrimination, calibration, cost-sensitive thresholds and interpretability.",
+    "problemStatement": "Lenders must decide whom to lend to while explaining their decisions. How much predictive power is gained by complex models, and at what cost in interpretability?",
+    "learningOutcomes": [
+      "Prepare tabular credit data with categorical encoding and binning",
+      "Build a logistic-regression scorecard with weight-of-evidence features",
+      "Train and tune gradient-boosted trees",
+      "Evaluate AUC, KS statistic and calibration",
+      "Choose decision thresholds based on asymmetric misclassification costs"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-risk-management",
+      "discipline-machine-learning",
+      "discipline-computational-financial-engineering"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-statistical-inference"
+    ],
+    "mathPrerequisiteIds": [
+      "math-probability-theory",
+      "math-statistics",
+      "math-linear-algebra"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-pandas",
+      "tool-scikit-learn",
+      "tool-xgboost",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Statlog (German Credit Data) from the UCI Machine Learning Repository, which includes a published cost matrix"
+    ],
+    "steps": [
+      "Load the German Credit data and explore class balance and feature distributions",
+      "Bin numeric variables and compute weight-of-evidence and information value",
+      "Fit a regularized logistic-regression scorecard and convert coefficients to points",
+      "Train gradient boosting with cross-validated hyperparameters",
+      "Compare AUC, KS, Brier score and calibration curves",
+      "Choose thresholds that minimize expected cost using the dataset's cost matrix",
+      "Explain individual decisions with scorecard points and permutation importance"
+    ],
+    "expectedResults": "Gradient boosting may offer a modest AUC gain over the scorecard on this small dataset, while the scorecard remains easier to explain; cost-sensitive thresholds differ markedly from 0.5.",
+    "metrics": [
+      "AUC",
+      "KS statistic",
+      "Brier score",
+      "Expected misclassification cost"
+    ],
+    "extensions": [
+      "Audit the model for disparate impact across groups",
+      "Use monotonic constraints in gradient boosting",
+      "Simulate portfolio losses under the chosen policy"
+    ],
+    "industryRelevance": "Credit scoring models are used by banks, fintech lenders and regulators; interpretability and fairness are central regulatory concerns.",
+    "industryIds": [
+      "industry-banking",
+      "industry-financial-services",
+      "industry-insurance"
+    ],
+    "effort": "10–15 hours",
+    "keywords": [
+      "credit scoring",
+      "logistic regression",
+      "scorecard",
+      "gradient boosting",
+      "cost-sensitive learning"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-input-output-shock-propagation",
+    "slug": "input-output-shock-propagation",
+    "title": "Input–Output Analysis of Economic Shock Propagation",
+    "description": "Use national or multi-regional input–output tables to compute Leontief multipliers, identify key sectors, and estimate how demand shocks or sector shutdowns propagate through interindustry linkages.",
+    "problemStatement": "If demand for cars falls, how much do steel, electricity and transport sectors lose? Input–output analysis quantifies these ripple effects through the economy.",
+    "learningOutcomes": [
+      "Construct technical-coefficient matrices from transaction tables",
+      "Compute the Leontief inverse and output multipliers",
+      "Identify key sectors with backward and forward linkages",
+      "Simulate demand shocks and supply-side (Ghosh) shocks",
+      "Discuss assumptions of fixed coefficients and their limits"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-economic-networks",
+      "discipline-computational-macroeconomics",
+      "discipline-computational-general-equilibrium"
+    ],
+    "methodIds": [
+      "method-linear-algebra",
+      "method-network-modeling"
+    ],
+    "mathPrerequisiteIds": [
+      "math-linear-algebra",
+      "math-graph-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-pandas",
+      "tool-networkx",
+      "tool-plotly"
+    ],
+    "datasets": [
+      "OECD Inter-Country Input-Output (ICIO) tables or the World Input-Output Database (WIOD) release"
+    ],
+    "steps": [
+      "Load an input–output table and compute technical coefficients A = Z diag(x)⁻¹",
+      "Compute the Leontief inverse (I − A)⁻¹ and verify convergence of the power series",
+      "Compute output multipliers and backward/forward linkages to rank key sectors",
+      "Simulate a demand drop in one sector and decompose the effects across sectors and countries",
+      "Implement a Ghosh supply-side model for a sector shutdown and contrast results",
+      "Visualize the interindustry network with flows above a threshold"
+    ],
+    "expectedResults": "Manufacturing and business-service sectors show large multipliers; shocks spread to upstream sectors and trading partners; supply-side and demand-side models give different rankings of vulnerability.",
+    "metrics": [
+      "Output multipliers",
+      "Total output loss for a shock",
+      "Linkage indices",
+      "Share of loss borne abroad"
+    ],
+    "extensions": [
+      "Compute embodied carbon emissions in trade (environmentally extended IO)",
+      "Use time series of tables to study structural change",
+      "Add inventory dynamics for a disequilibrium model"
+    ],
+    "industryRelevance": "Input–output models are used by governments, central banks and consultancies for economic impact assessment, supply-chain exposure analysis and carbon footprinting.",
+    "industryIds": [
+      "industry-government",
+      "industry-business-consulting",
+      "industry-supply-chains"
+    ],
+    "effort": "12–18 hours",
+    "keywords": [
+      "input-output analysis",
+      "Leontief inverse",
+      "multipliers",
+      "economic networks",
+      "shock propagation"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-solow-growth-model-calibration",
+    "slug": "solow-growth-model-calibration",
+    "title": "Calibrating the Solow Growth Model to Cross-Country Data",
+    "description": "Simulate the Solow–Swan growth model, explore convergence to a steady state, and confront its predictions with cross-country data on income, savings and population growth, including the augmented model with human capital.",
+    "problemStatement": "Why are some countries richer than others, and do poor countries tend to catch up? The Solow model offers testable predictions about savings, population growth and convergence.",
+    "learningOutcomes": [
+      "Simulate a nonlinear difference/differential equation for capital per worker",
+      "Derive and compute the steady state",
+      "Estimate growth regressions with real data",
+      "Test conditional convergence",
+      "Interpret the role of human capital and productivity"
+    ],
+    "difficulty": "beginner",
+    "disciplineIds": [
+      "discipline-computational-macroeconomics",
+      "discipline-computational-economics",
+      "discipline-computational-econometrics"
+    ],
+    "methodIds": [
+      "method-dynamical-systems",
+      "method-statistical-inference"
+    ],
+    "mathPrerequisiteIds": [
+      "math-calculus",
+      "math-ordinary-differential-equations",
+      "math-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-pandas",
+      "tool-statsmodels",
+      "tool-quantecon"
+    ],
+    "datasets": [
+      "Penn World Table (Groningen Growth and Development Centre) cross-country data on output, capital, population, investment and human capital"
+    ],
+    "steps": [
+      "Simulate capital accumulation k' = s f(k) − (n + δ)k for several parameter sets",
+      "Compute steady-state income and plot transition paths",
+      "Load Penn World Table data and compute average savings rates and population growth",
+      "Regress log income on log savings and log(n + g + δ) and compare with theory",
+      "Add human capital (augmented Solow) and compare explanatory power",
+      "Test unconditional and conditional convergence with growth regressions"
+    ],
+    "expectedResults": "Savings and population growth enter with expected signs; the basic model overstates the capital-share-implied coefficients while adding human capital improves fit; convergence appears conditionally but not unconditionally.",
+    "metrics": [
+      "Regression coefficients and R²",
+      "Implied capital share",
+      "Convergence rate estimate"
+    ],
+    "extensions": [
+      "Calibrate a Ramsey model with optimal savings",
+      "Perform growth accounting to estimate total factor productivity",
+      "Simulate a stochastic real-business-cycle model with Dynare"
+    ],
+    "industryRelevance": "Growth models and calibrated macro analysis are used by central banks, finance ministries and development institutions in policy analysis.",
+    "industryIds": [
+      "industry-government",
+      "industry-banking",
+      "industry-education"
+    ],
+    "effort": "6–10 hours",
+    "keywords": [
+      "Solow model",
+      "economic growth",
+      "convergence",
+      "Penn World Table",
+      "macroeconomics"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-yield-curve-nelson-siegel",
+    "slug": "yield-curve-nelson-siegel",
+    "title": "Yield Curve Fitting with the Nelson–Siegel–Svensson Model",
+    "description": "Fit Nelson–Siegel and Svensson parametric yield curves to daily government bond yields, track the level, slope and curvature factors over time, and compare factors with principal components of yield changes.",
+    "problemStatement": "Interest rates for different maturities move together in structured ways. Can three or four interpretable factors summarize the whole yield curve, and how do they behave over the business cycle?",
+    "learningOutcomes": [
+      "Fit nonlinear parametric curves to cross-sectional data",
+      "Handle ill-conditioning and local minima in curve fitting",
+      "Interpret level, slope and curvature factors",
+      "Apply PCA to yield changes",
+      "Use the fitted model to interpolate and forecast yields"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-quantitative-finance",
+      "discipline-computational-financial-economics",
+      "discipline-computational-econometrics"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-mathematical-optimization",
+      "method-time-series-modeling"
+    ],
+    "mathPrerequisiteIds": [
+      "math-linear-algebra",
+      "math-optimization-theory",
+      "math-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-pandas",
+      "tool-scipy",
+      "tool-scikit-learn",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "U.S. Department of the Treasury daily par yield curve rates, or the same constant-maturity series from FRED"
+    ],
+    "steps": [
+      "Download daily yields for standard maturities and visualize curve shapes over time",
+      "Fit Nelson–Siegel with a fixed decay parameter by linear least squares each day",
+      "Fit the decay parameter and Svensson extension by nonlinear least squares and compare errors",
+      "Plot time series of level, slope and curvature and relate them to recessions",
+      "Perform PCA on daily yield changes and compare loadings with Nelson–Siegel factors",
+      "Forecast factors with AR(1) models and evaluate yield forecasts against a random walk"
+    ],
+    "expectedResults": "Small fitting errors (a few basis points) for most days, the first three principal components resembling level, slope and curvature, and factor-AR forecasts that struggle to beat a random walk at short horizons.",
+    "metrics": [
+      "Fitting RMSE in basis points",
+      "Variance explained by principal components",
+      "Out-of-sample forecast RMSE versus random walk"
+    ],
+    "extensions": [
+      "Estimate the dynamic Nelson–Siegel model as a state-space model with the Kalman filter",
+      "Price bonds and compute duration from the fitted curve",
+      "Compare curves across countries"
+    ],
+    "industryRelevance": "Yield-curve models are used by central banks, bond traders, pension funds and insurers for pricing, risk management and liability valuation.",
+    "industryIds": [
+      "industry-banking",
+      "industry-investment-management",
+      "industry-insurance"
+    ],
+    "effort": "8–12 hours",
+    "keywords": [
+      "yield curve",
+      "Nelson–Siegel",
+      "term structure",
+      "PCA",
+      "fixed income"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-kinetic-wealth-exchange-models",
+    "slug": "kinetic-wealth-exchange-models",
+    "title": "Kinetic Wealth-Exchange Models and Inequality",
+    "description": "Simulate random pairwise exchange models inspired by statistical physics, in which agents trade portions of their wealth, and examine how rules such as saving propensity or multiplicative growth shape the resulting wealth distribution and Gini coefficient.",
+    "problemStatement": "If people repeatedly trade at random under simple rules, what distribution of wealth emerges? Which ingredients produce exponential, gamma-like or power-law tails?",
+    "learningOutcomes": [
+      "Implement agent-based exchange simulations with conservation of total wealth",
+      "Compare simulated distributions with Boltzmann–Gibbs (exponential) predictions",
+      "Compute Lorenz curves and Gini coefficients",
+      "Explore the effect of saving propensity and heterogeneity",
+      "Discuss what toy models can and cannot say about real economies"
+    ],
+    "difficulty": "beginner",
+    "disciplineIds": [
+      "discipline-econophysics",
+      "discipline-agent-based-computational-economics",
+      "discipline-computational-statistical-mechanics"
+    ],
+    "methodIds": [
+      "method-agent-based-modeling",
+      "method-monte-carlo-simulation",
+      "method-stochastic-modeling"
+    ],
+    "mathPrerequisiteIds": [
+      "math-probability-theory",
+      "math-statistical-mechanics",
+      "math-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic agent populations; optional qualitative comparison with published national income-distribution summaries"
+    ],
+    "steps": [
+      "Implement random pairwise exchange with conserved total wealth",
+      "Show convergence to an exponential stationary distribution and fit its parameter",
+      "Add a uniform saving propensity and observe gamma-like distributions",
+      "Add heterogeneous saving propensities and look for power-law tails",
+      "Compute Lorenz curves and Gini coefficients for each model",
+      "Add a simple redistribution tax and measure its effect on inequality"
+    ],
+    "expectedResults": "Pure random exchange gives an exponential distribution with Gini near 0.5; saving reduces inequality and produces a gamma-like peak; heterogeneous savers generate heavy tails; taxation lowers the Gini coefficient.",
+    "metrics": [
+      "Gini coefficient",
+      "Goodness of fit to exponential/gamma",
+      "Tail exponent estimate",
+      "Convergence time"
+    ],
+    "extensions": [
+      "Add multiplicative investment returns (yard-sale or Bouchaud–Mézard models)",
+      "Place agents on a network to restrict trading partners",
+      "Compare with empirical inequality data qualitatively"
+    ],
+    "industryRelevance": "These models are teaching tools in econophysics and inform discussions of inequality dynamics in policy research; the same Monte Carlo techniques apply to many interacting-agent systems.",
+    "industryIds": [
+      "industry-education",
+      "industry-government",
+      "industry-scientific-research"
+    ],
+    "effort": "6–10 hours",
+    "keywords": [
+      "econophysics",
+      "wealth distribution",
+      "Gini coefficient",
+      "kinetic exchange",
+      "inequality"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-interbank-network-systemic-risk",
+    "slug": "interbank-network-systemic-risk",
+    "title": "Systemic Risk in Interbank Networks (Eisenberg–Noe Clearing)",
+    "description": "Build synthetic interbank lending networks, compute clearing payments with the Eisenberg–Noe model extended with fire-sale and bankruptcy costs, and study how network structure and capital buffers affect default contagion.",
+    "problemStatement": "When one bank fails to repay, its creditors may fail too. Which network structures amplify contagion, and how much capital is needed to contain it?",
+    "learningOutcomes": [
+      "Formulate clearing-payment vectors as fixed points and solve them",
+      "Generate realistic synthetic interbank networks from aggregate balance sheets",
+      "Simulate default cascades with and without bankruptcy costs",
+      "Measure systemic importance with DebtRank-like metrics",
+      "Assess robustness via Monte Carlo over network ensembles"
+    ],
+    "difficulty": "expert",
+    "disciplineIds": [
+      "discipline-computational-systemic-risk",
+      "discipline-computational-financial-stability",
+      "discipline-computational-economic-networks"
+    ],
+    "methodIds": [
+      "method-network-modeling",
+      "method-monte-carlo-simulation",
+      "method-mathematical-optimization"
+    ],
+    "mathPrerequisiteIds": [
+      "math-linear-algebra",
+      "math-graph-theory",
+      "math-probability-theory",
+      "math-real-analysis"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-networkx",
+      "tool-scipy",
+      "tool-cvxpy"
+    ],
+    "datasets": [
+      "Synthetic interbank networks reconstructed from aggregate assets and liabilities using maximum-entropy or fitness-based reconstruction methods"
+    ],
+    "steps": [
+      "Generate bank balance sheets with heterogeneous sizes and interbank exposures",
+      "Implement the Eisenberg–Noe fictitious default algorithm and verify on small examples",
+      "Show equivalence with an LP formulation solved in CVXPY",
+      "Add bankruptcy costs (Rogers–Veraart) and fire-sale price impacts",
+      "Shock individual banks and record defaults and losses",
+      "Compare network topologies (complete, core–periphery, random) at equal total exposure",
+      "Compute DebtRank and rank banks by systemic importance"
+    ],
+    "expectedResults": "Dense networks diversify small shocks but can transmit large ones widely; core–periphery structures concentrate risk in core banks; bankruptcy costs and fire sales substantially enlarge cascades.",
+    "metrics": [
+      "Number of defaults",
+      "Total system loss",
+      "DebtRank",
+      "Capital ratio needed to prevent cascades"
+    ],
+    "extensions": [
+      "Add overlapping portfolio contagion via common asset holdings",
+      "Optimize capital surcharges for systemically important banks",
+      "Include liquidity hoarding dynamics"
+    ],
+    "industryRelevance": "Central banks and financial regulators use network stress tests to set capital surcharges and monitor contagion risk in the banking system.",
+    "industryIds": [
+      "industry-banking",
+      "industry-government",
+      "industry-financial-services"
+    ],
+    "effort": "25–40 hours",
+    "keywords": [
+      "systemic risk",
+      "Eisenberg–Noe",
+      "financial contagion",
+      "DebtRank",
+      "interbank network"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  }
+]

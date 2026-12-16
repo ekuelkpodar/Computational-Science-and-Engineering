@@ -1,0 +1,283 @@
+{
+  "id": "discipline-computational-hydrodynamics",
+  "slug": "computational-hydrodynamics",
+  "name": "Computational hydrodynamics",
+  "aliases": [
+    "Computational marine hydrodynamics",
+    "Free-surface flow simulation"
+  ],
+  "primaryCategoryId": "category-31",
+  "categoryIds": [
+    "category-31"
+  ],
+  "summary": "Computational hydrodynamics develops and applies numerical methods for water flows with free surfaces, waves and moving bodies, from potential-flow panel codes to viscous CFD and particle methods.",
+  "beginnerExplanation": "Water behaves differently from air because it has a surface that can slosh, splash and form waves. When a ship plows through the sea, a wave crashes onto a deck or water sloshes in a tank, computers need special techniques to track where the water surface is and how it moves. Computational hydrodynamics is the toolbox for this: some methods treat water as smooth and frictionless to be fast, others follow every splash with millions of cells or particles.",
+  "technicalExplanation": "Where general CFD covers all fluids, computational hydrodynamics specializes in incompressible water flows dominated by gravity, free surfaces and fluid–body interaction. Potential-flow methods solve Laplace's equation for a velocity potential using boundary-element (panel) discretizations with Green functions (free-surface Green function or Rankine sources) to obtain wave resistance, diffraction, radiation, added mass and damping; higher-order spectral and fully nonlinear potential methods treat steep waves. Viscous methods solve the incompressible Navier–Stokes equations with interface capturing (volume of fluid with geometric reconstruction or algebraic compression, level set, coupled level-set/VOF) or interface tracking, using RANS, DES or LES turbulence modeling, overset or deforming meshes for six-degree-of-freedom body motion, and numerical wave tanks with relaxation-zone or active absorption wave generation. Meshless Lagrangian methods — smoothed-particle hydrodynamics (weakly compressible or incompressible), moving particle semi-implicit — handle violent flows such as slamming, green water and sloshing. Shallow-water and Boussinesq equations model long waves. Key numerical issues include spurious wave damping and reflection, interface smearing, pressure noise in SPH, hydroelastic coupling and validation against tank experiments.",
+  "studies": "Numerical solution of water flows with free surfaces, gravity waves and moving or deforming bodies, including wave–body interaction, slamming, sloshing and vortex shedding.",
+  "uses": [
+    "Simulating wave–body interaction for ships and floating structures",
+    "Modeling violent free-surface events like slamming, green water and sloshing",
+    "Building numerical wave tanks to replace or complement physical tests",
+    "Predicting vortex-induced vibrations of risers and cylinders",
+    "Computing added mass and damping coefficients for motion analysis"
+  ],
+  "problemsSolved": [
+    "Inability to test every wave condition in physical basins",
+    "Unknown impact pressures from slamming and breaking waves",
+    "Liquid-cargo sloshing loads in LNG tanks",
+    "Fatigue from vortex shedding on slender structures"
+  ],
+  "buildIdeas": [
+    "A 2D panel method for added mass of a heaving cylinder compared with analytic results",
+    "A dam-break simulation with OpenFOAM's interFoam validated against Martin and Moyce data",
+    "A simple weakly compressible SPH solver for sloshing in a rectangular tank"
+  ],
+  "inputs": [
+    "Body geometry and motion or mass properties",
+    "Incident wave and current conditions",
+    "Fluid properties and boundary conditions"
+  ],
+  "outputs": [
+    "Free-surface elevation and flow fields",
+    "Pressure and force time histories",
+    "Hydrodynamic coefficients (added mass, damping, excitation)",
+    "Body motions"
+  ],
+  "howItWorks": {
+    "inputs": "Geometry, waves, currents and body properties define the flow problem.",
+    "model": "Laplace potential flow, Navier–Stokes with interface capturing, SPH particles or depth-averaged wave equations.",
+    "processing": "Boundary integrals or field equations are discretized and solved in frequency or time domain, coupled with rigid- or flexible-body motion.",
+    "outputs": "Loads, motions, pressures and coefficients passed to design, seakeeping and structural analyses."
+  },
+  "conceptIds": [
+    "concept-panel-method",
+    "concept-volume-of-fluid-method",
+    "concept-smoothed-particle-hydrodynamics",
+    "concept-added-mass",
+    "concept-vortex-induced-vibration",
+    "concept-navier-stokes-equations",
+    "concept-boundary-element-method"
+  ],
+  "mathematicalFoundationIds": [
+    "math-partial-differential-equations",
+    "math-complex-analysis",
+    "math-integral-equations",
+    "math-numerical-analysis",
+    "math-vector-calculus"
+  ],
+  "algorithms": [
+    "Boundary-element solution with free-surface Green functions",
+    "Geometric VOF interface reconstruction (PLIC)",
+    "Weakly compressible SPH with kernel interpolation",
+    "Overset-grid six-degree-of-freedom coupling",
+    "Relaxation-zone wave generation and absorption"
+  ],
+  "models": [
+    "Linear and nonlinear potential flow",
+    "RANS/LES with VOF or level set",
+    "Smoothed-particle hydrodynamics",
+    "Boussinesq and shallow-water models"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations",
+    "method-multiphysics-modeling",
+    "method-verification-and-validation",
+    "method-scientific-visualization"
+  ],
+  "industries": [
+    {
+      "id": "industry-maritime-transportation",
+      "explanation": "Shipbuilders use hydrodynamic simulation to predict resistance, motions and slamming loads that drive hull design."
+    },
+    {
+      "id": "industry-oil-and-gas",
+      "explanation": "Floating platforms, risers and LNG carriers face wave impacts, sloshing and vortex-induced vibration that must be quantified numerically."
+    },
+    {
+      "id": "industry-renewable-energy",
+      "explanation": "Floating wind and wave-energy devices require coupled hydrodynamic–aerodynamic–control simulations."
+    },
+    {
+      "id": "industry-civil-engineering",
+      "explanation": "Hydraulic structures such as spillways and breakwaters are assessed with free-surface CFD and SPH."
+    }
+  ],
+  "applications": [
+    "Numerical wave tank for floating wind platforms",
+    "Bow-flare slamming pressure prediction",
+    "LNG tank sloshing assessment",
+    "Riser VIV prediction"
+  ],
+  "toolIds": [
+    "tool-openfoam",
+    "tool-ansys",
+    "tool-su2",
+    "tool-paraview",
+    "tool-gmsh",
+    "tool-python"
+  ],
+  "datasets": [
+    "Dam-break and sloshing benchmark experiments (e.g. SPHERIC test cases)",
+    "OC4/OC5 floating wind hydrodynamic validation data",
+    "KCS and DTMB 5415 benchmark hull data"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-fluid-dynamics",
+      "explanation": "Computational hydrodynamics is the water- and free-surface-focused branch of CFD."
+    },
+    {
+      "id": "discipline-computational-multiphase-flow",
+      "explanation": "Air–water interfaces are a two-phase flow, sharing interface-capturing methods."
+    },
+    {
+      "id": "discipline-computational-naval-architecture",
+      "explanation": "Ship resistance and seakeeping predictions rely on hydrodynamic solvers."
+    },
+    {
+      "id": "discipline-computational-ocean-engineering",
+      "explanation": "Ocean engineering uses hydrodynamic coefficients and loads computed by these methods."
+    },
+    {
+      "id": "discipline-computational-mechanics",
+      "explanation": "Hydroelasticity couples hydrodynamics with structural mechanics."
+    }
+  ],
+  "prerequisites": [
+    "Fluid mechanics including potential flow",
+    "Partial differential equations",
+    "Numerical methods for PDEs",
+    "Programming in C++ or Python"
+  ],
+  "prerequisiteIds": [
+    "math-partial-differential-equations",
+    "discipline-computational-fluid-dynamics",
+    "discipline-numerical-differential-equations"
+  ],
+  "limitations": [
+    "Potential-flow methods neglect viscosity and breaking, missing drag and separation effects.",
+    "Free-surface CFD suffers numerical wave damping unless meshes are fine, making long simulations expensive.",
+    "SPH has noisy pressures and costly convergence studies.",
+    "Air compressibility and hydroelasticity in impacts are often neglected, affecting peak pressures."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Hydrodynamics engineer",
+    "CFD engineer (marine)",
+    "Numerical methods developer",
+    "Offshore loads analyst"
+  ],
+  "computationalRequirements": "Panel codes run in minutes on workstations; 3D VOF or SPH simulations of slamming and wave tanks require from hundreds to millions of core-hours and GPU acceleration for SPH.",
+  "learningResources": [
+    {
+      "title": "Marine Hydrodynamics",
+      "type": "book",
+      "authors": [
+        "J. N. Newman"
+      ]
+    },
+    {
+      "title": "OpenFOAM documentation and tutorials",
+      "type": "documentation",
+      "provider": "OpenFOAM",
+      "url": "https://www.openfoam.com/documentation"
+    },
+    {
+      "title": "Smoothed Particle Hydrodynamics: A Meshfree Particle Method",
+      "type": "book",
+      "authors": [
+        "G. R. Liu",
+        "M. B. Liu"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Marine Hydrodynamics",
+      "authors": [
+        "J. N. Newman"
+      ],
+      "year": 1977,
+      "type": "book",
+      "publisher": "MIT Press"
+    },
+    {
+      "title": "Volume of fluid (VOF) method for the dynamics of free boundaries",
+      "authors": [
+        "C. W. Hirt",
+        "B. D. Nichols"
+      ],
+      "year": 1981,
+      "type": "article",
+      "venue": "Journal of Computational Physics",
+      "doi": "10.1016/0021-9991(81)90145-5",
+      "peerReviewed": true
+    },
+    {
+      "title": "Smoothed particle hydrodynamics",
+      "authors": [
+        "J. J. Monaghan"
+      ],
+      "year": 1992,
+      "type": "review",
+      "venue": "Annual Review of Astronomy and Astrophysics",
+      "doi": "10.1146/annurev.aa.30.090192.002551",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Linearized free-surface potential-flow problem",
+      "latex": "\\nabla^{2}\\phi = 0 \\;\\text{in the fluid},\\qquad \\frac{\\partial^{2}\\phi}{\\partial t^{2}} + g\\frac{\\partial \\phi}{\\partial z} = 0 \\;\\text{on } z = 0",
+      "description": "Laplace's equation for the velocity potential with the combined linearized kinematic and dynamic free-surface condition, the basis of panel-method seakeeping.",
+      "variables": [
+        {
+          "symbol": "\\phi",
+          "meaning": "velocity potential"
+        },
+        {
+          "symbol": "g",
+          "meaning": "gravitational acceleration"
+        },
+        {
+          "symbol": "z",
+          "meaning": "vertical coordinate (free surface at z = 0)"
+        }
+      ]
+    },
+    {
+      "name": "VOF advection equation",
+      "latex": "\\frac{\\partial \\alpha}{\\partial t} + \\nabla\\cdot(\\alpha\\,\\mathbf{u}) = 0",
+      "description": "Transport of the water volume fraction that locates the free surface in interface-capturing CFD.",
+      "variables": [
+        {
+          "symbol": "\\alpha",
+          "meaning": "volume fraction of water in a cell"
+        },
+        {
+          "symbol": "\\mathbf{u}",
+          "meaning": "velocity field"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-numerical",
+    "engine-simulation",
+    "engine-visualization"
+  ],
+  "keywords": [
+    "hydrodynamics",
+    "free surface",
+    "panel method",
+    "VOF",
+    "SPH",
+    "slamming",
+    "sloshing",
+    "wave-body interaction"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

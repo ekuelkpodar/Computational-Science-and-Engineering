@@ -1,0 +1,58 @@
+{
+  "id": "concept-map-matching",
+  "slug": "map-matching",
+  "name": "Map matching",
+  "aliases": [
+    "HMM map matching",
+    "GPS-to-road matching"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-mobility-science"
+  ],
+  "plainDefinition": "The process of snapping a noisy series of GPS points onto the actual roads a vehicle most likely drove along.",
+  "scientificDefinition": "Map matching infers the most probable path on a road network given a sequence of noisy position observations; the standard formulation is a hidden Markov model whose hidden states are candidate road positions, with Gaussian emission probabilities based on distance and transition probabilities based on agreement between route and great-circle distance, solved by the Viterbi algorithm.",
+  "purpose": "It reconstructs routes for travel-time estimation, traffic monitoring and trajectory analysis.",
+  "howItWorks": "For each GPS point, nearby road segments are found with a spatial index and candidate projections computed. Emission probability decreases with the distance between the GPS point and the candidate. For consecutive points, the shortest network path between candidates is computed, and transitions are penalized when route length differs strongly from straight-line distance. Viterbi dynamic programming returns the most likely sequence of road positions.",
+  "whyItMatters": "Raw GPS points may fall on parallel roads or buildings; correct matching is required to compute link speeds and route choices.",
+  "example": "Taxi GPS traces sampled every 30 seconds are map-matched to estimate travel speeds on each street segment across the day.",
+  "industryIds": [
+    "industry-transportation",
+    "industry-logistics",
+    "industry-automotive"
+  ],
+  "relatedConceptIds": [
+    "concept-shortest-path",
+    "concept-stay-point-detection",
+    "concept-r-tree"
+  ],
+  "methodIds": [
+    "method-stochastic-modeling",
+    "method-network-modeling"
+  ],
+  "limitations": "Low sampling rates, dense parallel roads, outdated maps and urban-canyon GPS errors cause mismatches; the shortest-path assumption can misrepresent actual detours.",
+  "references": [
+    {
+      "title": "Hidden Markov map matching through noise and sparseness",
+      "authors": [
+        "Paul Newson",
+        "John Krumm"
+      ],
+      "year": 2009,
+      "type": "article",
+      "venue": "Proceedings of ACM SIGSPATIAL GIS",
+      "doi": "10.1145/1653771.1653818",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "GPS",
+    "hidden Markov model",
+    "Viterbi",
+    "trajectory"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

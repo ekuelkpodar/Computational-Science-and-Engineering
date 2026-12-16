@@ -1,0 +1,72 @@
+{
+  "id": "concept-configuration-space",
+  "slug": "configuration-space",
+  "name": "Configuration space",
+  "aliases": [
+    "C-space",
+    "Joint space"
+  ],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-computational-robotics",
+    "discipline-computational-motion-planning"
+  ],
+  "plainDefinition": "The space of every possible pose of a robot, where each point gives the values of all its joints or position coordinates at once.",
+  "scientificDefinition": "The configuration space C of a mechanical system is the manifold of all its configurations q, with dimension equal to its degrees of freedom; obstacles in the workspace map to C-obstacles, and motion planning becomes finding a continuous path in the free space C_free = C \\ C_obs.",
+  "purpose": "It turns planning for a complex body into planning for a single point, unifying motion-planning algorithms across robot types.",
+  "howItWorks": "Each robot pose is encoded as a vector (joint angles for an arm; x, y, θ for a planar mobile robot). A collision checker decides whether a configuration lies in C_free; planners sample, search or optimize over C. Its topology (e.g. tori for revolute joints, SE(3) for free bodies) affects distance metrics and interpolation.",
+  "whyItMatters": "Thinking in configuration space is the conceptual foundation of modern motion planning.",
+  "example": "A two-link planar arm has a 2D configuration space (a torus of angle pairs); drawing which angle pairs collide with a wall shows exactly which elbow-up or elbow-down motions are possible.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-automotive",
+    "industry-media-and-entertainment"
+  ],
+  "relatedConceptIds": [
+    "concept-rapidly-exploring-random-tree",
+    "concept-probabilistic-roadmap",
+    "concept-collision-detection",
+    "concept-forward-kinematics"
+  ],
+  "methodIds": [
+    "method-computational-geometry"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Free configuration space",
+    "latex": "\\mathcal{C}_{\\text{free}} = \\mathcal{C} \\setminus \\{\\, q \\in \\mathcal{C} : \\mathcal{A}(q) \\cap \\mathcal{O} \\neq \\emptyset \\,\\}",
+    "description": "Configurations where the robot body does not intersect obstacles.",
+    "variables": [
+      {
+        "symbol": "\\mathcal{A}(q)",
+        "meaning": "region occupied by the robot at configuration q"
+      },
+      {
+        "symbol": "\\mathcal{O}",
+        "meaning": "obstacle region in the workspace"
+      }
+    ]
+  },
+  "limitations": "C-obstacles cannot be computed explicitly in high dimensions, so planners rely on sampling and collision queries; dynamics and velocity constraints require extending to state space.",
+  "references": [
+    {
+      "title": "Modern Robotics: Mechanics, Planning, and Control",
+      "authors": [
+        "Kevin M. Lynch",
+        "Frank C. Park"
+      ],
+      "year": 2017,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "motion planning",
+    "degrees of freedom",
+    "C-obstacle",
+    "manifold"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

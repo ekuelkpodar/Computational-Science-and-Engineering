@@ -1,0 +1,250 @@
+{
+  "id": "discipline-computational-pharmacodynamics",
+  "slug": "computational-pharmacodynamics",
+  "name": "Computational pharmacodynamics",
+  "acronym": "PD modeling",
+  "aliases": [
+    "Pharmacodynamic modeling",
+    "PK/PD modeling"
+  ],
+  "primaryCategoryId": "category-16",
+  "categoryIds": [
+    "category-16"
+  ],
+  "summary": "Computational pharmacodynamics models the relationship between drug concentration and the size, timing and duration of its therapeutic and adverse effects.",
+  "beginnerExplanation": "Knowing how much drug is in the blood is only half the story; what matters to a patient is what the drug does. Pharmacodynamics studies that effect — how much blood pressure drops, how fast bacteria die, how sleepy someone becomes. Effects usually grow with concentration but level off, because there are only so many receptors to activate. Computational pharmacodynamics turns this into curves and equations, and also captures delays, such as a cholesterol drug whose effect builds over weeks even though blood levels peak in hours.",
+  "technicalExplanation": "Pharmacodynamic (PD) models map drug exposure to response. Direct-effect models include the linear, log-linear, Emax and sigmoid Emax (Hill) forms, characterized by potency (EC50), maximal effect (Emax) and steepness (Hill coefficient). The operational model of agonism separates affinity from efficacy and accounts for receptor reserve. When effect lags plasma concentration, producing counter-clockwise hysteresis, an effect-compartment (biophase) model with rate constant ke0 is used; when a drug alters the production or loss of an endogenous mediator, Jusko's indirect-response models (inhibition or stimulation of kin or kout) apply. Tolerance and rebound are captured by feedback or precursor-pool models, and transit-compartment chains describe delayed effects such as myelosuppression. For anti-infectives and oncology, kill-rate models (e.g. Emax-driven bacterial kill with regrowth, tumor-growth-inhibition models) are common. Drug combinations are analyzed with Loewe additivity, Bliss independence and response-surface models. Categorical and time-to-event endpoints require logistic, ordinal or hazard-based links. PD models are fitted jointly with PK models, and parameter identifiability depends heavily on study design spanning the dynamic range of the concentration–effect curve.",
+  "studies": "The magnitude and time course of drug effects as functions of concentration, including receptor activation, delayed and indirect responses, tolerance, drug combinations and adverse effects.",
+  "uses": [
+    "Estimating potency and maximal effect from dose–response experiments",
+    "Explaining delays between peak concentration and peak effect",
+    "Designing combination regimens and judging synergy or antagonism",
+    "Choosing dosing schedules for antibiotics and anticancer drugs based on kill-rate dynamics",
+    "Quantifying exposure-dependent adverse effects such as QT prolongation"
+  ],
+  "problemsSolved": [
+    "Misleading conclusions when effect is plotted against time-matched plasma concentration despite a delay",
+    "Uncertainty about whether higher doses can still increase benefit or only increase toxicity",
+    "Distinguishing synergy from simple additivity in drug combinations",
+    "Predicting delayed hematological toxicity from early exposure data"
+  ],
+  "buildIdeas": [
+    "A sigmoid Emax fitter that reports EC50, Emax and Hill coefficient with confidence intervals",
+    "A simulator showing hysteresis loops and their collapse when an effect compartment is added",
+    "A combination-synergy explorer comparing Bliss and Loewe reference models on a dose matrix"
+  ],
+  "inputs": [
+    "Effect or biomarker measurements over time",
+    "Concentrations or PK model predictions",
+    "In vitro concentration–response data",
+    "Dose-matrix combination screens",
+    "Adverse-event or categorical outcome data"
+  ],
+  "outputs": [
+    "EC50, Emax, Hill coefficient and other PD parameters",
+    "Predicted effect–time profiles for dosing regimens",
+    "Synergy or antagonism scores for combinations",
+    "Exposure thresholds for efficacy and toxicity"
+  ],
+  "howItWorks": {
+    "inputs": "Paired exposure and response data from in vitro assays, animal studies or clinical trials.",
+    "model": "Direct Emax/Hill, effect-compartment, indirect-response, transit or kill-rate models linked to a PK model.",
+    "processing": "Joint or sequential PK/PD fitting by maximum likelihood or Bayesian estimation, followed by simulation of alternative regimens.",
+    "outputs": "Concentration–effect parameters and simulated response profiles that inform dose and schedule selection."
+  },
+  "conceptIds": [
+    "concept-emax-model",
+    "concept-hill-equation",
+    "concept-dose-response-curve",
+    "concept-effect-compartment-model",
+    "concept-indirect-response-model",
+    "concept-receptor-occupancy",
+    "concept-therapeutic-index",
+    "concept-half-maximal-inhibitory-concentration"
+  ],
+  "mathematicalFoundationIds": [
+    "math-ordinary-differential-equations",
+    "math-statistics",
+    "math-bayesian-statistics",
+    "math-calculus"
+  ],
+  "algorithms": [
+    "Nonlinear regression of sigmoid curves",
+    "Joint PK/PD maximum-likelihood estimation",
+    "Response-surface fitting for drug combinations",
+    "Bayesian hierarchical fitting of dose–response data"
+  ],
+  "models": [
+    "Sigmoid Emax (Hill) model",
+    "Operational model of agonism",
+    "Effect-compartment (link) model",
+    "Indirect-response models I–IV",
+    "Transit-compartment myelosuppression model",
+    "Tumor growth inhibition models"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-statistical-inference",
+    "method-dynamical-systems",
+    "method-inverse-problems"
+  ],
+  "industries": [
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "PD models identify the exposure needed for target effect and the margin to toxicity, which drives dose selection for phase 2 and 3 trials."
+    },
+    {
+      "id": "industry-biotechnology",
+      "explanation": "Developers of biologics use biomarker PD models to show target modulation early, when clinical endpoints are not yet measurable."
+    },
+    {
+      "id": "industry-hospitals",
+      "explanation": "Anesthesia and intensive-care teams use effect-site concentration models in target-controlled infusion of anesthetics."
+    },
+    {
+      "id": "industry-public-health",
+      "explanation": "Antimicrobial PK/PD targets inform dosing guidance intended to reduce resistance emergence."
+    }
+  ],
+  "applications": [
+    "Dose selection from biomarker response",
+    "Antimicrobial PK/PD target attainment",
+    "Combination therapy design in oncology",
+    "Cardiac safety (concentration–QTc) analysis"
+  ],
+  "toolIds": [
+    "tool-nonmem",
+    "tool-r",
+    "tool-scipy",
+    "tool-stan",
+    "tool-matlab",
+    "tool-statsmodels"
+  ],
+  "datasets": [
+    "NCI-60 drug response data",
+    "Genomics of Drug Sensitivity in Cancer (GDSC) dose–response curves",
+    "Published concentration–QTc datasets from thorough QT studies"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-pharmacokinetics",
+      "explanation": "Provides the exposure time course that drives PD models."
+    },
+    {
+      "id": "discipline-quantitative-systems-pharmacology",
+      "explanation": "Replaces empirical PD links with mechanistic pathway and disease models."
+    },
+    {
+      "id": "discipline-computational-pharmacometrics",
+      "explanation": "Adds population variability and covariates to PD parameters."
+    },
+    {
+      "id": "discipline-computational-oncology",
+      "explanation": "Tumor growth and kill models are a major application area of PD modeling."
+    }
+  ],
+  "prerequisites": [
+    "Receptor pharmacology basics",
+    "Ordinary differential equations",
+    "Nonlinear regression",
+    "Familiarity with PK concepts"
+  ],
+  "prerequisiteIds": [
+    "math-ordinary-differential-equations",
+    "discipline-computational-pharmacokinetics"
+  ],
+  "limitations": [
+    "Empirical PD models describe but do not explain mechanism, so they extrapolate poorly to new doses, schedules or populations.",
+    "Biomarkers used as PD endpoints may not predict clinical outcomes.",
+    "Designs that do not span the full concentration range leave Emax and EC50 poorly identified.",
+    "Combination synergy metrics depend on the chosen reference model and can disagree."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "PK/PD modeler",
+    "Clinical pharmacologist",
+    "Translational scientist",
+    "Quantitative pharmacologist"
+  ],
+  "computationalRequirements": "Fitting and simulating PD models typically needs only a laptop; Bayesian hierarchical fits of large screens may take hours.",
+  "learningResources": [
+    {
+      "title": "Pharmacokinetic and Pharmacodynamic Data Analysis: Concepts and Applications",
+      "type": "book",
+      "authors": [
+        "Johan Gabrielsson",
+        "Daniel Weiner"
+      ]
+    },
+    {
+      "title": "Pharmacokinetic-Pharmacodynamic Modeling and Simulation",
+      "type": "book",
+      "authors": [
+        "Peter L. Bonate"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Pharmacokinetic and Pharmacodynamic Data Analysis: Concepts and Applications",
+      "authors": [
+        "Johan Gabrielsson",
+        "Daniel Weiner"
+      ],
+      "type": "book",
+      "publisher": "Swedish Pharmaceutical Press"
+    },
+    {
+      "title": "Pharmacokinetic-Pharmacodynamic Modeling and Simulation",
+      "authors": [
+        "Peter L. Bonate"
+      ],
+      "type": "book",
+      "year": 2011,
+      "publisher": "Springer"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Sigmoid Emax (Hill) model",
+      "latex": "E(C) = E_0 + \\frac{E_{\\max}\\, C^{\\gamma}}{EC_{50}^{\\gamma} + C^{\\gamma}}",
+      "description": "Effect as a saturating function of concentration; γ controls the steepness of the transition.",
+      "variables": [
+        {
+          "symbol": "E_0",
+          "meaning": "baseline effect"
+        },
+        {
+          "symbol": "E_{\\max}",
+          "meaning": "maximal drug effect"
+        },
+        {
+          "symbol": "EC_{50}",
+          "meaning": "concentration producing half-maximal effect"
+        },
+        {
+          "symbol": "\\gamma",
+          "meaning": "Hill coefficient"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-dynamical-systems",
+    "engine-statistical",
+    "engine-optimization"
+  ],
+  "keywords": [
+    "pharmacodynamics",
+    "Emax",
+    "EC50",
+    "Hill coefficient",
+    "hysteresis",
+    "indirect response",
+    "drug synergy",
+    "biomarker"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

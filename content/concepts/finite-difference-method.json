@@ -1,0 +1,63 @@
+{
+  "id": "concept-finite-difference-method",
+  "slug": "finite-difference-method",
+  "name": "Finite difference method",
+  "aliases": [
+    "FDM",
+    "Finite differences"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-numerical-differential-equations",
+    "discipline-numerical-analysis"
+  ],
+  "plainDefinition": "A way of solving equations about change by replacing smooth derivatives with differences between values at nearby grid points.",
+  "scientificDefinition": "The finite difference method approximates derivatives on a structured grid by difference quotients derived from Taylor expansions — e.g. u''(xᵢ) ≈ (uᵢ₋₁ − 2uᵢ + uᵢ₊₁)/h² with O(h²) truncation error — converting a differential equation into an algebraic system for grid values.",
+  "purpose": "It provides simple, efficient discretizations for PDEs on regular domains in heat transfer, wave propagation, seismic imaging, finance and weather prediction.",
+  "howItWorks": "Lay a grid over the domain, replace each derivative with a stencil of neighboring values, impose boundary conditions at edge points, and either solve the resulting sparse linear system (steady problems) or march in time with explicit or implicit schemes. Accuracy is set by the stencil order; stability is analyzed with von Neumann (Fourier) analysis.",
+  "whyItMatters": "Its simplicity makes it the first method most students learn and a high-performance choice for structured-grid applications.",
+  "example": "The explicit scheme uᵢⁿ⁺¹ = uᵢⁿ + (αΔt/Δx²)(uᵢ₊₁ⁿ − 2uᵢⁿ + uᵢ₋₁ⁿ) for the 1D heat equation is stable only when αΔt/Δx² ≤ 1/2; doubling the spatial resolution forces a fourfold smaller time step.",
+  "industryIds": [
+    "industry-oil-and-gas",
+    "industry-financial-services",
+    "industry-weather-forecasting"
+  ],
+  "relatedConceptIds": [
+    "concept-truncation-error",
+    "concept-cfl-condition",
+    "concept-lax-equivalence-theorem",
+    "concept-heat-equation",
+    "concept-finite-volume-method"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Central second difference",
+    "latex": "\\frac{d^2u}{dx^2}\\Big|_{x_i} \\approx \\frac{u_{i-1} - 2u_i + u_{i+1}}{h^2} + O(h^2)",
+    "description": "Second-order accurate approximation of the second derivative on a uniform grid.",
+    "variables": [
+      {
+        "symbol": "u_i",
+        "meaning": "value at grid point x_i"
+      },
+      {
+        "symbol": "h",
+        "meaning": "grid spacing"
+      }
+    ]
+  },
+  "limitations": "Complex geometries are awkward on structured grids, conservation is not automatic, and high-order stencils complicate boundary treatment; nonuniform meshes reduce accuracy unless handled carefully.",
+  "references": [],
+  "difficulty": "beginner",
+  "keywords": [
+    "stencil",
+    "grid",
+    "Taylor expansion",
+    "discretization"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,253 @@
+{
+  "id": "method-swarm-intelligence",
+  "number": 13,
+  "slug": "swarm-intelligence",
+  "name": "Swarm intelligence",
+  "icon": "Bird",
+  "definition": "Swarm intelligence is a cross-disciplinary family of decentralized algorithms—particle swarm optimization, ant colony optimization and related collective-behavior models—reclassified in this atlas from a discipline into a method family, in which many simple agents following local rules collectively solve optimization, search and coordination problems.",
+  "whatItDoes": "Inspired by ant colonies, bird flocks, fish schools and bee hives, swarm methods use populations of agents that share information indirectly (pheromone trails, stigmergy) or directly (best positions found by neighbors). Particle swarm optimization moves particles through a continuous search space attracted to personal and neighborhood bests; ant colony optimization builds solutions to combinatorial problems edge by edge, biased by pheromones reinforced on good tours; flocking and consensus rules coordinate robot swarms without central control. The same models also serve as scientific explanations of collective animal behavior.",
+  "whenToUse": [
+    "Continuous black-box optimization where a simple, easily parallelized metaheuristic is acceptable (PSO)",
+    "Combinatorial routing or path problems on graphs, especially dynamic ones where pheromone adapts (ACO)",
+    "Coordinating many robots, drones or sensors without a central controller",
+    "Modeling and explaining collective animal behavior from individual rules"
+  ],
+  "whenNotToUse": [
+    "Structured problems solvable by exact LP/MIP or gradient methods with guarantees",
+    "Very expensive evaluations where only a handful are affordable",
+    "Safety-critical coordination requiring provable guarantees unless swarm rules are formally verified"
+  ],
+  "requiredData": [
+    "Objective or cost function (for optimization)",
+    "Search-space bounds or a construction graph",
+    "Agent interaction topology and rules",
+    "Algorithm parameters: inertia, acceleration coefficients, evaporation rate, swarm size"
+  ],
+  "assumptions": [
+    "Sharing information about good regions accelerates search without collapsing diversity too early",
+    "Local interactions suffice to produce the desired global behavior",
+    "Parameter settings are tuned for the problem class; performance is sensitive to them"
+  ],
+  "mathematicalFoundationIds": [
+    "math-optimization-theory",
+    "math-graph-theory",
+    "math-probability-theory",
+    "math-dynamical-systems-theory",
+    "math-stochastic-processes"
+  ],
+  "costConsiderations": "Cost is swarm size times iterations times evaluation cost; per-iteration overhead is linear in swarm size for PSO and proportional to graph edges for ACO pheromone updates (O(n^2) for dense TSP instances per ant tour). Evaluations parallelize well. Robotic swarms trade computation for communication bandwidth and scale with neighborhood size rather than swarm size.",
+  "outputs": [
+    "Best-found solutions and convergence curves",
+    "Pheromone maps indicating preferred routes",
+    "Emergent formations and coverage patterns for robot swarms",
+    "Order parameters describing collective motion"
+  ],
+  "applications": [
+    "Tuning controller gains and neural network hyperparameters with particle swarm optimization",
+    "Vehicle routing and network routing with ant colony optimization",
+    "Drone swarm formation flying, search-and-rescue coverage and light shows",
+    "Explaining fish schooling and bird flocking (Vicsek and Couzin models)",
+    "Load balancing and routing in telecommunication networks (AntNet-style algorithms)"
+  ],
+  "industryIds": [
+    "industry-robotics",
+    "industry-logistics",
+    "industry-telecommunications",
+    "industry-aerospace",
+    "industry-electricity",
+    "industry-scientific-research"
+  ],
+  "toolIds": [
+    "tool-pymoo",
+    "tool-deap",
+    "tool-mesa",
+    "tool-netlogo",
+    "tool-ros-2",
+    "tool-gazebo",
+    "tool-python"
+  ],
+  "educationalExamples": [
+    "Implement PSO from scratch on the Rastrigin function and visualize particles converging",
+    "Solve a 20-city TSP with an ant system and plot pheromone intensity on edges over time",
+    "Simulate the Vicsek model and show the transition from disordered to aligned motion as noise decreases"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-particle-swarm-optimization",
+      "name": "Particle swarm optimization",
+      "description": "Each particle updates its velocity as a weighted sum of inertia, attraction to its personal best and attraction to the neighborhood or global best, then moves.",
+      "useCase": "Continuous black-box optimization, controller tuning, calibration",
+      "complexity": "O(swarm size × iterations) evaluations"
+    },
+    {
+      "id": "algorithm-ant-colony-optimization",
+      "name": "Ant colony optimization",
+      "description": "Artificial ants construct solutions probabilistically guided by pheromone and heuristic desirability; pheromone evaporates and is reinforced on good solutions (Ant System, Max–Min Ant System, Ant Colony System).",
+      "useCase": "Traveling salesman, vehicle routing, scheduling and network routing"
+    },
+    {
+      "id": "algorithm-artificial-bee-colony",
+      "name": "Artificial bee colony algorithm",
+      "description": "Divides the population into employed, onlooker and scout bees that exploit food sources (solutions) and abandon stagnating ones.",
+      "useCase": "Continuous optimization with built-in diversification"
+    },
+    {
+      "id": "algorithm-boids-and-vicsek-models",
+      "name": "Boids and Vicsek collective-motion models",
+      "description": "Self-propelled particles align with neighbors within a radius subject to noise; the Vicsek model shows a noise-driven order–disorder transition.",
+      "useCase": "Explaining flocking and designing aerial swarm coordination"
+    },
+    {
+      "id": "algorithm-stigmergy-coordination",
+      "name": "Stigmergy-based coordination",
+      "description": "Agents coordinate indirectly by modifying and sensing a shared environment, such as virtual pheromone fields.",
+      "useCase": "Swarm robotics foraging, construction and area coverage"
+    },
+    {
+      "id": "algorithm-consensus-protocols",
+      "name": "Distributed consensus protocols",
+      "description": "Agents iteratively average neighbors' states so the network converges to agreement at a rate set by the graph Laplacian's algebraic connectivity.",
+      "useCase": "Sensor fusion, formation control and distributed estimation"
+    },
+    {
+      "id": "algorithm-firefly-algorithm",
+      "name": "Firefly algorithm",
+      "description": "Agents are attracted to brighter (better) agents with attractiveness decaying with distance, enabling automatic subdivision into subswarms around several optima.",
+      "useCase": "Multimodal continuous optimization"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-evolutionary-computation",
+    "method-mathematical-optimization",
+    "method-agent-based-modeling",
+    "method-network-modeling",
+    "method-control-theory"
+  ],
+  "equations": [
+    {
+      "name": "PSO velocity update",
+      "latex": "v_i^{t+1} = w\\, v_i^{t} + c_1 r_1 (p_i - x_i^{t}) + c_2 r_2 (g - x_i^{t}), \\qquad x_i^{t+1} = x_i^{t} + v_i^{t+1}",
+      "description": "Velocity combines momentum, a pull toward the particle's best-found position and a pull toward the swarm's best position.",
+      "variables": [
+        {
+          "symbol": "w",
+          "meaning": "inertia weight"
+        },
+        {
+          "symbol": "c_1, c_2",
+          "meaning": "cognitive and social coefficients"
+        },
+        {
+          "symbol": "r_1, r_2",
+          "meaning": "uniform random numbers in [0,1]"
+        },
+        {
+          "symbol": "p_i",
+          "meaning": "personal best"
+        },
+        {
+          "symbol": "g",
+          "meaning": "global or neighborhood best"
+        }
+      ]
+    },
+    {
+      "name": "ACO transition probability",
+      "latex": "P_{ij} = \\frac{\\tau_{ij}^{\\alpha}\\, \\eta_{ij}^{\\beta}}{\\sum_{l \\in \\mathcal{N}_i} \\tau_{il}^{\\alpha}\\, \\eta_{il}^{\\beta}}",
+      "description": "An ant at node i moves to node j with probability weighted by pheromone strength and heuristic desirability such as inverse distance.",
+      "variables": [
+        {
+          "symbol": "\\tau_{ij}",
+          "meaning": "pheromone on edge (i,j)"
+        },
+        {
+          "symbol": "\\eta_{ij}",
+          "meaning": "heuristic desirability"
+        },
+        {
+          "symbol": "\\alpha, \\beta",
+          "meaning": "weighting exponents"
+        },
+        {
+          "symbol": "\\mathcal{N}_i",
+          "meaning": "feasible next nodes"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Particle swarm optimization",
+      "authors": [
+        "James Kennedy",
+        "Russell Eberhart"
+      ],
+      "year": 1995,
+      "type": "article",
+      "venue": "Proceedings of ICNN'95 – International Conference on Neural Networks",
+      "peerReviewed": true,
+      "doi": "10.1109/ICNN.1995.488968"
+    },
+    {
+      "title": "Ant system: optimization by a colony of cooperating agents",
+      "authors": [
+        "Marco Dorigo",
+        "Vittorio Maniezzo",
+        "Alberto Colorni"
+      ],
+      "year": 1996,
+      "type": "article",
+      "venue": "IEEE Transactions on Systems, Man, and Cybernetics, Part B",
+      "peerReviewed": true,
+      "doi": "10.1109/3477.484436"
+    },
+    {
+      "title": "Swarm Intelligence: From Natural to Artificial Systems",
+      "authors": [
+        "Eric Bonabeau",
+        "Marco Dorigo",
+        "Guy Theraulaz"
+      ],
+      "year": 1999,
+      "type": "book",
+      "publisher": "Oxford University Press"
+    },
+    {
+      "title": "Ant Colony Optimization",
+      "authors": [
+        "Marco Dorigo",
+        "Thomas Stützle"
+      ],
+      "year": 2004,
+      "type": "book",
+      "publisher": "MIT Press"
+    },
+    {
+      "title": "Novel type of phase transition in a system of self-driven particles",
+      "authors": [
+        "Tamás Vicsek",
+        "András Czirók",
+        "Eshel Ben-Jacob",
+        "Inon Cohen",
+        "Ofer Shochet"
+      ],
+      "year": 1995,
+      "type": "article",
+      "venue": "Physical Review Letters",
+      "peerReviewed": true,
+      "doi": "10.1103/PhysRevLett.75.1226"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "particle swarm",
+    "ant colony",
+    "stigmergy",
+    "collective behavior",
+    "swarm robotics",
+    "metaheuristics"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

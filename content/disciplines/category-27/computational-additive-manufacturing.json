@@ -1,0 +1,293 @@
+{
+  "id": "discipline-computational-additive-manufacturing",
+  "slug": "computational-additive-manufacturing",
+  "name": "Computational additive manufacturing",
+  "aliases": [
+    "3D printing simulation",
+    "Computational 3D printing",
+    "Additive process modeling"
+  ],
+  "primaryCategoryId": "category-27",
+  "categoryIds": [
+    "category-27"
+  ],
+  "summary": "Computational additive manufacturing simulates and optimizes layer-by-layer 3D printing, from part design and slicing to melt-pool physics, residual stress and final part quality.",
+  "beginnerExplanation": "A 3D printer builds an object one thin layer at a time, much like stacking slices of bread. For metal printers, a laser melts tiny spots of powder that cool and solidify in milliseconds. That rapid heating and cooling can warp a part, leave holes or crack it. Computational additive manufacturing uses software to slice the design, plan the laser or nozzle path and predict how heat flows and the part shrinks. Engineers can then add supports, change the build orientation or pre-distort the shape so that the printed part comes out right the first time.",
+  "technicalExplanation": "Modeling spans several scales. Powder-scale and melt-pool models solve coupled heat transfer and free-surface Navier–Stokes equations with Marangoni convection, recoil pressure and evaporation (often with volume-of-fluid or level-set methods, or lattice Boltzmann and discrete-element methods for powder spreading) to predict keyholing, lack-of-fusion porosity and balling. Part-scale thermomechanical models use transient finite element analysis with moving heat sources such as the Goldak double-ellipsoid, layer-wise element activation (quiet or inactive elements) and elasto-plastic constitutive laws to predict residual stress and distortion; to reach whole-build scale, inherent-strain methods replace the thermal history with calibrated eigenstrains applied layer by layer. Microstructure models — phase-field, cellular automata and kinetic Monte Carlo — predict grain morphology and texture from thermal gradients and solidification rates. Design-side computation includes topology and lattice optimization constrained by overhang angles, build-orientation optimization, support generation and slicing of STL or 3MF meshes into toolpaths. In-situ monitoring data (melt-pool pyrometry, layer imaging) feed machine-learning defect classifiers and Bayesian calibration of process windows.",
+  "studies": "The thermal, fluid, mechanical and metallurgical phenomena of layer-wise fabrication and how design, toolpath and process parameters determine geometry, defects, microstructure and properties.",
+  "uses": [
+    "Predicting distortion and residual stress so parts can be pre-compensated",
+    "Finding process windows of laser power and scan speed that avoid porosity",
+    "Generating support structures and choosing build orientation",
+    "Designing lattice and topology-optimized parts that respect printability rules",
+    "Detecting defects from in-situ melt-pool and layer images"
+  ],
+  "problemsSolved": [
+    "Build failures from warping, recoater crashes or support collapse",
+    "Lack-of-fusion and keyhole porosity that weaken parts",
+    "Lengthy trial-and-error qualification of new alloys and machines",
+    "Designs that cannot be printed because of unsupported overhangs"
+  ],
+  "buildIdeas": [
+    "A Python slicer that converts an STL mesh into contour and hatch toolpaths for each layer",
+    "A 2D transient heat-conduction model of a moving laser to estimate melt-pool dimensions with the Rosenthal solution as a check",
+    "A CNN that classifies layer images from a powder-bed printer into normal and defective"
+  ],
+  "inputs": [
+    "CAD/STL geometry",
+    "Material thermophysical and mechanical properties",
+    "Process parameters (power, speed, hatch spacing, layer thickness)",
+    "Scan strategy and build orientation",
+    "In-situ monitoring data"
+  ],
+  "outputs": [
+    "Layer toolpaths and machine build files",
+    "Temperature histories and melt-pool dimensions",
+    "Residual-stress and distortion fields",
+    "Porosity and microstructure predictions",
+    "Compensated geometry"
+  ],
+  "howItWorks": {
+    "inputs": "Part geometry, material properties, machine parameters and scan strategy define the build.",
+    "model": "Moving-heat-source thermal models, thermomechanical finite element or inherent-strain models, and melt-pool and microstructure models describe the physics.",
+    "processing": "The part is sliced, layers are activated in time, coupled equations are integrated, and results are calibrated against measured distortion or sensor data.",
+    "outputs": "Predicted distortion, stresses, defects and microstructure guide orientation, supports, parameter windows and geometric compensation."
+  },
+  "conceptIds": [
+    "concept-layer-slicing",
+    "concept-melt-pool",
+    "concept-residual-stress",
+    "concept-inherent-strain-method",
+    "concept-goldak-double-ellipsoid-heat-source",
+    "concept-topology-optimization",
+    "concept-finite-element-method"
+  ],
+  "mathematicalFoundationIds": [
+    "math-partial-differential-equations",
+    "math-continuum-mechanics",
+    "math-numerical-analysis",
+    "math-thermodynamics"
+  ],
+  "algorithms": [
+    "Mesh slicing and polygon offsetting for contours and hatches",
+    "Element birth-and-death (layer activation) in transient FEA",
+    "Volume-of-fluid or level-set free-surface tracking",
+    "SIMP topology optimization with overhang constraints"
+  ],
+  "models": [
+    "Goldak double-ellipsoid heat source",
+    "Rosenthal analytical moving-point-source solution",
+    "Inherent-strain distortion model",
+    "Phase-field and cellular-automaton solidification models"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-multiphysics-modeling",
+    "method-multiscale-modeling",
+    "method-machine-learning",
+    "method-computational-geometry"
+  ],
+  "industries": [
+    {
+      "id": "industry-aerospace",
+      "explanation": "Printed fuel nozzles, brackets and heat exchangers need validated distortion and porosity predictions to pass flight qualification."
+    },
+    {
+      "id": "industry-medical-devices",
+      "explanation": "Patient-specific implants and porous lattices are designed and qualified with simulation of geometry and defect risk."
+    },
+    {
+      "id": "industry-automotive",
+      "explanation": "Tooling inserts with conformal cooling and low-volume parts benefit from print-first-time simulation."
+    },
+    {
+      "id": "industry-energy",
+      "explanation": "Gas-turbine components and repair by directed energy deposition require models of residual stress and microstructure."
+    }
+  ],
+  "applications": [
+    "Distortion compensation of laser powder-bed fusion parts",
+    "Process-window mapping for new alloys",
+    "Lattice design for orthopedic implants",
+    "In-situ defect detection from melt-pool monitoring"
+  ],
+  "toolIds": [
+    "tool-abaqus",
+    "tool-ansys",
+    "tool-fenicsx",
+    "tool-openfoam",
+    "tool-pytorch",
+    "tool-gmsh"
+  ],
+  "datasets": [
+    "NIST AM-Bench benchmark measurements",
+    "Open in-situ melt-pool and layer-image data sets from research labs"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-manufacturing",
+      "explanation": "Additive manufacturing is one family of processes within the broader computational manufacturing field."
+    },
+    {
+      "id": "discipline-computational-heat-transfer",
+      "explanation": "Transient conduction, convection and radiation models drive every thermal simulation of a build."
+    },
+    {
+      "id": "discipline-computational-metallurgy",
+      "explanation": "Metallurgical models translate thermal histories into grain structure, phases and properties."
+    },
+    {
+      "id": "discipline-computational-generative-design",
+      "explanation": "Generative and topology-optimization design methods create the complex geometries that additive processes make possible."
+    },
+    {
+      "id": "discipline-computational-plasticity",
+      "explanation": "Elasto-plastic constitutive models are needed to predict residual stress and distortion."
+    },
+    {
+      "id": "discipline-computational-multiphase-flow",
+      "explanation": "Melt-pool and powder models use free-surface and multiphase flow techniques."
+    }
+  ],
+  "prerequisites": [
+    "Heat transfer",
+    "Mechanics of materials and plasticity",
+    "Finite element analysis",
+    "Materials science basics"
+  ],
+  "prerequisiteIds": [
+    "math-partial-differential-equations",
+    "discipline-computational-heat-transfer",
+    "discipline-computational-solid-mechanics"
+  ],
+  "limitations": [
+    "Melt-pool models are too expensive for whole parts, while part-scale models rely on simplified, calibrated heat sources.",
+    "Temperature-dependent material data near and above melting are scarce and uncertain.",
+    "Inherent-strain calibrations often transfer poorly between geometries, machines and scan strategies.",
+    "Stochastic defects such as spatter-induced porosity are difficult to predict deterministically."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Additive manufacturing engineer",
+    "AM simulation specialist",
+    "Process development engineer",
+    "Design-for-AM engineer"
+  ],
+  "computationalRequirements": "Part-scale inherent-strain runs take minutes to hours on workstations; full thermomechanical and melt-pool CFD simulations require HPC clusters and can take days.",
+  "learningResources": [
+    {
+      "title": "Additive Manufacturing Technologies",
+      "type": "book",
+      "authors": [
+        "Ian Gibson",
+        "David Rosen",
+        "Brent Stucker",
+        "Mahyar Khorasani"
+      ]
+    },
+    {
+      "title": "NIST AM-Bench",
+      "type": "website",
+      "provider": "National Institute of Standards and Technology"
+    }
+  ],
+  "references": [
+    {
+      "title": "Additive manufacturing of metallic components – Process, structure and properties",
+      "authors": [
+        "T. DebRoy",
+        "H. L. Wei",
+        "J. S. Zuback",
+        "T. Mukherjee",
+        "J. W. Elmer",
+        "J. O. Milewski",
+        "A. M. Beese",
+        "A. Wilson-Heid",
+        "A. De",
+        "W. Zhang"
+      ],
+      "year": 2018,
+      "type": "review",
+      "venue": "Progress in Materials Science",
+      "doi": "10.1016/j.pmatsci.2017.10.001",
+      "peerReviewed": true
+    },
+    {
+      "title": "A new finite element model for welding heat sources",
+      "authors": [
+        "John Goldak",
+        "Aditya Chakravarti",
+        "Malcolm Bibby"
+      ],
+      "year": 1984,
+      "type": "article",
+      "venue": "Metallurgical Transactions B",
+      "doi": "10.1007/BF02667333",
+      "peerReviewed": true
+    },
+    {
+      "title": "Additive Manufacturing Technologies",
+      "authors": [
+        "Ian Gibson",
+        "David Rosen",
+        "Brent Stucker",
+        "Mahyar Khorasani"
+      ],
+      "year": 2021,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Transient heat conduction with moving source",
+      "latex": "\\rho c_p \\frac{\\partial T}{\\partial t} = \\nabla\\cdot(k\\nabla T) + Q(\\mathbf{x}-\\mathbf{v}t)",
+      "description": "Energy balance solved in part-scale thermal models; the volumetric heat source Q moves with the laser or arc along the scan path.",
+      "variables": [
+        {
+          "symbol": "\\rho",
+          "meaning": "density"
+        },
+        {
+          "symbol": "c_p",
+          "meaning": "specific heat"
+        },
+        {
+          "symbol": "T",
+          "meaning": "temperature"
+        },
+        {
+          "symbol": "k",
+          "meaning": "thermal conductivity"
+        },
+        {
+          "symbol": "Q",
+          "meaning": "volumetric heat input from the moving source"
+        },
+        {
+          "symbol": "\\mathbf{v}",
+          "meaning": "scan velocity"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-simulation",
+    "engine-numerical",
+    "engine-scientific-machine-learning",
+    "engine-optimization"
+  ],
+  "keywords": [
+    "3D printing",
+    "laser powder bed fusion",
+    "melt pool",
+    "residual stress",
+    "distortion",
+    "slicing",
+    "porosity",
+    "DED"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

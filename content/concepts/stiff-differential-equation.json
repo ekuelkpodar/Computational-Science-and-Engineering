@@ -1,0 +1,74 @@
+{
+  "id": "concept-stiff-differential-equation",
+  "slug": "stiff-differential-equation",
+  "name": "Stiff differential equation",
+  "aliases": [
+    "Stiffness",
+    "Stiff ODE"
+  ],
+  "conceptType": "phenomenon",
+  "parentDisciplineIds": [
+    "discipline-numerical-differential-equations",
+    "discipline-computational-dynamical-systems"
+  ],
+  "plainDefinition": "An equation describing processes that happen on wildly different time scales, so that simple methods must take tiny steps even when the solution barely changes.",
+  "scientificDefinition": "A system y' = f(t, y) is stiff when its Jacobian has eigenvalues with large negative real parts relative to the time scale of interest, so explicit methods are restricted by stability rather than accuracy; stiff problems call for A-stable or L-stable implicit methods such as BDF or Radau.",
+  "purpose": "Recognizing stiffness determines solver choice in chemical kinetics, circuit simulation, systems biology and discretized diffusion problems.",
+  "howItWorks": "Explicit methods remain stable only if h·λ lies inside a bounded stability region for every Jacobian eigenvalue λ, forcing h ~ 1/|λ_max| even after fast transients have decayed. Implicit methods have unbounded stability regions, allowing steps set by accuracy alone, at the cost of solving nonlinear equations each step with Newton's method and Jacobian factorizations or Krylov solvers.",
+  "whyItMatters": "Choosing an explicit solver for a stiff problem can make a simulation millions of times slower than necessary or cause it to blow up.",
+  "example": "Robertson's chemical kinetics problem has reaction rates spanning about nine orders of magnitude; an implicit BDF solver integrates it to t = 10¹¹ in a few hundred steps, while an explicit method would need an astronomical number.",
+  "industryIds": [
+    "industry-chemicals",
+    "industry-pharmaceuticals",
+    "industry-electronics",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-runge-kutta-method",
+    "concept-differential-algebraic-equations",
+    "concept-cfl-condition",
+    "concept-newton-raphson-method"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Stiffness ratio and test equation",
+    "latex": "y' = \\lambda y,\\ \\ \\operatorname{Re}\\lambda < 0; \\qquad S = \\frac{\\max_i |\\operatorname{Re}\\lambda_i|}{\\min_i |\\operatorname{Re}\\lambda_i|}",
+    "description": "Dahlquist's test equation defines stability regions; a large ratio S between the fastest and slowest decay rates signals stiffness.",
+    "variables": [
+      {
+        "symbol": "\\lambda_i",
+        "meaning": "eigenvalues of the Jacobian"
+      },
+      {
+        "symbol": "S",
+        "meaning": "stiffness ratio"
+      }
+    ]
+  },
+  "limitations": "Stiffness has no single precise definition, can vary along a trajectory, and implicit methods need Jacobians and linear solves that may dominate cost for large systems.",
+  "references": [
+    {
+      "title": "Solving Ordinary Differential Equations II: Stiff and Differential-Algebraic Problems",
+      "authors": [
+        "Ernst Hairer",
+        "Gerhard Wanner"
+      ],
+      "year": 1996,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "implicit methods",
+    "BDF",
+    "A-stability",
+    "chemical kinetics"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

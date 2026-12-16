@@ -1,0 +1,82 @@
+{
+  "id": "concept-semi-lagrangian-advection",
+  "slug": "semi-lagrangian-advection",
+  "name": "Semi-Lagrangian advection",
+  "aliases": [
+    "SL advection",
+    "Semi-Lagrangian scheme"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-numerical-weather-prediction",
+    "discipline-computational-meteorology",
+    "discipline-computational-atmospheric-chemistry"
+  ],
+  "plainDefinition": "A trick that lets weather models take big time steps by asking, for each grid point, 'where did this air come from?' and interpolating the value from that departure point.",
+  "scientificDefinition": "Semi-Lagrangian schemes solve the advection equation by tracing trajectories backward from each arrival grid point over one time step to a departure point, interpolating the transported field there (typically cubic), which removes the advective CFL restriction; combined with semi-implicit treatment of gravity waves it permits large time steps.",
+  "purpose": "It makes global weather and climate models efficient by allowing time steps several times larger than Eulerian explicit schemes.",
+  "howItWorks": "Departure points are found iteratively from the wind field at the midpoint of the trajectory; the field is interpolated at the departure point with cubic or quasi-monotone interpolation. Mass-conserving variants (e.g. remapping-based) are used for tracers because standard schemes do not conserve mass exactly.",
+  "whyItMatters": "ECMWF's IFS and many other operational models use semi-Lagrangian, semi-implicit dynamics, enabling high-resolution forecasts within operational time limits.",
+  "example": "A global model at 25 km resolution uses a 10-minute semi-Lagrangian time step even though jet-stream winds would limit an explicit Eulerian scheme to about one minute.",
+  "industryIds": [
+    "industry-weather-forecasting",
+    "industry-climate-technology"
+  ],
+  "relatedConceptIds": [
+    "concept-cfl-condition",
+    "concept-primitive-equations",
+    "concept-spectral-transform-method"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Semi-Lagrangian update",
+    "latex": "\\psi(\\mathbf{x}_a, t + \\Delta t) = \\psi(\\mathbf{x}_d, t), \\qquad \\mathbf{x}_d = \\mathbf{x}_a - \\int_t^{t+\\Delta t} \\mathbf{u}\\,dt'",
+    "description": "The value arriving at grid point x_a equals the interpolated value at its departure point x_d.",
+    "variables": [
+      {
+        "symbol": "\\psi",
+        "meaning": "advected quantity"
+      },
+      {
+        "symbol": "\\mathbf{x}_a",
+        "meaning": "arrival (grid) point"
+      },
+      {
+        "symbol": "\\mathbf{x}_d",
+        "meaning": "departure point"
+      },
+      {
+        "symbol": "\\mathbf{u}",
+        "meaning": "velocity"
+      }
+    ]
+  },
+  "limitations": "Standard schemes do not conserve mass, interpolation adds numerical diffusion, and trajectory computations scale poorly on massively parallel machines with fine grids.",
+  "references": [
+    {
+      "title": "Semi-Lagrangian integration schemes for atmospheric models—A review",
+      "authors": [
+        "Andrew Staniforth",
+        "Jean Côté"
+      ],
+      "year": 1991,
+      "type": "review",
+      "venue": "Monthly Weather Review",
+      "doi": "10.1175/1520-0493(1991)119<2206:SLISFA>2.0.CO;2",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "advection",
+    "time stepping",
+    "dynamical core",
+    "interpolation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

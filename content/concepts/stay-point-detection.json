@@ -1,0 +1,57 @@
+{
+  "id": "concept-stay-point-detection",
+  "slug": "stay-point-detection",
+  "name": "Stay-point detection",
+  "aliases": [
+    "Stop detection",
+    "Trip segmentation"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-mobility-science"
+  ],
+  "plainDefinition": "A way of scanning a stream of GPS positions to find where a person actually stopped for a while — home, work, a shop — as opposed to just passing through.",
+  "scientificDefinition": "Stay-point detection identifies subsequences of a trajectory in which consecutive points remain within a spatial threshold for longer than a temporal threshold, summarizing each as a stay location with arrival and departure times; the remaining segments define trips.",
+  "purpose": "It converts raw location streams into meaningful places and trips that can be labeled and analyzed.",
+  "howItWorks": "Starting at a point, the algorithm extends a window while subsequent points stay within distance D (e.g. 200 m). If the time span exceeds T (e.g. 20 minutes), the window's centroid is recorded as a stay point. Stay points from many days are then clustered, for example with DBSCAN, into recurrent places, and frequency and timing heuristics infer home and work.",
+  "whyItMatters": "Almost all mobility indicators — trip counts, OD flows, visitation patterns — depend on accurately separating stops from movement.",
+  "example": "From a month of smartphone GPS data, stay-point detection plus clustering identifies a user's home (nighttime stays) and workplace (weekday daytime stays).",
+  "industryIds": [
+    "industry-telecommunications",
+    "industry-transportation",
+    "industry-retail"
+  ],
+  "relatedConceptIds": [
+    "concept-map-matching",
+    "concept-radius-of-gyration",
+    "concept-origin-destination-matrix"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-spatial-modeling"
+  ],
+  "limitations": "Threshold choices strongly affect results; GPS noise indoors and signal gaps can create false stays or miss short stops, and inferred home locations are privacy-sensitive.",
+  "references": [
+    {
+      "title": "Computing with Spatial Trajectories",
+      "authors": [
+        "Yu Zheng",
+        "Xiaofang Zhou"
+      ],
+      "year": 2011,
+      "type": "book",
+      "publisher": "Springer",
+      "doi": "10.1007/978-1-4614-1629-6"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "GPS",
+    "trajectory mining",
+    "stops",
+    "home detection"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

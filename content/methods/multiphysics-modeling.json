@@ -1,0 +1,237 @@
+{
+  "id": "method-multiphysics-modeling",
+  "number": 27,
+  "slug": "multiphysics-modeling",
+  "name": "Multiphysics modeling",
+  "icon": "Combine",
+  "definition": "Multiphysics modeling simulates systems in which several physical phenomena—fluid flow, structural mechanics, heat transfer, electromagnetics, chemistry—interact and must be solved together with consistent coupling conditions.",
+  "whatItDoes": "Real devices rarely obey a single physics: a turbine blade is heated by gas flow and deforms under thermal stress; a battery couples electrochemistry, ion transport and heat; a MEMS sensor couples electrostatics and mechanics. Multiphysics methods discretize each field and couple them either monolithically (one large system solved simultaneously, often with Jacobian-free Newton–Krylov) or by partitioned schemes that exchange interface data between specialized solvers, with sub-iterations or relaxation for strong coupling. Careful treatment of interface conditions, nonmatching meshes, time-scale disparities and stability (e.g. added-mass effects) is central.",
+  "whenToUse": [
+    "Interactions between physical fields significantly change behavior, such as fluid–structure interaction or thermal stress",
+    "Design decisions depend on coupled effects (Joule heating, piezoelectric actuation, thermo-chemical degradation)",
+    "Existing single-physics solvers must be combined via co-simulation",
+    "Failure modes arise from coupling, like flutter, thermal runaway or electromigration"
+  ],
+  "whenNotToUse": [
+    "Coupling is weak and one-way: sequential single-physics simulations are cheaper and just as accurate",
+    "Material and interface parameters for the coupled physics are unknown, so model complexity exceeds data support",
+    "Fast design-space exploration where reduced-order or empirical models suffice"
+  ],
+  "requiredData": [
+    "Governing equations for each physics and their coupling terms",
+    "Material properties for all phenomena (often temperature-dependent)",
+    "Geometry, meshes and interface definitions",
+    "Boundary and initial conditions for each field"
+  ],
+  "assumptions": [
+    "Coupling conditions at interfaces (continuity of displacement, traction, heat flux) are correctly formulated",
+    "The coupling algorithm is stable and converged; partitioned schemes may need sub-iterations",
+    "Each single-physics model is verified before coupling"
+  ],
+  "mathematicalFoundationIds": [
+    "math-partial-differential-equations",
+    "math-continuum-mechanics",
+    "math-electromagnetic-theory",
+    "math-thermodynamics",
+    "math-numerical-analysis",
+    "math-linear-algebra"
+  ],
+  "costConsiderations": "Coupled problems multiply unknowns and introduce stiff, ill-conditioned Jacobians; monolithic solves need physics-based block preconditioners, while partitioned schemes need repeated solver calls per time step. Disparate time scales (fast electrochemistry, slow heat) force small steps or multirate integration. Large 3D coupled simulations are routinely HPC jobs; mesh mapping between nonmatching grids adds overhead.",
+  "outputs": [
+    "Coupled fields (velocity, temperature, stress, potential, concentration)",
+    "Interface loads and transfer quantities",
+    "Stability and failure predictions (flutter, thermal runaway)",
+    "Design sensitivities for coupled performance"
+  ],
+  "applications": [
+    "Fluid–structure interaction of heart valves, aircraft wings and wind turbine blades",
+    "Battery thermal–electrochemical simulation for pack design",
+    "Electromagnetic heating in induction furnaces and microwave processing",
+    "MEMS and piezoelectric sensor and actuator design",
+    "Nuclear reactor neutronics–thermal-hydraulics coupling",
+    "Geothermal and subsurface thermo-hydro-mechanical models"
+  ],
+  "industryIds": [
+    "industry-aerospace",
+    "industry-automotive",
+    "industry-energy",
+    "industry-electronics",
+    "industry-medical-devices",
+    "industry-semiconductor-manufacturing",
+    "industry-renewable-energy"
+  ],
+  "toolIds": [
+    "tool-comsol-multiphysics",
+    "tool-ansys",
+    "tool-moose",
+    "tool-openfoam",
+    "tool-fenicsx",
+    "tool-elmer-fem",
+    "tool-code-aster",
+    "tool-petsc",
+    "tool-pybamm"
+  ],
+  "educationalExamples": [
+    "Simulate thermal expansion of a heated bracket by solving heat conduction and then linear elasticity in FEniCSx",
+    "Model Joule heating of a resistor: couple current flow and temperature with temperature-dependent conductivity",
+    "Demonstrate the added-mass instability in a simple partitioned fluid–structure toy problem"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-monolithic-coupling",
+      "name": "Monolithic coupling",
+      "description": "Assembles all fields into one nonlinear system solved simultaneously with Newton's method, giving robust convergence for strong coupling.",
+      "useCase": "Strongly coupled problems such as incompressible FSI with light structures"
+    },
+    {
+      "id": "algorithm-partitioned-coupling",
+      "name": "Partitioned (staggered) coupling",
+      "description": "Separate solvers for each physics exchange interface data each time step, with explicit (loose) or implicit (iterated) coupling.",
+      "useCase": "Reusing specialized CFD and structural codes in co-simulation"
+    },
+    {
+      "id": "algorithm-jacobian-free-newton-krylov",
+      "name": "Jacobian-free Newton–Krylov",
+      "description": "Solves the coupled nonlinear system with Newton's method where Jacobian–vector products are approximated by finite differences of residuals, preconditioned by physics-based operators.",
+      "useCase": "Large tightly coupled systems like reactor multiphysics in MOOSE"
+    },
+    {
+      "id": "algorithm-aitken-relaxation",
+      "name": "Aitken and quasi-Newton interface acceleration",
+      "description": "Accelerates fixed-point iterations of partitioned coupling with dynamic Aitken relaxation or interface quasi-Newton (IQN-ILS) methods.",
+      "useCase": "Stabilizing implicit partitioned FSI"
+    },
+    {
+      "id": "algorithm-arbitrary-lagrangian-eulerian",
+      "name": "Arbitrary Lagrangian–Eulerian formulation",
+      "description": "Lets the fluid mesh move independently to follow deforming structures while maintaining mesh quality.",
+      "useCase": "Moving-boundary problems such as flapping wings and valves"
+    },
+    {
+      "id": "algorithm-immersed-boundary-method",
+      "name": "Immersed boundary method",
+      "description": "Represents structures by forces on a fixed Eulerian fluid grid, avoiding body-fitted remeshing.",
+      "useCase": "Biological flows with large deformations"
+    },
+    {
+      "id": "algorithm-mortar-interface-mapping",
+      "name": "Mortar methods and data mapping",
+      "description": "Transfer fields across nonmatching interface meshes conservatively using mortar projections or radial basis function interpolation.",
+      "useCase": "Coupling independently meshed subdomains"
+    },
+    {
+      "id": "algorithm-operator-splitting",
+      "name": "Operator splitting",
+      "description": "Advances each physical process separately within a time step (Lie or Strang splitting), simplifying solvers at the cost of splitting error.",
+      "useCase": "Reaction–diffusion, combustion and atmospheric chemistry-transport"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-differential-equations",
+    "method-multiscale-modeling",
+    "method-linear-algebra",
+    "method-digital-twins",
+    "method-model-reduction"
+  ],
+  "equations": [
+    {
+      "name": "Fluid–structure interface conditions",
+      "latex": "\\mathbf{u}_f = \\frac{\\partial \\mathbf{d}_s}{\\partial t}, \\qquad \\boldsymbol{\\sigma}_f \\mathbf{n} = \\boldsymbol{\\sigma}_s \\mathbf{n} \\quad \\text{on } \\Gamma_{\\mathrm{FSI}}",
+      "description": "At the interface the fluid velocity matches the structural velocity (kinematic condition) and tractions balance (dynamic condition).",
+      "variables": [
+        {
+          "symbol": "\\mathbf{u}_f",
+          "meaning": "fluid velocity"
+        },
+        {
+          "symbol": "\\mathbf{d}_s",
+          "meaning": "structural displacement"
+        },
+        {
+          "symbol": "\\boldsymbol{\\sigma}",
+          "meaning": "stress tensors"
+        },
+        {
+          "symbol": "\\mathbf{n}",
+          "meaning": "interface normal"
+        }
+      ]
+    },
+    {
+      "name": "Joule heating source",
+      "latex": "\\rho c_p \\frac{\\partial T}{\\partial t} - \\nabla \\cdot (k \\nabla T) = \\sigma(T) |\\nabla \\phi|^2",
+      "description": "Electrical current dissipates heat that enters the energy equation, while temperature changes the electrical conductivity, giving two-way coupling.",
+      "variables": [
+        {
+          "symbol": "T",
+          "meaning": "temperature"
+        },
+        {
+          "symbol": "\\phi",
+          "meaning": "electric potential"
+        },
+        {
+          "symbol": "\\sigma(T)",
+          "meaning": "temperature-dependent electrical conductivity"
+        },
+        {
+          "symbol": "k",
+          "meaning": "thermal conductivity"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Multiphysics simulations: Challenges and opportunities",
+      "authors": [
+        "David E. Keyes",
+        "Lois C. McInnes",
+        "Carol Woodward",
+        "William Gropp"
+      ],
+      "year": 2013,
+      "type": "review",
+      "venue": "International Journal of High Performance Computing Applications",
+      "peerReviewed": true,
+      "doi": "10.1177/1094342012468181"
+    },
+    {
+      "title": "Jacobian-free Newton–Krylov methods: a survey of approaches and applications",
+      "authors": [
+        "D. A. Knoll",
+        "D. E. Keyes"
+      ],
+      "year": 2004,
+      "type": "article",
+      "venue": "Journal of Computational Physics",
+      "peerReviewed": true,
+      "doi": "10.1016/j.jcp.2003.08.010"
+    },
+    {
+      "title": "Partitioned analysis of coupled mechanical systems",
+      "authors": [
+        "Carlos A. Felippa",
+        "K. C. Park",
+        "Charbel Farhat"
+      ],
+      "year": 2001,
+      "type": "article",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "peerReviewed": true,
+      "doi": "10.1016/S0045-7825(00)00391-1"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "coupled physics",
+    "fluid-structure interaction",
+    "co-simulation",
+    "thermo-mechanical",
+    "partitioned coupling",
+    "JFNK"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

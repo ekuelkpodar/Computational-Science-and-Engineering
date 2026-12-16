@@ -1,0 +1,95 @@
+{
+  "id": "concept-dynamic-discrete-choice-model",
+  "slug": "dynamic-discrete-choice-model",
+  "name": "Dynamic discrete choice model",
+  "aliases": [
+    "DDC model",
+    "structural dynamic discrete choice"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-microeconomics",
+    "discipline-computational-econometrics",
+    "discipline-computational-industrial-organization"
+  ],
+  "plainDefinition": "A model of people or firms making repeated yes-or-no (or pick-one) decisions — replace a machine, retire, switch jobs — while thinking ahead about how today's choice changes tomorrow's options.",
+  "scientificDefinition": "A dynamic discrete choice model specifies per-period utility u(x, d; θ) + ε(d) over discrete actions d, observed states x evolving by a Markov transition, and unobserved i.i.d. type-I extreme-value shocks ε; the agent solves a Bellman equation whose 'integrated' value function has a log-sum-exp form, and choice probabilities are logit in choice-specific values. Structural parameters θ are estimated by maximum likelihood with Rust's nested fixed-point (NFXP) algorithm, Hotz–Miller conditional choice probability (CCP) inversion, or MPEC.",
+  "purpose": "It recovers primitives (costs, preferences, discount factors) needed to simulate counterfactual policies such as pension reforms, subsidies or regulations.",
+  "howItWorks": "In NFXP, an inner loop solves the Bellman fixed point for given θ (contraction iterations then Newton–Kantorovich), and an outer loop maximizes the likelihood of observed choices. CCP methods first estimate choice probabilities nonparametrically and invert them to avoid repeated solving. Unobserved heterogeneity is handled with finite mixtures and EM.",
+  "whyItMatters": "It turns observed behavior into policy-invariant parameters, so counterfactuals respect forward-looking responses that reduced-form estimates miss.",
+  "example": "Rust's model of a bus-maintenance superintendent deciding each month whether to replace engines estimated replacement cost relative to maintenance cost from the observed mileage at replacement, then predicted demand for engines at different prices.",
+  "industryIds": [
+    "industry-government",
+    "industry-transportation",
+    "industry-healthcare",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-bellman-equation",
+    "concept-multinomial-logit-model",
+    "concept-value-function-iteration",
+    "concept-simulated-method-of-moments",
+    "concept-markov-perfect-equilibrium"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-numerical-methods",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Integrated Bellman equation with logit shocks",
+    "latex": "\\bar V(x) = \\ln\\sum_{d}\\exp\\Big(u(x,d;\\theta) + \\beta\\sum_{x'}\\bar V(x')\\,p(x'\\mid x,d)\\Big) + \\gamma",
+    "description": "Expected value before shocks are realized; choice probabilities are the corresponding logit shares.",
+    "variables": [
+      {
+        "symbol": "x",
+        "meaning": "observed state"
+      },
+      {
+        "symbol": "d",
+        "meaning": "discrete action"
+      },
+      {
+        "symbol": "\\beta",
+        "meaning": "discount factor"
+      },
+      {
+        "symbol": "\\gamma",
+        "meaning": "Euler–Mascheroni constant"
+      }
+    ]
+  },
+  "limitations": "The discount factor is often not identified separately from utility; results rely on distributional assumptions (logit shocks); computation explodes with state dimension; and estimates can be sensitive to state discretization.",
+  "references": [
+    {
+      "title": "Optimal Replacement of GMC Bus Engines: An Empirical Model of Harold Zurcher",
+      "authors": [
+        "John Rust"
+      ],
+      "type": "article",
+      "year": 1987,
+      "venue": "Econometrica",
+      "doi": "10.2307/1911259",
+      "peerReviewed": true
+    },
+    {
+      "title": "Discrete Choice Methods with Simulation",
+      "authors": [
+        "Kenneth E. Train"
+      ],
+      "type": "book",
+      "year": 2009,
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "expert",
+  "keywords": [
+    "structural estimation",
+    "nested fixed point",
+    "CCP",
+    "Rust model"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

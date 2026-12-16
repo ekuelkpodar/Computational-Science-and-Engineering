@@ -1,0 +1,126 @@
+{
+  "id": "principle-feedback",
+  "slug": "feedback",
+  "name": "Feedback",
+  "icon": "RefreshCw",
+  "summary": "Feedback occurs when a system's output is routed back to influence its own input, either reinforcing change (positive feedback) or counteracting it (negative feedback).",
+  "explanation": "Feedback loops are among the most universal structures in nature and technology. Negative feedback counteracts deviations and produces regulation and homeostasis: a thermostat, the baroreflex controlling blood pressure, insulin regulating glucose, or price adjustment in markets. Positive feedback amplifies deviations and produces growth, switching, bistability and runaway: compound interest, autocatalysis, ice-albedo amplification of warming, or bank runs. Real systems combine both, often with delays, which can turn regulation into oscillation. Feedback is analyzed with control theory (transfer functions, loop gain, Nyquist and Bode criteria), dynamical systems (fixed points and their stability), causal loop diagrams and system dynamics. A key computational insight is that feedback makes cause and effect circular, so one cannot understand a component in isolation, and small changes in loop gain or delay can qualitatively change behavior.",
+  "applications": [
+    {
+      "domain": "Engineering",
+      "title": "Feedback control of machines and processes",
+      "disciplineId": "discipline-computational-control-engineering",
+      "modeled": "Maintaining a desired speed, temperature, altitude or chemical concentration despite disturbances.",
+      "systemRepresentation": "A plant model with a controller (e.g. PID) in a closed loop, analyzed with transfer functions or state-space methods.",
+      "changesOverTime": "Error between setpoint and output is reduced over time; poorly tuned loops overshoot or oscillate.",
+      "assumptions": "Linear or linearized plant, measurable output, known delays, actuator limits not saturated.",
+      "sharedProperties": "Negative feedback stabilizes; delay and high gain cause oscillation, exactly as in physiology and ecology.",
+      "analogyBreaksDown": "Engineered loops are designed with explicit setpoints and tunable gains, whereas biological and climate feedbacks have no designer and their 'setpoints' are emergent outcomes."
+    },
+    {
+      "domain": "Physiology",
+      "title": "Homeostatic regulation",
+      "disciplineId": "discipline-computational-physiology",
+      "modeled": "How the body maintains blood glucose, blood pressure or body temperature within narrow ranges.",
+      "systemRepresentation": "Coupled differential equations for hormone concentrations and target variables, such as glucose-insulin minimal models.",
+      "changesOverTime": "Physiological variables return toward normal ranges after meals, exercise or stress.",
+      "assumptions": "Lumped compartments, known feedback pathways, parameters stable over the modeled time window.",
+      "sharedProperties": "Negative feedback with delays and gains; disease can be framed as loop failure, as in faulty controllers.",
+      "analogyBreaksDown": "Physiological set points shift with circadian rhythm, adaptation and disease, and many redundant, nonlinear loops interact, so a single-loop controller analogy oversimplifies."
+    },
+    {
+      "domain": "Climate science",
+      "title": "Climate feedbacks",
+      "disciplineId": "discipline-earth-system-modeling",
+      "modeled": "How warming changes water vapor, clouds, ice cover and carbon uptake, which in turn amplify or damp warming.",
+      "systemRepresentation": "Earth system models or energy-balance models with feedback parameters summed to determine climate sensitivity.",
+      "changesOverTime": "Global temperature response to forcing grows or is damped depending on the net feedback.",
+      "assumptions": "Feedbacks approximately linear in temperature change, separable and additive; slow feedbacks treated separately.",
+      "sharedProperties": "Loop gain determines amplification, as in electronic amplifiers.",
+      "analogyBreaksDown": "Climate feedbacks are physical processes with different timescales and possible thresholds (ice sheets, permafrost) rather than designed loops, and they cannot be tuned or switched off."
+    },
+    {
+      "domain": "Finance",
+      "title": "Procyclical feedback and market instability",
+      "disciplineId": "discipline-computational-financial-stability",
+      "modeled": "How falling prices can trigger margin calls and forced sales that push prices down further.",
+      "systemRepresentation": "Agent-based or system models linking asset prices, leverage constraints and fire sales.",
+      "changesOverTime": "Prices and leverage spiral downward or recover depending on the strength of the feedback.",
+      "assumptions": "Leverage constraints bind mechanically; price impact of sales is known; agents respond predictably.",
+      "sharedProperties": "Positive feedback leading to runaway dynamics and bistability, as in autocatalytic reactions.",
+      "analogyBreaksDown": "Market participants anticipate feedback and central banks intervene strategically, so the loop structure itself changes during a crisis."
+    },
+    {
+      "domain": "Biology",
+      "title": "Gene regulatory switches",
+      "disciplineId": "discipline-computational-synthetic-biology",
+      "modeled": "Bistable switches and oscillators in gene networks, such as the toggle switch or cell-fate decisions.",
+      "systemRepresentation": "Hill-function differential equations for mutually repressing or self-activating genes.",
+      "changesOverTime": "Expression flips between stable states or oscillates (repressilator) depending on parameters and noise.",
+      "assumptions": "Quasi-steady-state binding, Hill kinetics, deterministic concentrations or chemical Langevin noise.",
+      "sharedProperties": "Positive feedback creates bistability and memory; negative feedback with delay creates oscillation, the same as in electronic circuits.",
+      "analogyBreaksDown": "Molecular noise at low copy numbers can cause random switching, and gene circuits are embedded in a cellular context that loads and modulates them unpredictably."
+    }
+  ],
+  "mathematicalForms": [
+    {
+      "name": "Closed-loop transfer function",
+      "latex": "T(s) = \\frac{G(s)}{1 + G(s)H(s)}",
+      "description": "Input-output relation of a negative feedback loop; the loop gain G(s)H(s) governs stability and disturbance rejection.",
+      "variables": [
+        {
+          "symbol": "G(s)",
+          "meaning": "forward-path transfer function"
+        },
+        {
+          "symbol": "H(s)",
+          "meaning": "feedback-path transfer function"
+        },
+        {
+          "symbol": "s",
+          "meaning": "Laplace variable"
+        }
+      ]
+    },
+    {
+      "name": "Feedback-amplified response",
+      "latex": "\\Delta T = \\frac{\\Delta T_0}{1 - f}",
+      "description": "Equilibrium response amplified by a net feedback factor f, as in climate sensitivity; f approaching 1 implies runaway.",
+      "variables": [
+        {
+          "symbol": "\\Delta T_0",
+          "meaning": "response without feedback"
+        },
+        {
+          "symbol": "f",
+          "meaning": "net feedback factor"
+        }
+      ]
+    }
+  ],
+  "caution": "Feedback loops look identical in a block diagram whether they describe a thermostat, insulin regulation, climate or a financial crash, but engineered loops have designed setpoints and adjustable gains, biological loops shift with context, climate feedbacks are physical processes with thresholds, and market feedbacks involve anticipation. A similar loop gain does not imply similar mechanisms or similar options for control.",
+  "relatedPrincipleIds": [
+    "principle-control",
+    "principle-stability",
+    "principle-nonlinearity",
+    "principle-dynamics",
+    "principle-causality"
+  ],
+  "methodIds": [
+    "method-control-theory",
+    "method-system-dynamics",
+    "method-dynamical-systems",
+    "method-differential-equations"
+  ],
+  "keywords": [
+    "positive feedback",
+    "negative feedback",
+    "homeostasis",
+    "loop gain",
+    "bistability",
+    "delay"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,213 @@
+{
+  "id": "method-constraint-programming",
+  "number": 30,
+  "slug": "constraint-programming",
+  "name": "Constraint programming",
+  "icon": "Puzzle",
+  "definition": "Constraint programming (CP) and the closely related satisfiability (SAT/SMT) methods solve combinatorial problems by declaring variables, their domains and the constraints relating them, then searching for assignments using propagation, intelligent backtracking and learning.",
+  "whatItDoes": "In constraint programming the modeler states what a solution must satisfy rather than how to find it. Solvers interleave constraint propagation—pruning values that cannot appear in any solution using specialized algorithms for global constraints such as all-different, cumulative and circuit—with systematic search and heuristics. SAT solvers handle Boolean formulas with conflict-driven clause learning, SMT solvers add theories such as arithmetic and arrays, and lazy clause generation hybridizes CP and SAT. These methods excel at scheduling, rostering, configuration and verification problems with complex logical side constraints.",
+  "whenToUse": [
+    "Problems with many heterogeneous logical constraints, such as timetabling, rostering and job-shop scheduling",
+    "Feasibility matters as much as optimality, or any satisfying solution is acceptable",
+    "Product configuration, puzzle-like or combinatorial design problems",
+    "Formal verification and test generation via SAT/SMT"
+  ],
+  "whenNotToUse": [
+    "Problems with large continuous linear structure where LP/MIP relaxations give strong bounds",
+    "Smooth continuous optimization, which gradient methods solve far more efficiently",
+    "Problems requiring approximate answers at massive scale where heuristics are sufficient and exact search would time out"
+  ],
+  "requiredData": [
+    "Decision variables with finite domains",
+    "Constraints, including global constraints",
+    "Objective function, if optimizing",
+    "Search heuristics or solver strategies"
+  ],
+  "assumptions": [
+    "The problem can be expressed with finite-domain variables and constraints the solver supports",
+    "Propagation is strong enough to prune the search space effectively",
+    "Solutions found within the time limit are acceptable; worst-case runtime is exponential"
+  ],
+  "mathematicalFoundationIds": [
+    "math-discrete-mathematics",
+    "math-mathematical-logic",
+    "math-combinatorics",
+    "math-graph-theory",
+    "math-computability-theory"
+  ],
+  "costConsiderations": "Constraint satisfaction and SAT are NP-complete, so runtime is exponential in the worst case but often practical thanks to propagation, clause learning, restarts and symmetry breaking. Global constraint propagators have polynomial filtering algorithms (e.g. all-different via bipartite matching, O(n^2.5)). Performance depends heavily on model formulation, redundant constraints and search strategy; portfolio and parallel solvers help.",
+  "outputs": [
+    "Feasible assignments or proofs of infeasibility",
+    "Optimal or best-found solutions with bounds",
+    "Schedules, rosters and configurations",
+    "Counterexamples or proofs in verification"
+  ],
+  "applications": [
+    "Nurse rostering and airline crew rostering",
+    "Job-shop and project scheduling with resource constraints",
+    "University timetabling and sports league scheduling",
+    "Hardware and software verification with SAT/SMT",
+    "Product configuration in manufacturing",
+    "Sudoku and combinatorial puzzle solving"
+  ],
+  "industryIds": [
+    "industry-hospitals",
+    "industry-airlines",
+    "industry-industrial-manufacturing",
+    "industry-software-engineering",
+    "industry-electronics",
+    "industry-logistics",
+    "industry-education"
+  ],
+  "toolIds": [
+    "tool-or-tools",
+    "tool-z3",
+    "tool-cplex",
+    "tool-python",
+    "tool-pyomo"
+  ],
+  "educationalExamples": [
+    "Solve Sudoku as a constraint satisfaction problem with all-different constraints in OR-Tools CP-SAT",
+    "Schedule exams so no student has two at once, modeled as graph coloring",
+    "Use Z3 to verify that a small bit-manipulation function matches its specification"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-arc-consistency",
+      "name": "Arc consistency (AC-3)",
+      "description": "Removes values from variable domains that have no supporting value in a constraint, iterating until a fixpoint.",
+      "useCase": "Core propagation in CSP solvers",
+      "complexity": "O(e d^3) for e constraints and domain size d"
+    },
+    {
+      "id": "algorithm-backtracking-search",
+      "name": "Backtracking search with heuristics",
+      "description": "Depth-first assignment of variables with heuristics such as minimum remaining values and first-fail, combined with propagation at each node.",
+      "useCase": "Systematic solution of CSPs"
+    },
+    {
+      "id": "algorithm-global-constraints",
+      "name": "Global constraints",
+      "description": "High-level constraints (all-different, cumulative, circuit, element) with dedicated polynomial filtering algorithms that prune far more than decompositions.",
+      "useCase": "Scheduling and routing models"
+    },
+    {
+      "id": "algorithm-cdcl-sat-solving",
+      "name": "Conflict-driven clause learning SAT solving",
+      "description": "Unit propagation with learned clauses from conflicts, non-chronological backjumping, restarts and activity-based branching heuristics.",
+      "useCase": "Hardware verification, planning, cryptanalysis"
+    },
+    {
+      "id": "algorithm-smt-solving",
+      "name": "Satisfiability modulo theories",
+      "description": "Combines a SAT engine with theory solvers for linear arithmetic, bit vectors, arrays and more (DPLL(T)).",
+      "useCase": "Program verification, symbolic execution and test generation"
+    },
+    {
+      "id": "algorithm-lazy-clause-generation",
+      "name": "Lazy clause generation (CP-SAT hybrids)",
+      "description": "CP propagators explain their deductions as clauses fed to a SAT solver, combining propagation strength with clause learning.",
+      "useCase": "State-of-the-art scheduling in solvers such as OR-Tools CP-SAT"
+    },
+    {
+      "id": "algorithm-large-neighborhood-search",
+      "name": "Large neighborhood search",
+      "description": "Repeatedly relaxes part of a solution and re-optimizes it with CP, scaling exact methods to large instances.",
+      "useCase": "Vehicle routing and large scheduling problems"
+    },
+    {
+      "id": "algorithm-symmetry-breaking",
+      "name": "Symmetry breaking",
+      "description": "Adds constraints or search rules eliminating symmetric equivalent solutions to shrink the search space.",
+      "useCase": "Combinatorial design and bin packing"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-mathematical-optimization",
+    "method-symbolic-computation",
+    "method-knowledge-representation",
+    "method-evolutionary-computation",
+    "method-verification-and-validation"
+  ],
+  "equations": [
+    {
+      "name": "Constraint satisfaction problem",
+      "latex": "\\text{find } x \\in D_1 \\times \\cdots \\times D_n \\;\\text{ such that }\\; C_k(x_{S_k}) \\text{ holds for all } k",
+      "description": "A solution assigns each variable a value from its domain so that every constraint over its scope is satisfied.",
+      "variables": [
+        {
+          "symbol": "D_i",
+          "meaning": "finite domain of variable i"
+        },
+        {
+          "symbol": "C_k",
+          "meaning": "constraint k"
+        },
+        {
+          "symbol": "S_k",
+          "meaning": "scope (subset of variables) of constraint k"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Handbook of Constraint Programming",
+      "authors": [
+        "Francesca Rossi",
+        "Peter van Beek",
+        "Toby Walsh"
+      ],
+      "year": 2006,
+      "type": "book",
+      "publisher": "Elsevier"
+    },
+    {
+      "title": "Consistency in networks of relations",
+      "authors": [
+        "Alan K. Mackworth"
+      ],
+      "year": 1977,
+      "type": "article",
+      "venue": "Artificial Intelligence",
+      "peerReviewed": true,
+      "doi": "10.1016/0004-3702(77)90007-8"
+    },
+    {
+      "title": "Handbook of Satisfiability",
+      "authors": [
+        "Armin Biere",
+        "Marijn Heule",
+        "Hans van Maaren",
+        "Toby Walsh"
+      ],
+      "year": 2009,
+      "type": "book",
+      "publisher": "IOS Press"
+    },
+    {
+      "title": "Z3: An Efficient SMT Solver",
+      "authors": [
+        "Leonardo de Moura",
+        "Nikolaj Bjørner"
+      ],
+      "year": 2008,
+      "type": "article",
+      "venue": "Tools and Algorithms for the Construction and Analysis of Systems (TACAS)",
+      "peerReviewed": true,
+      "doi": "10.1007/978-3-540-78800-3_24"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "constraint satisfaction",
+    "SAT",
+    "SMT",
+    "scheduling",
+    "propagation",
+    "combinatorial search"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

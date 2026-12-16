@@ -1,0 +1,69 @@
+{
+  "id": "concept-jackknife-resampling",
+  "slug": "jackknife-resampling",
+  "name": "Jackknife resampling",
+  "aliases": [
+    "Jackknife",
+    "Leave-one-out resampling"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-statistics"
+  ],
+  "plainDefinition": "A simple way to estimate the bias and uncertainty of a result by recomputing it many times, each time leaving out one observation.",
+  "scientificDefinition": "The jackknife computes leave-one-out estimates θ̂₍ᵢ₎ = T(X₁, …, X_{i−1}, X_{i+1}, …, Xₙ) and estimates bias as (n − 1)(θ̄₍·₎ − θ̂) and variance as ((n − 1)/n) Σ(θ̂₍ᵢ₎ − θ̄₍·₎)²; it is a linear approximation to the bootstrap and is consistent for smooth statistics.",
+  "purpose": "It provides quick, deterministic bias correction and standard errors, and leave-one-out influence values used in diagnostics and BCa bootstrap intervals.",
+  "howItWorks": "Recompute the statistic n times, each omitting one observation, and combine the results with the formulas above. Delete-d and grouped (block) variants omit several observations at once, which is needed for non-smooth statistics and dependent data such as Monte Carlo time series in physics simulations.",
+  "whyItMatters": "It was the first general resampling method, and its leave-one-out idea underlies influence diagnostics and cross-validation.",
+  "example": "Physicists estimating the error of a nonlinear function of averages from correlated Monte Carlo data split the run into 50 blocks and apply the delete-one-block jackknife to obtain a reliable error bar.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-public-health"
+  ],
+  "relatedConceptIds": [
+    "concept-bootstrap-method",
+    "concept-cross-validation"
+  ],
+  "methodIds": [
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Jackknife variance estimate",
+    "latex": "\\widehat{\\mathrm{Var}}_{\\text{jack}} = \\frac{n-1}{n} \\sum_{i=1}^{n} \\left(\\hat\\theta_{(i)} - \\bar\\theta_{(\\cdot)}\\right)^2",
+    "description": "Variance estimated from the spread of leave-one-out estimates, inflated by (n − 1) to account for their similarity.",
+    "variables": [
+      {
+        "symbol": "\\hat\\theta_{(i)}",
+        "meaning": "estimate without observation i"
+      },
+      {
+        "symbol": "\\bar\\theta_{(\\cdot)}",
+        "meaning": "mean of leave-one-out estimates"
+      }
+    ]
+  },
+  "limitations": "It fails for non-smooth statistics such as the median (delete-one version), is less accurate than the bootstrap for confidence intervals, and requires blocking for dependent data.",
+  "references": [
+    {
+      "title": "Bootstrap methods: another look at the jackknife",
+      "authors": [
+        "Bradley Efron"
+      ],
+      "year": 1979,
+      "type": "article",
+      "venue": "The Annals of Statistics",
+      "peerReviewed": true,
+      "doi": "10.1214/aos/1176344552"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "bias correction",
+    "leave-one-out",
+    "resampling",
+    "Quenouille–Tukey"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

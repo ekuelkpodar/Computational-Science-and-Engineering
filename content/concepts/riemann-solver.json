@@ -1,0 +1,78 @@
+{
+  "id": "concept-riemann-solver",
+  "slug": "riemann-solver",
+  "name": "Riemann solver",
+  "aliases": [],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-aerodynamics",
+    "discipline-computational-aerothermodynamics",
+    "discipline-computational-fluid-dynamics"
+  ],
+  "plainDefinition": "A building block of high-speed flow simulations that figures out what happens when two different gas states meet at the boundary between grid cells.",
+  "scientificDefinition": "A Riemann solver computes the numerical flux at a cell interface in Godunov-type finite volume schemes by solving, exactly or approximately, the Riemann problem — the evolution of a piecewise-constant initial discontinuity — for the hyperbolic system; popular approximate solvers include Roe, HLL, HLLC and AUSM-family schemes.",
+  "purpose": "It provides upwind, physically consistent fluxes that capture shocks and contact discontinuities sharply and stably in compressible CFD.",
+  "howItWorks": "Left and right reconstructed states at a face define a local Riemann problem whose solution contains waves moving at characteristic speeds (u − a, u, u + a). Exact solvers iterate for the star-region pressure; Roe linearizes the flux Jacobian; HLL-type solvers assume a simplified wave structure. Entropy fixes prevent expansion shocks, and low-Mach corrections address excessive dissipation at low speeds.",
+  "whyItMatters": "The choice of Riemann solver affects shock resolution, robustness at hypersonic speeds, carbuncle susceptibility and accuracy of boundary-layer heating.",
+  "example": "The Sod shock tube, with high-pressure gas on one side of a diaphragm and low-pressure gas on the other, is the standard test: exact and approximate Riemann solvers are compared on its shock, contact and expansion fan.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-space-exploration",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-finite-volume-method",
+    "concept-euler-equations",
+    "concept-shock-wave",
+    "concept-cfl-condition"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Godunov flux update",
+    "latex": "\\mathbf{U}_i^{n+1}=\\mathbf{U}_i^{n}-\\frac{\\Delta t}{\\Delta x}\\left(\\mathbf{F}^{*}_{i+1/2}-\\mathbf{F}^{*}_{i-1/2}\\right),\\quad \\mathbf{F}^{*}_{i+1/2}=\\mathcal{F}(\\mathbf{U}_L,\\mathbf{U}_R)",
+    "description": "Conservative update using interface fluxes from a (approximate) Riemann solver.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{U}_i",
+        "meaning": "cell-averaged conserved variables"
+      },
+      {
+        "symbol": "\\mathbf{F}^{*}",
+        "meaning": "numerical interface flux"
+      },
+      {
+        "symbol": "\\mathcal{F}",
+        "meaning": "Riemann solver"
+      },
+      {
+        "symbol": "\\mathbf{U}_L,\\mathbf{U}_R",
+        "meaning": "left and right states"
+      }
+    ]
+  },
+  "limitations": "Approximate solvers can fail positivity at strong expansions, produce carbuncle shock instabilities (Roe) or be too dissipative for contacts (HLL); exact solvers are costly for complex equations of state.",
+  "references": [
+    {
+      "title": "Riemann Solvers and Numerical Methods for Fluid Dynamics",
+      "authors": [
+        "Eleuterio F. Toro"
+      ],
+      "year": 2009,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "Godunov scheme",
+    "Roe solver",
+    "HLLC",
+    "upwind flux",
+    "shock capturing"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

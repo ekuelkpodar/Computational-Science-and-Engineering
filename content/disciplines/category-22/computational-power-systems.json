@@ -1,0 +1,118 @@
+{
+  "id": "discipline-computational-power-systems",
+  "slug": "computational-power-systems",
+  "name": "Computational power systems",
+  "aliases": ["Power system analysis", "Power system computation", "Grid operations computing"],
+  "primaryCategoryId": "category-22",
+  "categoryIds": ["category-22"],
+  "summary": "Computational power systems analyzes, optimizes and simulates interconnected electric grids — generators, transmission lines, transformers and loads — to keep electricity supply secure, stable and economical.",
+  "beginnerExplanation": "The electric grid is a giant machine that must produce exactly as much power as everyone uses, every second, while keeping voltages steady and wires from overheating. Computational power systems is the math and software that grid operators use to run it. Programs calculate how power will flow through thousands of lines, decide which power plants to turn on and how much each should produce at lowest cost, and simulate what happens if a line suddenly trips. This keeps the lights on while more wind and solar power join the grid.",
+  "technicalExplanation": "Steady-state analysis solves the nonlinear AC power-flow equations — complex power balance at every bus expressed with the bus admittance matrix — by Newton–Raphson (with sparse Jacobians and ordering), fast-decoupled or, for linearized studies, DC power flow. State estimation fits voltage magnitudes and angles to redundant SCADA and phasor-measurement data by weighted least squares with bad-data detection. Economic operation is posed as optimization: economic dispatch, AC or DC optimal power flow (OPF) solved by interior-point methods or convex relaxations (second-order cone, semidefinite), security-constrained OPF that enforces N−1 contingency limits, and unit commitment as large mixed-integer linear programs over 24–48 hours that drive day-ahead electricity markets and locational marginal prices. Dynamic security uses transient-stability simulation of generator swing equations, exciters, governors and loads as large differential–algebraic systems integrated with implicit trapezoidal methods, small-signal eigenvalue analysis for oscillatory modes, and electromagnetic-transient (EMT) simulation for switching and inverter-dominated phenomena. Growing shares of inverter-based renewables, storage and distributed resources drive stochastic and robust optimization, co-simulation of transmission and distribution, and grid-forming inverter models.",
+  "studies": "The steady-state, dynamic and economic behavior of interconnected electric power networks, including power flow, state estimation, dispatch and scheduling, stability, protection and the integration of renewable and distributed resources.",
+  "uses": [
+    "Computing power flows and voltages for planning and operations",
+    "Clearing electricity markets with unit commitment and optimal power flow",
+    "Assessing N−1 security and transient stability of the grid",
+    "Estimating the real-time grid state from SCADA and PMU measurements",
+    "Studying integration of wind, solar, storage and electric vehicles"
+  ],
+  "problemsSolved": [
+    "Blackouts caused by cascading line overloads and instability",
+    "High generation costs from inefficient dispatch",
+    "Voltage violations and congestion on transmission networks",
+    "Uncertainty from variable renewable generation",
+    "Undetected measurement errors and cyber anomalies in grid telemetry"
+  ],
+  "buildIdeas": [
+    "A Newton–Raphson AC power-flow solver tested on the IEEE 14-bus system",
+    "A DC optimal power flow in Pyomo computing locational marginal prices",
+    "A 24-hour unit commitment model for a small fleet of thermal and renewable generators",
+    "A single-machine infinite-bus transient-stability simulation finding the critical clearing time"
+  ],
+  "inputs": ["Network topology and line, transformer and bus parameters", "Generator capabilities, costs and dynamic models", "Load forecasts and renewable generation forecasts", "SCADA and PMU measurements", "Contingency lists and operating limits"],
+  "outputs": ["Bus voltages, angles and line flows", "Optimal generator schedules and dispatch", "Locational marginal prices", "Stability margins and critical clearing times", "Estimated system state and detected bad data"],
+  "howItWorks": {
+    "inputs": "A network model with generators, loads, lines and limits is combined with forecasts and real-time measurements.",
+    "model": "Nonlinear power-flow equations, optimization formulations (OPF, unit commitment) and dynamic differential–algebraic models of machines and controls.",
+    "processing": "Newton-type solvers compute power flows, interior-point and branch-and-cut algorithms solve dispatch and commitment, and implicit integration simulates disturbances for many contingencies.",
+    "outputs": "Schedules, prices, security assessments and alarms support control-room operators, market operators and planners."
+  },
+  "conceptIds": [
+    "concept-power-flow-equations",
+    "concept-dc-power-flow",
+    "concept-optimal-power-flow",
+    "concept-unit-commitment",
+    "concept-economic-dispatch",
+    "concept-swing-equation",
+    "concept-power-system-state-estimation",
+    "concept-n-minus-1-contingency",
+    "concept-critical-clearing-time"
+  ],
+  "mathematicalFoundationIds": ["math-linear-algebra", "math-optimization-theory", "math-ordinary-differential-equations", "math-complex-analysis", "math-graph-theory", "math-dynamical-systems-theory"],
+  "algorithms": ["Newton–Raphson and fast-decoupled power flow", "Primal–dual interior-point OPF", "Mixed-integer linear programming (branch-and-cut) for unit commitment", "Weighted least-squares state estimation", "Implicit trapezoidal integration of DAE dynamic models"],
+  "models": ["AC and DC power-flow models", "Security-constrained unit commitment", "Synchronous machine models (classical to subtransient)", "Inverter-based resource models", "Probabilistic and robust dispatch models"],
+  "methodIds": ["method-mathematical-optimization", "method-numerical-methods", "method-differential-equations", "method-network-modeling", "method-statistical-inference", "method-stochastic-modeling"],
+  "industries": [
+    { "id": "industry-electricity", "explanation": "Transmission and system operators run power-flow, state-estimation and stability software continuously to keep the grid secure and to operate markets." },
+    { "id": "industry-renewable-energy", "explanation": "Wind and solar developers must perform interconnection studies with power-flow and dynamic models before connecting to the grid." },
+    { "id": "industry-energy", "explanation": "Generation companies use dispatch and market models to plan bidding, maintenance and investment." },
+    { "id": "industry-government", "explanation": "Regulators and planners use grid models to evaluate reliability standards, decarbonization pathways and transmission expansion." },
+    { "id": "industry-data-centers", "explanation": "Large data-center loads require grid-impact and stability studies when connecting to transmission networks." }
+  ],
+  "applications": [
+    "Day-ahead and real-time electricity market clearing",
+    "Transmission expansion planning",
+    "Renewable interconnection and hosting-capacity studies",
+    "Dynamic security assessment in control rooms",
+    "Microgrid and distribution-system operation"
+  ],
+  "toolIds": ["tool-matpower", "tool-pandapower", "tool-pypsa", "tool-gridlab-d", "tool-opendss", "tool-pyomo", "tool-gurobi", "tool-julia"],
+  "datasets": ["IEEE test systems (14-, 30-, 118-, 300-bus)", "PGLib-OPF benchmark library", "ENTSO-E transparency platform data", "Synthetic grids from the Texas A&M electric grid test case repository"],
+  "relatedDisciplines": [
+    { "id": "discipline-computational-electrical-grid-modeling", "explanation": "Grid modeling in energy engineering emphasizes long-term system planning and energy scenarios that use the analysis engines developed here." },
+    { "id": "discipline-computational-power-engineering", "explanation": "Power engineering covers generation and conversion technologies whose dynamic models enter power-system simulations." },
+    { "id": "discipline-computational-energy-systems-optimization", "explanation": "Energy-system optimization extends dispatch and commitment to multi-energy and capacity-expansion problems." },
+    { "id": "discipline-computational-cascading-failures", "explanation": "Cascading-failure analysis studies how outages spread through grids and other networks." },
+    { "id": "discipline-computational-control-engineering", "explanation": "Frequency, voltage and inverter control design relies on control engineering methods applied to power-system models." },
+    { "id": "discipline-computational-optimization", "explanation": "Large-scale convex, nonlinear and mixed-integer optimization methods underpin OPF and unit commitment." }
+  ],
+  "prerequisites": ["Electric circuits and power-system fundamentals", "Linear algebra and complex numbers", "Optimization (linear and nonlinear programming)", "Ordinary differential equations"],
+  "prerequisiteIds": ["math-linear-algebra", "math-optimization-theory", "method-mathematical-optimization"],
+  "limitations": [
+    "AC optimal power flow is nonconvex, so solvers may return local optima and convex relaxations may be inexact.",
+    "Network models and parameters are often outdated or proprietary, and load models are crude approximations of real behavior.",
+    "Uncertainty from renewables and demand makes deterministic schedules suboptimal and stochastic formulations computationally heavy.",
+    "Phasor-based dynamic simulations cannot capture fast inverter control interactions that require costly EMT simulation."
+  ],
+  "difficulty": "advanced",
+  "careers": ["Power systems engineer", "Grid operations engineer", "Electricity market analyst", "Transmission planning engineer", "Power systems software developer"],
+  "computationalRequirements": "Power flows for thousands of buses solve in milliseconds; security-constrained unit commitment for large markets and thousands of dynamic contingency simulations need high-performance servers and commercial MILP solvers.",
+  "learningResources": [
+    { "title": "Power Generation, Operation, and Control", "type": "book", "authors": ["Allen J. Wood", "Bruce F. Wollenberg", "Gerald B. Sheblé"] },
+    { "title": "Power System Stability and Control", "type": "book", "authors": ["Prabha Kundur"] },
+    { "title": "MATPOWER user's manual", "type": "documentation", "provider": "MATPOWER project" }
+  ],
+  "references": [
+    { "title": "MATPOWER: Steady-state operations, planning, and analysis tools for power systems research and education", "authors": ["Ray D. Zimmerman", "Carlos E. Murillo-Sánchez", "Robert J. Thomas"], "year": 2011, "type": "article", "venue": "IEEE Transactions on Power Systems", "doi": "10.1109/TPWRS.2010.2051168", "peerReviewed": true },
+    { "title": "Power System Stability and Control", "authors": ["Prabha Kundur"], "year": 1994, "type": "book", "publisher": "McGraw-Hill" },
+    { "title": "Power Generation, Operation, and Control", "authors": ["Allen J. Wood", "Bruce F. Wollenberg", "Gerald B. Sheblé"], "year": 2014, "type": "book", "publisher": "Wiley" }
+  ],
+  "equations": [
+    {
+      "name": "AC power-flow equations",
+      "latex": "P_i = \\sum_{k} |V_i||V_k|\\left(G_{ik}\\cos\\theta_{ik} + B_{ik}\\sin\\theta_{ik}\\right), \\qquad Q_i = \\sum_{k} |V_i||V_k|\\left(G_{ik}\\sin\\theta_{ik} - B_{ik}\\cos\\theta_{ik}\\right)",
+      "description": "Net active and reactive power injections at each bus as nonlinear functions of bus voltage magnitudes and angle differences.",
+      "variables": [
+        { "symbol": "P_i, Q_i", "meaning": "net active and reactive power injected at bus i" },
+        { "symbol": "|V_i|", "meaning": "voltage magnitude at bus i" },
+        { "symbol": "\\theta_{ik}", "meaning": "voltage angle difference θ_i − θ_k" },
+        { "symbol": "G_{ik}, B_{ik}", "meaning": "real and imaginary parts of the bus admittance matrix entry" }
+      ]
+    }
+  ],
+  "engineIds": ["engine-optimization", "engine-numerical", "engine-network-dynamics", "engine-decision-intelligence"],
+  "keywords": ["power flow", "optimal power flow", "unit commitment", "grid stability", "state estimation", "electricity markets", "renewable integration"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,306 @@
+{
+  "id": "discipline-reinforcement-learning",
+  "slug": "reinforcement-learning",
+  "name": "Reinforcement learning",
+  "acronym": "RL",
+  "aliases": [
+    "Approximate dynamic programming",
+    "Neuro-dynamic programming"
+  ],
+  "primaryCategoryId": "category-39",
+  "categoryIds": [
+    "category-39"
+  ],
+  "summary": "Reinforcement learning studies agents that learn to make sequences of decisions by trial and error, maximizing long-term reward through interaction with an environment.",
+  "beginnerExplanation": "Think of teaching a dog a trick with treats: it tries different actions and repeats the ones that earn rewards. Reinforcement learning does the same with computer agents. An agent in a game, a robot or a power grid tries actions, sees what happens and receives a score. Over many attempts it learns which actions pay off in the long run, even when the reward comes much later. This approach taught computers to beat world champions at Go and helps robots learn to walk.",
+  "technicalExplanation": "Reinforcement learning (RL) formalizes sequential decision-making as a Markov decision process with states, actions, transition dynamics, rewards and a discount factor, and seeks a policy maximizing expected return. Value-based methods estimate action values satisfying the Bellman optimality equation — tabular Q-learning, temporal-difference learning, and deep Q-networks with experience replay and target networks. Policy-based methods ascend the policy gradient (REINFORCE) and are stabilized by actor–critic architectures, generalized advantage estimation and trust-region or clipped updates (TRPO, PPO); off-policy actor–critics (DDPG, TD3, SAC) handle continuous control. Model-based RL learns dynamics models for planning (MPC, MCTS) or imagined rollouts (Dreamer, MuZero), improving sample efficiency. Central issues are the exploration–exploitation tradeoff (ε-greedy, UCB, Thompson sampling, intrinsic motivation), credit assignment over long horizons, the instability of combining bootstrapping, off-policy data and function approximation, reward design, partial observability, and sim-to-real transfer. Offline RL learns from fixed logged datasets with conservatism to avoid out-of-distribution actions, and RL from human feedback adapts language models to preferences.",
+  "studies": "How agents learn policies that maximize cumulative reward from interaction, including value estimation, policy optimization, exploration, planning with learned models and the theory of convergence and sample complexity.",
+  "uses": [
+    "Training robot locomotion and manipulation controllers in simulation",
+    "Game-playing agents for board games and video games",
+    "Data-center and building HVAC control to reduce energy use",
+    "Recommendation and advertising systems that optimize long-term engagement",
+    "Fine-tuning language models from human preference feedback",
+    "Adaptive treatment strategies and chemical process control"
+  ],
+  "problemsSolved": [
+    "Optimal decisions are needed when consequences unfold over many steps",
+    "Explicit models of complex environments are unavailable or too costly to build",
+    "Control policies must adapt to stochastic, partially known dynamics",
+    "Objectives are easy to score but hard to write as a differentiable loss"
+  ],
+  "buildIdeas": [
+    "A tabular Q-learning agent for a gridworld with visualization of learned values",
+    "PPO training of a CartPole or LunarLander agent with Gymnasium and Stable-Baselines3",
+    "A thermostat controller trained by RL in a simple building thermal simulator",
+    "A multi-armed bandit simulation comparing ε-greedy, UCB and Thompson sampling"
+  ],
+  "inputs": [
+    "Environment simulator or real system interface",
+    "State/observation and action space definitions",
+    "Reward function",
+    "Algorithm and network hyperparameters"
+  ],
+  "outputs": [
+    "Trained policy (and value function)",
+    "Learning curves of return versus interaction steps",
+    "Rollouts and behavior evaluations",
+    "Estimates of action values or advantages"
+  ],
+  "howItWorks": {
+    "inputs": "An environment exposes observations and accepts actions, and a reward signal scores outcomes.",
+    "model": "The problem is framed as an MDP; the agent represents a policy and/or value function, often with neural networks.",
+    "processing": "The agent alternates collecting experience with exploration and updating its policy or values via TD learning, policy gradients or planning with a learned model.",
+    "outputs": "A policy that maps states to actions, evaluated over many episodes and sometimes transferred from simulation to real hardware."
+  },
+  "conceptIds": [
+    "concept-markov-decision-process",
+    "concept-bellman-equation",
+    "concept-q-learning",
+    "concept-temporal-difference-learning",
+    "concept-policy-gradient",
+    "concept-actor-critic-method",
+    "concept-deep-q-network",
+    "concept-proximal-policy-optimization",
+    "concept-exploration-exploitation-tradeoff",
+    "concept-multi-armed-bandit",
+    "concept-model-based-reinforcement-learning"
+  ],
+  "mathematicalFoundationIds": [
+    "math-probability-theory",
+    "math-stochastic-processes",
+    "math-optimization-theory",
+    "math-control-theory",
+    "math-dynamical-systems-theory",
+    "math-decision-theory"
+  ],
+  "algorithms": [
+    "Q-learning and SARSA",
+    "Deep Q-network (DQN) and its extensions",
+    "REINFORCE and advantage actor–critic",
+    "Proximal policy optimization (PPO)",
+    "Soft actor–critic (SAC)",
+    "Monte Carlo tree search"
+  ],
+  "models": [
+    "Markov decision process",
+    "Partially observable MDP",
+    "Neural policy and value networks",
+    "Learned latent dynamics (world) models"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-control-theory",
+    "method-stochastic-modeling",
+    "method-mathematical-optimization"
+  ],
+  "industries": [
+    {
+      "id": "industry-robotics",
+      "explanation": "Robot makers train grasping and legged-locomotion policies in massively parallel simulation and transfer them to hardware."
+    },
+    {
+      "id": "industry-data-centers",
+      "explanation": "Operators apply RL to cooling setpoints, where the agent learns from sensor feedback to cut energy without violating temperature limits."
+    },
+    {
+      "id": "industry-digital-commerce",
+      "explanation": "Platforms use bandits and RL to choose recommendations that optimize long-term user value rather than single clicks."
+    },
+    {
+      "id": "industry-media-and-entertainment",
+      "explanation": "Game studios use RL agents for playtesting and adaptive non-player characters."
+    },
+    {
+      "id": "industry-artificial-intelligence",
+      "explanation": "Language-model developers use RL from human feedback to align model outputs with user preferences."
+    }
+  ],
+  "applications": [
+    "Legged robot locomotion",
+    "Board-game and video-game AI",
+    "HVAC and data-center cooling control",
+    "Recommendation systems",
+    "RLHF for language models",
+    "Adaptive traffic-signal control"
+  ],
+  "toolIds": [
+    "tool-gymnasium",
+    "tool-stable-baselines3",
+    "tool-pytorch",
+    "tool-jax",
+    "tool-mujoco",
+    "tool-ray",
+    "tool-pybullet"
+  ],
+  "datasets": [
+    "Arcade Learning Environment (Atari 2600)",
+    "MuJoCo continuous-control benchmarks",
+    "D4RL offline RL datasets",
+    "OpenAI Gym / Gymnasium classic-control tasks"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-control-theory",
+      "explanation": "Optimal control and RL share the Bellman/HJB framework; RL learns controllers when models are unknown."
+    },
+    {
+      "id": "discipline-multi-agent-artificial-intelligence",
+      "explanation": "Multi-agent AI extends RL to several interacting learners in stochastic games."
+    },
+    {
+      "id": "discipline-computational-world-modeling",
+      "explanation": "Learned world models make RL agents more sample-efficient by enabling planning and imagined experience."
+    },
+    {
+      "id": "discipline-deep-learning",
+      "explanation": "Deep networks provide the function approximators that let RL scale to raw sensory inputs."
+    },
+    {
+      "id": "discipline-computational-learning-and-decision-making",
+      "explanation": "Computational models of animal and human learning use TD errors and RL algorithms to explain behavior and dopamine signals."
+    },
+    {
+      "id": "discipline-computational-robotics",
+      "explanation": "Robotics is a major application field where RL learns locomotion and manipulation skills."
+    }
+  ],
+  "prerequisites": [
+    "Probability and expectation",
+    "Basic machine learning and neural networks",
+    "Dynamic programming and Markov chains",
+    "Python programming"
+  ],
+  "prerequisiteIds": [
+    "math-probability-theory",
+    "math-stochastic-processes",
+    "discipline-machine-learning"
+  ],
+  "limitations": [
+    "Model-free RL is extremely sample-inefficient, often needing millions of interactions.",
+    "Learned policies exploit flaws in reward functions and simulators (reward hacking, sim-to-real gap).",
+    "Training is unstable and highly sensitive to hyperparameters and random seeds.",
+    "Exploration in the real world can be unsafe or expensive, limiting deployment in physical systems."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Reinforcement learning research scientist",
+    "Robotics learning engineer",
+    "Recommender-systems engineer",
+    "Operations research and control engineer"
+  ],
+  "computationalRequirements": "Classic-control tasks run on a laptop; deep RL on Atari or robotics typically needs one or more GPUs plus many CPU cores for parallel simulation, and large-scale self-play uses clusters.",
+  "learningResources": [
+    {
+      "title": "Reinforcement Learning: An Introduction",
+      "type": "book",
+      "authors": [
+        "Richard S. Sutton",
+        "Andrew G. Barto"
+      ]
+    },
+    {
+      "title": "Spinning Up in Deep RL",
+      "type": "tutorial",
+      "provider": "OpenAI"
+    },
+    {
+      "title": "Gymnasium documentation",
+      "type": "documentation",
+      "provider": "Farama Foundation"
+    }
+  ],
+  "references": [
+    {
+      "title": "Reinforcement Learning: An Introduction",
+      "authors": [
+        "Richard S. Sutton",
+        "Andrew G. Barto"
+      ],
+      "year": 2018,
+      "type": "book",
+      "publisher": "MIT Press"
+    },
+    {
+      "title": "Human-level control through deep reinforcement learning",
+      "authors": [
+        "Volodymyr Mnih",
+        "Koray Kavukcuoglu",
+        "David Silver",
+        "Andrei A. Rusu",
+        "Joel Veness",
+        "Marc G. Bellemare"
+      ],
+      "year": 2015,
+      "type": "article",
+      "venue": "Nature",
+      "doi": "10.1038/nature14236",
+      "peerReviewed": true
+    },
+    {
+      "title": "Mastering the game of Go with deep neural networks and tree search",
+      "authors": [
+        "David Silver",
+        "Aja Huang",
+        "Chris J. Maddison",
+        "Arthur Guez",
+        "Laurent Sifre"
+      ],
+      "year": 2016,
+      "type": "article",
+      "venue": "Nature",
+      "doi": "10.1038/nature16961",
+      "peerReviewed": true
+    },
+    {
+      "title": "Neuro-Dynamic Programming",
+      "authors": [
+        "Dimitri P. Bertsekas",
+        "John N. Tsitsiklis"
+      ],
+      "year": 1996,
+      "type": "book",
+      "publisher": "Athena Scientific"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Bellman optimality equation",
+      "latex": "Q^{*}(s,a)=\\mathbb E\\big[r_{t+1}+\\gamma\\max_{a'}Q^{*}(s_{t+1},a')\\,\\big|\\,s_t=s,a_t=a\\big]",
+      "description": "The optimal action value is the expected reward plus the discounted optimal value of the next state.",
+      "variables": [
+        {
+          "symbol": "Q^{*}",
+          "meaning": "optimal action-value function"
+        },
+        {
+          "symbol": "\\gamma",
+          "meaning": "discount factor"
+        },
+        {
+          "symbol": "r_{t+1}",
+          "meaning": "reward received after the action"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-machine-learning",
+    "engine-decision-intelligence",
+    "engine-optimization",
+    "engine-simulation"
+  ],
+  "keywords": [
+    "Markov decision process",
+    "Q-learning",
+    "policy gradient",
+    "PPO",
+    "reward",
+    "exploration",
+    "deep RL",
+    "robot learning"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

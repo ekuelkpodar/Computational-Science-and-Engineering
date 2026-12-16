@@ -1,0 +1,264 @@
+{
+  "id": "discipline-computational-biomedical-imaging",
+  "slug": "computational-biomedical-imaging",
+  "name": "Computational biomedical imaging",
+  "aliases": [
+    "Computational medical imaging",
+    "Medical image reconstruction and analysis"
+  ],
+  "primaryCategoryId": "category-25",
+  "categoryIds": [
+    "category-25"
+  ],
+  "summary": "Computational biomedical imaging designs the algorithms that turn raw scanner measurements into medical images and then extract quantitative information from them.",
+  "beginnerExplanation": "A CT or MRI scanner does not take a photograph. It collects thousands of indirect measurements — how much X-ray gets through the body from many angles, or radio echoes from spinning hydrogen atoms — and a computer has to work out what picture could have produced them. Computational biomedical imaging is the engineering of those reconstruction programs, plus the tools that line up, clean and measure the resulting images, so scans can be faster, use less radiation and reveal more detail.",
+  "technicalExplanation": "The discipline treats image formation as an inverse problem y = A x + n, where A is the physics-based forward operator of the modality. In X-ray CT, A is the discrete Radon (projection) transform and reconstruction uses filtered back-projection or iterative statistical methods (SART, penalized weighted least squares, ordered-subset expectation maximization in PET/SPECT). In MRI, measurements are samples of k-space, the spatial Fourier transform of magnetization; parallel imaging (SENSE, GRAPPA) exploits multi-coil sensitivities and compressed sensing exploits sparsity with ℓ1 or total-variation regularization solved by proximal or ADMM algorithms. Ultrasound beamforming, optical coherence tomography and photoacoustic imaging pose analogous problems. Deep learning now provides learned regularizers and unrolled networks. Downstream, image registration, segmentation and quantitative mapping use variational, statistical and neural methods. Performance is judged by resolution (point spread function), noise, artifact behavior, dose and task-based image quality measures, and validated with physical phantoms. Unlike computational neuroimaging, which focuses on brain function and connectivity, this field is about the measurement physics and reconstruction across all organs and modalities.",
+  "studies": "The physics-based mathematical models of imaging systems, and algorithms for reconstructing, enhancing, registering and quantifying images of the body from indirect, noisy measurements.",
+  "uses": [
+    "Reconstructing CT images at lower radiation dose",
+    "Accelerating MRI scans by undersampling k-space",
+    "Correcting motion and artifacts in cardiac and abdominal imaging",
+    "Aligning images from different time points or modalities for treatment monitoring",
+    "Producing quantitative maps such as T1, perfusion or elastography stiffness"
+  ],
+  "problemsSolved": [
+    "Long MRI acquisition times that limit patient throughput and cause motion artifacts",
+    "Radiation exposure from repeated CT scans",
+    "Streak, metal and beam-hardening artifacts that obscure anatomy",
+    "Inconsistent quantitative measurements across scanners and sites"
+  ],
+  "buildIdeas": [
+    "A filtered back-projection and iterative reconstruction comparison on the Shepp–Logan phantom",
+    "A compressed-sensing MRI reconstruction from retrospectively undersampled k-space data",
+    "A rigid and deformable registration pipeline for longitudinal scans using SimpleITK"
+  ],
+  "inputs": [
+    "Raw projection data (sinograms)",
+    "MRI k-space samples and coil sensitivity maps",
+    "Ultrasound radio-frequency channel data",
+    "Scanner geometry and calibration",
+    "Reference phantoms and annotated images"
+  ],
+  "outputs": [
+    "Reconstructed 2D/3D/4D images",
+    "Quantitative parameter maps",
+    "Registered and fused multimodal image volumes",
+    "Segmentations and measurements",
+    "Image quality metrics (noise, resolution, artifacts)"
+  ],
+  "howItWorks": {
+    "inputs": "Raw detector or coil measurements, system geometry and prior knowledge about the anatomy or signal.",
+    "model": "A physics-based forward operator (Radon transform, Fourier encoding, acoustic propagation) plus noise statistics and image priors.",
+    "processing": "Analytic inversion or iterative regularized optimization, increasingly with learned priors, followed by registration and segmentation.",
+    "outputs": "Clinically viewable images and quantitative maps with characterized resolution, noise and artifact behavior."
+  },
+  "conceptIds": [
+    "concept-radon-transform",
+    "concept-filtered-back-projection",
+    "concept-k-space",
+    "concept-image-registration",
+    "concept-point-spread-function",
+    "concept-compressed-sensing"
+  ],
+  "mathematicalFoundationIds": [
+    "math-fourier-analysis",
+    "math-linear-algebra",
+    "math-functional-analysis",
+    "math-convex-analysis",
+    "math-probability-theory"
+  ],
+  "algorithms": [
+    "Filtered back-projection",
+    "Ordered-subset expectation maximization (OSEM)",
+    "SENSE and GRAPPA parallel imaging",
+    "ADMM and proximal gradient methods for ℓ1/TV regularization",
+    "Delay-and-sum ultrasound beamforming",
+    "Demons and B-spline deformable registration"
+  ],
+  "models": [
+    "Discrete Radon projection model",
+    "Fourier encoding model of MRI with coil sensitivities",
+    "Poisson and Gaussian noise models",
+    "Unrolled deep reconstruction networks"
+  ],
+  "methodIds": [
+    "method-inverse-problems",
+    "method-signal-processing",
+    "method-mathematical-optimization",
+    "method-machine-learning",
+    "method-scientific-visualization"
+  ],
+  "industries": [
+    {
+      "id": "industry-medical-devices",
+      "explanation": "Scanner manufacturers differentiate their CT, MRI and ultrasound systems through reconstruction software that cuts dose and scan time."
+    },
+    {
+      "id": "industry-hospitals",
+      "explanation": "Radiology departments rely on fast, artifact-free reconstructions to increase throughput and diagnostic confidence."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Drug trials use quantitative imaging biomarkers, which require reproducible reconstruction and analysis across sites."
+    },
+    {
+      "id": "industry-artificial-intelligence",
+      "explanation": "AI developers build learned reconstruction and segmentation models that depend on correct physics-based forward models and data."
+    }
+  ],
+  "applications": [
+    "Low-dose CT screening",
+    "Accelerated cardiac and pediatric MRI",
+    "PET/CT and PET/MRI fusion",
+    "Image-guided radiotherapy registration",
+    "Ultrasound elastography"
+  ],
+  "toolIds": [
+    "tool-simpleitk",
+    "tool-3d-slicer",
+    "tool-monai",
+    "tool-scikit-image",
+    "tool-pytorch",
+    "tool-numpy"
+  ],
+  "datasets": [
+    "fastMRI raw k-space dataset",
+    "AAPM Low Dose CT Grand Challenge data",
+    "The Cancer Imaging Archive (TCIA)"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-radiology",
+      "explanation": "Radiology applies the reconstructed images clinically, while biomedical imaging engineers the reconstruction and quantification algorithms."
+    },
+    {
+      "id": "discipline-computational-neuroimaging",
+      "explanation": "Neuroimaging specializes imaging analysis to brain structure and function, building on the general reconstruction and registration methods."
+    },
+    {
+      "id": "discipline-computational-signal-processing",
+      "explanation": "Sampling, filtering and Fourier analysis from signal processing are the core tools of image formation."
+    },
+    {
+      "id": "discipline-computational-vision",
+      "explanation": "Computer vision contributes segmentation, registration and deep-learning architectures adapted to medical images."
+    },
+    {
+      "id": "discipline-computational-biomedical-instrumentation",
+      "explanation": "Instrumentation designs the detectors and electronics whose measurements imaging algorithms reconstruct."
+    }
+  ],
+  "prerequisites": [
+    "Linear algebra and Fourier analysis",
+    "Probability and estimation theory",
+    "Basic physics of X-rays, magnetism and sound",
+    "Python or MATLAB programming"
+  ],
+  "prerequisiteIds": [
+    "math-fourier-analysis",
+    "math-linear-algebra",
+    "method-inverse-problems"
+  ],
+  "limitations": [
+    "Strong regularization and learned priors can hallucinate or remove subtle structures, which is dangerous in diagnosis.",
+    "Ground-truth images for validating reconstructions in patients do not exist; phantoms only partly reproduce anatomy.",
+    "Raw scanner data and vendor-specific geometries are often proprietary, limiting reproducibility.",
+    "Iterative and deep reconstructions can be computationally demanding for real-time clinical workflows."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Imaging scientist",
+    "MRI or CT reconstruction engineer",
+    "Medical image analysis developer",
+    "Medical physicist"
+  ],
+  "computationalRequirements": "Analytic 2D reconstructions run in milliseconds; iterative 3D and 4D reconstructions and training deep networks require GPUs with large memory.",
+  "learningResources": [
+    {
+      "title": "Principles of Computerized Tomographic Imaging",
+      "type": "book",
+      "authors": [
+        "Avinash C. Kak",
+        "Malcolm Slaney"
+      ]
+    },
+    {
+      "title": "MONAI documentation and tutorials",
+      "type": "documentation",
+      "provider": "Project MONAI"
+    },
+    {
+      "title": "SimpleITK notebooks",
+      "type": "tutorial",
+      "provider": "SimpleITK"
+    }
+  ],
+  "references": [
+    {
+      "title": "Principles of Computerized Tomographic Imaging",
+      "authors": [
+        "Avinash C. Kak",
+        "Malcolm Slaney"
+      ],
+      "year": 1988,
+      "type": "book",
+      "publisher": "IEEE Press"
+    },
+    {
+      "title": "Sparse MRI: The application of compressed sensing for rapid MR imaging",
+      "authors": [
+        "Michael Lustig",
+        "David Donoho",
+        "John M. Pauly"
+      ],
+      "year": 2007,
+      "type": "article",
+      "venue": "Magnetic Resonance in Medicine",
+      "doi": "10.1002/mrm.21391",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Regularized reconstruction problem",
+      "latex": "\\hat{\\mathbf{x}} = \\arg\\min_{\\mathbf{x}} \\ \\tfrac{1}{2}\\lVert A\\mathbf{x} - \\mathbf{y} \\rVert_2^2 + \\lambda\\, R(\\mathbf{x})",
+      "description": "The image is chosen to agree with the measured data through the forward operator while a regularizer encodes prior knowledge such as sparsity or smoothness.",
+      "variables": [
+        {
+          "symbol": "A",
+          "meaning": "forward imaging operator"
+        },
+        {
+          "symbol": "\\mathbf{y}",
+          "meaning": "measured data"
+        },
+        {
+          "symbol": "R",
+          "meaning": "regularization functional (e.g. total variation)"
+        },
+        {
+          "symbol": "\\lambda",
+          "meaning": "regularization weight"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-numerical",
+    "engine-optimization",
+    "engine-machine-learning",
+    "engine-visualization"
+  ],
+  "keywords": [
+    "CT",
+    "MRI",
+    "image reconstruction",
+    "inverse problems",
+    "registration",
+    "ultrasound",
+    "PET"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

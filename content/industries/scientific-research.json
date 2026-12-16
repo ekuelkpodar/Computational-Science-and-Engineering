@@ -1,0 +1,291 @@
+{
+  "id": "industry-scientific-research",
+  "number": 44,
+  "slug": "scientific-research",
+  "name": "Scientific research",
+  "icon": "FlaskConical",
+  "overview": "Scientific research — in universities, national laboratories and research institutes — uses computation as a third pillar alongside theory and experiment. Researchers simulate systems that cannot be observed directly, analyze data from telescopes, accelerators, sequencers and sensor networks, and increasingly use machine learning to propose hypotheses and design experiments. This creates its own infrastructure needs: supercomputers, workflow systems, reproducible software, data management and the training of computational scientists.",
+  "problems": [
+    "Running simulations that exceed the memory and time of a single computer",
+    "Managing and analyzing petabyte-scale experimental data",
+    "Ensuring computational results are reproducible",
+    "Quantifying uncertainty in simulations and inferences",
+    "Designing experiments that are most informative",
+    "Finding relevant results in a rapidly growing literature"
+  ],
+  "datasets": [
+    "Telescope survey catalogs and images",
+    "Particle-detector event data",
+    "Genome sequencing reads",
+    "Climate and Earth-system model outputs",
+    "Simulation checkpoints and outputs",
+    "Publication and citation databases"
+  ],
+  "models": [
+    "Large-scale PDE and particle simulations",
+    "Bayesian hierarchical models",
+    "Surrogate and emulator models",
+    "Bayesian optimization for experiment design",
+    "Workflow and provenance graphs",
+    "Citation and co-authorship network models"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-uncertainty-quantification",
+    "method-machine-learning",
+    "method-scientific-machine-learning",
+    "method-statistical-inference",
+    "method-scientific-visualization",
+    "method-verification-and-validation"
+  ],
+  "toolIds": [
+    "tool-mpi",
+    "tool-slurm",
+    "tool-petsc",
+    "tool-jupyter",
+    "tool-snakemake",
+    "tool-nextflow",
+    "tool-dask",
+    "tool-hdf5",
+    "tool-paraview",
+    "tool-python"
+  ],
+  "implementationIdeas": [
+    "Parallelize a 2D heat-equation solver with mpi4py and measure strong and weak scaling",
+    "Write a Snakemake workflow that downloads data, runs an analysis and produces figures reproducibly",
+    "Build a Gaussian-process emulator of an expensive simulation and use it for sensitivity analysis",
+    "Map co-authorship networks in a field from publication metadata with NetworkX"
+  ],
+  "researchOpportunities": [
+    "Exascale-ready algorithms that reduce communication and use heterogeneous GPUs",
+    "Autonomous laboratories combining robotics with AI-driven experiment selection",
+    "Scientific foundation models trained on simulation and experimental data",
+    "Standards for reproducibility and provenance of computational results"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-artificial-intelligence",
+      "explanation": "AI methods are increasingly used for scientific discovery, and science provides demanding benchmarks for AI."
+    },
+    {
+      "id": "industry-cloud-computing",
+      "explanation": "Cloud platforms complement supercomputers for data analysis and elastic workloads in research."
+    },
+    {
+      "id": "industry-education",
+      "explanation": "Research institutions train the next generation of computational scientists."
+    },
+    {
+      "id": "industry-space-exploration",
+      "explanation": "Space missions are scientific research projects whose data are analyzed by the research community."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-scientific-research-hpc-simulation",
+      "title": "Large-scale parallel simulation",
+      "disciplineId": "discipline-high-performance-computing",
+      "explanation": "Many scientific questions require resolutions or ensemble sizes that only parallel supercomputers provide, and making codes scale efficiently is its own discipline.",
+      "description": "Decomposes simulation domains across thousands of processors and GPUs, solves the coupled equations in parallel, and manages input/output efficiently.",
+      "method": "Domain decomposition with MPI, GPU acceleration and scalable sparse linear solvers",
+      "methodIds": [
+        "method-numerical-methods",
+        "method-linear-algebra"
+      ],
+      "inputs": [
+        "Discretized model and mesh",
+        "Physical parameters",
+        "Compute allocation"
+      ],
+      "outputs": [
+        "Simulation output fields",
+        "Scaling and performance metrics",
+        "Checkpoints for restart"
+      ],
+      "toolIds": [
+        "tool-mpi",
+        "tool-petsc",
+        "tool-cuda",
+        "tool-slurm"
+      ]
+    },
+    {
+      "id": "application-scientific-research-reproducible-workflows",
+      "title": "Reproducible analysis workflows",
+      "disciplineId": "discipline-scientific-computing",
+      "explanation": "Results that cannot be reproduced cannot be trusted or built upon, and computational workflows capture every step, version and parameter so others can rerun an analysis.",
+      "description": "Encodes data processing and analysis as versioned, containerized workflows with provenance tracking that run identically on laptops, clusters and clouds.",
+      "method": "Workflow management systems with dependency graphs, containers and provenance capture",
+      "methodIds": [
+        "method-verification-and-validation",
+        "method-knowledge-representation"
+      ],
+      "inputs": [
+        "Raw data",
+        "Analysis scripts",
+        "Software environment specifications"
+      ],
+      "outputs": [
+        "Reproducible results and figures",
+        "Provenance records",
+        "Shareable workflow definitions"
+      ],
+      "toolIds": [
+        "tool-snakemake",
+        "tool-nextflow",
+        "tool-jupyter"
+      ]
+    },
+    {
+      "id": "application-scientific-research-surrogate-emulation",
+      "title": "Simulation emulators and sensitivity analysis",
+      "disciplineId": "discipline-uncertainty-quantification",
+      "explanation": "Expensive simulations can be run only a limited number of times, and emulators let researchers explore parameter spaces and quantify how input uncertainty affects conclusions.",
+      "description": "Trains fast statistical surrogates on a designed set of simulation runs and uses them for calibration, global sensitivity analysis and uncertainty propagation.",
+      "method": "Gaussian-process emulation with Sobol sensitivity indices and Bayesian calibration",
+      "methodIds": [
+        "method-uncertainty-quantification",
+        "method-statistical-inference",
+        "method-model-reduction"
+      ],
+      "inputs": [
+        "Designed simulation runs",
+        "Parameter ranges",
+        "Observational data for calibration"
+      ],
+      "outputs": [
+        "Emulator model",
+        "Sensitivity indices",
+        "Calibrated parameter distributions"
+      ],
+      "toolIds": [
+        "tool-salib",
+        "tool-openturns",
+        "tool-scikit-learn",
+        "tool-chaospy"
+      ]
+    },
+    {
+      "id": "application-scientific-research-autonomous-experiments",
+      "title": "AI-guided experiment design",
+      "disciplineId": "discipline-automated-scientific-discovery",
+      "explanation": "Experiments are expensive and parameter spaces are large, and algorithms that choose the next most informative experiment can reach discoveries with far fewer trials.",
+      "description": "Selects the next experiments or simulations to run based on current results, closing the loop with automated instruments where available.",
+      "method": "Bayesian optimization and active learning with probabilistic surrogate models",
+      "methodIds": [
+        "method-machine-learning",
+        "method-mathematical-optimization",
+        "method-uncertainty-quantification"
+      ],
+      "inputs": [
+        "Experimental parameter space",
+        "Measurements so far",
+        "Objective and constraints"
+      ],
+      "outputs": [
+        "Proposed next experiments",
+        "Updated surrogate model",
+        "Best-found conditions"
+      ],
+      "toolIds": [
+        "tool-optuna",
+        "tool-pytorch",
+        "tool-scikit-learn"
+      ]
+    },
+    {
+      "id": "application-scientific-research-big-data-analysis",
+      "title": "Analysis of large instrument datasets",
+      "disciplineId": "discipline-distributed-computing",
+      "explanation": "Modern telescopes, detectors and sequencers produce data volumes too large for a single machine, requiring distributed processing to extract science in reasonable time.",
+      "description": "Processes and analyzes terabytes to petabytes of instrument data in parallel, from calibration through feature extraction and statistical analysis.",
+      "method": "Distributed array and dataframe processing with chunked storage formats",
+      "methodIds": [
+        "method-statistical-inference",
+        "method-machine-learning",
+        "method-signal-processing"
+      ],
+      "inputs": [
+        "Raw instrument data",
+        "Calibration files",
+        "Analysis code"
+      ],
+      "outputs": [
+        "Calibrated data products",
+        "Catalogs and summary statistics",
+        "Visualizations"
+      ],
+      "toolIds": [
+        "tool-dask",
+        "tool-apache-spark",
+        "tool-hdf5",
+        "tool-xarray"
+      ]
+    },
+    {
+      "id": "application-scientific-research-literature-mining",
+      "title": "Mapping research literature and collaboration",
+      "disciplineId": "discipline-computational-scientometrics",
+      "explanation": "The volume of publications far exceeds what any researcher can read, and scientometric methods reveal emerging topics, collaborations and gaps.",
+      "description": "Builds citation and topic networks from publication metadata to identify research fronts, influential work and potential collaborators.",
+      "method": "Citation network analysis and topic modeling of abstracts",
+      "methodIds": [
+        "method-network-modeling",
+        "method-machine-learning"
+      ],
+      "inputs": [
+        "Publication metadata and abstracts",
+        "Citation links",
+        "Author affiliations"
+      ],
+      "outputs": [
+        "Topic maps",
+        "Citation and collaboration networks",
+        "Emerging-topic indicators"
+      ],
+      "toolIds": [
+        "tool-networkx",
+        "tool-gensim",
+        "tool-gephi"
+      ]
+    },
+    {
+      "id": "application-scientific-research-scientific-visualization",
+      "title": "Visualization of simulation and experimental data",
+      "disciplineId": "discipline-scientific-computing",
+      "explanation": "Three-dimensional, time-dependent results are hard to understand from numbers alone, and visualization reveals structures, errors and insights that guide the next research step.",
+      "description": "Renders volumes, isosurfaces, streamlines and particle data from large simulations, including in-situ visualization during runs.",
+      "method": "Parallel rendering pipelines with filtering and in-situ visualization",
+      "methodIds": [
+        "method-scientific-visualization",
+        "method-computational-geometry"
+      ],
+      "inputs": [
+        "Simulation output in HDF5 or NetCDF",
+        "Mesh or particle data"
+      ],
+      "outputs": [
+        "Images and animations",
+        "Interactive 3D views",
+        "Extracted features"
+      ],
+      "toolIds": [
+        "tool-paraview",
+        "tool-vtk",
+        "tool-pyvista",
+        "tool-yt"
+      ]
+    }
+  ],
+  "keywords": [
+    "high-performance computing",
+    "reproducibility",
+    "scientific workflows",
+    "simulation",
+    "data-intensive science",
+    "research software"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

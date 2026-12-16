@@ -1,0 +1,265 @@
+{
+  "id": "discipline-computational-electrical-grid-modeling",
+  "slug": "computational-electrical-grid-modeling",
+  "name": "Computational electrical grid modeling",
+  "aliases": [
+    "Power network modeling",
+    "Grid simulation"
+  ],
+  "primaryCategoryId": "category-26",
+  "categoryIds": [
+    "category-26"
+  ],
+  "summary": "Computational electrical grid modeling builds network models of transmission and distribution grids to compute power flows, voltages, losses and security under normal and contingency conditions.",
+  "beginnerExplanation": "The electric grid is a web of power lines connecting power plants to homes and factories. Electricity does not follow a chosen route — it spreads through every available path according to physics. Grid modeling creates a digital map of this web and calculates how much power flows on each line and what the voltage is at each point. Operators use it to check that no line overheats and that the lights stay on even if a line suddenly fails.",
+  "technicalExplanation": "A grid is represented as a graph of buses and branches characterized by the bus admittance matrix Y_bus built from line π-models, transformers (with taps and phase shifts) and shunts. The AC power-flow problem solves the nonlinear power balance equations for voltage magnitudes and angles given PQ, PV and slack bus specifications, typically by Newton–Raphson with sparse LU factorization, or by fast-decoupled methods; the linear DC approximation (flat voltages, small angles, lossless lines) yields power transfer distribution factors used widely in markets and planning. Contingency analysis screens N−1 outages using line outage distribution factors and full AC re-solves. State estimation fuses SCADA and PMU measurements by weighted least squares with bad-data detection to produce the real-time network state. Distribution networks require unbalanced three-phase models, radial forward–backward sweep solvers, time-series simulation with smart-meter and PV profiles and hosting-capacity analysis. Network data are exchanged with the Common Information Model (CIM). Numerical challenges include ill-conditioning in heavily loaded or radial systems, convergence from poor initial guesses and scaling to tens of thousands of buses in real time.",
+  "studies": "The topology, parameters and steady-state electrical behavior of transmission and distribution networks, including power flows, voltages, losses and security against outages.",
+  "uses": [
+    "Running power-flow studies for planning and operations",
+    "Screening contingencies to ensure N−1 security",
+    "Estimating the real-time grid state from measurements",
+    "Assessing distribution feeder hosting capacity for rooftop solar and EV chargers",
+    "Calculating network losses and congestion"
+  ],
+  "problemsSolved": [
+    "Line overloads and voltage violations that cause equipment damage or load shedding",
+    "Lack of visibility into the real-time state of large networks",
+    "Uncertainty about how much distributed generation a feeder can accept",
+    "Inefficient network reinforcement decisions"
+  ],
+  "buildIdeas": [
+    "A Newton–Raphson power-flow solver validated on the IEEE 14-bus case",
+    "An N−1 contingency screening tool using DC power transfer distribution factors",
+    "A distribution feeder hosting-capacity study with time-series PV profiles in OpenDSS or pandapower"
+  ],
+  "inputs": [
+    "Network topology and line/transformer parameters",
+    "Load and generation profiles",
+    "SCADA and PMU measurements",
+    "Equipment ratings and operating limits",
+    "Switching states and outage lists"
+  ],
+  "outputs": [
+    "Bus voltages and angles",
+    "Branch flows and loadings",
+    "Losses and congestion indicators",
+    "Contingency violation reports",
+    "Estimated system state with bad-data flags"
+  ],
+  "howItWorks": {
+    "inputs": "Network data, injections and measurements describe the grid at a given moment.",
+    "model": "Bus admittance matrix and nonlinear AC power-flow equations, or linearized DC and sensitivity models.",
+    "processing": "Newton–Raphson or sweep solvers compute the operating point; contingency loops and weighted least-squares estimation evaluate security and the real-time state.",
+    "outputs": "Voltage and flow profiles, violations and security margins used by planners and operators."
+  },
+  "conceptIds": [
+    "concept-power-flow-equations",
+    "concept-bus-admittance-matrix",
+    "concept-dc-power-flow",
+    "concept-n-1-security-criterion",
+    "concept-power-system-state-estimation",
+    "concept-hosting-capacity",
+    "concept-newton-raphson-method"
+  ],
+  "mathematicalFoundationIds": [
+    "math-linear-algebra",
+    "math-graph-theory",
+    "math-complex-analysis",
+    "math-numerical-analysis",
+    "math-statistics"
+  ],
+  "algorithms": [
+    "Newton–Raphson power flow",
+    "Fast-decoupled power flow",
+    "Forward–backward sweep for radial feeders",
+    "Weighted least-squares state estimation",
+    "PTDF/LODF contingency screening",
+    "Sparse LU factorization with ordering"
+  ],
+  "models": [
+    "π-equivalent line model",
+    "PQ/PV/slack bus model",
+    "Unbalanced three-phase distribution models",
+    "DC power-flow approximation"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-numerical-methods",
+    "method-linear-algebra",
+    "method-statistical-inference",
+    "method-data-assimilation"
+  ],
+  "industries": [
+    {
+      "id": "industry-electricity",
+      "explanation": "Transmission and distribution operators run power-flow and contingency analyses continuously to keep the grid within limits."
+    },
+    {
+      "id": "industry-renewable-energy",
+      "explanation": "Developers need interconnection studies showing that new plants will not overload lines or raise voltages excessively."
+    },
+    {
+      "id": "industry-smart-cities",
+      "explanation": "City-scale electrification of transport and heating requires distribution grid models to plan chargers and reinforcements."
+    },
+    {
+      "id": "industry-government",
+      "explanation": "Regulators review network models to approve transmission investments and assess reliability standards compliance."
+    }
+  ],
+  "applications": [
+    "Transmission planning studies",
+    "Real-time security assessment in control rooms",
+    "Distribution hosting-capacity maps",
+    "Interconnection queue studies",
+    "Network loss allocation"
+  ],
+  "toolIds": [
+    "tool-pandapower",
+    "tool-matpower",
+    "tool-opendss",
+    "tool-gridlab-d",
+    "tool-pypsa",
+    "tool-networkx"
+  ],
+  "datasets": [
+    "IEEE and PGLib-OPF test cases",
+    "Synthetic grid models from Texas A&M (ACTIVSg)",
+    "Open distribution feeder models (IEEE test feeders)"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-power-engineering",
+      "explanation": "Power engineering adds dynamic and equipment detail to the network models built in grid modeling."
+    },
+    {
+      "id": "discipline-computational-power-systems",
+      "explanation": "Grid modeling is a core part of power systems analysis, specialized here for energy-transition planning and operations."
+    },
+    {
+      "id": "discipline-computational-energy-systems-optimization",
+      "explanation": "Optimal power flow and unit commitment embed grid-model constraints inside optimization problems."
+    },
+    {
+      "id": "discipline-computational-infrastructure-networks",
+      "explanation": "The grid is a critical infrastructure network whose resilience is studied with network science methods."
+    },
+    {
+      "id": "discipline-computational-renewable-energy",
+      "explanation": "Integrating renewables is a primary driver for new grid studies and hosting-capacity analysis."
+    }
+  ],
+  "prerequisites": [
+    "Circuit theory and phasors",
+    "Linear algebra and sparse matrices",
+    "Numerical methods for nonlinear equations",
+    "Python programming"
+  ],
+  "prerequisiteIds": [
+    "math-linear-algebra",
+    "math-numerical-analysis",
+    "math-graph-theory"
+  ],
+  "limitations": [
+    "Real network data are often incomplete or confidential, and parameter errors propagate into flow and voltage results.",
+    "Steady-state power flow ignores dynamics, so a converged solution does not guarantee stability.",
+    "DC approximations misrepresent reactive power, voltage and losses, especially in distribution grids.",
+    "Load and distributed generation behind the meter are poorly observed, increasing uncertainty."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Transmission planning engineer",
+    "Distribution system analyst",
+    "Grid operations engineer",
+    "Interconnection study engineer"
+  ],
+  "computationalRequirements": "Power flows on thousands of buses solve in milliseconds to seconds; exhaustive contingency and annual time-series studies need parallel computing on servers.",
+  "learningResources": [
+    {
+      "title": "Power System Analysis and Design",
+      "type": "book",
+      "authors": [
+        "J. Duncan Glover",
+        "Thomas J. Overbye",
+        "Mulukutla S. Sarma"
+      ]
+    },
+    {
+      "title": "MATPOWER user's manual",
+      "type": "documentation",
+      "provider": "MATPOWER project"
+    },
+    {
+      "title": "OpenDSS documentation",
+      "type": "documentation",
+      "provider": "EPRI"
+    }
+  ],
+  "references": [
+    {
+      "title": "MATPOWER: Steady-state operations, planning, and analysis tools for power systems research and education",
+      "authors": [
+        "Ray D. Zimmerman",
+        "Carlos E. Murillo-Sánchez",
+        "Robert J. Thomas"
+      ],
+      "year": 2011,
+      "type": "article",
+      "venue": "IEEE Transactions on Power Systems",
+      "doi": "10.1109/TPWRS.2010.2051168",
+      "peerReviewed": true
+    },
+    {
+      "title": "Power System Analysis",
+      "authors": [
+        "John J. Grainger",
+        "William D. Stevenson"
+      ],
+      "year": 1994,
+      "type": "book",
+      "publisher": "McGraw-Hill"
+    }
+  ],
+  "equations": [
+    {
+      "name": "AC power-flow equations",
+      "latex": "P_i = \\sum_{k=1}^{N} |V_i||V_k|\\left(G_{ik}\\cos\\theta_{ik} + B_{ik}\\sin\\theta_{ik}\\right), \\quad Q_i = \\sum_{k=1}^{N} |V_i||V_k|\\left(G_{ik}\\sin\\theta_{ik} - B_{ik}\\cos\\theta_{ik}\\right)",
+      "description": "Active and reactive power injected at bus i as nonlinear functions of voltage magnitudes and angle differences.",
+      "variables": [
+        {
+          "symbol": "P_i, Q_i",
+          "meaning": "net active and reactive power injection at bus i"
+        },
+        {
+          "symbol": "|V_i|",
+          "meaning": "voltage magnitude"
+        },
+        {
+          "symbol": "\\theta_{ik}",
+          "meaning": "voltage angle difference between buses i and k"
+        },
+        {
+          "symbol": "G_{ik} + jB_{ik}",
+          "meaning": "element of the bus admittance matrix"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-network-dynamics",
+    "engine-numerical",
+    "engine-graph",
+    "engine-simulation"
+  ],
+  "keywords": [
+    "power flow",
+    "load flow",
+    "contingency analysis",
+    "state estimation",
+    "distribution grid",
+    "hosting capacity"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

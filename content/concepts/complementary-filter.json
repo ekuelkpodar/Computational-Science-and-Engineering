@@ -1,0 +1,67 @@
+{
+  "id": "concept-complementary-filter",
+  "slug": "complementary-filter",
+  "name": "Complementary filter",
+  "aliases": [
+    "Mahony filter",
+    "Madgwick filter"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-sensor-fusion"
+  ],
+  "plainDefinition": "A simple way to combine a fast but drifting sensor with a slow but steady one by trusting each in the frequency range where it is good.",
+  "scientificDefinition": "A complementary filter blends two measurements of the same quantity using a high-pass filter on one and a complementary low-pass filter on the other so that their transfer functions sum to one; for attitude, integrated gyroscope rates (high-pass) are combined with accelerometer or magnetometer angles (low-pass), with nonlinear versions on SO(3) (Mahony, Madgwick).",
+  "purpose": "It provides cheap, robust orientation estimates on microcontrollers without full Kalman filtering.",
+  "howItWorks": "In discrete form, θ_k = α(θ_{k−1} + ω_k Δt) + (1 − α)θ_acc,k, with α set by the desired crossover time constant τ = αΔt/(1 − α). Gyro bias can be estimated with an added integral term.",
+  "whyItMatters": "It is used in drones, phones, balancing robots and wearables wherever computation and tuning effort must be minimal.",
+  "example": "A self-balancing robot with α = 0.98 at 100 Hz uses the gyro for fast tilt changes and the accelerometer to remove drift over about half a second.",
+  "industryIds": [
+    "industry-electronics",
+    "industry-robotics",
+    "industry-aerospace"
+  ],
+  "relatedConceptIds": [
+    "concept-kalman-filter",
+    "concept-extended-kalman-filter",
+    "concept-strapdown-inertial-navigation"
+  ],
+  "methodIds": [
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Discrete complementary filter",
+    "latex": "\\hat{\\theta}_k = \\alpha\\left(\\hat{\\theta}_{k-1} + \\omega_k\\,\\Delta t\\right) + (1-\\alpha)\\,\\theta_{\\mathrm{acc},k}",
+    "description": "Blend of integrated gyro rate and accelerometer-derived angle.",
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "meaning": "blending factor (0<α<1)"
+      },
+      {
+        "symbol": "\\omega_k",
+        "meaning": "gyro angular rate"
+      },
+      {
+        "symbol": "\\theta_{\\mathrm{acc}}",
+        "meaning": "angle from accelerometer"
+      },
+      {
+        "symbol": "\\Delta t",
+        "meaning": "sample time"
+      }
+    ]
+  },
+  "limitations": "Fixed gains are not optimal for varying noise; accelerometer tilt is corrupted during linear accelerations, and it lacks an explicit uncertainty estimate.",
+  "references": [],
+  "difficulty": "beginner",
+  "keywords": [
+    "attitude estimation",
+    "IMU",
+    "gyroscope",
+    "accelerometer"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

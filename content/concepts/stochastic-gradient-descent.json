@@ -1,0 +1,90 @@
+{
+  "id": "concept-stochastic-gradient-descent",
+  "slug": "stochastic-gradient-descent",
+  "name": "Stochastic gradient descent",
+  "aliases": [
+    "SGD",
+    "Mini-batch gradient descent"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-machine-learning",
+    "discipline-deep-learning"
+  ],
+  "plainDefinition": "A faster version of gradient descent that estimates the downhill direction from a small random handful of examples instead of the whole dataset at every step.",
+  "scientificDefinition": "Stochastic gradient descent (SGD) replaces the full-data gradient with an unbiased estimate computed on a random mini-batch B, θ_{k+1} = θ_k − η_k (1/|B|) Σ_{i∈B} ∇ℓ_i(θ_k); with step sizes satisfying the Robbins–Monro conditions it converges in expectation for convex problems.",
+  "purpose": "It makes training feasible on datasets far too large to process in a single gradient evaluation and is the default optimizer family for deep learning.",
+  "howItWorks": "The training set is shuffled and split into mini-batches of, say, 32–1024 examples. For each mini-batch the loss and its gradient are computed and the parameters are updated immediately. One pass over all mini-batches is an epoch. The gradient noise acts as an implicit regularizer and helps escape sharp minima and saddle points; learning-rate schedules (step decay, cosine annealing, warm-up) control the noise level late in training.",
+  "whyItMatters": "Its per-step cost is independent of dataset size, and its noisy updates often lead to solutions that generalize better than those found by exact full-batch optimization.",
+  "example": "Training an image classifier on 1.2 million ImageNet photos: computing the exact gradient would require a forward and backward pass over every image per step, whereas SGD with batches of 256 performs thousands of useful updates per epoch on a GPU.",
+  "industryIds": [
+    "industry-artificial-intelligence",
+    "industry-cloud-computing",
+    "industry-social-media"
+  ],
+  "relatedConceptIds": [
+    "concept-gradient-descent",
+    "concept-adam-optimizer",
+    "concept-backpropagation",
+    "concept-hyperparameter-optimization"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Mini-batch SGD update",
+    "latex": "\\theta_{k+1} = \\theta_k - \\eta_k \\frac{1}{|B_k|}\\sum_{i\\in B_k} \\nabla_{\\theta}\\, \\ell(f_{\\theta_k}(x_i), y_i)",
+    "description": "The gradient is estimated from a random mini-batch B_k of training examples.",
+    "variables": [
+      {
+        "symbol": "B_k",
+        "meaning": "mini-batch sampled at step k"
+      },
+      {
+        "symbol": "\\eta_k",
+        "meaning": "learning rate, often decayed over time"
+      },
+      {
+        "symbol": "\\ell",
+        "meaning": "per-example loss"
+      }
+    ]
+  },
+  "limitations": "Gradient noise slows final convergence, results depend on batch size and learning-rate schedule, and very large batches can degrade generalization unless the learning rate is retuned.",
+  "references": [
+    {
+      "title": "A stochastic approximation method",
+      "authors": [
+        "Herbert Robbins",
+        "Sutton Monro"
+      ],
+      "year": 1951,
+      "type": "article",
+      "venue": "The Annals of Mathematical Statistics",
+      "doi": "10.1214/aoms/1177729586",
+      "peerReviewed": true
+    },
+    {
+      "title": "Deep Learning",
+      "authors": [
+        "Ian Goodfellow",
+        "Yoshua Bengio",
+        "Aaron Courville"
+      ],
+      "year": 2016,
+      "type": "book",
+      "publisher": "MIT Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "SGD",
+    "mini-batch",
+    "epoch",
+    "stochastic approximation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

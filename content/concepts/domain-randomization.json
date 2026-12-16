@@ -1,0 +1,78 @@
+{
+  "id": "concept-domain-randomization",
+  "slug": "domain-randomization",
+  "name": "Domain randomization",
+  "aliases": [],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-embodied-intelligence"
+  ],
+  "plainDefinition": "Training in many random variations of a simulation — different lighting, colors, weights and frictions — so the learned skill works in the real world too.",
+  "scientificDefinition": "Domain randomization trains policies or perception models over a distribution of simulated environments whose parameters (textures, lighting, camera pose, masses, friction, latency, noise) are sampled each episode, so that the real world appears as another sample from the training distribution; automatic and adaptive variants tune the distribution.",
+  "purpose": "It improves robustness and transfer from simulation to reality without precise simulator calibration.",
+  "howItWorks": "Specify ranges for uncertain parameters, sample a new environment per episode, and train with RL or supervised learning; policies with memory can implicitly identify parameters online. Distribution width trades robustness against conservativeness.",
+  "whyItMatters": "It is a key enabler of sim-to-real transfer in robot learning.",
+  "example": "An object detector trained only on synthetic images with random textures and lights localizes real objects on a table accurately enough to grasp them.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-artificial-intelligence",
+    "industry-automotive"
+  ],
+  "relatedConceptIds": [
+    "concept-sim-to-real-transfer",
+    "concept-behavior-cloning",
+    "concept-transfer-learning"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Randomized training objective",
+    "latex": "\\max_{\\theta}\\ \\mathbb{E}_{\\xi \\sim P(\\xi)}\\left[\\, J_{\\xi}(\\pi_\\theta) \\,\\right]",
+    "description": "Optimize expected performance over a distribution of simulator parameters ξ.",
+    "variables": [
+      {
+        "symbol": "\\xi",
+        "meaning": "simulator parameters"
+      },
+      {
+        "symbol": "P(\\xi)",
+        "meaning": "randomization distribution"
+      },
+      {
+        "symbol": "J_\\xi",
+        "meaning": "return in environment ξ"
+      }
+    ]
+  },
+  "limitations": "Too wide a distribution yields overly conservative policies; too narrow fails to cover reality; choosing ranges is often ad hoc.",
+  "references": [
+    {
+      "title": "Domain randomization for transferring deep neural networks from simulation to the real world",
+      "authors": [
+        "Josh Tobin",
+        "Rachel Fong",
+        "Alex Ray",
+        "Jonas Schneider",
+        "Wojciech Zaremba",
+        "Pieter Abbeel"
+      ],
+      "year": 2017,
+      "type": "article",
+      "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems",
+      "doi": "10.1109/IROS.2017.8202133",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "sim-to-real",
+    "robustness",
+    "synthetic data",
+    "robot learning"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

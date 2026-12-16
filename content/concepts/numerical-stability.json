@@ -1,0 +1,69 @@
+{
+  "id": "concept-numerical-stability",
+  "slug": "numerical-stability",
+  "name": "Numerical stability",
+  "aliases": [],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-computational-fluid-dynamics",
+    "discipline-computational-mechanics",
+    "discipline-computational-aeroacoustics",
+    "discipline-computational-multibody-dynamics"
+  ],
+  "plainDefinition": "The property of a numerical method that keeps small errors (like rounding) from growing until the simulation 'blows up' into meaningless numbers.",
+  "scientificDefinition": "A numerical scheme is stable if the discrete solution operator remains bounded so that perturbations from round-off, truncation or data errors are not amplified without bound as the computation advances; by the Lax equivalence theorem, a consistent linear scheme converges if and only if it is stable.",
+  "purpose": "Stability analysis tells the analyst which time step, mesh size and scheme combinations will produce trustworthy results rather than exponential growth or spurious oscillations.",
+  "howItWorks": "Von Neumann analysis inserts a Fourier mode into the discrete equations and checks that its amplification factor has magnitude at most one. For explicit schemes this leads to restrictions such as the CFL condition for advection or Δt ≤ Δx²/(2ν) for diffusion. Implicit schemes are often unconditionally stable for linear problems, at the cost of solving systems each step. For stiff ODEs, A-stability and L-stability characterize behavior.",
+  "whyItMatters": "An unstable scheme wastes compute and can, worse, produce bounded-but-wrong oscillations; understanding stability guides the choice between explicit crash codes and implicit structural solvers.",
+  "example": "Solving the 1D heat equation with forward Euler and central differences is stable only when νΔt/Δx² ≤ 1/2; doubling the time step beyond that makes the temperature profile oscillate and diverge within a few steps.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-automotive",
+    "industry-weather-forecasting"
+  ],
+  "relatedConceptIds": [
+    "concept-cfl-condition",
+    "concept-finite-volume-method",
+    "concept-newmark-beta-method"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Von Neumann stability criterion",
+    "latex": "|G(k)|\\le 1+\\mathcal{O}(\\Delta t)\\quad\\forall k",
+    "description": "The amplification factor of every Fourier mode must not exceed unity (up to a term that vanishes with the time step).",
+    "variables": [
+      {
+        "symbol": "G(k)",
+        "meaning": "amplification factor for wavenumber k"
+      },
+      {
+        "symbol": "\\Delta t",
+        "meaning": "time step"
+      }
+    ]
+  },
+  "limitations": "Linear stability analysis does not guarantee stability for nonlinear problems, boundary conditions or non-uniform meshes; a stable scheme may still be inaccurate (overly diffusive) or violate physical bounds.",
+  "references": [
+    {
+      "title": "Finite Difference Schemes and Partial Differential Equations",
+      "authors": [
+        "John C. Strikwerda"
+      ],
+      "year": 2004,
+      "type": "book",
+      "publisher": "SIAM"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "von Neumann analysis",
+    "Lax equivalence",
+    "time step",
+    "stiffness"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,271 @@
+{
+  "id": "discipline-computational-proteomics",
+  "slug": "computational-proteomics",
+  "name": "Computational proteomics",
+  "aliases": [
+    "Proteome informatics",
+    "Mass-spectrometry proteomics informatics"
+  ],
+  "primaryCategoryId": "category-12",
+  "categoryIds": [
+    "category-12"
+  ],
+  "summary": "Computational proteomics identifies and quantifies the proteins in a biological sample by matching mass spectrometry data to sequences and statistically controlling identification errors.",
+  "beginnerExplanation": "Proteins do most of the work in cells, but you cannot read them like DNA. Instead, scientists chop proteins into small pieces called peptides, weigh them in a mass spectrometer and break them apart to get a fragment pattern. Computational proteomics works like a fingerprint search: the software compares each measured pattern against patterns predicted from every known protein, decides which match is real, and estimates how much of each protein was present.",
+  "technicalExplanation": "In bottom-up (shotgun) proteomics, proteins are digested with trypsin and peptides analyzed by liquid chromatography–tandem mass spectrometry. Database search engines (SEQUEST, Mascot, MSFragger, Andromeda) generate theoretical b- and y-ion spectra for candidate peptides within a precursor-mass tolerance and score peptide–spectrum matches (PSMs) by cross-correlation or probabilistic models; spectral-library and de novo sequencing approaches complement them. Error rates are controlled with the target–decoy strategy and semi-supervised rescoring (Percolator), yielding PSM-, peptide- and protein-level false discovery rates. Protein inference resolves shared peptides through parsimony or Bayesian models. Quantification uses label-free MS1 intensities (MaxLFQ), isobaric tags (TMT, iTRAQ) or SILAC ratios, while data-independent acquisition (DIA) is deconvolved with library-based or library-free tools (Spectronaut, DIA-NN). Post-translational modification localization, missing-value imputation and normalization feed differential abundance testing. Deep-learning predictors of retention time and fragment intensity increasingly improve identification sensitivity.",
+  "studies": "The identity, abundance, modifications, interactions and turnover of the proteins expressed by a cell, tissue or organism, as measured primarily by mass spectrometry.",
+  "uses": [
+    "Identifying thousands of proteins in a tissue or cell lysate",
+    "Quantifying protein changes after drug treatment",
+    "Mapping phosphorylation and other post-translational modifications",
+    "Discovering candidate biomarkers in blood plasma",
+    "Characterizing therapeutic antibodies and host-cell protein contaminants"
+  ],
+  "problemsSolved": [
+    "Deciding which peptide produced a noisy fragment spectrum",
+    "Controlling false identifications among millions of spectra",
+    "Assigning shared peptides to the correct proteins",
+    "Normalizing intensities across runs with missing values"
+  ],
+  "buildIdeas": [
+    "A peptide fragment-ion calculator that predicts b and y ions for a sequence",
+    "A target–decoy FDR estimator applied to search-engine output",
+    "A label-free quantification comparison of two conditions from public PRIDE data",
+    "A visualization of annotated MS/MS spectra"
+  ],
+  "inputs": [
+    "Raw LC-MS/MS spectra (mzML)",
+    "Protein sequence databases (UniProt FASTA)",
+    "Enzyme and modification settings",
+    "Sample labeling design",
+    "Spectral libraries"
+  ],
+  "outputs": [
+    "Peptide–spectrum matches with q-values",
+    "Protein identification lists",
+    "Protein and peptide abundance matrices",
+    "Post-translational modification site localizations",
+    "Differentially abundant proteins"
+  ],
+  "howItWorks": {
+    "inputs": "Tandem mass spectra and a database of candidate protein sequences with digestion and modification rules.",
+    "model": "Theoretical fragmentation models, PSM scoring functions and target–decoy error models.",
+    "processing": "In silico digestion, candidate scoring, decoy-based FDR estimation, protein inference and intensity-based quantification.",
+    "outputs": "Confident protein identities and quantities that can be compared across samples."
+  },
+  "conceptIds": [
+    "concept-tandem-mass-spectrometry",
+    "concept-peptide-spectrum-matching",
+    "concept-target-decoy-approach",
+    "concept-protein-inference",
+    "concept-label-free-quantification",
+    "concept-false-discovery-rate"
+  ],
+  "mathematicalFoundationIds": [
+    "math-statistics",
+    "math-probability-theory",
+    "math-combinatorics",
+    "math-optimization-theory"
+  ],
+  "algorithms": [
+    "Cross-correlation PSM scoring",
+    "Percolator semi-supervised rescoring",
+    "Parsimony-based protein grouping",
+    "MaxLFQ delayed normalization",
+    "De novo peptide sequencing by spectrum graphs"
+  ],
+  "models": [
+    "b/y-ion fragmentation model",
+    "Target–decoy null model",
+    "Isobaric-tag ratio model",
+    "Deep-learning retention-time and fragment-intensity predictors"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-machine-learning",
+    "method-mathematical-optimization",
+    "method-signal-processing"
+  ],
+  "industries": [
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Proteomics reveals drug targets and off-targets, for example through thermal proteome profiling and chemoproteomics."
+    },
+    {
+      "id": "industry-biotechnology",
+      "explanation": "Biomanufacturers characterize therapeutic proteins and monitor host-cell protein impurities by mass spectrometry."
+    },
+    {
+      "id": "industry-healthcare",
+      "explanation": "Clinical research labs search plasma proteomes for diagnostic and prognostic biomarkers."
+    },
+    {
+      "id": "industry-food-and-beverage",
+      "explanation": "Food authenticity and allergen testing uses targeted peptide detection to identify species and allergenic proteins."
+    }
+  ],
+  "applications": [
+    "Phosphoproteomics of cancer signaling pathways",
+    "Plasma biomarker discovery",
+    "Host-cell protein monitoring in biologics manufacturing",
+    "Meat and seafood species authentication"
+  ],
+  "toolIds": [
+    "tool-python",
+    "tool-r",
+    "tool-bioconductor",
+    "tool-pandas",
+    "tool-pytorch"
+  ],
+  "datasets": [
+    "PRIDE proteomics archive",
+    "UniProtKB",
+    "ProteomeTools synthetic peptide spectra",
+    "Human Protein Atlas"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-transcriptomics",
+      "explanation": "Proteomic and transcriptomic measurements are compared to study translational regulation and protein turnover."
+    },
+    {
+      "id": "discipline-computational-interactomics",
+      "explanation": "Affinity-purification mass spectrometry data feed protein interaction networks."
+    },
+    {
+      "id": "discipline-computational-metabolomics",
+      "explanation": "Metabolomics shares mass-spectrometry signal processing and identification-error concepts."
+    },
+    {
+      "id": "discipline-computational-structural-biology",
+      "explanation": "Cross-linking and hydrogen–deuterium exchange MS data constrain protein structures."
+    },
+    {
+      "id": "discipline-computational-analytical-chemistry",
+      "explanation": "Mass spectrometry instrumentation and signal processing come from analytical chemistry."
+    }
+  ],
+  "prerequisites": [
+    "Protein biochemistry",
+    "Basics of mass spectrometry",
+    "Statistics and multiple testing",
+    "Programming in Python or R"
+  ],
+  "prerequisiteIds": [
+    "math-statistics",
+    "discipline-bioinformatics"
+  ],
+  "limitations": [
+    "Proteins outside the sequence database, unexpected modifications or variants are missed by standard database searches.",
+    "Dynamic range is limited: abundant proteins such as albumin mask low-abundance signaling proteins.",
+    "Data-dependent acquisition produces many missing values that complicate statistical comparisons.",
+    "Protein inference is ambiguous when peptides are shared among homologous proteins or isoforms."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Proteomics bioinformatician",
+    "Mass spectrometry data scientist",
+    "Biomarker discovery scientist"
+  ],
+  "computationalRequirements": "Searching a single run is feasible on a workstation; open modification searches and large DIA cohorts need many cores and hundreds of gigabytes of storage for raw files.",
+  "learningResources": [
+    {
+      "title": "OpenMS documentation and tutorials",
+      "type": "documentation",
+      "provider": "OpenMS"
+    },
+    {
+      "title": "Proteomics data analysis course materials",
+      "type": "course",
+      "provider": "EMBL-EBI Training"
+    }
+  ],
+  "references": [
+    {
+      "title": "Target-decoy search strategy for increased confidence in large-scale protein identifications by mass spectrometry",
+      "authors": [
+        "Joshua E. Elias",
+        "Steven P. Gygi"
+      ],
+      "year": 2007,
+      "type": "article",
+      "venue": "Nature Methods",
+      "doi": "10.1038/nmeth1019",
+      "peerReviewed": true
+    },
+    {
+      "title": "An approach to correlate tandem mass spectral data of peptides with amino acid sequences in a protein database",
+      "authors": [
+        "Jimmy K. Eng",
+        "Ashley L. McCormack",
+        "John R. Yates"
+      ],
+      "year": 1994,
+      "type": "article",
+      "venue": "Journal of the American Society for Mass Spectrometry",
+      "doi": "10.1016/1044-0305(94)80016-2",
+      "peerReviewed": true
+    },
+    {
+      "title": "MaxQuant enables high peptide identification rates, individualized p.p.b.-range mass accuracies and proteome-wide protein quantification",
+      "authors": [
+        "Jürgen Cox",
+        "Matthias Mann"
+      ],
+      "year": 2008,
+      "type": "article",
+      "venue": "Nature Biotechnology",
+      "doi": "10.1038/nbt.1511",
+      "peerReviewed": true
+    },
+    {
+      "title": "Mass spectrometry-based proteomics",
+      "authors": [
+        "Ruedi Aebersold",
+        "Matthias Mann"
+      ],
+      "year": 2003,
+      "type": "review",
+      "venue": "Nature",
+      "doi": "10.1038/nature01511",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Target–decoy FDR estimate",
+      "latex": "\\widehat{\\mathrm{FDR}}(s) = \\frac{N_{\\mathrm{decoy}}(\\ge s)}{N_{\\mathrm{target}}(\\ge s)}",
+      "description": "Estimated false discovery rate among target matches scoring at least s, using hits to reversed or shuffled decoy sequences as a model of random matches.",
+      "variables": [
+        {
+          "symbol": "s",
+          "meaning": "score threshold"
+        },
+        {
+          "symbol": "N_{\\mathrm{decoy}}",
+          "meaning": "number of decoy PSMs above threshold"
+        },
+        {
+          "symbol": "N_{\\mathrm{target}}",
+          "meaning": "number of target PSMs above threshold"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-statistical",
+    "engine-machine-learning",
+    "engine-pattern-discovery"
+  ],
+  "keywords": [
+    "mass spectrometry",
+    "peptide identification",
+    "protein quantification",
+    "target-decoy",
+    "phosphoproteomics",
+    "LC-MS/MS"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

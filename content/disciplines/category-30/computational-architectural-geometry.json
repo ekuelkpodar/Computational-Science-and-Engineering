@@ -1,0 +1,249 @@
+{
+  "id": "discipline-computational-architectural-geometry",
+  "slug": "computational-architectural-geometry",
+  "name": "Computational architectural geometry",
+  "aliases": [
+    "Architectural geometry",
+    "Freeform rationalization"
+  ],
+  "primaryCategoryId": "category-30",
+  "categoryIds": [
+    "category-30"
+  ],
+  "summary": "Computational architectural geometry develops the mathematics and algorithms that turn freeform architectural shapes into structures made of buildable panels, beams and nodes.",
+  "beginnerExplanation": "A curved glass roof looks smooth, but it is really made of many flat panes and straight steel bars. Getting them to meet neatly is a hard geometry puzzle: flat panels must fit a curved surface, joints must line up, and costs rise if every piece is different. Computational architectural geometry solves these puzzles with mathematics and software, finding panel layouts that are flat, as similar to each other as possible and still match the shape the architect imagined.",
+  "technicalExplanation": "Architectural geometry sits at the intersection of computer-aided geometric design, discrete differential geometry and structural engineering. Smooth design surfaces (NURBS, subdivision surfaces) must be rationalized into discrete structures subject to fabrication constraints: planar quadrilateral (PQ) meshes for glass facades, which discretize conjugate curve networks such as principal curvature lines; developable surfaces for bent sheet materials; circular and conical meshes that admit offset meshes with torsion-free nodes; and repetitive panel families obtained by clustering. Rationalization is posed as constrained nonlinear optimization — minimizing deviation from a reference surface plus fairness energies subject to planarity, edge-length or angle constraints — solved with Gauss–Newton, projection-based (ShapeOp-like) or guided-projection solvers. Related problems include remeshing aligned to curvature or stress fields, form-finding of funicular and tensile structures (dynamic relaxation, force density), and panel optimization that trades panel types (planar, single-curved, double-curved) against cost. Numerical robustness, mesh quality and the coupling of geometry with structural behavior are central concerns.",
+  "studies": "The geometric representation, discretization and rationalization of architectural surfaces and structures under constraints imposed by materials, fabrication and structural behavior.",
+  "uses": [
+    "Panelizing freeform facades with flat glass or developable metal sheets",
+    "Designing gridshells and support structures with torsion-free nodes",
+    "Reducing the number of distinct panel molds through clustering",
+    "Generating curvature-aligned meshes for structural and aesthetic quality",
+    "Checking fabrication tolerances between design surface and discrete structure"
+  ],
+  "problemsSolved": [
+    "Double-curved panels that are expensive to manufacture",
+    "Facade node misalignment and torsion in support beams",
+    "Excessive part variety driving up cost",
+    "Visual kinks and unfair surfaces after discretization"
+  ],
+  "buildIdeas": [
+    "A planarization tool that turns a quad mesh into flat panels and reports maximum deviation",
+    "A developable-strip generator for a curved timber pavilion",
+    "A clustering script that groups facade panels into a minimal set of mold types"
+  ],
+  "inputs": [
+    "Reference design surfaces (NURBS or meshes)",
+    "Fabrication constraints (panel planarity, size limits, bending radii)",
+    "Material properties",
+    "Structural load or stress fields"
+  ],
+  "outputs": [
+    "Rationalized meshes and panel layouts",
+    "Deviation and fairness reports",
+    "Node and beam geometry for fabrication",
+    "Panel type schedules"
+  ],
+  "howItWorks": {
+    "inputs": "A designer supplies a reference surface and fabrication constraints.",
+    "model": "Discrete geometric models (PQ, circular, conical meshes; developable strips) with constraint and fairness energies.",
+    "processing": "Constrained nonlinear optimization iteratively moves vertices to satisfy constraints while staying close to the reference.",
+    "outputs": "A buildable discrete structure with quantified deviations and fabrication data is produced."
+  },
+  "conceptIds": [
+    "concept-nurbs-surface",
+    "concept-planar-quadrilateral-mesh",
+    "concept-developable-surface",
+    "concept-dynamic-relaxation",
+    "concept-gaussian-curvature"
+  ],
+  "mathematicalFoundationIds": [
+    "math-differential-geometry",
+    "math-linear-algebra",
+    "math-optimization-theory",
+    "math-numerical-analysis"
+  ],
+  "algorithms": [
+    "Guided projection and Gauss–Newton solvers for constraint satisfaction",
+    "Conjugate-network and principal-curvature-line extraction",
+    "Dynamic relaxation and force-density form-finding",
+    "Catmull–Clark and Loop subdivision",
+    "k-means clustering of panel shapes"
+  ],
+  "models": [
+    "Planar quadrilateral mesh",
+    "Circular and conical meshes",
+    "Developable (zero Gaussian curvature) surface model",
+    "Funicular thrust network"
+  ],
+  "methodIds": [
+    "method-computational-geometry",
+    "method-mathematical-optimization",
+    "method-numerical-methods"
+  ],
+  "industries": [
+    {
+      "id": "industry-architecture",
+      "explanation": "Freeform landmark projects rely on rationalization to make the architect's form buildable within budget."
+    },
+    {
+      "id": "industry-construction",
+      "explanation": "Facade contractors need panel layouts with controlled planarity and repetition to manufacture and install glass and metal cladding."
+    },
+    {
+      "id": "industry-industrial-manufacturing",
+      "explanation": "Mold-making and sheet-metal fabrication costs depend directly on panel curvature types and the number of distinct parts."
+    }
+  ],
+  "applications": [
+    "Glass gridshell roofs over courtyards",
+    "Developable metal cladding of curved facades",
+    "Timber gridshells from bent laths",
+    "Freeform concrete shells built on reusable formwork"
+  ],
+  "toolIds": [
+    "tool-rhino-and-grasshopper",
+    "tool-python",
+    "tool-numpy",
+    "tool-scipy",
+    "tool-cpp"
+  ],
+  "datasets": [
+    "Reference freeform surfaces from published architectural geometry benchmarks",
+    "Project-specific design surfaces and panel catalogs"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-architecture",
+      "explanation": "Architectural geometry provides the rationalization methods that make computational architecture's freeform designs fabricable."
+    },
+    {
+      "id": "discipline-computational-geometry",
+      "explanation": "General computational geometry supplies the data structures and algorithms (meshes, intersections, Delaunay triangulation) used here."
+    },
+    {
+      "id": "discipline-geometry-processing",
+      "explanation": "Geometry processing contributes remeshing, parameterization and fairing techniques adapted to architectural constraints."
+    },
+    {
+      "id": "discipline-computational-structural-engineering",
+      "explanation": "Form-finding and structural efficiency criteria couple geometric decisions to load-bearing behavior."
+    }
+  ],
+  "prerequisites": [
+    "Differential geometry of curves and surfaces",
+    "Linear algebra and numerical optimization",
+    "Programming in Python or C++",
+    "3D modeling experience"
+  ],
+  "prerequisiteIds": [
+    "math-differential-geometry",
+    "math-optimization-theory"
+  ],
+  "limitations": [
+    "Satisfying planarity or developability often forces visible deviation from the architect's intended surface.",
+    "Nonlinear constraint optimization can converge to poor local minima and needs good initial meshes.",
+    "Pure geometric criteria do not guarantee structural adequacy, so separate analysis is still required.",
+    "Methods are specialized and often available only in research code or custom scripts."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Architectural geometry specialist",
+    "Facade engineer",
+    "Computational designer",
+    "Geometry software developer"
+  ],
+  "computationalRequirements": "Rationalization of facades with tens of thousands of panels runs on a workstation in seconds to minutes using sparse solvers; interactive tools need efficient C++ implementations.",
+  "learningResources": [
+    {
+      "title": "Architectural Geometry",
+      "type": "book",
+      "authors": [
+        "Helmut Pottmann",
+        "Andreas Asperl",
+        "Michael Hofer",
+        "Axel Kilian"
+      ]
+    },
+    {
+      "title": "Discrete Differential Geometry: An Applied Introduction (course notes)",
+      "type": "course",
+      "authors": [
+        "Keenan Crane"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Architectural Geometry",
+      "authors": [
+        "Helmut Pottmann",
+        "Andreas Asperl",
+        "Michael Hofer",
+        "Axel Kilian"
+      ],
+      "year": 2007,
+      "type": "book",
+      "publisher": "Bentley Institute Press"
+    },
+    {
+      "title": "Geometric modeling with conical meshes and developable surfaces",
+      "authors": [
+        "Yang Liu",
+        "Helmut Pottmann",
+        "Johannes Wallner",
+        "Yong-Liang Yang",
+        "Wenping Wang"
+      ],
+      "year": 2006,
+      "type": "article",
+      "venue": "ACM Transactions on Graphics (SIGGRAPH)",
+      "doi": "10.1145/1141911.1141941",
+      "peerReviewed": true
+    },
+    {
+      "title": "Form-finding with polyhedral meshes made simple",
+      "authors": [
+        "Chengcheng Tang",
+        "Xiang Sun",
+        "Alexandra Gomes",
+        "Johannes Wallner",
+        "Helmut Pottmann"
+      ],
+      "year": 2014,
+      "type": "article",
+      "venue": "ACM Transactions on Graphics",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Planarity constraint for a quad face",
+      "latex": "\\big((\\mathbf{v}_2-\\mathbf{v}_0)\\times(\\mathbf{v}_3-\\mathbf{v}_1)\\big)\\cdot(\\mathbf{v}_1-\\mathbf{v}_0) = 0",
+      "description": "A quadrilateral face is planar when its diagonals are coplanar with its edges; this scalar condition (or a normal-vector formulation) is imposed on every face during PQ-mesh optimization.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{v}_i",
+          "meaning": "the four vertex positions of a face"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-mathematical",
+    "engine-optimization",
+    "engine-numerical",
+    "engine-visualization"
+  ],
+  "keywords": [
+    "freeform",
+    "panelization",
+    "planar quad mesh",
+    "developable surface",
+    "rationalization",
+    "discrete differential geometry"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

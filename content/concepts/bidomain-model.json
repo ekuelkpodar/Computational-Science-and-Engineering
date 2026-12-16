@@ -1,0 +1,87 @@
+{
+  "id": "concept-bidomain-model",
+  "slug": "bidomain-model",
+  "name": "Bidomain model",
+  "aliases": [
+    "Bidomain equations",
+    "Monodomain model (reduced form)"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-cardiovascular-engineering",
+    "discipline-computational-physiological-systems-engineering"
+  ],
+  "plainDefinition": "A model of heart tissue as two interwoven electrical spaces — inside the cells and outside them — used to simulate how each heartbeat's electrical wave spreads.",
+  "scientificDefinition": "The bidomain model treats cardiac tissue as overlapping intracellular and extracellular continua with anisotropic conductivity tensors σ_i and σ_e, coupled through the cell membrane by an ionic current model; it consists of a parabolic reaction–diffusion PDE for transmembrane potential and an elliptic PDE for extracellular potential, reducing to the monodomain model when the conductivity tensors are proportional.",
+  "purpose": "It simulates cardiac activation, repolarization, arrhythmias and the effects of defibrillation shocks and pacing.",
+  "howItWorks": "Ionic models (from FitzHugh–Nagumo to detailed human ventricular models) compute membrane currents at each point. The PDEs propagate the transmembrane voltage through fiber-oriented tissue. Numerical schemes use operator splitting to separate stiff ionic ODEs from the diffusion PDE, fine meshes (sub-millimeter) because wavefronts are steep, and preconditioned iterative solvers for the elliptic equation.",
+  "whyItMatters": "Electrophysiology simulations help plan ablation of ventricular tachycardia, design defibrillators and assess drug-induced proarrhythmic risk.",
+  "example": "A patient-specific ventricular model with scar from contrast MRI reproduces a reentrant circuit around the scar border zone, suggesting where catheter ablation could break the loop.",
+  "industryIds": [
+    "industry-medical-devices",
+    "industry-pharmaceuticals",
+    "industry-hospitals"
+  ],
+  "relatedConceptIds": [
+    "concept-patient-specific-modeling"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-multiscale-modeling",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Bidomain equations",
+    "latex": "\\chi\\left(C_m\\frac{\\partial V_m}{\\partial t} + I_{\\text{ion}}\\right) = \\nabla\\cdot(\\boldsymbol{\\sigma}_i\\nabla V_m) + \\nabla\\cdot(\\boldsymbol{\\sigma}_i\\nabla\\phi_e), \\quad 0 = \\nabla\\cdot\\big((\\boldsymbol{\\sigma}_i+\\boldsymbol{\\sigma}_e)\\nabla\\phi_e\\big) + \\nabla\\cdot(\\boldsymbol{\\sigma}_i\\nabla V_m)",
+    "description": "Transmembrane potential evolves by membrane currents and intracellular diffusion while extracellular potential satisfies current conservation.",
+    "variables": [
+      {
+        "symbol": "V_m",
+        "meaning": "transmembrane potential"
+      },
+      {
+        "symbol": "\\phi_e",
+        "meaning": "extracellular potential"
+      },
+      {
+        "symbol": "\\boldsymbol{\\sigma}_i, \\boldsymbol{\\sigma}_e",
+        "meaning": "intra- and extracellular conductivity tensors"
+      },
+      {
+        "symbol": "\\chi",
+        "meaning": "membrane surface-to-volume ratio"
+      },
+      {
+        "symbol": "C_m",
+        "meaning": "membrane capacitance"
+      },
+      {
+        "symbol": "I_{\\text{ion}}",
+        "meaning": "ionic current density"
+      }
+    ]
+  },
+  "limitations": "Full bidomain simulations are computationally heavy; tissue conductivities, fiber orientations and patient-specific ionic properties are uncertain; and homogenization ignores discrete cell-to-cell coupling that matters in diseased tissue.",
+  "references": [
+    {
+      "title": "Mathematical Physiology",
+      "authors": [
+        "James Keener",
+        "James Sneyd"
+      ],
+      "year": 2009,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "expert",
+  "keywords": [
+    "cardiac electrophysiology",
+    "reaction–diffusion",
+    "arrhythmia",
+    "defibrillation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

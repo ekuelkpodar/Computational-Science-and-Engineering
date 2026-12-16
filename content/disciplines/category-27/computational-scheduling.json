@@ -1,0 +1,267 @@
+{
+  "id": "discipline-computational-scheduling",
+  "slug": "computational-scheduling",
+  "name": "Computational scheduling",
+  "aliases": [
+    "Scheduling theory and algorithms",
+    "Machine scheduling",
+    "Production scheduling optimization"
+  ],
+  "primaryCategoryId": "category-27",
+  "categoryIds": [
+    "category-27"
+  ],
+  "summary": "Computational scheduling designs algorithms that decide which jobs run on which resources and in what order and time, optimizing makespan, lateness or cost under constraints.",
+  "beginnerExplanation": "Think of a busy kitchen: several dishes, each needing the stove, the oven and the grill in a certain order, and only one of each. In what sequence should the cook start them so everything is ready soonest? Computational scheduling solves this kind of puzzle for factories, hospitals, airlines and computer processors. Even small problems have astronomically many orderings, so specialists use smart rules, mathematical models and search algorithms to find excellent timetables quickly — and to repair them when a machine breaks or an urgent order arrives.",
+  "technicalExplanation": "Scheduling problems are classified with Graham's three-field notation α|β|γ (machine environment, job characteristics, objective). Some are polynomial — Johnson's rule solves F2||C_max, EDD minimizes maximum lateness on one machine, SPT minimizes total completion time — but most, including job-shop J||C_max, are strongly NP-hard. Exact approaches include disjunctive-graph branch-and-bound, time-indexed and disjunctive mixed-integer formulations, and constraint programming with interval variables and global constraints (cumulative, no-overlap) whose propagation uses edge finding and energetic reasoning; CP-SAT hybrids now solve many benchmark instances to optimality. Heuristics include dispatching rules (SPT, EDD, ATC, critical ratio), the shifting bottleneck procedure, and metaheuristics such as tabu search on the critical-path neighborhood, genetic algorithms with permutation encodings and iterated greedy for flow shops. Resource-constrained project scheduling (RCPSP) generalizes to multi-mode activities. Real-time settings use reactive and predictive-reactive rescheduling, robust schedules with slack, and learned dispatching policies via reinforcement learning or graph neural networks. Lower bounds from relaxations quantify solution quality on standard benchmarks such as Taillard instances.",
+  "studies": "The allocation of limited resources over time to tasks with precedence, release, due-date and capacity constraints, and the complexity and algorithms of such problems.",
+  "uses": [
+    "Sequencing jobs on machines in job shops and flow shops",
+    "Scheduling operating rooms, crews and nurses",
+    "Project scheduling with limited resources",
+    "Rescheduling after breakdowns or rush orders",
+    "Timetabling for transport and education"
+  ],
+  "problemsSolved": [
+    "Long makespans and idle machines from poor sequencing",
+    "Missed due dates and late penalties",
+    "Infeasible manual schedules that ignore resource conflicts",
+    "Slow reaction to disruptions on the shop floor"
+  ],
+  "buildIdeas": [
+    "A job-shop scheduler in OR-Tools CP-SAT tested on the classic ft10 instance",
+    "A comparison of SPT, EDD and ATC dispatching rules in a dynamic single-machine simulation",
+    "A genetic algorithm for permutation flow shop with NEH initialization on Taillard instances"
+  ],
+  "inputs": [
+    "Jobs with processing times, routings and due dates",
+    "Machine and resource availability",
+    "Precedence and setup constraints",
+    "Priorities and cost of lateness"
+  ],
+  "outputs": [
+    "Gantt-chart schedules with start and end times",
+    "Makespan, tardiness and utilization metrics",
+    "Bounds and optimality gaps",
+    "Rescheduled plans after disruptions"
+  ],
+  "howItWorks": {
+    "inputs": "Job data, routings, resource calendars and objectives define the scheduling instance.",
+    "model": "Disjunctive graphs, MIP or CP models with interval variables, or priority-rule simulations represent sequencing decisions.",
+    "processing": "Exact solvers propagate constraints and branch, while heuristics and metaheuristics explore sequences; reactive methods repair schedules online.",
+    "outputs": "Feasible schedules with performance metrics and Gantt charts are released to execution systems."
+  },
+  "conceptIds": [
+    "concept-job-shop-scheduling-problem",
+    "concept-makespan",
+    "concept-dispatching-rule",
+    "concept-johnsons-rule",
+    "concept-np-completeness",
+    "concept-branch-and-bound"
+  ],
+  "mathematicalFoundationIds": [
+    "math-combinatorics",
+    "math-graph-theory",
+    "math-optimization-theory",
+    "math-discrete-mathematics"
+  ],
+  "algorithms": [
+    "Johnson's rule",
+    "Shifting bottleneck procedure",
+    "NEH heuristic for flow shop",
+    "Tabu search on critical-path neighborhoods",
+    "CP-SAT with edge-finding propagation"
+  ],
+  "models": [
+    "Job-shop and flow-shop models",
+    "Resource-constrained project scheduling problem (RCPSP)",
+    "Time-indexed MIP formulation",
+    "Disjunctive graph model"
+  ],
+  "methodIds": [
+    "method-constraint-programming",
+    "method-mathematical-optimization",
+    "method-evolutionary-computation",
+    "method-machine-learning",
+    "method-discrete-event-simulation"
+  ],
+  "industries": [
+    {
+      "id": "industry-industrial-manufacturing",
+      "explanation": "Job shops sequence hundreds of orders on shared machines daily to meet due dates and reduce setups."
+    },
+    {
+      "id": "industry-semiconductor-manufacturing",
+      "explanation": "Batching, re-entrant flows and time constraints between steps make fab scheduling a demanding optimization problem."
+    },
+    {
+      "id": "industry-hospitals",
+      "explanation": "Operating-room and staff scheduling must balance surgeon availability, beds and fairness rules."
+    },
+    {
+      "id": "industry-airlines",
+      "explanation": "Crew pairing and rostering are large set-covering problems solved with column generation."
+    },
+    {
+      "id": "industry-cloud-computing",
+      "explanation": "Data centers schedule jobs on clusters to maximize utilization and meet deadlines."
+    }
+  ],
+  "applications": [
+    "Job-shop scheduling in machining plants",
+    "Operating-room scheduling",
+    "Airline crew rostering",
+    "Cluster job scheduling"
+  ],
+  "toolIds": [
+    "tool-or-tools",
+    "tool-cplex",
+    "tool-gurobi",
+    "tool-pyomo",
+    "tool-simpy",
+    "tool-python"
+  ],
+  "datasets": [
+    "Taillard flow-shop and job-shop benchmark instances",
+    "PSPLIB resource-constrained project scheduling library",
+    "OR-Library scheduling instances"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-production-engineering",
+      "explanation": "Production planning generates the orders that scheduling sequences on machines."
+    },
+    {
+      "id": "discipline-computational-operations-research",
+      "explanation": "Scheduling is a core branch of operations research and combinatorial optimization."
+    },
+    {
+      "id": "discipline-computational-complexity-theory",
+      "explanation": "Complexity theory explains why most scheduling problems are NP-hard."
+    },
+    {
+      "id": "discipline-computational-factory-simulation",
+      "explanation": "Simulation evaluates dispatching rules and schedule robustness under randomness."
+    },
+    {
+      "id": "discipline-automated-reasoning",
+      "explanation": "Constraint programming and SAT techniques for scheduling come from automated reasoning."
+    }
+  ],
+  "prerequisites": [
+    "Discrete mathematics and graph theory",
+    "Algorithms and complexity",
+    "Integer programming",
+    "Programming in Python or C++"
+  ],
+  "prerequisiteIds": [
+    "math-combinatorics",
+    "math-graph-theory",
+    "method-constraint-programming"
+  ],
+  "limitations": [
+    "Most realistic problems are NP-hard, so large instances rely on heuristics without guaranteed optimality.",
+    "Deterministic schedules degrade quickly when processing times and breakdowns are uncertain.",
+    "Shop-floor constraints such as operator skills and tooling are often missing from models.",
+    "Optimal schedules can be fragile and nervous when frequently re-optimized."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Scheduling engineer",
+    "Operations research analyst",
+    "APS software developer",
+    "Optimization consultant"
+  ],
+  "computationalRequirements": "Dispatching rules are instantaneous; CP or MIP models for hundreds of jobs typically need seconds to hours on multi-core servers.",
+  "learningResources": [
+    {
+      "title": "Scheduling: Theory, Algorithms, and Systems",
+      "type": "book",
+      "authors": [
+        "Michael L. Pinedo"
+      ]
+    },
+    {
+      "title": "OR-Tools scheduling guide",
+      "type": "documentation",
+      "provider": "Google"
+    }
+  ],
+  "references": [
+    {
+      "title": "Scheduling: Theory, Algorithms, and Systems",
+      "authors": [
+        "Michael L. Pinedo"
+      ],
+      "year": 2016,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Optimal two- and three-stage production schedules with setup times included",
+      "authors": [
+        "S. M. Johnson"
+      ],
+      "year": 1954,
+      "type": "article",
+      "venue": "Naval Research Logistics Quarterly",
+      "doi": "10.1002/nav.3800010110",
+      "peerReviewed": true
+    },
+    {
+      "title": "Optimization and approximation in deterministic sequencing and scheduling: a survey",
+      "authors": [
+        "R. L. Graham",
+        "E. L. Lawler",
+        "J. K. Lenstra",
+        "A. H. G. Rinnooy Kan"
+      ],
+      "year": 1979,
+      "type": "article",
+      "venue": "Annals of Discrete Mathematics",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Makespan and total weighted tardiness",
+      "latex": "C_{\\max} = \\max_j C_j,\\qquad \\sum_j w_j T_j = \\sum_j w_j \\max(0, C_j - d_j)",
+      "description": "Two common scheduling objectives based on job completion times.",
+      "variables": [
+        {
+          "symbol": "C_j",
+          "meaning": "completion time of job j"
+        },
+        {
+          "symbol": "d_j",
+          "meaning": "due date of job j"
+        },
+        {
+          "symbol": "w_j",
+          "meaning": "weight (priority) of job j"
+        },
+        {
+          "symbol": "T_j",
+          "meaning": "tardiness of job j"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-optimization",
+    "engine-graph",
+    "engine-decision-intelligence"
+  ],
+  "keywords": [
+    "job shop",
+    "flow shop",
+    "makespan",
+    "dispatching rules",
+    "constraint programming",
+    "Gantt chart",
+    "RCPSP"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

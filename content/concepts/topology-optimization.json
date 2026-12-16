@@ -1,0 +1,94 @@
+{
+  "id": "concept-topology-optimization",
+  "slug": "topology-optimization",
+  "name": "Topology optimization",
+  "aliases": [
+    "SIMP method",
+    "Structural topology optimization"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-generative-design",
+    "discipline-computational-architecture"
+  ],
+  "plainDefinition": "A computer method that decides where material should go inside a design space so a part is as stiff as possible using limited material, often producing bone-like shapes.",
+  "scientificDefinition": "Topology optimization determines the optimal material distribution in a design domain by optimizing a density (or level-set) field subject to governing equations, typically minimizing compliance under a volume constraint; density approaches such as SIMP penalize intermediate densities, use adjoint sensitivities and filtering, and update designs with optimality criteria or the method of moving asymptotes.",
+  "purpose": "It discovers efficient structural layouts without presupposing the number or shape of holes and members.",
+  "howItWorks": "The domain is discretized into finite elements, each with a density variable. Each iteration solves the finite-element equilibrium, computes sensitivities of compliance with respect to densities via the adjoint method, filters them to ensure mesh independence, and updates densities to reduce compliance while respecting the volume limit. Iterations continue until the layout converges to near black-and-white.",
+  "whyItMatters": "It yields lightweight parts and structural concepts that would be hard to invent manually and pairs naturally with additive manufacturing.",
+  "example": "Optimizing a cantilever with 40% material produces a truss-like layout of diagonal members, and an aircraft bracket redesigned this way can lose a large share of its mass while meeting stiffness requirements.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-automotive",
+    "industry-industrial-manufacturing",
+    "industry-architecture"
+  ],
+  "relatedConceptIds": [
+    "concept-finite-element-method",
+    "concept-adjoint-state-method",
+    "concept-genetic-algorithm",
+    "concept-pareto-front"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "SIMP material interpolation",
+    "latex": "E_e(\\rho_e) = E_{\\min} + \\rho_e^{\\,p}\\,(E_0 - E_{\\min})",
+    "description": "Element Young's modulus as a penalized power of density, making intermediate densities structurally inefficient.",
+    "variables": [
+      {
+        "symbol": "\\rho_e",
+        "meaning": "element density between 0 and 1"
+      },
+      {
+        "symbol": "p",
+        "meaning": "penalization exponent, typically 3"
+      },
+      {
+        "symbol": "E_0",
+        "meaning": "modulus of solid material"
+      },
+      {
+        "symbol": "E_{\\min}",
+        "meaning": "small modulus for void to avoid singularity"
+      }
+    ]
+  },
+  "limitations": "Results depend on mesh, filter radius and penalization; stress, buckling and manufacturing constraints are harder to include; raw outputs need interpretation and smoothing before fabrication.",
+  "references": [
+    {
+      "title": "Topology Optimization: Theory, Methods, and Applications",
+      "authors": [
+        "Martin P. Bendsøe",
+        "Ole Sigmund"
+      ],
+      "year": 2003,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "A 99 line topology optimization code written in Matlab",
+      "authors": [
+        "Ole Sigmund"
+      ],
+      "year": 2001,
+      "type": "article",
+      "venue": "Structural and Multidisciplinary Optimization",
+      "doi": "10.1007/s001580050176",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "SIMP",
+    "lightweighting",
+    "compliance",
+    "generative design",
+    "additive manufacturing"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,78 @@
+{
+  "id": "concept-metadynamics",
+  "slug": "metadynamics",
+  "name": "Metadynamics",
+  "aliases": [
+    "well-tempered metadynamics"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-molecular-dynamics",
+    "discipline-computational-catalysis",
+    "discipline-computational-physical-chemistry"
+  ],
+  "plainDefinition": "A simulation method that keeps dropping small 'sand piles' of energy wherever the system has already been, gradually filling up valleys so the system is pushed to explore new states; the total sand reveals the energy landscape.",
+  "scientificDefinition": "Metadynamics is an adaptive enhanced-sampling method that adds a history-dependent bias of Gaussian hills deposited along chosen collective variables, discouraging revisits and accelerating barrier crossing; in well-tempered metadynamics the hill height decreases as bias accumulates, and the bias converges to a scaled negative free-energy surface.",
+  "purpose": "It explores and quantifies free-energy landscapes of reactions, phase transitions, conformational changes and nucleation without prior knowledge of the pathway.",
+  "howItWorks": "Every few hundred steps a Gaussian of height W and width σ is added at the current collective-variable value. In well-tempered metadynamics, W is scaled by exp(−V(s,t)/k_BΔT). After convergence, F(s) ≈ −(T + ΔT)/ΔT · V(s). Variants include multiple-walker, bias-exchange and on-the-fly probability-enhanced sampling (OPES); PLUMED is the standard implementation.",
+  "whyItMatters": "It allows simulation of events on millisecond or longer timescales and has been applied from enzyme catalysis to crystallization.",
+  "example": "Well-tempered metadynamics using two dihedral angles of alanine dipeptide recovers its Ramachandran free-energy surface in a few nanoseconds.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-chemicals",
+    "industry-materials-science"
+  ],
+  "relatedConceptIds": [
+    "concept-umbrella-sampling",
+    "concept-potential-energy-surface",
+    "concept-free-energy-perturbation"
+  ],
+  "methodIds": [
+    "method-molecular-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Metadynamics bias potential",
+    "latex": "V(\\mathbf{s},t) = \\sum_{t' < t} W\\,\\exp\\!\\left(-\\sum_{\\alpha}\\frac{(s_\\alpha - s_\\alpha(t'))^2}{2\\sigma_\\alpha^2}\\right)",
+    "description": "The bias is a sum of Gaussian hills centered at previously visited collective-variable values.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{s}",
+        "meaning": "collective variables"
+      },
+      {
+        "symbol": "W",
+        "meaning": "hill height"
+      },
+      {
+        "symbol": "\\sigma_\\alpha",
+        "meaning": "hill width in CV α"
+      }
+    ]
+  },
+  "limitations": "Quality depends critically on collective variables; poor choices cause hysteresis and incorrect free energies; dynamics are biased, so kinetics require special reweighting (infrequent metadynamics); dimensionality is practically limited to a few CVs.",
+  "references": [
+    {
+      "title": "Escaping free-energy minima",
+      "authors": [
+        "Alessandro Laio",
+        "Michele Parrinello"
+      ],
+      "year": 2002,
+      "type": "article",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "doi": "10.1073/pnas.202427399",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "well-tempered metadynamics",
+    "PLUMED",
+    "collective variables",
+    "enhanced sampling",
+    "free-energy surface"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

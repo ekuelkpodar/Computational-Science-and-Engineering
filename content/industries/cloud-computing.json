@@ -1,0 +1,159 @@
+{
+  "id": "industry-cloud-computing",
+  "number": 11,
+  "slug": "cloud-computing",
+  "name": "Cloud computing",
+  "icon": "Cloud",
+  "overview": "Cloud providers rent computation, storage and networking as elastic services, hiding millions of servers behind APIs. Running them is a continuous computational problem: placing virtual machines and containers on hosts, forecasting demand so capacity exists before customers need it, scheduling batch and training jobs across heterogeneous accelerators, keeping replicated data consistent and available, and detecting the anomalies that precede outages. For scientific and engineering users, the cloud is also where large simulations and machine-learning training now run, which makes performance modeling and cost optimization part of computational practice.",
+  "problems": [
+    "Packing heterogeneous workloads onto servers while meeting latency and isolation guarantees",
+    "Forecasting demand and planning capacity years ahead of data center construction",
+    "Autoscaling services without thrashing or violating service-level objectives",
+    "Keeping distributed storage consistent, durable and available under partial failure",
+    "Detecting and localizing faults and performance regressions in large distributed systems",
+    "Reducing cost and energy per unit of useful computation"
+  ],
+  "datasets": [
+    "Cluster traces of job arrivals, resource requests and durations",
+    "Per-service telemetry: latency histograms, error rates, saturation metrics",
+    "Distributed traces and structured application logs",
+    "Hardware inventory, failure and replacement records",
+    "Power and cooling telemetry per rack",
+    "Billing and usage records by customer and service"
+  ],
+  "models": [
+    "Bin-packing and generalized assignment models for placement",
+    "Queueing models (M/M/c, processor sharing) for latency and utilization",
+    "Time-series forecasting models for demand and capacity",
+    "Markov and reliability models for replication and durability",
+    "Reinforcement learning policies for scheduling and autoscaling",
+    "Anomaly detection models on multivariate telemetry"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-stochastic-modeling",
+    "method-time-series-modeling",
+    "method-machine-learning",
+    "method-discrete-event-simulation",
+    "method-network-modeling",
+    "method-verification-and-validation"
+  ],
+  "toolIds": [
+    "tool-ray",
+    "tool-dask",
+    "tool-apache-spark",
+    "tool-or-tools",
+    "tool-simpy",
+    "tool-prophet",
+    "tool-pyod",
+    "tool-slurm"
+  ],
+  "implementationIdeas": [
+    "Implement a bin-packing placement simulator on a public cluster trace and compare first-fit, best-fit and integer-programming placement",
+    "Build a queueing model of a microservice chain and validate its tail-latency predictions against a SimPy simulation",
+    "Forecast hourly demand for a service with seasonal models and drive an autoscaler from the prediction intervals",
+    "Train an anomaly detector on multivariate service metrics and evaluate it against recorded incidents"
+  ],
+  "researchOpportunities": [
+    "Scheduling policies that jointly optimize latency, energy and carbon intensity of electricity",
+    "Learning-based resource managers with formal safety bounds on service-level objective violations",
+    "Automated root-cause localization from distributed traces in services with thousands of components",
+    "Performance models of accelerator-based training that predict scaling before expensive runs"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-data-centers",
+      "explanation": "Cloud services run inside data centers, and placement, power and cooling decisions are made jointly with facility physics."
+    },
+    {
+      "id": "industry-software-engineering",
+      "explanation": "Cloud platforms are built and consumed by software teams, sharing reliability engineering, testing and deployment methods."
+    },
+    {
+      "id": "industry-artificial-intelligence",
+      "explanation": "Most large model training and inference runs on cloud accelerator fleets, driving scheduling and capacity research."
+    },
+    {
+      "id": "industry-telecommunications",
+      "explanation": "Cloud regions depend on long-haul and edge networking, and both industries model traffic and capacity with similar tools."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-cloud-computing-workload-placement",
+      "title": "Workload placement and bin packing",
+      "disciplineId": "discipline-computational-optimization",
+      "explanation": "Fitting many workloads onto fewer machines without violating resource and isolation constraints is a classic combinatorial optimization problem whose solution quality directly sets fleet cost.",
+      "description": "Assigns containers and virtual machines to hosts to minimize the number of active machines and fragmentation, subject to CPU, memory, accelerator, affinity and failure-domain constraints.",
+      "method": "Mixed-integer bin packing with constraint-aware heuristics for online arrivals",
+      "methodIds": ["method-mathematical-optimization", "method-constraint-programming"],
+      "inputs": ["Workload resource requests", "Host capacities and topology", "Affinity and anti-affinity rules", "Failure-domain layout"],
+      "outputs": ["Placement decisions", "Fleet utilization and fragmentation metrics", "Packing efficiency reports"],
+      "toolIds": ["tool-or-tools", "tool-gurobi", "tool-python"]
+    },
+    {
+      "id": "application-cloud-computing-capacity-forecasting",
+      "title": "Demand forecasting and capacity planning",
+      "disciplineId": "discipline-computational-time-series-analysis",
+      "explanation": "Servers, power and buildings take months to years to add, so capacity decisions rest on forecasts of demand with explicit uncertainty, which is exactly what time-series modeling provides.",
+      "description": "Forecasts usage per region and service family with seasonal and trend components, aggregates forecasts to hardware and power requirements, and sizes orders to hold stockout risk below a target.",
+      "method": "Hierarchical seasonal time-series forecasting with quantile-based capacity buffers",
+      "methodIds": ["method-time-series-modeling", "method-statistical-inference", "method-stochastic-modeling"],
+      "inputs": ["Historical usage by region and service", "Customer onboarding pipeline", "Hardware lead times", "Launch plans"],
+      "outputs": ["Demand forecasts with prediction intervals", "Hardware and power requirement plans", "Stockout risk estimates"],
+      "toolIds": ["tool-prophet", "tool-sktime", "tool-statsmodels"]
+    },
+    {
+      "id": "application-cloud-computing-autoscaling",
+      "title": "Autoscaling and latency control",
+      "disciplineId": "discipline-computational-control-theory",
+      "explanation": "Autoscaling is a feedback control problem: measured load and latency drive replica counts, and naive thresholds cause oscillation, which control theory prevents by design.",
+      "description": "Designs controllers that adjust replica counts or concurrency limits from measured latency and queue depth, with damping and predictive feedforward from short-term forecasts.",
+      "method": "Feedback control with predictive feedforward and queueing-based gain selection",
+      "methodIds": ["method-control-theory", "method-stochastic-modeling", "method-time-series-modeling"],
+      "inputs": ["Request rate and latency telemetry", "Service capacity per replica", "Scaling cooldown and cost constraints", "Short-horizon load forecast"],
+      "outputs": ["Replica count decisions", "Predicted tail latency", "Cost and SLO compliance metrics"],
+      "toolIds": ["tool-python", "tool-simpy", "tool-scipy"]
+    },
+    {
+      "id": "application-cloud-computing-distributed-storage-durability",
+      "title": "Replication and durability modeling for distributed storage",
+      "disciplineId": "discipline-distributed-computing",
+      "explanation": "Durability guarantees rest on how replication and erasure coding interact with correlated disk and rack failures, which distributed systems modeling makes quantitative.",
+      "description": "Models failure and repair processes of disks, nodes and racks to estimate data-loss probability for replication and erasure-coding schemes, and selects coding parameters and repair bandwidth.",
+      "method": "Markov reliability modeling with rare-event Monte Carlo simulation",
+      "methodIds": ["method-stochastic-modeling", "method-monte-carlo-simulation", "method-network-modeling"],
+      "inputs": ["Component failure rates", "Repair and rebuild bandwidth", "Placement and failure-domain topology", "Coding scheme parameters"],
+      "outputs": ["Annual data-loss probability", "Repair traffic estimates", "Recommended coding parameters"],
+      "toolIds": ["tool-numpy", "tool-simpy", "tool-networkx"]
+    },
+    {
+      "id": "application-cloud-computing-anomaly-detection",
+      "title": "Telemetry anomaly detection and incident triage",
+      "disciplineId": "discipline-computational-anomaly-detection",
+      "explanation": "Outages usually announce themselves as unusual patterns across many correlated metrics before users complain, and anomaly detection surfaces them faster than static thresholds.",
+      "description": "Learns normal behavior of multivariate service metrics, flags deviations with severity scores, and correlates anomalies across services and deployments to narrow the probable cause.",
+      "method": "Multivariate anomaly detection with change-point detection and dependency-graph correlation",
+      "methodIds": ["method-machine-learning", "method-time-series-modeling", "method-network-modeling"],
+      "inputs": ["Service metric time series", "Deployment and configuration change events", "Service dependency graph", "Past incident labels"],
+      "outputs": ["Anomaly alerts with scores", "Correlated candidate root causes", "Incident timelines"],
+      "toolIds": ["tool-pyod", "tool-sktime", "tool-networkx"]
+    },
+    {
+      "id": "application-cloud-computing-hpc-in-cloud",
+      "title": "Scaling scientific workloads on cloud clusters",
+      "disciplineId": "discipline-high-performance-computing",
+      "explanation": "Simulation and training performance in the cloud depends on interconnect bandwidth, placement locality and I/O patterns, which HPC performance analysis makes predictable instead of trial and error.",
+      "description": "Profiles communication and I/O of parallel applications, models strong and weak scaling, and chooses instance types, placement groups and parallel decomposition to minimize cost per result.",
+      "method": "Parallel performance profiling with scaling models and roofline analysis",
+      "methodIds": ["method-numerical-methods", "method-verification-and-validation"],
+      "inputs": ["Application profiles and communication patterns", "Instance and interconnect specifications", "Problem size and decomposition options", "Price per instance-hour"],
+      "outputs": ["Predicted scaling curves", "Recommended cluster configuration", "Cost per simulation or training run"],
+      "toolIds": ["tool-mpi", "tool-slurm", "tool-dask", "tool-ray"]
+    }
+  ],
+  "keywords": ["distributed systems", "scheduling", "autoscaling", "capacity planning", "reliability", "observability"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

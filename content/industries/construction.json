@@ -1,0 +1,158 @@
+{
+  "id": "industry-construction",
+  "number": 13,
+  "slug": "construction",
+  "name": "Construction",
+  "icon": "HardHat",
+  "overview": "Construction assembles designs into physical facilities under constraints of schedule, budget, safety and weather, coordinating many specialist trades and suppliers on a single site. It is a project-based industry with thin margins and high variability, so computation focuses on planning and control: schedule networks and simulation of sequencing, quantity takeoff and cost estimation from building information models, logistics and crane layout optimization, progress tracking from site imagery and laser scans, and risk analysis of cost and delay.",
+  "problems": [
+    "Sequencing trades and resources so that the schedule is feasible and robust to delay",
+    "Estimating cost and quantities accurately from incomplete design information",
+    "Coordinating site logistics: material deliveries, laydown areas, crane coverage",
+    "Tracking actual progress against plan and detecting deviations early",
+    "Reducing safety incidents on active sites",
+    "Managing earthwork, temporary works and constructability of complex geometry"
+  ],
+  "datasets": [
+    "Building information models with element quantities and classifications",
+    "Schedule networks with activities, durations and logic",
+    "Historical productivity rates and unit cost databases",
+    "Site progress photographs, drone surveys and laser scans",
+    "Equipment telematics and material delivery records",
+    "Incident, near-miss and inspection reports"
+  ],
+  "models": [
+    "Critical path method and resource-constrained project scheduling models",
+    "Discrete-event simulation of construction operations and earthmoving cycles",
+    "Monte Carlo cost and schedule risk models",
+    "Point-cloud registration and scan-to-BIM comparison models",
+    "Line-of-balance and location-based scheduling models",
+    "Regression and machine-learning cost estimation models"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-discrete-event-simulation",
+    "method-monte-carlo-simulation",
+    "method-computational-geometry",
+    "method-machine-learning",
+    "method-network-modeling"
+  ],
+  "toolIds": [
+    "tool-or-tools",
+    "tool-simpy",
+    "tool-ifcopenshell",
+    "tool-networkx",
+    "tool-pyvista",
+    "tool-opencv",
+    "tool-pandas",
+    "tool-pyomo"
+  ],
+  "implementationIdeas": [
+    "Build a resource-constrained project scheduler in OR-Tools and compare it with critical path baselines",
+    "Extract quantities per element type from an IFC model and generate a structured cost estimate",
+    "Simulate an excavation and haul cycle in SimPy to size the truck fleet against excavator capacity",
+    "Align a site point cloud to the design model and compute element-level installation progress"
+  ],
+  "researchOpportunities": [
+    "Schedule optimization that is robust to correlated weather and supply disruptions rather than deterministic",
+    "Automated progress measurement from imagery and scans with reliable element-level accuracy",
+    "Modeling and reducing embodied carbon decisions at the construction-method level",
+    "Linking design changes to downstream schedule and cost impacts automatically"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-civil-engineering",
+      "explanation": "Civil design defines what must be built and the temporary works and construction loads that engineers must check."
+    },
+    {
+      "id": "industry-architecture",
+      "explanation": "Architectural models are the source of construction geometry and specifications, and constructability feedback flows back to design."
+    },
+    {
+      "id": "industry-supply-chains",
+      "explanation": "Construction depends on long-lead equipment and materials, making procurement and logistics modeling central to schedule reliability."
+    },
+    {
+      "id": "industry-commercial-real-estate",
+      "explanation": "Developers use construction cost and schedule models to judge project feasibility and financing."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-construction-schedule-optimization",
+      "title": "Resource-constrained schedule optimization",
+      "disciplineId": "discipline-computational-construction-engineering",
+      "explanation": "Site schedules are limited not only by activity logic but by crews, cranes and space, and construction engineering models these shared resources explicitly to find feasible sequences.",
+      "description": "Builds an activity network with resource demands and generates schedules that minimize duration or cost while respecting crew availability, workspace conflicts and curing times.",
+      "method": "Resource-constrained project scheduling with constraint programming and priority-rule heuristics",
+      "methodIds": ["method-mathematical-optimization", "method-constraint-programming", "method-network-modeling"],
+      "inputs": ["Activity list with durations and logic", "Crew and equipment availability", "Workspace and zone constraints", "Milestone dates"],
+      "outputs": ["Baseline schedule", "Resource histograms", "Critical and near-critical paths"],
+      "toolIds": ["tool-or-tools", "tool-networkx", "tool-pyomo"]
+    },
+    {
+      "id": "application-construction-cost-estimating",
+      "title": "Model-based quantity takeoff and cost estimating",
+      "disciplineId": "discipline-building-information-modeling",
+      "explanation": "Reliable estimates require quantities tied to actual model elements; building information modeling makes takeoff reproducible and keeps it synchronized with design revisions.",
+      "description": "Parses model elements, aggregates quantities by classification and assembly, applies unit rates and productivity factors, and reports cost by work package with change tracking.",
+      "method": "IFC element parsing with rule-based assembly mapping and parametric unit-rate costing",
+      "methodIds": ["method-knowledge-representation", "method-statistical-inference"],
+      "inputs": ["IFC or native BIM models", "Classification and assembly rules", "Unit cost and productivity databases", "Design revision history"],
+      "outputs": ["Quantity takeoff by element and package", "Cost estimate with breakdown", "Change impact reports"],
+      "toolIds": ["tool-ifcopenshell", "tool-pandas", "tool-duckdb"]
+    },
+    {
+      "id": "application-construction-operations-simulation",
+      "title": "Construction operations and earthmoving simulation",
+      "disciplineId": "discipline-computational-factory-simulation",
+      "explanation": "Repetitive site operations such as excavation, concrete pours and precast erection behave like production systems with queues, so discrete-event simulation sizes equipment fleets correctly.",
+      "description": "Models equipment cycles, haul routes, loading and dumping as a queueing network to estimate productivity and find the fleet mix that avoids idle excavators or waiting trucks.",
+      "method": "Discrete-event simulation of cyclic operations with stochastic cycle times",
+      "methodIds": ["method-discrete-event-simulation", "method-stochastic-modeling"],
+      "inputs": ["Equipment capacities and cycle times", "Haul distances and site layout", "Material volumes", "Shift patterns"],
+      "outputs": ["Productivity estimates", "Optimal fleet mix", "Utilization and queue statistics"],
+      "toolIds": ["tool-simpy", "tool-anylogic", "tool-numpy"]
+    },
+    {
+      "id": "application-construction-progress-monitoring",
+      "title": "Automated progress monitoring from scans and imagery",
+      "disciplineId": "discipline-computational-construction-modeling",
+      "explanation": "Comparing as-built geometry with the design model turns subjective progress reporting into measurement, which construction modeling makes possible through registration and element matching.",
+      "description": "Registers laser scans or photogrammetric point clouds to the design model, classifies which elements are installed, and reports progress and deviations by zone.",
+      "method": "Point-cloud registration with element-level occupancy classification",
+      "methodIds": ["method-computational-geometry", "method-machine-learning", "method-spatial-modeling"],
+      "inputs": ["Site point clouds or drone imagery", "Design BIM model", "Survey control points", "Schedule activity mapping"],
+      "outputs": ["Element installation status", "Progress percentage by zone", "Geometric deviation reports"],
+      "toolIds": ["tool-pyvista", "tool-opencv", "tool-ifcopenshell"]
+    },
+    {
+      "id": "application-construction-cost-schedule-risk",
+      "title": "Cost and schedule risk analysis",
+      "disciplineId": "discipline-computational-risk-science",
+      "explanation": "Project overruns arise from correlated uncertainties in productivity, weather and scope, and risk science quantifies the resulting distribution instead of a single deterministic number.",
+      "description": "Assigns duration and cost distributions with correlation to activities and risk events, simulates the schedule network and reports completion-date and cost confidence levels and contingency needs.",
+      "method": "Monte Carlo schedule and cost simulation with correlated inputs and risk-event modeling",
+      "methodIds": ["method-monte-carlo-simulation", "method-uncertainty-quantification", "method-network-modeling"],
+      "inputs": ["Schedule network", "Duration and cost distributions", "Risk register with probabilities and impacts", "Correlation assumptions"],
+      "outputs": ["Completion date and cost distributions", "Required contingency", "Risk criticality rankings"],
+      "toolIds": ["tool-numpy", "tool-openturns", "tool-networkx"]
+    },
+    {
+      "id": "application-construction-site-logistics",
+      "title": "Site logistics and crane layout planning",
+      "disciplineId": "discipline-computational-logistics",
+      "explanation": "Space on an active site is scarce, and poor placement of cranes, hoists and laydown areas creates handling that dominates labor cost, which logistics optimization avoids.",
+      "description": "Optimizes crane positions, laydown allocation and delivery time windows to minimize handling distance and congestion while respecting lift capacities and access constraints.",
+      "method": "Facility layout and delivery scheduling optimization with geometric coverage constraints",
+      "methodIds": ["method-mathematical-optimization", "method-computational-geometry", "method-discrete-event-simulation"],
+      "inputs": ["Site boundary and access routes", "Material quantities and lift weights", "Crane capacity curves", "Delivery lead times"],
+      "outputs": ["Crane and laydown positions", "Delivery schedule", "Handling distance and congestion metrics"],
+      "toolIds": ["tool-or-tools", "tool-shapely", "tool-simpy"]
+    }
+  ],
+  "keywords": ["project scheduling", "quantity takeoff", "site logistics", "progress monitoring", "cost risk"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

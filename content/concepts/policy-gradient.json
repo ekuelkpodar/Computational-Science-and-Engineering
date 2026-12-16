@@ -1,0 +1,92 @@
+{
+  "id": "concept-policy-gradient",
+  "slug": "policy-gradient",
+  "name": "Policy gradient",
+  "aliases": [
+    "REINFORCE",
+    "Policy optimization"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-reinforcement-learning",
+    "discipline-generative-artificial-intelligence"
+  ],
+  "plainDefinition": "A family of reinforcement learning methods that directly adjust the agent's decision-making rule to make rewarding actions more likely, following the slope of expected reward.",
+  "scientificDefinition": "Policy-gradient methods parameterize a stochastic policy π_θ(a|s) and ascend the gradient of expected return, using the policy gradient theorem ∇_θ J(θ) = E_π[∇_θ log π_θ(a|s) (Q^π(s,a) − b(s))], estimated from sampled trajectories (REINFORCE) or with a learned critic; a baseline b(s) reduces variance without biasing the gradient.",
+  "purpose": "They handle continuous and high-dimensional action spaces, learn stochastic policies and optimize non-differentiable rewards, including human preference scores for language models.",
+  "howItWorks": "The agent runs its current policy to collect trajectories. For each action, the log-probability gradient is weighted by how much better than expected the outcome was (the advantage). Averaging these terms gives an unbiased estimate of the direction that increases expected return, and the parameters take a step in that direction. Trust-region and clipping methods (TRPO, PPO) limit step sizes to keep learning stable.",
+  "whyItMatters": "Policy gradients power robot locomotion controllers, game-playing agents and the fine-tuning of language models.",
+  "example": "A simulated quadruped's neural policy outputs mean joint torques; episodes where it walks farther raise the log-probability of the torques it used, and over millions of steps a stable gait emerges.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-artificial-intelligence",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-markov-decision-process",
+    "concept-actor-critic-method",
+    "concept-proximal-policy-optimization",
+    "concept-reinforcement-learning-from-human-feedback"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-control-theory",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Policy gradient theorem (with baseline)",
+    "latex": "\\nabla_\\theta J(\\theta) = \\mathbb E_{\\pi_\\theta}\\Big[\\nabla_\\theta\\log\\pi_\\theta(a_t\\mid s_t)\\,\\big(Q^{\\pi_\\theta}(s_t,a_t)-b(s_t)\\big)\\Big]",
+    "description": "Gradient of expected return expressed via the score function of the policy.",
+    "variables": [
+      {
+        "symbol": "\\pi_\\theta",
+        "meaning": "parameterized stochastic policy"
+      },
+      {
+        "symbol": "Q^{\\pi_\\theta}",
+        "meaning": "action-value under the current policy"
+      },
+      {
+        "symbol": "b(s_t)",
+        "meaning": "state-dependent baseline"
+      }
+    ]
+  },
+  "limitations": "Gradient estimates have high variance, learning is sample-inefficient because on-policy data are discarded after use, and optimization can converge to poor local optima.",
+  "references": [
+    {
+      "title": "Simple statistical gradient-following algorithms for connectionist reinforcement learning",
+      "authors": [
+        "Ronald J. Williams"
+      ],
+      "year": 1992,
+      "type": "article",
+      "venue": "Machine Learning",
+      "doi": "10.1007/BF00992696",
+      "peerReviewed": true
+    },
+    {
+      "title": "Policy gradient methods for reinforcement learning with function approximation",
+      "authors": [
+        "Richard S. Sutton",
+        "David McAllester",
+        "Satinder Singh",
+        "Yishay Mansour"
+      ],
+      "year": 2000,
+      "type": "article",
+      "venue": "Advances in Neural Information Processing Systems 12",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "REINFORCE",
+    "policy optimization",
+    "advantage",
+    "likelihood-ratio gradient"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,74 @@
+{
+  "id": "concept-adjacency-matrix",
+  "slug": "adjacency-matrix",
+  "name": "Adjacency matrix",
+  "aliases": [],
+  "conceptType": "data-structure",
+  "parentDisciplineIds": [
+    "discipline-computational-network-science",
+    "discipline-computational-multilayer-networks",
+    "discipline-computational-diffusion-dynamics"
+  ],
+  "plainDefinition": "An adjacency matrix is a table with one row and one column per node, where each cell records whether (and how strongly) two nodes are connected.",
+  "scientificDefinition": "For a network with N nodes the adjacency matrix A ∈ ℝ^{N×N} has entries A_ij = 1 (or weight w_ij) if an edge links i to j and 0 otherwise; it is symmetric for undirected graphs. Spectral properties of A — its leading eigenvalue λ_max and eigenvectors — govern walks, centrality, epidemic thresholds and synchronization.",
+  "purpose": "It turns a network into linear algebra, so that counting walks, computing centralities and analyzing dynamics become matrix operations.",
+  "howItWorks": "Rows index source nodes and columns index targets. The degree of node i is the row sum k_i = Σ_j A_ij; the number of walks of length ℓ between i and j is (A^ℓ)_ij; eigenvector centrality is the leading eigenvector. Because real networks are sparse, software stores A in compressed sparse row (CSR) or edge-list form rather than as a dense array, and uses Lanczos or power iteration for eigenvalues.",
+  "whyItMatters": "Many central results in network science are spectral: the SIS epidemic threshold on a network is approximately 1/λ_max, the spectral gap controls mixing times of random walks, and the graph Laplacian derived from A governs diffusion and consensus.",
+  "example": "For a triangle of three friends plus one acquaintance attached to the first friend, A is a 4×4 matrix; squaring it shows two-step paths, and its diagonal entries of A³ divided by 2 count each node's triangles.",
+  "industryIds": [
+    "industry-social-media",
+    "industry-telecommunications",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-network-node",
+    "concept-network-edge",
+    "concept-eigenvector-centrality",
+    "concept-graph-laplacian",
+    "concept-supra-adjacency-matrix"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Degree and walk counts from the adjacency matrix",
+    "latex": "k_i = \\sum_{j=1}^{N} A_{ij}, \\qquad N^{(\\ell)}_{ij} = \\left(A^{\\ell}\\right)_{ij}",
+    "description": "The degree is a row sum of A, and powers of A count walks of a given length between node pairs.",
+    "variables": [
+      {
+        "symbol": "A_{ij}",
+        "meaning": "adjacency entry: 1 or weight if i links to j, else 0"
+      },
+      {
+        "symbol": "k_i",
+        "meaning": "degree of node i"
+      },
+      {
+        "symbol": "N^{(\\ell)}_{ij}",
+        "meaning": "number of walks of length ℓ from i to j"
+      }
+    ]
+  },
+  "limitations": "Dense storage needs O(N²) memory and is infeasible for millions of nodes; the matrix cannot represent hyperedges or edge timing without extension (supra-adjacency matrices or tensors).",
+  "references": [
+    {
+      "title": "Networks",
+      "authors": [
+        "Mark Newman"
+      ],
+      "year": 2018,
+      "type": "book",
+      "publisher": "Oxford University Press"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "matrix representation",
+    "sparse matrix",
+    "spectral graph theory"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

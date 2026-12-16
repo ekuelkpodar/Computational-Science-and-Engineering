@@ -1,0 +1,62 @@
+{
+  "id": "concept-catastrophic-cancellation",
+  "slug": "catastrophic-cancellation",
+  "name": "Catastrophic cancellation",
+  "aliases": [
+    "Loss of significance",
+    "Subtractive cancellation"
+  ],
+  "conceptType": "phenomenon",
+  "parentDisciplineIds": [
+    "discipline-computational-arithmetic",
+    "discipline-numerical-analysis"
+  ],
+  "plainDefinition": "The sudden loss of accuracy that happens when a computer subtracts two nearly equal numbers that already contain small rounding errors.",
+  "scientificDefinition": "Catastrophic cancellation occurs when computing x − y for x ≈ y with inexact operands x̂ = x(1 + δ₁), ŷ = y(1 + δ₂): the relative error of the difference is bounded by (|x||δ₁| + |y||δ₂|)/|x − y|, which is large when |x − y| ≪ |x| + |y|, because leading digits cancel and only error-dominated low-order digits remain.",
+  "purpose": "Recognizing it guides the reformulation of formulas — quadratic roots, variance, log(1 + x), exp(x) − 1 — into numerically stable equivalents.",
+  "howItWorks": "Subtraction itself is exact or nearly exact, but it exposes errors already present in the operands. If two values agree in their first ten of sixteen digits, the difference has only about six meaningful digits. Remedies include algebraic rearrangement, special functions such as log1p and expm1, higher precision or compensated algorithms.",
+  "whyItMatters": "It is one of the most common causes of inaccurate numerical results, from statistics software to finite-difference derivatives.",
+  "example": "The one-pass variance formula (Σx²)/n − x̄² applied to values near 10⁹ with small spread can return negative variances in double precision; Welford's update algorithm avoids the cancellation.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-financial-services"
+  ],
+  "relatedConceptIds": [
+    "concept-floating-point-arithmetic",
+    "concept-machine-epsilon",
+    "concept-condition-number"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Relative error of a computed difference",
+    "latex": "\\frac{|(\\hat x - \\hat y) - (x - y)|}{|x - y|} \\le u\\,\\frac{|x| + |y|}{|x - y|}",
+    "description": "The error of a difference is amplified by the factor (|x| + |y|)/|x − y|, which explodes when x ≈ y.",
+    "variables": [
+      {
+        "symbol": "x, y",
+        "meaning": "exact values"
+      },
+      {
+        "symbol": "\\hat x, \\hat y",
+        "meaning": "rounded operands"
+      },
+      {
+        "symbol": "u",
+        "meaning": "unit roundoff"
+      }
+    ]
+  },
+  "limitations": "Cancellation is not always harmful — subtracting exact data is benign — so diagnosing it requires knowing where errors entered; rewriting formulas can trade cancellation for other issues such as overflow.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "rounding error",
+    "variance",
+    "numerical stability"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

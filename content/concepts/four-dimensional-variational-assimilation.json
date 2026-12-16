@@ -1,0 +1,103 @@
+{
+  "id": "concept-four-dimensional-variational-assimilation",
+  "slug": "four-dimensional-variational-assimilation",
+  "name": "Four-dimensional variational data assimilation",
+  "aliases": [
+    "4D-Var",
+    "4DVar"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-numerical-weather-prediction",
+    "discipline-computational-oceanography",
+    "discipline-computational-atmospheric-chemistry"
+  ],
+  "plainDefinition": "A method that finds the starting state of a weather model that best fits all the observations collected over a time window, by adjusting the start until the model's trajectory passes as close as possible to the data.",
+  "scientificDefinition": "4D-Var minimizes a cost function measuring the misfit of the initial state to a background forecast (weighted by the background-error covariance B) plus the misfit of the model trajectory to observations distributed over an assimilation window (weighted by R), using the tangent-linear and adjoint models to compute gradients; operational systems use incremental formulations with outer and inner loops.",
+  "purpose": "It produces dynamically consistent initial conditions for numerical weather prediction and reanalyses, using observations at their correct times.",
+  "howItWorks": "Starting from a background state, the nonlinear model is run through a 6–12 hour window and departures from observations are computed. Inner loops minimize a quadratic cost for an increment using the linearized model and its adjoint with conjugate-gradient or quasi-Newton methods; outer loops relinearize. Background-error covariances are modeled with balance operators and ensemble information (hybrid 4D-Var).",
+  "whyItMatters": "Better initial conditions are one of the main reasons forecast skill has improved by roughly a day per decade; 4D-Var makes efficient use of satellite radiances and asynoptic data.",
+  "example": "ECMWF's operational 4D-Var assimilates tens of millions of observations every 12 hours, including satellite radiances, aircraft reports and radiosondes, to initialize its global forecasts.",
+  "industryIds": [
+    "industry-weather-forecasting",
+    "industry-aerospace",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-adjoint-state-method",
+    "concept-ensemble-kalman-filter",
+    "concept-kalman-filter",
+    "concept-primitive-equations"
+  ],
+  "methodIds": [
+    "method-data-assimilation",
+    "method-inverse-problems",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "4D-Var cost function",
+    "latex": "J(\\mathbf{x}_0) = \\frac{1}{2}(\\mathbf{x}_0 - \\mathbf{x}_b)^{\\mathsf T}\\mathbf{B}^{-1}(\\mathbf{x}_0 - \\mathbf{x}_b) + \\frac{1}{2}\\sum_{k=0}^{K} \\left( H_k(M_{0\\to k}(\\mathbf{x}_0)) - \\mathbf{y}_k \\right)^{\\mathsf T}\\mathbf{R}_k^{-1}\\left( H_k(M_{0\\to k}(\\mathbf{x}_0)) - \\mathbf{y}_k \\right)",
+    "description": "Background term plus observation terms over the window, with model propagation M and observation operators H.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{x}_0",
+        "meaning": "initial state"
+      },
+      {
+        "symbol": "\\mathbf{x}_b",
+        "meaning": "background state"
+      },
+      {
+        "symbol": "\\mathbf{B}",
+        "meaning": "background-error covariance"
+      },
+      {
+        "symbol": "\\mathbf{y}_k",
+        "meaning": "observations at time k"
+      },
+      {
+        "symbol": "\\mathbf{R}_k",
+        "meaning": "observation-error covariance"
+      },
+      {
+        "symbol": "M_{0\\to k}",
+        "meaning": "model propagation operator"
+      }
+    ]
+  },
+  "limitations": "Developing and maintaining tangent-linear and adjoint models is costly, the method assumes a perfect model within the window (unless weak-constraint), and static B covariances poorly represent flow-dependent errors.",
+  "references": [
+    {
+      "title": "A strategy for operational implementation of 4D-Var, using an incremental approach",
+      "authors": [
+        "P. Courtier",
+        "J.-N. Thépaut",
+        "A. Hollingsworth"
+      ],
+      "year": 1994,
+      "type": "article",
+      "venue": "Quarterly Journal of the Royal Meteorological Society",
+      "doi": "10.1002/qj.49712051912",
+      "peerReviewed": true
+    },
+    {
+      "title": "Atmospheric Modeling, Data Assimilation and Predictability",
+      "authors": [
+        "Eugenia Kalnay"
+      ],
+      "year": 2003,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "expert",
+  "keywords": [
+    "data assimilation",
+    "adjoint",
+    "initial conditions",
+    "cost function"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

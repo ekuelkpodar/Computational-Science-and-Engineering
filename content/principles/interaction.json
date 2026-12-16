@@ -1,0 +1,131 @@
+{
+  "id": "principle-interaction",
+  "slug": "interaction",
+  "name": "Interaction",
+  "icon": "Handshake",
+  "summary": "Interaction is the mutual influence between components, through forces, exchanges or decisions, that makes system behavior more than the sum of independent parts.",
+  "explanation": "Interactions are what turn a collection of components into a system. In physics they are forces and potentials between particles; in chemistry, bonds and intermolecular forces; in ecology, predation, competition and mutualism; in economics and social systems, trade, communication and strategic choices; in machine learning, feature interactions and attention between tokens. Modeling interactions requires specifying who interacts with whom (all-to-all, local, network-mediated), the functional form of the coupling (linear, multiplicative, threshold), its range (short or long), and whether it is pairwise or higher-order. Interactions are the origin of correlations, collective modes, phase transitions and emergent behavior. Computationally they dominate cost: naive pairwise interactions scale as N squared, motivating cutoffs, neighbor lists, fast multipole methods, mean-field approximations and sparse network representations.",
+  "applications": [
+    {
+      "domain": "Physics",
+      "title": "Interatomic and intermolecular forces",
+      "disciplineId": "discipline-molecular-dynamics",
+      "modeled": "How atoms and molecules attract and repel to produce liquids, solids, and material properties.",
+      "systemRepresentation": "Particles interacting through a potential energy function such as Lennard-Jones plus Coulomb terms, integrated in molecular dynamics.",
+      "changesOverTime": "Positions and velocities evolve as particles exchange momentum and energy through forces.",
+      "assumptions": "Classical mechanics, pairwise-additive or many-body empirical potentials, truncated or Ewald-summed long-range forces.",
+      "sharedProperties": "Pairwise coupling producing collective structure; computational cost scaling with number of interacting pairs.",
+      "analogyBreaksDown": "Physical interactions are symmetric (Newton's third law) and derive from an energy function; social and ecological interactions are often asymmetric and have no potential energy."
+    },
+    {
+      "domain": "Ecology",
+      "title": "Species interactions in communities",
+      "disciplineId": "discipline-computational-community-ecology",
+      "modeled": "Competition, predation and mutualism shaping which species coexist.",
+      "systemRepresentation": "Generalized Lotka-Volterra equations with an interaction matrix whose signs encode the type of interaction.",
+      "changesOverTime": "Abundances change as species suppress or promote each other's growth.",
+      "assumptions": "Pairwise interactions with constant strength, linear per-capita effects, well-mixed habitat.",
+      "sharedProperties": "Interaction matrices and their eigenvalues govern stability, as in coupled oscillators and economic input-output models.",
+      "analogyBreaksDown": "Ecological interactions are often higher-order and context-dependent, and species adapt and evolve; there is no conservation of momentum or symmetric action-reaction."
+    },
+    {
+      "domain": "Economics",
+      "title": "Strategic interaction between firms",
+      "disciplineId": "discipline-computational-game-theory",
+      "modeled": "How competing firms set prices or quantities when each firm's payoff depends on the others' choices.",
+      "systemRepresentation": "A game with players, strategy sets and payoff functions; equilibria computed as Nash equilibria.",
+      "changesOverTime": "Strategies adjust through learning, repeated play or evolutionary updating toward equilibrium or cycles.",
+      "assumptions": "Rational or boundedly rational players, common knowledge of the game structure, well-defined payoffs.",
+      "sharedProperties": "Mutual dependence of outcomes on each component's state, analogous to coupled physical variables.",
+      "analogyBreaksDown": "Players anticipate each other's reasoning, communicate, and can change the rules; physical particles do not model one another or form agreements."
+    },
+    {
+      "domain": "Computer science",
+      "title": "Attention and feature interactions in neural networks",
+      "disciplineId": "discipline-deep-learning",
+      "modeled": "How tokens, pixels or features influence one another's representations in transformer and graph neural network models.",
+      "systemRepresentation": "Learned interaction weights (attention scores) between all pairs of elements in a sequence or graph.",
+      "changesOverTime": "Representations are updated layer by layer as information is mixed across interacting elements.",
+      "assumptions": "Interaction weights are data-dependent and learned; pairwise dot-product similarity captures the relevant coupling.",
+      "sharedProperties": "All-to-all pairwise coupling with quadratic cost, mirroring long-range physical interactions and their approximation challenges.",
+      "analogyBreaksDown": "Attention weights are learned statistical artifacts, not forces with a physical origin, and high attention does not necessarily indicate a causal or interpretable interaction."
+    },
+    {
+      "domain": "Biology",
+      "title": "Protein-protein interaction networks",
+      "disciplineId": "discipline-computational-interactomics",
+      "modeled": "Which proteins bind each other to form complexes and signaling pathways.",
+      "systemRepresentation": "A network of proteins with edges from binding assays or structural prediction, sometimes weighted by affinity.",
+      "changesOverTime": "Interactions are formed and broken depending on expression, modification state and localization.",
+      "assumptions": "Detected interactions are representative and accurate; binary edges summarize binding adequately.",
+      "sharedProperties": "Interaction structure determines collective function, as in ecological and social networks.",
+      "analogyBreaksDown": "Molecular interactions are governed by binding energies and kinetics, while the network abstraction hides stoichiometry, timing and spatial co-localization, and high-throughput maps contain many false positives and negatives."
+    }
+  ],
+  "mathematicalForms": [
+    {
+      "name": "Lennard-Jones potential",
+      "latex": "V(r) = 4\\varepsilon\\left[\\left(\\frac{\\sigma}{r}\\right)^{12} - \\left(\\frac{\\sigma}{r}\\right)^{6}\\right]",
+      "description": "Pairwise model of short-range repulsion and van der Waals attraction between neutral atoms.",
+      "variables": [
+        {
+          "symbol": "\\varepsilon",
+          "meaning": "depth of the potential well"
+        },
+        {
+          "symbol": "\\sigma",
+          "meaning": "distance at which the potential is zero"
+        },
+        {
+          "symbol": "r",
+          "meaning": "interparticle distance"
+        }
+      ]
+    },
+    {
+      "name": "Generalized Lotka-Volterra equations",
+      "latex": "\\frac{dN_i}{dt} = N_i\\left(r_i + \\sum_{j} a_{ij} N_j\\right)",
+      "description": "Population dynamics with pairwise interaction coefficients between species.",
+      "variables": [
+        {
+          "symbol": "N_i",
+          "meaning": "abundance of species i"
+        },
+        {
+          "symbol": "r_i",
+          "meaning": "intrinsic growth rate"
+        },
+        {
+          "symbol": "a_{ij}",
+          "meaning": "effect of species j on species i"
+        }
+      ]
+    }
+  ],
+  "caution": "An interaction matrix can describe atoms, species, firms or neural-network tokens, but physical interactions obey symmetry and energy conservation, ecological ones are context-dependent and evolving, economic ones involve anticipation and strategy, and learned attention weights are statistical rather than causal. Matching coupling equations do not establish matching mechanisms.",
+  "relatedPrincipleIds": [
+    "principle-relationships",
+    "principle-emergence",
+    "principle-collective-behavior",
+    "principle-nonlinearity",
+    "principle-interdependence"
+  ],
+  "methodIds": [
+    "method-molecular-simulation",
+    "method-agent-based-modeling",
+    "method-game-theory",
+    "method-network-modeling",
+    "method-dynamical-systems"
+  ],
+  "keywords": [
+    "coupling",
+    "interaction potential",
+    "interaction matrix",
+    "pairwise interaction",
+    "higher-order interaction",
+    "attention"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

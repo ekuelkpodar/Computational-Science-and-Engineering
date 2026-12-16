@@ -1,0 +1,268 @@
+{
+  "id": "discipline-computational-particle-technology",
+  "slug": "computational-particle-technology",
+  "name": "Computational particle technology",
+  "aliases": [
+    "Computational powder technology",
+    "Granular process modeling"
+  ],
+  "summary": "Computational particle technology models powders, granules and particulate suspensions — their flow, mixing, breakage, agglomeration and size evolution — to design solids-handling and particle-production processes.",
+  "beginnerExplanation": "Flour, cement, pills, coffee grounds and plastic pellets are all made of countless small particles. Powders behave strangely: they can flow like water, jam like a traffic jam, separate by size when shaken or stick together into lumps. Computational particle technology simulates these behaviors, sometimes by following every grain as it collides with its neighbors, sometimes by tracking only how the overall mix of particle sizes changes. This helps engineers design hoppers that do not clog, mixers that blend evenly and mills that grind efficiently.",
+  "technicalExplanation": "The discrete element method (DEM) integrates Newton's equations for each particle with soft-sphere contact laws (Hertz–Mindlin elastic normal and tangential forces, Coulomb friction, rolling resistance, cohesion via JKR or liquid-bridge models) using explicit time steps limited by the Rayleigh time of the stiffest contact; neighbor search uses linked cells or Verlet lists, and GPU implementation enables tens of millions of particles. Non-spherical shapes are represented by glued spheres, superquadrics or polyhedra. Coupling DEM with CFD (CFD–DEM) handles fluidized beds and pneumatic conveying through drag laws and volume-averaged fluid equations, while two-fluid models with kinetic theory of granular flow provide a continuum alternative. Population balance equations describe the evolution of particle size or multivariate property distributions under nucleation, growth, aggregation and breakage, solved by sectional, moment or Monte Carlo methods, and are linked to DEM-derived collision kernels in multiscale models. Continuum granular rheology such as μ(I) and critical-state models describe dense flows in silos. Calibration of contact parameters against bulk tests (angle of repose, shear cells) is a central practical step.",
+  "studies": "Mechanics of granular assemblies, particle–fluid interactions, and the evolution of particle size, shape and composition distributions in processing equipment.",
+  "uses": [
+    "Designing hoppers, silos and chutes that discharge reliably",
+    "Optimizing blenders and granulators for content uniformity",
+    "Predicting comminution energy and product size in mills",
+    "Modeling fluidized-bed reactors and dryers",
+    "Scaling up pharmaceutical tablet coating"
+  ],
+  "problemsSolved": [
+    "Arching and rat-holing that stop powder flow from bins",
+    "Segregation by size or density that ruins blend uniformity",
+    "Overgrinding and wasted energy in milling circuits",
+    "Defluidization and agglomeration in fluidized-bed reactors"
+  ],
+  "buildIdeas": [
+    "A 2D soft-sphere DEM code simulating hopper discharge and comparing with the Beverloo correlation",
+    "A sectional population-balance solver for aggregation with a constant kernel checked against the analytical solution",
+    "A LIGGGHTS or Yade simulation of a rotating drum measuring angle of repose"
+  ],
+  "inputs": [
+    "Particle size and shape distributions",
+    "Material properties (density, Young's modulus, friction, restitution, cohesion)",
+    "Equipment geometry and motion",
+    "Fluid properties for coupled simulations"
+  ],
+  "outputs": [
+    "Particle trajectories, velocities and contact forces",
+    "Mixing and segregation indices",
+    "Evolving particle size distributions",
+    "Wall stresses, power draw and flow rates"
+  ],
+  "howItWorks": {
+    "inputs": "Particle properties, size distributions and equipment geometry describe the solids system.",
+    "model": "Discrete element contact mechanics, CFD–DEM coupling, kinetic theory of granular flow or population balance equations.",
+    "processing": "Explicit time integration of particle motion with neighbor searching, or numerical solution of population balances by sectional or moment methods.",
+    "outputs": "Flow rates, mixing quality, stresses and size distributions guide equipment design and operating conditions."
+  },
+  "conceptIds": [
+    "concept-discrete-element-method",
+    "concept-cfd-dem-coupling",
+    "concept-particle-size-distribution",
+    "concept-population-balance-equation",
+    "concept-two-fluid-model"
+  ],
+  "mathematicalFoundationIds": [
+    "math-classical-mechanics",
+    "math-ordinary-differential-equations",
+    "math-integral-equations",
+    "math-statistics",
+    "math-continuum-mechanics"
+  ],
+  "algorithms": [
+    "Velocity-Verlet particle integration",
+    "Linked-cell and Verlet-list neighbor search",
+    "Hertz–Mindlin contact force evaluation",
+    "Fixed-pivot sectional method for population balances",
+    "Quadrature method of moments"
+  ],
+  "models": [
+    "Soft-sphere discrete element model",
+    "CFD–DEM unresolved coupling with Di Felice or Gidaspow drag",
+    "Kinetic theory of granular flow",
+    "Population balance with aggregation and breakage kernels"
+  ],
+  "methodIds": [
+    "method-molecular-simulation",
+    "method-differential-equations",
+    "method-multiscale-modeling",
+    "method-monte-carlo-simulation"
+  ],
+  "industries": [
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Blend uniformity, granulation and tablet coating determine dose accuracy, so DEM and population balances support quality-by-design."
+    },
+    {
+      "id": "industry-mining",
+      "explanation": "Crushers, mills and flotation feed preparation consume large amounts of energy that particle models help reduce."
+    },
+    {
+      "id": "industry-food-and-beverage",
+      "explanation": "Powder handling, agglomeration of instant products and spray drying are designed with particle models."
+    },
+    {
+      "id": "industry-chemicals",
+      "explanation": "Fluidized-bed catalytic reactors and polymerization reactors depend on gas–solid contacting and particle growth."
+    },
+    {
+      "id": "industry-agriculture",
+      "explanation": "Seed metering, grain storage and fertilizer spreading are modeled as granular flows."
+    }
+  ],
+  "applications": [
+    "Pharmaceutical twin-screw wet granulation modeling",
+    "Ball-mill liner design and power prediction",
+    "Fluid catalytic cracking regenerator hydrodynamics",
+    "Silo discharge and wall-load prediction"
+  ],
+  "toolIds": [
+    "tool-lammps",
+    "tool-openfoam",
+    "tool-numpy",
+    "tool-paraview",
+    "tool-ansys"
+  ],
+  "datasets": [
+    "Shear-cell and angle-of-repose calibration measurements",
+    "Particle image velocimetry data from rotating drums",
+    "Laser-diffraction particle size distribution measurements"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-multiphase-flow",
+      "explanation": "Gas–solid and liquid–solid flows share dispersed-phase averaging and drag closures with multiphase CFD."
+    },
+    {
+      "id": "discipline-computational-mineral-processing",
+      "explanation": "Comminution and classification circuits in mineral processing are modeled with population balances and DEM."
+    },
+    {
+      "id": "discipline-computational-pharmaceutics",
+      "explanation": "Solid dosage-form manufacture relies on powder blending, granulation and compaction models."
+    },
+    {
+      "id": "discipline-computational-contact-mechanics",
+      "explanation": "Particle contact laws are simplified forms of contact mechanics between elastic bodies."
+    },
+    {
+      "id": "discipline-computational-reaction-engineering",
+      "explanation": "Fluidized-bed and polymerization reactors combine particle dynamics with reaction kinetics."
+    }
+  ],
+  "prerequisites": [
+    "Newtonian mechanics",
+    "Ordinary differential equations",
+    "Basic statistics of distributions",
+    "Programming in C++ or Python"
+  ],
+  "prerequisiteIds": [
+    "math-classical-mechanics",
+    "math-ordinary-differential-equations"
+  ],
+  "limitations": [
+    "DEM is limited to far fewer particles than real equipment holds, so coarse-graining or scaled particles introduce errors.",
+    "Contact parameters are not directly measurable and must be calibrated, often non-uniquely, against bulk tests.",
+    "Cohesive, fine and irregular particles are difficult to represent accurately.",
+    "Population balance kernels for aggregation and breakage are usually empirical and process specific."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Particle technology engineer",
+    "DEM simulation specialist",
+    "Pharmaceutical process modeler",
+    "Comminution and mineral processing engineer"
+  ],
+  "computationalRequirements": "DEM with millions of particles requires GPUs or clusters and runs for hours to days; population balance models run in seconds to minutes.",
+  "learningResources": [
+    {
+      "title": "Introduction to Particle Technology",
+      "type": "book",
+      "authors": [
+        "Martin Rhodes"
+      ]
+    },
+    {
+      "title": "Population Balances: Theory and Applications to Particulate Systems in Engineering",
+      "type": "book",
+      "authors": [
+        "Doraiswami Ramkrishna"
+      ]
+    },
+    {
+      "title": "LAMMPS granular package documentation",
+      "type": "documentation",
+      "provider": "LAMMPS",
+      "url": "https://docs.lammps.org/"
+    }
+  ],
+  "references": [
+    {
+      "title": "A discrete numerical model for granular assemblies",
+      "authors": [
+        "P. A. Cundall",
+        "O. D. L. Strack"
+      ],
+      "year": 1979,
+      "type": "article",
+      "venue": "Géotechnique",
+      "peerReviewed": true,
+      "doi": "10.1680/geot.1979.29.1.47"
+    },
+    {
+      "title": "Population Balances: Theory and Applications to Particulate Systems in Engineering",
+      "authors": [
+        "Doraiswami Ramkrishna"
+      ],
+      "type": "book",
+      "year": 2000,
+      "publisher": "Academic Press"
+    },
+    {
+      "title": "Introduction to Particle Technology",
+      "authors": [
+        "Martin Rhodes"
+      ],
+      "type": "book",
+      "year": 2008,
+      "publisher": "Wiley"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Translational equation of motion in DEM",
+      "latex": "m_i \\frac{d\\mathbf{v}_i}{dt} = \\sum_{j} \\left(\\mathbf{F}^{n}_{ij} + \\mathbf{F}^{t}_{ij}\\right) + m_i \\mathbf{g} + \\mathbf{F}^{f}_i",
+      "description": "Each particle accelerates under the sum of normal and tangential contact forces from neighbors, gravity and any fluid force.",
+      "variables": [
+        {
+          "symbol": "m_i",
+          "meaning": "mass of particle i"
+        },
+        {
+          "symbol": "\\mathbf{v}_i",
+          "meaning": "velocity of particle i"
+        },
+        {
+          "symbol": "\\mathbf{F}^{n}_{ij}, \\mathbf{F}^{t}_{ij}",
+          "meaning": "normal and tangential contact forces from particle j"
+        },
+        {
+          "symbol": "\\mathbf{F}^{f}_i",
+          "meaning": "fluid drag and pressure-gradient force"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-simulation",
+    "engine-agent-based-modeling",
+    "engine-numerical"
+  ],
+  "keywords": [
+    "powders",
+    "granular flow",
+    "DEM",
+    "fluidized beds",
+    "milling",
+    "granulation",
+    "population balance"
+  ],
+  "primaryCategoryId": "category-23",
+  "categoryIds": [
+    "category-23"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

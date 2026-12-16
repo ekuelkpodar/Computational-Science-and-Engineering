@@ -1,0 +1,80 @@
+{
+  "id": "concept-rapidly-exploring-random-tree",
+  "slug": "rapidly-exploring-random-tree",
+  "name": "Rapidly-exploring random tree",
+  "aliases": [
+    "RRT",
+    "RRT*",
+    "RRT-Connect"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-motion-planning",
+    "discipline-computational-robotics"
+  ],
+  "plainDefinition": "A planning method that grows a tree of random branches from the start position until it reaches the goal, quickly spreading into unexplored space.",
+  "scientificDefinition": "A rapidly-exploring random tree (RRT) incrementally builds a tree in configuration or state space by sampling a random point, finding the nearest tree node and extending toward it by a bounded step if the motion is collision-free; its Voronoi bias drives exploration of large unexplored regions. RRT is probabilistically complete; RRT* adds rewiring to become asymptotically optimal.",
+  "purpose": "It finds feasible paths in high-dimensional spaces and handles differential constraints via steering functions.",
+  "howItWorks": "Repeat: sample q_rand (with some goal bias), find q_near by nearest-neighbor search (k-d trees), steer a short distance to q_new, check collision and add the edge. RRT-Connect grows two trees and tries to join them; RRT* chooses the best parent among nearby nodes and rewires neighbors through q_new.",
+  "whyItMatters": "RRT variants are among the most widely used planners in robotics (e.g. OMPL in MoveIt) because they need only a collision checker.",
+  "example": "For a 7-DOF arm reaching into a shelf, RRT-Connect typically finds a path within tens of milliseconds, which is then shortcut-smoothed.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-automotive",
+    "industry-aerospace"
+  ],
+  "relatedConceptIds": [
+    "concept-probabilistic-roadmap",
+    "concept-configuration-space",
+    "concept-collision-detection",
+    "concept-kd-tree"
+  ],
+  "methodIds": [
+    "method-computational-geometry",
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Steering step",
+    "latex": "q_{\\text{new}} = q_{\\text{near}} + \\min\\!\\left(\\eta,\\ \\lVert q_{\\text{rand}} - q_{\\text{near}}\\rVert\\right)\\frac{q_{\\text{rand}} - q_{\\text{near}}}{\\lVert q_{\\text{rand}} - q_{\\text{near}}\\rVert}",
+    "description": "Extend the nearest node toward the random sample by at most step size η.",
+    "variables": [
+      {
+        "symbol": "\\eta",
+        "meaning": "maximum step size"
+      },
+      {
+        "symbol": "q_{near}",
+        "meaning": "nearest existing tree node"
+      },
+      {
+        "symbol": "q_{rand}",
+        "meaning": "random sample"
+      }
+    ]
+  },
+  "limitations": "Paths are jagged and suboptimal without post-processing; narrow passages are sampled rarely; RRT* converges slowly in high dimensions.",
+  "references": [
+    {
+      "title": "Sampling-based algorithms for optimal motion planning",
+      "authors": [
+        "Sertac Karaman",
+        "Emilio Frazzoli"
+      ],
+      "year": 2011,
+      "type": "article",
+      "venue": "The International Journal of Robotics Research",
+      "doi": "10.1177/0278364911406761",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "sampling-based planning",
+    "Voronoi bias",
+    "OMPL",
+    "path planning"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

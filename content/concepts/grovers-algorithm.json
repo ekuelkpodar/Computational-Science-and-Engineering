@@ -1,0 +1,81 @@
+{
+  "id": "concept-grovers-algorithm",
+  "slug": "grovers-algorithm",
+  "name": "Grover's algorithm",
+  "aliases": [],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-quantum-computation"
+  ],
+  "plainDefinition": "A quantum search method that finds a marked item among N unsorted possibilities using about √N checks instead of about N.",
+  "scientificDefinition": "Grover's algorithm solves unstructured search with O(√N) oracle queries by repeatedly applying the Grover iterate G = (2|s⟩⟨s| − I)O_f, a reflection about the uniform superposition composed with a phase oracle; after ⌊(π/4)√(N/M)⌋ iterations a marked item (one of M) is measured with high probability. The quadratic speed-up is optimal for black-box search (BBBV lower bound).",
+  "purpose": "It offers a generic quadratic speed-up for brute-force search, constraint satisfaction and, via amplitude amplification, for boosting the success probability of other quantum subroutines.",
+  "howItWorks": "Start with an equal superposition of all N candidates. The oracle flips the sign of marked items' amplitudes; the diffusion operator reflects all amplitudes about their mean, increasing the marked amplitudes. Each iteration rotates the state by a fixed angle toward the marked subspace, so overshooting must be avoided by choosing the iteration count correctly.",
+  "whyItMatters": "It sets realistic expectations for quantum advantage: brute-force key search against a k-bit symmetric cipher drops to about 2^{k/2} operations, which is why doubling symmetric key lengths is the standard post-quantum countermeasure.",
+  "example": "Searching a list of N = 1,048,576 (2²⁰) items for one marked entry needs about 804 Grover iterations instead of an average of about 524,288 classical checks.",
+  "industryIds": [
+    "industry-quantum-technology",
+    "industry-cybersecurity"
+  ],
+  "relatedConceptIds": [
+    "concept-qubit",
+    "concept-quantum-gate",
+    "concept-shors-algorithm",
+    "concept-boolean-satisfiability"
+  ],
+  "methodIds": [
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Optimal number of Grover iterations",
+    "latex": "k^{*} \\approx \\frac{\\pi}{4}\\sqrt{\\frac{N}{M}}",
+    "description": "Number of iterations that maximizes the probability of measuring one of M marked items among N.",
+    "variables": [
+      {
+        "symbol": "N",
+        "meaning": "size of the search space"
+      },
+      {
+        "symbol": "M",
+        "meaning": "number of marked items"
+      },
+      {
+        "symbol": "k^{*}",
+        "meaning": "number of Grover iterations"
+      }
+    ]
+  },
+  "limitations": "The speed-up is only quadratic, which large error-correction overheads and slow quantum clock rates can cancel in practice; the oracle must be implemented as a reversible quantum circuit, and the algorithm requires knowing or estimating M.",
+  "references": [
+    {
+      "title": "A fast quantum mechanical algorithm for database search",
+      "authors": [
+        "Lov K. Grover"
+      ],
+      "year": 1996,
+      "type": "article",
+      "venue": "Proceedings of the 28th Annual ACM Symposium on Theory of Computing",
+      "peerReviewed": true
+    },
+    {
+      "title": "Quantum Computation and Quantum Information",
+      "authors": [
+        "Michael A. Nielsen",
+        "Isaac L. Chuang"
+      ],
+      "year": 2010,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "amplitude amplification",
+    "unstructured search",
+    "quadratic speedup",
+    "oracle"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

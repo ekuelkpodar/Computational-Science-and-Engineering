@@ -1,0 +1,278 @@
+{
+  "id": "discipline-computational-pathology",
+  "slug": "computational-pathology",
+  "name": "Computational pathology",
+  "aliases": [
+    "Digital pathology AI",
+    "Computational histopathology"
+  ],
+  "primaryCategoryId": "category-15",
+  "categoryIds": [
+    "category-15"
+  ],
+  "summary": "Computational pathology analyzes digitized microscope slides of tissue with image processing and deep learning to detect, grade and quantify disease and to extract prognostic patterns.",
+  "beginnerExplanation": "When a surgeon removes a lump, a pathologist looks at thin, stained slices of it under a microscope to decide whether it is cancer and how aggressive it is. Today those glass slides can be scanned into enormous digital pictures, each containing millions of cells. Computational pathology teaches computers to scan these pictures: counting dividing cells, outlining tumor regions, measuring how many immune cells surround a tumor, or highlighting suspicious spots a busy pathologist might want to double-check. The pathologist still makes the diagnosis, but the computer can make measurements faster and more consistently.",
+  "technicalExplanation": "Whole-slide images (WSIs) are gigapixel, multi-resolution pyramids, so analysis proceeds on tiles extracted at chosen magnifications after tissue detection. Variation in staining and scanners is reduced by color normalization (Macenko, Reinhard, Vahadane) or augmentation. Supervised convolutional networks segment glands and nuclei (U-Net, HoVer-Net) or classify tiles, but slide-level labels are far cheaper than pixel annotations, so weakly supervised multiple-instance learning with attention pooling (e.g. ABMIL, CLAM, TransMIL) aggregates tile embeddings into slide predictions. Self-supervised foundation models pretrained on millions of tiles supply general-purpose features. Outputs include tumor detection, Gleason or Nottingham grading assistance, mitotic counts, tumor-infiltrating lymphocyte density, and prediction of molecular alterations or survival directly from morphology. Spatial statistics and graph neural networks over cell graphs describe tissue architecture. Validation must cover scanner, stain and site variability, and clinical tools are subject to regulatory clearance; WSI storage, DICOM-WSI interoperability and annotation cost are practical bottlenecks.",
+  "studies": "The microscopic morphology of tissue — cells, nuclei, glands, stroma and immune infiltrates in stained sections — and how quantitative image features relate to diagnosis, grade, molecular status and patient outcome.",
+  "uses": [
+    "Detecting metastases in lymph-node sections",
+    "Assisting tumor grading such as Gleason scoring in prostate biopsies",
+    "Quantifying immunohistochemistry markers such as Ki-67 or HER2",
+    "Measuring tumor-infiltrating lymphocytes for prognostic research",
+    "Quality control of slide scanning and staining"
+  ],
+  "problemsSolved": [
+    "Inter-observer variability in grading and counting tasks",
+    "Time-consuming manual search of large tissue areas for small lesions",
+    "Shortage of pathologists relative to case volume in many regions",
+    "Morphological signals of molecular status that are invisible to the human eye"
+  ],
+  "buildIdeas": [
+    "A tile-based classifier on the public PatchCamelyon dataset of lymph-node metastasis patches",
+    "An attention-based multiple-instance learning model that predicts slide labels and visualizes attention heatmaps",
+    "A stain-normalization tool that compares Macenko and Reinhard methods on slides from two scanners"
+  ],
+  "inputs": [
+    "Whole-slide images of H&E or immunohistochemistry-stained sections",
+    "Slide-level diagnoses or pathology reports",
+    "Pixel-level annotations for subsets of slides",
+    "Molecular and outcome data for correlative studies"
+  ],
+  "outputs": [
+    "Tissue and nucleus segmentations",
+    "Slide- and region-level probability heatmaps",
+    "Quantitative biomarkers (cell counts, densities, scores)",
+    "Predicted grade, molecular status or risk group"
+  ],
+  "howItWorks": {
+    "inputs": "Glass slides are digitized into multi-resolution whole-slide images and linked to diagnoses or outcomes.",
+    "model": "Convolutional or transformer networks embed tiles, and aggregation models such as attention-based multiple-instance learning combine tiles into slide-level predictions.",
+    "processing": "Tissue is detected, tiles extracted and stain-normalized, features computed and models trained with cross-site validation.",
+    "outputs": "Heatmaps, measurements and predictions are presented to pathologists for review in a viewer."
+  },
+  "conceptIds": [
+    "concept-whole-slide-image",
+    "concept-multiple-instance-learning",
+    "concept-stain-normalization",
+    "concept-nucleus-segmentation",
+    "concept-u-net",
+    "concept-dataset-shift",
+    "concept-biomarker"
+  ],
+  "mathematicalFoundationIds": [
+    "math-linear-algebra",
+    "math-statistics",
+    "math-optimization-theory",
+    "math-probability-theory"
+  ],
+  "algorithms": [
+    "Otsu thresholding for tissue detection",
+    "Macenko and Vahadane stain separation",
+    "Attention-based multiple-instance learning",
+    "HoVer-Net nucleus instance segmentation",
+    "Self-supervised contrastive and masked-image pretraining",
+    "Graph neural networks over cell graphs"
+  ],
+  "models": [
+    "Convolutional neural networks (ResNet, EfficientNet)",
+    "Vision transformers",
+    "U-Net segmentation networks",
+    "Pathology foundation models"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-signal-processing",
+    "method-spatial-modeling",
+    "method-verification-and-validation"
+  ],
+  "industries": [
+    {
+      "id": "industry-hospitals",
+      "explanation": "Pathology departments adopting digital workflows use algorithms to prioritize worklists and standardize quantitative scoring."
+    },
+    {
+      "id": "industry-medical-devices",
+      "explanation": "Vendors of slide scanners and pathology software need validated algorithms to obtain regulatory clearance as diagnostic aids."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Drug developers quantify tissue biomarkers and treatment effects in trial biopsies consistently across central labs."
+    },
+    {
+      "id": "industry-biotechnology",
+      "explanation": "Companion-diagnostic developers use image analysis to score target expression that determines therapy eligibility."
+    }
+  ],
+  "applications": [
+    "Breast cancer lymph-node metastasis detection",
+    "Prostate biopsy cancer detection and grading support",
+    "Prediction of microsatellite instability from H&E slides in colorectal cancer research",
+    "Automated Ki-67 proliferation index scoring"
+  ],
+  "toolIds": [
+    "tool-pytorch",
+    "tool-monai",
+    "tool-scikit-image",
+    "tool-opencv",
+    "tool-numpy"
+  ],
+  "datasets": [
+    "CAMELYON16/17 lymph-node metastasis challenge",
+    "PatchCamelyon (PCam)",
+    "TCGA diagnostic whole-slide images",
+    "PANDA prostate grading challenge dataset"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-biomedical-imaging",
+      "explanation": "Biomedical imaging provides the general image-formation and analysis methods specialized here to microscopy of tissue."
+    },
+    {
+      "id": "discipline-computational-oncology",
+      "explanation": "Most computational pathology work targets cancer diagnosis, grading and prognosis."
+    },
+    {
+      "id": "discipline-deep-learning",
+      "explanation": "Convolutional, transformer and self-supervised architectures are the primary modeling tools for whole-slide images."
+    },
+    {
+      "id": "discipline-computational-spatial-omics",
+      "explanation": "Spatial transcriptomics links tissue morphology to molecular profiles at the same locations."
+    },
+    {
+      "id": "discipline-computational-radiology",
+      "explanation": "Radiology and pathology share segmentation, registration and validation methodology and are increasingly combined in radiopathomics."
+    }
+  ],
+  "prerequisites": [
+    "Image processing fundamentals",
+    "Deep learning with convolutional networks",
+    "Basic histology and tumor biology",
+    "Python programming"
+  ],
+  "prerequisiteIds": [
+    "discipline-deep-learning",
+    "math-linear-algebra"
+  ],
+  "limitations": [
+    "Models can learn site-specific artifacts such as stain color or scanner signatures instead of biology.",
+    "Pixel-level ground truth is expensive and itself subject to pathologist disagreement.",
+    "Gigapixel images create heavy storage, transfer and compute costs.",
+    "Morphology-based predictions of molecular status are not substitutes for validated molecular tests."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Computational pathology scientist",
+    "Medical imaging machine-learning engineer",
+    "Digital pathology product specialist",
+    "Pathologist-informatician"
+  ],
+  "computationalRequirements": "Training slide-level models requires GPUs and terabytes of storage; inference on a single slide can take seconds to minutes depending on resolution and model size.",
+  "learningResources": [
+    {
+      "title": "MONAI documentation and tutorials",
+      "type": "documentation",
+      "provider": "Project MONAI"
+    },
+    {
+      "title": "Grand Challenge (medical image analysis challenges)",
+      "type": "website",
+      "provider": "grand-challenge.org"
+    },
+    {
+      "title": "Deep Learning",
+      "type": "book",
+      "authors": [
+        "Ian Goodfellow",
+        "Yoshua Bengio",
+        "Aaron Courville"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Clinical-grade computational pathology using weakly supervised deep learning on whole slide images",
+      "authors": [
+        "Gabriele Campanella",
+        "Matthew G. Hanna",
+        "Luke Geneslaw",
+        "Thomas J. Fuchs"
+      ],
+      "year": 2019,
+      "type": "article",
+      "venue": "Nature Medicine",
+      "doi": "10.1038/s41591-019-0508-1",
+      "peerReviewed": true
+    },
+    {
+      "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+      "authors": [
+        "Olaf Ronneberger",
+        "Philipp Fischer",
+        "Thomas Brox"
+      ],
+      "year": 2015,
+      "type": "article",
+      "venue": "Medical Image Computing and Computer-Assisted Intervention (MICCAI)",
+      "doi": "10.1007/978-3-319-24574-4_28",
+      "peerReviewed": true
+    },
+    {
+      "title": "A survey on deep learning in medical image analysis",
+      "authors": [
+        "Geert Litjens",
+        "Thijs Kooi",
+        "Babak Ehteshami Bejnordi",
+        "Bram van Ginneken",
+        "Clara I. Sánchez"
+      ],
+      "year": 2017,
+      "type": "review",
+      "venue": "Medical Image Analysis",
+      "doi": "10.1016/j.media.2017.07.005",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Attention-based multiple-instance pooling",
+      "latex": "z = \\sum_{k=1}^{K} a_k \\mathbf{h}_k, \\quad a_k = \\frac{\\exp\\{\\mathbf{w}^{\\top}\\tanh(\\mathbf{V}\\mathbf{h}_k)\\}}{\\sum_{j=1}^{K}\\exp\\{\\mathbf{w}^{\\top}\\tanh(\\mathbf{V}\\mathbf{h}_j)\\}}",
+      "description": "A slide representation is a learned weighted average of tile embeddings; the weights indicate which tiles drive the slide-level prediction.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{h}_k",
+          "meaning": "embedding of tile k"
+        },
+        {
+          "symbol": "a_k",
+          "meaning": "attention weight of tile k"
+        },
+        {
+          "symbol": "\\mathbf{V},\\mathbf{w}",
+          "meaning": "learned attention parameters"
+        },
+        {
+          "symbol": "z",
+          "meaning": "slide-level embedding"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-machine-learning",
+    "engine-pattern-discovery",
+    "engine-visualization",
+    "engine-model-validation"
+  ],
+  "keywords": [
+    "digital pathology",
+    "whole-slide imaging",
+    "histopathology",
+    "deep learning",
+    "cancer grading",
+    "H&E"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

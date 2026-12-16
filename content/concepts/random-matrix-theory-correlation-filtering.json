@@ -1,0 +1,81 @@
+{
+  "id": "concept-random-matrix-theory-correlation-filtering",
+  "slug": "random-matrix-theory-correlation-filtering",
+  "name": "Random matrix theory correlation filtering",
+  "aliases": [
+    "RMT filtering",
+    "eigenvalue clipping"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-econophysics",
+    "discipline-computational-portfolio-optimization",
+    "discipline-computational-risk-management"
+  ],
+  "plainDefinition": "A way of telling which patterns in a big table of asset correlations are real and which are just noise, by comparing it with the correlations you would get from purely random data.",
+  "scientificDefinition": "For T observations of N independent unit-variance series with q = N/T < 1, the eigenvalues of the sample correlation matrix follow the Marchenko–Pastur density supported on [(1 − √q)², (1 + √q)²]. Empirical eigenvalues inside this bulk are treated as noise; those above it represent genuine structure (a large 'market mode' and sector modes). Filtering replaces noise eigenvalues by their average (eigenvalue clipping) or applies rotationally invariant estimators, then rebuilds the matrix.",
+  "purpose": "It cleans large correlation matrices for portfolio optimization and risk models and identifies genuine collective modes in markets.",
+  "howItWorks": "Compute the empirical correlation matrix and its eigendecomposition; compute the Marchenko–Pastur edge λ_+ for the observed q (adjusted for the market mode); keep eigenvectors with λ > λ_+, replace the rest with a constant preserving the trace; renormalize the diagonal. The eigenvector components of retained modes often align with industry sectors.",
+  "whyItMatters": "Laloux et al. and Plerou et al. showed that most eigenvalues of stock correlation matrices are indistinguishable from noise, explaining why naive Markowitz portfolios realize much higher risk than predicted.",
+  "example": "For 400 stocks and 1,000 daily returns (q = 0.4), the noise band is roughly [0.13, 2.66]; typically only a handful of eigenvalues, including a market mode many times larger, lie above it.",
+  "industryIds": [
+    "industry-investment-management",
+    "industry-banking"
+  ],
+  "relatedConceptIds": [
+    "concept-correlation-matrix",
+    "concept-covariance-shrinkage",
+    "concept-factor-model",
+    "concept-asset-correlation-network"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Marchenko–Pastur density",
+    "latex": "\\rho(\\lambda) = \\frac{1}{2\\pi q\\lambda}\\sqrt{(\\lambda_+-\\lambda)(\\lambda-\\lambda_-)},\\qquad \\lambda_\\pm = (1\\pm\\sqrt q)^2",
+    "description": "Eigenvalue density of a pure-noise sample correlation matrix with aspect ratio q = N/T.",
+    "variables": [
+      {
+        "symbol": "\\lambda",
+        "meaning": "eigenvalue"
+      },
+      {
+        "symbol": "q",
+        "meaning": "ratio of assets to observations N/T"
+      },
+      {
+        "symbol": "\\lambda_\\pm",
+        "meaning": "edges of the noise band"
+      }
+    ]
+  },
+  "limitations": "Marchenko–Pastur assumes i.i.d. stationary Gaussian-like data; heavy tails and volatility clustering shift the bulk; and clipping discards weak but real signals, which nonlinear shrinkage handles more optimally.",
+  "references": [
+    {
+      "title": "Noise Dressing of Financial Correlation Matrices",
+      "authors": [
+        "Laurent Laloux",
+        "Pierre Cizeau",
+        "Jean-Philippe Bouchaud",
+        "Marc Potters"
+      ],
+      "type": "article",
+      "year": 1999,
+      "venue": "Physical Review Letters",
+      "doi": "10.1103/PhysRevLett.83.1467",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "Marchenko–Pastur",
+    "eigenvalue clipping",
+    "market mode",
+    "denoising"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

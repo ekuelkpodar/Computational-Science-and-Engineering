@@ -1,0 +1,232 @@
+{
+  "id": "method-signal-processing",
+  "number": 21,
+  "slug": "signal-processing",
+  "name": "Signal processing",
+  "icon": "Activity",
+  "definition": "Signal processing is the analysis, transformation and synthesis of signals—time series, audio, images, radar and sensor streams—using transforms, filters and estimation methods to extract information, suppress noise and compress or reconstruct data.",
+  "whatItDoes": "Signal processing represents measured signals in domains where structure is easier to see and manipulate: the Fourier domain for frequency content, wavelet domains for localized transients, and sparse dictionaries for compressible signals. It designs digital filters (FIR, IIR) to remove noise or isolate bands, estimates spectra, detects and localizes targets, deconvolves blurred data, and reconstructs signals from few or indirect measurements. Sampling theory, the fast Fourier transform and statistical estimation make these operations efficient and principled.",
+  "whenToUse": [
+    "Data arrive as sampled waveforms or images and must be denoised, filtered or compressed",
+    "Frequency content, periodicities or transients need to be identified",
+    "Signals must be detected or localized in noise (radar, sonar, seismic, communications)",
+    "Real-time processing on embedded hardware is required"
+  ],
+  "whenNotToUse": [
+    "Data are irregular event records or tabular features without meaningful ordering or sampling structure",
+    "Strongly nonstationary, nonlinear systems where linear time-invariant filtering destroys the information of interest",
+    "The signal has been sampled below the Nyquist rate without a known sparsity model; aliasing cannot be undone"
+  ],
+  "requiredData": [
+    "Sampled signals with known sampling rate",
+    "Noise characteristics",
+    "Filter or system specifications (passbands, latency)",
+    "Sensor and array geometry for spatial processing"
+  ],
+  "assumptions": [
+    "Sampling satisfies the Nyquist criterion or the signal is sparse in a known basis",
+    "Systems are linear and time-invariant over the analysis window (or short-time stationarity holds)",
+    "Noise statistics are approximately known (often additive Gaussian)"
+  ],
+  "mathematicalFoundationIds": [
+    "math-fourier-analysis",
+    "math-linear-algebra",
+    "math-complex-analysis",
+    "math-stochastic-processes",
+    "math-statistics",
+    "math-functional-analysis"
+  ],
+  "costConsiderations": "The FFT reduces spectral analysis from O(N^2) to O(N log N), and FIR filtering costs O(N·L) for filter length L (or less with FFT convolution). Real-time systems are limited by latency and fixed-point precision on DSPs and FPGAs. Compressed sensing reconstruction requires iterative convex or greedy solvers that are much more expensive than linear transforms.",
+  "outputs": [
+    "Filtered and denoised signals",
+    "Power spectra and spectrograms",
+    "Detected events, peaks and arrival times",
+    "Compressed representations",
+    "Reconstructed images or signals"
+  ],
+  "applications": [
+    "Medical imaging reconstruction in CT and MRI",
+    "Wireless communication modulation, equalization and beamforming",
+    "Seismic data processing for subsurface imaging",
+    "Audio and speech enhancement, noise cancellation and codecs",
+    "EEG and ECG analysis for diagnosis",
+    "Radar target detection and synthetic aperture imaging"
+  ],
+  "industryIds": [
+    "industry-telecommunications",
+    "industry-medical-devices",
+    "industry-oil-and-gas",
+    "industry-media-and-entertainment",
+    "industry-aerospace",
+    "industry-electronics",
+    "industry-healthcare"
+  ],
+  "toolIds": [
+    "tool-scipy",
+    "tool-numpy",
+    "tool-librosa",
+    "tool-gnu-radio",
+    "tool-matlab",
+    "tool-obspy",
+    "tool-mne-python",
+    "tool-opencv"
+  ],
+  "educationalExamples": [
+    "Compute the FFT of a recorded musical note and identify its fundamental and harmonics",
+    "Design a low-pass Butterworth filter to remove 50/60 Hz hum from an ECG recording",
+    "Demonstrate aliasing by undersampling a sine wave and hearing the wrong pitch"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-fast-fourier-transform",
+      "name": "Fast Fourier transform",
+      "description": "Computes the discrete Fourier transform by recursively splitting it into smaller transforms (Cooley–Tukey), the workhorse of spectral analysis and fast convolution.",
+      "useCase": "Spectral analysis, fast convolution, spectral PDE solvers",
+      "complexity": "O(N log N)"
+    },
+    {
+      "id": "algorithm-fir-iir-filter-design",
+      "name": "FIR and IIR digital filter design",
+      "description": "Designs finite impulse response filters (windowing, Parks–McClellan) with linear phase or infinite impulse response filters (Butterworth, Chebyshev, elliptic) with low order.",
+      "useCase": "Noise removal and band selection in sensors and audio"
+    },
+    {
+      "id": "algorithm-short-time-fourier-transform",
+      "name": "Short-time Fourier transform and spectrograms",
+      "description": "Applies windowed FFTs over sliding segments to reveal how frequency content evolves in time.",
+      "useCase": "Speech, music, vibration and bioacoustic analysis"
+    },
+    {
+      "id": "algorithm-wavelet-transform",
+      "name": "Wavelet transform",
+      "description": "Decomposes signals into scaled and shifted wavelets, providing multiresolution time–frequency localization; fast discrete wavelet transforms use filter banks.",
+      "useCase": "Denoising, transient detection and image compression (JPEG 2000)",
+      "complexity": "O(N) for the discrete wavelet transform"
+    },
+    {
+      "id": "algorithm-wiener-filtering",
+      "name": "Wiener filtering",
+      "description": "Linear minimum mean-square-error filter derived from signal and noise power spectra.",
+      "useCase": "Deblurring and noise reduction when spectra are known"
+    },
+    {
+      "id": "algorithm-matched-filtering",
+      "name": "Matched filtering and detection",
+      "description": "Correlates the received signal with a known template to maximize signal-to-noise ratio for detection.",
+      "useCase": "Radar, sonar, gravitational-wave detection, communications"
+    },
+    {
+      "id": "algorithm-beamforming",
+      "name": "Array beamforming",
+      "description": "Combines signals from sensor arrays with delays and weights to steer sensitivity toward directions (delay-and-sum, MVDR).",
+      "useCase": "Microphone arrays, 5G antennas, ultrasound and sonar"
+    },
+    {
+      "id": "algorithm-compressed-sensing",
+      "name": "Compressed sensing",
+      "description": "Recovers sparse signals from far fewer random measurements than Nyquist requires by L1 minimization or greedy pursuit.",
+      "useCase": "Accelerated MRI and single-pixel imaging"
+    },
+    {
+      "id": "algorithm-adaptive-filtering-lms",
+      "name": "Adaptive filtering (LMS, RLS)",
+      "description": "Filters whose coefficients update online to minimize error, using least-mean-squares or recursive least-squares algorithms.",
+      "useCase": "Echo cancellation, active noise control, channel equalization"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-time-series-modeling",
+    "method-information-theory",
+    "method-inverse-problems",
+    "method-control-theory",
+    "method-machine-learning"
+  ],
+  "equations": [
+    {
+      "name": "Discrete Fourier transform",
+      "latex": "X_k = \\sum_{n=0}^{N-1} x_n\\, e^{-2\\pi i k n / N}, \\quad k = 0, \\dots, N-1",
+      "description": "Represents N samples as a sum of complex sinusoids at N equally spaced frequencies; computed efficiently by the FFT.",
+      "variables": [
+        {
+          "symbol": "x_n",
+          "meaning": "signal samples"
+        },
+        {
+          "symbol": "X_k",
+          "meaning": "frequency coefficients"
+        }
+      ]
+    },
+    {
+      "name": "Nyquist–Shannon sampling condition",
+      "latex": "f_s > 2 f_{\\max}",
+      "description": "A band-limited signal can be perfectly reconstructed from samples taken faster than twice its highest frequency.",
+      "variables": [
+        {
+          "symbol": "f_s",
+          "meaning": "sampling rate"
+        },
+        {
+          "symbol": "f_{\\max}",
+          "meaning": "highest frequency present"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Discrete-Time Signal Processing",
+      "authors": [
+        "Alan V. Oppenheim",
+        "Ronald W. Schafer"
+      ],
+      "year": 2010,
+      "type": "book",
+      "publisher": "Pearson"
+    },
+    {
+      "title": "An algorithm for the machine calculation of complex Fourier series",
+      "authors": [
+        "James W. Cooley",
+        "John W. Tukey"
+      ],
+      "year": 1965,
+      "type": "article",
+      "venue": "Mathematics of Computation",
+      "peerReviewed": true,
+      "doi": "10.1090/S0025-5718-1965-0178586-1"
+    },
+    {
+      "title": "A Wavelet Tour of Signal Processing: The Sparse Way",
+      "authors": [
+        "Stéphane Mallat"
+      ],
+      "year": 2009,
+      "type": "book",
+      "publisher": "Academic Press"
+    },
+    {
+      "title": "Compressed sensing",
+      "authors": [
+        "David L. Donoho"
+      ],
+      "year": 2006,
+      "type": "article",
+      "venue": "IEEE Transactions on Information Theory",
+      "peerReviewed": true,
+      "doi": "10.1109/TIT.2006.871582"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "FFT",
+    "filtering",
+    "spectral analysis",
+    "wavelets",
+    "sampling",
+    "compressed sensing"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

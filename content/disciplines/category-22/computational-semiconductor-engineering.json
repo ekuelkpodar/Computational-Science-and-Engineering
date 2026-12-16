@@ -1,0 +1,114 @@
+{
+  "id": "discipline-computational-semiconductor-engineering",
+  "slug": "computational-semiconductor-engineering",
+  "name": "Computational semiconductor engineering",
+  "aliases": ["Process TCAD", "Semiconductor process simulation", "Computational semiconductor manufacturing"],
+  "primaryCategoryId": "category-22",
+  "categoryIds": ["category-22"],
+  "summary": "Computational semiconductor engineering simulates and optimizes the manufacturing steps that build chips — lithography, implantation, diffusion, oxidation, etching and deposition — and the yield of the resulting wafers.",
+  "beginnerExplanation": "A modern chip is built layer by layer through hundreds of steps: light patterns are projected onto the wafer, atoms are shot into the silicon, layers are grown, etched away and filled in. Each step must be controlled to within a few atoms. Computational semiconductor engineering simulates these manufacturing steps so engineers can predict the exact shapes and impurity distributions they will produce. It also helps correct mask patterns so they print properly, and analyzes factory data to find why some chips on a wafer fail.",
+  "technicalExplanation": "Where computational electronics asks how a finished device conducts current, semiconductor engineering asks how the device is made. Process TCAD models ion implantation with analytical moment-based profiles (Gaussian, Pearson IV) or binary-collision Monte Carlo that tracks channeling and damage; dopant diffusion and activation through coupled reaction–diffusion equations for dopants, interstitials and vacancies (transient enhanced diffusion); thermal oxidation via the Deal–Grove model and its stress-dependent extensions; and etching and deposition via level-set or cellular topography models with flux and surface-reaction kinetics. Lithography simulation computes aerial images with Hopkins partially coherent imaging theory (sum of coherent systems decomposition) and resist chemistry with exposure, post-exposure-bake diffusion and development models. Computational lithography — optical proximity correction, source–mask optimization and inverse lithography — solves large inverse problems to pre-distort masks so that printed features match design intent across process windows. At the fab level, statistical process control, virtual metrology, run-to-run control and machine-learning defect classification analyze sensor and inspection data, while yield models (Poisson, negative-binomial with critical area analysis) connect defect densities to the fraction of working dies.",
+  "studies": "The physics, chemistry and statistics of semiconductor fabrication processes — lithography, implantation, diffusion, oxidation, deposition and etching — and their impact on device structures, variability and manufacturing yield.",
+  "uses": [
+    "Predicting dopant profiles and junction depths after implant and anneal",
+    "Correcting photomasks with optical proximity correction and inverse lithography",
+    "Optimizing etch and deposition recipes for target feature profiles",
+    "Modeling and improving wafer yield using defect and critical-area analysis",
+    "Virtual metrology and run-to-run control in production"
+  ],
+  "problemsSolved": [
+    "Printed features that deviate from design due to optical diffraction",
+    "Excessive dopant diffusion that degrades scaled transistors",
+    "Long and costly experimental process-development cycles",
+    "Yield losses from systematic and random defects",
+    "Drift in equipment performance between maintenance cycles"
+  ],
+  "buildIdeas": [
+    "A Deal–Grove oxide-thickness calculator compared with published dry and wet oxidation data",
+    "A 1D finite-difference dopant diffusion simulator for drive-in anneals",
+    "A coherent aerial-image simulator for line–space patterns showing the effect of numerical aperture",
+    "A Poisson yield model estimating die yield from defect density and die area"
+  ],
+  "inputs": ["Process recipes (doses, energies, temperatures, times, gas flows)", "Mask layouts", "Optical system parameters (wavelength, NA, illumination)", "Material and reaction-rate parameters", "Inline metrology, sensor and defect inspection data"],
+  "outputs": ["Dopant and defect concentration profiles", "Oxide and film thicknesses", "Etched and deposited feature topographies", "Aerial images, printed contours and corrected masks", "Yield predictions and process windows"],
+  "howItWorks": {
+    "inputs": "Process flows and recipes, mask layouts, optical settings and calibrated material parameters describe how the wafer will be processed.",
+    "model": "Continuum and atomistic models of implantation, diffusion, oxidation and topography evolution, partially coherent imaging and resist models, plus statistical yield models.",
+    "processing": "Each process step is simulated in sequence on the evolving structure; lithography and OPC iterate mask corrections; fab data are analyzed statistically to calibrate and monitor processes.",
+    "outputs": "Simulated device structures feed device simulation, corrected masks go to mask shops, and yield and control models guide manufacturing decisions."
+  },
+  "conceptIds": [
+    "concept-deal-grove-model",
+    "concept-ion-implantation-range-distribution",
+    "concept-optical-proximity-correction",
+    "concept-ficks-law",
+    "concept-level-set-method",
+    "concept-poisson-yield-model"
+  ],
+  "mathematicalFoundationIds": ["math-partial-differential-equations", "math-fourier-analysis", "math-statistics", "math-optimization-theory", "math-numerical-analysis"],
+  "algorithms": ["Binary-collision approximation Monte Carlo for implantation", "Implicit finite-difference reaction–diffusion solvers", "Level-set topography evolution", "Sum-of-coherent-systems aerial-image computation", "Model-based and inverse optical proximity correction"],
+  "models": ["Pearson IV implantation profiles", "Five-stream dopant–point defect diffusion models", "Deal–Grove oxidation model", "Hopkins partially coherent imaging model", "Negative-binomial yield model with critical area"],
+  "methodIds": ["method-differential-equations", "method-inverse-problems", "method-mathematical-optimization", "method-statistical-inference", "method-machine-learning", "method-monte-carlo-simulation"],
+  "industries": [
+    { "id": "industry-semiconductor-manufacturing", "explanation": "Fabs depend on process simulation, computational lithography and yield analytics to develop new nodes quickly and keep billion-dollar production lines profitable." },
+    { "id": "industry-electronics", "explanation": "Fabless companies use manufacturability analysis and lithography-aware checks so that their layouts print reliably at the foundry." },
+    { "id": "industry-materials-science", "explanation": "New films, dopants and etch chemistries are screened with process models before costly integration into a fab." },
+    { "id": "industry-renewable-energy", "explanation": "Solar-cell manufacturers simulate diffusion, passivation and texturing processes to raise cell efficiency at low cost." }
+  ],
+  "applications": [
+    "Optical proximity correction for advanced lithography nodes",
+    "Ultra-shallow junction formation by implant and laser anneal",
+    "Etch-profile prediction for high-aspect-ratio 3D NAND structures",
+    "Virtual metrology and fault detection in production",
+    "Yield ramp analysis for new technology nodes"
+  ],
+  "toolIds": ["tool-python", "tool-numpy", "tool-scipy", "tool-scikit-learn", "tool-pytorch", "tool-matlab", "tool-openmp"],
+  "datasets": ["SECOM semiconductor manufacturing dataset (UCI repository)", "WM-811K wafer map dataset", "Published SRIM stopping-power tables for ion ranges"],
+  "relatedDisciplines": [
+    { "id": "discipline-computational-electronics", "explanation": "Device simulation takes the structures and doping profiles produced by process simulation and computes electrical behavior." },
+    { "id": "discipline-computational-microelectronics", "explanation": "Process variability and lithography effects modeled here propagate into circuit-level variability analysis." },
+    { "id": "discipline-electronic-design-automation", "explanation": "Computational lithography and design-for-manufacturability checks form the boundary between EDA and fabrication." },
+    { "id": "discipline-computational-electronic-materials", "explanation": "Materials simulation supplies diffusion coefficients, reaction rates and film properties needed by process models." },
+    { "id": "discipline-computational-optics", "explanation": "Lithography simulation is applied optical imaging theory for partially coherent projection systems." },
+    { "id": "discipline-computational-quality-engineering", "explanation": "Statistical process control and yield analysis share methods with quality engineering in other manufacturing industries." }
+  ],
+  "prerequisites": ["Semiconductor fabrication processes", "Diffusion and transport phenomena", "Fourier optics", "Statistics"],
+  "prerequisiteIds": ["math-partial-differential-equations", "math-fourier-analysis", "math-statistics"],
+  "limitations": [
+    "Process models require extensive calibration to each fab's tools and recipes and lose accuracy when extrapolated.",
+    "Atomistic effects such as random dopant fluctuation and line-edge roughness are difficult to include in continuum simulators.",
+    "Full-chip computational lithography is computationally enormous and relies on approximate compact models.",
+    "Fab data are proprietary, noisy and imbalanced, which limits data-driven yield models."
+  ],
+  "difficulty": "advanced",
+  "careers": ["Process integration engineer", "Process TCAD engineer", "Computational lithography engineer", "Yield engineer", "Fab data scientist"],
+  "computationalRequirements": "1D/2D process simulations run in minutes; full-chip OPC and inverse lithography require large CPU/GPU clusters running for many hours per mask layer.",
+  "learningResources": [
+    { "title": "Silicon VLSI Technology: Fundamentals, Practice and Modeling", "type": "book", "authors": ["James D. Plummer", "Michael D. Deal", "Peter B. Griffin"] },
+    { "title": "Fundamental Principles of Optical Lithography", "type": "book", "authors": ["Chris Mack"] }
+  ],
+  "references": [
+    { "title": "Silicon VLSI Technology: Fundamentals, Practice and Modeling", "authors": ["James D. Plummer", "Michael D. Deal", "Peter B. Griffin"], "year": 2000, "type": "book", "publisher": "Prentice Hall" },
+    { "title": "General relationship for the thermal oxidation of silicon", "authors": ["B. E. Deal", "A. S. Grove"], "year": 1965, "type": "article", "venue": "Journal of Applied Physics", "doi": "10.1063/1.1713945", "peerReviewed": true },
+    { "title": "Fundamental Principles of Optical Lithography: The Science of Microfabrication", "authors": ["Chris Mack"], "year": 2007, "type": "book", "publisher": "Wiley" }
+  ],
+  "equations": [
+    {
+      "name": "Deal–Grove oxidation law",
+      "latex": "x_o^2 + A\\,x_o = B\\,(t + \\tau)",
+      "description": "Oxide thickness grows linearly at early times (reaction-limited) and parabolically at later times (diffusion-limited).",
+      "variables": [
+        { "symbol": "x_o", "meaning": "oxide thickness" },
+        { "symbol": "B", "meaning": "parabolic rate constant" },
+        { "symbol": "B/A", "meaning": "linear rate constant" },
+        { "symbol": "t", "meaning": "oxidation time" },
+        { "symbol": "\\tau", "meaning": "time shift accounting for initial oxide" }
+      ]
+    }
+  ],
+  "engineIds": ["engine-numerical", "engine-simulation", "engine-optimization", "engine-machine-learning"],
+  "keywords": ["process TCAD", "lithography", "optical proximity correction", "ion implantation", "dopant diffusion", "yield", "fab analytics"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

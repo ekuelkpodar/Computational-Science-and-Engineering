@@ -1,0 +1,79 @@
+{
+  "id": "concept-vc-dimension",
+  "slug": "vc-dimension",
+  "name": "Vapnik–Chervonenkis dimension",
+  "aliases": [],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-learning-theory"
+  ],
+  "plainDefinition": "A number that measures how flexible a family of classifiers is: the largest number of points it can label in every possible way.",
+  "scientificDefinition": "The VC dimension of a hypothesis class H of binary classifiers is the largest n such that some set of n points is shattered by H, i.e. all 2ⁿ labelings are realized by hypotheses in H. Finite VC dimension d characterizes PAC learnability, with sample complexity Θ((d + ln(1/δ))/ε) in the realizable case, via the Sauer–Shelah lemma bounding the growth function by O(n^d).",
+  "purpose": "It extends finite-class generalization bounds to infinite hypothesis classes such as linear separators, decision stumps or neural networks, quantifying the capacity term in the bias–complexity trade-off.",
+  "howItWorks": "To show VC dimension at least d, exhibit d points that can be shattered; to show it is less than d + 1, prove no d + 1 points can be. The growth function — the maximum number of distinct labelings on n points — is then polynomial rather than exponential, which yields uniform convergence of empirical to true error.",
+  "whyItMatters": "It underlies structural risk minimization and the original theory of support-vector machines, and gives a vocabulary for comparing the capacity of model families.",
+  "example": "Linear classifiers (half-planes) in the plane have VC dimension 3: any three non-collinear points can be labeled in all 8 ways by some line, but no line can produce the XOR labeling of four points at the corners of a square.",
+  "industryIds": [],
+  "relatedConceptIds": [
+    "concept-pac-learning",
+    "concept-rademacher-complexity",
+    "concept-bias-variance-tradeoff"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Sauer–Shelah lemma",
+    "latex": "\\Pi_{\\mathcal{H}}(n) \\;\\le\\; \\sum_{i=0}^{d}\\binom{n}{i} \\;\\le\\; \\left(\\frac{e n}{d}\\right)^{d}",
+    "description": "The number of distinct labelings a class of VC dimension d can produce on n points grows only polynomially in n.",
+    "variables": [
+      {
+        "symbol": "\\Pi_{\\mathcal{H}}(n)",
+        "meaning": "growth function of the class"
+      },
+      {
+        "symbol": "d",
+        "meaning": "VC dimension"
+      },
+      {
+        "symbol": "n",
+        "meaning": "number of points (n ≥ d)"
+      }
+    ]
+  },
+  "limitations": "VC bounds are distribution-free and therefore pessimistic; deep networks have VC dimension far larger than their training-set size yet generalize well, so VC theory alone cannot explain their behavior. It applies to binary classification and needs extensions (pseudo-dimension, fat-shattering) for real-valued outputs.",
+  "references": [
+    {
+      "title": "On the uniform convergence of relative frequencies of events to their probabilities",
+      "authors": [
+        "Vladimir N. Vapnik",
+        "Alexey Ya. Chervonenkis"
+      ],
+      "year": 1971,
+      "type": "article",
+      "venue": "Theory of Probability and Its Applications",
+      "peerReviewed": true
+    },
+    {
+      "title": "Understanding Machine Learning: From Theory to Algorithms",
+      "authors": [
+        "Shai Shalev-Shwartz",
+        "Shai Ben-David"
+      ],
+      "year": 2014,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "VC dimension",
+    "shattering",
+    "growth function",
+    "capacity"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

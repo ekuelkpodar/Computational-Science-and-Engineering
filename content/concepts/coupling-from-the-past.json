@@ -1,0 +1,58 @@
+{
+  "id": "concept-coupling-from-the-past",
+  "slug": "coupling-from-the-past",
+  "name": "Coupling from the past",
+  "aliases": [
+    "Perfect sampling",
+    "Propp–Wilson algorithm"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-probability",
+    "discipline-stochastic-simulation"
+  ],
+  "plainDefinition": "A clever simulation trick that produces a sample from a random process's long-run distribution exactly, with no guesswork about how long to run it.",
+  "scientificDefinition": "Coupling from the past (Propp–Wilson) runs coupled copies of a Markov chain from all initial states starting at time −T, using the same random inputs reused across restarts with T doubled each time, until all copies coalesce by time 0; the common state at time 0 is an exact draw from the stationary distribution. For monotone chains, tracking only the top and bottom states suffices.",
+  "purpose": "It provides perfect (exact) sampling for models such as the Ising model, random tilings and point processes, removing burn-in bias.",
+  "howItWorks": "Fix random numbers for each time step in the past. Simulate from time −T to 0 from every starting state (or the extreme states of a monotone order) using these numbers. If all trajectories agree at time 0, output that state; otherwise double T, reuse the existing random numbers for the most recent steps and generate new ones further back. Running forward from time 0 until coalescence would bias the output.",
+  "whyItMatters": "It shows that exact sampling from complex distributions is possible without knowing mixing times and gives a gold standard for validating MCMC.",
+  "example": "Exact samples of the two-dimensional Ising model below its critical temperature have been generated with monotone coupling from the past on lattices of thousands of spins.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-materials-science"
+  ],
+  "relatedConceptIds": [
+    "concept-markov-chain",
+    "concept-stationary-distribution",
+    "concept-markov-chain-monte-carlo"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-stochastic-modeling"
+  ],
+  "limitations": "Running time is random and can be enormous for slowly mixing chains, monotonicity or bounding chains are needed for large state spaces, and interrupting long runs biases the output.",
+  "references": [
+    {
+      "title": "Exact sampling with coupled Markov chains and applications to statistical mechanics",
+      "authors": [
+        "James Gary Propp",
+        "David Bruce Wilson"
+      ],
+      "year": 1996,
+      "type": "article",
+      "venue": "Random Structures & Algorithms",
+      "peerReviewed": true,
+      "doi": "10.1002/(SICI)1098-2418(199608/09)9:1/2<223::AID-RSA14>3.0.CO;2-O"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "exact sampling",
+    "coalescence",
+    "Ising model",
+    "monotone coupling"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

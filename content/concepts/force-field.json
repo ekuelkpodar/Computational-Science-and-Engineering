@@ -1,0 +1,105 @@
+{
+  "id": "concept-force-field",
+  "slug": "force-field",
+  "name": "Force field (molecular mechanics)",
+  "aliases": [
+    "molecular mechanics force field",
+    "MM potential"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-molecular-dynamics",
+    "discipline-molecular-modeling",
+    "discipline-computational-biochemistry",
+    "discipline-computational-polymer-chemistry",
+    "discipline-computational-supramolecular-chemistry"
+  ],
+  "plainDefinition": "A set of simple formulas and fitted numbers that approximate the energy of a molecule from its bond lengths, angles, twists and the attraction and repulsion between atoms, so huge systems can be simulated quickly.",
+  "scientificDefinition": "A molecular-mechanics force field is an analytical potential energy function U(R) composed of bonded terms (harmonic bonds and angles, periodic torsions, impropers) and nonbonded terms (Lennard-Jones van der Waals and Coulomb interactions between fixed or polarizable partial charges), with parameters assigned by atom type and fitted to quantum-chemical and experimental data; examples include AMBER, CHARMM, OPLS-AA, GROMOS and GAFF.",
+  "purpose": "Force fields make simulations of proteins, membranes, polymers and liquids with 10^4–10^8 atoms over nanoseconds to milliseconds feasible.",
+  "howItWorks": "Each atom is assigned a type based on element and chemical environment; bonded parameters come from QM scans and vibrational data, charges from electrostatic-potential fits, and Lennard-Jones parameters from liquid densities and heats of vaporization. The energy and forces are evaluated analytically at each MD or minimization step; long-range electrostatics are handled by Ewald methods. Polarizable (Drude, AMOEBA), reactive (ReaxFF) and machine-learned potentials extend the class.",
+  "whyItMatters": "Nearly all biomolecular simulation, drug-binding free-energy calculation and polymer property prediction depend on the quality of the force field.",
+  "example": "Simulating a 100,000-atom solvated protein–ligand complex for a microsecond with the AMBER ff19SB force field on GPUs reveals how the ligand's binding pose fluctuates.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-biotechnology",
+    "industry-chemicals",
+    "industry-materials-science"
+  ],
+  "relatedConceptIds": [
+    "concept-lennard-jones-potential",
+    "concept-particle-mesh-ewald",
+    "concept-population-analysis",
+    "concept-velocity-verlet-algorithm",
+    "concept-coarse-grained-model"
+  ],
+  "methodIds": [
+    "method-molecular-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Class I force-field energy",
+    "latex": "U = \\sum_{\\text{bonds}} k_b(r - r_0)^2 + \\sum_{\\text{angles}} k_\\theta(\\theta - \\theta_0)^2 + \\sum_{\\text{dihedrals}} \\frac{V_n}{2}[1 + \\cos(n\\phi - \\gamma)] + \\sum_{i<j}\\left[4\\epsilon_{ij}\\left(\\frac{\\sigma_{ij}^{12}}{r_{ij}^{12}} - \\frac{\\sigma_{ij}^{6}}{r_{ij}^{6}}\\right) + \\frac{q_i q_j}{4\\pi\\varepsilon_0 r_{ij}}\\right]",
+    "description": "Bond stretching, angle bending and torsions plus Lennard-Jones and Coulomb nonbonded terms.",
+    "variables": [
+      {
+        "symbol": "k_b,k_\\theta",
+        "meaning": "bond and angle force constants"
+      },
+      {
+        "symbol": "V_n,n,\\gamma",
+        "meaning": "torsion barrier, periodicity and phase"
+      },
+      {
+        "symbol": "\\epsilon_{ij},\\sigma_{ij}",
+        "meaning": "Lennard-Jones well depth and size"
+      },
+      {
+        "symbol": "q_i",
+        "meaning": "partial charge"
+      }
+    ]
+  },
+  "limitations": "Fixed-charge force fields cannot break bonds or respond to changing polarization; parameters transfer imperfectly to new chemistries (metal ions, unusual ligands); and errors in torsions or nonbonded balance bias conformational ensembles.",
+  "references": [
+    {
+      "title": "A second generation force field for the simulation of proteins, nucleic acids, and organic molecules",
+      "authors": [
+        "Wendy D. Cornell",
+        "Piotr Cieplak",
+        "Christopher I. Bayly",
+        "Ian R. Gould",
+        "Kenneth M. Merz",
+        "David M. Ferguson",
+        "David C. Spellmeyer",
+        "Thomas Fox",
+        "James W. Caldwell",
+        "Peter A. Kollman"
+      ],
+      "year": 1995,
+      "type": "article",
+      "venue": "Journal of the American Chemical Society",
+      "doi": "10.1021/ja00124a002",
+      "peerReviewed": true
+    },
+    {
+      "title": "Molecular Modelling: Principles and Applications",
+      "authors": [
+        "Andrew R. Leach"
+      ],
+      "year": 2001,
+      "type": "book",
+      "publisher": "Pearson Education"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "molecular mechanics",
+    "AMBER",
+    "CHARMM",
+    "OPLS",
+    "interatomic potential"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,85 @@
+{
+  "id": "concept-model-predictive-control",
+  "slug": "model-predictive-control",
+  "name": "Model predictive control",
+  "aliases": [
+    "MPC",
+    "receding horizon control"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-process-systems-engineering",
+    "discipline-computational-process-engineering"
+  ],
+  "plainDefinition": "A control strategy that repeatedly uses a model to look ahead, plans the best sequence of moves, applies the first one and then replans.",
+  "scientificDefinition": "Model predictive control (MPC) solves, at each sampling instant, a finite-horizon constrained optimal control problem using a dynamic process model and current state estimates, implements the first control move, and repeats in a receding-horizon fashion; linear MPC solves a quadratic program, nonlinear MPC a nonlinear program.",
+  "purpose": "It handles multivariable interactions, time delays and hard constraints on inputs and outputs explicitly, allowing processes to run closer to profitable limits than single-loop PID control.",
+  "howItWorks": "An identified step-response or state-space model predicts how outputs respond to future input moves. The optimizer chooses moves that minimize deviation from targets plus move penalties subject to constraints, using feedback from measurements through a state estimator or bias update to correct model mismatch.",
+  "whyItMatters": "MPC is the dominant advanced control technology in refining and petrochemicals and is spreading to pharmaceuticals, buildings and energy systems.",
+  "example": "On a crude distillation unit, MPC manipulates furnace outlet temperature and side-draw rates to maximize valuable diesel yield while keeping product boiling-point specifications within limits.",
+  "industryIds": [
+    "industry-chemicals",
+    "industry-oil-and-gas",
+    "industry-energy",
+    "industry-pharmaceuticals"
+  ],
+  "relatedConceptIds": [
+    "concept-real-time-optimization",
+    "concept-degrees-of-freedom-analysis"
+  ],
+  "methodIds": [
+    "method-control-theory",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Receding-horizon optimal control problem",
+    "latex": "\\min_{u_{0:N-1}} \\sum_{k=0}^{N-1} \\ell(x_k,u_k) + V_f(x_N)\\;\\;\\text{s.t.}\\;\\; x_{k+1}=f(x_k,u_k),\\; x_k\\in\\mathcal{X},\\; u_k\\in\\mathcal{U}",
+    "description": "At each sample the controller minimizes stage costs over a horizon N under model and constraint satisfaction.",
+    "variables": [
+      {
+        "symbol": "x_k",
+        "meaning": "predicted state"
+      },
+      {
+        "symbol": "u_k",
+        "meaning": "control input"
+      },
+      {
+        "symbol": "\\ell",
+        "meaning": "stage cost"
+      },
+      {
+        "symbol": "V_f",
+        "meaning": "terminal cost"
+      },
+      {
+        "symbol": "f",
+        "meaning": "process model"
+      }
+    ]
+  },
+  "limitations": "Performance depends on model quality; plant changes degrade it, and nonlinear MPC can be computationally demanding for fast or large systems. Stability and recursive feasibility require careful design of terminal costs and constraints.",
+  "references": [
+    {
+      "title": "Model Predictive Control: Theory, Computation, and Design",
+      "authors": [
+        "James B. Rawlings",
+        "David Q. Mayne",
+        "Moritz M. Diehl"
+      ],
+      "type": "book",
+      "year": 2017,
+      "publisher": "Nob Hill Publishing"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "advanced process control",
+    "constraints",
+    "optimization",
+    "receding horizon"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

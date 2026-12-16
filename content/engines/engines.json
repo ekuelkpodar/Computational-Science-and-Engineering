@@ -1,0 +1,1177 @@
+[
+  {
+    "id": "engine-mathematical",
+    "slug": "mathematical",
+    "name": "Mathematical engine",
+    "status": "proposed",
+    "purpose": "Proposed component for exact symbolic manipulation of model equations: simplification, differentiation, integration, solving and code generation.",
+    "description": "This proposed engine would let the Universal Scientific Discovery Engine treat equations as data. It would parse model expressions, check dimensional consistency, simplify and transform them, derive Jacobians and adjoints symbolically, find closed-form or series solutions where they exist, and generate numerical code for other engines. It would act as the exact-arithmetic counterpart of the numerical engine, handing off problems that have no symbolic solution. It is a design target only; no implementation exists.",
+    "inputs": [
+      "Symbolic model expressions or equation systems",
+      "Variable declarations with units and domains",
+      "Transformation requests (simplify, differentiate, solve, expand, non-dimensionalize)"
+    ],
+    "outputs": [
+      "Simplified or transformed expressions",
+      "Closed-form solutions or series expansions where available",
+      "Symbolic Jacobians and Hessians",
+      "Generated numerical code for downstream engines"
+    ],
+    "methodIds": [
+      "method-symbolic-computation",
+      "method-differential-equations",
+      "method-linear-algebra"
+    ],
+    "modelFamilies": [
+      "Computer algebra over polynomial and rational function fields",
+      "Term-rewriting systems",
+      "Gröbner-basis and resultant solvers",
+      "Series and asymptotic expansion"
+    ],
+    "validationRequirements": [
+      "Cross-check symbolic results by numerical evaluation at random points",
+      "Unit and dimensional-consistency checks on every transformed expression",
+      "Regression tests against established computer algebra systems"
+    ],
+    "computationalRequirements": "Mostly single-node CPU work, but expression swell can cause memory and time to grow combinatorially; needs timeouts and size limits.",
+    "keywords": [
+      "computer algebra",
+      "symbolic differentiation",
+      "code generation"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-numerical",
+    "slug": "numerical",
+    "name": "Numerical engine",
+    "status": "proposed",
+    "purpose": "Proposed component for robust approximate solution of continuous mathematical problems: linear systems, nonlinear equations, quadrature, ODEs and PDEs.",
+    "description": "The proposed numerical engine would provide the discretization and solver layer on which simulation, optimization and machine learning engines depend. It would select and configure methods — sparse direct and Krylov solvers with preconditioners, Newton-type nonlinear solvers, adaptive quadrature, explicit and implicit time integrators, finite difference, volume and element discretizations — and report error estimates and convergence diagnostics alongside results. A key design goal would be automatic method selection based on problem structure (stiffness, symmetry, conditioning). This engine is proposed and not implemented.",
+    "inputs": [
+      "Discretized or continuous problem specification (equations, domain, boundary and initial conditions)",
+      "Tolerances and accuracy targets",
+      "Hardware and time budgets"
+    ],
+    "outputs": [
+      "Numerical solution fields or vectors",
+      "A posteriori error estimates and convergence histories",
+      "Solver diagnostics (iterations, condition estimates, stability warnings)"
+    ],
+    "methodIds": [
+      "method-numerical-methods",
+      "method-linear-algebra",
+      "method-differential-equations"
+    ],
+    "modelFamilies": [
+      "Finite difference, finite volume and finite element discretizations",
+      "Krylov subspace solvers with multigrid and incomplete-factorization preconditioners",
+      "Runge–Kutta and BDF time integrators",
+      "Newton and quasi-Newton nonlinear solvers"
+    ],
+    "validationRequirements": [
+      "Method-of-manufactured-solutions tests demonstrating expected order of accuracy",
+      "Mesh and time-step refinement studies",
+      "Benchmark comparison with reference solutions",
+      "Floating-point reproducibility checks across hardware"
+    ],
+    "computationalRequirements": "Ranges from laptop to supercomputer; large PDE problems need distributed-memory parallelism (MPI), GPU acceleration and scalable preconditioners.",
+    "keywords": [
+      "discretization",
+      "solvers",
+      "convergence",
+      "error estimation"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-statistical",
+    "slug": "statistical",
+    "name": "Statistical engine",
+    "status": "proposed",
+    "purpose": "Proposed component for estimating quantities from data, testing hypotheses and quantifying the reliability of conclusions drawn by other engines.",
+    "description": "This proposed engine would supply the inferential layer of the discovery engine: data quality checks, descriptive summaries, regression and generalized linear models, mixed-effects models, hypothesis tests with multiple-comparison control, resampling (bootstrap, permutation) and model selection. It would attach calibrated uncertainty to every estimate and flag common pitfalls — confounding, small samples, p-hacking, distribution shift — before results are passed to hypothesis-generation or decision engines. No implementation exists; this is a planning description.",
+    "inputs": [
+      "Tabular, time-series or grouped observational and experimental data",
+      "Model or hypothesis specifications",
+      "Significance levels and analysis plans"
+    ],
+    "outputs": [
+      "Parameter estimates with confidence intervals",
+      "Test statistics and adjusted p-values",
+      "Model comparison scores (AIC, BIC, cross-validation error)",
+      "Diagnostic plots and assumption-check reports"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-time-series-modeling",
+      "method-spatial-modeling"
+    ],
+    "modelFamilies": [
+      "Linear and generalized linear models",
+      "Mixed-effects and hierarchical models",
+      "Nonparametric and resampling methods",
+      "Survival models"
+    ],
+    "validationRequirements": [
+      "Coverage tests of interval estimates on simulated data with known truth",
+      "Type I error and power checks",
+      "Reproduction of published analyses on public datasets",
+      "Pre-registration of analysis plans for confirmatory use"
+    ],
+    "computationalRequirements": "Usually modest CPU and memory; resampling and cross-validation are embarrassingly parallel and scale with data size and replicate count.",
+    "keywords": [
+      "estimation",
+      "hypothesis testing",
+      "regression",
+      "resampling"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-probability",
+    "slug": "probability",
+    "name": "Probability engine",
+    "status": "proposed",
+    "purpose": "Proposed component for representing uncertain quantities as probability distributions and computing with them: sampling, conditioning, marginalization and propagation.",
+    "description": "The proposed probability engine would provide a common representation for uncertainty across the system — parametric distributions, mixtures, empirical samples, copulas and probabilistic graphical models — together with operations to sample, condition on evidence, marginalize and compute expectations and tail probabilities. It would serve the Bayesian inference, uncertainty quantification, decision and simulation engines, and would support probabilistic programming so that stochastic models can be written declaratively. It is not implemented.",
+    "inputs": [
+      "Distribution specifications or samples",
+      "Probabilistic model structure (graphical model or probabilistic program)",
+      "Evidence or observed values to condition on"
+    ],
+    "outputs": [
+      "Samples from prior, conditional or posterior distributions",
+      "Marginal and conditional probabilities and expectations",
+      "Tail and rare-event probability estimates"
+    ],
+    "methodIds": [
+      "method-monte-carlo-simulation",
+      "method-stochastic-modeling",
+      "method-statistical-inference"
+    ],
+    "modelFamilies": [
+      "Parametric distribution families and copulas",
+      "Bayesian networks and Markov random fields",
+      "Probabilistic programs",
+      "Markov chain Monte Carlo and sequential Monte Carlo samplers"
+    ],
+    "validationRequirements": [
+      "Comparison against analytic results for tractable distributions",
+      "MCMC convergence diagnostics such as R-hat and effective sample size",
+      "Simulation-based calibration of inference procedures"
+    ],
+    "computationalRequirements": "Sampling-heavy workloads; benefits from vectorized and GPU-parallel random number generation and parallel independent chains.",
+    "keywords": [
+      "probability distribution",
+      "sampling",
+      "probabilistic programming",
+      "graphical models"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-graph",
+    "slug": "graph",
+    "name": "Graph engine",
+    "status": "proposed",
+    "purpose": "Proposed component for storing and analyzing networks of entities and relationships, from molecules and infrastructure to citation and knowledge graphs.",
+    "description": "This proposed engine would load, store and query large graphs and run graph algorithms: shortest paths, connectivity, centrality, community detection, motif counting, spectral analysis, graph matching and graph embeddings. It would also support graph neural networks for learning on relational data. Within the discovery engine it would analyze both scientific networks (metabolic, power, transport, social) and the knowledge graph that links concepts, methods and evidence. It is a proposal only and has not been built.",
+    "inputs": [
+      "Node and edge lists with attributes",
+      "Graph queries or algorithm requests",
+      "Optional node features for learning tasks"
+    ],
+    "outputs": [
+      "Network metrics (degree, centrality, clustering, assortativity)",
+      "Communities, paths and subgraph matches",
+      "Node, edge or graph embeddings and predictions"
+    ],
+    "methodIds": [
+      "method-network-modeling",
+      "method-machine-learning",
+      "method-linear-algebra"
+    ],
+    "modelFamilies": [
+      "Random-graph null models (Erdős–Rényi, configuration, stochastic block models)",
+      "Spectral graph methods",
+      "Graph neural networks",
+      "Property-graph and RDF data models"
+    ],
+    "validationRequirements": [
+      "Comparison of metrics with reference implementations on benchmark graphs",
+      "Null-model significance testing of detected structure",
+      "Benchmarking link prediction and node classification on held-out data"
+    ],
+    "computationalRequirements": "Memory-bound for large graphs; billion-edge graphs need distributed or out-of-core processing and cache-efficient sparse formats.",
+    "keywords": [
+      "networks",
+      "centrality",
+      "community detection",
+      "graph neural networks"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-network-dynamics",
+    "slug": "network-dynamics",
+    "name": "Network dynamics engine",
+    "status": "proposed",
+    "purpose": "Proposed component for simulating processes that unfold on networks, such as epidemics, cascading failures, synchronization and opinion spread.",
+    "description": "The proposed network dynamics engine would couple graph structure from the graph engine with dynamical rules on nodes and edges: compartmental epidemic models on contact networks, threshold and cascade models of failures and adoption, coupled oscillators and synchronization, consensus and opinion dynamics, and flows on infrastructure networks. It would support both deterministic mean-field approximations and stochastic event-driven simulation, and temporal or adaptive networks whose structure changes. No implementation exists.",
+    "inputs": [
+      "Static, temporal or multilayer network",
+      "Node and edge dynamical rules and parameters",
+      "Initial conditions and interventions (e.g. node removal, vaccination)"
+    ],
+    "outputs": [
+      "Time series of node states and aggregate quantities",
+      "Outbreak or cascade size distributions",
+      "Critical thresholds and sensitivity to interventions"
+    ],
+    "methodIds": [
+      "method-network-modeling",
+      "method-dynamical-systems",
+      "method-stochastic-modeling"
+    ],
+    "modelFamilies": [
+      "SIR/SEIR models on networks",
+      "Threshold and cascade models",
+      "Kuramoto coupled oscillators",
+      "Voter and bounded-confidence opinion models"
+    ],
+    "validationRequirements": [
+      "Agreement with mean-field and analytic thresholds in limiting cases",
+      "Calibration against observed outbreak or failure data",
+      "Convergence with respect to number of stochastic realizations"
+    ],
+    "computationalRequirements": "Stochastic simulations need many realizations on large graphs; parallelizes across realizations, with event-driven algorithms for efficiency.",
+    "keywords": [
+      "epidemics on networks",
+      "cascades",
+      "synchronization",
+      "contagion"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-propagation",
+    "slug": "propagation",
+    "name": "Propagation engine",
+    "status": "proposed",
+    "purpose": "Proposed component for tracing how signals, effects, uncertainties and evidence spread through chains of coupled models, systems and causal links.",
+    "description": "The proposed propagation engine would answer the question 'if this changes, what else changes, and by how much?' It would push perturbations through linked models, dependency graphs and supply or infrastructure networks, using forward sensitivity analysis, adjoint methods, belief propagation and shock-propagation models. It would also track provenance, so that the effect of revising one dataset or assumption on downstream conclusions can be identified. It is a proposed design that has not been implemented.",
+    "inputs": [
+      "Dependency or coupling graph between models and variables",
+      "Perturbations, shocks or changed inputs",
+      "Sensitivity and coupling coefficients or model interfaces"
+    ],
+    "outputs": [
+      "Affected variables and magnitudes of propagated effects",
+      "Sensitivity indices and impact rankings",
+      "Provenance trails linking inputs to conclusions"
+    ],
+    "methodIds": [
+      "method-network-modeling",
+      "method-uncertainty-quantification",
+      "method-system-dynamics"
+    ],
+    "modelFamilies": [
+      "Input–output and shock-propagation models",
+      "Belief propagation on factor graphs",
+      "Forward and adjoint sensitivity models",
+      "Fault-tree and dependency models"
+    ],
+    "validationRequirements": [
+      "Comparison of linearized propagation with full model re-runs",
+      "Back-testing on historical shocks or failures",
+      "Consistency checks on provenance completeness"
+    ],
+    "computationalRequirements": "Linear propagation is cheap; nonlinear propagation through expensive coupled models may require surrogate models and parallel re-runs.",
+    "keywords": [
+      "sensitivity",
+      "cascading effects",
+      "provenance",
+      "belief propagation"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-simulation",
+    "slug": "simulation",
+    "name": "Simulation engine",
+    "status": "proposed",
+    "purpose": "Proposed orchestration layer for running mechanistic simulations — continuous, discrete-event and hybrid — and managing their ensembles, coupling and outputs.",
+    "description": "This proposed engine would configure and execute simulation models drawn from many domains: ODE and PDE solvers, discrete-event models, system dynamics models, cellular automata and molecular or multiphysics codes. It would manage parameter sweeps and ensembles, coupling between models at different scales, checkpointing, and standardized output for analysis by statistical, UQ and visualization engines. It would rely on the numerical engine for solvers and on external established codes for specialized physics. It is not implemented.",
+    "inputs": [
+      "Model definition or reference to an external simulation code",
+      "Parameters, initial and boundary conditions",
+      "Experiment design (sweeps, ensembles, scenarios)"
+    ],
+    "outputs": [
+      "Simulated state trajectories and fields",
+      "Ensemble statistics and scenario comparisons",
+      "Run metadata and provenance records"
+    ],
+    "methodIds": [
+      "method-discrete-event-simulation",
+      "method-system-dynamics",
+      "method-multiphysics-modeling",
+      "method-multiscale-modeling",
+      "method-cellular-automata"
+    ],
+    "modelFamilies": [
+      "Continuous ODE/PDE models",
+      "Discrete-event and queueing models",
+      "System dynamics stock-and-flow models",
+      "Coupled multiscale and multiphysics models"
+    ],
+    "validationRequirements": [
+      "Code verification via convergence and manufactured-solution tests",
+      "Validation against experimental or observational data",
+      "Reproducibility of reruns from stored provenance"
+    ],
+    "computationalRequirements": "Highly variable: from seconds on a laptop to large HPC allocations; requires job scheduling, parallel ensembles and data management for large outputs.",
+    "keywords": [
+      "simulation",
+      "ensembles",
+      "multiphysics",
+      "orchestration"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-agent-based-modeling",
+    "slug": "agent-based-modeling",
+    "name": "Agent-based modeling engine",
+    "status": "proposed",
+    "purpose": "Proposed component for simulating populations of autonomous, heterogeneous agents whose local interactions generate emergent system-level behavior.",
+    "description": "The proposed agent-based modeling engine would let users define agents with states, decision rules and learning, place them in spatial or network environments, and simulate their interactions to study emergence — epidemics, traffic, markets, land use, ecosystems and organizational behavior. It would include tools for calibration against data, sensitivity analysis over rule parameters, and pattern-oriented validation. It would share network structures with the graph engine and output aggregate statistics to the statistical engine. This engine is proposed only.",
+    "inputs": [
+      "Agent types, attributes and behavioral rules",
+      "Environment (spatial grid, GIS layers or network)",
+      "Population synthesis data and initial conditions"
+    ],
+    "outputs": [
+      "Individual agent trajectories and event logs",
+      "Aggregate emergent patterns and time series",
+      "Distribution of outcomes across stochastic runs"
+    ],
+    "methodIds": [
+      "method-agent-based-modeling",
+      "method-stochastic-modeling",
+      "method-spatial-modeling",
+      "method-network-modeling"
+    ],
+    "modelFamilies": [
+      "Rule-based and utility-maximizing agents",
+      "Learning agents (reinforcement learning)",
+      "Spatially explicit individual-based models",
+      "Synthetic population models"
+    ],
+    "validationRequirements": [
+      "Pattern-oriented validation against multiple observed patterns",
+      "Global sensitivity analysis of behavioral parameters",
+      "Docking (cross-model comparison) and ODD-protocol documentation",
+      "Replication across random seeds"
+    ],
+    "computationalRequirements": "Scales with agent count and interaction density; millions of agents need parallel or GPU-based schedulers, and many replicates are required.",
+    "keywords": [
+      "agents",
+      "emergence",
+      "individual-based model",
+      "synthetic population"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-optimization",
+    "slug": "optimization",
+    "name": "Optimization engine",
+    "status": "proposed",
+    "purpose": "Proposed component for finding best designs, parameters, schedules or policies subject to constraints, across continuous, discrete and black-box problems.",
+    "description": "This proposed engine would formulate and solve optimization problems posed by other components: calibrating model parameters, designing experiments, allocating resources, optimizing shapes and processes, and searching hypothesis spaces. It would select among gradient-based nonlinear programming, linear and mixed-integer programming, constraint programming, evolutionary and swarm methods, and Bayesian optimization for expensive black-box objectives, and would return optimality certificates or bounds where possible. No implementation exists; this describes an intended capability.",
+    "inputs": [
+      "Objective function(s) and decision variables",
+      "Constraints and variable bounds",
+      "Gradients or a black-box evaluation interface"
+    ],
+    "outputs": [
+      "Optimal or near-optimal solutions",
+      "Pareto fronts for multi-objective problems",
+      "Duality gaps, bounds and sensitivity of the optimum to constraints"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-evolutionary-computation",
+      "method-swarm-intelligence",
+      "method-constraint-programming"
+    ],
+    "modelFamilies": [
+      "Linear, quadratic and mixed-integer programs",
+      "Gradient-based nonlinear programming (SQP, interior point)",
+      "Evolutionary and swarm metaheuristics",
+      "Bayesian optimization with Gaussian-process surrogates"
+    ],
+    "validationRequirements": [
+      "Benchmarking on standard problem libraries with known optima",
+      "Verification of constraint satisfaction and KKT conditions",
+      "Repeated runs to assess robustness of stochastic optimizers"
+    ],
+    "computationalRequirements": "From milliseconds for small convex problems to very large compute for mixed-integer or simulation-based optimization; parallel function evaluation is key.",
+    "keywords": [
+      "optimization",
+      "design",
+      "scheduling",
+      "Pareto front"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-causal-inference",
+    "slug": "causal-inference",
+    "name": "Causal inference engine",
+    "status": "proposed",
+    "purpose": "Proposed component for estimating cause-and-effect relationships from experimental and observational data and from causal graphs.",
+    "description": "The proposed causal inference engine would distinguish correlation from causation. It would encode causal assumptions as directed acyclic graphs, check identifiability of target effects, estimate average and heterogeneous treatment effects using adjustment, matching, instrumental variables, difference-in-differences, regression discontinuity and doubly robust methods, learn candidate causal structure from data, and run sensitivity analyses for unmeasured confounding. Its outputs would feed hypothesis generation and decision intelligence. It is proposed and not built.",
+    "inputs": [
+      "Observational or experimental data",
+      "Causal graph or domain assumptions",
+      "Treatment, outcome and covariate definitions"
+    ],
+    "outputs": [
+      "Estimated causal effects with uncertainty",
+      "Identifiability analysis and adjustment sets",
+      "Candidate causal graphs from structure learning",
+      "Sensitivity bounds for hidden confounding"
+    ],
+    "methodIds": [
+      "method-causal-inference",
+      "method-statistical-inference",
+      "method-machine-learning"
+    ],
+    "modelFamilies": [
+      "Structural causal models and causal DAGs",
+      "Potential-outcomes estimators (propensity scores, doubly robust)",
+      "Quasi-experimental designs",
+      "Constraint- and score-based causal discovery"
+    ],
+    "validationRequirements": [
+      "Recovery of known effects on simulated data with known ground truth",
+      "Comparison with randomized trial results where available",
+      "Placebo and negative-control tests",
+      "Sensitivity analysis to unmeasured confounding"
+    ],
+    "computationalRequirements": "Moderate compute for estimation; causal structure learning scales poorly with variable count and may need heuristics and parallel search.",
+    "keywords": [
+      "causality",
+      "treatment effect",
+      "confounding",
+      "causal discovery"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-symbolic-regression",
+    "slug": "symbolic-regression",
+    "name": "Symbolic regression engine",
+    "status": "proposed",
+    "purpose": "Proposed component for discovering compact, interpretable mathematical expressions that fit data, as candidate laws or governing equations.",
+    "description": "This proposed engine would search the space of mathematical expressions to find formulas that explain data with a good balance of accuracy and simplicity. It would combine genetic programming, sparse regression over candidate term libraries (as in SINDy for dynamical systems), and neural-guided search, and would enforce dimensional consistency and known symmetries through the mathematical engine. Candidate expressions would be ranked on a Pareto front of error versus complexity and passed to the hypothesis-generation engine. It is a design proposal only.",
+    "inputs": [
+      "Input–output or time-series data",
+      "Library of allowed operators and candidate terms",
+      "Units, symmetries and other prior constraints"
+    ],
+    "outputs": [
+      "Ranked candidate equations",
+      "Accuracy–complexity Pareto front",
+      "Fitted coefficients with uncertainty"
+    ],
+    "methodIds": [
+      "method-evolutionary-computation",
+      "method-scientific-machine-learning",
+      "method-symbolic-computation",
+      "method-dynamical-systems"
+    ],
+    "modelFamilies": [
+      "Genetic programming over expression trees",
+      "Sparse identification of nonlinear dynamics (SINDy)",
+      "Neural-guided and enumerative expression search"
+    ],
+    "validationRequirements": [
+      "Rediscovery of known laws from synthetic data with noise",
+      "Out-of-distribution extrapolation tests",
+      "Dimensional-consistency checks",
+      "Stability of discovered expressions across data subsets"
+    ],
+    "computationalRequirements": "Combinatorial search is compute-intensive; benefits from parallel populations and GPU evaluation, with cost rising quickly with expression depth.",
+    "keywords": [
+      "equation discovery",
+      "interpretable models",
+      "genetic programming",
+      "SINDy"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-machine-learning",
+    "slug": "machine-learning",
+    "name": "Machine learning engine",
+    "status": "proposed",
+    "purpose": "Proposed component for training, evaluating and deploying data-driven predictive models across tabular, image, sequence, graph and text data.",
+    "description": "The proposed machine learning engine would provide the general-purpose learning layer: data preprocessing, feature engineering, supervised, unsupervised and self-supervised learning, hyperparameter tuning, and model evaluation with proper train/validation/test splits. It would cover classical models and deep neural networks, track experiments and data lineage, and report calibrated uncertainty and fairness and robustness checks. Domain-aware learning that embeds physics would be delegated to the scientific machine learning engine. This engine is not implemented.",
+    "inputs": [
+      "Labeled or unlabeled datasets",
+      "Task specification (classification, regression, clustering, generation)",
+      "Evaluation metrics and resource budgets"
+    ],
+    "outputs": [
+      "Trained models and predictions",
+      "Evaluation reports with held-out metrics and calibration",
+      "Feature importance and explanation summaries"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-statistical-inference",
+      "method-mathematical-optimization"
+    ],
+    "modelFamilies": [
+      "Gradient-boosted trees and random forests",
+      "Deep neural networks (CNNs, RNNs, transformers, GNNs)",
+      "Clustering and dimensionality reduction",
+      "Gaussian processes and kernel methods"
+    ],
+    "validationRequirements": [
+      "Held-out and cross-validated performance",
+      "Data leakage audits",
+      "Calibration and out-of-distribution robustness tests",
+      "Bias and fairness assessments where people are affected"
+    ],
+    "computationalRequirements": "Classical models run on CPUs; deep learning requires GPUs or other accelerators, with large models needing distributed training.",
+    "keywords": [
+      "machine learning",
+      "deep learning",
+      "prediction",
+      "model evaluation"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-scientific-machine-learning",
+    "slug": "scientific-machine-learning",
+    "name": "Scientific machine learning engine",
+    "status": "proposed",
+    "purpose": "Proposed component for learning models that respect physical laws, combining data with differential equations, conservation and symmetry.",
+    "description": "This proposed engine would build hybrid models that unite mechanistic knowledge with machine learning: physics-informed neural networks, neural operators that learn solution maps of PDE families, universal differential equations with learned closure terms, equivariant networks, machine-learned interatomic potentials, and surrogate models for expensive simulations. It would use the numerical engine for differentiable solvers and the UQ engine to quantify surrogate error, and would report where the learned model is outside its training regime. It is a proposed capability with no implementation.",
+    "inputs": [
+      "Simulation or experimental data",
+      "Governing equations, constraints or symmetries",
+      "Simulation code or differentiable solver interfaces"
+    ],
+    "outputs": [
+      "Physics-consistent surrogate models",
+      "Learned closure terms or constitutive relations",
+      "Fast emulated predictions with error estimates"
+    ],
+    "methodIds": [
+      "method-scientific-machine-learning",
+      "method-machine-learning",
+      "method-differential-equations",
+      "method-model-reduction"
+    ],
+    "modelFamilies": [
+      "Physics-informed neural networks",
+      "Neural operators (e.g. Fourier neural operators, DeepONets)",
+      "Universal differential equations",
+      "Equivariant graph networks and ML interatomic potentials"
+    ],
+    "validationRequirements": [
+      "Comparison with high-fidelity solvers on held-out parameter regimes",
+      "Checks of conservation-law and symmetry satisfaction",
+      "Long-horizon rollout stability tests",
+      "Error estimates from the UQ engine"
+    ],
+    "computationalRequirements": "Training needs GPUs and often large volumes of simulation data; inference is typically far cheaper than the simulations it replaces.",
+    "keywords": [
+      "physics-informed",
+      "surrogate model",
+      "neural operator",
+      "hybrid model"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-information-theory",
+    "slug": "information-theory",
+    "name": "Information theory engine",
+    "status": "proposed",
+    "purpose": "Proposed component for quantifying information, dependence and information flow in data and models using entropy-based measures.",
+    "description": "The proposed information theory engine would estimate entropy, mutual information, conditional mutual information, transfer entropy and divergence measures from data, including for continuous and high-dimensional variables using k-nearest-neighbor and neural estimators. It would support feature selection, detection of nonlinear dependence, directed information flow between time series, complexity measures, and information-based experimental design (choosing measurements with the highest expected information gain). It is proposed and not implemented.",
+    "inputs": [
+      "Multivariate or time-series data",
+      "Probability models or samples",
+      "Candidate experiments or measurements for design"
+    ],
+    "outputs": [
+      "Entropy, mutual information and divergence estimates",
+      "Directed information-flow networks (transfer entropy)",
+      "Expected information gain rankings for experiments"
+    ],
+    "methodIds": [
+      "method-information-theory",
+      "method-time-series-modeling",
+      "method-statistical-inference"
+    ],
+    "modelFamilies": [
+      "Plug-in and k-nearest-neighbor entropy estimators",
+      "Variational and neural mutual-information estimators",
+      "Transfer entropy and partial information decomposition"
+    ],
+    "validationRequirements": [
+      "Estimator bias and variance checks against analytic Gaussian cases",
+      "Surrogate-data significance testing",
+      "Sensitivity of estimates to sample size and embedding choices"
+    ],
+    "computationalRequirements": "Moderate for low dimensions; estimators in high dimensions are data-hungry and may need nearest-neighbor indexing or GPU-trained neural estimators.",
+    "keywords": [
+      "entropy",
+      "mutual information",
+      "transfer entropy",
+      "information gain"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-dynamical-systems",
+    "slug": "dynamical-systems",
+    "name": "Dynamical systems engine",
+    "status": "proposed",
+    "purpose": "Proposed component for analyzing the qualitative behavior of evolving systems: equilibria, stability, bifurcations, oscillations, chaos and tipping points.",
+    "description": "This proposed engine would characterize how systems behave over time rather than merely simulate them. It would compute equilibria and periodic orbits, linear stability, bifurcation diagrams by numerical continuation, Lyapunov exponents and attractor dimensions, and early-warning indicators of critical transitions. From data it would reconstruct dynamics using delay embedding, dynamic mode decomposition and Koopman approximations. It would collaborate with the symbolic regression engine for equation discovery. No implementation exists.",
+    "inputs": [
+      "ODE, map or PDE model definitions",
+      "Parameter ranges for continuation",
+      "Observed time series for data-driven analysis"
+    ],
+    "outputs": [
+      "Equilibria, periodic orbits and their stability",
+      "Bifurcation diagrams and critical parameter values",
+      "Lyapunov exponents and predictability horizons",
+      "Early-warning indicators of regime shifts"
+    ],
+    "methodIds": [
+      "method-dynamical-systems",
+      "method-differential-equations",
+      "method-time-series-modeling"
+    ],
+    "modelFamilies": [
+      "Nonlinear ODE and map models",
+      "Numerical continuation of equilibria and limit cycles",
+      "Koopman operator and dynamic mode decomposition models",
+      "Delay-embedding reconstructions"
+    ],
+    "validationRequirements": [
+      "Reproduction of known bifurcation structures in canonical models",
+      "Convergence checks of Lyapunov exponent estimates",
+      "Out-of-sample forecast skill for data-driven models"
+    ],
+    "computationalRequirements": "Mostly moderate; continuation of large PDE systems and long-trajectory chaos diagnostics can require substantial compute and high-precision integration.",
+    "keywords": [
+      "stability",
+      "bifurcation",
+      "chaos",
+      "Koopman",
+      "tipping points"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-structural-discovery",
+    "slug": "structural-discovery",
+    "name": "Structural discovery engine",
+    "status": "proposed",
+    "purpose": "Proposed component for uncovering hidden organization in complex data: latent factors, hierarchies, modules, manifolds and topological features.",
+    "description": "The proposed structural discovery engine would look for the architecture underlying data rather than a predictive formula. It would combine matrix and tensor factorization, latent-variable models, hierarchical clustering, community detection, manifold learning and topological data analysis to reveal modules, hierarchies, low-dimensional manifolds and loops or voids in data. Results would be scored for stability under resampling and passed to the hypothesis-generation engine as candidate structures. It is a proposed design only.",
+    "inputs": [
+      "High-dimensional datasets or similarity matrices",
+      "Networks or multi-way tensors",
+      "Structural priors or constraints"
+    ],
+    "outputs": [
+      "Latent factors and low-dimensional embeddings",
+      "Modules, hierarchies and community structure",
+      "Persistence diagrams and other topological summaries",
+      "Stability scores for discovered structure"
+    ],
+    "methodIds": [
+      "method-topological-data-analysis",
+      "method-machine-learning",
+      "method-linear-algebra",
+      "method-network-modeling"
+    ],
+    "modelFamilies": [
+      "Matrix and tensor factorizations (PCA, NMF, CP/Tucker)",
+      "Latent-variable and mixture models",
+      "Manifold learning (Isomap, diffusion maps, UMAP)",
+      "Persistent homology"
+    ],
+    "validationRequirements": [
+      "Recovery of planted structure in synthetic data",
+      "Stability under bootstrap resampling and noise",
+      "Comparison against null models to avoid spurious structure"
+    ],
+    "computationalRequirements": "Factorizations and nearest-neighbor graphs scale with data size; persistent homology can be expensive and may need subsampling or sparse filtrations.",
+    "keywords": [
+      "latent structure",
+      "manifold learning",
+      "topological data analysis",
+      "factorization"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-pattern-discovery",
+    "slug": "pattern-discovery",
+    "name": "Pattern discovery engine",
+    "status": "proposed",
+    "purpose": "Proposed component for detecting recurring motifs, anomalies, trends and associations in large scientific datasets.",
+    "description": "This proposed engine would scan large datasets for interesting regularities and irregularities: frequent itemsets and association rules, recurring time-series motifs and discords, change points, spatial hot spots, sequence motifs and anomalies. It would rank findings by statistical significance against appropriate null models, control false discovery rates, and pass robust patterns to the hypothesis-generation engine. It differs from the structural discovery engine by focusing on local, repeated or exceptional patterns rather than global organization. It is not implemented.",
+    "inputs": [
+      "Time series, sequences, spatial or transactional data",
+      "Pattern definitions and search constraints",
+      "Null models or background distributions"
+    ],
+    "outputs": [
+      "Motifs, frequent patterns and association rules",
+      "Anomalies and change points",
+      "Spatial clusters and hot spots",
+      "Significance scores with false discovery control"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-time-series-modeling",
+      "method-signal-processing",
+      "method-process-mining"
+    ],
+    "modelFamilies": [
+      "Frequent pattern mining (Apriori, FP-growth)",
+      "Matrix-profile time-series motif discovery",
+      "Change-point detection models",
+      "Isolation forests and other anomaly detectors"
+    ],
+    "validationRequirements": [
+      "False discovery rate control against null models",
+      "Detection of planted patterns in synthetic data",
+      "Expert review of a sample of top-ranked findings"
+    ],
+    "computationalRequirements": "Pattern search can be combinatorial; needs pruning, indexing and parallel or streaming algorithms for large datasets.",
+    "keywords": [
+      "motifs",
+      "anomaly detection",
+      "change points",
+      "association rules"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-hypothesis-generation",
+    "slug": "hypothesis-generation",
+    "name": "Hypothesis generation engine",
+    "status": "proposed",
+    "purpose": "Proposed component for proposing testable scientific hypotheses by combining discovered patterns, structures, causal evidence and existing knowledge.",
+    "description": "The proposed hypothesis generation engine would assemble candidate explanations from the outputs of other engines — equations from symbolic regression, structures and patterns from discovery engines, effects from causal inference — and from gaps and contradictions in the knowledge graph and literature. Each hypothesis would be stated in testable form with predicted observations, ranked by novelty, plausibility and expected information gain, and linked to an experiment or simulation that could falsify it. Human review would be required before any hypothesis is acted on. This engine is proposed and does not exist.",
+    "inputs": [
+      "Findings from discovery, causal and statistical engines",
+      "Knowledge graph and literature-derived evidence",
+      "Constraints from domain theory and feasibility"
+    ],
+    "outputs": [
+      "Ranked, testable hypotheses with predicted consequences",
+      "Proposed experiments or simulations to test each hypothesis",
+      "Provenance linking each hypothesis to supporting evidence"
+    ],
+    "methodIds": [
+      "method-knowledge-representation",
+      "method-causal-inference",
+      "method-machine-learning",
+      "method-statistical-inference"
+    ],
+    "modelFamilies": [
+      "Knowledge-graph link prediction",
+      "Abductive reasoning over causal models",
+      "Language-model–assisted literature synthesis with citation grounding",
+      "Bayesian experimental design for hypothesis ranking"
+    ],
+    "validationRequirements": [
+      "Retrospective tests: does the engine propose hypotheses later confirmed in held-out literature?",
+      "Expert assessment of novelty and plausibility",
+      "Traceability of every claim to cited evidence",
+      "Tracking of prospective confirmation rates"
+    ],
+    "computationalRequirements": "Mostly orchestration and retrieval; large language or graph models used for synthesis may require GPU inference.",
+    "keywords": [
+      "hypotheses",
+      "abduction",
+      "literature-based discovery",
+      "experimental design"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-scientific-inference",
+    "slug": "scientific-inference",
+    "name": "Scientific inference engine",
+    "status": "proposed",
+    "purpose": "Proposed component for confronting models with evidence: calibrating parameters, solving inverse problems, assimilating data and comparing competing theories.",
+    "description": "This proposed engine would perform model-based inference at the scale of whole scientific models. It would calibrate simulator parameters with Bayesian and likelihood methods, solve inverse problems with regularization or posterior sampling, perform sequential data assimilation (Kalman and particle filters, variational methods), use simulation-based inference when likelihoods are intractable, and compare competing models via evidence and predictive scores. It would use the probability, numerical and UQ engines as building blocks. It is not implemented.",
+    "inputs": [
+      "Mechanistic models or simulators",
+      "Observational or experimental data with error models",
+      "Prior information on parameters and model structure"
+    ],
+    "outputs": [
+      "Posterior distributions of parameters and states",
+      "Reconstructed fields from inverse problems",
+      "Model comparison metrics (Bayes factors, predictive scores)",
+      "Updated forecasts after data assimilation"
+    ],
+    "methodIds": [
+      "method-inverse-problems",
+      "method-data-assimilation",
+      "method-statistical-inference",
+      "method-uncertainty-quantification"
+    ],
+    "modelFamilies": [
+      "Bayesian calibration with simulator emulators",
+      "Ensemble Kalman and particle filters",
+      "Regularized and adjoint-based inverse solvers",
+      "Simulation-based (likelihood-free) inference"
+    ],
+    "validationRequirements": [
+      "Recovery of known parameters in synthetic-data (twin) experiments",
+      "Posterior predictive checks",
+      "Simulation-based calibration of posterior coverage",
+      "Forecast skill on held-out observations"
+    ],
+    "computationalRequirements": "Often the most expensive component: repeated simulator runs, adjoints or ensembles require HPC resources and surrogate acceleration.",
+    "keywords": [
+      "calibration",
+      "inverse problems",
+      "data assimilation",
+      "model comparison"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-uncertainty-quantification",
+    "slug": "uncertainty-quantification",
+    "name": "Uncertainty quantification engine",
+    "status": "proposed",
+    "purpose": "Proposed component for characterizing, propagating and reducing uncertainty in model inputs, parameters, structure and predictions.",
+    "description": "The proposed UQ engine would make uncertainty explicit throughout the discovery pipeline. It would represent input and parameter uncertainty, propagate it through models with Monte Carlo, quasi-Monte Carlo, polynomial chaos and surrogate-based methods, compute global sensitivity indices to identify dominant sources, estimate rare-event probabilities, and account for model-form discrepancy and numerical error. Every prediction leaving the system would carry an uncertainty statement produced or audited by this engine. This is a proposed component, not an implemented one.",
+    "inputs": [
+      "Model or simulator interface",
+      "Probability distributions for uncertain inputs",
+      "Quantities of interest and failure criteria"
+    ],
+    "outputs": [
+      "Predictive distributions and credible intervals",
+      "Global sensitivity indices (e.g. Sobol indices)",
+      "Rare-event and failure probabilities",
+      "Uncertainty budgets separating input, parametric, model-form and numerical uncertainty"
+    ],
+    "methodIds": [
+      "method-uncertainty-quantification",
+      "method-monte-carlo-simulation",
+      "method-model-reduction",
+      "method-statistical-inference"
+    ],
+    "modelFamilies": [
+      "Monte Carlo and multilevel Monte Carlo",
+      "Polynomial chaos expansions",
+      "Gaussian-process surrogates",
+      "Importance sampling and subset simulation for rare events"
+    ],
+    "validationRequirements": [
+      "Convergence of statistics with sample size",
+      "Coverage checks of predictive intervals against validation data",
+      "Cross-validation of surrogate models",
+      "Comparison of methods on benchmark UQ problems"
+    ],
+    "computationalRequirements": "Needs many model evaluations; feasible for expensive simulators only with surrogates, multifidelity methods and parallel ensembles on HPC.",
+    "keywords": [
+      "uncertainty",
+      "sensitivity analysis",
+      "polynomial chaos",
+      "rare events"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-model-validation",
+    "slug": "model-validation",
+    "name": "Model validation engine",
+    "status": "proposed",
+    "purpose": "Proposed component for assessing whether models are correctly implemented and adequate for their intended use, following verification and validation practice.",
+    "description": "This proposed engine would apply verification, validation and credibility assessment to every model and result in the system. Verification would check that code solves its equations correctly (convergence tests, manufactured solutions, benchmark comparisons); validation would compare predictions with independent experimental or observational data using validation metrics with uncertainty; and credibility assessment would document applicability domains, assumptions and evidence in the style of engineering V&V standards. It would gate whether outputs can be used for decisions. No implementation exists.",
+    "inputs": [
+      "Model, code and its intended use",
+      "Benchmark, experimental or observational validation data",
+      "Acceptance criteria and credibility requirements"
+    ],
+    "outputs": [
+      "Verification reports (observed orders of accuracy, benchmark agreement)",
+      "Validation metrics with uncertainty",
+      "Applicability-domain statements",
+      "Credibility assessments and pass/fail recommendations"
+    ],
+    "methodIds": [
+      "method-verification-and-validation",
+      "method-uncertainty-quantification",
+      "method-statistical-inference"
+    ],
+    "modelFamilies": [
+      "Code verification tests (method of manufactured solutions)",
+      "Validation metrics (area metric, Bayesian validation)",
+      "Predictive capability maturity and credibility frameworks",
+      "Out-of-distribution detection models"
+    ],
+    "validationRequirements": [
+      "Independence of validation data from calibration data",
+      "Traceability to recognized V&V standards and practices",
+      "Peer review of validation evidence"
+    ],
+    "computationalRequirements": "Cost depends on refinement studies and validation simulations; often dominated by repeated runs of the models under test.",
+    "keywords": [
+      "verification",
+      "validation",
+      "credibility",
+      "model adequacy"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-knowledge-representation",
+    "slug": "knowledge-representation",
+    "name": "Knowledge representation engine",
+    "status": "proposed",
+    "purpose": "Proposed component for storing scientific knowledge — entities, relationships, claims, evidence and provenance — in machine-readable, queryable form.",
+    "description": "The proposed knowledge representation engine would maintain the system's memory: a knowledge graph of concepts, methods, datasets, models, findings and their relationships, with each claim linked to evidence, provenance and confidence. It would support semantic queries, rule-based and probabilistic reasoning, detection of contradictions, and ingestion of structured outputs from other engines and from curated literature. It would rely on the ontology engine for shared vocabularies. It is a proposed capability with no implementation.",
+    "inputs": [
+      "Entities, relationships and claims from curated sources and engine outputs",
+      "Evidence, citations and provenance metadata",
+      "Queries and reasoning requests"
+    ],
+    "outputs": [
+      "Queryable knowledge graph",
+      "Inferred relationships and detected contradictions",
+      "Evidence-weighted answers with provenance"
+    ],
+    "methodIds": [
+      "method-knowledge-representation",
+      "method-network-modeling",
+      "method-machine-learning"
+    ],
+    "modelFamilies": [
+      "RDF and property-graph knowledge models",
+      "Description-logic reasoning",
+      "Knowledge-graph embeddings for link prediction",
+      "Nanopublication-style claim and provenance models"
+    ],
+    "validationRequirements": [
+      "Consistency checking against ontology constraints",
+      "Accuracy audits of extracted facts against sources",
+      "Completeness and freshness monitoring of provenance"
+    ],
+    "computationalRequirements": "Graph databases with indexing; reasoning and embedding training on large graphs can require substantial memory and GPU time.",
+    "keywords": [
+      "knowledge graph",
+      "provenance",
+      "semantic query",
+      "reasoning"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-ontology",
+    "slug": "ontology",
+    "name": "Ontology engine",
+    "status": "proposed",
+    "purpose": "Proposed component for maintaining shared, formally defined vocabularies that align terms, units and categories across scientific domains.",
+    "description": "This proposed engine would manage the ontologies that let different engines and datasets speak the same language: definitions of classes and properties, hierarchies, units of measure, and mappings between domain ontologies (for example biomedical, materials and environmental vocabularies). It would perform ontology alignment, consistency checking and versioning, and annotate data and models with ontology terms so that results can be integrated and reused. It is proposed and not implemented.",
+    "inputs": [
+      "Domain ontologies and controlled vocabularies",
+      "Datasets and model metadata to annotate",
+      "Mapping and alignment requests"
+    ],
+    "outputs": [
+      "Aligned and versioned ontologies",
+      "Cross-ontology term mappings with confidence",
+      "Semantically annotated data and model metadata",
+      "Consistency and coverage reports"
+    ],
+    "methodIds": [
+      "method-knowledge-representation",
+      "method-machine-learning"
+    ],
+    "modelFamilies": [
+      "OWL description-logic ontologies",
+      "SKOS thesauri and controlled vocabularies",
+      "Lexical and embedding-based ontology matchers",
+      "Unit-of-measure ontologies"
+    ],
+    "validationRequirements": [
+      "Logical consistency checking with description-logic reasoners",
+      "Expert curation of term mappings",
+      "Benchmarking of alignment precision and recall"
+    ],
+    "computationalRequirements": "Light to moderate; reasoning over very expressive ontologies can be computationally hard and may require restricted ontology profiles.",
+    "keywords": [
+      "ontology",
+      "controlled vocabulary",
+      "semantic interoperability",
+      "alignment"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-decision-intelligence",
+    "slug": "decision-intelligence",
+    "name": "Decision intelligence engine",
+    "status": "proposed",
+    "purpose": "Proposed component for turning model predictions and uncertainties into transparent recommendations among alternative actions.",
+    "description": "The proposed decision intelligence engine would connect the discovery engine's outputs to decisions: structuring decision problems, eliciting objectives and constraints, evaluating options by expected utility or multi-criteria analysis, exploring trade-offs and robustness under deep uncertainty, and computing the value of collecting more information. It would support sequential decisions through Markov decision processes and reinforcement learning, and would present recommendations with explicit assumptions so that humans retain accountability. This engine is proposed only.",
+    "inputs": [
+      "Decision alternatives and objectives",
+      "Predictive models and uncertainty distributions",
+      "Stakeholder preferences, constraints and risk attitudes"
+    ],
+    "outputs": [
+      "Ranked options with expected outcomes and risks",
+      "Trade-off and robustness analyses",
+      "Value-of-information estimates",
+      "Policies for sequential decisions"
+    ],
+    "methodIds": [
+      "method-game-theory",
+      "method-mathematical-optimization",
+      "method-uncertainty-quantification",
+      "method-causal-inference"
+    ],
+    "modelFamilies": [
+      "Expected-utility and multi-criteria decision models",
+      "Markov decision processes and reinforcement learning",
+      "Robust decision making and scenario discovery",
+      "Game-theoretic models for multi-actor settings"
+    ],
+    "validationRequirements": [
+      "Retrospective evaluation of recommendations against realized outcomes",
+      "Sensitivity of rankings to preferences and assumptions",
+      "Stakeholder review and transparency of assumptions"
+    ],
+    "computationalRequirements": "Moderate for static decisions; sequential and robust decision analysis over many scenarios can require extensive simulation and optimization.",
+    "keywords": [
+      "decision analysis",
+      "expected utility",
+      "robust decisions",
+      "value of information"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "engine-visualization",
+    "slug": "visualization",
+    "name": "Visualization engine",
+    "status": "proposed",
+    "purpose": "Proposed component for producing visual representations of data, models, uncertainty and knowledge that support exploration and communication.",
+    "description": "This proposed engine would render the outputs of all other engines for human understanding: charts of statistics and uncertainty, 2D and 3D fields from simulations (isosurfaces, streamlines, volume rendering), network and knowledge-graph layouts, high-dimensional embeddings, and interactive dashboards linking views. It would follow perceptual best practice for color and encoding, show uncertainty explicitly, and support in-situ visualization of large simulations. It is a proposed capability and has not been implemented.",
+    "inputs": [
+      "Datasets, fields and model outputs",
+      "Graphs and knowledge structures",
+      "Visualization specifications and user interactions"
+    ],
+    "outputs": [
+      "Static and interactive charts",
+      "Rendered 2D/3D scientific visualizations",
+      "Network and embedding layouts",
+      "Dashboards and exportable figures"
+    ],
+    "methodIds": [
+      "method-scientific-visualization",
+      "method-computational-geometry",
+      "method-network-modeling"
+    ],
+    "modelFamilies": [
+      "Grammar-of-graphics chart specifications",
+      "Isosurface extraction and volume rendering",
+      "Force-directed and hierarchical graph layouts",
+      "Dimensionality-reduction projections for embeddings"
+    ],
+    "validationRequirements": [
+      "Visual accuracy checks against underlying data values",
+      "Accessibility checks for color and contrast",
+      "User studies of interpretability for key views"
+    ],
+    "computationalRequirements": "Small charts run in a browser; large-scale 3D and in-situ visualization need GPU rendering and parallel processing close to the data.",
+    "keywords": [
+      "visualization",
+      "rendering",
+      "dashboards",
+      "uncertainty display"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  }
+]

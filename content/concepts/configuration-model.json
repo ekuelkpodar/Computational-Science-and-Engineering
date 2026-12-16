@@ -1,0 +1,90 @@
+{
+  "id": "concept-configuration-model",
+  "slug": "configuration-model",
+  "name": "Configuration model",
+  "aliases": [
+    "Stub-matching model",
+    "Degree-preserving randomization"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-network-science",
+    "discipline-computational-percolation-theory",
+    "discipline-computational-contagion-dynamics"
+  ],
+  "plainDefinition": "The configuration model creates random networks where each node has exactly the number of links you specify, so you can test which network features are explained by the degree sequence alone.",
+  "scientificDefinition": "Given a degree sequence {k_i}, the configuration model assigns k_i half-edges ('stubs') to each node and pairs stubs uniformly at random. The resulting ensemble is maximally random subject to the degrees; the probability that i and j are connected is approximately k_i k_j/2m. Generating functions G_0(x) = Σ P(k)x^k and G_1(x) = G_0'(x)/G_0'(1) give exact results for giant components, percolation and epidemic outbreak sizes in the large-N limit.",
+  "purpose": "It isolates the effect of degree heterogeneity, serves as the null model behind modularity and motif statistics, and enables analytic threshold calculations.",
+  "howItWorks": "Shuffle the stub list and pair consecutive stubs, then either keep self-loops and multi-edges (they are rare for sparse, light-tailed sequences) or reject them. Alternatively, randomize an observed network by repeated degree-preserving double-edge swaps. Analytic work uses generating functions and branching-process arguments that are exact when the network is locally tree-like.",
+  "whyItMatters": "Because most structural effects of hubs can be computed within it, the configuration model is the workhorse for deriving percolation and epidemic thresholds such as the Molloy–Reed criterion.",
+  "example": "To test whether the high clustering of a protein interaction network is real, analysts rewire it with the configuration model; if randomized versions have far fewer triangles, clustering is not just a by-product of degrees.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-public-health",
+    "industry-biotechnology"
+  ],
+  "relatedConceptIds": [
+    "concept-degree-distribution",
+    "concept-erdos-renyi-random-graph",
+    "concept-molloy-reed-criterion",
+    "concept-modularity",
+    "concept-network-motif"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Generating function for the degree distribution",
+    "latex": "G_0(x) = \\sum_{k} P(k)\\,x^k, \\qquad G_1(x) = \\frac{G_0'(x)}{\\langle k\\rangle}",
+    "description": "Generating functions of the degree and excess-degree distributions; the percolating fraction solves u = G_1(u), S = 1 − G_0(u).",
+    "variables": [
+      {
+        "symbol": "P(k)",
+        "meaning": "degree distribution"
+      },
+      {
+        "symbol": "u",
+        "meaning": "probability that an edge does not lead to the giant component"
+      },
+      {
+        "symbol": "S",
+        "meaning": "giant-component fraction"
+      }
+    ]
+  },
+  "limitations": "It assumes no degree correlations, clustering or communities and becomes inaccurate for highly clustered networks; heavy-tailed sequences generate many multi-edges whose removal introduces correlations.",
+  "references": [
+    {
+      "title": "A critical point for random graphs with a given degree sequence",
+      "authors": [
+        "Michael Molloy",
+        "Bruce Reed"
+      ],
+      "year": 1995,
+      "type": "article",
+      "venue": "Random Structures & Algorithms",
+      "doi": "10.1002/rsa.3240060204",
+      "peerReviewed": true
+    },
+    {
+      "title": "Networks",
+      "authors": [
+        "Mark Newman"
+      ],
+      "year": 2018,
+      "type": "book",
+      "publisher": "Oxford University Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "null model",
+    "degree sequence",
+    "generating functions",
+    "random graph"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

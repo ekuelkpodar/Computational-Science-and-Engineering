@@ -1,0 +1,232 @@
+{
+  "id": "method-digital-twins",
+  "number": 38,
+  "slug": "digital-twins",
+  "name": "Digital twins",
+  "icon": "Copy",
+  "definition": "A digital twin is a computational model of a specific physical asset, process or system that is continuously updated with data from its real counterpart and used to monitor, predict and optimize it over its life cycle, closing a bidirectional loop between physical and virtual.",
+  "whatItDoes": "Digital twins integrate several methods: physics-based or data-driven models of the asset, data assimilation or Bayesian updating to keep the model synchronized with sensor data, reduced-order or surrogate models for real-time execution, uncertainty quantification for trustworthy predictions, and decision or control algorithms that feed actions back to the physical system. Unlike a one-off simulation, a twin is personalized to one instance (this turbine, this patient, this bridge) and evolves with it—tracking damage, wear and operating conditions to support predictive maintenance, what-if analysis and autonomous operation.",
+  "whenToUse": [
+    "An individual high-value asset must be monitored and maintained based on its actual condition",
+    "Operational decisions benefit from predicting the consequences of actions before applying them",
+    "Rich sensor streams exist and a validated model can interpret them",
+    "Life-cycle management requires linking design, manufacturing and operational data"
+  ],
+  "whenNotToUse": [
+    "No reliable sensor data or no validated model exists; a dashboard or simple statistical monitoring may suffice",
+    "The asset is cheap or easily replaced, so twin development cost is not justified",
+    "Predictions cannot be acted upon (no decisions or controls to inform)"
+  ],
+  "requiredData": [
+    "Validated physics-based or data-driven model of the asset",
+    "Real-time sensor and operational data streams",
+    "Asset-specific configuration and history (as-built, as-maintained)",
+    "Decision objectives and constraints",
+    "Data infrastructure for synchronization"
+  ],
+  "assumptions": [
+    "The model remains valid as the asset ages, or is updated to track changes",
+    "Sensor data are reliable, calibrated and sufficiently informative about the state of interest",
+    "Latency of the update–predict–act loop is compatible with the decisions supported"
+  ],
+  "mathematicalFoundationIds": [
+    "math-ordinary-differential-equations",
+    "math-partial-differential-equations",
+    "math-bayesian-statistics",
+    "math-control-theory",
+    "math-statistics",
+    "math-decision-theory"
+  ],
+  "costConsiderations": "Real-time operation usually rules out full high-fidelity simulation, so twins rely on reduced-order models, surrogates or machine learning updated by fast filters. Costs include data infrastructure (streaming, storage, IoT integration), periodic recalibration with expensive models, and UQ. Scaling to fleets of assets multiplies inference but enables shared learning across instances.",
+  "outputs": [
+    "Current estimated state and health of the asset",
+    "Predicted future behavior and remaining useful life",
+    "Recommended actions or control inputs",
+    "Anomaly alerts",
+    "What-if scenario evaluations"
+  ],
+  "applications": [
+    "Predictive maintenance of jet engines, wind turbines and rotating machinery",
+    "Structural health monitoring of bridges and aircraft structures",
+    "Factory and production line twins for throughput optimization",
+    "Patient-specific cardiac and physiological models in precision medicine",
+    "City-scale twins for traffic, energy and urban planning",
+    "Power grid and water network operational twins"
+  ],
+  "industryIds": [
+    "industry-aerospace",
+    "industry-industrial-manufacturing",
+    "industry-energy",
+    "industry-renewable-energy",
+    "industry-smart-cities",
+    "industry-healthcare",
+    "industry-civil-engineering",
+    "industry-water-and-wastewater"
+  ],
+  "toolIds": [
+    "tool-anylogic",
+    "tool-openmodelica",
+    "tool-modelica",
+    "tool-ansys",
+    "tool-comsol-multiphysics",
+    "tool-pymor",
+    "tool-ros-2",
+    "tool-gazebo",
+    "tool-dapper"
+  ],
+  "educationalExamples": [
+    "Build a digital twin of a heated room: a thermal ODE model updated by a Kalman filter from a noisy temperature sensor, then use it to schedule heating",
+    "Create a twin of a simple pump using a surrogate model and detect a simulated degradation fault",
+    "Model a small conveyor line in a discrete-event tool and synchronize it with a stream of simulated sensor events"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-physics-based-twin-modeling",
+      "name": "Physics-based twin models",
+      "description": "High-fidelity finite element, CFD or Modelica system models capture asset physics and are calibrated to as-built data.",
+      "useCase": "Assets with well-understood physics such as structures and turbines"
+    },
+    {
+      "id": "algorithm-reduced-order-twin-surrogates",
+      "name": "Reduced-order and surrogate models for real time",
+      "description": "Projection-based ROMs, Gaussian processes or neural surrogates emulate expensive models fast enough for online use.",
+      "useCase": "Real-time state prediction and control"
+    },
+    {
+      "id": "algorithm-bayesian-state-parameter-updating",
+      "name": "Bayesian state and parameter updating",
+      "description": "Kalman filters, particle filters or Bayesian networks synchronize the twin with sensor data and track degradation parameters.",
+      "useCase": "Keeping the twin aligned with the evolving asset"
+    },
+    {
+      "id": "algorithm-remaining-useful-life-prognostics",
+      "name": "Remaining useful life prognostics",
+      "description": "Combines degradation models with uncertainty propagation to estimate time to failure.",
+      "useCase": "Condition-based maintenance scheduling"
+    },
+    {
+      "id": "algorithm-anomaly-detection-twins",
+      "name": "Residual-based anomaly detection",
+      "description": "Compares measured behavior with twin predictions and flags statistically significant residuals.",
+      "useCase": "Fault detection in machinery and processes"
+    },
+    {
+      "id": "algorithm-probabilistic-graphical-twin",
+      "name": "Probabilistic graphical model twins",
+      "description": "Represents the twin's state, observations and decisions as a dynamic Bayesian network over time, enabling scalable inference and planning.",
+      "useCase": "Fleet-scale predictive twins with quantified uncertainty"
+    },
+    {
+      "id": "algorithm-co-simulation-fmi",
+      "name": "Co-simulation with the Functional Mock-up Interface",
+      "description": "Couples heterogeneous component models packaged as FMUs under a master algorithm.",
+      "useCase": "System-level twins integrating models from different tools"
+    },
+    {
+      "id": "algorithm-twin-in-the-loop-optimization",
+      "name": "Twin-in-the-loop optimization and control",
+      "description": "Uses the synchronized twin inside model predictive control or scheduling optimization to choose actions.",
+      "useCase": "Energy-efficient operation and autonomous systems"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-data-assimilation",
+    "method-model-reduction",
+    "method-uncertainty-quantification",
+    "method-control-theory",
+    "method-multiphysics-modeling",
+    "method-machine-learning",
+    "method-verification-and-validation"
+  ],
+  "equations": [
+    {
+      "name": "Twin state update loop",
+      "latex": "\\mathbf{x}_{k+1} = \\mathcal{M}(\\mathbf{x}_k, \\mathbf{u}_k, \\boldsymbol{\\theta}_k), \\quad \\mathbf{y}_k = \\mathcal{H}(\\mathbf{x}_k) + \\boldsymbol{\\epsilon}_k, \\quad (\\mathbf{x}_k, \\boldsymbol{\\theta}_k) \\leftarrow p(\\mathbf{x}_k, \\boldsymbol{\\theta}_k \\mid \\mathbf{y}_{1:k})",
+      "description": "The twin predicts the next state with its model, compares predicted and measured outputs, and updates state and parameters by Bayesian inference before choosing the next control input.",
+      "variables": [
+        {
+          "symbol": "\\mathcal{M}",
+          "meaning": "asset model"
+        },
+        {
+          "symbol": "\\mathbf{u}_k",
+          "meaning": "control actions"
+        },
+        {
+          "symbol": "\\boldsymbol{\\theta}_k",
+          "meaning": "asset-specific parameters"
+        },
+        {
+          "symbol": "\\mathcal{H}",
+          "meaning": "observation model"
+        },
+        {
+          "symbol": "\\mathbf{y}_k",
+          "meaning": "sensor data"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "A probabilistic graphical model foundation for enabling predictive digital twins at scale",
+      "authors": [
+        "Michael G. Kapteyn",
+        "Jacob V. R. Pretorius",
+        "Karen E. Willcox"
+      ],
+      "year": 2021,
+      "type": "article",
+      "venue": "Nature Computational Science",
+      "peerReviewed": true,
+      "doi": "10.1038/s43588-021-00069-0"
+    },
+    {
+      "title": "The Digital Twin Paradigm for Future NASA and U.S. Air Force Vehicles",
+      "authors": [
+        "Edward Glaessgen",
+        "David Stargel"
+      ],
+      "year": 2012,
+      "type": "article",
+      "venue": "53rd AIAA/ASME/ASCE/AHS/ASC Structures, Structural Dynamics and Materials Conference",
+      "peerReviewed": true,
+      "doi": "10.2514/6.2012-1818"
+    },
+    {
+      "title": "Digital Twin in Industry: State-of-the-Art",
+      "authors": [
+        "Fei Tao",
+        "He Zhang",
+        "Ang Liu",
+        "A. Y. C. Nee"
+      ],
+      "year": 2019,
+      "type": "review",
+      "venue": "IEEE Transactions on Industrial Informatics",
+      "peerReviewed": true,
+      "doi": "10.1109/TII.2018.2873186"
+    },
+    {
+      "title": "Foundational Research Gaps and Future Directions for Digital Twins",
+      "authors": [
+        "National Academies of Sciences, Engineering, and Medicine"
+      ],
+      "year": 2024,
+      "type": "report",
+      "publisher": "The National Academies Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "digital twin",
+    "predictive maintenance",
+    "real-time simulation",
+    "IoT",
+    "state estimation",
+    "cyber-physical systems"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

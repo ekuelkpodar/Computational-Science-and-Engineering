@@ -1,0 +1,279 @@
+{
+  "id": "discipline-computational-clinical-medicine",
+  "slug": "computational-clinical-medicine",
+  "name": "Computational clinical medicine",
+  "aliases": [
+    "Clinical data science",
+    "Clinical machine learning"
+  ],
+  "primaryCategoryId": "category-15",
+  "categoryIds": [
+    "category-15"
+  ],
+  "summary": "Computational clinical medicine builds and validates models that use routinely collected patient data to estimate risk, support diagnosis and guide care decisions at the bedside.",
+  "beginnerExplanation": "Every hospital visit leaves a digital trail: vital signs, blood tests, medications, notes and diagnoses. Computational clinical medicine studies how to turn that trail into useful warnings and estimates. For example, a model might watch heart rate, blood pressure and lab results and alert a nurse that a patient’s risk of serious infection is rising hours before it becomes obvious. The hard part is not only building the model but proving it works for different hospitals, different patients and over time, and that it helps rather than distracts clinicians.",
+  "technicalExplanation": "The field develops clinical prediction models — logistic regression, Cox proportional-hazards and competing-risks models, penalized regression, gradient-boosted trees and recurrent or transformer networks over longitudinal electronic health record (EHR) sequences — for diagnosis, prognosis and early warning (sepsis, acute kidney injury, clinical deterioration, readmission). Core methodological issues are handling irregular sampling and informative missingness, label definition from billing codes or chart review, temporal leakage, and censoring. Performance is assessed by discrimination (AUROC, AUPRC), calibration (calibration slope and intercept, reliability curves) and clinical utility (decision-curve net benefit, alert burden), first internally with cross-validation or bootstrap optimism correction and then externally across sites and time. Deployed models must be monitored for dataset shift caused by changing practice, coding or case mix, and evaluated for subgroup performance and fairness. Reporting follows TRIPOD (and TRIPOD+AI); prospective silent deployment and randomized or stepped-wedge evaluation are increasingly expected, and models that drive clinical decisions may be regulated as software as a medical device.",
+  "studies": "How patient characteristics, vital signs, laboratory values, treatments and clinical notes recorded during care relate to diagnoses, deterioration and outcomes, and how predictive tools perform when embedded in clinical workflows.",
+  "uses": [
+    "Early-warning scores that flag ward patients at risk of deterioration",
+    "Prognostic models estimating mortality or readmission risk to support care planning",
+    "Prediction of sepsis or acute kidney injury from streaming EHR data",
+    "Triage support in emergency departments",
+    "Auditing deployed clinical algorithms for calibration drift and subgroup bias"
+  ],
+  "problemsSolved": [
+    "Late recognition of patients whose condition is silently worsening",
+    "Information overload when clinicians must integrate dozens of variables quickly",
+    "Inconsistent risk estimation between clinicians and sites",
+    "Models that look accurate in development but fail after deployment because of dataset shift"
+  ],
+  "buildIdeas": [
+    "A logistic-regression in-hospital mortality model on the MIMIC-IV database with calibration plots and decision-curve analysis",
+    "A dashboard that monitors a deployed risk model’s calibration month by month and raises a drift alarm",
+    "A comparison of a simple early-warning score with a gradient-boosted model, including alert burden at matched sensitivity"
+  ],
+  "inputs": [
+    "Structured EHR data (vitals, labs, medications, diagnoses)",
+    "Free-text clinical notes",
+    "Outcome labels from chart review or coded events",
+    "Timestamps of admissions, transfers and interventions"
+  ],
+  "outputs": [
+    "Individual risk estimates with uncertainty",
+    "Alerts and risk tiers",
+    "Calibration and validation reports",
+    "Model monitoring and fairness audits"
+  ],
+  "howItWorks": {
+    "inputs": "Time-stamped EHR records are extracted, cleaned and aligned to a prediction time for each patient encounter.",
+    "model": "A statistical or machine-learning model maps features available at prediction time to the probability of a defined future outcome.",
+    "processing": "The model is fitted on development data, internally validated with bootstrap or cross-validation, then externally validated and checked for calibration, net benefit and subgroup performance.",
+    "outputs": "Risk scores feed clinical decision support, and ongoing monitoring detects drift that triggers recalibration or retirement."
+  },
+  "conceptIds": [
+    "concept-clinical-prediction-model",
+    "concept-probability-calibration",
+    "concept-receiver-operating-characteristic-curve",
+    "concept-dataset-shift",
+    "concept-clinical-decision-support-system",
+    "concept-early-warning-score",
+    "concept-cox-proportional-hazards-model",
+    "concept-decision-curve-analysis",
+    "concept-electronic-health-record"
+  ],
+  "mathematicalFoundationIds": [
+    "math-statistics",
+    "math-probability-theory",
+    "math-decision-theory",
+    "math-optimization-theory"
+  ],
+  "algorithms": [
+    "Penalized logistic regression (lasso, ridge, elastic net)",
+    "Gradient-boosted decision trees",
+    "Recurrent and transformer sequence models over EHR events",
+    "Bootstrap optimism correction",
+    "Platt scaling and isotonic recalibration",
+    "Multiple imputation by chained equations"
+  ],
+  "models": [
+    "Cox proportional-hazards model",
+    "Competing-risks (Fine–Gray) model",
+    "National Early Warning Score-type aggregate scores",
+    "Deep sequence models of patient trajectories"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-statistical-inference",
+    "method-time-series-modeling",
+    "method-verification-and-validation",
+    "method-uncertainty-quantification"
+  ],
+  "industries": [
+    {
+      "id": "industry-hospitals",
+      "explanation": "Hospitals deploy deterioration and sepsis models inside EHR systems to prioritize rapid-response reviews and allocate scarce intensive-care resources."
+    },
+    {
+      "id": "industry-healthcare",
+      "explanation": "Health systems use prognostic models to target care-management programs at patients most likely to benefit."
+    },
+    {
+      "id": "industry-medical-devices",
+      "explanation": "Software that drives clinical decisions can be regulated as a medical device, so device makers need validated prediction pipelines and monitoring evidence."
+    },
+    {
+      "id": "industry-insurance",
+      "explanation": "Payers use risk prediction for care management and actuarial planning, which makes calibration and fairness audits essential."
+    }
+  ],
+  "applications": [
+    "In-hospital deterioration and cardiac-arrest prediction",
+    "Sepsis early-warning systems",
+    "Thirty-day readmission risk models",
+    "Intensive-care mortality and length-of-stay prediction"
+  ],
+  "toolIds": [
+    "tool-scikit-learn",
+    "tool-xgboost",
+    "tool-pytorch",
+    "tool-statsmodels",
+    "tool-r",
+    "tool-pandas"
+  ],
+  "datasets": [
+    "MIMIC-IV critical care database (PhysioNet, credentialed access)",
+    "eICU Collaborative Research Database",
+    "UK Biobank linked hospital records (application required)"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-biomedical-informatics",
+      "explanation": "Biomedical informatics supplies the data models, vocabularies and interoperability standards that clinical prediction pipelines depend on."
+    },
+    {
+      "id": "discipline-computational-diagnostics",
+      "explanation": "Diagnostic accuracy methods (sensitivity, specificity, likelihood ratios) are used to evaluate clinical models at decision thresholds."
+    },
+    {
+      "id": "discipline-statistical-learning",
+      "explanation": "Clinical prediction relies on statistical learning theory for regularization, resampling and model selection."
+    },
+    {
+      "id": "discipline-computational-causal-inference",
+      "explanation": "Moving from predicting outcomes to estimating treatment effects requires causal-inference methods rather than purely predictive models."
+    },
+    {
+      "id": "discipline-computational-health-services-research",
+      "explanation": "Health services research evaluates whether deployed clinical algorithms actually change care processes and outcomes."
+    }
+  ],
+  "prerequisites": [
+    "Biostatistics including regression and survival analysis",
+    "Introductory machine learning",
+    "Basic clinical knowledge of physiology and hospital workflows",
+    "Python or R data manipulation"
+  ],
+  "prerequisiteIds": [
+    "math-statistics",
+    "math-probability-theory",
+    "discipline-statistical-learning"
+  ],
+  "limitations": [
+    "EHR data reflect care processes as much as patient biology, so models can learn shortcuts such as which tests a clinician chose to order.",
+    "Performance often degrades at new sites or over time because of dataset shift in populations, coding and practice.",
+    "High AUROC does not guarantee clinical benefit; alert fatigue and workflow integration determine real impact.",
+    "Models trained on historical data can reproduce inequities in access and treatment across demographic groups."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Clinical data scientist",
+    "Clinical informatics physician",
+    "Biostatistician in a hospital analytics team",
+    "Machine-learning engineer for health systems"
+  ],
+  "computationalRequirements": "Most tabular models train on a workstation in minutes; deep sequence models over millions of encounters need GPUs and secure, access-controlled compute environments.",
+  "learningResources": [
+    {
+      "title": "Clinical Prediction Models",
+      "type": "book",
+      "authors": [
+        "Ewout W. Steyerberg"
+      ]
+    },
+    {
+      "title": "MIMIC-IV documentation",
+      "type": "documentation",
+      "provider": "PhysioNet / MIT Laboratory for Computational Physiology"
+    },
+    {
+      "title": "Regression Modeling Strategies",
+      "type": "book",
+      "authors": [
+        "Frank E. Harrell Jr."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Clinical Prediction Models: A Practical Approach to Development, Validation, and Updating",
+      "authors": [
+        "Ewout W. Steyerberg"
+      ],
+      "year": 2019,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Transparent Reporting of a multivariable prediction model for Individual Prognosis Or Diagnosis (TRIPOD): the TRIPOD statement",
+      "authors": [
+        "Gary S. Collins",
+        "Johannes B. Reitsma",
+        "Douglas G. Altman",
+        "Karel G. M. Moons"
+      ],
+      "year": 2015,
+      "type": "article",
+      "venue": "BMJ",
+      "doi": "10.1136/bmj.g7594",
+      "peerReviewed": true
+    },
+    {
+      "title": "Calibration: the Achilles heel of predictive analytics",
+      "authors": [
+        "Ben Van Calster",
+        "David J. McLernon",
+        "Maarten van Smeden",
+        "Laure Wynants",
+        "Ewout W. Steyerberg"
+      ],
+      "year": 2019,
+      "type": "article",
+      "venue": "BMC Medicine",
+      "doi": "10.1186/s12916-019-1466-7",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Logistic risk model",
+      "latex": "P(Y=1\\mid \\mathbf{x}) = \\frac{1}{1+\\exp\\left(-(\\beta_0 + \\boldsymbol{\\beta}^{\\top}\\mathbf{x})\\right)}",
+      "description": "Probability of a binary clinical outcome given predictors; the linear predictor is mapped to a probability by the logistic function.",
+      "variables": [
+        {
+          "symbol": "Y",
+          "meaning": "binary outcome (e.g. death within 30 days)"
+        },
+        {
+          "symbol": "\\mathbf{x}",
+          "meaning": "vector of patient predictors"
+        },
+        {
+          "symbol": "\\beta_0",
+          "meaning": "intercept"
+        },
+        {
+          "symbol": "\\boldsymbol{\\beta}",
+          "meaning": "log-odds coefficients"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-statistical",
+    "engine-machine-learning",
+    "engine-model-validation",
+    "engine-decision-intelligence"
+  ],
+  "keywords": [
+    "EHR",
+    "risk prediction",
+    "early warning",
+    "sepsis",
+    "TRIPOD",
+    "calibration",
+    "external validation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

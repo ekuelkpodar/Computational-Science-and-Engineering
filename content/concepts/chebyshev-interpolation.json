@@ -1,0 +1,74 @@
+{
+  "id": "concept-chebyshev-interpolation",
+  "slug": "chebyshev-interpolation",
+  "name": "Chebyshev interpolation",
+  "aliases": [
+    "Chebyshev approximation"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-approximation-theory",
+    "discipline-numerical-differential-equations"
+  ],
+  "plainDefinition": "Fitting a polynomial through a function's values at specially spaced points that crowd toward the ends of the interval, which gives nearly the best possible accuracy.",
+  "scientificDefinition": "Chebyshev interpolation constructs the degree-n polynomial pₙ matching f at Chebyshev points xⱼ = cos(jπ/n), j = 0, …, n, expressed as pₙ = Σ cₖTₖ(x) with Chebyshev polynomials Tₖ(cos θ) = cos kθ; its Lebesgue constant grows only logarithmically and, for f analytic in a Bernstein ellipse with parameter ρ, the error decays like O(ρ⁻ⁿ).",
+  "purpose": "It provides near-optimal, stable polynomial approximations of smooth functions and underpins spectral methods and systems such as Chebfun.",
+  "howItWorks": "Sample f at Chebyshev points, compute coefficients cₖ with a fast cosine transform (FFT) in O(n log n), and evaluate with Clenshaw's recurrence or barycentric interpolation. Coefficient decay reveals smoothness, and truncating when coefficients fall below machine precision gives automatic, adaptive approximation.",
+  "whyItMatters": "It replaces unstable equispaced interpolation with a robust method whose accuracy approaches the best possible, making polynomial methods practical at high degree.",
+  "example": "Interpolating f(x) = 1/(1 + 25x²) on [−1, 1] with 51 Chebyshev points yields a maximum error of about 5 × 10⁻⁵ that keeps shrinking with more points, whereas 51 equispaced points produce errors of several million near the endpoints.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-aerospace",
+    "industry-semiconductor-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-runge-phenomenon",
+    "concept-spectral-method",
+    "concept-gaussian-quadrature",
+    "concept-remez-algorithm"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Chebyshev points and polynomials",
+    "latex": "x_j = \\cos\\!\\left(\\frac{j\\pi}{n}\\right),\\quad T_k(\\cos\\theta) = \\cos(k\\theta),\\quad p_n(x) = \\sum_{k=0}^{n} c_k T_k(x)",
+    "description": "Interpolation nodes and basis used in Chebyshev approximation.",
+    "variables": [
+      {
+        "symbol": "x_j",
+        "meaning": "Chebyshev–Lobatto points"
+      },
+      {
+        "symbol": "T_k",
+        "meaning": "Chebyshev polynomial of degree k"
+      },
+      {
+        "symbol": "c_k",
+        "meaning": "Chebyshev coefficients"
+      }
+    ]
+  },
+  "limitations": "Requires the freedom to sample at Chebyshev points, converges slowly for nonsmooth functions, and is inherently one-dimensional; tensor products in many dimensions suffer from exponential growth in the number of points.",
+  "references": [
+    {
+      "title": "Approximation Theory and Approximation Practice",
+      "authors": [
+        "Lloyd N. Trefethen"
+      ],
+      "year": 2019,
+      "type": "book",
+      "publisher": "SIAM"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "Chebyshev points",
+    "Lebesgue constant",
+    "Chebfun",
+    "spectral accuracy"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,87 @@
+{
+  "id": "concept-gibbs-sampling",
+  "slug": "gibbs-sampling",
+  "name": "Gibbs sampling",
+  "aliases": [
+    "Gibbs sampler"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-bayesian-computation",
+    "discipline-spatial-statistics"
+  ],
+  "plainDefinition": "A sampling method that updates one unknown at a time, each time drawing it from its distribution given the current values of all the others.",
+  "scientificDefinition": "Gibbs sampling is an MCMC algorithm that cycles through components θ₁, …, θ_d of a target distribution, drawing each from its full conditional distribution p(θⱼ | θ₋ⱼ, y); the resulting chain leaves the joint distribution invariant and is a special case of Metropolis–Hastings with acceptance probability one.",
+  "purpose": "It is effective for hierarchical and latent-variable models with conditionally conjugate structure, such as mixture models, topic models and spatial random fields.",
+  "howItWorks": "Initialize all parameters, then repeatedly sample each block from its conditional given the latest values of the others. Conditionally conjugate models give closed-form conditionals (normal, gamma, Dirichlet); otherwise Metropolis or slice steps are used within Gibbs. Blocking correlated parameters and data augmentation (introducing latent variables) improve mixing.",
+  "whyItMatters": "Its simplicity drove the spread of Bayesian computation in the 1990s through BUGS and JAGS, and it remains central in Bayesian nonparametrics and image models.",
+  "example": "In a Bayesian normal model with unknown mean μ and precision τ under conjugate priors, Gibbs alternates drawing μ from a normal distribution given τ and τ from a gamma distribution given μ.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-scientific-research",
+    "industry-social-media",
+    "industry-biotechnology"
+  ],
+  "relatedConceptIds": [
+    "concept-metropolis-hastings-algorithm",
+    "concept-markov-chain-monte-carlo",
+    "concept-conjugate-prior",
+    "concept-gaussian-markov-random-field"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Gibbs update",
+    "latex": "\\theta_j^{(t+1)} \\sim p\\big(\\theta_j \\mid \\theta_1^{(t+1)}, \\dots, \\theta_{j-1}^{(t+1)}, \\theta_{j+1}^{(t)}, \\dots, \\theta_d^{(t)}, y\\big)",
+    "description": "Each component is drawn from its full conditional given the most recent values of all others.",
+    "variables": [
+      {
+        "symbol": "\\theta_j",
+        "meaning": "j-th parameter block"
+      },
+      {
+        "symbol": "y",
+        "meaning": "data"
+      }
+    ]
+  },
+  "limitations": "Mixing is slow when parameters are highly correlated or the posterior is multimodal, full conditionals may not be available in closed form, and it scales poorly compared with gradient-based HMC for many continuous models.",
+  "references": [
+    {
+      "title": "Stochastic relaxation, Gibbs distributions, and the Bayesian restoration of images",
+      "authors": [
+        "Stuart Geman",
+        "Donald Geman"
+      ],
+      "year": 1984,
+      "type": "article",
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "peerReviewed": true,
+      "doi": "10.1109/TPAMI.1984.4767596"
+    },
+    {
+      "title": "Sampling-based approaches to calculating marginal densities",
+      "authors": [
+        "Alan E. Gelfand",
+        "Adrian F. M. Smith"
+      ],
+      "year": 1990,
+      "type": "article",
+      "venue": "Journal of the American Statistical Association",
+      "peerReviewed": true,
+      "doi": "10.1080/01621459.1990.10476213"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "MCMC",
+    "full conditional",
+    "BUGS",
+    "data augmentation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

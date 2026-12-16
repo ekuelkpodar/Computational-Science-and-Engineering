@@ -1,0 +1,65 @@
+{
+  "id": "concept-scoring-function",
+  "slug": "scoring-function",
+  "name": "Scoring function",
+  "aliases": [
+    "Docking score",
+    "Binding score"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-drug-design",
+    "discipline-computational-drug-discovery"
+  ],
+  "plainDefinition": "A formula a docking program uses to estimate how strongly a molecule binds to a protein in a given position, so that good and bad fits can be ranked quickly.",
+  "scientificDefinition": "A scoring function is a fast approximate model of protein–ligand binding free energy; classes include force-field-based functions (molecular-mechanics interaction terms), empirical functions (weighted sums of interaction terms fitted to measured affinities), knowledge-based potentials (statistical pair potentials derived from structural databases) and machine-learning functions trained on structure–affinity data.",
+  "purpose": "It drives both pose selection and compound ranking in docking and virtual screening, trading accuracy for the speed needed to evaluate millions of poses.",
+  "howItWorks": "For each pose, the function sums contributions such as steric complementarity, hydrogen bonds, hydrophobic contacts, electrostatics, desolvation penalties and a term for rotatable bonds lost on binding. Weights are calibrated on complexes with known affinities. Machine-learning scoring functions use descriptors of the interface or 3D convolutional and graph neural networks.",
+  "whyItMatters": "Weaknesses of scoring functions are the main source of error in structure-based screening, so their design and benchmarking are central research topics.",
+  "example": "An empirical scoring function might reward a hydrogen bond between a ligand carbonyl and a backbone NH in a kinase hinge region, helping rank hinge-binding poses above others.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-biotechnology",
+    "industry-artificial-intelligence"
+  ],
+  "relatedConceptIds": [
+    "concept-molecular-docking",
+    "concept-virtual-screening",
+    "concept-binding-free-energy",
+    "concept-free-energy-perturbation"
+  ],
+  "methodIds": [
+    "method-molecular-simulation",
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Generic empirical scoring function",
+    "latex": "\\Delta G_{\\text{score}} = \\sum_k w_k\\, f_k(\\text{pose}) + w_{\\text{rot}}\\, N_{\\text{rot}}",
+    "description": "Weighted sum of interaction terms plus a penalty for frozen rotatable bonds.",
+    "variables": [
+      {
+        "symbol": "w_k",
+        "meaning": "fitted weights"
+      },
+      {
+        "symbol": "f_k",
+        "meaning": "interaction terms (steric, hydrogen bonds, hydrophobic, electrostatic)"
+      },
+      {
+        "symbol": "N_{\\text{rot}}",
+        "meaning": "number of rotatable bonds"
+      }
+    ]
+  },
+  "limitations": "Scoring functions generalize poorly across targets, neglect conformational entropy and explicit water, and machine-learning functions can learn dataset biases rather than physics.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "empirical scoring",
+    "knowledge-based potential",
+    "machine-learning scoring"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

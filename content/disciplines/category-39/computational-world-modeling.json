@@ -1,0 +1,304 @@
+{
+  "id": "discipline-computational-world-modeling",
+  "slug": "computational-world-modeling",
+  "name": "Computational world modeling",
+  "aliases": [
+    "World models",
+    "Learned simulators",
+    "Predictive world modeling"
+  ],
+  "primaryCategoryId": "category-39",
+  "categoryIds": [
+    "category-39"
+  ],
+  "summary": "Computational world modeling builds learned, predictive models of how environments evolve in response to actions, enabling agents to imagine, plan and reason about futures and counterfactuals.",
+  "beginnerExplanation": "Before you throw a ball, you can picture where it will land. That picture comes from a mental model of how the world works. Computational world modeling gives AI systems a similar internal simulator, learned from experience: video of the world, sensor readings or game play. With it, a robot can 'imagine' the result of pushing a cup before doing it, a game agent can plan several moves ahead, and a video model can predict what happens next in a scene.",
+  "technicalExplanation": "World modeling learns transition models p_θ(s_{t+1} | s_t, a_t) of partially observed environments, typically in a learned latent space. Architectures include recurrent state-space models combining deterministic and stochastic latent paths (PlaNet, Dreamer), transformer and diffusion-based dynamics over discrete or continuous tokens, joint-embedding predictive architectures that predict representations rather than pixels, and value-equivalent models (MuZero) that predict only rewards, values and policies needed for planning. Objectives span reconstruction (ELBO), contrastive and self-predictive losses, and value-equivalence. Uses include model-based reinforcement learning — planning with MPC or MCTS, or policy learning in imagination — and action-conditioned video generation as general-purpose simulators for robotics, driving and games. Connections to scientific computing include graph network simulators, neural ODEs and digital twins. Key challenges: compounding error in long rollouts, calibrated stochasticity and multimodality of futures, object permanence and physical consistency, causal and counterfactual correctness rather than mere visual plausibility, and evaluation beyond pixel metrics, such as downstream planning success.",
+  "studies": "Learning predictive, action-conditioned models of environments — their representations, dynamics, uncertainty and use for planning, control, simulation and counterfactual reasoning.",
+  "uses": [
+    "Sample-efficient robot learning through planning in learned models",
+    "Action-conditioned video simulation for autonomous-driving testing",
+    "Game agents that plan with learned dynamics",
+    "Learned simulators for physics and digital twins",
+    "Forecasting future observations for anticipation and safety"
+  ],
+  "problemsSolved": [
+    "Real-world interaction is too slow or risky to learn purely by trial and error",
+    "Hand-built simulators are unavailable or inaccurate for complex environments",
+    "Agents need to anticipate consequences before acting",
+    "Rare scenarios must be generated for testing autonomous systems"
+  ],
+  "buildIdeas": [
+    "Train a latent world model on a simple Gymnasium environment and plan with random shooting MPC",
+    "An action-conditioned video predictor for a 2D bouncing-ball environment",
+    "Compare model-free PPO and a Dyna-style agent on sample efficiency",
+    "A learned simulator of a pendulum used for model-predictive control"
+  ],
+  "inputs": [
+    "Trajectories of observations, actions and rewards",
+    "Sensor streams such as video, lidar or proprioception",
+    "Environment interaction for data collection",
+    "Task objectives for planning"
+  ],
+  "outputs": [
+    "Learned latent dynamics models",
+    "Imagined rollouts and predicted observations",
+    "Plans and policies derived from the model",
+    "Uncertainty estimates over future states"
+  ],
+  "howItWorks": {
+    "inputs": "An agent collects experience — observations, actions and rewards — from the environment or from logged data.",
+    "model": "An encoder maps observations to latent states, and a stochastic dynamics model predicts future latent states, rewards and observations.",
+    "processing": "The model is trained with reconstruction, predictive or value-equivalence losses; planning or policy learning then uses imagined rollouts, and new data refine the model.",
+    "outputs": "The agent acts using plans from the model, and the model serves as a simulator for evaluation and counterfactual queries."
+  },
+  "conceptIds": [
+    "concept-world-model",
+    "concept-model-based-reinforcement-learning",
+    "concept-markov-decision-process",
+    "concept-bellman-equation",
+    "concept-latent-space",
+    "concept-recurrent-neural-network",
+    "concept-neural-ordinary-differential-equation",
+    "concept-graph-network-simulator",
+    "concept-monte-carlo-tree-search",
+    "concept-variational-autoencoder"
+  ],
+  "mathematicalFoundationIds": [
+    "math-probability-theory",
+    "math-dynamical-systems-theory",
+    "math-stochastic-processes",
+    "math-control-theory",
+    "math-information-theory"
+  ],
+  "algorithms": [
+    "Recurrent state-space model training (ELBO)",
+    "Dreamer actor–critic learning in imagination",
+    "MuZero planning with learned models",
+    "Model-predictive control with cross-entropy method",
+    "Probabilistic ensemble dynamics (PETS)"
+  ],
+  "models": [
+    "Recurrent state-space models",
+    "Transformer and diffusion world models",
+    "Value-equivalent models",
+    "Probabilistic neural-network ensembles",
+    "Action-conditioned video generators"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-dynamical-systems",
+    "method-control-theory",
+    "method-digital-twins"
+  ],
+  "industries": [
+    {
+      "id": "industry-robotics",
+      "explanation": "Robotics teams learn world models so robots can practice manipulation in imagination and reduce costly real-world trials."
+    },
+    {
+      "id": "industry-automotive",
+      "explanation": "Autonomous-driving developers use generative world models to synthesize rare traffic scenarios for testing."
+    },
+    {
+      "id": "industry-media-and-entertainment",
+      "explanation": "Game studios explore learned world models for interactive environments and agents that plan."
+    },
+    {
+      "id": "industry-industrial-manufacturing",
+      "explanation": "Process engineers use learned dynamics models for model-predictive control of plants lacking first-principles models."
+    }
+  ],
+  "applications": [
+    "Model-based robot learning",
+    "Driving scenario generation",
+    "Planning in games",
+    "Learned process models for control",
+    "Interactive video simulation"
+  ],
+  "toolIds": [
+    "tool-pytorch",
+    "tool-jax",
+    "tool-gymnasium",
+    "tool-mujoco",
+    "tool-carla",
+    "tool-ray"
+  ],
+  "datasets": [
+    "DeepMind Control Suite",
+    "Atari 100k benchmark",
+    "nuScenes and Waymo Open driving datasets",
+    "Something-Something video dataset"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-reinforcement-learning",
+      "explanation": "World models are the core of model-based RL, improving sample efficiency and enabling planning."
+    },
+    {
+      "id": "discipline-generative-artificial-intelligence",
+      "explanation": "Video and diffusion generative models increasingly act as action-conditioned world simulators."
+    },
+    {
+      "id": "discipline-ai-assisted-simulation",
+      "explanation": "Learned physical simulators share methods with world models but target scientific accuracy."
+    },
+    {
+      "id": "discipline-computational-cognitive-science",
+      "explanation": "Cognitive science studies intuitive physics and mental simulation that inspire world models."
+    },
+    {
+      "id": "discipline-computational-autonomous-systems",
+      "explanation": "Autonomous systems use world models for prediction, planning and safety assessment."
+    }
+  ],
+  "prerequisites": [
+    "Reinforcement learning",
+    "Deep generative models (VAEs)",
+    "Probability and stochastic processes",
+    "Python and deep learning frameworks"
+  ],
+  "prerequisiteIds": [
+    "discipline-reinforcement-learning",
+    "discipline-deep-learning",
+    "math-stochastic-processes"
+  ],
+  "limitations": [
+    "Prediction errors compound over long horizons and can be exploited by planners.",
+    "Visually plausible predictions may still be physically or causally wrong.",
+    "Capturing multimodal, rare or safety-critical futures requires vast and diverse data.",
+    "Evaluation is difficult because pixel accuracy does not measure usefulness for decisions."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Robot learning researcher",
+    "Autonomous-driving simulation engineer",
+    "Model-based RL scientist",
+    "Game AI engineer"
+  ],
+  "computationalRequirements": "Small benchmark world models train on one GPU; large video world models require extensive GPU clusters and large-scale video datasets.",
+  "learningResources": [
+    {
+      "title": "Reinforcement Learning: An Introduction (planning and learning chapter)",
+      "type": "book",
+      "authors": [
+        "Richard S. Sutton",
+        "Andrew G. Barto"
+      ]
+    },
+    {
+      "title": "World Models interactive article",
+      "type": "website",
+      "authors": [
+        "David Ha",
+        "Jürgen Schmidhuber"
+      ]
+    },
+    {
+      "title": "Gymnasium documentation",
+      "type": "documentation",
+      "provider": "Farama Foundation"
+    }
+  ],
+  "references": [
+    {
+      "title": "Recurrent world models facilitate policy evolution",
+      "authors": [
+        "David Ha",
+        "Jürgen Schmidhuber"
+      ],
+      "year": 2018,
+      "type": "article",
+      "venue": "Advances in Neural Information Processing Systems 31",
+      "peerReviewed": true
+    },
+    {
+      "title": "Learning latent dynamics for planning from pixels",
+      "authors": [
+        "Danijar Hafner",
+        "Timothy Lillicrap",
+        "Ian Fischer",
+        "Ruben Villegas",
+        "David Ha",
+        "Honglak Lee",
+        "James Davidson"
+      ],
+      "year": 2019,
+      "type": "article",
+      "venue": "Proceedings of the 36th International Conference on Machine Learning (ICML)",
+      "peerReviewed": true
+    },
+    {
+      "title": "Mastering Atari, Go, chess and shogi by planning with a learned model",
+      "authors": [
+        "Julian Schrittwieser",
+        "Ioannis Antonoglou",
+        "Thomas Hubert",
+        "Karen Simonyan",
+        "Laurent Sifre"
+      ],
+      "year": 2020,
+      "type": "article",
+      "venue": "Nature",
+      "doi": "10.1038/s41586-020-03051-4",
+      "peerReviewed": true
+    },
+    {
+      "title": "Model-based reinforcement learning: a survey",
+      "authors": [
+        "Thomas M. Moerland",
+        "Joost Broekens",
+        "Aske Plaat",
+        "Catholijn M. Jonker"
+      ],
+      "year": 2023,
+      "type": "review",
+      "venue": "Foundations and Trends in Machine Learning",
+      "doi": "10.1561/2200000086",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Latent dynamics model ELBO (per step)",
+      "latex": "\\mathcal L=\\mathbb E_{q}\\Big[\\log p_\\theta(o_t\\mid\\mathbf z_t)+\\log p_\\theta(r_t\\mid\\mathbf z_t)\\Big]-\\mathrm{KL}\\big(q_\\phi(\\mathbf z_t\\mid\\mathbf z_{t-1},a_{t-1},o_t)\\,\\|\\,p_\\theta(\\mathbf z_t\\mid\\mathbf z_{t-1},a_{t-1})\\big)",
+      "description": "World models are trained to reconstruct observations and rewards while keeping the posterior latent close to the learned transition prior.",
+      "variables": [
+        {
+          "symbol": "\\mathbf z_t",
+          "meaning": "latent state"
+        },
+        {
+          "symbol": "o_t,r_t,a_t",
+          "meaning": "observation, reward and action"
+        },
+        {
+          "symbol": "q_\\phi",
+          "meaning": "posterior (filtering) model"
+        },
+        {
+          "symbol": "p_\\theta",
+          "meaning": "transition and decoder models"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-simulation",
+    "engine-machine-learning",
+    "engine-dynamical-systems",
+    "engine-decision-intelligence"
+  ],
+  "keywords": [
+    "world models",
+    "model-based RL",
+    "learned simulators",
+    "Dreamer",
+    "MuZero",
+    "video prediction",
+    "planning"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

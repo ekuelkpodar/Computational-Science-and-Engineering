@@ -1,0 +1,87 @@
+{
+  "id": "concept-cross-validation",
+  "slug": "cross-validation",
+  "name": "Cross-validation",
+  "aliases": [
+    "K-fold cross-validation"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-machine-learning",
+    "discipline-automated-scientific-discovery"
+  ],
+  "plainDefinition": "A way of testing how well a model will work on new data by repeatedly hiding part of the data, training on the rest and checking predictions on the hidden part.",
+  "scientificDefinition": "K-fold cross-validation partitions the data into K disjoint folds, trains on K−1 folds and evaluates on the held-out fold, rotating through all folds and averaging the loss to estimate expected out-of-sample risk; variants include leave-one-out, stratified, grouped and time-series (forward-chaining) splits.",
+  "purpose": "It gives an honest estimate of generalization error and a principled way to choose hyperparameters and compare models when data are limited.",
+  "howItWorks": "The data are shuffled (unless order matters) and split into K folds, commonly 5 or 10. Each fold serves once as a validation set while the model is fit on the others. The K validation scores are averaged and their spread indicates uncertainty. For hyperparameter tuning plus unbiased reporting, nested cross-validation uses an inner loop for tuning and an outer loop for evaluation.",
+  "whyItMatters": "Without it, models are often tuned and evaluated on the same data, producing optimistic accuracy claims that fail to replicate.",
+  "example": "With 300 patient records, 10-fold cross-validation trains ten classifiers on 270 patients each and tests each on the remaining 30, so every patient contributes exactly once to the accuracy estimate.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-pharmaceuticals",
+    "industry-artificial-intelligence"
+  ],
+  "relatedConceptIds": [
+    "concept-overfitting",
+    "concept-bias-variance-tradeoff",
+    "concept-hyperparameter-optimization"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-statistical-inference",
+    "method-verification-and-validation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "K-fold cross-validation estimate",
+    "latex": "\\mathrm{CV}_K = \\frac{1}{K}\\sum_{k=1}^{K} \\frac{1}{|D_k|}\\sum_{i\\in D_k} \\ell\\big(y_i, \\hat f^{(-k)}(x_i)\\big)",
+    "description": "Average validation loss where each fold D_k is predicted by a model trained without it.",
+    "variables": [
+      {
+        "symbol": "D_k",
+        "meaning": "k-th held-out fold"
+      },
+      {
+        "symbol": "\\hat f^{(-k)}",
+        "meaning": "model trained on all folds except k"
+      },
+      {
+        "symbol": "\\ell",
+        "meaning": "loss function"
+      }
+    ]
+  },
+  "limitations": "Random splits leak information when samples are correlated (time series, repeated measurements, spatial data), so splits must respect grouping and temporal order; it also multiplies training cost by K.",
+  "references": [
+    {
+      "title": "Cross-validatory choice and assessment of statistical predictions",
+      "authors": [
+        "M. Stone"
+      ],
+      "year": 1974,
+      "type": "article",
+      "venue": "Journal of the Royal Statistical Society: Series B",
+      "peerReviewed": true
+    },
+    {
+      "title": "The Elements of Statistical Learning: Data Mining, Inference, and Prediction",
+      "authors": [
+        "Trevor Hastie",
+        "Robert Tibshirani",
+        "Jerome Friedman"
+      ],
+      "year": 2009,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "k-fold",
+    "validation set",
+    "model selection",
+    "nested cross-validation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

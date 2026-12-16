@@ -1,0 +1,307 @@
+{
+  "id": "discipline-neural-operators",
+  "slug": "neural-operators",
+  "name": "Neural operators",
+  "aliases": [
+    "Operator learning",
+    "Neural operator learning"
+  ],
+  "primaryCategoryId": "category-39",
+  "categoryIds": [
+    "category-39"
+  ],
+  "summary": "Neural operators are neural networks that learn mappings between function spaces, such as from a PDE's coefficients or initial conditions to its solution, providing fast resolution-independent surrogates.",
+  "beginnerExplanation": "A normal neural network maps a list of numbers to another list. Many physics problems instead map whole fields to fields: the shape of a wing to the airflow around it, or today's weather map to tomorrow's. Neural operators learn these field-to-field relationships. Once trained on examples produced by a traditional simulator, they can produce answers for new situations in a fraction of a second, and because they learn about smooth fields rather than a particular grid, they can give answers at different resolutions.",
+  "technicalExplanation": "Neural operators approximate operators G†: A → U between Banach spaces of functions, for example the solution operator mapping a coefficient field a(x) to the PDE solution u(x). Kovachki et al. define layers v_{l+1}(x) = σ(W v_l(x) + ∫ κ_θ(x, y) v_l(y) dy) whose kernel integral operators are discretized consistently on any mesh, giving discretization-invariant models with universal approximation guarantees. Instantiations differ in how the integral is parameterized: the Fourier neural operator uses FFT-based spectral multipliers on truncated modes; graph neural operators use message passing on arbitrary meshes; multipole and wavelet neural operators capture multiscale interactions; and transformer-based operators use attention as a learned kernel. DeepONet follows Chen and Chen's operator approximation theorem with branch (input-function) and trunk (query-location) networks. Training typically uses supervised pairs from numerical solvers, optionally with physics-informed residual losses (PINO) to reduce data needs. Applications include parametric PDE surrogates, autoregressive time stepping for weather and turbulence, inverse design and uncertainty quantification. Key issues are aliasing and resolution transfer, complex geometries, long-horizon rollout stability, data generation cost and out-of-distribution generalization.",
+  "studies": "Architectures, approximation theory and training methods for learning maps between infinite-dimensional function spaces, especially solution operators of partial differential equations.",
+  "uses": [
+    "Fast surrogates for parametric PDE families in design optimization",
+    "Data-driven global weather and climate emulation",
+    "Subsurface flow and carbon-storage plume prediction",
+    "Many-query uncertainty quantification of simulations",
+    "Inverse problems and real-time control using learned solution operators"
+  ],
+  "problemsSolved": [
+    "Each new PDE parameter setting requires an expensive full simulation",
+    "Many-query tasks (optimization, UQ, control) need thousands of solves",
+    "Grid-specific surrogates cannot transfer across resolutions or meshes",
+    "Real-time applications require millisecond-scale field predictions"
+  ],
+  "buildIdeas": [
+    "Train an FNO on 1D Burgers' equation and test zero-shot super-resolution",
+    "Build a DeepONet that maps forcing functions to solutions of a 1D Poisson problem",
+    "Compare an FNO surrogate against a finite-volume solver for 2D Darcy flow",
+    "Use a trained neural operator inside a Monte Carlo uncertainty study"
+  ],
+  "inputs": [
+    "Input functions (coefficients, forcing, initial/boundary conditions) sampled on grids or meshes",
+    "Corresponding solution fields from numerical solvers",
+    "Optional PDE residuals for physics-informed training",
+    "Query coordinates for output evaluation"
+  ],
+  "outputs": [
+    "Trained operator surrogate",
+    "Predicted solution fields for new inputs",
+    "Error metrics across resolutions and parameter ranges",
+    "Ensembles of predictions for uncertainty quantification"
+  ],
+  "howItWorks": {
+    "inputs": "A dataset of input–output function pairs is generated with a classical solver across the parameter range of interest.",
+    "model": "An operator architecture (FNO, DeepONet, graph or transformer neural operator) parameterizes kernel integral operators acting on functions.",
+    "processing": "The operator is trained by minimizing relative L2 error, possibly with PDE residual losses, and tested on held-out inputs and resolutions.",
+    "outputs": "The surrogate predicts new solution fields in milliseconds, enabling optimization, UQ and forecasting loops."
+  },
+  "conceptIds": [
+    "concept-fourier-neural-operator",
+    "concept-deeponet",
+    "concept-discretization-invariance",
+    "concept-universal-approximation-theorem",
+    "concept-surrogate-model",
+    "concept-physics-informed-neural-network",
+    "concept-spectral-bias",
+    "concept-attention-mechanism",
+    "concept-residual-connection",
+    "concept-curse-of-dimensionality"
+  ],
+  "mathematicalFoundationIds": [
+    "math-functional-analysis",
+    "math-partial-differential-equations",
+    "math-fourier-analysis",
+    "math-approximation-theory",
+    "math-integral-equations"
+  ],
+  "algorithms": [
+    "Fourier neural operator layers with FFT",
+    "DeepONet branch–trunk training",
+    "Graph kernel neural operators",
+    "Physics-informed neural operator (PINO) training",
+    "Autoregressive rollout with pushforward/noise training"
+  ],
+  "models": [
+    "Fourier neural operator",
+    "DeepONet",
+    "Graph neural operator",
+    "Wavelet and multipole neural operators",
+    "Transformer neural operators"
+  ],
+  "methodIds": [
+    "method-scientific-machine-learning",
+    "method-model-reduction",
+    "method-differential-equations",
+    "method-uncertainty-quantification"
+  ],
+  "industries": [
+    {
+      "id": "industry-weather-forecasting",
+      "explanation": "Forecast centers evaluate neural-operator-style models that produce global forecasts orders of magnitude faster than numerical weather prediction."
+    },
+    {
+      "id": "industry-oil-and-gas",
+      "explanation": "Reservoir engineers use operator surrogates of multiphase flow to run history matching and well-placement optimization quickly."
+    },
+    {
+      "id": "industry-climate-technology",
+      "explanation": "Carbon-storage projects predict CO2 plume migration under many geological scenarios for risk assessment."
+    },
+    {
+      "id": "industry-aerospace",
+      "explanation": "Designers use learned solution operators to evaluate aerodynamic and thermal fields across many design variants."
+    },
+    {
+      "id": "industry-energy",
+      "explanation": "Fusion and power-plant researchers use operator surrogates to explore plasma and thermal-hydraulic scenarios."
+    }
+  ],
+  "applications": [
+    "Neural weather emulation",
+    "Carbon-storage plume forecasting",
+    "Parametric aerodynamic surrogates",
+    "Many-query uncertainty quantification",
+    "Turbulence time-stepping surrogates"
+  ],
+  "toolIds": [
+    "tool-neuraloperator",
+    "tool-deepxde",
+    "tool-nvidia-physicsnemo",
+    "tool-pytorch",
+    "tool-jax",
+    "tool-openfoam"
+  ],
+  "datasets": [
+    "PDEBench",
+    "ERA5 reanalysis",
+    "Darcy-flow and Navier–Stokes benchmark datasets from the FNO paper",
+    "The Well physics simulation collection"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-physics-informed-machine-learning",
+      "explanation": "Physics-informed losses can train neural operators with fewer simulation samples."
+    },
+    {
+      "id": "discipline-ai-assisted-simulation",
+      "explanation": "Neural operators are a primary surrogate technology deployed in AI-assisted simulation workflows."
+    },
+    {
+      "id": "discipline-computational-harmonic-analysis",
+      "explanation": "Fourier and wavelet analysis underlie spectral neural operator layers."
+    },
+    {
+      "id": "discipline-numerical-weather-prediction",
+      "explanation": "Neural operators and related models are now benchmarked against operational numerical weather prediction."
+    },
+    {
+      "id": "discipline-computational-approximation-theory",
+      "explanation": "Approximation theory provides universal approximation and error bounds for operator learning."
+    }
+  ],
+  "prerequisites": [
+    "Partial differential equations",
+    "Functional analysis basics",
+    "Fourier analysis",
+    "Deep learning with PyTorch or JAX"
+  ],
+  "prerequisiteIds": [
+    "math-partial-differential-equations",
+    "math-functional-analysis",
+    "discipline-deep-learning"
+  ],
+  "limitations": [
+    "Training requires many expensive solver runs, which can dominate total cost.",
+    "Accuracy degrades outside the training distribution and for sharp, discontinuous solutions.",
+    "Autoregressive rollouts accumulate error and may become unstable.",
+    "FFT-based designs prefer regular, periodic domains; complex geometries need extra machinery."
+  ],
+  "difficulty": "expert",
+  "careers": [
+    "Scientific ML researcher",
+    "Computational engineer (surrogate modeling)",
+    "Weather and climate AI scientist",
+    "Reservoir simulation engineer"
+  ],
+  "computationalRequirements": "Generating training data needs HPC solvers; training 2D/3D operators requires GPUs with large memory, while inference is cheap and fast.",
+  "learningResources": [
+    {
+      "title": "neuraloperator library documentation",
+      "type": "documentation",
+      "provider": "NeuralOperator"
+    },
+    {
+      "title": "DeepXDE DeepONet examples",
+      "type": "documentation",
+      "provider": "DeepXDE"
+    },
+    {
+      "title": "Data-Driven Science and Engineering",
+      "type": "book",
+      "authors": [
+        "Steven L. Brunton",
+        "J. Nathan Kutz"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Fourier neural operator for parametric partial differential equations",
+      "authors": [
+        "Zongyi Li",
+        "Nikola Kovachki",
+        "Kamyar Azizzadenesheli",
+        "Burigede Liu",
+        "Kaushik Bhattacharya",
+        "Andrew Stuart",
+        "Anima Anandkumar"
+      ],
+      "year": 2021,
+      "type": "article",
+      "venue": "International Conference on Learning Representations (ICLR)",
+      "peerReviewed": true
+    },
+    {
+      "title": "Neural operator: learning maps between function spaces with applications to PDEs",
+      "authors": [
+        "Nikola Kovachki",
+        "Zongyi Li",
+        "Burigede Liu",
+        "Kamyar Azizzadenesheli",
+        "Kaushik Bhattacharya",
+        "Andrew Stuart",
+        "Anima Anandkumar"
+      ],
+      "year": 2023,
+      "type": "article",
+      "venue": "Journal of Machine Learning Research",
+      "peerReviewed": true
+    },
+    {
+      "title": "Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators",
+      "authors": [
+        "Lu Lu",
+        "Pengzhan Jin",
+        "Guofei Pang",
+        "Zhongqiang Zhang",
+        "George Em Karniadakis"
+      ],
+      "year": 2021,
+      "type": "article",
+      "venue": "Nature Machine Intelligence",
+      "doi": "10.1038/s42256-021-00302-5",
+      "peerReviewed": true
+    },
+    {
+      "title": "Universal approximation to nonlinear operators by neural networks with arbitrary activation functions and its application to dynamical systems",
+      "authors": [
+        "Tianping Chen",
+        "Hong Chen"
+      ],
+      "year": 1995,
+      "type": "article",
+      "venue": "IEEE Transactions on Neural Networks",
+      "doi": "10.1109/72.392253",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Kernel integral operator layer",
+      "latex": "v_{l+1}(\\mathbf x)=\\sigma\\Big(W v_l(\\mathbf x)+\\int_{\\Omega}\\kappa_\\theta(\\mathbf x,\\mathbf y)\\,v_l(\\mathbf y)\\,d\\mathbf y\\Big)",
+      "description": "Each neural operator layer combines a local linear map with a learned integral operator over the domain.",
+      "variables": [
+        {
+          "symbol": "v_l",
+          "meaning": "hidden function at layer l"
+        },
+        {
+          "symbol": "\\kappa_\\theta",
+          "meaning": "learned kernel"
+        },
+        {
+          "symbol": "W",
+          "meaning": "pointwise linear map"
+        },
+        {
+          "symbol": "\\Omega",
+          "meaning": "spatial domain"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-scientific-machine-learning",
+    "engine-simulation",
+    "engine-numerical",
+    "engine-uncertainty-quantification"
+  ],
+  "keywords": [
+    "neural operator",
+    "FNO",
+    "DeepONet",
+    "operator learning",
+    "PDE surrogate",
+    "discretization invariance",
+    "function spaces"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

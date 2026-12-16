@@ -1,0 +1,77 @@
+{
+  "id": "concept-modal-analysis",
+  "slug": "modal-analysis",
+  "name": "Modal analysis",
+  "aliases": [],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-vibration-analysis",
+    "discipline-computational-structural-mechanics",
+    "discipline-computational-aeroelasticity",
+    "discipline-computational-aerospace-structures"
+  ],
+  "plainDefinition": "Finding the special ways a structure naturally likes to vibrate — each with its own frequency and shape — like the different tones and wobble patterns of a struck bell.",
+  "scientificDefinition": "Modal analysis computes the natural frequencies ω_i and mode shapes φ_i of a structure by solving the generalized eigenvalue problem (K − ω²M)φ = 0 for undamped linear systems (or the quadratic/state-space eigenproblem with damping), and uses the modes as a reduced basis for dynamic response; experimental modal analysis extracts them from measured frequency response functions.",
+  "purpose": "It identifies resonance risks, provides the basis for efficient forced-response and aeroelastic analyses, and validates finite element models against tests.",
+  "howItWorks": "Mass and stiffness matrices from a finite element model are passed to a sparse eigensolver (Lanczos, subspace iteration, shift-invert Arnoldi) that extracts the lowest modes. Modes are mass-normalized and orthogonal, so the dynamic equations decouple into single-degree-of-freedom oscillators (modal superposition). Test–analysis correlation uses the modal assurance criterion (MAC) and model updating adjusts parameters to match.",
+  "whyItMatters": "Modal results tell designers to stiffen, add mass or damping, or change operating speeds to avoid resonance and fatigue failures.",
+  "example": "A satellite's finite element model must show a fundamental frequency above the launch vehicle's minimum requirement; modal analysis confirms this before shaker testing.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-automotive",
+    "industry-civil-engineering",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-natural-frequency",
+    "concept-damping-ratio",
+    "concept-frequency-response-function",
+    "concept-stiffness-matrix"
+  ],
+  "methodIds": [
+    "method-linear-algebra",
+    "method-model-reduction"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Generalized eigenvalue problem",
+    "latex": "\\left(\\mathbf{K}-\\omega_i^{2}\\mathbf{M}\\right)\\boldsymbol{\\phi}_i=\\mathbf{0}",
+    "description": "Natural frequencies and mode shapes of an undamped linear structure.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{K},\\mathbf{M}",
+        "meaning": "stiffness and mass matrices"
+      },
+      {
+        "symbol": "\\omega_i",
+        "meaning": "i-th natural circular frequency"
+      },
+      {
+        "symbol": "\\boldsymbol{\\phi}_i",
+        "meaning": "i-th mode shape"
+      }
+    ]
+  },
+  "limitations": "Classical modal analysis assumes linear, time-invariant behavior; joints, friction, large amplitudes and rotating systems (gyroscopic effects) need nonlinear or complex modal methods, and truncated mode sets can miss local responses.",
+  "references": [
+    {
+      "title": "Modal Testing: Theory, Practice and Application",
+      "authors": [
+        "D. J. Ewins"
+      ],
+      "year": 2000,
+      "type": "book",
+      "publisher": "Research Studies Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "eigenvalue problem",
+    "mode shapes",
+    "Lanczos",
+    "modal superposition",
+    "MAC"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

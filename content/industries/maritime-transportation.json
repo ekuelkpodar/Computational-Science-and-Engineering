@@ -1,0 +1,261 @@
+{
+  "id": "industry-maritime-transportation",
+  "number": 32,
+  "slug": "maritime-transportation",
+  "name": "Maritime transportation",
+  "icon": "Ship",
+  "overview": "Maritime transportation moves the large majority of world trade by volume on container ships, bulk carriers and tankers, supported by ports, canals and terminal operators. Ships are slow, expensive assets whose fuel burn depends on speed, hull condition, weather and loading, while ports are congested systems of berths, cranes and yard stacks. Computation is used to design efficient hulls, route vessels around weather, plan stowage and terminal operations, track ships through AIS data and meet tightening emissions regulations.",
+  "problems": [
+    "Choosing vessel speed and route to reduce fuel consumption while meeting port arrival windows",
+    "Allocating berths and quay cranes to arriving ships to minimize waiting time",
+    "Planning container stowage to satisfy stability, weight and port-rotation constraints",
+    "Predicting hull fouling and its effect on fuel efficiency to schedule cleaning",
+    "Forecasting vessel arrival times and port congestion",
+    "Reducing greenhouse-gas and sulfur emissions to meet international regulations"
+  ],
+  "datasets": [
+    "AIS (Automatic Identification System) vessel position reports",
+    "Noon reports and onboard fuel-flow sensor logs",
+    "Metocean forecasts (wind, waves, currents)",
+    "Port call records and terminal operating system logs",
+    "Hull geometry and model-test resistance data",
+    "Bunker fuel price series"
+  ],
+  "models": [
+    "Potential-flow and RANS models of ship resistance and seakeeping",
+    "Weather-routing shortest-path models on time-expanded grids",
+    "Berth allocation and quay crane scheduling integer programs",
+    "Ship stability and hydrostatic models",
+    "Statistical speed–power curves with fouling degradation terms",
+    "Queueing and discrete-event models of terminals"
+  ],
+  "methodIds": [
+    "method-multiphysics-modeling",
+    "method-mathematical-optimization",
+    "method-discrete-event-simulation",
+    "method-spatial-modeling",
+    "method-machine-learning",
+    "method-time-series-modeling"
+  ],
+  "toolIds": [
+    "tool-openfoam",
+    "tool-or-tools",
+    "tool-pyomo",
+    "tool-simpy",
+    "tool-geopandas",
+    "tool-xarray",
+    "tool-scikit-learn",
+    "tool-pandas"
+  ],
+  "implementationIdeas": [
+    "Clean a month of AIS data with pandas and GeoPandas to compute port waiting times and anchorage dwell",
+    "Fit a speed–power curve from noon reports and estimate the fuel saving from a 10% speed reduction using the cubic law approximation",
+    "Formulate a small berth allocation problem in Pyomo and compare first-come-first-served with the optimized schedule",
+    "Run an OpenFOAM tutorial for flow around a simplified hull and compare drag across Froude numbers"
+  ],
+  "researchOpportunities": [
+    "Probabilistic voyage optimization that accounts for uncertainty in wave forecasts and added resistance",
+    "Data-driven digital twins of vessels combining sensor data with hydrodynamic models",
+    "Optimization of fleet deployment for alternative fuels such as ammonia and methanol under bunkering constraints",
+    "Learning port congestion dynamics from global AIS data to improve arrival-time forecasts"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-logistics",
+      "explanation": "Ocean shipping is the long-haul segment of international logistics, and vessel delays propagate into inland trucking and warehouse plans."
+    },
+    {
+      "id": "industry-weather-forecasting",
+      "explanation": "Wave, wind and current forecasts are direct inputs to weather routing and safety decisions for ships at sea."
+    },
+    {
+      "id": "industry-oil-and-gas",
+      "explanation": "Tankers and offshore supply vessels serve the oil and gas industry, and both sectors share offshore hydrodynamics and mooring analysis."
+    },
+    {
+      "id": "industry-climate-technology",
+      "explanation": "Decarbonizing shipping relies on alternative fuels, wind-assisted propulsion and efficiency measures developed in climate technology."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-maritime-transportation-hull-resistance",
+      "title": "Hull form resistance and propulsion analysis",
+      "disciplineId": "discipline-computational-naval-architecture",
+      "explanation": "Fuel consumption is dominated by hull resistance, and small changes to bow shape, trim or appendages alter wave-making and viscous drag in ways that must be predicted before steel is cut.",
+      "description": "Predicts calm-water resistance, wave pattern and propeller inflow for candidate hull forms and trim conditions so designers can select the shape that minimizes required power.",
+      "method": "Reynolds-averaged Navier–Stokes simulation with free-surface (volume-of-fluid) modeling",
+      "methodIds": [
+        "method-multiphysics-modeling",
+        "method-numerical-methods",
+        "method-verification-and-validation"
+      ],
+      "inputs": [
+        "Hull geometry",
+        "Design speed and draft",
+        "Water properties and model-test data for validation"
+      ],
+      "outputs": [
+        "Resistance and effective power curves",
+        "Wave elevation and pressure distributions",
+        "Recommended trim settings"
+      ],
+      "toolIds": [
+        "tool-openfoam",
+        "tool-gmsh",
+        "tool-paraview"
+      ]
+    },
+    {
+      "id": "application-maritime-transportation-weather-routing",
+      "title": "Voyage weather routing and speed optimization",
+      "disciplineId": "discipline-computational-ocean-engineering",
+      "explanation": "Waves, wind and currents change a ship's added resistance and safety margins along every possible track, so routing must couple ocean forecasts with vessel performance models.",
+      "description": "Computes the route and speed profile that minimizes fuel and risk between ports while meeting the required time of arrival and avoiding hazardous sea states.",
+      "method": "Dynamic programming and isochrone shortest-path search over a time-expanded ocean grid",
+      "methodIds": [
+        "method-mathematical-optimization",
+        "method-spatial-modeling",
+        "method-network-modeling"
+      ],
+      "inputs": [
+        "Gridded wave, wind and current forecasts",
+        "Vessel speed–power and seakeeping response",
+        "Departure time and required arrival window"
+      ],
+      "outputs": [
+        "Recommended waypoints and speed schedule",
+        "Predicted fuel consumption",
+        "Expected maximum motions and slamming risk"
+      ],
+      "toolIds": [
+        "tool-xarray",
+        "tool-numpy",
+        "tool-networkx",
+        "tool-cartopy"
+      ]
+    },
+    {
+      "id": "application-maritime-transportation-berth-allocation",
+      "title": "Berth allocation and quay crane scheduling",
+      "disciplineId": "discipline-computational-scheduling",
+      "explanation": "Berths and cranes are the bottleneck resources of a container terminal, and assigning them to ships with different sizes, arrival times and workloads is a scheduling problem where poor plans create days of anchorage waiting.",
+      "description": "Assigns each arriving vessel a berth position and start time and allocates quay cranes so total vessel turnaround time and tardiness are minimized.",
+      "method": "Mixed-integer programming and constraint-based scheduling",
+      "methodIds": [
+        "method-mathematical-optimization",
+        "method-constraint-programming"
+      ],
+      "inputs": [
+        "Vessel arrival estimates and lengths",
+        "Container moves per vessel",
+        "Quay length, crane count and productivity"
+      ],
+      "outputs": [
+        "Berth plan (position and time per ship)",
+        "Crane assignments",
+        "Predicted waiting and handling times"
+      ],
+      "toolIds": [
+        "tool-or-tools",
+        "tool-pyomo",
+        "tool-cplex"
+      ]
+    },
+    {
+      "id": "application-maritime-transportation-ais-analytics",
+      "title": "AIS-based traffic and port congestion analytics",
+      "disciplineId": "discipline-computational-mobility-science",
+      "explanation": "AIS broadcasts provide a near-global record of ship movements, and mobility-science techniques turn these noisy trajectories into measurable patterns of congestion, route choice and dwell time.",
+      "description": "Reconstructs vessel trajectories, detects port calls and anchorage waiting, and estimates arrival times and congestion indices for ports and chokepoints.",
+      "method": "Trajectory segmentation, spatial clustering and machine-learned arrival-time regression",
+      "methodIds": [
+        "method-spatial-modeling",
+        "method-machine-learning",
+        "method-time-series-modeling"
+      ],
+      "inputs": [
+        "Raw AIS position reports",
+        "Port and anchorage polygons",
+        "Vessel registry attributes"
+      ],
+      "outputs": [
+        "Port-call events and dwell times",
+        "Congestion indicators by port",
+        "Predicted arrival times"
+      ],
+      "toolIds": [
+        "tool-geopandas",
+        "tool-pandas",
+        "tool-scikit-learn",
+        "tool-shapely"
+      ]
+    },
+    {
+      "id": "application-maritime-transportation-stowage-planning",
+      "title": "Container stowage planning",
+      "disciplineId": "discipline-computational-optimization",
+      "explanation": "A stowage plan must keep the ship stable and within stress limits while placing containers so they can be unloaded at each port without restows; the number of slot combinations is far too large to search manually.",
+      "description": "Assigns containers to bays, rows and tiers so that stability, lashing, reefer and dangerous-goods constraints hold and the number of unproductive restows over the port rotation is minimized.",
+      "method": "Decomposed integer programming with constraint propagation and local search",
+      "methodIds": [
+        "method-mathematical-optimization",
+        "method-constraint-programming"
+      ],
+      "inputs": [
+        "Container list with weights, sizes and destinations",
+        "Vessel bay plan and stability limits",
+        "Port rotation"
+      ],
+      "outputs": [
+        "Slot assignment for every container",
+        "Predicted restows",
+        "Stability and bending-moment checks"
+      ],
+      "toolIds": [
+        "tool-or-tools",
+        "tool-gurobi",
+        "tool-numpy"
+      ]
+    },
+    {
+      "id": "application-maritime-transportation-hull-fouling",
+      "title": "Hull fouling and performance degradation monitoring",
+      "disciplineId": "discipline-statistical-learning",
+      "explanation": "Biofouling gradually increases resistance, but the effect is hidden under variations in speed, draft and weather, so statistical learning is needed to separate degradation from operating conditions.",
+      "description": "Builds a baseline speed–power model from clean-hull data and tracks the residual over time to estimate fouling-induced power loss and schedule hull cleaning or dry-docking.",
+      "method": "Regression with weather and loading corrections and change-point detection on residuals",
+      "methodIds": [
+        "method-machine-learning",
+        "method-statistical-inference",
+        "method-time-series-modeling"
+      ],
+      "inputs": [
+        "Shaft power, speed through water and draft logs",
+        "Wind and wave observations",
+        "Hull cleaning and dry-dock dates"
+      ],
+      "outputs": [
+        "Estimated added power due to fouling",
+        "Optimal cleaning interval",
+        "Fuel penalty estimates"
+      ],
+      "toolIds": [
+        "tool-scikit-learn",
+        "tool-statsmodels",
+        "tool-pandas"
+      ]
+    }
+  ],
+  "keywords": [
+    "shipping",
+    "ports",
+    "AIS",
+    "weather routing",
+    "ship hydrodynamics",
+    "container terminals"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

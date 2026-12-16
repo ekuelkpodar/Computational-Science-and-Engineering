@@ -1,0 +1,88 @@
+{
+  "id": "concept-compositional-data-analysis",
+  "slug": "compositional-data-analysis",
+  "name": "Compositional data analysis",
+  "aliases": [
+    "CoDA",
+    "Log-ratio analysis"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-microbiomics",
+    "discipline-computational-metagenomics"
+  ],
+  "plainDefinition": "A set of statistical methods for data that only tell you proportions of a whole, where one part going up must make the others go down.",
+  "scientificDefinition": "Compositional data analysis treats observations as vectors in the simplex carrying only relative information and analyzes them via log-ratio transformations — additive (ALR), centered (CLR) and isometric (ILR) — following Aitchison's geometry, so that results are scale-invariant and subcompositionally coherent.",
+  "purpose": "It avoids spurious correlations and false differential-abundance calls in sequencing data, which measure proportions rather than absolute counts.",
+  "howItWorks": "Zeros are handled by pseudocounts or model-based replacement; counts are transformed with CLR (log of each part over the geometric mean of all parts); standard multivariate methods are then applied in log-ratio space; differential abundance is expressed as changes in log-ratios relative to a reference or the geometric mean.",
+  "whyItMatters": "Ignoring compositionality can make an increase in one microbe appear as decreases in all others.",
+  "example": "If one bacterium doubles in absolute abundance while others stay constant, naive relative abundances show all others decreasing; log-ratios relative to stable taxa correctly isolate the single change.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-agriculture",
+    "industry-environmental-services"
+  ],
+  "relatedConceptIds": [
+    "concept-beta-diversity",
+    "concept-amplicon-sequence-variant",
+    "concept-alpha-diversity"
+  ],
+  "methodIds": [
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Centered log-ratio transform",
+    "latex": "\\mathrm{clr}(\\mathbf{x})=\\Big[\\ln\\frac{x_1}{g(\\mathbf{x})},\\dots,\\ln\\frac{x_D}{g(\\mathbf{x})}\\Big],\\quad g(\\mathbf{x})=\\Big(\\prod_{i=1}^{D}x_i\\Big)^{1/D}",
+    "description": "Log of each component relative to the geometric mean of all D components.",
+    "variables": [
+      {
+        "symbol": "x_i",
+        "meaning": "relative abundance or count of part i"
+      },
+      {
+        "symbol": "D",
+        "meaning": "number of parts"
+      },
+      {
+        "symbol": "g(\\mathbf{x})",
+        "meaning": "geometric mean"
+      }
+    ]
+  },
+  "limitations": "Log-ratios are undefined at zeros, which dominate sparse microbiome data, so results depend on zero handling; inference about absolute abundance still requires external quantification such as spike-ins or flow cytometry.",
+  "references": [
+    {
+      "title": "The Statistical Analysis of Compositional Data",
+      "authors": [
+        "John Aitchison"
+      ],
+      "year": 1986,
+      "type": "book",
+      "publisher": "Chapman and Hall"
+    },
+    {
+      "title": "Microbiome datasets are compositional: and this is not optional",
+      "authors": [
+        "Gregory B. Gloor",
+        "Jean M. Macklaim",
+        "Vera Pawlowsky-Glahn",
+        "Juan J. Egozcue"
+      ],
+      "year": 2017,
+      "type": "article",
+      "venue": "Frontiers in Microbiology",
+      "doi": "10.3389/fmicb.2017.02224",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "CLR",
+    "Aitchison",
+    "log-ratio",
+    "relative abundance"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

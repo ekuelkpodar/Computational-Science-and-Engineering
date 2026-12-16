@@ -1,0 +1,96 @@
+{
+  "id": "concept-interior-point-method",
+  "slug": "interior-point-method",
+  "name": "Interior-point method",
+  "aliases": [],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-optimization"
+  ],
+  "plainDefinition": "A family of optimization algorithms that move through the inside of the allowed region, guided by a barrier that keeps them away from the edges, steadily homing in on the best point.",
+  "scientificDefinition": "Interior-point (barrier) methods solve constrained convex problems by following the central path — minimizers of t f₀(x) − Σ log(−fᵢ(x)) as t → ∞ — using Newton steps on the perturbed KKT system; primal–dual path-following variants achieve polynomial complexity, e.g. O(√n log(1/ε)) Newton iterations for linear programming, following Karmarkar's 1984 algorithm.",
+  "purpose": "They solve large linear, quadratic, conic and nonlinear programs robustly in a small number of iterations, and are the engine inside commercial and open-source solvers.",
+  "howItWorks": "Inequality constraints are replaced by logarithmic barrier terms that blow up at the boundary. For a fixed barrier weight, Newton's method finds the minimizer; the weight is then increased and the process repeated, tracing the central path toward the optimum. Each iteration solves a large sparse symmetric linear system, so sparse factorizations dominate cost.",
+  "whyItMatters": "Interior-point methods turned linear programming into a polynomial-time problem in practice as well as theory and solve problems with millions of variables in power-system dispatch, logistics and model-predictive control.",
+  "example": "In daily electricity market clearing, an interior-point solver computes the least-cost dispatch of thousands of generators subject to network constraints, returning both the schedule and dual prices used as locational marginal prices.",
+  "industryIds": [
+    "industry-electricity",
+    "industry-logistics",
+    "industry-industrial-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-convex-optimization",
+    "concept-linear-programming",
+    "concept-karush-kuhn-tucker-conditions",
+    "concept-lagrangian-duality"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Logarithmic barrier subproblem",
+    "latex": "x^\\star(t) = \\arg\\min_x \\; t\\, f_0(x) - \\sum_{i=1}^{m}\\log\\big(-f_i(x)\\big) \\quad \\text{s.t. } Ax=b",
+    "description": "Points on the central path, which converge to the constrained optimum as t increases; the duality gap at x*(t) is m/t.",
+    "variables": [
+      {
+        "symbol": "t",
+        "meaning": "barrier parameter"
+      },
+      {
+        "symbol": "f_0",
+        "meaning": "objective"
+      },
+      {
+        "symbol": "f_i",
+        "meaning": "inequality constraints"
+      },
+      {
+        "symbol": "m",
+        "meaning": "number of inequality constraints"
+      }
+    ]
+  },
+  "limitations": "Each iteration requires solving a large linear system, which can be memory-intensive; warm-starting is harder than for simplex methods, and highly degenerate or ill-conditioned problems can cause numerical difficulties.",
+  "references": [
+    {
+      "title": "A new polynomial-time algorithm for linear programming",
+      "authors": [
+        "Narendra Karmarkar"
+      ],
+      "year": 1984,
+      "type": "article",
+      "venue": "Combinatorica",
+      "peerReviewed": true
+    },
+    {
+      "title": "Primal-Dual Interior-Point Methods",
+      "authors": [
+        "Stephen J. Wright"
+      ],
+      "year": 1997,
+      "type": "book",
+      "publisher": "SIAM"
+    },
+    {
+      "title": "Convex Optimization",
+      "authors": [
+        "Stephen Boyd",
+        "Lieven Vandenberghe"
+      ],
+      "year": 2004,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "barrier method",
+    "central path",
+    "Newton's method",
+    "Karmarkar"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

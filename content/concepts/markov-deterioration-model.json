@@ -1,0 +1,65 @@
+{
+  "id": "concept-markov-deterioration-model",
+  "slug": "markov-deterioration-model",
+  "name": "Markov deterioration model",
+  "aliases": [
+    "Markov chain deterioration model",
+    "Condition transition model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-infrastructure-engineering"
+  ],
+  "plainDefinition": "A model that predicts how an asset such as a bridge deck or pavement will wear out by giving the chance, each year, that it drops from its current condition rating to a worse one.",
+  "scientificDefinition": "A Markov deterioration model represents infrastructure condition as a discrete-state Markov chain whose transition probability matrix gives the probability of moving between condition states over one inspection interval, under a given maintenance action; transition probabilities are estimated from inspection histories by expected-value, regression-based or maximum-likelihood methods (often with continuous-time or semi-Markov extensions).",
+  "purpose": "It turns coarse inspection ratings into probabilistic forecasts of network condition and is the deterioration engine of many bridge and pavement management systems.",
+  "howItWorks": "Condition states (for example 1 = good to 5 = failed) are defined from inspection scales. For do-nothing deterioration the matrix is upper-triangular, since condition cannot improve without intervention; maintenance actions have their own matrices that move assets back to better states. The state distribution after n periods is p_0 Pⁿ. Combined with costs per state and action, the model feeds Markov decision processes that find optimal maintenance policies by dynamic or linear programming.",
+  "whyItMatters": "Network-level decisions on billions of dollars of maintenance spending in systems such as AASHTOWare BrM and Pontis are driven by Markov forecasts.",
+  "example": "Inspection data show that 8 percent of bridge decks rated 'good' drop to 'fair' each year; the Markov model then predicts what share of the network will be in poor condition in 10 years under different budgets.",
+  "industryIds": [
+    "industry-government",
+    "industry-transportation",
+    "industry-water-and-wastewater"
+  ],
+  "relatedConceptIds": [
+    "concept-markov-decision-process",
+    "concept-life-cycle-cost-analysis",
+    "concept-pavement-condition-index"
+  ],
+  "methodIds": [
+    "method-stochastic-modeling",
+    "method-statistical-inference",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Do-nothing transition matrix (three states)",
+    "latex": "\\mathbf{P} = \\begin{pmatrix} p_{11} & 1-p_{11} & 0 \\\\ 0 & p_{22} & 1-p_{22} \\\\ 0 & 0 & 1 \\end{pmatrix}, \\qquad \\mathbf{p}_n = \\mathbf{p}_0 \\mathbf{P}^n",
+    "description": "Each row gives the probabilities of staying in or dropping one state per period; the condition distribution after n periods follows from matrix powers.",
+    "variables": [
+      {
+        "symbol": "p_{ii}",
+        "meaning": "probability of remaining in state i for one period"
+      },
+      {
+        "symbol": "\\mathbf{p}_0",
+        "meaning": "initial condition-state distribution"
+      },
+      {
+        "symbol": "\\mathbf{p}_n",
+        "meaning": "distribution after n periods"
+      }
+    ]
+  },
+  "limitations": "The memoryless assumption ignores age and loading history, coarse visual ratings limit resolution, and the model gives network-level statistics rather than reliable predictions for an individual asset.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "asset management",
+    "condition rating",
+    "transition probabilities",
+    "bridge management"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

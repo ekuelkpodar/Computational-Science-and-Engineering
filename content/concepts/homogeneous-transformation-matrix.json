@@ -1,0 +1,61 @@
+{
+  "id": "concept-homogeneous-transformation-matrix",
+  "slug": "homogeneous-transformation-matrix",
+  "name": "Homogeneous transformation matrix",
+  "aliases": [
+    "SE(3) matrix",
+    "Rigid transformation"
+  ],
+  "conceptType": "data-structure",
+  "parentDisciplineIds": [
+    "discipline-computational-kinematics",
+    "discipline-computational-robotics",
+    "discipline-computational-navigation"
+  ],
+  "plainDefinition": "A 4×4 table of numbers that stores both how an object is rotated and where it is, so that moving between coordinate frames is a single multiplication.",
+  "scientificDefinition": "A homogeneous transformation T = [[R, p],[0, 1]] ∈ SE(3) combines a rotation matrix R ∈ SO(3) and translation p ∈ ℝ³, acting on homogeneous coordinates; composition of rigid motions is matrix multiplication and the inverse is [[Rᵀ, −Rᵀp],[0, 1]].",
+  "purpose": "It represents poses of robot links, sensors, cameras and objects and chains them consistently.",
+  "howItWorks": "Points are written as (x, y, z, 1); multiplying by T rotates then translates them. Chaining transforms (camera→robot base→world) composes frames; transform trees (e.g. ROS tf2) manage them over time.",
+  "whyItMatters": "Consistent frame transformations are essential in robotics, computer vision and navigation; most integration bugs are frame errors.",
+  "example": "A camera mounted 10 cm above a gripper, pointing down, has a fixed transform; multiplying it with the arm's forward-kinematics transform gives the camera pose in the world.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-automotive",
+    "industry-media-and-entertainment"
+  ],
+  "relatedConceptIds": [
+    "concept-forward-kinematics",
+    "concept-denavit-hartenberg-convention",
+    "concept-product-of-exponentials-formula"
+  ],
+  "methodIds": [
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Homogeneous transform",
+    "latex": "T = \\begin{bmatrix} R & p \\\\ 0^{\\top} & 1 \\end{bmatrix},\\qquad T^{-1} = \\begin{bmatrix} R^{\\top} & -R^{\\top}p \\\\ 0^{\\top} & 1 \\end{bmatrix}",
+    "description": "Rigid-body pose and its inverse.",
+    "variables": [
+      {
+        "symbol": "R",
+        "meaning": "3×3 rotation matrix"
+      },
+      {
+        "symbol": "p",
+        "meaning": "3×1 translation vector"
+      }
+    ]
+  },
+  "limitations": "Numerical drift can make R non-orthogonal after many multiplications, requiring re-orthonormalization; interpolation between poses needs Lie-group methods rather than element-wise averaging.",
+  "references": [],
+  "difficulty": "beginner",
+  "keywords": [
+    "SE(3)",
+    "rotation",
+    "translation",
+    "coordinate frames"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

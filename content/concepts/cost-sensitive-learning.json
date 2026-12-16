@@ -1,0 +1,71 @@
+{
+  "id": "concept-cost-sensitive-learning",
+  "slug": "cost-sensitive-learning",
+  "name": "Cost-sensitive learning",
+  "aliases": [
+    "Cost-sensitive classification",
+    "Bayes minimum-risk decision"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-fraud-detection"
+  ],
+  "plainDefinition": "Training and using a model so that it takes into account that some mistakes cost much more than others, such as missing a large fraud versus bothering a customer with a check.",
+  "scientificDefinition": "Cost-sensitive learning incorporates a misclassification cost matrix C(i, j) into training or decision-making so that predictions minimize expected cost rather than error rate; with calibrated probabilities, the Bayes-optimal decision assigns the class with the lowest conditional risk, and example-dependent costs (e.g. transaction amount) can be used.",
+  "purpose": "It aligns automated decisions with business or societal losses.",
+  "howItWorks": "Costs are elicited for each outcome — e.g. losing the transaction amount for a missed fraud versus a fixed review cost for a false alarm. Models can be trained with cost-weighted losses, or probabilities from a standard model can be thresholded so that a case is flagged when p·C_FN > (1 − p)·C_FP. Evaluation reports total expected savings rather than accuracy.",
+  "whyItMatters": "Optimizing accuracy can produce decisions that are expensive in practice; cost-aware decisions target what matters financially and operationally.",
+  "example": "A bank flags a transaction for review when its fraud probability times its amount exceeds the cost of a manual review, so large suspicious payments are prioritized.",
+  "industryIds": [
+    "industry-banking",
+    "industry-insurance",
+    "industry-digital-commerce"
+  ],
+  "relatedConceptIds": [
+    "concept-class-imbalance",
+    "concept-precision-recall-curve",
+    "concept-probability-calibration"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Minimum expected-cost decision rule",
+    "latex": "\\text{flag if } \\; p(x)\\, C_{\\mathrm{FN}}(x) > \\big(1 - p(x)\\big)\\, C_{\\mathrm{FP}}(x)",
+    "description": "Flag a case when the expected cost of missing a positive exceeds the expected cost of a false alarm.",
+    "variables": [
+      {
+        "symbol": "p(x)",
+        "meaning": "calibrated probability that case x is positive"
+      },
+      {
+        "symbol": "C_{\\mathrm{FN}}, C_{\\mathrm{FP}}",
+        "meaning": "costs of a false negative and a false positive"
+      }
+    ]
+  },
+  "limitations": "True costs are uncertain and may include hard-to-quantify customer and reputational effects; the rule relies on well-calibrated probabilities.",
+  "references": [
+    {
+      "title": "The foundations of cost-sensitive learning",
+      "authors": [
+        "Charles Elkan"
+      ],
+      "year": 2001,
+      "type": "article",
+      "venue": "Proceedings of the 17th International Joint Conference on Artificial Intelligence (IJCAI)",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "misclassification cost",
+    "decision threshold",
+    "expected loss",
+    "fraud scoring"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,66 @@
+{
+  "id": "concept-conjugate-heat-transfer",
+  "slug": "conjugate-heat-transfer",
+  "name": "Conjugate heat transfer",
+  "aliases": [
+    "CHT"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-heat-transfer",
+    "discipline-computational-thermomechanics",
+    "discipline-computational-fluid-dynamics"
+  ],
+  "plainDefinition": "Simulating heat flow through solid parts and the surrounding moving fluid at the same time, so the temperature at the surface between them comes out naturally.",
+  "scientificDefinition": "Conjugate heat transfer (CHT) couples the energy equation in solid regions (conduction) with the energy equation in fluid regions (convection–diffusion, solved with the flow field), enforcing continuity of temperature and normal heat flux at solid–fluid interfaces instead of prescribing heat-transfer coefficients.",
+  "purpose": "It predicts surface temperatures and heat fluxes in situations where neither can be assumed in advance, such as electronics cooling and turbine blades with internal cooling passages.",
+  "howItWorks": "Solid and fluid meshes share an interface. In monolithic solvers, all temperatures are solved together; in partitioned approaches, a fluid solver supplies heat flux or a heat-transfer coefficient to the solid solver, which returns wall temperature, iterating to convergence. Large differences in time scales between solid conduction and fluid convection motivate quasi-steady or loosely coupled strategies for transient problems.",
+  "whyItMatters": "Avoiding guessed heat-transfer coefficients removes a major source of error in thermal design and reveals hot spots caused by local flow features.",
+  "example": "A CHT model of a graphics card couples airflow through the heat sink fins with conduction through the copper base and chip package to predict junction temperature.",
+  "industryIds": [
+    "industry-electronics",
+    "industry-data-centers",
+    "industry-aerospace",
+    "industry-automotive"
+  ],
+  "relatedConceptIds": [
+    "concept-nusselt-number",
+    "concept-fouriers-law",
+    "concept-heat-equation",
+    "concept-navier-stokes-equations"
+  ],
+  "methodIds": [
+    "method-multiphysics-modeling",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Interface conditions",
+    "latex": "T_s=T_f,\\qquad k_s\\frac{\\partial T_s}{\\partial n}=k_f\\frac{\\partial T_f}{\\partial n}\\quad\\text{on }\\Gamma_{sf}",
+    "description": "Temperature and heat-flux continuity at the solid–fluid interface.",
+    "variables": [
+      {
+        "symbol": "T_s,T_f",
+        "meaning": "solid and fluid temperatures"
+      },
+      {
+        "symbol": "k_s,k_f",
+        "meaning": "solid and fluid conductivities"
+      },
+      {
+        "symbol": "\\Gamma_{sf}",
+        "meaning": "interface"
+      }
+    ]
+  },
+  "limitations": "Fluid-side accuracy depends on turbulence and near-wall modeling; disparate solid and fluid time scales make long transients expensive.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "CHT",
+    "electronics cooling",
+    "coupled heat transfer"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

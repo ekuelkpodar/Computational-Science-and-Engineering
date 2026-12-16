@@ -1,0 +1,80 @@
+{
+  "id": "concept-batch-effect-correction",
+  "slug": "batch-effect-correction",
+  "name": "Batch effect correction",
+  "aliases": [
+    "Data integration",
+    "Batch correction"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-single-cell-biology",
+    "discipline-computational-multi-omics-integration",
+    "discipline-computational-transcriptomics"
+  ],
+  "plainDefinition": "Removing unwanted differences between groups of samples that were processed on different days, machines or labs, so real biological differences can be seen.",
+  "scientificDefinition": "Batch effect correction adjusts omics data for systematic technical variation associated with processing batches, using linear models with empirical Bayes shrinkage (ComBat), inclusion of batch covariates in models, mutual nearest neighbors, iterative clustering-based correction (Harmony) or conditional generative models (scVI), ideally preserving biological variation confounded with batch only partially.",
+  "purpose": "It allows data from different experiments, sites and technologies to be integrated and compared.",
+  "howItWorks": "For bulk data, ComBat estimates batch-specific location and scale per gene and shrinks them toward common values before adjustment. For single cells, Harmony iteratively clusters cells in PCA space and removes batch-specific centroids within clusters; scVI conditions the decoder on batch so the latent space is batch-invariant. Integration is evaluated with mixing and biological-conservation metrics.",
+  "whyItMatters": "Uncorrected batch effects are among the most common causes of false discoveries in omics studies.",
+  "example": "Harmony integrates PBMC data from three donors run on different days so that T cells from all donors cluster together while monocytes remain separate.",
+  "industryIds": [
+    "industry-biotechnology",
+    "industry-pharmaceuticals",
+    "industry-healthcare"
+  ],
+  "relatedConceptIds": [
+    "concept-expression-normalization",
+    "concept-cell-clustering",
+    "concept-dimensionality-reduction"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "ComBat location–scale model",
+    "latex": "y_{ijg}=\\alpha_g+\\mathbf{x}_j^{\\top}\\boldsymbol{\\beta}_g+\\gamma_{ig}+\\delta_{ig}\\varepsilon_{ijg}",
+    "description": "Expression of gene g in sample j of batch i with additive (γ) and multiplicative (δ) batch effects estimated by empirical Bayes.",
+    "variables": [
+      {
+        "symbol": "\\gamma_{ig}",
+        "meaning": "additive batch effect"
+      },
+      {
+        "symbol": "\\delta_{ig}",
+        "meaning": "multiplicative batch effect"
+      },
+      {
+        "symbol": "\\mathbf{x}_j",
+        "meaning": "biological covariates"
+      }
+    ]
+  },
+  "limitations": "When batch is confounded with biology the two cannot be separated; overcorrection removes real signal; and corrected values should not be treated as raw counts for testing.",
+  "references": [
+    {
+      "title": "Adjusting batch effects in microarray expression data using empirical Bayes methods",
+      "authors": [
+        "W. Evan Johnson",
+        "Cheng Li",
+        "Ariel Rabinovic"
+      ],
+      "year": 2007,
+      "type": "article",
+      "venue": "Biostatistics",
+      "doi": "10.1093/biostatistics/kxj037",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "ComBat",
+    "Harmony",
+    "scVI",
+    "integration"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

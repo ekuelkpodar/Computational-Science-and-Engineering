@@ -1,0 +1,66 @@
+{
+  "id": "concept-runtime-assurance",
+  "slug": "runtime-assurance",
+  "name": "Runtime assurance",
+  "aliases": [
+    "Simplex architecture",
+    "RTA"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-autonomous-systems",
+    "discipline-computational-cyber-physical-systems"
+  ],
+  "plainDefinition": "A safety net in which a trusted, simple controller watches a complex or learned controller and takes over if the system is about to become unsafe.",
+  "scientificDefinition": "Runtime assurance (RTA), exemplified by the simplex architecture, pairs a high-performance but unverified controller with a verified safety controller and a decision module that monitors the state and switches to the safety controller when a verified recoverable region — often characterized by reachability analysis, control invariant sets or control barrier functions — is about to be left.",
+  "purpose": "It allows learning-enabled or complex autonomy to be deployed while retaining formal safety guarantees.",
+  "howItWorks": "Offline, compute a safe set and a backup controller that keeps the system safe from any state in a recoverable subset. Online, predict the next state under the advanced controller; if it lies outside the recoverable set, apply the backup controller (or minimally modify the command via a barrier-function quadratic program).",
+  "whyItMatters": "It is a leading approach for certifying autonomy containing neural networks in aerospace and automotive systems.",
+  "example": "A neural lane-keeping controller drives a car until predicted lateral deviation approaches the lane edge; the RTA monitor then hands control to a verified LQR controller.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-automotive",
+    "industry-robotics"
+  ],
+  "relatedConceptIds": [
+    "concept-reachability-analysis",
+    "concept-operational-design-domain",
+    "concept-signal-temporal-logic",
+    "concept-lyapunov-stability"
+  ],
+  "methodIds": [
+    "method-verification-and-validation",
+    "method-control-theory"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Control barrier function condition",
+    "latex": "\\sup_{u\\in\\mathcal{U}} \\left[\\nabla h(x)^{\\top}\\left(f(x)+g(x)u\\right)\\right] \\ge -\\alpha\\big(h(x)\\big)",
+    "description": "A control input exists that keeps the safe set {x : h(x) ≥ 0} forward invariant.",
+    "variables": [
+      {
+        "symbol": "h(x)",
+        "meaning": "barrier function defining the safe set"
+      },
+      {
+        "symbol": "f, g",
+        "meaning": "control-affine dynamics"
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "extended class-K function"
+      }
+    ]
+  },
+  "limitations": "Safety guarantees hold only relative to the model and disturbance bounds used offline; frequent switching can degrade performance.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "safety monitor",
+    "control barrier function",
+    "verified fallback",
+    "learning-enabled control"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

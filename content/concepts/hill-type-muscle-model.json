@@ -1,0 +1,86 @@
+{
+  "id": "concept-hill-type-muscle-model",
+  "slug": "hill-type-muscle-model",
+  "name": "Hill-type muscle model",
+  "aliases": [
+    "Hill muscle model",
+    "Three-element muscle model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-musculoskeletal-modeling",
+    "discipline-computational-biomechanics",
+    "discipline-computational-rehabilitation-engineering"
+  ],
+  "plainDefinition": "A simple engineering description of a muscle as a motor in series with a spring, used to calculate how much force a muscle makes depending on its length, speed and how strongly the brain activates it.",
+  "scientificDefinition": "A Hill-type model represents a musculotendon unit as an active contractile element with force–length and force–velocity relationships scaled by neural activation, a parallel passive elastic element, and a series elastic tendon, with fibers often at a pennation angle; it originates from A. V. Hill's heat and mechanics experiments and was formalized for simulation by Zajac.",
+  "purpose": "It gives a computationally cheap estimate of muscle force for whole-body simulations that may include dozens to hundreds of muscles.",
+  "howItWorks": "Neural excitation passes through first-order activation dynamics to give activation a between 0 and 1. Fiber force equals a times maximum isometric force times normalized force–length and force–velocity factors, plus passive force. Equilibrium between fiber force (projected through the pennation angle) and tendon force determines fiber length, which is integrated over time as a state variable.",
+  "whyItMatters": "It is the standard muscle actuator in tools such as OpenSim and in many rehabilitation and sports simulations, so its assumptions shape most published estimates of in vivo muscle forces.",
+  "example": "A gait simulation with Hill-type actuators shows that the soleus and gastrocnemius produce most of the ankle plantarflexion force during push-off, information used to plan tendon-lengthening surgery.",
+  "industryIds": [
+    "industry-medical-devices",
+    "industry-robotics",
+    "industry-hospitals"
+  ],
+  "relatedConceptIds": [
+    "concept-static-optimization",
+    "concept-muscle-moment-arm",
+    "concept-inverse-dynamics"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-dynamical-systems"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Hill-type fiber force",
+    "latex": "F^{M} = F_0^{M}\\left[a(t)\\, f_L(\\tilde{l}^{M})\\, f_V(\\tilde{v}^{M}) + f_{PE}(\\tilde{l}^{M})\\right], \\qquad F^{T} = F^{M}\\cos\\alpha",
+    "description": "Active force scales with activation and normalized length and velocity; passive force adds at long lengths; the tendon carries the projected fiber force.",
+    "variables": [
+      {
+        "symbol": "F_0^{M}",
+        "meaning": "maximum isometric fiber force"
+      },
+      {
+        "symbol": "a(t)",
+        "meaning": "muscle activation (0–1)"
+      },
+      {
+        "symbol": "f_L, f_V",
+        "meaning": "normalized force–length and force–velocity curves"
+      },
+      {
+        "symbol": "f_{PE}",
+        "meaning": "passive elastic force curve"
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "pennation angle"
+      }
+    ]
+  },
+  "limitations": "It does not represent history effects such as force enhancement, fatigue or motor-unit recruitment, and its parameters (optimal fiber length, tendon slack length) are hard to measure in individuals yet strongly affect predicted forces.",
+  "references": [
+    {
+      "title": "Muscle and tendon: properties, models, scaling, and application to biomechanics and motor control",
+      "authors": [
+        "Felix E. Zajac"
+      ],
+      "year": 1989,
+      "type": "article",
+      "venue": "Critical Reviews in Biomedical Engineering",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "muscle force",
+    "activation dynamics",
+    "force–length",
+    "force–velocity",
+    "musculotendon"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

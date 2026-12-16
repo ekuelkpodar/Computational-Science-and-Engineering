@@ -1,0 +1,80 @@
+{
+  "id": "concept-u-net",
+  "slug": "u-net",
+  "name": "U-Net",
+  "aliases": [
+    "U-Net architecture",
+    "nnU-Net"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-radiology",
+    "discipline-computational-pathology",
+    "discipline-computational-ophthalmology",
+    "discipline-computational-respiratory-medicine"
+  ],
+  "plainDefinition": "A neural-network design shaped like the letter U that looks at an image at coarse and fine scales and outputs a label for every pixel, such as “tumor” or “background.”",
+  "scientificDefinition": "A fully convolutional encoder–decoder network in which a contracting path captures context through successive convolutions and downsampling, and a symmetric expanding path recovers spatial resolution, with skip connections concatenating encoder feature maps to decoder layers for precise localization; it is trained with pixel-wise cross-entropy and/or Dice losses.",
+  "purpose": "To perform accurate semantic segmentation of biomedical images with relatively few annotated examples.",
+  "howItWorks": "The encoder reduces spatial size while increasing channels; the decoder upsamples and merges encoder features via skip connections; a final 1×1 convolution outputs per-pixel class scores. 3D variants process volumes, and self-configuring frameworks such as nnU-Net automate preprocessing, architecture and training choices.",
+  "whyItMatters": "U-Net and its variants are the default backbone for medical image segmentation across radiology, pathology, ophthalmology and microscopy.",
+  "example": "A 3D U-Net segments the liver and liver tumors in abdominal CT, enabling volume measurements for surgical planning.",
+  "industryIds": [
+    "industry-medical-devices",
+    "industry-hospitals",
+    "industry-artificial-intelligence"
+  ],
+  "relatedConceptIds": [
+    "concept-nucleus-segmentation",
+    "concept-image-registration",
+    "concept-radiomics"
+  ],
+  "methodIds": [
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Soft Dice loss",
+    "latex": "\\mathcal{L}_{\\text{Dice}} = 1 - \\frac{2\\sum_i p_i g_i + \\epsilon}{\\sum_i p_i + \\sum_i g_i + \\epsilon}",
+    "description": "Differentiable overlap loss between predicted probabilities and ground truth, robust to class imbalance.",
+    "variables": [
+      {
+        "symbol": "p_i",
+        "meaning": "predicted foreground probability at pixel i"
+      },
+      {
+        "symbol": "g_i",
+        "meaning": "ground-truth label at pixel i"
+      },
+      {
+        "symbol": "\\epsilon",
+        "meaning": "smoothing constant"
+      }
+    ]
+  },
+  "limitations": "Performance depends on annotation quality and domain similarity; segmentations can be anatomically implausible without shape priors, and uncertainty is not estimated by default.",
+  "references": [
+    {
+      "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+      "authors": [
+        "Olaf Ronneberger",
+        "Philipp Fischer",
+        "Thomas Brox"
+      ],
+      "year": 2015,
+      "type": "article",
+      "venue": "Medical Image Computing and Computer-Assisted Intervention (MICCAI)",
+      "doi": "10.1007/978-3-319-24574-4_28",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "segmentation",
+    "encoder-decoder",
+    "skip connections",
+    "nnU-Net"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

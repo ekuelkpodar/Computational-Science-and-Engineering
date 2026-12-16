@@ -1,0 +1,79 @@
+{
+  "id": "concept-generalized-method-of-moments",
+  "slug": "generalized-method-of-moments",
+  "name": "Generalized method of moments",
+  "aliases": [
+    "GMM"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-econometrics",
+    "discipline-computational-asset-pricing",
+    "discipline-computational-macroeconomics"
+  ],
+  "plainDefinition": "An estimation approach that picks model parameters so that averages computed from the data match what the economic theory says those averages should be.",
+  "scientificDefinition": "GMM (Hansen, 1982) estimates θ from population moment conditions E[g(x_t, θ₀)] = 0 by minimizing ḡ_T(θ)^T W ḡ_T(θ), where ḡ_T is the sample average and W a positive-definite weighting matrix; with W equal to the inverse long-run covariance S^{−1} it is asymptotically efficient, with variance (G^TS^{−1}G)^{−1}/T. When moments exceed parameters, Hansen's J-test checks overidentifying restrictions.",
+  "purpose": "It estimates models defined by orthogonality conditions — Euler equations, instrumental-variable conditions — without fully specifying distributions.",
+  "howItWorks": "Write moment conditions from theory (e.g. E[(βR_{t+1}(c_{t+1}/c_t)^{−γ} − 1)z_t] = 0 with instruments z_t); compute a first-step estimate with W = I; estimate S with a HAC (Newey–West) estimator; re-estimate with W = Ŝ^{−1} (two-step or iterated GMM, or continuously updated GMM); compute standard errors and the J statistic. Numerical optimization must handle non-convex objectives.",
+  "whyItMatters": "It unified many estimators (OLS, IV, 2SLS, MLE as special cases) and made Euler-equation and asset-pricing tests routine.",
+  "example": "Hansen and Singleton estimated risk aversion and time preference in a consumption-based asset-pricing model directly from the Euler equation using GMM with lagged returns and consumption growth as instruments.",
+  "industryIds": [
+    "industry-investment-management",
+    "industry-government",
+    "industry-banking"
+  ],
+  "relatedConceptIds": [
+    "concept-instrumental-variable",
+    "concept-simulated-method-of-moments",
+    "concept-stochastic-discount-factor",
+    "concept-blp-demand-estimation"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "GMM objective",
+    "latex": "\\hat\\theta = \\arg\\min_\\theta\\;\\bar g_T(\\theta)^{\\top}W\\,\\bar g_T(\\theta),\\qquad \\bar g_T(\\theta) = \\frac1T\\sum_{t=1}^{T}g(x_t,\\theta)",
+    "description": "Parameters minimize a quadratic form in sample moment conditions.",
+    "variables": [
+      {
+        "symbol": "g",
+        "meaning": "moment function"
+      },
+      {
+        "symbol": "W",
+        "meaning": "weighting matrix"
+      },
+      {
+        "symbol": "T",
+        "meaning": "sample size"
+      }
+    ]
+  },
+  "limitations": "Finite-sample performance can be poor with many or weak moment conditions (biased estimates, unreliable J-tests); efficient weighting requires estimating S, which is noisy; and identification can fail if moments are uninformative.",
+  "references": [
+    {
+      "title": "Large Sample Properties of Generalized Method of Moments Estimators",
+      "authors": [
+        "Lars Peter Hansen"
+      ],
+      "type": "article",
+      "year": 1982,
+      "venue": "Econometrica",
+      "doi": "10.2307/1912775",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "GMM",
+    "moment conditions",
+    "J-test",
+    "Euler equation",
+    "HAC"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

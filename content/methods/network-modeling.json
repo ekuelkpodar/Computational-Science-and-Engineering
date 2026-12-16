@@ -1,0 +1,296 @@
+{
+  "id": "method-network-modeling",
+  "number": 9,
+  "slug": "network-modeling",
+  "name": "Network modeling",
+  "icon": "Network",
+  "definition": "Network modeling represents a system as nodes connected by edges—people and friendships, proteins and interactions, power stations and lines—and uses graph theory, statistics and dynamics on graphs to explain structure, function and spreading processes.",
+  "whatItDoes": "Network methods quantify the structure of connections (degree distributions, clustering, paths, communities, centrality), generate null models (Erdős–Rényi, configuration, scale-free and small-world graphs) to test whether observed features are surprising, and simulate processes on networks such as epidemics, cascades, synchronization and diffusion. Modern extensions capture time-varying edges (temporal networks), several types of relations (multilayer networks) and group interactions (hypergraphs and simplicial complexes).",
+  "whenToUse": [
+    "The pattern of interactions, not just the properties of components, determines system behavior",
+    "You need to find important nodes, communities, bottlenecks or vulnerable links",
+    "Spreading processes (disease, information, failures) travel along contacts or infrastructure",
+    "Relational data are available: contact logs, citation lists, transaction records, interaction databases"
+  ],
+  "whenNotToUse": [
+    "Interactions are well mixed and homogeneous, so network structure adds complexity without changing conclusions",
+    "Edges are poorly measured or heavily sampled, making structural metrics unreliable without correction",
+    "Interactions are intrinsically multi-body and pairwise projection would distort them (use hypergraph methods instead)"
+  ],
+  "requiredData": [
+    "Node list and edge list (possibly weighted, directed, timestamped or layered)",
+    "Node attributes and metadata",
+    "Process parameters for dynamics on the network",
+    "Information about sampling and missing data"
+  ],
+  "assumptions": [
+    "The chosen definition of nodes and edges reflects the mechanism of interest",
+    "Observed network data are complete or missingness can be modeled",
+    "For static analyses, the network changes slowly relative to the process studied"
+  ],
+  "mathematicalFoundationIds": [
+    "math-graph-theory",
+    "math-linear-algebra",
+    "math-combinatorics",
+    "math-probability-theory",
+    "math-statistical-mechanics",
+    "math-algebraic-topology"
+  ],
+  "costConsiderations": "Most structural measures (degree, PageRank) scale as O(m) for m edges; exact betweenness centrality costs O(nm) via Brandes' algorithm, and many community detection objectives are NP-hard and solved heuristically (Louvain, Leiden). Spectral methods need sparse eigensolvers. Billion-edge graphs require compressed storage, parallel libraries (NetworKit, graph-tool) or distributed frameworks; temporal and higher-order representations add substantial memory.",
+  "outputs": [
+    "Degree distributions, clustering, path length and assortativity",
+    "Centrality rankings and community partitions",
+    "Robustness and percolation thresholds",
+    "Epidemic and cascade sizes on the network",
+    "Graph embeddings and link predictions"
+  ],
+  "applications": [
+    "Contact-network epidemiology and contact tracing",
+    "Power grid cascading failure and resilience analysis",
+    "Protein–protein interaction and gene regulatory network analysis",
+    "Fraud ring detection in financial transaction networks",
+    "Social media information diffusion and misinformation spreading",
+    "Transport and street network accessibility analysis"
+  ],
+  "industryIds": [
+    "industry-public-health",
+    "industry-social-media",
+    "industry-electricity",
+    "industry-banking",
+    "industry-telecommunications",
+    "industry-biotechnology",
+    "industry-cybersecurity",
+    "industry-transportation"
+  ],
+  "toolIds": [
+    "tool-networkx",
+    "tool-igraph",
+    "tool-graph-tool",
+    "tool-networkit",
+    "tool-gephi",
+    "tool-cytoscape",
+    "tool-hypernetx",
+    "tool-xgi",
+    "tool-pytorch-geometric",
+    "tool-osmnx",
+    "tool-neo4j"
+  ],
+  "educationalExamples": [
+    "Load the Zachary karate club network, compute betweenness centrality, and detect its two communities",
+    "Grow a Barabási–Albert network and plot its degree distribution on log–log axes",
+    "Rewire a ring lattice with increasing probability to reproduce the Watts–Strogatz small-world effect",
+    "Simulate SIR spreading on random versus scale-free networks of equal mean degree"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-graph-theory-basics",
+      "name": "Graph theory basics: paths, degree and centrality",
+      "description": "Computes fundamental measures—degree, shortest paths (BFS, Dijkstra), connected components, clustering coefficient and centralities such as betweenness, closeness and PageRank.",
+      "useCase": "Describing any network and ranking important nodes",
+      "complexity": "BFS O(n+m); Brandes betweenness O(nm) for unweighted graphs"
+    },
+    {
+      "id": "algorithm-spectral-graph-theory",
+      "name": "Spectral graph theory",
+      "description": "Studies eigenvalues and eigenvectors of the adjacency and Laplacian matrices; the Fiedler vector partitions graphs, the spectral gap controls diffusion and synchronization speed.",
+      "useCase": "Spectral clustering, graph partitioning, random-walk mixing and stability of network dynamics",
+      "complexity": "Sparse eigensolvers, roughly O(m) per iteration"
+    },
+    {
+      "id": "algorithm-erdos-renyi-random-graphs",
+      "name": "Random graphs (Erdős–Rényi)",
+      "description": "G(n,p) places each edge independently with probability p, yielding a Poisson degree distribution and a giant component emerging at mean degree 1; the basic null model.",
+      "useCase": "Null models and analytical baselines for percolation and connectivity"
+    },
+    {
+      "id": "algorithm-scale-free-networks",
+      "name": "Scale-free networks and preferential attachment",
+      "description": "The Barabási–Albert model grows a network by attaching new nodes preferentially to well-connected nodes, producing a power-law degree distribution with hubs; the configuration model generates graphs with any prescribed degree sequence.",
+      "useCase": "Modeling hub-dominated systems and studying robustness to random failure versus targeted attack"
+    },
+    {
+      "id": "algorithm-small-world-networks",
+      "name": "Small-world networks",
+      "description": "The Watts–Strogatz model rewires a ring lattice with probability p, producing high clustering together with short average path length.",
+      "useCase": "Explaining fast spreading and synchronization in clustered social and neural networks"
+    },
+    {
+      "id": "algorithm-community-detection",
+      "name": "Community detection",
+      "description": "Finds densely connected groups by modularity maximization (Louvain, Leiden), stochastic block model inference or Infomap flow compression.",
+      "useCase": "Functional modules in biology, social groups, market segments",
+      "complexity": "Louvain is roughly O(m) per pass in practice"
+    },
+    {
+      "id": "algorithm-temporal-networks",
+      "name": "Temporal networks",
+      "description": "Represents edges as time-stamped contacts so that only time-respecting paths can transmit; burstiness and ordering change spreading speed relative to static aggregates.",
+      "useCase": "Contact tracing, communication logs and transport schedules"
+    },
+    {
+      "id": "algorithm-multilayer-networks",
+      "name": "Multilayer networks",
+      "description": "Couples several layers—different relation types or systems—with interlayer edges, captured by supra-adjacency matrices or tensors; interdependence can create abrupt cascading collapse.",
+      "useCase": "Interdependent infrastructure (power–communication), multimodal transport, multiplex social ties"
+    },
+    {
+      "id": "algorithm-hypergraph-modeling",
+      "name": "Hypergraphs",
+      "description": "Generalizes edges to hyperedges joining any number of nodes, representing group interactions such as co-authorship teams or chemical reactions without pairwise projection.",
+      "useCase": "Group contagion, collaboration analysis and higher-order clustering"
+    },
+    {
+      "id": "algorithm-simplicial-complex-modeling",
+      "name": "Simplicial complexes",
+      "description": "Represents higher-order interactions as filled simplices closed under taking faces, enabling Hodge Laplacians and topological analysis of flows and higher-order synchronization.",
+      "useCase": "Higher-order contagion, brain functional connectivity and edge-flow analysis"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-dynamical-systems",
+    "method-agent-based-modeling",
+    "method-topological-data-analysis",
+    "method-machine-learning",
+    "method-stochastic-modeling",
+    "method-knowledge-representation"
+  ],
+  "equations": [
+    {
+      "name": "Graph Laplacian",
+      "latex": "L = D - A, \\qquad x^{\\top} L x = \\sum_{(i,j) \\in E} w_{ij} (x_i - x_j)^2",
+      "description": "The Laplacian encodes connectivity; its quadratic form measures how much a signal varies across edges, and its second-smallest eigenvalue (algebraic connectivity) quantifies how well connected the graph is.",
+      "variables": [
+        {
+          "symbol": "A",
+          "meaning": "adjacency matrix"
+        },
+        {
+          "symbol": "D",
+          "meaning": "diagonal degree matrix"
+        },
+        {
+          "symbol": "w_{ij}",
+          "meaning": "edge weight"
+        }
+      ]
+    },
+    {
+      "name": "Epidemic threshold on heterogeneous networks",
+      "latex": "\\frac{\\beta}{\\gamma} > \\frac{\\langle k \\rangle}{\\langle k^2 \\rangle}",
+      "description": "In heterogeneous mean-field theory an SIS/SIR epidemic can spread when the transmission-to-recovery ratio exceeds the ratio of first to second moments of the degree distribution, which vanishes for scale-free networks with diverging second moment.",
+      "variables": [
+        {
+          "symbol": "\\beta",
+          "meaning": "transmission rate"
+        },
+        {
+          "symbol": "\\gamma",
+          "meaning": "recovery rate"
+        },
+        {
+          "symbol": "\\langle k \\rangle",
+          "meaning": "mean degree"
+        },
+        {
+          "symbol": "\\langle k^2 \\rangle",
+          "meaning": "second moment of degree"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Networks",
+      "authors": [
+        "Mark Newman"
+      ],
+      "year": 2018,
+      "type": "book",
+      "publisher": "Oxford University Press"
+    },
+    {
+      "title": "Collective dynamics of 'small-world' networks",
+      "authors": [
+        "Duncan J. Watts",
+        "Steven H. Strogatz"
+      ],
+      "year": 1998,
+      "type": "article",
+      "venue": "Nature",
+      "peerReviewed": true,
+      "doi": "10.1038/30918"
+    },
+    {
+      "title": "Emergence of scaling in random networks",
+      "authors": [
+        "Albert-László Barabási",
+        "Réka Albert"
+      ],
+      "year": 1999,
+      "type": "article",
+      "venue": "Science",
+      "peerReviewed": true,
+      "doi": "10.1126/science.286.5439.509"
+    },
+    {
+      "title": "Temporal networks",
+      "authors": [
+        "Petter Holme",
+        "Jari Saramäki"
+      ],
+      "year": 2012,
+      "type": "article",
+      "venue": "Physics Reports",
+      "peerReviewed": true,
+      "doi": "10.1016/j.physrep.2012.03.001"
+    },
+    {
+      "title": "Multilayer networks",
+      "authors": [
+        "Mikko Kivelä",
+        "Alex Arenas",
+        "Marc Barthelemy",
+        "James P. Gleeson",
+        "Yamir Moreno",
+        "Mason A. Porter"
+      ],
+      "year": 2014,
+      "type": "article",
+      "venue": "Journal of Complex Networks",
+      "peerReviewed": true,
+      "doi": "10.1093/comnet/cnu016"
+    },
+    {
+      "title": "Networks beyond pairwise interactions: Structure and dynamics",
+      "authors": [
+        "Federico Battiston",
+        "Giulia Cencetti",
+        "Iacopo Iacopini",
+        "Vito Latora",
+        "Maxime Lucas",
+        "Alice Patania",
+        "Jean-Gabriel Young",
+        "Giovanni Petri"
+      ],
+      "year": 2020,
+      "type": "article",
+      "venue": "Physics Reports",
+      "peerReviewed": true,
+      "doi": "10.1016/j.physrep.2020.05.004"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "graphs",
+    "centrality",
+    "community detection",
+    "scale-free",
+    "small-world",
+    "temporal networks",
+    "multilayer",
+    "hypergraphs"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

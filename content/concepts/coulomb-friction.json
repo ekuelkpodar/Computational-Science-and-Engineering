@@ -1,0 +1,68 @@
+{
+  "id": "concept-coulomb-friction",
+  "slug": "coulomb-friction",
+  "name": "Coulomb friction",
+  "aliases": [
+    "Amontons–Coulomb friction"
+  ],
+  "conceptType": "law",
+  "parentDisciplineIds": [
+    "discipline-computational-contact-mechanics",
+    "discipline-computational-tribology",
+    "discipline-computational-multibody-dynamics"
+  ],
+  "plainDefinition": "The simple rule that the friction force resisting sliding is proportional to how hard two surfaces are pressed together, up to a limit beyond which they slip.",
+  "scientificDefinition": "Coulomb's friction law states that the tangential traction satisfies ‖t_T‖ ≤ μ p_N, with sticking when the inequality is strict and sliding with ‖t_T‖ = μ p_N opposite to the slip velocity otherwise; computationally it is a non-smooth, non-associative constraint often handled by return-mapping analogous to plasticity.",
+  "purpose": "It is the default friction model in contact simulations of bolted joints, brakes, metal forming, granular materials and robotic grasping.",
+  "howItWorks": "In the regularized (penalty) approach, a trial elastic tangential force is computed from tangential slip; if it exceeds μ p_N the force is scaled back to the friction cone and slip is accumulated. In multibody and robotics codes, friction is handled via complementarity formulations (LCP or NCP) with a polyhedral approximation of the friction cone.",
+  "whyItMatters": "Friction controls clamping forces, energy dissipation, wear, stick–slip vibrations (brake squeal) and the success of grasping, so getting it roughly right is essential even though it is a crude model.",
+  "example": "A box of weight 100 N on a surface with μ = 0.4 will not move until a horizontal push exceeds 40 N, after which it slides with a friction force of about 40 N.",
+  "industryIds": [
+    "industry-automotive",
+    "industry-robotics",
+    "industry-industrial-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-penalty-method",
+    "concept-signorini-conditions",
+    "concept-stribeck-curve",
+    "concept-archard-wear-law"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Coulomb friction cone",
+    "latex": "\\|\\mathbf{t}_T\\|\\le\\mu\\,p_N,\\qquad \\dot{\\mathbf{g}}_T=-\\dot{\\gamma}\\frac{\\mathbf{t}_T}{\\|\\mathbf{t}_T\\|},\\ \\dot{\\gamma}\\ge 0",
+    "description": "Tangential traction bounded by friction coefficient times normal pressure; slip opposes traction.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{t}_T",
+        "meaning": "tangential traction"
+      },
+      {
+        "symbol": "\\mu",
+        "meaning": "friction coefficient"
+      },
+      {
+        "symbol": "p_N",
+        "meaning": "normal contact pressure"
+      },
+      {
+        "symbol": "\\dot{\\mathbf{g}}_T",
+        "meaning": "slip velocity"
+      }
+    ]
+  },
+  "limitations": "Real friction depends on sliding speed, temperature, lubrication, surface roughness and history; a constant μ cannot capture stick–slip velocity weakening or lubricated regimes.",
+  "references": [],
+  "difficulty": "beginner",
+  "keywords": [
+    "friction coefficient",
+    "stick–slip",
+    "friction cone"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

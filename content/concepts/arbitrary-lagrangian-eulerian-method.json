@@ -1,0 +1,69 @@
+{
+  "id": "concept-arbitrary-lagrangian-eulerian-method",
+  "slug": "arbitrary-lagrangian-eulerian-method",
+  "name": "Arbitrary Lagrangian–Eulerian method",
+  "aliases": [
+    "ALE"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-continuum-mechanics",
+    "discipline-computational-fluid-dynamics",
+    "discipline-computational-aeroelasticity"
+  ],
+  "plainDefinition": "A simulation technique in which the computational mesh can move independently of the material, following moving walls where needed while letting fluid flow through it elsewhere.",
+  "scientificDefinition": "The arbitrary Lagrangian–Eulerian (ALE) formulation writes conservation laws relative to a reference frame whose mesh velocity w is chosen freely, so convective terms involve the relative velocity u − w; Lagrangian (w = u) and Eulerian (w = 0) descriptions are special cases.",
+  "purpose": "ALE handles moving and deforming boundaries — pistons, flapping wings, sloshing tanks, fluid–structure interfaces and metal forming — without the mesh tangling of pure Lagrangian methods.",
+  "howItWorks": "Boundary nodes move with the structure or free surface, and interior node motion is computed by smoothing (e.g. Laplacian or elastic analogy) to preserve element quality. The governing equations include the mesh velocity in the convective flux, and a geometric conservation law must be satisfied so that uniform flow is preserved on a moving mesh. When distortion becomes excessive, remeshing and solution remapping are performed.",
+  "whyItMatters": "It is the standard way FSI and free-surface solvers keep a body-fitted mesh while geometry changes, preserving accurate boundary-layer resolution at moving surfaces.",
+  "example": "Simulating fuel sloshing in a tank during a vehicle braking maneuver can use ALE so that the mesh conforms to the moving tank walls while fluid flows relative to it.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-automotive",
+    "industry-industrial-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-fluid-structure-interaction",
+    "concept-deformation-gradient",
+    "concept-mesh-generation"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-multiphysics-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "ALE convective form",
+    "latex": "\\left.\\frac{\\partial\\phi}{\\partial t}\\right|_{\\chi}+(\\mathbf{u}-\\mathbf{w})\\cdot\\nabla\\phi=s",
+    "description": "Time derivative at fixed mesh coordinate χ plus transport by velocity relative to the mesh.",
+    "variables": [
+      {
+        "symbol": "\\phi",
+        "meaning": "transported quantity"
+      },
+      {
+        "symbol": "\\mathbf{u}",
+        "meaning": "material velocity"
+      },
+      {
+        "symbol": "\\mathbf{w}",
+        "meaning": "mesh velocity"
+      },
+      {
+        "symbol": "\\chi",
+        "meaning": "mesh (referential) coordinate"
+      }
+    ]
+  },
+  "limitations": "Large rotations or topological changes (contact, separation) still require remeshing, mesh-motion algorithms add cost, and violating the geometric conservation law introduces spurious sources.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "ALE",
+    "moving mesh",
+    "mesh motion",
+    "free surface"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

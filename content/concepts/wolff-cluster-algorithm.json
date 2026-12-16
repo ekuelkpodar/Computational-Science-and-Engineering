@@ -1,0 +1,85 @@
+{
+  "id": "concept-wolff-cluster-algorithm",
+  "slug": "wolff-cluster-algorithm",
+  "name": "Wolff cluster algorithm",
+  "aliases": [
+    "Wolff algorithm",
+    "Cluster Monte Carlo",
+    "Swendsen–Wang algorithm (related)"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-phase-transitions",
+    "discipline-computational-critical-phenomena"
+  ],
+  "plainDefinition": "The Wolff algorithm is a smart way to simulate magnets near their critical temperature: instead of flipping one spin at a time, it grows and flips a whole cluster of aligned spins at once, which avoids getting stuck.",
+  "scientificDefinition": "The Wolff algorithm (1989) is a rejection-free Monte Carlo method for Ising and O(n) spin models. From a random seed spin it grows a cluster by adding aligned neighbors with probability p_add = 1 − e^{−2βJ} and flips the entire cluster. It satisfies detailed balance and drastically reduces critical slowing down — the dynamic exponent z is much smaller than for single-spin Metropolis updates (z ≈ 2.1 in 2D) — building on the Swendsen–Wang multi-cluster method and the Fortuin–Kasteleyn representation.",
+  "purpose": "It makes high-precision simulations near critical points feasible, enabling accurate estimates of critical temperatures and exponents.",
+  "howItWorks": "Pick a random site; perform breadth-first growth adding parallel neighbors with probability p_add; flip all cluster spins. Average cluster size relates to the susceptibility (improved estimators). Generalizations use embedding (reflection along a random vector) for continuous spins.",
+  "whyItMatters": "Overcoming critical slowing down was essential for confirming universality predictions and for simulating large critical systems in reasonable time.",
+  "example": "At the critical temperature of a 256 × 256 Ising lattice, Metropolis sweeps produce strongly correlated samples for very long times, while a few Wolff flips decorrelate the magnetization, giving equally precise estimates with orders of magnitude less computing.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-materials-science"
+  ],
+  "relatedConceptIds": [
+    "concept-ising-model",
+    "concept-critical-slowing-down",
+    "concept-metropolis-hastings-algorithm",
+    "concept-finite-size-scaling"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Bond-activation probability",
+    "latex": "p_{\\text{add}} = 1 - e^{-2\\beta J}",
+    "description": "Probability of adding an aligned neighboring spin to the growing cluster in the Ising model.",
+    "variables": [
+      {
+        "symbol": "\\beta",
+        "meaning": "inverse temperature 1/(k_B T)"
+      },
+      {
+        "symbol": "J",
+        "meaning": "coupling constant"
+      }
+    ]
+  },
+  "limitations": "It is efficient only for models with suitable cluster representations; frustrated systems (spin glasses) and models with strong external fields gain little.",
+  "references": [
+    {
+      "title": "Collective Monte Carlo updating for spin systems",
+      "authors": [
+        "Ulli Wolff"
+      ],
+      "year": 1989,
+      "type": "article",
+      "venue": "Physical Review Letters",
+      "doi": "10.1103/PhysRevLett.62.361",
+      "peerReviewed": true
+    },
+    {
+      "title": "Nonuniversal critical dynamics in Monte Carlo simulations",
+      "authors": [
+        "Robert H. Swendsen",
+        "Jian-Sheng Wang"
+      ],
+      "year": 1987,
+      "type": "article",
+      "venue": "Physical Review Letters",
+      "doi": "10.1103/PhysRevLett.58.86",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "cluster update",
+    "critical slowing down",
+    "Ising model",
+    "Monte Carlo"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

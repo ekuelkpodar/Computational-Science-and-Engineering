@@ -1,0 +1,60 @@
+{
+  "id": "concept-computed-torque-control",
+  "slug": "computed-torque-control",
+  "name": "Computed-torque control",
+  "aliases": [
+    "Inverse-dynamics control",
+    "Feedback linearization of manipulators"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-robot-dynamics",
+    "discipline-computational-robotics"
+  ],
+  "plainDefinition": "A robot control method that uses the robot's physics model to cancel out its weight and inertia, so that tracking a motion becomes as simple as controlling a basic spring and damper.",
+  "scientificDefinition": "Computed-torque (inverse-dynamics) control applies τ = M(q)(q̈_d + K_d ė + K_p e) + C(q,q̇)q̇ + g(q), feedback-linearizing the manipulator dynamics so the tracking error obeys the linear decoupled equation ë + K_d ė + K_p e = 0.",
+  "purpose": "It achieves accurate high-speed trajectory tracking with uniform behavior across the workspace.",
+  "howItWorks": "At each control cycle the controller measures q and q̇, forms the desired acceleration from the reference plus PD error feedback, and evaluates inverse dynamics (e.g. with RNEA) to obtain joint torques.",
+  "whyItMatters": "It is the classical model-based robot control law and a basis for operational-space and whole-body control.",
+  "example": "With K_p = 100 and K_d = 20, each joint's error behaves like a critically damped system with natural frequency 10 rad/s, regardless of arm pose.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-industrial-manufacturing",
+    "industry-aerospace"
+  ],
+  "relatedConceptIds": [
+    "concept-manipulator-equation",
+    "concept-recursive-newton-euler-algorithm",
+    "concept-pid-controller",
+    "concept-inverse-dynamics"
+  ],
+  "methodIds": [
+    "method-control-theory"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Closed-loop error dynamics",
+    "latex": "\\ddot{e} + K_d\\dot{e} + K_p e = 0,\\qquad e = q_d - q",
+    "description": "Linear error dynamics obtained with exact model knowledge.",
+    "variables": [
+      {
+        "symbol": "e",
+        "meaning": "tracking error"
+      },
+      {
+        "symbol": "K_p, K_d",
+        "meaning": "proportional and derivative gain matrices"
+      }
+    ]
+  },
+  "limitations": "Requires an accurate dynamic model; parameter errors, friction and torque limits degrade performance and may require robust or adaptive extensions.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "model-based control",
+    "feedback linearization",
+    "trajectory tracking"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

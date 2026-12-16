@@ -1,0 +1,81 @@
+{
+  "id": "concept-approximate-bayesian-computation",
+  "slug": "approximate-bayesian-computation",
+  "name": "Approximate Bayesian computation",
+  "aliases": [
+    "ABC",
+    "Likelihood-free inference"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-population-genetics",
+    "discipline-computational-fisheries-science"
+  ],
+  "plainDefinition": "A way to fit a model by simulating fake data many times and keeping the parameter guesses whose simulations look like the real data, useful when the exact math is too hard.",
+  "scientificDefinition": "Approximate Bayesian computation (ABC) approximates the posterior p(θ | D) for models with intractable likelihoods by sampling parameters from the prior, simulating data, and accepting parameters whose simulated summary statistics fall within a tolerance ε of the observed summaries; refinements include regression adjustment, sequential Monte Carlo ABC and neural summary statistics.",
+  "purpose": "It enables Bayesian inference for complex simulators in population genetics, ecology and epidemiology.",
+  "howItWorks": "Choose informative summary statistics; repeat: draw θ from the prior, simulate data, compute summaries s, accept if distance(s, s_obs) < ε. Accepted θ approximate the posterior; local linear regression corrects for ε > 0; ABC-SMC shrinks ε over generations with importance weights; model choice uses acceptance ratios.",
+  "whyItMatters": "ABC made inference possible for demographic and evolutionary models that are easy to simulate but impossible to write likelihoods for.",
+  "example": "Simulating a million coalescent datasets under a bottleneck model and accepting the closest 0.1% estimates that a population declined about 20,000 years ago.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-environmental-services",
+    "industry-public-health"
+  ],
+  "relatedConceptIds": [
+    "concept-coalescent-theory",
+    "concept-site-frequency-spectrum"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "ABC rejection posterior",
+    "latex": "p_\\varepsilon(\\theta\\mid D)\\propto p(\\theta)\\int \\mathbb{1}\\big[\\rho(S(D'),S(D))<\\varepsilon\\big]\\,p(D'\\mid\\theta)\\,dD'",
+    "description": "Approximate posterior from accepting simulations whose summaries lie within ε of the observed ones.",
+    "variables": [
+      {
+        "symbol": "\\theta",
+        "meaning": "model parameters"
+      },
+      {
+        "symbol": "S(\\cdot)",
+        "meaning": "summary statistics"
+      },
+      {
+        "symbol": "\\rho",
+        "meaning": "distance function"
+      },
+      {
+        "symbol": "\\varepsilon",
+        "meaning": "tolerance"
+      }
+    ]
+  },
+  "limitations": "Results depend heavily on the choice of summary statistics and tolerance, insufficient summaries lose information, and computational cost grows rapidly with parameter dimension.",
+  "references": [
+    {
+      "title": "Approximate Bayesian computation in population genetics",
+      "authors": [
+        "Mark A. Beaumont",
+        "Wenyang Zhang",
+        "David J. Balding"
+      ],
+      "year": 2002,
+      "type": "article",
+      "venue": "Genetics",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "likelihood-free",
+    "simulation-based inference",
+    "summary statistics",
+    "ABC-SMC"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,63 @@
+{
+  "id": "concept-dead-reckoning",
+  "slug": "dead-reckoning",
+  "name": "Dead reckoning",
+  "aliases": [
+    "Odometry",
+    "Deduced reckoning"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-navigation"
+  ],
+  "plainDefinition": "Estimating where you are by starting from a known point and adding up how far and in which direction you have moved since.",
+  "scientificDefinition": "Dead reckoning propagates position by integrating measured or estimated velocity and heading over time from a known initial state, e.g. wheel odometry with a differential-drive kinematic model or pedestrian step counting with heading; errors accumulate without bound because each increment's error is integrated.",
+  "purpose": "It supplies continuous relative motion estimates between absolute fixes and during outages of GNSS or vision.",
+  "howItWorks": "For a differential-drive robot, encoder ticks give left and right wheel distances; their mean is forward motion and difference over wheelbase is rotation; integrating gives (x, y, θ). Covariance grows according to the motion model's noise.",
+  "whyItMatters": "It is the simplest, always-available navigation source on vehicles and robots and the prediction step of most localization filters.",
+  "example": "A robot that misjudges its heading by 1° drifts sideways about 17 cm for every 10 m traveled.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-maritime-transportation",
+    "industry-automotive"
+  ],
+  "relatedConceptIds": [
+    "concept-strapdown-inertial-navigation",
+    "concept-visual-odometry",
+    "concept-particle-filter"
+  ],
+  "methodIds": [
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Differential-drive odometry",
+    "latex": "\\Delta s = \\frac{\\Delta s_r + \\Delta s_l}{2},\\ \\Delta\\theta = \\frac{\\Delta s_r - \\Delta s_l}{b},\\ x \\mathrel{+}= \\Delta s\\cos\\!\\left(\\theta + \\tfrac{\\Delta\\theta}{2}\\right),\\ y \\mathrel{+}= \\Delta s\\sin\\!\\left(\\theta + \\tfrac{\\Delta\\theta}{2}\\right)",
+    "description": "Pose increment from wheel travel distances.",
+    "variables": [
+      {
+        "symbol": "\\Delta s_r, \\Delta s_l",
+        "meaning": "right and left wheel distances"
+      },
+      {
+        "symbol": "b",
+        "meaning": "wheelbase"
+      },
+      {
+        "symbol": "\\theta",
+        "meaning": "heading"
+      }
+    ]
+  },
+  "limitations": "Wheel slip, uneven terrain and calibration errors cause unbounded drift; it requires periodic correction by absolute measurements.",
+  "references": [],
+  "difficulty": "beginner",
+  "keywords": [
+    "odometry",
+    "wheel encoders",
+    "drift",
+    "relative navigation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

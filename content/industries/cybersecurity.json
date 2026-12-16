@@ -1,0 +1,159 @@
+{
+  "id": "industry-cybersecurity",
+  "number": 15,
+  "slug": "cybersecurity",
+  "name": "Cybersecurity",
+  "icon": "ShieldCheck",
+  "overview": "Cybersecurity protects systems, networks and data from compromise, and defends organizations that must assume continuous attempts against them. Its computational core is defensive: cryptographic protocols whose security rests on mathematical hardness assumptions and formal proofs, detection models that distinguish malicious activity from normal behavior in vast telemetry, graph models of identity and privilege that reveal where a single compromise would spread, and quantitative risk models that guide where to invest limited security budget. Formal verification is increasingly used to prove protocol and implementation properties rather than test for them.",
+  "problems": [
+    "Detecting intrusions and insider misuse in high-volume, highly imbalanced telemetry",
+    "Prioritizing vulnerability remediation across large asset estates",
+    "Understanding how privileges and trust relationships would let an intrusion spread",
+    "Proving that cryptographic protocols and implementations satisfy their security properties",
+    "Quantifying cyber risk in financial terms for investment and insurance decisions",
+    "Preparing cryptographic systems for post-quantum migration"
+  ],
+  "datasets": [
+    "Network flow records and packet captures",
+    "Endpoint process and authentication event logs",
+    "Vulnerability scan results and software bills of materials",
+    "Public vulnerability catalogs and exploit-availability data",
+    "Identity, group and permission inventories",
+    "Historical incident and breach-cost records"
+  ],
+  "models": [
+    "Supervised and unsupervised detection models on network and endpoint telemetry",
+    "Attack graph and privilege-escalation reachability models",
+    "Formal protocol models checked with symbolic and computational provers",
+    "Bayesian network and loss-distribution models of cyber risk",
+    "Lattice-based and code-based post-quantum cryptographic schemes",
+    "Epidemic and percolation models of malware propagation"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-network-modeling",
+    "method-statistical-inference",
+    "method-information-theory",
+    "method-game-theory",
+    "method-monte-carlo-simulation",
+    "method-verification-and-validation"
+  ],
+  "toolIds": [
+    "tool-zeek",
+    "tool-wireshark",
+    "tool-pyca-cryptography",
+    "tool-openssl",
+    "tool-pyod",
+    "tool-networkx",
+    "tool-z3",
+    "tool-tla-plus"
+  ],
+  "implementationIdeas": [
+    "Analyze a public network capture with Zeek and build baseline behavioral profiles per host role",
+    "Construct an attack graph from a permission inventory and compute which accounts reach crown-jewel assets",
+    "Model a simple authentication protocol in TLA+ or a symbolic prover and check its secrecy properties",
+    "Fit a loss-distribution model to published breach cost data and estimate annual loss exposure"
+  ],
+  "researchOpportunities": [
+    "Detection models that remain effective as adversaries adapt, with measurable robustness guarantees",
+    "Scalable formal verification of protocol implementations, not only abstract specifications",
+    "Rigorous actuarial models of correlated and systemic cyber losses",
+    "Efficient and side-channel-resistant implementations of post-quantum cryptographic standards"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-banking",
+      "explanation": "Financial institutions face sustained fraud and intrusion attempts, and share detection, identity and risk-quantification methods with security teams."
+    },
+    {
+      "id": "industry-cloud-computing",
+      "explanation": "Cloud platforms concentrate identity and workload security, so detection and policy verification run at cloud scale."
+    },
+    {
+      "id": "industry-government",
+      "explanation": "Public agencies set security standards and run national-scale defense programs that depend on the same analytical models."
+    },
+    {
+      "id": "industry-quantum-technology",
+      "explanation": "Advances in quantum computing motivate post-quantum cryptography, tying security planning to quantum algorithm research."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-cybersecurity-intrusion-detection",
+      "title": "Network and endpoint intrusion detection",
+      "disciplineId": "discipline-computational-cybersecurity",
+      "explanation": "Malicious activity hides inside enormous volumes of legitimate traffic, so detection depends on statistical models of normal behavior rather than manual review.",
+      "description": "Builds behavioral baselines per host, user and service from telemetry, scores deviations and known-pattern matches, and ranks alerts so analysts investigate the most consequential first.",
+      "method": "Hybrid signature and behavioral anomaly detection with alert prioritization",
+      "methodIds": ["method-machine-learning", "method-statistical-inference", "method-time-series-modeling"],
+      "inputs": ["Network flow and DNS records", "Endpoint process and authentication logs", "Asset inventory and role labels", "Confirmed incident labels"],
+      "outputs": ["Ranked detection alerts", "Behavioral baselines", "Investigation context per alert"],
+      "toolIds": ["tool-zeek", "tool-pyod", "tool-apache-spark"]
+    },
+    {
+      "id": "application-cybersecurity-attack-graph-analysis",
+      "title": "Attack-path and privilege-exposure analysis",
+      "disciplineId": "discipline-computational-security-science",
+      "explanation": "Risk comes less from individual flaws than from chains of permissions and connectivity, so security science represents the estate as a graph and reasons about reachability.",
+      "description": "Builds a graph of hosts, accounts, permissions and network reachability, computes which paths would let a compromised entry point reach critical assets, and identifies the smallest set of changes that cuts those paths.",
+      "method": "Attack-graph construction with reachability analysis and minimum-cut remediation selection",
+      "methodIds": ["method-network-modeling", "method-mathematical-optimization", "method-knowledge-representation"],
+      "inputs": ["Identity and permission inventories", "Network segmentation rules", "Vulnerability scan results", "Critical asset designations"],
+      "outputs": ["Attack-path inventory", "Exposure metrics per asset", "Prioritized remediation set"],
+      "toolIds": ["tool-networkx", "tool-neo4j", "tool-or-tools"]
+    },
+    {
+      "id": "application-cybersecurity-protocol-verification",
+      "title": "Formal verification of security protocols",
+      "disciplineId": "discipline-formal-verification",
+      "explanation": "Testing can only sample protocol behaviors, while formal verification proves that secrecy and authentication hold for every reachable state against a defined adversary model.",
+      "description": "Specifies a protocol and its adversary model formally, then uses model checking or symbolic analysis to prove security properties or produce a concrete counterexample trace.",
+      "method": "Model checking and symbolic protocol analysis against adversary models",
+      "methodIds": ["method-verification-and-validation", "method-symbolic-computation", "method-knowledge-representation"],
+      "inputs": ["Protocol specification", "Security property statements", "Adversary capability model"],
+      "outputs": ["Proofs or counterexample traces", "Verified property list", "Specification refinements"],
+      "toolIds": ["tool-tla-plus", "tool-z3", "tool-isabelle"]
+    },
+    {
+      "id": "application-cybersecurity-cryptographic-engineering",
+      "title": "Cryptographic implementation and post-quantum migration",
+      "disciplineId": "discipline-computational-cryptography",
+      "explanation": "Security depends on both the mathematics of a scheme and the correctness and timing behavior of its implementation, which cryptographic engineering analyzes together.",
+      "description": "Inventories cryptographic use across systems, evaluates candidate post-quantum algorithms for performance and message size, and tests implementations for constant-time behavior and correct parameter choice.",
+      "method": "Algorithm benchmarking with constant-time analysis and protocol compatibility testing",
+      "methodIds": ["method-information-theory", "method-numerical-methods", "method-verification-and-validation"],
+      "inputs": ["Cryptographic inventory", "Algorithm specifications and parameter sets", "Performance and bandwidth requirements"],
+      "outputs": ["Algorithm selection recommendations", "Performance benchmarks", "Implementation review findings"],
+      "toolIds": ["tool-pyca-cryptography", "tool-openssl", "tool-sagemath"]
+    },
+    {
+      "id": "application-cybersecurity-risk-quantification",
+      "title": "Quantitative cyber risk modeling",
+      "disciplineId": "discipline-computational-risk-science",
+      "explanation": "Security budgets must be allocated against expected loss rather than alarm volume, and risk science converts event frequencies and impacts into comparable financial terms.",
+      "description": "Estimates frequency and severity distributions for incident categories, simulates annual loss including correlated events, and compares the loss reduction achieved per unit of control spending.",
+      "method": "Loss-distribution modeling with Monte Carlo aggregation and control effectiveness analysis",
+      "methodIds": ["method-monte-carlo-simulation", "method-statistical-inference", "method-uncertainty-quantification"],
+      "inputs": ["Incident history and industry loss data", "Asset values and dependency maps", "Control coverage and effectiveness estimates", "Insurance terms"],
+      "outputs": ["Annual loss exceedance curves", "Risk by scenario and asset", "Cost-effectiveness ranking of controls"],
+      "toolIds": ["tool-numpy", "tool-pymc", "tool-openturns"]
+    },
+    {
+      "id": "application-cybersecurity-privacy-engineering",
+      "title": "Privacy-preserving analytics and data protection",
+      "disciplineId": "discipline-computational-privacy",
+      "explanation": "Organizations must analyze sensitive data without exposing individuals, and privacy engineering provides formal guarantees such as differential privacy instead of ad hoc anonymization.",
+      "description": "Assesses re-identification risk in datasets, applies differentially private mechanisms or aggregation to published statistics, and measures the resulting accuracy loss against privacy budgets.",
+      "method": "Differential privacy mechanism design with re-identification risk assessment",
+      "methodIds": ["method-information-theory", "method-statistical-inference", "method-machine-learning"],
+      "inputs": ["Datasets with sensitive attributes", "Query or publication requirements", "Privacy budget parameters", "Auxiliary data for linkage testing"],
+      "outputs": ["Privatized statistics or models", "Re-identification risk estimates", "Privacy-utility trade-off curves"],
+      "toolIds": ["tool-python", "tool-numpy", "tool-scikit-learn"]
+    }
+  ],
+  "keywords": ["intrusion detection", "attack graphs", "formal verification", "cryptography", "cyber risk", "privacy"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

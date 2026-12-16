@@ -1,0 +1,75 @@
+{
+  "id": "concept-leaky-integrate-and-fire-model",
+  "slug": "leaky-integrate-and-fire-model",
+  "name": "Leaky integrate-and-fire model",
+  "aliases": [],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-neuromorphic-computing"
+  ],
+  "plainDefinition": "A simple mathematical neuron that adds up its inputs like a leaky bucket and sends out a spike whenever the level gets high enough.",
+  "scientificDefinition": "The leaky integrate-and-fire (LIF) neuron describes the subthreshold membrane potential V by the linear ODE τ_m dV/dt = −(V − V_rest) + R I(t); when V reaches threshold V_th a spike is emitted and V is reset to V_reset, optionally followed by a refractory period. It omits the ion-channel dynamics of Hodgkin–Huxley models.",
+  "purpose": "It is the workhorse neuron for large network simulations and neuromorphic chips because it captures integration, leak and threshold firing with very few operations.",
+  "howItWorks": "Between spikes the membrane potential relaxes exponentially toward rest while being pushed up by input current. Digital neuromorphic hardware updates V with a discretized step V ← αV + input; analog chips realize the leak with transistor or capacitor circuits. Extensions add adaptation currents, conductance-based synapses or exponential spike initiation.",
+  "whyItMatters": "Its simplicity allows networks of millions of neurons to be simulated or implemented in silicon, while still reproducing realistic firing-rate responses and spike-timing phenomena.",
+  "example": "With τ_m = 20 ms, V_rest = −70 mV, V_th = −50 mV and a constant input producing RI = 25 mV, the neuron charges toward −45 mV, crosses threshold after about 32 ms (20 ms × ln 5), fires and resets, producing regular spiking.",
+  "industryIds": [],
+  "relatedConceptIds": [
+    "concept-spiking-neural-network",
+    "concept-spike-timing-dependent-plasticity"
+  ],
+  "methodIds": [
+    "method-dynamical-systems",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "LIF membrane equation",
+    "latex": "\\tau_m \\frac{dV}{dt} = -\\left(V - V_{\\mathrm{rest}}\\right) + R\\,I(t), \\qquad V \\ge V_{\\mathrm{th}} \\Rightarrow \\text{spike},\\ V \\leftarrow V_{\\mathrm{reset}}",
+    "description": "Subthreshold dynamics with threshold-and-reset spike generation.",
+    "variables": [
+      {
+        "symbol": "V",
+        "meaning": "membrane potential"
+      },
+      {
+        "symbol": "\\tau_m",
+        "meaning": "membrane time constant"
+      },
+      {
+        "symbol": "R",
+        "meaning": "membrane resistance"
+      },
+      {
+        "symbol": "I(t)",
+        "meaning": "input current"
+      },
+      {
+        "symbol": "V_{\\mathrm{th}}",
+        "meaning": "firing threshold"
+      }
+    ]
+  },
+  "limitations": "It cannot reproduce bursting, spike-shape details or many adaptation phenomena without extensions, and the hard reset makes the dynamics non-differentiable for gradient-based training.",
+  "references": [
+    {
+      "title": "Spiking Neuron Models: Single Neurons, Populations, Plasticity",
+      "authors": [
+        "Wulfram Gerstner",
+        "Werner M. Kistler"
+      ],
+      "year": 2002,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "LIF neuron",
+    "membrane potential",
+    "neuron model",
+    "threshold"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

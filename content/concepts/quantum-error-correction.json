@@ -1,0 +1,103 @@
+{
+  "id": "concept-quantum-error-correction",
+  "slug": "quantum-error-correction",
+  "name": "Quantum error correction",
+  "aliases": [],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-quantum-computation"
+  ],
+  "plainDefinition": "Methods that protect fragile quantum information by spreading one logical qubit across many physical qubits and repeatedly checking for errors without destroying the stored information.",
+  "scientificDefinition": "Quantum error correction encodes k logical qubits in n physical qubits so that errors from a correctable set can be detected by measuring stabilizer operators (syndromes) and reversed; stabilizer codes such as the Shor, Steane and surface codes, together with the threshold theorem, show that arbitrarily long computations are possible if physical error rates are below a code-dependent threshold.",
+  "purpose": "It is the route from today's noisy devices to fault-tolerant quantum computers that can run algorithms such as Shor's at scale.",
+  "howItWorks": "Errors on qubits are expanded in the Pauli basis, so correcting bit flips (X) and phase flips (Z) suffices. Ancilla qubits measure parities of data qubits that commute with the encoded information; the resulting syndrome bits are passed to a classical decoder (e.g. minimum-weight perfect matching for the surface code), which infers the most likely error. Increasing the code distance d suppresses logical error rates roughly as (p/p_th)^{(d+1)/2}.",
+  "whyItMatters": "Experimental demonstrations of logical error rates decreasing with code size mark the central milestone of quantum hardware, and the qubit overhead of error correction dominates resource estimates for useful quantum algorithms.",
+  "example": "The distance-3 surface code uses 9 data qubits (plus measurement qubits) to encode one logical qubit and corrects any single physical error; going to distance 5 or 7 further suppresses logical errors when physical error rates are below threshold.",
+  "industryIds": [
+    "industry-quantum-technology"
+  ],
+  "relatedConceptIds": [
+    "concept-qubit",
+    "concept-quantum-gate",
+    "concept-shors-algorithm",
+    "concept-channel-capacity"
+  ],
+  "methodIds": [
+    "method-linear-algebra",
+    "method-information-theory"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Logical error suppression in the surface code",
+    "latex": "p_L \\approx A\\left(\\frac{p}{p_{\\mathrm{th}}}\\right)^{\\lfloor (d+1)/2 \\rfloor}",
+    "description": "Approximate scaling of the logical error rate with physical error rate p, threshold p_th and code distance d.",
+    "variables": [
+      {
+        "symbol": "p_L",
+        "meaning": "logical error rate per round"
+      },
+      {
+        "symbol": "p",
+        "meaning": "physical error rate"
+      },
+      {
+        "symbol": "p_{\\mathrm{th}}",
+        "meaning": "threshold error rate"
+      },
+      {
+        "symbol": "d",
+        "meaning": "code distance"
+      },
+      {
+        "symbol": "A",
+        "meaning": "constant prefactor"
+      }
+    ]
+  },
+  "limitations": "Overheads are large — often hundreds to thousands of physical qubits per logical qubit — decoding must run in real time, and correlated or leakage errors violate assumptions of standard threshold analyses.",
+  "references": [
+    {
+      "title": "Scheme for reducing decoherence in quantum computer memory",
+      "authors": [
+        "Peter W. Shor"
+      ],
+      "year": 1995,
+      "type": "article",
+      "venue": "Physical Review A",
+      "peerReviewed": true
+    },
+    {
+      "title": "Surface codes: Towards practical large-scale quantum computation",
+      "authors": [
+        "Austin G. Fowler",
+        "Matteo Mariantoni",
+        "John M. Martinis",
+        "Andrew N. Cleland"
+      ],
+      "year": 2012,
+      "type": "article",
+      "venue": "Physical Review A",
+      "peerReviewed": true
+    },
+    {
+      "title": "Quantum Computation and Quantum Information",
+      "authors": [
+        "Michael A. Nielsen",
+        "Isaac L. Chuang"
+      ],
+      "year": 2010,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "surface code",
+    "stabilizer codes",
+    "fault tolerance",
+    "threshold theorem",
+    "logical qubit"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

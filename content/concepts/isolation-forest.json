@@ -1,0 +1,71 @@
+{
+  "id": "concept-isolation-forest",
+  "slug": "isolation-forest",
+  "name": "Isolation forest",
+  "aliases": [
+    "iForest"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-accounting"
+  ],
+  "plainDefinition": "An anomaly-detection method that finds unusual records by seeing how quickly random splits of the data can separate them from everything else.",
+  "scientificDefinition": "Isolation forest is an unsupervised ensemble method that builds random binary trees by recursively selecting a random feature and split value; anomalies, being few and different, have shorter average path lengths from root to leaf, and the anomaly score is 2^(−E[h(x)]/c(n)) where c(n) normalizes by the expected path length in a binary search tree.",
+  "purpose": "To flag rare, unusual transactions or events in large datasets without labeled examples of fraud or faults.",
+  "howItWorks": "Many trees are grown on small random subsamples. A normal point lies in a dense region and needs many splits to be isolated; an outlier, such as a journal entry with an unusual amount, user and time combination, is isolated after few splits. Scores close to 1 indicate anomalies.",
+  "whyItMatters": "It is fast, scales linearly and works well in high dimensions, making it a common first tool for audit analytics and operational monitoring.",
+  "example": "Applied to a year of journal entries described by amount, account, posting hour and user, the method flags a handful of manual entries posted at night to rarely used accounts.",
+  "industryIds": [
+    "industry-financial-services",
+    "industry-cybersecurity",
+    "industry-industrial-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-benfords-law",
+    "concept-random-forest"
+  ],
+  "methodIds": [
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Anomaly score",
+    "latex": "s(x,n) = 2^{-\\frac{\\mathbb{E}[h(x)]}{c(n)}}",
+    "description": "Score from the average path length h(x) over trees, normalized by c(n), the average path length of unsuccessful search in a binary search tree of n points.",
+    "variables": [
+      {
+        "symbol": "h(x)",
+        "meaning": "path length to isolate x in a tree"
+      },
+      {
+        "symbol": "c(n)",
+        "meaning": "normalizing constant for subsample size n"
+      }
+    ]
+  },
+  "limitations": "Axis-parallel splits struggle with some anomaly shapes; categorical features need encoding; anomalies are statistical outliers that may be perfectly legitimate.",
+  "references": [
+    {
+      "title": "Isolation forest",
+      "authors": [
+        "Fei Tony Liu",
+        "Kai Ming Ting",
+        "Zhi-Hua Zhou"
+      ],
+      "year": 2008,
+      "type": "article",
+      "venue": "Proceedings of the 2008 Eighth IEEE International Conference on Data Mining",
+      "doi": "10.1109/ICDM.2008.17",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "anomaly detection",
+    "unsupervised learning",
+    "outliers",
+    "audit analytics"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

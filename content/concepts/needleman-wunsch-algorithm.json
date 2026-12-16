@@ -1,0 +1,74 @@
+{
+  "id": "concept-needleman-wunsch-algorithm",
+  "slug": "needleman-wunsch-algorithm",
+  "name": "Needleman–Wunsch algorithm",
+  "aliases": [
+    "Global alignment"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-bioinformatics"
+  ],
+  "plainDefinition": "A step-by-step method that finds the best way to line up two complete sequences from start to finish, allowing gaps.",
+  "scientificDefinition": "The Needleman–Wunsch algorithm computes an optimal global alignment of two sequences under a substitution score and gap penalty by filling an (m+1)×(n+1) dynamic-programming matrix in O(mn) time and tracing back from the bottom-right cell.",
+  "purpose": "It aligns sequences expected to be homologous over their entire lengths, such as orthologous genes or proteins of similar size.",
+  "howItWorks": "The first row and column are initialized with cumulative gap penalties. Each cell takes the maximum of a diagonal move (match/mismatch score), a vertical move or a horizontal move (gap). The traceback records which choice produced each maximum, yielding the alignment; Gotoh's extension handles affine gaps.",
+  "whyItMatters": "It was the first application of dynamic programming to sequence comparison and remains the basis of global alignment tools.",
+  "example": "Aligning human and mouse hemoglobin β chains with BLOSUM62 yields a gapless global alignment with high identity.",
+  "industryIds": [
+    "industry-biotechnology",
+    "industry-healthcare"
+  ],
+  "relatedConceptIds": [
+    "concept-smith-waterman-algorithm",
+    "concept-substitution-matrix",
+    "concept-multiple-sequence-alignment"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Global alignment recurrence",
+    "latex": "F(i,j) = \\max\\left\\{F(i-1,j-1)+s(a_i,b_j),\\ F(i-1,j)-g,\\ F(i,j-1)-g\\right\\},\\quad F(i,0)=-ig,\\ F(0,j)=-jg",
+    "description": "Optimal score of aligning prefixes a_1..a_i and b_1..b_j.",
+    "variables": [
+      {
+        "symbol": "F(i,j)",
+        "meaning": "best global alignment score of prefixes"
+      },
+      {
+        "symbol": "s",
+        "meaning": "substitution score"
+      },
+      {
+        "symbol": "g",
+        "meaning": "linear gap penalty"
+      }
+    ]
+  },
+  "limitations": "Quadratic time and memory are costly for long sequences (mitigated by Hirschberg's linear-space method), and forcing end-to-end alignment is inappropriate for sequences sharing only domains.",
+  "references": [
+    {
+      "title": "A general method applicable to the search for similarities in the amino acid sequence of two proteins",
+      "authors": [
+        "Saul B. Needleman",
+        "Christian D. Wunsch"
+      ],
+      "year": 1970,
+      "type": "article",
+      "venue": "Journal of Molecular Biology",
+      "peerReviewed": true,
+      "doi": "10.1016/0022-2836(70)90057-4"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "dynamic programming",
+    "global alignment",
+    "traceback",
+    "sequence comparison"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

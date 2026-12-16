@@ -1,0 +1,71 @@
+{
+  "id": "concept-compartmental-neuron-model",
+  "slug": "compartmental-neuron-model",
+  "name": "Compartmental neuron model",
+  "aliases": [
+    "Multi-compartment model",
+    "Morphologically detailed neuron model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-neurobiology",
+    "discipline-computational-neuroscience"
+  ],
+  "plainDefinition": "A computer model that divides a neuron's detailed branching shape into many small pieces, each with its own electrical properties, to simulate how signals move through the whole cell.",
+  "scientificDefinition": "A compartmental (multi-compartment) neuron model discretizes a neuron's morphology into isopotential compartments connected by axial conductances, each obeying a membrane current-balance equation with capacitive, leak, voltage-gated and synaptic currents; it is a spatial discretization of the cable equation with active channels.",
+  "purpose": "It allows simulation of dendritic integration, backpropagating action potentials and location-dependent synaptic effects in realistic neuron shapes.",
+  "howItWorks": "A reconstructed morphology is split into segments shorter than a fraction of the local length constant. For each compartment, a capacitance and set of ion-channel models are assigned, and neighboring compartments exchange current proportional to their voltage difference. The resulting system of thousands of coupled stiff ODEs is solved efficiently using the tree structure (Hines algorithm) with implicit integration. Channel densities are tuned to match recordings.",
+  "whyItMatters": "Compartmental models are the main tool for studying how morphology and channel distributions shape single-neuron computation and are building blocks of detailed circuit simulations.",
+  "example": "A layer 5 pyramidal neuron model can reproduce dendritic calcium spikes triggered when a back-propagating action potential coincides with distal synaptic input.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-pharmaceuticals",
+    "industry-medical-devices"
+  ],
+  "relatedConceptIds": [
+    "concept-cable-equation",
+    "concept-hodgkin-huxley-model",
+    "concept-ion-channel-gating-model",
+    "concept-synaptic-conductance-model"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Compartment equation",
+    "latex": "C_j\\frac{dV_j}{dt} = -I_{\\text{ion},j}(V_j) + \\sum_{k\\in\\mathcal{N}(j)} g_{jk}(V_k - V_j) + I_{\\text{syn},j}",
+    "description": "Voltage in compartment j changes through its ionic currents, axial currents from neighboring compartments and synaptic input.",
+    "variables": [
+      {
+        "symbol": "V_j",
+        "meaning": "voltage of compartment j"
+      },
+      {
+        "symbol": "C_j",
+        "meaning": "compartment capacitance"
+      },
+      {
+        "symbol": "g_{jk}",
+        "meaning": "axial coupling conductance"
+      },
+      {
+        "symbol": "\\mathcal{N}(j)",
+        "meaning": "neighboring compartments"
+      }
+    ]
+  },
+  "limitations": "Many parameters are unconstrained, models are expensive to simulate in large networks, and reconstructions may include artifacts.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "NEURON simulator",
+    "dendrites",
+    "Hines algorithm",
+    "morphology"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

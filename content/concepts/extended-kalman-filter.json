@@ -1,0 +1,80 @@
+{
+  "id": "concept-extended-kalman-filter",
+  "slug": "extended-kalman-filter",
+  "name": "Extended Kalman filter",
+  "aliases": [
+    "EKF",
+    "Error-state Kalman filter"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-sensor-fusion",
+    "discipline-computational-navigation",
+    "discipline-computational-robotics"
+  ],
+  "plainDefinition": "A version of the Kalman filter that works with curved, nonlinear models by approximating them as straight lines around the current estimate.",
+  "scientificDefinition": "The extended Kalman filter (EKF) applies Kalman prediction and update equations to nonlinear process x_k = f(x_{k−1}, u_k) + w and measurement z_k = h(x_k) + v models by linearizing them with Jacobians F and H at the current estimate; error-state variants on manifolds are standard for attitude estimation.",
+  "purpose": "It is the most widely used estimator for navigation, robot localization and sensor fusion with nonlinear dynamics.",
+  "howItWorks": "Predict: propagate the mean through f and covariance through F P Fᵀ + Q. Update: compute innovation z − h(x̂), its covariance H P Hᵀ + R, the gain and corrected estimate. Jacobians are derived analytically or by automatic differentiation.",
+  "whyItMatters": "It powers GNSS/INS integration, attitude and heading reference systems and early SLAM systems.",
+  "example": "A drone's EKF fuses 200 Hz IMU predictions with 10 Hz GNSS position updates and barometer altitude to estimate position, velocity and attitude.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-automotive",
+    "industry-robotics",
+    "industry-electronics"
+  ],
+  "relatedConceptIds": [
+    "concept-kalman-filter",
+    "concept-unscented-kalman-filter",
+    "concept-particle-filter",
+    "concept-strapdown-inertial-navigation"
+  ],
+  "methodIds": [
+    "method-data-assimilation",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "EKF linearization",
+    "latex": "F_k = \\left.\\frac{\\partial f}{\\partial x}\\right|_{\\hat{x}_{k-1}},\\quad H_k = \\left.\\frac{\\partial h}{\\partial x}\\right|_{\\hat{x}_k^{-}},\\quad P_k^{-} = F_k P_{k-1} F_k^{\\top} + Q_k",
+    "description": "Jacobians used to propagate and update covariance.",
+    "variables": [
+      {
+        "symbol": "f, h",
+        "meaning": "process and measurement models"
+      },
+      {
+        "symbol": "P",
+        "meaning": "state covariance"
+      },
+      {
+        "symbol": "Q",
+        "meaning": "process noise covariance"
+      }
+    ]
+  },
+  "limitations": "Linearization errors can cause inconsistency or divergence for strongly nonlinear systems or poor initial estimates; Jacobians must be correct.",
+  "references": [
+    {
+      "title": "Probabilistic Robotics",
+      "authors": [
+        "Sebastian Thrun",
+        "Wolfram Burgard",
+        "Dieter Fox"
+      ],
+      "year": 2005,
+      "type": "book",
+      "publisher": "MIT Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "nonlinear estimation",
+    "linearization",
+    "sensor fusion",
+    "navigation filter"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,272 @@
+{
+  "id": "discipline-computational-nuclear-energy-engineering",
+  "slug": "computational-nuclear-energy-engineering",
+  "name": "Computational nuclear energy engineering",
+  "aliases": [
+    "Computational reactor physics and engineering",
+    "Nuclear reactor simulation"
+  ],
+  "primaryCategoryId": "category-26",
+  "categoryIds": [
+    "category-26"
+  ],
+  "summary": "Computational nuclear energy engineering simulates neutron transport, fuel depletion, heat removal and safety transients in fission reactors to design cores, manage fuel and demonstrate safety.",
+  "beginnerExplanation": "A nuclear power plant makes heat by splitting uranium atoms, which releases neutrons that split more atoms in a controlled chain reaction. Engineers must know exactly how many neutrons are flying around, where heat is produced, how the fuel changes over years and what happens if a pump fails. Since experiments on real reactors are limited and risky, they rely on computer simulations of neutrons, heat and coolant flow to design reactors, plan refueling and prove they are safe.",
+  "technicalExplanation": "Reactor physics solves the neutron transport (linearized Boltzmann) equation for the angular flux in space, energy and direction, using deterministic methods — discrete ordinates (S_N), method of characteristics, spherical harmonics (P_N) — or continuous-energy Monte Carlo (OpenMC, MCNP, Serpent). Production core design typically follows a two-step approach: lattice calculations produce homogenized, few-group cross sections, which feed nodal diffusion core simulators. The eigenvalue problem yields the effective multiplication factor k_eff and power distribution; depletion solves the Bateman equations for nuclide evolution with burnup, coupled to transport by predictor–corrector schemes. Time-dependent behavior uses point-kinetics or spatial kinetics with delayed neutron precursors. Thermal hydraulics — subchannel codes, system codes (RELAP5, TRACE) and CFD — compute coolant flow, heat transfer and critical heat flux, with temperature feedback (Doppler, moderator) coupling back to neutronics in multiphysics frameworks such as MOOSE. Fuel performance codes model pellet–cladding interaction, fission gas release and swelling. Safety analysis evaluates design-basis and beyond-design-basis accidents, with best-estimate-plus-uncertainty methods and sensitivity of k_eff to nuclear data covariances. Distinct from computational nuclear physics, which studies nuclear structure and reactions, this discipline engineers reactors as energy systems.",
+  "studies": "Neutron behavior, nuclear fuel evolution, heat generation and removal, and transient and accident behavior in fission reactors and their fuel cycle.",
+  "uses": [
+    "Designing reactor cores and fuel loading patterns",
+    "Computing power distributions and safety margins",
+    "Predicting fuel isotopic composition and spent-fuel decay heat",
+    "Analyzing accident scenarios for licensing",
+    "Designing advanced and small modular reactors"
+  ],
+  "problemsSolved": [
+    "Hot spots that could exceed fuel temperature or heat-flux limits",
+    "Uncertainty about reactivity margins over a fuel cycle",
+    "Need to demonstrate safety without full-scale accident experiments",
+    "Inefficient fuel use and costly refueling outages"
+  ],
+  "buildIdeas": [
+    "A one-group neutron diffusion solver for a slab reactor computing k_eff and flux shape",
+    "A point-kinetics simulator with six delayed neutron groups showing response to a reactivity step",
+    "An OpenMC model of a pin cell computing k_infinity versus enrichment"
+  ],
+  "inputs": [
+    "Nuclear data libraries (ENDF/B, JEFF)",
+    "Core geometry and material compositions",
+    "Fuel enrichment and loading patterns",
+    "Thermal-hydraulic conditions",
+    "Operating histories and transient scenarios"
+  ],
+  "outputs": [
+    "Multiplication factor and reactivity coefficients",
+    "3D power and flux distributions",
+    "Fuel isotopic inventories and burnup",
+    "Temperatures and safety margins",
+    "Transient and accident trajectories"
+  ],
+  "howItWorks": {
+    "inputs": "Nuclear data, reactor geometry, fuel compositions and operating conditions.",
+    "model": "Neutron transport or diffusion with depletion, kinetics and coupled thermal-hydraulic feedback.",
+    "processing": "Deterministic or Monte Carlo transport solves eigenvalue and source problems; coupled multiphysics iterations and time integration handle depletion and transients.",
+    "outputs": "Core designs, fuel management plans and safety analyses with quantified uncertainty."
+  },
+  "conceptIds": [
+    "concept-neutron-transport-equation",
+    "concept-effective-multiplication-factor",
+    "concept-point-reactor-kinetics",
+    "concept-fuel-burnup",
+    "concept-doppler-reactivity-feedback"
+  ],
+  "mathematicalFoundationIds": [
+    "math-integral-equations",
+    "math-partial-differential-equations",
+    "math-probability-theory",
+    "math-linear-algebra",
+    "math-numerical-analysis"
+  ],
+  "algorithms": [
+    "Power iteration for k-eigenvalue problems",
+    "Discrete ordinates with source iteration and diffusion synthetic acceleration",
+    "Method of characteristics",
+    "Continuous-energy Monte Carlo particle tracking",
+    "Chebyshev rational approximation for Bateman depletion"
+  ],
+  "models": [
+    "Multigroup diffusion model",
+    "Nodal expansion core simulator",
+    "Point kinetics with delayed neutrons",
+    "Subchannel thermal-hydraulic model",
+    "Fuel performance model"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-numerical-methods",
+    "method-multiphysics-modeling",
+    "method-uncertainty-quantification",
+    "method-verification-and-validation"
+  ],
+  "industries": [
+    {
+      "id": "industry-energy",
+      "explanation": "Nuclear utilities use core simulators every cycle to design reload patterns and verify safety limits."
+    },
+    {
+      "id": "industry-government",
+      "explanation": "Nuclear regulators review simulation-based safety analyses for licensing and oversight."
+    },
+    {
+      "id": "industry-climate-technology",
+      "explanation": "Advanced reactor start-ups rely heavily on multiphysics simulation to design and license new low-carbon reactor concepts."
+    },
+    {
+      "id": "industry-healthcare",
+      "explanation": "Research reactors producing medical isotopes are designed and operated with the same neutronics tools."
+    }
+  ],
+  "applications": [
+    "Reload core design for light-water reactors",
+    "Small modular reactor design",
+    "Spent fuel and decay heat analysis",
+    "Loss-of-coolant accident analysis",
+    "Criticality safety in fuel handling"
+  ],
+  "toolIds": [
+    "tool-openmc",
+    "tool-moose",
+    "tool-geant4",
+    "tool-petsc",
+    "tool-numpy",
+    "tool-paraview"
+  ],
+  "datasets": [
+    "ENDF/B nuclear data library",
+    "International Criticality Safety Benchmark Evaluation Project (ICSBEP)",
+    "International Reactor Physics Experiment Evaluation (IRPhE)"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-nuclear-physics",
+      "explanation": "Nuclear physics produces the cross-section and decay data that reactor simulations depend on."
+    },
+    {
+      "id": "discipline-computational-fusion-energy-science",
+      "explanation": "Fusion energy shares neutronics methods for blanket design and shielding, while differing in plasma physics."
+    },
+    {
+      "id": "discipline-computational-heat-transfer",
+      "explanation": "Fuel and coolant thermal analysis apply heat transfer and CFD methods."
+    },
+    {
+      "id": "discipline-computational-materials-science",
+      "explanation": "Radiation damage and fuel performance modeling draw on materials science."
+    },
+    {
+      "id": "discipline-computational-reliability-engineering",
+      "explanation": "Probabilistic safety assessment uses reliability methods to quantify accident frequencies."
+    }
+  ],
+  "prerequisites": [
+    "Nuclear physics fundamentals",
+    "Differential and integral equations",
+    "Heat transfer and fluid mechanics",
+    "Monte Carlo and numerical methods"
+  ],
+  "prerequisiteIds": [
+    "math-partial-differential-equations",
+    "method-monte-carlo-simulation",
+    "discipline-computational-nuclear-physics"
+  ],
+  "limitations": [
+    "Nuclear data uncertainties propagate to k_eff and power predictions and must be quantified.",
+    "High-fidelity coupled transport–thermal-hydraulics simulations of full cores are extremely expensive.",
+    "Validation data for advanced reactor designs and severe accidents are limited.",
+    "Regulatory acceptance of new codes requires extensive verification and validation, slowing adoption."
+  ],
+  "difficulty": "expert",
+  "careers": [
+    "Reactor physicist",
+    "Nuclear safety analyst",
+    "Core design engineer",
+    "Advanced reactor modeling engineer"
+  ],
+  "computationalRequirements": "Nodal core simulations run in seconds; pin-resolved Monte Carlo depletion and coupled multiphysics for full cores require large HPC allocations.",
+  "learningResources": [
+    {
+      "title": "Nuclear Reactor Analysis",
+      "type": "book",
+      "authors": [
+        "James J. Duderstadt",
+        "Louis J. Hamilton"
+      ]
+    },
+    {
+      "title": "Introduction to Nuclear Engineering",
+      "type": "book",
+      "authors": [
+        "John R. Lamarsh",
+        "Anthony J. Baratta"
+      ]
+    },
+    {
+      "title": "OpenMC documentation",
+      "type": "documentation",
+      "provider": "OpenMC developers"
+    }
+  ],
+  "references": [
+    {
+      "title": "Nuclear Reactor Analysis",
+      "authors": [
+        "James J. Duderstadt",
+        "Louis J. Hamilton"
+      ],
+      "year": 1976,
+      "type": "book",
+      "publisher": "Wiley"
+    },
+    {
+      "title": "OpenMC: A state-of-the-art Monte Carlo code for research and development",
+      "authors": [
+        "Paul K. Romano",
+        "Nicholas E. Horelik",
+        "Bryan R. Herman",
+        "Adam G. Nelson",
+        "Benoit Forget",
+        "Kord Smith"
+      ],
+      "year": 2015,
+      "type": "article",
+      "venue": "Annals of Nuclear Energy",
+      "doi": "10.1016/j.anucene.2014.07.048",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "One-group neutron diffusion eigenvalue equation",
+      "latex": "-\\nabla\\cdot\\left(D\\nabla\\phi\\right) + \\Sigma_a\\phi = \\frac{1}{k_{\\text{eff}}}\\,\\nu\\Sigma_f\\,\\phi",
+      "description": "Balance of neutron leakage and absorption against fission production scaled by the multiplication eigenvalue.",
+      "variables": [
+        {
+          "symbol": "\\phi",
+          "meaning": "scalar neutron flux"
+        },
+        {
+          "symbol": "D",
+          "meaning": "diffusion coefficient"
+        },
+        {
+          "symbol": "\\Sigma_a",
+          "meaning": "macroscopic absorption cross section"
+        },
+        {
+          "symbol": "\\nu\\Sigma_f",
+          "meaning": "fission neutron production cross section"
+        },
+        {
+          "symbol": "k_{\\text{eff}}",
+          "meaning": "effective multiplication factor"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-simulation",
+    "engine-probability",
+    "engine-uncertainty-quantification",
+    "engine-model-validation"
+  ],
+  "keywords": [
+    "reactor physics",
+    "neutronics",
+    "criticality",
+    "fuel depletion",
+    "nuclear safety",
+    "Monte Carlo transport"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

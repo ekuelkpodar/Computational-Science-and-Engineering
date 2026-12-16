@@ -1,0 +1,855 @@
+[
+  {
+    "id": "project-digital-twin-small-factory",
+    "slug": "digital-twin-small-factory",
+    "title": "Digital Twin of a Small Factory",
+    "description": "Create a digital twin of a small production line — machines, buffers, operators and a conveyor — that ingests (simulated) live sensor and event data, keeps a discrete-event model synchronized with the shop floor, and evaluates what-if decisions before they are applied.",
+    "problemStatement": "A factory manager wants to know what will happen if a machine breaks down or an urgent order arrives. Can a continuously updated simulation mirror the real line closely enough to forecast throughput and test decisions safely?",
+    "learningOutcomes": [
+      "Distinguish a simulation model, a digital shadow and a digital twin",
+      "Build a discrete-event model of a production line with failures and repairs",
+      "Synchronize model state with streaming event data",
+      "Estimate machine parameters (processing times, failure rates) online",
+      "Use the twin for forecasting and what-if decision support with validated accuracy"
+    ],
+    "difficulty": "expert",
+    "disciplineIds": [
+      "discipline-digital-twin-engineering",
+      "discipline-computational-factory-simulation",
+      "discipline-computational-cyber-physical-systems"
+    ],
+    "methodIds": [
+      "method-digital-twins",
+      "method-discrete-event-simulation",
+      "method-statistical-inference",
+      "method-verification-and-validation"
+    ],
+    "mathPrerequisiteIds": [
+      "math-probability-theory",
+      "math-queueing-theory",
+      "math-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-simpy",
+      "tool-pandas",
+      "tool-duckdb",
+      "tool-plotly"
+    ],
+    "datasets": [
+      "A synthetic 'physical factory': a separate, hidden-parameter simulator that emits machine state changes, part counts and sensor readings as a timestamped event stream, including drifting processing times and random breakdowns"
+    ],
+    "steps": [
+      "Specify a five-station line with buffers, a bottleneck machine, stochastic processing times and breakdowns",
+      "Build the 'real' factory emulator with hidden parameters and have it publish an event stream to a log or DuckDB table",
+      "Build the twin model in SimPy with the same structure but unknown parameters",
+      "Estimate processing-time distributions and failure/repair rates online from the event stream with rolling windows",
+      "Implement state synchronization: periodically initialize the twin from observed buffer levels and machine states",
+      "Forecast end-of-shift output and compare with the emulator's actual output to validate the twin",
+      "Evaluate what-if decisions (re-routing, maintenance timing, overtime) by running the twin forward from the current state",
+      "Build a dashboard showing live state, forecasts with intervals and recommended actions"
+    ],
+    "expectedResults": "A twin whose throughput forecasts track the emulator within a few percent once parameters are learned, that detects drift in processing times, and that correctly ranks what-if options compared with ground-truth emulator runs.",
+    "metrics": [
+      "Throughput forecast error",
+      "Prediction-interval coverage",
+      "Parameter estimation error versus hidden truth",
+      "Decision ranking accuracy",
+      "Synchronization latency"
+    ],
+    "extensions": [
+      "Add a predictive-maintenance model that feeds failure probabilities into the twin",
+      "Connect to a real small-scale testbed or PLC simulator via OPC UA",
+      "Optimize daily schedules using the twin as an evaluation engine"
+    ],
+    "industryRelevance": "Manufacturers use digital twins of lines and plants for throughput forecasting, bottleneck analysis, maintenance planning and virtual commissioning.",
+    "industryIds": [
+      "industry-industrial-manufacturing",
+      "industry-automotive",
+      "industry-consumer-goods"
+    ],
+    "effort": "40–60 hours",
+    "keywords": [
+      "digital twin",
+      "discrete-event simulation",
+      "smart manufacturing",
+      "online estimation",
+      "what-if analysis"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-truss-finite-element-solver",
+    "slug": "truss-finite-element-solver",
+    "title": "2D Truss Finite Element Solver",
+    "description": "Write a finite element program for plane trusses: assemble element stiffness matrices, apply supports and loads, solve for displacements and member forces, and verify results against hand calculations and the method of joints.",
+    "problemStatement": "How do engineers determine the force in each member of a bridge truss and how much it will deflect under load? Building a small FEM solver shows the core idea behind all structural analysis software.",
+    "learningOutcomes": [
+      "Derive the bar element stiffness matrix and its rotation to global coordinates",
+      "Assemble a global stiffness matrix and apply boundary conditions",
+      "Solve linear systems and recover member forces and stresses",
+      "Verify numerical results against analytic solutions",
+      "Visualize deformed shapes and member forces"
+    ],
+    "difficulty": "beginner",
+    "disciplineIds": [
+      "discipline-computational-structural-mechanics",
+      "discipline-computational-structural-engineering",
+      "discipline-computational-solid-mechanics"
+    ],
+    "methodIds": [
+      "method-numerical-methods",
+      "method-linear-algebra",
+      "method-verification-and-validation"
+    ],
+    "mathPrerequisiteIds": [
+      "math-linear-algebra",
+      "math-classical-mechanics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic truss geometries (Warren, Pratt, Howe) with chosen materials, sections and loads; textbook examples with known solutions for verification"
+    ],
+    "steps": [
+      "Define nodes, elements, material and section properties in simple data structures",
+      "Compute local stiffness matrices and transform them to global coordinates",
+      "Assemble the global stiffness matrix and apply supports by eliminating constrained degrees of freedom",
+      "Solve for nodal displacements and compute axial forces and stresses",
+      "Verify with a statically determinate truss solved by the method of joints",
+      "Plot the deformed shape with magnification and color members by tension/compression",
+      "Compare Warren and Pratt trusses for the same span and load"
+    ],
+    "expectedResults": "Member forces identical (to round-off) to hand calculations for determinate trusses, correct support reactions balancing applied loads, and clear differences in maximum member force between truss types.",
+    "metrics": [
+      "Equilibrium residual",
+      "Agreement with method-of-joints forces",
+      "Maximum displacement",
+      "Maximum member stress versus allowable"
+    ],
+    "extensions": [
+      "Add 3D space trusses",
+      "Optimize member areas for minimum weight under stress constraints",
+      "Add buckling checks for compression members"
+    ],
+    "industryRelevance": "Truss analysis is foundational for bridges, roofs, towers and cranes, and writing a small FEM solver builds understanding of commercial structural software.",
+    "industryIds": [
+      "industry-civil-engineering",
+      "industry-construction",
+      "industry-education"
+    ],
+    "effort": "8–12 hours",
+    "keywords": [
+      "finite element method",
+      "truss",
+      "stiffness matrix",
+      "structural analysis",
+      "verification"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-cantilever-elasticity-fenicsx",
+    "slug": "cantilever-elasticity-fenicsx",
+    "title": "Linear Elasticity of a Cantilever Beam with FEniCSx",
+    "description": "Solve the 2D/3D linear elasticity equations for a loaded cantilever with the finite element method in FEniCSx, perform mesh-convergence studies, and compare tip deflection and stresses with Euler–Bernoulli and Timoshenko beam theory.",
+    "problemStatement": "Beam formulas are quick but approximate. When does a full continuum finite element model agree with beam theory, and where do they differ, such as near supports or for short, thick beams?",
+    "learningOutcomes": [
+      "Write the weak form of linear elasticity",
+      "Create meshes with Gmsh and apply boundary conditions in FEniCSx",
+      "Compare linear and quadratic elements and observe shear locking",
+      "Perform mesh-convergence studies",
+      "Post-process stresses and visualize results in ParaView"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-solid-mechanics",
+      "discipline-computational-elasticity",
+      "discipline-computational-structural-mechanics"
+    ],
+    "methodIds": [
+      "method-numerical-methods",
+      "method-differential-equations",
+      "method-verification-and-validation"
+    ],
+    "mathPrerequisiteIds": [
+      "math-partial-differential-equations",
+      "math-continuum-mechanics",
+      "math-functional-analysis"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-fenicsx",
+      "tool-gmsh",
+      "tool-paraview",
+      "tool-numpy"
+    ],
+    "datasets": [
+      "Synthetic beam geometries with varying length-to-depth ratios and steel/aluminum material properties"
+    ],
+    "steps": [
+      "Derive the weak form and implement it in FEniCSx for a 2D plane-stress cantilever",
+      "Generate structured and unstructured meshes with Gmsh",
+      "Apply a clamped boundary and an end traction and solve",
+      "Compare tip deflection with Euler–Bernoulli and Timoshenko formulas for several aspect ratios",
+      "Run mesh-refinement studies with linear and quadratic elements and show locking in coarse linear meshes",
+      "Compute von Mises stress, visualize in ParaView, and inspect stress concentration at the clamp",
+      "Extend to a 3D beam and compare with the 2D result"
+    ],
+    "expectedResults": "Slender beams match Euler–Bernoulli closely, thick beams match Timoshenko better, quadratic elements converge much faster than linear ones, and stresses near the clamp show singular behavior that does not converge with refinement.",
+    "metrics": [
+      "Tip deflection relative error",
+      "Observed convergence rate",
+      "Maximum von Mises stress",
+      "Degrees of freedom vs. accuracy"
+    ],
+    "extensions": [
+      "Add a hole and compute stress concentration factors",
+      "Perform modal analysis to find natural frequencies",
+      "Use topology optimization to design a lighter bracket"
+    ],
+    "industryRelevance": "Finite element stress analysis is used across mechanical, aerospace and civil engineering to design safe, efficient components.",
+    "industryIds": [
+      "industry-aerospace",
+      "industry-automotive",
+      "industry-civil-engineering"
+    ],
+    "effort": "12–18 hours",
+    "keywords": [
+      "linear elasticity",
+      "FEniCSx",
+      "cantilever beam",
+      "mesh convergence",
+      "shear locking"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-lid-driven-cavity-cfd",
+    "slug": "lid-driven-cavity-cfd",
+    "title": "Lid-Driven Cavity Flow: Writing and Verifying a Navier–Stokes Solver",
+    "description": "Implement a 2D incompressible Navier–Stokes solver using a projection method on a staggered grid, simulate the classic lid-driven cavity, and verify velocity profiles against published benchmark data and an OpenFOAM run.",
+    "problemStatement": "The lid-driven cavity is the standard first test for CFD codes. Can a self-written solver reproduce the benchmark velocity profiles, and how do vortices change as Reynolds number increases?",
+    "learningOutcomes": [
+      "Implement a fractional-step (Chorin) projection method",
+      "Use a staggered MAC grid to avoid checkerboard pressure",
+      "Solve the pressure Poisson equation efficiently with sparse solvers",
+      "Respect CFL and viscous stability limits",
+      "Verify against benchmark data and cross-check with OpenFOAM"
+    ],
+    "difficulty": "advanced",
+    "disciplineIds": [
+      "discipline-computational-fluid-dynamics",
+      "discipline-numerical-differential-equations",
+      "discipline-scientific-computing"
+    ],
+    "methodIds": [
+      "method-numerical-methods",
+      "method-differential-equations",
+      "method-verification-and-validation"
+    ],
+    "mathPrerequisiteIds": [
+      "math-partial-differential-equations",
+      "math-vector-calculus",
+      "math-numerical-analysis",
+      "math-continuum-mechanics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-openfoam",
+      "tool-paraview"
+    ],
+    "datasets": [
+      "Published benchmark centerline velocity profiles for the lid-driven cavity at Re = 100, 400 and 1000 (Ghia, Ghia and Shin, 1982)"
+    ],
+    "steps": [
+      "Discretize the domain with a staggered grid and implement advection and diffusion terms",
+      "Implement the projection step with a sparse Laplacian and a direct or multigrid-preconditioned solver",
+      "Run Re = 100 to steady state and extract centerline velocities",
+      "Compare with Ghia et al. benchmark profiles and compute errors on several grids",
+      "Run Re = 400 and 1000 and visualize primary and corner vortices with streamlines",
+      "Set up the same case in OpenFOAM (icoFoam tutorial) and compare results",
+      "Document the verification evidence"
+    ],
+    "expectedResults": "Centerline velocity profiles that converge toward the benchmark as the grid is refined, secondary corner vortices appearing at higher Re, and agreement with OpenFOAM within discretization error.",
+    "metrics": [
+      "Error versus benchmark centerline profiles",
+      "Observed order of convergence",
+      "Divergence of the velocity field",
+      "Time to steady state"
+    ],
+    "extensions": [
+      "Add a passive temperature field for natural convection in a differentially heated cavity",
+      "Use higher-order upwind schemes for advection",
+      "Port the Poisson solve to GPU"
+    ],
+    "industryRelevance": "Building and verifying flow solvers is a core skill for CFD engineers in aerospace, automotive, energy and process industries.",
+    "industryIds": [
+      "industry-aerospace",
+      "industry-automotive",
+      "industry-chemicals"
+    ],
+    "effort": "20–30 hours",
+    "keywords": [
+      "Navier–Stokes",
+      "projection method",
+      "lid-driven cavity",
+      "CFD verification",
+      "OpenFOAM"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-quadcopter-pid-control",
+    "slug": "quadcopter-pid-control",
+    "title": "Quadcopter Altitude and Attitude Control Simulation",
+    "description": "Model simplified quadcopter dynamics, design PID controllers for altitude and attitude, tune them by simulation and analysis, and test robustness to wind gusts, sensor noise and actuator saturation.",
+    "problemStatement": "How does a drone hold its height and stay level when the wind pushes it around? The project builds a controller for a simulated quadcopter and tests how well it rejects disturbances.",
+    "learningOutcomes": [
+      "Derive simplified rigid-body equations for a quadcopter",
+      "Linearize dynamics around hover and analyze stability",
+      "Design and tune PID controllers with step-response criteria",
+      "Handle actuator saturation and integrator windup",
+      "Evaluate robustness with Monte Carlo disturbance tests"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-control-engineering",
+      "discipline-computational-robot-dynamics",
+      "discipline-computational-flight-dynamics"
+    ],
+    "methodIds": [
+      "method-control-theory",
+      "method-differential-equations",
+      "method-monte-carlo-simulation"
+    ],
+    "mathPrerequisiteIds": [
+      "math-ordinary-differential-equations",
+      "math-control-theory",
+      "math-linear-algebra"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-matplotlib",
+      "tool-pybullet"
+    ],
+    "datasets": [
+      "Synthetic disturbance profiles (wind gusts, sensor noise) and published typical parameters for small hobby quadcopters"
+    ],
+    "steps": [
+      "Write the 1D altitude model and a planar (2D) attitude model with thrust and torque inputs",
+      "Linearize around hover, compute transfer functions and check open-loop stability",
+      "Design PID altitude control and tune for rise time, overshoot and settling time",
+      "Add attitude PID control and a cascaded position loop",
+      "Add actuator limits and anti-windup and show the difference",
+      "Run Monte Carlo tests with random gusts and sensor noise and record tracking error",
+      "Optionally reproduce the test in a PyBullet drone simulation"
+    ],
+    "expectedResults": "A tuned controller tracking altitude steps with modest overshoot, anti-windup preventing large overshoot after saturation, and quantified degradation of tracking under strong gusts and noise.",
+    "metrics": [
+      "Rise time, overshoot, settling time",
+      "RMS tracking error under disturbances",
+      "Gain and phase margins",
+      "Fraction of runs remaining stable"
+    ],
+    "extensions": [
+      "Design an LQR controller and compare with PID",
+      "Add a complementary or Kalman filter for attitude estimation from IMU data",
+      "Implement trajectory following through waypoints"
+    ],
+    "industryRelevance": "Flight-control design for drones is used in inspection, agriculture, mapping and logistics, and the PID/LQR workflow applies to robotics and process control generally.",
+    "industryIds": [
+      "industry-robotics",
+      "industry-aerospace",
+      "industry-agriculture"
+    ],
+    "effort": "12–20 hours",
+    "keywords": [
+      "PID control",
+      "quadcopter",
+      "flight control",
+      "anti-windup",
+      "robustness"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-robot-arm-inverse-kinematics",
+    "slug": "robot-arm-inverse-kinematics",
+    "title": "Robot Arm Kinematics, Inverse Kinematics and Trajectory Planning",
+    "description": "Model a planar and then a six-degree-of-freedom robot arm with Denavit–Hartenberg parameters, solve inverse kinematics analytically and numerically, plan smooth joint trajectories and visualize them in a physics simulator.",
+    "problemStatement": "To pick up an object, a robot must compute joint angles that place its gripper at a target pose. How can these angles be found reliably, and how should the arm move smoothly between poses?",
+    "learningOutcomes": [
+      "Compute forward kinematics with homogeneous transforms",
+      "Solve inverse kinematics analytically for a 2-link arm and numerically with Jacobian methods",
+      "Handle singularities with damped least squares",
+      "Plan joint-space trajectories with polynomial interpolation",
+      "Validate kinematics in a physics simulator"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-kinematics",
+      "discipline-computational-robotics",
+      "discipline-computational-motion-planning"
+    ],
+    "methodIds": [
+      "method-numerical-methods",
+      "method-linear-algebra",
+      "method-mathematical-optimization"
+    ],
+    "mathPrerequisiteIds": [
+      "math-linear-algebra",
+      "math-multivariable-calculus",
+      "math-classical-mechanics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-pybullet",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic target poses; robot description files (URDF) shipped with PyBullet example data"
+    ],
+    "steps": [
+      "Implement forward kinematics for a 2-link planar arm and plot its workspace",
+      "Derive analytic inverse kinematics (elbow-up and elbow-down solutions)",
+      "Implement a DH-based forward kinematics for a 6-DOF arm and the geometric Jacobian",
+      "Implement Jacobian-transpose, pseudo-inverse and damped-least-squares IK and compare convergence near singularities",
+      "Plan quintic-polynomial joint trajectories between poses",
+      "Load an arm URDF in PyBullet and execute the planned motion with position control"
+    ],
+    "expectedResults": "Analytic and numerical IK agree for the planar arm; damped least squares remains stable near singularities where the pseudo-inverse produces large joint velocities; smooth trajectories execute in simulation with small tracking error.",
+    "metrics": [
+      "End-effector position and orientation error",
+      "IK iterations to converge",
+      "Maximum joint velocity and acceleration",
+      "Manipulability index"
+    ],
+    "extensions": [
+      "Add obstacle avoidance with a sampling-based planner",
+      "Add joint limits as constraints in optimization-based IK",
+      "Use MoveIt with ROS 2 for full motion planning"
+    ],
+    "industryRelevance": "Kinematics and trajectory planning are core to industrial robots for welding, assembly, packaging and pick-and-place, and to surgical and service robots.",
+    "industryIds": [
+      "industry-robotics",
+      "industry-industrial-manufacturing",
+      "industry-automotive"
+    ],
+    "effort": "12–18 hours",
+    "keywords": [
+      "inverse kinematics",
+      "Jacobian",
+      "Denavit–Hartenberg",
+      "trajectory planning",
+      "PyBullet"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-kalman-filter-object-tracking",
+    "slug": "kalman-filter-object-tracking",
+    "title": "Kalman Filter for Object Tracking and Sensor Fusion",
+    "description": "Track a moving vehicle from noisy position measurements with a linear Kalman filter, then fuse GPS-like and odometry-like sensors with an extended Kalman filter, verifying consistency with normalized error statistics.",
+    "problemStatement": "GPS readings jump around and wheel odometry drifts. How can combining them give a position estimate better than either sensor alone, and how do we know the filter's uncertainty is honest?",
+    "learningOutcomes": [
+      "Formulate state-space models with process and measurement noise",
+      "Implement prediction and update steps of the Kalman filter",
+      "Extend to nonlinear models with the EKF",
+      "Tune noise covariances",
+      "Check filter consistency with NEES and NIS tests"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-sensor-fusion",
+      "discipline-computational-navigation",
+      "discipline-computational-signal-processing"
+    ],
+    "methodIds": [
+      "method-data-assimilation",
+      "method-signal-processing",
+      "method-statistical-inference"
+    ],
+    "mathPrerequisiteIds": [
+      "math-linear-algebra",
+      "math-probability-theory",
+      "math-stochastic-processes"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic vehicle trajectories with simulated GPS (noisy position at low rate) and odometry/IMU (biased velocity and yaw rate at high rate)"
+    ],
+    "steps": [
+      "Simulate a vehicle following a curved path with a constant-velocity or bicycle model",
+      "Generate noisy position measurements and implement a constant-velocity Kalman filter",
+      "Plot estimates with covariance ellipses and compare RMSE with raw measurements",
+      "Implement an EKF with a nonlinear motion model fusing odometry and GPS at different rates",
+      "Compute NEES and NIS over Monte Carlo runs and tune noise parameters for consistency",
+      "Simulate GPS outages and observe uncertainty growth and recovery"
+    ],
+    "expectedResults": "Filtered estimates with much lower error than raw GPS, consistent NEES statistics after tuning, growing uncertainty during GPS outages and rapid recovery after they end.",
+    "metrics": [
+      "Position RMSE",
+      "NEES and NIS consistency",
+      "Error growth during outages"
+    ],
+    "extensions": [
+      "Implement an unscented Kalman filter and compare",
+      "Track multiple objects with data association",
+      "Apply to a public driving dataset with GNSS and IMU"
+    ],
+    "industryRelevance": "Kalman filtering underlies navigation in phones, drones, aircraft and autonomous vehicles, and target tracking in radar systems.",
+    "industryIds": [
+      "industry-automotive",
+      "industry-aerospace",
+      "industry-robotics"
+    ],
+    "effort": "10–15 hours",
+    "keywords": [
+      "Kalman filter",
+      "extended Kalman filter",
+      "sensor fusion",
+      "tracking",
+      "NEES"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-building-thermal-rc-model",
+    "slug": "building-thermal-rc-model",
+    "title": "Building Thermal RC Model and Smart Thermostat Control",
+    "description": "Model a house as a resistance–capacitance thermal network, identify its parameters from synthetic or measured indoor temperature data, and compare a simple thermostat with a model predictive controller that exploits weather forecasts and time-of-use prices.",
+    "problemStatement": "Heating and cooling are a large share of building energy use. Can a compact thermal model of a house support a controller that keeps occupants comfortable while shifting energy use to cheaper, cleaner hours?",
+    "learningOutcomes": [
+      "Formulate lumped RC thermal networks as ODEs",
+      "Identify model parameters from time-series data",
+      "Simulate heating with weather and solar gains",
+      "Formulate model predictive control as a convex optimization problem",
+      "Compare comfort, cost and energy across control strategies"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-building-performance",
+      "discipline-computational-building-science",
+      "discipline-computational-control-engineering"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-control-theory",
+      "method-mathematical-optimization",
+      "method-inverse-problems"
+    ],
+    "mathPrerequisiteIds": [
+      "math-ordinary-differential-equations",
+      "math-linear-algebra",
+      "math-optimization-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-cvxpy",
+      "tool-pandas"
+    ],
+    "datasets": [
+      "Hourly outdoor temperature and irradiance from a public weather source (e.g., NOAA or ERA5) for a chosen city",
+      "Synthetic indoor temperature data generated from a hidden 2R2C model with noise"
+    ],
+    "steps": [
+      "Formulate a 2R2C model with indoor air and building-mass nodes",
+      "Simulate indoor temperature under a bang-bang thermostat and real weather",
+      "Generate synthetic measurements and identify R and C values by least squares",
+      "Formulate an MPC with comfort bounds, heat-pump limits and a time-of-use price in CVXPY",
+      "Run closed-loop simulations over a winter month and compare with the thermostat",
+      "Analyze sensitivity to forecast errors and model mismatch"
+    ],
+    "expectedResults": "Identified parameters close to the hidden truth, and an MPC that pre-heats before price peaks, reducing cost and peak demand while maintaining comfort, with benefits shrinking as forecast and model errors grow.",
+    "metrics": [
+      "Energy cost",
+      "Comfort violations (degree-hours)",
+      "Peak demand",
+      "Parameter identification error"
+    ],
+    "extensions": [
+      "Compare with a detailed EnergyPlus model",
+      "Aggregate many houses for demand-response studies",
+      "Learn the model with a neural ODE"
+    ],
+    "industryRelevance": "Grey-box building models and MPC are used in smart thermostats, building automation and utility demand-response programs.",
+    "industryIds": [
+      "industry-construction",
+      "industry-electricity",
+      "industry-commercial-real-estate"
+    ],
+    "effort": "12–18 hours",
+    "keywords": [
+      "building energy",
+      "RC model",
+      "model predictive control",
+      "system identification",
+      "demand response"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-structural-reliability-monte-carlo",
+    "slug": "structural-reliability-monte-carlo",
+    "title": "Structural Reliability Analysis with FORM and Monte Carlo",
+    "description": "Estimate the probability that a structural component fails when loads and material strengths are uncertain, using crude Monte Carlo, importance sampling and the first-order reliability method, and compare accuracy and computational cost.",
+    "problemStatement": "Codes use safety factors, but what is the actual probability that a beam or column fails? How can very small failure probabilities be estimated efficiently?",
+    "learningOutcomes": [
+      "Define limit-state functions and random variables",
+      "Estimate failure probabilities with crude Monte Carlo and quantify their error",
+      "Implement FORM and compute the reliability index β",
+      "Use importance sampling around the design point",
+      "Interpret sensitivity factors"
+    ],
+    "difficulty": "advanced",
+    "disciplineIds": [
+      "discipline-computational-structural-reliability",
+      "discipline-computational-reliability-engineering",
+      "discipline-uncertainty-quantification"
+    ],
+    "methodIds": [
+      "method-uncertainty-quantification",
+      "method-monte-carlo-simulation",
+      "method-mathematical-optimization"
+    ],
+    "mathPrerequisiteIds": [
+      "math-probability-theory",
+      "math-statistics",
+      "math-optimization-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-openturns"
+    ],
+    "datasets": [
+      "Synthetic random-variable models for loads (Gumbel), yield strength (lognormal) and dimensions (normal) based on textbook distributions"
+    ],
+    "steps": [
+      "Define a limit state for a steel beam in bending, g = R − S, with uncertain inputs",
+      "Estimate P_f by crude Monte Carlo and show how sample size scales with small probabilities",
+      "Transform to standard normal space and implement the Hasofer–Lind–Rackwitz–Fiessler algorithm for FORM",
+      "Compute β, P_f ≈ Φ(−β) and importance factors",
+      "Implement importance sampling centered at the design point",
+      "Cross-check with OpenTURNS and summarize trade-offs"
+    ],
+    "expectedResults": "FORM provides a good approximation for nearly linear limit states at a tiny fraction of Monte Carlo cost, importance sampling estimates small P_f accurately with few samples, and sensitivity factors identify the dominant uncertainties.",
+    "metrics": [
+      "Failure probability estimate",
+      "Coefficient of variation of the estimator",
+      "Reliability index β",
+      "Number of limit-state evaluations"
+    ],
+    "extensions": [
+      "Use a finite element model as the limit-state function",
+      "Implement subset simulation",
+      "Calibrate partial safety factors to a target β"
+    ],
+    "industryRelevance": "Reliability analysis informs structural design codes, offshore and nuclear safety assessments, and risk-based inspection planning.",
+    "industryIds": [
+      "industry-civil-engineering",
+      "industry-oil-and-gas",
+      "industry-aerospace"
+    ],
+    "effort": "15–20 hours",
+    "keywords": [
+      "structural reliability",
+      "FORM",
+      "Monte Carlo",
+      "importance sampling",
+      "failure probability"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-seismic-response-building-frame",
+    "slug": "seismic-response-building-frame",
+    "title": "Seismic Response of a Multi-Story Building Frame",
+    "description": "Model a multi-story shear building as a multi-degree-of-freedom system, compute its natural modes, and simulate its response to recorded earthquake ground motions with modal superposition and direct time integration.",
+    "problemStatement": "How does a building sway during an earthquake, which floors experience the largest drifts, and how do stiffness and damping choices change the response?",
+    "learningOutcomes": [
+      "Assemble mass and stiffness matrices for a shear building",
+      "Solve the generalized eigenproblem for modes and periods",
+      "Compute response spectra from ground-motion records",
+      "Integrate equations of motion with the Newmark-β method",
+      "Compare modal superposition with direct integration"
+    ],
+    "difficulty": "advanced",
+    "disciplineIds": [
+      "discipline-computational-earthquake-engineering",
+      "discipline-computational-vibration-analysis",
+      "discipline-computational-structural-engineering"
+    ],
+    "methodIds": [
+      "method-numerical-methods",
+      "method-differential-equations",
+      "method-linear-algebra",
+      "method-signal-processing"
+    ],
+    "mathPrerequisiteIds": [
+      "math-linear-algebra",
+      "math-ordinary-differential-equations",
+      "math-fourier-analysis"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-obspy",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Strong-motion records from the PEER NGA-West2 ground-motion database (free registration) or the classic 1940 El Centro record widely reproduced in textbooks"
+    ],
+    "steps": [
+      "Assemble M and K for a 5- to 10-story shear building with chosen story masses and stiffnesses",
+      "Compute natural periods and mode shapes with scipy.linalg.eigh",
+      "Load a ground-motion record, baseline-correct it and compute its elastic response spectrum",
+      "Implement Newmark average-acceleration integration with Rayleigh damping",
+      "Compute floor displacements, inter-story drifts and base shear",
+      "Compare with modal superposition using a few modes",
+      "Study how adding damping or stiffening the lower stories changes peak drift"
+    ],
+    "expectedResults": "Fundamental periods consistent with building height, response dominated by the first mode with notable higher-mode contributions to upper-story accelerations, and close agreement between modal superposition and direct integration.",
+    "metrics": [
+      "Natural periods",
+      "Peak inter-story drift ratio",
+      "Peak base shear",
+      "Error between modal and direct methods"
+    ],
+    "extensions": [
+      "Add nonlinear hysteretic story behavior",
+      "Model base isolation and compare responses",
+      "Perform incremental dynamic analysis across many records"
+    ],
+    "industryRelevance": "Seismic analysis is required for building design in earthquake-prone regions and supports retrofit decisions and insurance risk models.",
+    "industryIds": [
+      "industry-civil-engineering",
+      "industry-construction",
+      "industry-insurance"
+    ],
+    "effort": "15–25 hours",
+    "keywords": [
+      "earthquake engineering",
+      "modal analysis",
+      "Newmark method",
+      "response spectrum",
+      "inter-story drift"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-bearing-fault-vibration-diagnosis",
+    "slug": "bearing-fault-vibration-diagnosis",
+    "title": "Bearing Fault Diagnosis from Vibration Signals",
+    "description": "Detect and classify rolling-element bearing faults from accelerometer signals using spectral and envelope analysis, then build a feature-based classifier, validating it across different motor loads.",
+    "problemStatement": "A damaged bearing leaves a characteristic signature in machine vibration. Can signal processing reveal fault frequencies, and can a classifier trained at one operating load recognize faults at another?",
+    "learningOutcomes": [
+      "Compute FFT spectra and spectrograms of vibration signals",
+      "Calculate bearing characteristic fault frequencies from geometry",
+      "Apply envelope (demodulation) analysis",
+      "Extract time- and frequency-domain features",
+      "Evaluate classifiers under operating-condition shift"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-signal-processing",
+      "discipline-computational-maintenance-engineering",
+      "discipline-computational-vibration-analysis"
+    ],
+    "methodIds": [
+      "method-signal-processing",
+      "method-machine-learning"
+    ],
+    "mathPrerequisiteIds": [
+      "math-fourier-analysis",
+      "math-statistics",
+      "math-linear-algebra"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-scipy",
+      "tool-numpy",
+      "tool-scikit-learn",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Case Western Reserve University (CWRU) Bearing Data Center vibration recordings for normal and seeded inner-race, outer-race and ball faults"
+    ],
+    "steps": [
+      "Load CWRU drive-end recordings for normal and faulty bearings at several loads",
+      "Compute ball-pass frequencies (BPFO, BPFI) and ball-spin frequency from bearing geometry and shaft speed",
+      "Plot FFT spectra and spectrograms and look for fault-related peaks",
+      "Apply band-pass filtering and Hilbert-transform envelope analysis to reveal fault frequencies",
+      "Segment signals and extract features (RMS, kurtosis, crest factor, envelope band energies)",
+      "Train a random forest and test across loads not seen in training"
+    ],
+    "expectedResults": "Envelope spectra show peaks at the predicted fault frequencies and harmonics, kurtosis rises for impulsive faults, and classifiers perform very well within a load but somewhat worse across loads.",
+    "metrics": [
+      "Classification accuracy and F1 per fault class",
+      "Cross-load accuracy",
+      "Peak-to-noise ratio at fault frequency"
+    ],
+    "extensions": [
+      "Use spectral kurtosis to select the demodulation band automatically",
+      "Train a 1D CNN on raw segments",
+      "Estimate fault severity by regression"
+    ],
+    "industryRelevance": "Vibration-based condition monitoring is standard for motors, pumps, wind turbines and rotating machinery, preventing costly failures.",
+    "industryIds": [
+      "industry-industrial-manufacturing",
+      "industry-renewable-energy",
+      "industry-oil-and-gas"
+    ],
+    "effort": "12–18 hours",
+    "keywords": [
+      "vibration analysis",
+      "bearing fault",
+      "envelope analysis",
+      "condition monitoring",
+      "CWRU"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  }
+]

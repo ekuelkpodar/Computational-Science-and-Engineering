@@ -1,0 +1,1639 @@
+[
+  {
+    "id": "problem-model-cascading-failures",
+    "slug": "model-cascading-failures",
+    "title": "Model cascading failures",
+    "theme": "risk-and-reliability",
+    "description": "Simulate how a local failure—a tripped transmission line, a bankrupt supplier, an overloaded server—redistributes load or stress to neighboring components and triggers a chain of further failures that can grow into a system-wide blackout or collapse. Cascade models identify the initiating events and weak points most likely to produce large outages.",
+    "synonyms": [
+      "cascading failure analysis",
+      "blackout simulation",
+      "How can one failure bring down the whole system?",
+      "failure propagation modeling",
+      "domino effect analysis",
+      "overload cascade simulation"
+    ],
+    "keywords": [
+      "cascading failure",
+      "load redistribution",
+      "blackout",
+      "contagion",
+      "N-1 security"
+    ],
+    "disciplineIds": [
+      "discipline-computational-cascading-failures",
+      "discipline-computational-systemic-risk",
+      "discipline-computational-infrastructure-resilience",
+      "discipline-computational-power-systems",
+      "discipline-computational-network-science"
+    ],
+    "methodIds": [
+      "method-network-modeling",
+      "method-monte-carlo-simulation",
+      "method-stochastic-modeling"
+    ],
+    "approaches": [
+      "Simulate overload cascades with load-redistribution rules (e.g. DC power flow after each outage) under many initiating contingencies.",
+      "Use abstract topological models (Motter-Lai, fiber bundle, sandpile) to study generic cascade mechanisms.",
+      "Estimate the distribution of cascade sizes with Monte Carlo sampling and identify critical initiating components."
+    ],
+    "algorithms": [
+      "OPA and DC power-flow-based cascade simulation",
+      "Motter-Lai capacity-load model",
+      "Branching process approximations of cascade size",
+      "Interdependent percolation models",
+      "Rare-event Monte Carlo for large cascades"
+    ],
+    "inputs": [
+      "Network topology with component capacities",
+      "Load or flow distribution",
+      "Protection and redistribution rules",
+      "Initiating failure scenarios"
+    ],
+    "outputs": [
+      "Cascade size distributions",
+      "Critical components and initiating events",
+      "Effectiveness of mitigation measures"
+    ],
+    "dataRequirements": "Detailed component capacities, loads and protection logic for engineering studies; historical outage records to validate cascade-size statistics.",
+    "toolIds": [
+      "tool-pandapower",
+      "tool-matpower",
+      "tool-networkx",
+      "tool-pypsa",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "Expected and tail cascade size (load shed, nodes lost)",
+      "Probability of system-wide collapse",
+      "Number of critical components identified"
+    ],
+    "limitations": [
+      "Real cascades involve protection misoperations and human actions that are hard to model.",
+      "Results are sensitive to the redistribution rule assumed.",
+      "Enumerating rare multi-component initiating events is computationally expensive."
+    ],
+    "exampleProject": "A transmission system operator runs thousands of DC-power-flow cascade simulations on its grid model under N-2 contingencies, ranks line pairs by expected load shed, and prioritises protection setting reviews for the worst ones.",
+    "alternatives": [
+      "Deterministic N-1 contingency screening",
+      "Historical outage data analysis without simulation"
+    ],
+    "industryIds": [
+      "industry-electricity",
+      "industry-telecommunications",
+      "industry-financial-services",
+      "industry-supply-chains"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-predict-equipment-failures",
+    "slug": "predict-equipment-failures",
+    "title": "Predict equipment failures",
+    "theme": "risk-and-reliability",
+    "description": "Use sensor readings, maintenance logs and operating conditions to warn that a machine, vehicle, turbine or pump is likely to fail within a defined time window, so that maintenance can be scheduled before breakdowns occur. Predictive maintenance must cope with very few recorded failures and with sensor data that drift with operating regimes.",
+    "synonyms": [
+      "predictive maintenance",
+      "failure prediction",
+      "How do I know when a machine is about to break?",
+      "predict machine breakdowns",
+      "condition monitoring analytics",
+      "equipment health monitoring"
+    ],
+    "keywords": [
+      "predictive maintenance",
+      "condition monitoring",
+      "vibration",
+      "failure prediction",
+      "sensors"
+    ],
+    "disciplineIds": [
+      "discipline-computational-maintenance-engineering",
+      "discipline-computational-reliability-engineering",
+      "discipline-statistical-learning",
+      "discipline-computational-anomaly-detection",
+      "discipline-computational-signal-processing"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-signal-processing",
+      "method-time-series-modeling"
+    ],
+    "approaches": [
+      "Engineer condition indicators from vibration, temperature and current signals and train classifiers to predict failure within a horizon.",
+      "Use unsupervised anomaly detection on normal-operation data when failures are too rare to learn from.",
+      "Combine physics-based degradation indicators with data-driven models in a hybrid approach."
+    ],
+    "algorithms": [
+      "Spectral and envelope analysis of vibration signals",
+      "Gradient-boosted trees on windowed features",
+      "Autoencoders and isolation forests for anomaly detection",
+      "LSTM or temporal convolutional networks on multivariate sensor streams"
+    ],
+    "inputs": [
+      "High-frequency sensor data (vibration, temperature, pressure, current)",
+      "Maintenance and failure records",
+      "Operating conditions and load"
+    ],
+    "outputs": [
+      "Failure probability within a time window",
+      "Health indicators and alarms",
+      "Contributing sensors or fault modes"
+    ],
+    "dataRequirements": "Sensor histories spanning multiple failure events with accurate failure timestamps and failure modes; data from normal operation across all operating regimes.",
+    "toolIds": [
+      "tool-scikit-learn",
+      "tool-pyod",
+      "tool-pytorch",
+      "tool-scipy",
+      "tool-lightgbm"
+    ],
+    "metrics": [
+      "Precision and recall of alarms",
+      "Lead time before failure",
+      "False alarms per asset-month",
+      "Maintenance cost savings"
+    ],
+    "limitations": [
+      "Failures are rare and heterogeneous, so labeled examples are scarce.",
+      "Preventive maintenance already performed censors natural failures.",
+      "Models trained on one fleet may not transfer to different machines."
+    ],
+    "exampleProject": "A wind farm operator extracts vibration-spectrum and temperature features from gearbox SCADA data, trains a gradient-boosted classifier on past gearbox failures, and issues 30-day-ahead warnings to schedule crane-dependent repairs in low-wind periods.",
+    "alternatives": [
+      "Time-based preventive maintenance",
+      "Run-to-failure for non-critical cheap components"
+    ],
+    "industryIds": [
+      "industry-industrial-manufacturing",
+      "industry-renewable-energy",
+      "industry-rail-transportation",
+      "industry-oil-and-gas"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-estimate-remaining-useful-life-of-a-component",
+    "slug": "estimate-remaining-useful-life-of-a-component",
+    "title": "Estimate remaining useful life of a component",
+    "theme": "risk-and-reliability",
+    "description": "Predict how much longer a component—bearing, battery, turbine blade, cutting tool—can operate before reaching a failure threshold, together with uncertainty, from its degradation trajectory and usage. Remaining useful life (RUL) estimates let operators plan replacements and spare parts precisely.",
+    "synonyms": [
+      "remaining useful life estimation",
+      "RUL prediction",
+      "How long until this component wears out?",
+      "prognostics",
+      "degradation modeling",
+      "time-to-failure prediction"
+    ],
+    "keywords": [
+      "remaining useful life",
+      "prognostics",
+      "degradation",
+      "particle filter",
+      "health index"
+    ],
+    "disciplineIds": [
+      "discipline-computational-reliability-engineering",
+      "discipline-computational-maintenance-engineering",
+      "discipline-uncertainty-quantification",
+      "discipline-statistical-learning"
+    ],
+    "methodIds": [
+      "method-stochastic-modeling",
+      "method-machine-learning",
+      "method-data-assimilation"
+    ],
+    "approaches": [
+      "Fit stochastic degradation models (Wiener, gamma processes) to a health index and compute first-passage time distributions.",
+      "Use particle filters to update physics-of-failure models as new measurements arrive.",
+      "Train deep sequence models on run-to-failure datasets for direct RUL regression."
+    ],
+    "algorithms": [
+      "Wiener and gamma degradation processes",
+      "Particle filtering of degradation states",
+      "Paris-law crack growth models",
+      "LSTM and CNN RUL regressors",
+      "Similarity-based RUL from reference trajectories"
+    ],
+    "inputs": [
+      "Condition monitoring time series",
+      "Run-to-failure histories of similar units",
+      "Failure threshold definitions",
+      "Usage and load profiles"
+    ],
+    "outputs": [
+      "RUL point estimate",
+      "RUL probability distribution",
+      "Updated degradation state"
+    ],
+    "dataRequirements": "Run-to-failure or run-to-threshold trajectories for representative units, or physics-based degradation laws with parameters; consistent health indicators.",
+    "toolIds": [
+      "tool-pytorch",
+      "tool-scipy",
+      "tool-pymc",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "RUL RMSE",
+      "Prognostic horizon",
+      "Alpha-lambda accuracy",
+      "Calibration of RUL intervals"
+    ],
+    "limitations": [
+      "Few run-to-failure examples exist for expensive assets.",
+      "Future loads are uncertain and strongly affect RUL.",
+      "Benchmarks like simulated turbofan data may not reflect field conditions."
+    ],
+    "exampleProject": "A rail operator models wheel wear using a gamma process fitted to profile measurements and updates each wheelset's RUL after every inspection to plan re-profiling schedules.",
+    "alternatives": [
+      "Fixed replacement intervals based on fleet statistics",
+      "Threshold alarms on current condition only"
+    ],
+    "industryIds": [
+      "industry-aerospace",
+      "industry-rail-transportation",
+      "industry-automotive",
+      "industry-electricity"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-estimate-the-probability-of-rare-failures",
+    "slug": "estimate-the-probability-of-rare-failures",
+    "title": "Estimate the probability of rare failures",
+    "theme": "risk-and-reliability",
+    "description": "Compute very small failure probabilities—one in a million or less—for structures, components or systems whose performance depends on uncertain loads and material properties, where brute-force Monte Carlo would need infeasible numbers of simulations. Structural reliability and rare-event simulation methods concentrate effort near the failure boundary.",
+    "synonyms": [
+      "structural reliability analysis",
+      "rare event simulation",
+      "How do I estimate a one-in-a-million failure probability?",
+      "probability of failure calculation",
+      "reliability index",
+      "importance sampling for failures"
+    ],
+    "keywords": [
+      "probability of failure",
+      "reliability index",
+      "FORM",
+      "subset simulation",
+      "importance sampling"
+    ],
+    "disciplineIds": [
+      "discipline-computational-structural-reliability",
+      "discipline-uncertainty-quantification",
+      "discipline-stochastic-simulation",
+      "discipline-computational-reliability-science"
+    ],
+    "methodIds": [
+      "method-uncertainty-quantification",
+      "method-monte-carlo-simulation",
+      "method-statistical-inference"
+    ],
+    "approaches": [
+      "Approximate the failure probability with first- or second-order reliability methods around the most probable failure point.",
+      "Use variance-reduction simulation (importance sampling, subset simulation) for non-linear limit states.",
+      "Replace expensive models with surrogates (kriging) adaptively refined near the limit state."
+    ],
+    "algorithms": [
+      "FORM and SORM",
+      "Importance sampling around the design point",
+      "Subset simulation",
+      "Adaptive Kriging Monte Carlo (AK-MCS)",
+      "Cross-entropy method"
+    ],
+    "inputs": [
+      "Limit-state function or simulation model",
+      "Probability distributions of uncertain inputs",
+      "Correlations between inputs"
+    ],
+    "outputs": [
+      "Probability of failure",
+      "Reliability index",
+      "Most probable failure point and importance factors"
+    ],
+    "dataRequirements": "Well-characterised input distributions, especially in the tails, and a validated performance model; tail behavior of loads usually dominates the result.",
+    "toolIds": [
+      "tool-openturns",
+      "tool-chaospy",
+      "tool-scipy",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "Coefficient of variation of the probability estimate",
+      "Number of model evaluations",
+      "Agreement with reference Monte Carlo"
+    ],
+    "limitations": [
+      "Estimated probabilities depend heavily on assumed input tails.",
+      "FORM can be inaccurate for highly non-linear or multiple failure regions.",
+      "Model error is often larger than sampling error."
+    ],
+    "exampleProject": "An offshore engineering firm evaluates fatigue failure probability of a jacket structure under wave loading using subset simulation coupled to a finite element model, and checks results against target reliability levels in design codes.",
+    "alternatives": [
+      "Partial safety factor design from codes",
+      "Full-scale testing for critical components"
+    ],
+    "industryIds": [
+      "industry-civil-engineering",
+      "industry-aerospace",
+      "industry-oil-and-gas",
+      "industry-energy"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-analyze-system-reliability-with-fault-trees",
+    "slug": "analyze-system-reliability-with-fault-trees",
+    "title": "Analyze system reliability with fault trees",
+    "theme": "risk-and-reliability",
+    "description": "Determine how the reliability of a whole system—an aircraft, a nuclear plant safety function, a data centre—depends on its components, redundancy and logic, using fault trees, reliability block diagrams or Markov models. These analyses find minimal cut sets and the components that contribute most to system unavailability.",
+    "synonyms": [
+      "fault tree analysis",
+      "system reliability modeling",
+      "What combination of failures causes a system outage?",
+      "reliability block diagrams",
+      "probabilistic risk assessment",
+      "minimal cut sets"
+    ],
+    "keywords": [
+      "fault tree",
+      "minimal cut sets",
+      "redundancy",
+      "availability",
+      "PRA"
+    ],
+    "disciplineIds": [
+      "discipline-computational-systems-reliability",
+      "discipline-computational-reliability-engineering",
+      "discipline-computational-safety-engineering",
+      "discipline-computational-systems-safety"
+    ],
+    "methodIds": [
+      "method-stochastic-modeling",
+      "method-knowledge-representation",
+      "method-monte-carlo-simulation"
+    ],
+    "approaches": [
+      "Build fault trees of top events and compute minimal cut sets with Boolean algebra or binary decision diagrams.",
+      "Use Markov chains for repairable systems and dependent failures.",
+      "Simulate complex dynamic behavior (spares, sequence-dependent failures) with Monte Carlo."
+    ],
+    "algorithms": [
+      "MOCUS minimal cut set algorithm",
+      "Binary decision diagrams",
+      "Continuous-time Markov chains",
+      "Dynamic fault tree Monte Carlo",
+      "Birnbaum and Fussell-Vesely importance measures"
+    ],
+    "inputs": [
+      "System architecture and failure logic",
+      "Component failure and repair rates",
+      "Common-cause failure parameters"
+    ],
+    "outputs": [
+      "Top-event probability or system availability",
+      "Minimal cut sets",
+      "Component importance rankings"
+    ],
+    "dataRequirements": "Component failure-rate data from field records or reliability databases and a validated description of the system logic, including common-cause dependencies.",
+    "toolIds": [
+      "tool-openturns",
+      "tool-scipy",
+      "tool-numpy",
+      "tool-python"
+    ],
+    "metrics": [
+      "Top-event probability",
+      "System availability",
+      "Importance measures",
+      "Mean time between failures"
+    ],
+    "limitations": [
+      "Static fault trees cannot capture timing and sequence effects.",
+      "Common-cause failures are hard to quantify and often dominate.",
+      "Failure-rate data may be generic rather than site-specific."
+    ],
+    "exampleProject": "A data-centre engineering team models the power supply chain (utility feeds, UPS, generators, switchgear) as a fault tree with common-cause terms and identifies that a shared transfer switch dominates outage probability.",
+    "alternatives": [
+      "Failure modes and effects analysis (FMEA) worksheets",
+      "System-theoretic process analysis (STPA)"
+    ],
+    "industryIds": [
+      "industry-aerospace",
+      "industry-energy",
+      "industry-data-centers",
+      "industry-rail-transportation"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-assess-catastrophe-risk-to-insured-assets",
+    "slug": "assess-catastrophe-risk-to-insured-assets",
+    "title": "Assess catastrophe risk to insured assets",
+    "theme": "risk-and-reliability",
+    "description": "Estimate the probable financial losses that natural catastrophes—hurricanes, earthquakes, floods, wildfires—could cause to a portfolio of buildings or infrastructure, by combining hazard simulation, exposure data and vulnerability curves. Catastrophe models produce loss distributions used for pricing, reinsurance and capital requirements.",
+    "synonyms": [
+      "catastrophe modeling",
+      "cat modeling",
+      "How much could a hurricane cost my portfolio?",
+      "natural hazard loss estimation",
+      "probable maximum loss",
+      "exceedance probability curve"
+    ],
+    "keywords": [
+      "catastrophe model",
+      "exceedance probability",
+      "hazard",
+      "vulnerability",
+      "PML"
+    ],
+    "disciplineIds": [
+      "discipline-computational-insurance-risk",
+      "discipline-computational-actuarial-science",
+      "discipline-computational-disaster-science",
+      "discipline-climate-risk-modeling"
+    ],
+    "methodIds": [
+      "method-monte-carlo-simulation",
+      "method-stochastic-modeling",
+      "method-spatial-modeling"
+    ],
+    "approaches": [
+      "Simulate a stochastic catalog of thousands of synthetic events with physically based hazard models.",
+      "Apply vulnerability functions mapping hazard intensity to damage ratio for each asset type.",
+      "Aggregate losses through policy terms to produce exceedance-probability curves."
+    ],
+    "algorithms": [
+      "Stochastic event-set generation",
+      "Ground-motion and wind-field models",
+      "Vulnerability (damage) functions",
+      "Monte Carlo aggregation with secondary uncertainty"
+    ],
+    "inputs": [
+      "Exposure data (location, construction, occupancy, value)",
+      "Hazard models and event catalogs",
+      "Vulnerability curves",
+      "Insurance policy terms"
+    ],
+    "outputs": [
+      "Average annual loss",
+      "Exceedance-probability (EP) curves",
+      "Probable maximum loss at return periods"
+    ],
+    "dataRequirements": "Accurately geocoded exposure with building attributes; hazard models calibrated to historical events; claims data to validate vulnerability.",
+    "toolIds": [
+      "tool-openturns",
+      "tool-geopandas",
+      "tool-numpy",
+      "tool-r"
+    ],
+    "metrics": [
+      "Average annual loss",
+      "Loss at 1-in-100 and 1-in-250 years",
+      "Agreement with historical event losses"
+    ],
+    "limitations": [
+      "Models are sensitive to vulnerability assumptions and exposure data quality.",
+      "Climate change makes historical hazard catalogs non-stationary.",
+      "Secondary perils and demand surge are hard to model."
+    ],
+    "exampleProject": "A regional insurer runs an open earthquake hazard model over its residential portfolio, applies construction-type vulnerability curves, and derives a 1-in-200-year loss to set reinsurance purchase.",
+    "alternatives": [
+      "Historical loss analysis scaled to current exposure",
+      "Deterministic worst-case scenario losses"
+    ],
+    "industryIds": [
+      "industry-insurance",
+      "industry-financial-services",
+      "industry-government",
+      "industry-commercial-real-estate"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-optimize-maintenance-schedules",
+    "slug": "optimize-maintenance-schedules",
+    "title": "Optimize maintenance schedules",
+    "theme": "risk-and-reliability",
+    "description": "Decide when to inspect, service or replace assets to minimise total cost of downtime, repairs and maintenance while respecting crews, spare parts and safety constraints. Maintenance optimization combines reliability models of failure with scheduling and often with condition information.",
+    "synonyms": [
+      "maintenance optimization",
+      "preventive maintenance scheduling",
+      "When should I service my equipment?",
+      "optimal replacement policy",
+      "inspection interval optimization",
+      "maintenance planning"
+    ],
+    "keywords": [
+      "maintenance policy",
+      "age replacement",
+      "condition-based maintenance",
+      "downtime",
+      "inspection"
+    ],
+    "disciplineIds": [
+      "discipline-computational-maintenance-engineering",
+      "discipline-computational-reliability-engineering",
+      "discipline-computational-scheduling",
+      "discipline-computational-operations-research"
+    ],
+    "methodIds": [
+      "method-stochastic-modeling",
+      "method-mathematical-optimization",
+      "method-monte-carlo-simulation"
+    ],
+    "approaches": [
+      "Derive optimal age- or block-replacement intervals from fitted failure distributions and cost ratios.",
+      "Formulate condition-based maintenance as a Markov decision process.",
+      "Schedule maintenance across a fleet with integer programming under crew and outage-window limits."
+    ],
+    "algorithms": [
+      "Age and block replacement models",
+      "Markov decision processes for condition-based maintenance",
+      "Mixed-integer maintenance scheduling",
+      "Monte Carlo simulation of maintenance policies"
+    ],
+    "inputs": [
+      "Failure time distributions or degradation models",
+      "Costs of failure, repair and planned maintenance",
+      "Crew, parts and outage constraints"
+    ],
+    "outputs": [
+      "Optimal maintenance intervals or condition thresholds",
+      "Fleet-wide maintenance schedule",
+      "Expected cost and availability"
+    ],
+    "dataRequirements": "Failure and maintenance histories per asset, cost estimates including downtime, and condition data if using condition-based policies.",
+    "toolIds": [
+      "tool-scipy",
+      "tool-pyomo",
+      "tool-simpy",
+      "tool-or-tools"
+    ],
+    "metrics": [
+      "Total maintenance cost per unit time",
+      "Availability",
+      "Unplanned failures"
+    ],
+    "limitations": [
+      "Cost of downtime is hard to estimate.",
+      "Failure distributions estimated from censored data are uncertain.",
+      "Interactions between components (opportunistic maintenance) complicate models."
+    ],
+    "exampleProject": "A city bus operator fits Weibull distributions to brake component failures, computes cost-optimal replacement ages, and schedules them within planned depot visits using an integer program.",
+    "alternatives": [
+      "Manufacturer-recommended fixed intervals",
+      "Reliability-centred maintenance workshops"
+    ],
+    "industryIds": [
+      "industry-transportation",
+      "industry-industrial-manufacturing",
+      "industry-electricity",
+      "industry-airlines"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-identify-which-inputs-drive-model-uncertainty",
+    "slug": "identify-which-inputs-drive-model-uncertainty",
+    "title": "Identify which inputs drive model uncertainty",
+    "theme": "risk-and-reliability",
+    "description": "Determine which uncertain parameters of a simulation or statistical model contribute most to uncertainty in its outputs, and which can be fixed without loss. Global sensitivity analysis guides data collection, model simplification and risk communication by ranking inputs across their full ranges, including interactions.",
+    "synonyms": [
+      "global sensitivity analysis",
+      "Sobol indices",
+      "Which parameters matter most in my model?",
+      "variance-based sensitivity",
+      "factor prioritization",
+      "screening model inputs"
+    ],
+    "keywords": [
+      "sensitivity analysis",
+      "Sobol indices",
+      "Morris method",
+      "variance decomposition",
+      "factor fixing"
+    ],
+    "disciplineIds": [
+      "discipline-uncertainty-quantification",
+      "discipline-computational-statistics",
+      "discipline-computational-experimental-design",
+      "discipline-computational-systems-analysis"
+    ],
+    "methodIds": [
+      "method-uncertainty-quantification",
+      "method-monte-carlo-simulation",
+      "method-statistical-inference"
+    ],
+    "approaches": [
+      "Screen many inputs cheaply with the Morris elementary effects method.",
+      "Compute variance-based Sobol first-order and total indices with Saltelli sampling.",
+      "Use surrogate models such as polynomial chaos to compute indices analytically when the model is expensive."
+    ],
+    "algorithms": [
+      "Morris elementary effects",
+      "Saltelli sampling for Sobol indices",
+      "FAST / eFAST",
+      "Polynomial chaos expansion Sobol indices",
+      "Delta moment-independent measure"
+    ],
+    "inputs": [
+      "Simulation or statistical model",
+      "Ranges or distributions of uncertain inputs",
+      "Output quantities of interest"
+    ],
+    "outputs": [
+      "Sensitivity indices per input",
+      "Interaction effects",
+      "Recommendations on which inputs to measure or fix"
+    ],
+    "dataRequirements": "Defensible input ranges and distributions, and enough model evaluations (often thousands) or a validated surrogate.",
+    "toolIds": [
+      "tool-salib",
+      "tool-openturns",
+      "tool-chaospy",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "Convergence of indices with sample size",
+      "Bootstrap confidence intervals of indices",
+      "Sum of first-order indices"
+    ],
+    "limitations": [
+      "Results depend on assumed input ranges.",
+      "Variance-based indices assume independent inputs unless extended.",
+      "Expensive models need surrogates, adding approximation error."
+    ],
+    "exampleProject": "A hydrology team computes Sobol indices for 15 parameters of a catchment model using Saltelli sampling and finds that two soil parameters explain most of the uncertainty in peak flow, focusing field campaigns on them.",
+    "alternatives": [
+      "One-at-a-time local sensitivity (derivatives)",
+      "Expert ranking of parameters"
+    ],
+    "industryIds": [
+      "industry-environmental-services",
+      "industry-pharmaceuticals",
+      "industry-aerospace",
+      "industry-energy"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-propagate-uncertainty-through-a-simulation",
+    "slug": "propagate-uncertainty-through-a-simulation",
+    "title": "Propagate uncertainty through a simulation",
+    "theme": "risk-and-reliability",
+    "description": "Quantify how uncertainty in inputs—material properties, boundary conditions, loads, initial states—translates into uncertainty in simulation outputs, yielding distributions or confidence bounds instead of single deterministic answers. Forward uncertainty propagation is the basis for risk-informed engineering decisions.",
+    "synonyms": [
+      "forward uncertainty quantification",
+      "uncertainty propagation",
+      "How uncertain is my simulation result?",
+      "Monte Carlo uncertainty analysis",
+      "polynomial chaos expansion",
+      "probabilistic simulation"
+    ],
+    "keywords": [
+      "uncertainty propagation",
+      "Monte Carlo",
+      "polynomial chaos",
+      "surrogate model",
+      "confidence bounds"
+    ],
+    "disciplineIds": [
+      "discipline-uncertainty-quantification",
+      "discipline-scientific-computing",
+      "discipline-stochastic-simulation",
+      "discipline-computational-mechanics"
+    ],
+    "methodIds": [
+      "method-uncertainty-quantification",
+      "method-monte-carlo-simulation",
+      "method-model-reduction"
+    ],
+    "approaches": [
+      "Sample inputs with Monte Carlo or Latin hypercube designs and run the simulation for each sample.",
+      "Build polynomial chaos or Gaussian-process surrogates to reduce the number of expensive runs.",
+      "Use multilevel Monte Carlo to combine cheap coarse and expensive fine simulations."
+    ],
+    "algorithms": [
+      "Monte Carlo and Latin hypercube sampling",
+      "Polynomial chaos expansion",
+      "Stochastic collocation on sparse grids",
+      "Multilevel Monte Carlo",
+      "Gaussian-process emulation"
+    ],
+    "inputs": [
+      "Deterministic simulation model",
+      "Input probability distributions",
+      "Quantities of interest"
+    ],
+    "outputs": [
+      "Output distributions and statistics",
+      "Confidence or credible bounds",
+      "Exceedance probabilities"
+    ],
+    "dataRequirements": "Input distributions grounded in measurements or expert elicitation, and computational budget for many model runs or surrogate training.",
+    "toolIds": [
+      "tool-chaospy",
+      "tool-openturns",
+      "tool-numpy",
+      "tool-dask"
+    ],
+    "metrics": [
+      "Convergence of output statistics",
+      "Surrogate validation error",
+      "Computational cost per accuracy"
+    ],
+    "limitations": [
+      "Input distributions are often poorly known.",
+      "High-dimensional uncertain inputs challenge surrogate methods.",
+      "Ignores model-form error unless explicitly added."
+    ],
+    "exampleProject": "A nuclear engineering group propagates uncertainty in fuel conductivity and coolant flow through a thermal-hydraulic model using polynomial chaos, reporting the 95th-percentile peak cladding temperature.",
+    "alternatives": [
+      "Deterministic worst-case bounding analysis",
+      "Interval analysis without probabilities"
+    ],
+    "industryIds": [
+      "industry-energy",
+      "industry-aerospace",
+      "industry-automotive",
+      "industry-civil-engineering"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-calibrate-a-simulation-model-against-observations",
+    "slug": "calibrate-a-simulation-model-against-observations",
+    "title": "Calibrate a simulation model against observations",
+    "theme": "risk-and-reliability",
+    "description": "Adjust uncertain parameters of a physics-based or agent-based simulation so its outputs match measured data, while accounting for measurement error and model discrepancy, and quantify the remaining parameter uncertainty. Bayesian calibration turns a generic model into a site- or system-specific predictive tool.",
+    "synonyms": [
+      "model calibration",
+      "parameter estimation",
+      "How do I tune my simulation to match real data?",
+      "Bayesian calibration",
+      "inverse modeling",
+      "history matching"
+    ],
+    "keywords": [
+      "calibration",
+      "Bayesian inference",
+      "model discrepancy",
+      "history matching",
+      "emulator"
+    ],
+    "disciplineIds": [
+      "discipline-uncertainty-quantification",
+      "discipline-computational-inference",
+      "discipline-bayesian-computation",
+      "discipline-scientific-computing"
+    ],
+    "methodIds": [
+      "method-inverse-problems",
+      "method-statistical-inference",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Use Bayesian calibration with MCMC and a Gaussian-process emulator and discrepancy term (Kennedy-O'Hagan).",
+      "Apply history matching to rule out implausible parameter regions before detailed calibration.",
+      "Use gradient-based least squares with adjoints when the model is differentiable."
+    ],
+    "algorithms": [
+      "Kennedy-O'Hagan Bayesian calibration",
+      "Markov chain Monte Carlo",
+      "History matching with implausibility measures",
+      "Approximate Bayesian computation (ABC)",
+      "Ensemble Kalman inversion"
+    ],
+    "inputs": [
+      "Simulation model with uncertain parameters",
+      "Observational data with error estimates",
+      "Prior parameter ranges"
+    ],
+    "outputs": [
+      "Posterior parameter distributions",
+      "Calibrated predictions with uncertainty",
+      "Estimated model discrepancy"
+    ],
+    "dataRequirements": "Observations informative about the parameters of interest, with documented measurement uncertainty; enough model runs to train emulators.",
+    "toolIds": [
+      "tool-pymc",
+      "tool-emcee",
+      "tool-openturns",
+      "tool-scikit-learn"
+    ],
+    "metrics": [
+      "Posterior predictive checks",
+      "Out-of-sample prediction error",
+      "Parameter identifiability diagnostics"
+    ],
+    "limitations": [
+      "Parameters may be non-identifiable, trading off against each other.",
+      "Ignoring model discrepancy leads to overconfident, biased parameters.",
+      "Expensive models need emulators that add uncertainty."
+    ],
+    "exampleProject": "A building energy consultant calibrates an EnergyPlus model of an office to a year of metered data using Bayesian calibration with a Gaussian-process emulator, then predicts retrofit savings with credible intervals.",
+    "alternatives": [
+      "Manual trial-and-error tuning by experts",
+      "Purely data-driven models without physics"
+    ],
+    "industryIds": [
+      "industry-energy",
+      "industry-oil-and-gas",
+      "industry-environmental-services",
+      "industry-public-health"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-assess-infrastructure-resilience-and-recovery",
+    "slug": "assess-infrastructure-resilience-and-recovery",
+    "title": "Assess infrastructure resilience and recovery",
+    "theme": "risk-and-reliability",
+    "description": "Evaluate how well infrastructure systems—power, water, transport, communications—absorb disruptions from hazards and how quickly they restore service, accounting for repair crews, interdependencies and restoration sequencing. Resilience analysis goes beyond failure probability to include the trajectory of performance loss and recovery.",
+    "synonyms": [
+      "infrastructure resilience analysis",
+      "recovery modeling",
+      "How quickly will services come back after a disaster?",
+      "resilience assessment",
+      "restoration planning",
+      "disaster recovery simulation"
+    ],
+    "keywords": [
+      "resilience",
+      "recovery curve",
+      "restoration",
+      "interdependency",
+      "hazard"
+    ],
+    "disciplineIds": [
+      "discipline-computational-infrastructure-resilience",
+      "discipline-computational-resilience-science",
+      "discipline-computational-interdependency-modeling",
+      "discipline-computational-disaster-science",
+      "discipline-computational-emergency-management"
+    ],
+    "methodIds": [
+      "method-network-modeling",
+      "method-discrete-event-simulation",
+      "method-mathematical-optimization"
+    ],
+    "approaches": [
+      "Simulate hazard damage to components with fragility curves and compute service loss across the network.",
+      "Model restoration with discrete-event simulation or optimization of repair-crew schedules.",
+      "Couple interdependent systems (power to water pumps, telecom) to capture knock-on outages."
+    ],
+    "algorithms": [
+      "Fragility-curve damage sampling",
+      "Network flow models of service delivery",
+      "Restoration scheduling via integer programming",
+      "Interdependent infrastructure simulation",
+      "Resilience triangle and loss-of-performance integrals"
+    ],
+    "inputs": [
+      "Infrastructure network models",
+      "Hazard scenarios",
+      "Component fragility curves",
+      "Repair resources and times"
+    ],
+    "outputs": [
+      "Performance-loss and recovery curves",
+      "Critical components and dependencies",
+      "Optimal restoration sequences"
+    ],
+    "dataRequirements": "Network asset data, fragility functions for component types, repair-time estimates and interdependency mappings—frequently the hardest to obtain.",
+    "toolIds": [
+      "tool-networkx",
+      "tool-pyomo",
+      "tool-simpy",
+      "tool-geopandas"
+    ],
+    "metrics": [
+      "Resilience loss (area under performance curve)",
+      "Time to restore given percentage of service",
+      "Population-hours without service"
+    ],
+    "limitations": [
+      "Fragility and repair-time data are uncertain.",
+      "Interdependencies are often undocumented.",
+      "Human and organisational factors strongly affect recovery."
+    ],
+    "exampleProject": "A municipal utility simulates a magnitude-7 earthquake on its water network, samples pipe breaks with fragility curves, and optimizes repair-crew sequencing to restore service to hospitals first.",
+    "alternatives": [
+      "Qualitative resilience scorecards",
+      "Tabletop emergency exercises"
+    ],
+    "industryIds": [
+      "industry-water-and-wastewater",
+      "industry-electricity",
+      "industry-government",
+      "industry-smart-cities"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-find-root-causes-of-failures",
+    "slug": "find-root-causes-of-failures",
+    "title": "Find root causes of failures",
+    "theme": "risk-and-reliability",
+    "description": "Determine the underlying causes of recurring defects, outages or incidents from operational data, logs and event histories rather than stopping at symptoms. Data-driven root cause analysis combines statistical association, causal discovery and domain knowledge to prioritise corrective actions.",
+    "synonyms": [
+      "root cause analysis",
+      "failure diagnosis",
+      "Why does this problem keep happening?",
+      "fault diagnosis from data",
+      "incident root cause",
+      "causal analysis of defects"
+    ],
+    "keywords": [
+      "root cause",
+      "fault diagnosis",
+      "causal discovery",
+      "Pareto analysis",
+      "incident analysis"
+    ],
+    "disciplineIds": [
+      "discipline-computational-quality-engineering",
+      "discipline-computational-causal-inference",
+      "discipline-computational-reliability-engineering",
+      "discipline-computational-anomaly-detection"
+    ],
+    "methodIds": [
+      "method-causal-inference",
+      "method-machine-learning",
+      "method-statistical-inference"
+    ],
+    "approaches": [
+      "Stratify failure rates by factors (supplier, line, shift, batch) and test associations statistically.",
+      "Learn causal graphs from observational process data with causal discovery algorithms.",
+      "Train interpretable models and use feature attributions to rank candidate causes for engineering review."
+    ],
+    "algorithms": [
+      "Pareto and stratification analysis",
+      "Contingency tests and logistic regression",
+      "PC and GES causal discovery algorithms",
+      "Decision trees and SHAP attributions",
+      "Bayesian network diagnosis"
+    ],
+    "inputs": [
+      "Failure or defect records",
+      "Process and context variables (batches, settings, suppliers)",
+      "Event and alarm logs"
+    ],
+    "outputs": [
+      "Ranked candidate root causes",
+      "Evidence strength for each",
+      "Causal graph hypotheses"
+    ],
+    "dataRequirements": "Traceable linkage between failures and the process history of each unit (genealogy), with consistent failure coding.",
+    "toolIds": [
+      "tool-pandas",
+      "tool-dowhy",
+      "tool-scikit-learn",
+      "tool-pgmpy"
+    ],
+    "metrics": [
+      "Reduction in recurrence after corrective action",
+      "Diagnostic accuracy on known cases",
+      "Time to identify cause"
+    ],
+    "limitations": [
+      "Associations from observational data may not be causal.",
+      "Poor traceability prevents linking causes to failures.",
+      "Multiple interacting causes are hard to separate."
+    ],
+    "exampleProject": "An electronics assembler links solder-joint failures in field returns to production genealogy and uses stratified logistic regression and SHAP to point to a reflow-oven profile change, confirmed by a controlled trial.",
+    "alternatives": [
+      "Structured team methods such as 5 Whys and Ishikawa diagrams",
+      "Designed experiments to test suspected causes"
+    ],
+    "industryIds": [
+      "industry-industrial-manufacturing",
+      "industry-electronics",
+      "industry-software-engineering",
+      "industry-automotive"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-stress-test-a-system-under-extreme-scenarios",
+    "slug": "stress-test-a-system-under-extreme-scenarios",
+    "title": "Stress test a system under extreme scenarios",
+    "theme": "risk-and-reliability",
+    "description": "Evaluate how a system—bank balance sheet, power grid, supply network, hospital—performs under severe but plausible adverse scenarios, such as simultaneous shocks, to reveal vulnerabilities and test whether buffers are adequate. Stress testing complements probabilistic risk models by focusing on specific coherent stories of extreme conditions.",
+    "synonyms": [
+      "stress testing",
+      "extreme scenario analysis",
+      "Can my system survive a worst-case scenario?",
+      "adverse scenario simulation",
+      "reverse stress testing",
+      "what-if shock analysis"
+    ],
+    "keywords": [
+      "stress test",
+      "adverse scenario",
+      "reverse stress test",
+      "shocks",
+      "buffers"
+    ],
+    "disciplineIds": [
+      "discipline-computational-risk-management",
+      "discipline-computational-risk-science",
+      "discipline-computational-systemic-risk",
+      "discipline-computational-financial-stability"
+    ],
+    "methodIds": [
+      "method-monte-carlo-simulation",
+      "method-stochastic-modeling",
+      "method-system-dynamics"
+    ],
+    "approaches": [
+      "Design coherent adverse scenarios for key drivers and run them through models of the system.",
+      "Perform reverse stress testing to search for the scenarios that would cause failure.",
+      "Combine scenario results with probability estimates where possible to inform buffer sizing."
+    ],
+    "algorithms": [
+      "Scenario generation from historical crises and expert judgement",
+      "Satellite models linking macro drivers to losses",
+      "Reverse stress testing by optimization over scenario space",
+      "Monte Carlo around scenario paths"
+    ],
+    "inputs": [
+      "System model (balance sheet, network, process)",
+      "Scenario definitions for shocks",
+      "Buffer and threshold definitions"
+    ],
+    "outputs": [
+      "System performance under each scenario",
+      "Breaking points and vulnerabilities",
+      "Adequacy of capital or capacity buffers"
+    ],
+    "dataRequirements": "A credible system model and historical data on extreme episodes; scenario severity needs justification and documentation.",
+    "toolIds": [
+      "tool-numpy",
+      "tool-pandas",
+      "tool-pypsa",
+      "tool-simpy"
+    ],
+    "metrics": [
+      "Minimum buffer ratio under stress",
+      "Losses relative to capacity",
+      "Number of failing entities"
+    ],
+    "limitations": [
+      "Scenarios may miss unprecedented combinations of shocks.",
+      "Model relationships estimated in normal times break in crises.",
+      "Results are hard to compare without probabilities."
+    ],
+    "exampleProject": "A grid operator stress tests its winter adequacy by simulating a two-week cold snap with low wind, gas supply constraints and interconnector outages in an energy system model to identify shortfalls in reserve capacity.",
+    "alternatives": [
+      "Probabilistic risk metrics such as VaR or loss-of-load expectation",
+      "Historical crisis replay"
+    ],
+    "industryIds": [
+      "industry-banking",
+      "industry-electricity",
+      "industry-supply-chains",
+      "industry-hospitals"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-monitor-structural-health-from-sensor-data",
+    "slug": "monitor-structural-health-from-sensor-data",
+    "title": "Monitor structural health from sensor data",
+    "theme": "risk-and-reliability",
+    "description": "Detect, locate and assess damage in bridges, buildings, wind turbine blades, aircraft and pipelines from vibration, strain, acoustic emission or guided-wave measurements, separating real damage from environmental and operational variability such as temperature. Structural health monitoring enables condition-based inspection of critical infrastructure.",
+    "synonyms": [
+      "structural health monitoring",
+      "SHM",
+      "How can I detect damage in a bridge from sensors?",
+      "vibration-based damage detection",
+      "modal analysis monitoring",
+      "infrastructure monitoring"
+    ],
+    "keywords": [
+      "structural health monitoring",
+      "modal identification",
+      "damage detection",
+      "vibration",
+      "environmental effects"
+    ],
+    "disciplineIds": [
+      "discipline-computational-structural-engineering",
+      "discipline-computational-vibration-analysis",
+      "discipline-computational-signal-processing",
+      "discipline-computational-infrastructure-engineering"
+    ],
+    "methodIds": [
+      "method-signal-processing",
+      "method-machine-learning",
+      "method-inverse-problems"
+    ],
+    "approaches": [
+      "Identify modal frequencies and mode shapes with operational modal analysis and track their changes.",
+      "Remove temperature and load effects with regression or PCA before novelty detection.",
+      "Update finite element models to localise and quantify damage."
+    ],
+    "algorithms": [
+      "Stochastic subspace identification (SSI)",
+      "Frequency domain decomposition",
+      "PCA- and Mahalanobis-distance novelty detection",
+      "Finite element model updating"
+    ],
+    "inputs": [
+      "Accelerometer, strain or acoustic sensor streams",
+      "Environmental data (temperature, wind, traffic)",
+      "Structural model and drawings"
+    ],
+    "outputs": [
+      "Tracked modal parameters",
+      "Damage alarms and likely locations",
+      "Updated structural model parameters"
+    ],
+    "dataRequirements": "Long-term monitoring data covering seasonal cycles in the undamaged state to learn normal variability; damage cases are rare, so supervised training data is usually unavailable.",
+    "toolIds": [
+      "tool-scipy",
+      "tool-scikit-learn",
+      "tool-numpy",
+      "tool-calculix"
+    ],
+    "metrics": [
+      "Detection probability for simulated damage",
+      "False alarm rate",
+      "Localization accuracy"
+    ],
+    "limitations": [
+      "Environmental effects can mask or mimic damage.",
+      "Global modal parameters are insensitive to small local damage.",
+      "Sensor failures and data gaps are common in long deployments."
+    ],
+    "exampleProject": "A highway agency installs accelerometers on a cable-stayed bridge, tracks natural frequencies via stochastic subspace identification, removes temperature effects with regression, and raises alerts when residuals exceed control limits.",
+    "alternatives": [
+      "Periodic visual inspection by engineers",
+      "Non-destructive testing campaigns"
+    ],
+    "industryIds": [
+      "industry-civil-engineering",
+      "industry-aerospace",
+      "industry-renewable-energy",
+      "industry-rail-transportation"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-estimate-reliability-from-limited-test-data",
+    "slug": "estimate-reliability-from-limited-test-data",
+    "title": "Estimate reliability from limited test data",
+    "theme": "risk-and-reliability",
+    "description": "Estimate failure-time distributions and reliability targets for products when only a few units can be tested, many tests end before failure (censoring) and accelerated stress tests must be extrapolated to normal use. Life data analysis supports warranty planning and design verification.",
+    "synonyms": [
+      "life data analysis",
+      "Weibull analysis",
+      "How reliable is my product from a few test results?",
+      "accelerated life testing",
+      "censored reliability data",
+      "warranty reliability estimation"
+    ],
+    "keywords": [
+      "Weibull",
+      "censoring",
+      "accelerated life testing",
+      "MTTF",
+      "B10 life"
+    ],
+    "disciplineIds": [
+      "discipline-computational-reliability-engineering",
+      "discipline-computational-statistics",
+      "discipline-computational-quality-engineering",
+      "discipline-bayesian-computation"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-stochastic-modeling"
+    ],
+    "approaches": [
+      "Fit Weibull or lognormal distributions to censored failure data with maximum likelihood.",
+      "Use accelerated life models (Arrhenius, inverse power law) to extrapolate from stress to use conditions.",
+      "Apply Bayesian methods with informative priors from earlier designs when data are scarce."
+    ],
+    "algorithms": [
+      "Maximum likelihood for censored data",
+      "Kaplan-Meier estimator",
+      "Arrhenius and Eyring acceleration models",
+      "Bayesian Weibull analysis",
+      "Crow-AMSAA reliability growth"
+    ],
+    "inputs": [
+      "Failure and suspension (censored) times",
+      "Stress levels in accelerated tests",
+      "Prior information from similar products"
+    ],
+    "outputs": [
+      "Fitted life distribution",
+      "Reliability at mission time and B10 life",
+      "Confidence or credible bounds"
+    ],
+    "dataRequirements": "Accurate failure and run-time records including units that did not fail; failure modes in accelerated tests must match field failure modes.",
+    "toolIds": [
+      "tool-scipy",
+      "tool-statsmodels",
+      "tool-r",
+      "tool-pymc"
+    ],
+    "metrics": [
+      "Width of confidence bounds",
+      "Goodness of fit (probability plots)",
+      "Field validation of predictions"
+    ],
+    "limitations": [
+      "Extrapolation from accelerated tests is invalid if failure mechanisms change with stress.",
+      "Small samples give wide uncertainty.",
+      "Mixed failure modes require separate analysis."
+    ],
+    "exampleProject": "An LED lighting manufacturer runs temperature-accelerated lumen-maintenance tests on 30 units, fits an Arrhenius-Weibull model with censored data, and estimates the lifetime at normal operating temperature with confidence bounds.",
+    "alternatives": [
+      "Physics-of-failure simulation",
+      "Field warranty data analysis after launch"
+    ],
+    "industryIds": [
+      "industry-electronics",
+      "industry-automotive",
+      "industry-medical-devices",
+      "industry-industrial-manufacturing"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-analyze-hazards-in-safetycritical-system-designs",
+    "slug": "analyze-hazards-in-safetycritical-system-designs",
+    "title": "Analyze hazards in safety-critical system designs",
+    "theme": "risk-and-reliability",
+    "description": "Systematically identify how a safety-critical system—automated train control, medical device, aircraft software—could reach hazardous states through component failures, unsafe control actions, software errors or interactions, and verify that design constraints prevent them. Combines hazard analysis methods with formal verification of models.",
+    "synonyms": [
+      "hazard analysis",
+      "safety analysis of control systems",
+      "How do I prove my safety-critical design is safe?",
+      "STPA analysis",
+      "formal verification of safety requirements",
+      "model checking safety properties"
+    ],
+    "keywords": [
+      "hazard analysis",
+      "STPA",
+      "model checking",
+      "safety requirements",
+      "formal verification"
+    ],
+    "disciplineIds": [
+      "discipline-computational-systems-safety",
+      "discipline-formal-verification",
+      "discipline-computational-safety-engineering",
+      "discipline-model-based-systems-engineering"
+    ],
+    "methodIds": [
+      "method-verification-and-validation",
+      "method-knowledge-representation",
+      "method-constraint-programming"
+    ],
+    "approaches": [
+      "Apply STPA to identify unsafe control actions in the system's control structure.",
+      "Model system behavior formally and use model checking to verify safety properties exhaustively.",
+      "Combine FMEA for hardware failures with formal methods for software logic."
+    ],
+    "algorithms": [
+      "System-theoretic process analysis (STPA)",
+      "Failure modes, effects and criticality analysis (FMECA)",
+      "Explicit-state and symbolic model checking",
+      "SMT-based bounded model checking"
+    ],
+    "inputs": [
+      "System architecture and control structure",
+      "Hazard and loss definitions",
+      "Formal models of software or protocols"
+    ],
+    "outputs": [
+      "List of hazards and unsafe control actions",
+      "Derived safety requirements",
+      "Verification results or counterexamples"
+    ],
+    "dataRequirements": "Detailed design documentation and interface specifications; formal models must faithfully represent the implementation.",
+    "toolIds": [
+      "tool-tla-plus",
+      "tool-z3",
+      "tool-spin",
+      "tool-cameo-systems-modeler"
+    ],
+    "metrics": [
+      "Hazards identified and mitigated",
+      "Properties verified",
+      "Counterexamples found before deployment"
+    ],
+    "limitations": [
+      "Formal verification covers only what is modeled.",
+      "State explosion limits model checking of large systems.",
+      "Hazard analyses depend on analyst expertise and completeness."
+    ],
+    "exampleProject": "A rail signaling supplier models its interlocking logic in TLA+ and model checks that no two conflicting routes can be set simultaneously, alongside an STPA of the driver-train-controller interactions.",
+    "alternatives": [
+      "Extensive testing and simulation-based verification",
+      "Certification by compliance with prescriptive standards"
+    ],
+    "industryIds": [
+      "industry-rail-transportation",
+      "industry-aerospace",
+      "industry-medical-devices",
+      "industry-automotive"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-evaluate-the-safety-of-autonomous-systems-in-simulation",
+    "slug": "evaluate-the-safety-of-autonomous-systems-in-simulation",
+    "title": "Evaluate the safety of autonomous systems in simulation",
+    "theme": "risk-and-reliability",
+    "description": "Assess whether autonomous vehicles, drones or robots behave safely across the vast space of possible scenarios by generating and simulating challenging situations, searching for failures and estimating rates of rare dangerous events. Real-world testing alone cannot accumulate enough rare edge cases to establish safety.",
+    "synonyms": [
+      "scenario-based testing",
+      "autonomous vehicle safety validation",
+      "How do I test a self-driving system safely?",
+      "simulation-based verification",
+      "adversarial scenario generation",
+      "edge case discovery"
+    ],
+    "keywords": [
+      "scenario-based testing",
+      "autonomous vehicles",
+      "falsification",
+      "rare events",
+      "simulation"
+    ],
+    "disciplineIds": [
+      "discipline-computational-autonomous-systems",
+      "discipline-computational-systems-safety",
+      "discipline-computational-robotics",
+      "discipline-stochastic-simulation"
+    ],
+    "methodIds": [
+      "method-monte-carlo-simulation",
+      "method-verification-and-validation",
+      "method-machine-learning"
+    ],
+    "approaches": [
+      "Generate parameterized scenarios from traffic data and standards and simulate them in high-fidelity simulators.",
+      "Search for failures with optimization or reinforcement learning (falsification).",
+      "Estimate failure rates with importance sampling over scenario distributions."
+    ],
+    "algorithms": [
+      "Parameterized scenario sampling",
+      "Bayesian optimization and genetic algorithms for falsification",
+      "Adaptive stress testing with reinforcement learning",
+      "Importance sampling for rare-event rates"
+    ],
+    "inputs": [
+      "Autonomous system software stack",
+      "Scenario descriptions and parameter distributions",
+      "Simulator with sensor and vehicle models"
+    ],
+    "outputs": [
+      "Discovered failure scenarios",
+      "Estimated failure rates",
+      "Coverage of the operational design domain"
+    ],
+    "dataRequirements": "Naturalistic driving or operating data to define realistic scenario distributions; validated sensor and dynamics models in the simulator.",
+    "toolIds": [
+      "tool-carla",
+      "tool-gazebo",
+      "tool-gymnasium",
+      "tool-optuna"
+    ],
+    "metrics": [
+      "Failures found per compute hour",
+      "Estimated collision rate with confidence",
+      "Scenario coverage metrics"
+    ],
+    "limitations": [
+      "Simulator fidelity gaps mean simulated safety may not transfer to reality.",
+      "Scenario distributions may miss unknown unknowns.",
+      "Failure definitions require careful specification."
+    ],
+    "exampleProject": "An automated-shuttle developer uses CARLA to simulate pedestrian-crossing scenarios with varied speeds, occlusions and lighting, applies Bayesian optimization to find near-miss cases, and replays them on a test track.",
+    "alternatives": [
+      "Large-scale on-road testing with safety drivers",
+      "Formal verification of planner components"
+    ],
+    "industryIds": [
+      "industry-automotive",
+      "industry-robotics",
+      "industry-aerospace",
+      "industry-transportation"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-detect-early-warning-signs-of-tipping-points",
+    "slug": "detect-early-warning-signs-of-tipping-points",
+    "title": "Detect early warning signs of tipping points",
+    "theme": "risk-and-reliability",
+    "description": "Identify signals that a complex system—an ecosystem, climate subsystem, financial market, power grid—is approaching a critical transition where a small change causes an abrupt shift to a different state. Critical slowing down manifests as rising variance and autocorrelation in time series before a transition.",
+    "synonyms": [
+      "early warning signals",
+      "critical transition detection",
+      "Is my system about to collapse?",
+      "tipping point detection",
+      "critical slowing down",
+      "regime shift early warning"
+    ],
+    "keywords": [
+      "tipping point",
+      "critical slowing down",
+      "bifurcation",
+      "resilience",
+      "early warning"
+    ],
+    "disciplineIds": [
+      "discipline-computational-critical-phenomena",
+      "discipline-computational-nonlinear-dynamics",
+      "discipline-computational-resilience-science",
+      "discipline-computational-time-series-analysis"
+    ],
+    "methodIds": [
+      "method-dynamical-systems",
+      "method-time-series-modeling",
+      "method-statistical-inference"
+    ],
+    "approaches": [
+      "Compute rolling-window variance, lag-1 autocorrelation and skewness on detrended series and test for trends.",
+      "Fit models of the system's dynamics to estimate distance to bifurcation.",
+      "Use machine-learning classifiers trained on simulated bifurcations to detect approaching transitions."
+    ],
+    "algorithms": [
+      "Rolling-window variance and autocorrelation indicators",
+      "Kendall tau trend tests with surrogate data",
+      "Generalised models and bifurcation analysis",
+      "Deep learning classifiers trained on simulated bifurcations"
+    ],
+    "inputs": [
+      "Long, high-resolution time series of a system state",
+      "Knowledge of forcing or control parameters",
+      "Model of system dynamics if available"
+    ],
+    "outputs": [
+      "Trend statistics of warning indicators",
+      "Probability of approaching transition",
+      "Estimated bifurcation type"
+    ],
+    "dataRequirements": "Long, evenly sampled time series with low measurement noise and slow forcing relative to system dynamics; detrending choices must be documented.",
+    "toolIds": [
+      "tool-numpy",
+      "tool-statsmodels",
+      "tool-scipy",
+      "tool-r"
+    ],
+    "metrics": [
+      "True and false positive rates on known transitions",
+      "Lead time of warning",
+      "Robustness to window and detrending choices"
+    ],
+    "limitations": [
+      "Indicators can rise without a transition and transitions can occur without warning (noise-induced).",
+      "Results are sensitive to window length and detrending.",
+      "Short or noisy records reduce power."
+    ],
+    "exampleProject": "A lake management team monitors high-frequency chlorophyll data and tracks rising autocorrelation and variance as potential warnings of a shift to a turbid algae-dominated state, triggering nutrient-reduction measures.",
+    "alternatives": [
+      "Mechanistic models with explicit thresholds",
+      "Expert-defined threshold monitoring"
+    ],
+    "industryIds": [
+      "industry-environmental-services",
+      "industry-financial-services",
+      "industry-climate-technology",
+      "industry-electricity"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-validate-that-a-simulation-model-is-credible",
+    "slug": "validate-that-a-simulation-model-is-credible",
+    "title": "Validate that a simulation model is credible",
+    "theme": "risk-and-reliability",
+    "description": "Establish whether a computational model is solved correctly (verification) and represents reality well enough for its intended use (validation), and quantify the remaining model-form uncertainty. Verification and validation are prerequisites for using simulations in regulatory, safety or high-stakes decisions.",
+    "synonyms": [
+      "verification and validation",
+      "model credibility assessment",
+      "How do I know my simulation is right?",
+      "code verification",
+      "validation against experiments",
+      "simulation credibility"
+    ],
+    "keywords": [
+      "verification",
+      "validation",
+      "model-form uncertainty",
+      "grid convergence",
+      "credibility"
+    ],
+    "disciplineIds": [
+      "discipline-scientific-computing",
+      "discipline-uncertainty-quantification",
+      "discipline-numerical-analysis",
+      "discipline-computational-systems-engineering"
+    ],
+    "methodIds": [
+      "method-verification-and-validation",
+      "method-uncertainty-quantification",
+      "method-numerical-methods"
+    ],
+    "approaches": [
+      "Perform code verification with the method of manufactured solutions and convergence-order checks.",
+      "Estimate numerical error with grid-convergence studies and Richardson extrapolation.",
+      "Compare predictions with validation experiments using validation metrics that account for uncertainty in both."
+    ],
+    "algorithms": [
+      "Method of manufactured solutions",
+      "Richardson extrapolation and grid convergence index (GCI)",
+      "Area validation metric",
+      "Bayesian model validation and discrepancy modeling"
+    ],
+    "inputs": [
+      "Simulation code and model",
+      "Validation experiment data with uncertainties",
+      "Intended-use requirements"
+    ],
+    "outputs": [
+      "Estimated numerical error",
+      "Validation metric results",
+      "Credibility assessment for intended use"
+    ],
+    "dataRequirements": "Dedicated validation experiments with well-characterised boundary conditions and measurement uncertainties; multiple mesh resolutions for numerical error estimation.",
+    "toolIds": [
+      "tool-numpy",
+      "tool-paraview",
+      "tool-openturns",
+      "tool-scipy"
+    ],
+    "metrics": [
+      "Observed order of convergence",
+      "Grid convergence index",
+      "Validation metric distance",
+      "Prediction error versus experiment"
+    ],
+    "limitations": [
+      "Validation experiments are expensive and cover only part of the application domain.",
+      "Agreement can be due to compensating errors.",
+      "Extrapolation beyond validated conditions remains uncertain."
+    ],
+    "exampleProject": "A medical-device company verifies its CFD model of a blood pump with manufactured solutions and grid-convergence studies, then validates against particle image velocimetry data as part of a regulatory credibility assessment.",
+    "alternatives": [
+      "Expert review and benchmarking against other codes",
+      "Purely experimental qualification"
+    ],
+    "industryIds": [
+      "industry-aerospace",
+      "industry-medical-devices",
+      "industry-energy",
+      "industry-automotive"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  }
+]

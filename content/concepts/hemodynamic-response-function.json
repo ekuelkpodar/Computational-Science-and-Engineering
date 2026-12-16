@@ -1,0 +1,64 @@
+{
+  "id": "concept-hemodynamic-response-function",
+  "slug": "hemodynamic-response-function",
+  "name": "Hemodynamic response function",
+  "aliases": [
+    "HRF",
+    "Canonical HRF"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-neuroimaging",
+    "discipline-computational-cognitive-neuroscience"
+  ],
+  "plainDefinition": "The typical shape of the slow rise and fall in the fMRI signal after a brief burst of brain activity, used to predict what the signal should look like for an experiment.",
+  "scientificDefinition": "The hemodynamic response function (HRF) is the impulse response of the BOLD signal to a brief neural event, typically modeled as a difference of two gamma functions with a peak at about 5–6 s and a post-stimulus undershoot; under linear time-invariance assumptions, the predicted BOLD response is the convolution of the neural time course with the HRF.",
+  "purpose": "It translates experimental designs into predicted fMRI time series for the general linear model and enables deconvolution of overlapping responses.",
+  "howItWorks": "Each event's onset and duration are encoded as a stimulus function, which is convolved with the canonical HRF to form regressors. Because HRF shape varies across regions and individuals, temporal and dispersion derivatives or flexible basis sets (finite impulse response) can be added. Deconvolution estimates the underlying neural time course from the BOLD signal for connectivity analyses.",
+  "whyItMatters": "Mismodeling the HRF reduces sensitivity and biases estimates, so its treatment is a key choice in fMRI analysis.",
+  "example": "In an event-related design with events every 4 seconds, convolving the stimulus train with the HRF predicts overlapping responses that sum approximately linearly.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-healthcare"
+  ],
+  "relatedConceptIds": [
+    "concept-blood-oxygen-level-dependent-signal",
+    "concept-dynamic-causal-modeling",
+    "concept-functional-connectivity"
+  ],
+  "methodIds": [
+    "method-signal-processing",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Double-gamma HRF",
+    "latex": "h(t) = \\frac{t^{a_1-1}e^{-t/b_1}}{b_1^{a_1}\\Gamma(a_1)} - c\\,\\frac{t^{a_2-1}e^{-t/b_2}}{b_2^{a_2}\\Gamma(a_2)}, \\qquad \\hat{y}(t) = (s * h)(t)",
+    "description": "Canonical response as a positive gamma minus a smaller, later gamma representing the undershoot; predicted BOLD is the stimulus convolved with h.",
+    "variables": [
+      {
+        "symbol": "a_i, b_i",
+        "meaning": "shape and scale parameters"
+      },
+      {
+        "symbol": "c",
+        "meaning": "undershoot ratio"
+      },
+      {
+        "symbol": "s(t)",
+        "meaning": "stimulus function"
+      }
+    ]
+  },
+  "limitations": "The linear model breaks down for very short intervals and long durations, and HRFs differ with age, region, vasculature and pathology.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "fMRI",
+    "convolution",
+    "GLM",
+    "deconvolution"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

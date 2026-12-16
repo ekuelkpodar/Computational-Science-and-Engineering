@@ -1,0 +1,74 @@
+{
+  "id": "concept-backward-error-analysis",
+  "slug": "backward-error-analysis",
+  "name": "Backward error analysis",
+  "aliases": [
+    "Backward stability"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-numerical-analysis",
+    "discipline-numerical-linear-algebra"
+  ],
+  "plainDefinition": "A way of judging a computed answer by asking: for what slightly different input would this answer be exactly right?",
+  "scientificDefinition": "Backward error analysis shows that a computed result ŷ = f̃(x) equals the exact result f(x + Δx) for some perturbation Δx and bounds ‖Δx‖/‖x‖; an algorithm is backward stable if this relative backward error is O(u) for unit roundoff u. Introduced systematically by J. H. Wilkinson.",
+  "purpose": "It provides a clean way to certify algorithms: if the backward error is as small as the uncertainty in the data, the computed answer is as good as the data warrant.",
+  "howItWorks": "Propagate the rounding model fl(a ∘ b) = (a ∘ b)(1 + δ) through an algorithm and reinterpret the accumulated errors as perturbations of the inputs. For Gaussian elimination with partial pivoting, the computed solution satisfies (A + ΔA)x̂ = b with ‖ΔA‖ bounded by a small multiple of u‖A‖ times a growth factor. Combining with the condition number gives forward error bounds.",
+  "whyItMatters": "It is the standard tool for analyzing numerical linear algebra, and it also explains the long-time behavior of geometric integrators through modified equations.",
+  "example": "A computed residual r = b − Ax̂ immediately gives a backward error ‖r‖/(‖A‖‖x̂‖); if this is near 10⁻¹⁶ the solver did its job, and any inaccuracy in x̂ is due to ill-conditioning of A.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-software-engineering"
+  ],
+  "relatedConceptIds": [
+    "concept-condition-number",
+    "concept-numerical-stability",
+    "concept-floating-point-arithmetic",
+    "concept-lu-decomposition"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Backward stability",
+    "latex": "\\tilde{f}(x) = f(x + \\Delta x), \\qquad \\frac{\\lVert \\Delta x \\rVert}{\\lVert x \\rVert} = O(u)",
+    "description": "A backward stable algorithm returns the exact answer for a slightly perturbed input.",
+    "variables": [
+      {
+        "symbol": "\\tilde f",
+        "meaning": "computed algorithm"
+      },
+      {
+        "symbol": "\\Delta x",
+        "meaning": "backward perturbation"
+      },
+      {
+        "symbol": "u",
+        "meaning": "unit roundoff"
+      }
+    ]
+  },
+  "limitations": "Backward stability does not guarantee accurate output for ill-conditioned problems, perturbations may not respect problem structure (symmetry, sparsity), and some problems admit no backward-stable algorithm.",
+  "references": [
+    {
+      "title": "Rounding Errors in Algebraic Processes",
+      "authors": [
+        "James H. Wilkinson"
+      ],
+      "year": 1963,
+      "type": "book",
+      "publisher": "Prentice-Hall"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "Wilkinson",
+    "rounding error",
+    "stability",
+    "residual"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

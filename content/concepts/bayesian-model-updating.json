@@ -1,0 +1,85 @@
+{
+  "id": "concept-bayesian-model-updating",
+  "slug": "bayesian-model-updating",
+  "name": "Bayesian model updating",
+  "aliases": [
+    "Bayesian calibration"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-digital-twin-engineering",
+    "discipline-computational-systems-analysis"
+  ],
+  "plainDefinition": "Using new measurements to adjust a computer model's uncertain settings, keeping track of how confident you are in them, so the model gradually matches the real object better.",
+  "scientificDefinition": "Bayesian model updating (Bayesian calibration) infers posterior distributions of model parameters θ — and optionally model discrepancy — from data y via Bayes' theorem p(θ|y) ∝ p(y|θ)p(θ), using MCMC, transitional MCMC, sequential Monte Carlo or variational methods, often with surrogate or reduced models to make likelihood evaluations affordable; the Kennedy–O'Hagan framework adds a Gaussian-process discrepancy term.",
+  "purpose": "It calibrates models with quantified uncertainty, so predictions carry honest error bars and detect parameter changes such as damage.",
+  "howItWorks": "Specify prior distributions for uncertain parameters and a likelihood describing measurement error (and model discrepancy). Sample the posterior with MCMC, evaluating the model or its surrogate at each proposed parameter set. The posterior gives updated parameter estimates and correlations; pushing posterior samples through the model gives predictive distributions. Repeating as new data arrive tracks parameter drift.",
+  "whyItMatters": "It is the statistical engine behind digital-twin calibration, structural health monitoring and model validation.",
+  "example": "Vibration frequencies measured on a footbridge update the posterior of joint stiffnesses in its finite-element model; a later shift in the posterior of one joint flags loosened bolts.",
+  "industryIds": [
+    "industry-civil-engineering",
+    "industry-aerospace",
+    "industry-energy",
+    "industry-oil-and-gas"
+  ],
+  "relatedConceptIds": [
+    "concept-kalman-filter",
+    "concept-surrogate-model",
+    "concept-reduced-order-model",
+    "concept-remaining-useful-life"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-uncertainty-quantification",
+    "method-data-assimilation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Bayesian calibration with discrepancy",
+    "latex": "y_i = \\eta(x_i, \\theta) + \\delta(x_i) + \\varepsilon_i,\\qquad p(\\theta \\mid \\mathbf{y}) \\propto p(\\mathbf{y} \\mid \\theta)\\, p(\\theta)",
+    "description": "Observations equal model output plus model discrepancy plus noise; Bayes' rule gives the parameter posterior.",
+    "variables": [
+      {
+        "symbol": "\\eta",
+        "meaning": "simulation model"
+      },
+      {
+        "symbol": "\\theta",
+        "meaning": "calibration parameters"
+      },
+      {
+        "symbol": "\\delta",
+        "meaning": "model discrepancy function"
+      },
+      {
+        "symbol": "\\varepsilon_i",
+        "meaning": "measurement noise"
+      }
+    ]
+  },
+  "limitations": "Posteriors can be dominated by the prior when parameters are poorly identifiable; ignoring model discrepancy produces overconfident, biased parameters; MCMC with expensive models is costly.",
+  "references": [
+    {
+      "title": "Bayesian calibration of computer models",
+      "authors": [
+        "Marc C. Kennedy",
+        "Anthony O'Hagan"
+      ],
+      "year": 2001,
+      "type": "article",
+      "venue": "Journal of the Royal Statistical Society: Series B",
+      "doi": "10.1111/1467-9868.00294",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "Bayesian calibration",
+    "MCMC",
+    "model calibration",
+    "Kennedy–O'Hagan",
+    "posterior"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

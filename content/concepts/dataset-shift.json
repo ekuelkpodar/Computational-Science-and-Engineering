@@ -1,0 +1,77 @@
+{
+  "id": "concept-dataset-shift",
+  "slug": "dataset-shift",
+  "name": "Dataset shift",
+  "aliases": [
+    "Distribution shift",
+    "Covariate shift",
+    "Model drift"
+  ],
+  "conceptType": "phenomenon",
+  "parentDisciplineIds": [
+    "discipline-computational-clinical-medicine",
+    "discipline-computational-radiology",
+    "discipline-computational-pathology",
+    "discipline-computational-dermatology"
+  ],
+  "plainDefinition": "The data a model sees after deployment differ from the data it learned from — new scanners, new patient groups, new coding habits — so its accuracy can quietly drop.",
+  "scientificDefinition": "Dataset shift occurs when the joint distribution P(X, Y) at deployment differs from that at training; special cases include covariate shift (P(X) changes, P(Y|X) fixed), label or prior shift (P(Y) changes) and concept shift (P(Y|X) changes).",
+  "purpose": "Recognizing shift explains why medical models fail at new sites or over time and motivates monitoring, recalibration and robust training.",
+  "howItWorks": "Shift is detected by comparing input feature distributions (e.g. with two-sample tests or domain classifiers), tracking calibration and error rates on labeled audits, and monitoring prevalence. Mitigations include multi-site training, harmonization, importance weighting, domain adaptation, test-time recalibration and scheduled model updating.",
+  "whyItMatters": "Clinical environments change constantly — new assays, treatment guidelines, EHR upgrades and pandemics — and undetected shift can turn a validated tool into a harmful one.",
+  "example": "During the early COVID-19 pandemic, changes in which patients came to hospital and which tests were ordered altered input distributions for many existing deterioration and sepsis models, prompting health systems to re-examine their alert performance.",
+  "industryIds": [
+    "industry-hospitals",
+    "industry-medical-devices",
+    "industry-artificial-intelligence"
+  ],
+  "relatedConceptIds": [
+    "concept-probability-calibration",
+    "concept-clinical-prediction-model",
+    "concept-algorithmic-bias",
+    "concept-stain-normalization"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-verification-and-validation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Covariate shift importance weight",
+    "latex": "w(\\mathbf{x}) = \\frac{p_{\\text{deploy}}(\\mathbf{x})}{p_{\\text{train}}(\\mathbf{x})}",
+    "description": "Under pure covariate shift, reweighting training examples by this density ratio makes training risk match deployment risk.",
+    "variables": [
+      {
+        "symbol": "p_{\\text{deploy}}",
+        "meaning": "input density at deployment"
+      },
+      {
+        "symbol": "p_{\\text{train}}",
+        "meaning": "input density in training data"
+      }
+    ]
+  },
+  "limitations": "Concept shift cannot be detected from inputs alone and requires fresh outcome labels, which in medicine often arrive late or are costly to obtain.",
+  "references": [
+    {
+      "title": "Dataset Shift in Machine Learning",
+      "authors": [
+        "Joaquin Quiñonero-Candela",
+        "Masashi Sugiyama",
+        "Anton Schwaighofer",
+        "Neil D. Lawrence"
+      ],
+      "year": 2009,
+      "type": "book",
+      "publisher": "MIT Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "domain shift",
+    "model monitoring",
+    "external validity"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,120 @@
+{
+  "id": "discipline-computational-control-engineering",
+  "slug": "computational-control-engineering",
+  "name": "Computational control engineering",
+  "aliases": ["Control systems engineering computation", "Computer-aided control system design", "Embedded control engineering"],
+  "primaryCategoryId": "category-22",
+  "categoryIds": ["category-22"],
+  "summary": "Computational control engineering builds models of dynamic systems, designs feedback controllers in simulation and implements them as real-time software that keeps machines, vehicles, power converters and processes on target.",
+  "beginnerExplanation": "A thermostat keeps a room warm, cruise control holds a car's speed and a drone stays level in gusty wind. Each uses feedback: it measures what is happening, compares it with what is wanted and adjusts motors, valves or heaters accordingly. Computational control engineering is how such controllers are designed today. Engineers build a mathematical model of the machine, test controller designs on the computer, tune them until the response is fast, smooth and stable, and finally generate code that runs the controller on a small embedded computer.",
+  "technicalExplanation": "Where control theory develops general results on stability and optimality, control engineering applies them through a computational design workflow. Plant models come from first-principles equations (often in Modelica or Simulink-style block diagrams) or from system identification — least-squares ARX/ARMAX fitting, prediction-error methods and subspace identification (N4SID) on input–output data. Models are linearized into transfer functions or state-space form for analysis with Bode and Nyquist plots, root loci, gain and phase margins and sensitivity functions. Controllers are designed by loop shaping and PID tuning (including anti-windup and derivative filtering), pole placement, LQR/LQG with Riccati solvers, H∞ and μ-synthesis for robustness, and model predictive control (MPC), which solves a constrained quadratic or nonlinear program at every sampling instant using fast QP solvers or explicit MPC. Discretization (zero-order hold, Tustin), fixed-point quantization, sampling-rate selection and timing jitter are handled before code generation. Verification proceeds through model-in-the-loop, software-in-the-loop and hardware-in-the-loop simulation with real-time plant models, Monte Carlo robustness analysis over parameter uncertainty and, for safety-critical systems, formal reachability analysis. Gain scheduling, adaptive control and learning-based (reinforcement learning) controllers extend the toolbox to nonlinear and changing plants.",
+  "studies": "The modeling, identification, analysis, design, tuning, discretization, implementation and verification of feedback controllers for engineered dynamic systems.",
+  "uses": [
+    "Tuning PID loops for motors, temperature and pressure processes",
+    "Designing model predictive controllers for vehicles, buildings and chemical plants",
+    "Controlling power electronic converters and electric drives",
+    "Stabilizing drones, robots and aircraft",
+    "Testing controllers with hardware-in-the-loop simulation before deployment"
+  ],
+  "problemsSolved": [
+    "Oscillation, overshoot and instability in poorly tuned feedback loops",
+    "Constraint violations of actuators and safety limits",
+    "Sensitivity to disturbances, noise and plant parameter changes",
+    "Long and risky commissioning on real equipment",
+    "Inefficient energy use from crude on–off control"
+  ],
+  "buildIdeas": [
+    "A PID speed controller for a simulated DC motor with anti-windup, tuned using Bode plots",
+    "A linear MPC for an inverted pendulum on a cart solved with CasADi or CVXPY",
+    "A system-identification notebook fitting an ARX model to step-response data from a heater",
+    "An LQR attitude controller for a quadrotor model with Monte Carlo robustness checks"
+  ],
+  "inputs": ["Plant physics or measured input–output data", "Performance and robustness specifications", "Actuator and sensor limits and noise characteristics", "Sampling rates and computing platform constraints", "Disturbance and uncertainty descriptions"],
+  "outputs": ["Identified plant models", "Controller parameters and structures", "Stability margins and closed-loop responses", "Generated embedded controller code", "Verification and robustness reports"],
+  "howItWorks": {
+    "inputs": "Physical knowledge and experimental data describe the plant; specifications define desired speed, accuracy and robustness.",
+    "model": "Nonlinear simulation models, linearized transfer functions or state-space models, and uncertainty descriptions.",
+    "processing": "Controllers are synthesized by tuning rules, optimization (Riccati equations, QPs, H∞ synthesis) or loop shaping, discretized and tested in closed-loop simulation, then in software- and hardware-in-the-loop setups.",
+    "outputs": "Validated controllers are deployed as real-time code with documented margins and performance."
+  },
+  "conceptIds": [
+    "concept-pid-controller",
+    "concept-model-predictive-control",
+    "concept-linear-quadratic-regulator",
+    "concept-state-space-representation",
+    "concept-transfer-function",
+    "concept-gain-and-phase-margins",
+    "concept-system-identification",
+    "concept-integrator-windup",
+    "concept-h-infinity-control",
+    "concept-hardware-in-the-loop-simulation"
+  ],
+  "mathematicalFoundationIds": ["math-control-theory", "math-linear-algebra", "math-ordinary-differential-equations", "math-complex-analysis", "math-optimization-theory", "math-dynamical-systems-theory"],
+  "algorithms": ["Riccati equation solvers for LQR and Kalman filters", "Active-set and interior-point QP solvers for MPC", "Prediction-error and subspace (N4SID) identification", "Ziegler–Nichols and relay auto-tuning", "H∞ loop-shaping synthesis via LMIs or Riccati equations"],
+  "models": ["Transfer-function and state-space models", "ARX/ARMAX identified models", "Linear parameter-varying models for gain scheduling", "Nonlinear physics-based plant models", "Uncertainty models for robust control"],
+  "methodIds": ["method-control-theory", "method-differential-equations", "method-mathematical-optimization", "method-statistical-inference", "method-digital-twins", "method-verification-and-validation"],
+  "industries": [
+    { "id": "industry-automotive", "explanation": "Engine, transmission, battery-management and driver-assistance controllers are developed with model-based design and hardware-in-the-loop testing." },
+    { "id": "industry-aerospace", "explanation": "Flight-control and guidance systems require robust control design and extensive simulation-based verification for certification." },
+    { "id": "industry-chemicals", "explanation": "Process plants use model predictive control to hold quality while pushing throughput against constraints." },
+    { "id": "industry-robotics", "explanation": "Robot joint, motion and force controllers are designed and tuned in simulation before running on hardware." },
+    { "id": "industry-renewable-energy", "explanation": "Wind turbine pitch and torque control and solar inverter control determine energy capture and grid compliance." }
+  ],
+  "applications": [
+    "Electric-vehicle motor and battery control",
+    "Building HVAC model predictive control",
+    "Flight control of aircraft and drones",
+    "Industrial process control",
+    "Grid-connected inverter control"
+  ],
+  "toolIds": ["tool-python", "tool-scipy", "tool-casadi", "tool-cvxpy", "tool-drake", "tool-openmodelica", "tool-matlab", "tool-julia"],
+  "datasets": ["DaISy system-identification database", "Benchmark control problems (e.g. the Tennessee Eastman process)", "Nonlinear system identification benchmarks (e.g. cascaded tanks, Silverbox)"],
+  "relatedDisciplines": [
+    { "id": "discipline-computational-control-theory", "explanation": "Control theory provides the mathematical results on stability, optimality and robustness that control engineering turns into working controllers." },
+    { "id": "discipline-computational-robotics", "explanation": "Robotic systems are major consumers of motion, force and trajectory control designs." },
+    { "id": "discipline-computational-power-systems", "explanation": "Grid frequency, voltage and converter control apply control engineering to power networks." },
+    { "id": "discipline-computational-signal-processing", "explanation": "State estimation and filtering supply the measurements that feedback controllers act upon." },
+    { "id": "discipline-computational-cyber-physical-systems", "explanation": "Networked embedded control is a central part of cyber-physical system design." },
+    { "id": "discipline-reinforcement-learning", "explanation": "Reinforcement learning offers data-driven alternatives for controlling complex or poorly modeled systems." }
+  ],
+  "prerequisites": ["Signals and systems", "Linear algebra and differential equations", "Classical and state-space control", "Programming in Python, MATLAB or C"],
+  "prerequisiteIds": ["math-control-theory", "math-ordinary-differential-equations", "method-control-theory"],
+  "limitations": [
+    "Controller performance is limited by model accuracy; unmodeled dynamics and delays can destabilize designs that look good in simulation.",
+    "MPC and nonlinear controllers need real-time optimization that may be too slow or unverifiable on low-cost hardware.",
+    "Robust designs trade nominal performance for guaranteed margins, and uncertainty descriptions are often guessed.",
+    "Learning-based controllers lack formal stability guarantees and can behave unpredictably outside training conditions."
+  ],
+  "difficulty": "intermediate",
+  "careers": ["Control systems engineer", "Controls software engineer", "Process control engineer", "Flight control engineer", "Automation engineer"],
+  "computationalRequirements": "Design and simulation run on a laptop; real-time MPC requires efficient embedded solvers, and hardware-in-the-loop testing needs real-time simulators.",
+  "learningResources": [
+    { "title": "Feedback Systems: An Introduction for Scientists and Engineers", "type": "book", "authors": ["Karl J. Åström", "Richard M. Murray"] },
+    { "title": "Model Predictive Control: Theory, Computation, and Design", "type": "book", "authors": ["James B. Rawlings", "David Q. Mayne", "Moritz M. Diehl"] },
+    { "title": "System Identification: Theory for the User", "type": "book", "authors": ["Lennart Ljung"] }
+  ],
+  "references": [
+    { "title": "Feedback Systems: An Introduction for Scientists and Engineers", "authors": ["Karl J. Åström", "Richard M. Murray"], "year": 2008, "type": "book", "publisher": "Princeton University Press" },
+    { "title": "CasADi: a software framework for nonlinear optimization and optimal control", "authors": ["Joel A. E. Andersson", "Joris Gillis", "Greg Horn", "James B. Rawlings", "Moritz Diehl"], "year": 2019, "type": "article", "venue": "Mathematical Programming Computation", "doi": "10.1007/s12532-018-0139-4", "peerReviewed": true },
+    { "title": "System Identification: Theory for the User", "authors": ["Lennart Ljung"], "year": 1999, "type": "book", "publisher": "Prentice Hall" }
+  ],
+  "equations": [
+    {
+      "name": "Model predictive control optimal control problem",
+      "latex": "\\min_{u_0,\\dots,u_{N-1}} \\sum_{k=0}^{N-1} \\left( x_k^{\\mathsf T} Q x_k + u_k^{\\mathsf T} R u_k \\right) + x_N^{\\mathsf T} P x_N \\quad \\text{s.t.}\\; x_{k+1} = A x_k + B u_k,\\; u_k \\in \\mathcal{U},\\; x_k \\in \\mathcal{X}",
+      "description": "At each sampling instant a finite-horizon constrained optimal control problem is solved from the measured state, and only the first input is applied.",
+      "variables": [
+        { "symbol": "x_k, u_k", "meaning": "predicted state and input at step k" },
+        { "symbol": "A, B", "meaning": "discrete-time state-space matrices" },
+        { "symbol": "Q, R, P", "meaning": "state, input and terminal weighting matrices" },
+        { "symbol": "N", "meaning": "prediction horizon" },
+        { "symbol": "\\mathcal{U}, \\mathcal{X}", "meaning": "input and state constraint sets" }
+      ]
+    }
+  ],
+  "engineIds": ["engine-dynamical-systems", "engine-optimization", "engine-simulation", "engine-model-validation"],
+  "keywords": ["feedback control", "PID", "model predictive control", "system identification", "robust control", "hardware-in-the-loop", "embedded control"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

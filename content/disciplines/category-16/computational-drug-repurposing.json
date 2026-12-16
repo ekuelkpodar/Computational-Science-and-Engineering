@@ -1,0 +1,293 @@
+{
+  "id": "discipline-computational-drug-repurposing",
+  "slug": "computational-drug-repurposing",
+  "name": "Computational drug repurposing",
+  "aliases": [
+    "Drug repositioning",
+    "In silico drug repurposing",
+    "Drug reprofiling"
+  ],
+  "primaryCategoryId": "category-16",
+  "categoryIds": [
+    "category-16"
+  ],
+  "summary": "Computational drug repurposing mines biological, chemical and clinical data to find new therapeutic uses for existing approved or previously tested drugs.",
+  "beginnerExplanation": "Developing a brand-new drug can take more than a decade. But thousands of medicines already exist whose safety in people is well known, and some may help diseases they were never designed for. Computational drug repurposing hunts for these hidden matches. It compares how drugs change gene activity with how diseases change it, maps drugs and diseases onto networks of interacting proteins, and searches medical records for patients whose illness seemed to improve while taking an unrelated medicine.",
+  "technicalExplanation": "Computational drug repurposing generates and prioritizes drug–indication hypotheses using several complementary strategies. Signature-based methods compare disease gene-expression signatures with drug-perturbation profiles (Connectivity Map, LINCS L1000) and look for anti-correlated, signature-reversing compounds. Network-based methods embed drug targets and disease genes in the human protein–protein interaction network and compute proximity measures (closest or shortest-path distance with degree-preserving randomization z-scores). Knowledge-graph approaches integrate drugs, targets, pathways, side effects and diseases into heterogeneous graphs and predict missing drug–treats–disease links with embeddings (TransE, RotatE), graph neural networks or path-based features. Target-based approaches use docking or ligand similarity to find approved drugs that bind newly implicated targets, and side-effect similarity can reveal shared mechanisms. Real-world-evidence methods test hypotheses in electronic health records and claims data with target-trial emulation, propensity-score matching and careful handling of confounding by indication and immortal-time bias. Evaluation uses held-out known indications, temporal splits and prospective validation; the dominant risks are data leakage, literature bias toward well-studied drugs and the large gap between computational association and clinical efficacy.",
+  "studies": "Relationships among drugs, molecular targets, pathways, diseases and patient outcomes that reveal new therapeutic indications for existing compounds.",
+  "uses": [
+    "Rapidly nominating existing drugs as candidates during emerging disease outbreaks",
+    "Finding treatment hypotheses for rare diseases with no approved therapy",
+    "Rescuing compounds that were safe but ineffective for their original indication",
+    "Prioritizing drugs for in vitro testing or clinical trials based on mechanistic evidence",
+    "Generating hypotheses from observational health data"
+  ],
+  "problemsSolved": [
+    "Long timelines and high costs of de novo drug development",
+    "Lack of commercial incentive to develop new drugs for small patient populations",
+    "Large numbers of possible drug–disease pairs that cannot all be tested experimentally",
+    "Scattered evidence across omics, literature and clinical databases"
+  ],
+  "buildIdeas": [
+    "A signature-reversal scorer comparing a public disease expression signature with LINCS drug profiles",
+    "A network-proximity calculator for drugs and disease modules on a protein–protein interaction network",
+    "A knowledge-graph link-prediction model trained on a public biomedical graph such as Hetionet"
+  ],
+  "inputs": [
+    "Drug–target interaction databases",
+    "Disease gene sets and expression signatures",
+    "Drug-induced transcriptional profiles",
+    "Protein–protein interaction networks and knowledge graphs",
+    "Electronic health records or claims data"
+  ],
+  "outputs": [
+    "Ranked drug–indication hypotheses",
+    "Mechanistic explanations linking drug targets to disease pathways",
+    "Network proximity and signature-reversal scores",
+    "Observational effect estimates for candidate pairs"
+  ],
+  "howItWorks": {
+    "inputs": "Heterogeneous data on drugs, targets, genes, diseases and patient outcomes.",
+    "model": "Signature matching, network proximity, knowledge-graph embeddings and causal-inference analyses of real-world data.",
+    "processing": "Data are integrated and harmonized, candidate pairs are scored by each strategy, and scores are combined and checked against held-out indications and literature.",
+    "outputs": "A prioritized list of repurposing candidates with supporting mechanistic and observational evidence for experimental follow-up."
+  },
+  "conceptIds": [
+    "concept-connectivity-map",
+    "concept-network-proximity",
+    "concept-knowledge-graph-embedding",
+    "concept-polypharmacology",
+    "concept-drug-target-interaction-prediction",
+    "concept-drug-target-network"
+  ],
+  "mathematicalFoundationIds": [
+    "math-graph-theory",
+    "math-statistics",
+    "math-linear-algebra",
+    "math-probability-theory"
+  ],
+  "algorithms": [
+    "Kolmogorov–Smirnov-style connectivity scoring",
+    "Shortest-path network proximity with randomization z-scores",
+    "Knowledge-graph embedding (TransE, RotatE, DistMult)",
+    "Graph neural network link prediction",
+    "Propensity-score matching in observational data"
+  ],
+  "models": [
+    "Drug–disease knowledge graphs",
+    "Protein interaction network disease modules",
+    "Gene-expression signature models",
+    "Target-trial emulation designs"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-machine-learning",
+    "method-causal-inference",
+    "method-knowledge-representation",
+    "method-statistical-inference"
+  ],
+  "industries": [
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Companies mine their shelved and marketed compounds for new indications, extending product value with lower development risk."
+    },
+    {
+      "id": "industry-public-health",
+      "explanation": "During outbreaks, repurposing analyses provide candidate treatments faster than new drugs can be developed."
+    },
+    {
+      "id": "industry-healthcare",
+      "explanation": "Rare-disease clinicians and patient foundations use repurposing hypotheses to identify off-label options worth formal study."
+    },
+    {
+      "id": "industry-scientific-research",
+      "explanation": "Academic and non-profit groups use open data to nominate inexpensive generic drugs for clinical trials."
+    }
+  ],
+  "applications": [
+    "Rare-disease therapy hypotheses",
+    "Pandemic-response candidate screening",
+    "Indication expansion for marketed drugs",
+    "Rescue of discontinued clinical candidates"
+  ],
+  "toolIds": [
+    "tool-networkx",
+    "tool-pytorch-geometric",
+    "tool-dgl",
+    "tool-neo4j",
+    "tool-scanpy",
+    "tool-dowhy"
+  ],
+  "datasets": [
+    "LINCS L1000 Connectivity Map",
+    "DrugBank",
+    "Hetionet knowledge graph",
+    "STRING protein interaction database",
+    "Repurposing Hub (Broad Institute)"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-network-medicine",
+      "explanation": "Network medicine supplies the disease-module and interactome concepts used in proximity-based repurposing."
+    },
+    {
+      "id": "discipline-knowledge-graph-computation",
+      "explanation": "Knowledge-graph construction and reasoning power link prediction between drugs and diseases."
+    },
+    {
+      "id": "discipline-computational-systems-pharmacology",
+      "explanation": "Systems pharmacology explains multi-target mechanisms that make repurposing possible."
+    },
+    {
+      "id": "discipline-computational-causal-inference",
+      "explanation": "Causal methods are needed to test repurposing hypotheses in observational health data."
+    },
+    {
+      "id": "discipline-computational-transcriptomics",
+      "explanation": "Expression profiling provides the disease and drug signatures for connectivity analysis."
+    }
+  ],
+  "prerequisites": [
+    "Molecular biology and pharmacology basics",
+    "Graph theory and network analysis",
+    "Machine learning",
+    "Epidemiological study design for real-world evidence"
+  ],
+  "prerequisiteIds": [
+    "math-graph-theory",
+    "method-network-modeling",
+    "method-machine-learning"
+  ],
+  "limitations": [
+    "Most computational predictions fail when tested, and promising in vitro activity often occurs at concentrations unreachable at approved doses.",
+    "Knowledge graphs and networks are biased toward well-studied genes and drugs, inflating apparent performance.",
+    "Observational associations are vulnerable to confounding by indication and other biases.",
+    "Off-patent drugs may lack commercial sponsors to fund the confirmatory trials needed."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Translational bioinformatician",
+    "Network biology scientist",
+    "Real-world evidence data scientist",
+    "Drug repurposing researcher"
+  ],
+  "computationalRequirements": "Signature and network analyses run on a workstation; training graph neural networks on large knowledge graphs benefits from GPUs; health-record analyses need secure computing environments.",
+  "learningResources": [
+    {
+      "title": "Connectivity Map (CLUE) documentation",
+      "type": "documentation",
+      "provider": "Broad Institute"
+    },
+    {
+      "title": "NetworkX documentation",
+      "type": "documentation",
+      "provider": "NetworkX"
+    },
+    {
+      "title": "Network Science",
+      "type": "book",
+      "authors": [
+        "Albert-László Barabási"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Drug repurposing: progress, challenges and recommendations",
+      "authors": [
+        "Sudeep Pushpakom",
+        "Francesco Iorio",
+        "Patrick A. Eyers",
+        "K. Jane Escott",
+        "Shirley Hopper",
+        "Andrew Wells",
+        "Andrew Doig",
+        "Tim Guilliams",
+        "Joanna Latimer",
+        "Christine McNamee",
+        "Alan Norris",
+        "Philippe Sanseau",
+        "David Cavalla",
+        "Munir Pirmohamed"
+      ],
+      "type": "review",
+      "year": 2019,
+      "venue": "Nature Reviews Drug Discovery",
+      "doi": "10.1038/nrd.2018.168",
+      "peerReviewed": true
+    },
+    {
+      "title": "The Connectivity Map: using gene-expression signatures to connect small molecules, genes, and disease",
+      "authors": [
+        "Justin Lamb",
+        "Emily D. Crawford",
+        "David Peck",
+        "Joshua W. Modell",
+        "Irene C. Blat",
+        "Matthew J. Wrobel",
+        "Jim Lerner",
+        "Jean-Philippe Brunet",
+        "Aravind Subramanian",
+        "Kenneth N. Ross",
+        "Michael Reich",
+        "Haley Hieronymus",
+        "Guo Wei",
+        "Scott A. Armstrong",
+        "Stephen J. Haggarty",
+        "Paul A. Clemons",
+        "Ru Wei",
+        "Steven A. Carr",
+        "Eric S. Lander",
+        "Todd R. Golub"
+      ],
+      "type": "article",
+      "year": 2006,
+      "venue": "Science",
+      "doi": "10.1126/science.1132939",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Network proximity (closest distance)",
+      "latex": "d_c(S,T) = \\frac{1}{|T|}\\sum_{t\\in T}\\min_{s\\in S} d(s,t), \\qquad z = \\frac{d_c - \\mu_{\\text{rand}}}{\\sigma_{\\text{rand}}}",
+      "description": "Average shortest-path distance from each drug target to the nearest disease gene, standardized against degree-matched random gene sets.",
+      "variables": [
+        {
+          "symbol": "S",
+          "meaning": "set of disease-associated genes"
+        },
+        {
+          "symbol": "T",
+          "meaning": "set of drug targets"
+        },
+        {
+          "symbol": "d(s,t)",
+          "meaning": "shortest-path length in the interactome"
+        },
+        {
+          "symbol": "\\mu_{\\text{rand}},\\ \\sigma_{\\text{rand}}",
+          "meaning": "mean and standard deviation of distances for randomized sets"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-graph",
+    "engine-hypothesis-generation",
+    "engine-causal-inference",
+    "engine-knowledge-representation"
+  ],
+  "keywords": [
+    "drug repositioning",
+    "connectivity map",
+    "network medicine",
+    "knowledge graph",
+    "LINCS",
+    "real-world evidence",
+    "rare disease"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

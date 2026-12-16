@@ -1,0 +1,72 @@
+{
+  "id": "concept-hamiltonian-neural-network",
+  "slug": "hamiltonian-neural-network",
+  "name": "Hamiltonian neural network",
+  "aliases": [
+    "HNN"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-physics-informed-machine-learning"
+  ],
+  "plainDefinition": "A neural network that learns the total energy of a physical system from data and then derives the motion from that energy, so that its predictions conserve energy like the real system.",
+  "scientificDefinition": "A Hamiltonian neural network (HNN) parameterizes a scalar Hamiltonian H_θ(q, p) with a neural network and defines dynamics by Hamilton's equations, dq/dt = ∂H_θ/∂p, dp/dt = −∂H_θ/∂q, computed by automatic differentiation; training matches these predicted time derivatives to observed ones, so the learned vector field is symplectic and conserves H_θ exactly in continuous time.",
+  "purpose": "It embeds the conservation structure of classical mechanics into learned dynamics, giving stable long-term predictions.",
+  "howItWorks": "From trajectories of positions q and momenta p, finite differences or measured derivatives provide targets. The network outputs a single number H; differentiating it with respect to its inputs gives the vector field via the symplectic structure. Integrating the learned field with a symplectic integrator yields trajectories that neither gain nor lose energy spuriously. Lagrangian neural networks offer a similar approach when canonical momenta are unknown.",
+  "whyItMatters": "Unconstrained networks accumulate energy drift and become unphysical over long rollouts, while HNNs remain bounded.",
+  "example": "Trained on noisy observations of a mass on a spring, a plain network's predicted orbit spirals outward over a thousand periods, whereas the HNN's orbit stays on a closed ellipse.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-scientific-research",
+    "industry-robotics"
+  ],
+  "relatedConceptIds": [
+    "concept-neural-ordinary-differential-equation",
+    "concept-physics-informed-neural-network",
+    "concept-automatic-differentiation"
+  ],
+  "methodIds": [
+    "method-scientific-machine-learning",
+    "method-dynamical-systems"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Hamilton's equations with a learned Hamiltonian",
+    "latex": "\\frac{d\\mathbf q}{dt}=\\frac{\\partial H_\\theta}{\\partial\\mathbf p},\\qquad \\frac{d\\mathbf p}{dt}=-\\frac{\\partial H_\\theta}{\\partial\\mathbf q}",
+    "description": "The dynamics are derived from a neural network H_θ that approximates the system's energy.",
+    "variables": [
+      {
+        "symbol": "\\mathbf q,\\mathbf p",
+        "meaning": "generalized coordinates and conjugate momenta"
+      },
+      {
+        "symbol": "H_\\theta",
+        "meaning": "neural Hamiltonian"
+      }
+    ]
+  },
+  "limitations": "HNNs assume a conservative system in canonical coordinates; dissipation, forcing and contact require extensions, and canonical coordinates are often unknown from raw observations.",
+  "references": [
+    {
+      "title": "Hamiltonian neural networks",
+      "authors": [
+        "Samuel Greydanus",
+        "Misko Dzamba",
+        "Jason Yosinski"
+      ],
+      "year": 2019,
+      "type": "article",
+      "venue": "Advances in Neural Information Processing Systems 32",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "HNN",
+    "symplectic",
+    "energy conservation",
+    "Lagrangian neural network"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

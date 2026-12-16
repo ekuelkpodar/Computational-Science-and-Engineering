@@ -1,0 +1,77 @@
+{
+  "id": "concept-flux-balance-analysis",
+  "slug": "flux-balance-analysis",
+  "name": "Flux balance analysis",
+  "aliases": [
+    "FBA",
+    "Constraint-based metabolic modeling"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-bioengineering"
+  ],
+  "plainDefinition": "A way to predict how a cell routes food through its chemical reactions by assuming it balances every ingredient and does the best job it can, such as growing as fast as possible.",
+  "scientificDefinition": "Flux balance analysis is a constraint-based method that computes steady-state reaction fluxes v in a metabolic network by solving a linear program that optimizes an objective c^T v subject to mass balance S v = 0 and flux bounds, without requiring kinetic parameters.",
+  "purpose": "It predicts growth rates, product yields and the effect of gene knockouts or media changes in genome-scale metabolic models.",
+  "howItWorks": "A reconstruction lists every reaction and its stoichiometry in matrix S. Steady state forbids metabolite accumulation, giving S v = 0. Uptake rates, irreversibility and enzyme capacities set lower and upper bounds. A linear-programming solver finds the flux vector maximizing a biomass reaction or product output; knockouts are simulated by forcing the corresponding fluxes to zero. Variants include flux variability analysis and parsimonious FBA.",
+  "whyItMatters": "Because it needs only stoichiometry, FBA scales to thousands of reactions and is the workhorse for in silico strain design in metabolic engineering.",
+  "example": "Running FBA on an E. coli core model with glucose uptake fixed at 10 mmol/gDW/h predicts the aerobic growth rate and shows that deleting a competing pathway redirects carbon toward a desired product.",
+  "industryIds": [
+    "industry-biotechnology",
+    "industry-chemicals",
+    "industry-pharmaceuticals"
+  ],
+  "relatedConceptIds": [
+    "concept-michaelis-menten-kinetics",
+    "concept-monod-growth-kinetics"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-network-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "FBA linear program",
+    "latex": "\\max_{\\mathbf{v}} \\ \\mathbf{c}^{\\top}\\mathbf{v} \\quad \\text{s.t.} \\quad S\\mathbf{v} = \\mathbf{0}, \\quad \\mathbf{l} \\le \\mathbf{v} \\le \\mathbf{u}",
+    "description": "Optimize a linear cellular objective over the polytope of steady-state, bounded flux distributions.",
+    "variables": [
+      {
+        "symbol": "S",
+        "meaning": "stoichiometric matrix"
+      },
+      {
+        "symbol": "\\mathbf{v}",
+        "meaning": "reaction flux vector"
+      },
+      {
+        "symbol": "\\mathbf{l}, \\mathbf{u}",
+        "meaning": "lower and upper flux bounds"
+      }
+    ]
+  },
+  "limitations": "Predictions rely on an assumed optimality objective and steady state; FBA ignores regulation, enzyme kinetics and metabolite concentrations, and optimal solutions are frequently non-unique.",
+  "references": [
+    {
+      "title": "What is flux balance analysis?",
+      "authors": [
+        "Jeffrey D. Orth",
+        "Ines Thiele",
+        "Bernhard Ø. Palsson"
+      ],
+      "year": 2010,
+      "type": "article",
+      "venue": "Nature Biotechnology",
+      "doi": "10.1038/nbt.1614",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "metabolic network",
+    "linear programming",
+    "strain design",
+    "genome-scale model"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

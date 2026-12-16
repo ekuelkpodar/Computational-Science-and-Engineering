@@ -1,0 +1,78 @@
+{
+  "id": "concept-implicit-geological-modeling",
+  "slug": "implicit-geological-modeling",
+  "name": "Implicit geological modeling",
+  "aliases": [
+    "Implicit structural modeling",
+    "Potential-field method"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-geology",
+    "discipline-computational-geoscience"
+  ],
+  "plainDefinition": "A way to build a 3D model of rock layers and faults by fitting a smooth mathematical function to field observations, so that each geological surface is simply a contour of that function.",
+  "scientificDefinition": "Implicit geological modeling represents horizons as iso-surfaces of a scalar potential field interpolated, typically by co-kriging or radial basis functions, from contact points and orientation (dip) data, with faults introduced as discontinuities or drift functions; the surfaces are extracted afterwards rather than digitized explicitly.",
+  "purpose": "It turns sparse boreholes, outcrop maps and structural measurements into consistent 3D structural models that can be updated quickly when new data arrive.",
+  "howItWorks": "Interface points constrain the potential field to take equal values on each horizon, while dip measurements constrain its gradient. Solving the interpolation system yields a field defined everywhere; marching-cubes or similar algorithms extract the horizon surfaces, and stratigraphic rules (onlap, erosion) combine several fields into one model.",
+  "whyItMatters": "Explicit hand-built surfaces are slow to revise and prone to topological errors, whereas implicit models can be regenerated automatically and sampled stochastically to express structural uncertainty.",
+  "example": "A tunneling project combines 30 boreholes with mapped bedding dips to produce an implicit model of folded sandstone and shale layers ahead of the tunnel boring machine.",
+  "industryIds": [
+    "industry-mining",
+    "industry-civil-engineering",
+    "industry-oil-and-gas"
+  ],
+  "relatedConceptIds": [
+    "concept-kriging",
+    "concept-radial-basis-function-interpolation"
+  ],
+  "methodIds": [
+    "method-spatial-modeling",
+    "method-computational-geometry"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Potential-field interpolation (dual co-kriging form)",
+    "latex": "\\phi(\\mathbf{x}) = \\sum_{i} a_i\\, \\frac{\\partial C}{\\partial u_i}(\\mathbf{x}, \\mathbf{x}_i) + \\sum_{j} b_j\\, \\left[ C(\\mathbf{x}, \\mathbf{x}_j) - C(\\mathbf{x}, \\mathbf{x}_0) \\right] + \\sum_k c_k f_k(\\mathbf{x})",
+    "description": "The scalar field is a combination of covariance functions centered on orientation data (gradient terms) and interface points (increment terms) plus drift functions.",
+    "variables": [
+      {
+        "symbol": "\\phi",
+        "meaning": "scalar potential field"
+      },
+      {
+        "symbol": "C",
+        "meaning": "covariance function"
+      },
+      {
+        "symbol": "a_i,b_j,c_k",
+        "meaning": "interpolation coefficients"
+      },
+      {
+        "symbol": "f_k",
+        "meaning": "polynomial drift functions"
+      }
+    ]
+  },
+  "limitations": "Results depend on interpolation parameters, complex fault networks and overturned folds remain difficult, and sparse data allow many geologically different models that all fit the observations.",
+  "references": [
+    {
+      "title": "Geomodeling",
+      "authors": [
+        "Jean-Laurent Mallet"
+      ],
+      "year": 2002,
+      "type": "book",
+      "publisher": "Oxford University Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "3D geological model",
+    "structural geology",
+    "GemPy",
+    "potential field"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

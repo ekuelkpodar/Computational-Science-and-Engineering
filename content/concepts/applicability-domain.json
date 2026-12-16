@@ -1,0 +1,71 @@
+{
+  "id": "concept-applicability-domain",
+  "slug": "applicability-domain",
+  "name": "Applicability domain",
+  "aliases": [
+    "Model applicability domain",
+    "AD"
+  ],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-computational-toxicology",
+    "discipline-computational-medicinal-chemistry",
+    "discipline-computational-drug-discovery"
+  ],
+  "plainDefinition": "The region of chemical space where a predictive model can be trusted because it is similar enough to the molecules the model was trained on.",
+  "scientificDefinition": "The applicability domain of a QSAR or machine-learning model is the response and descriptor space, defined from its training set, within which predictions are expected to be reliable; it is characterized by descriptor ranges, distance or similarity to training compounds, leverage, density estimates or prediction-uncertainty measures, and is one of the OECD principles for QSAR validation.",
+  "purpose": "It prevents overconfident extrapolation by flagging queries that are structurally or physicochemically unlike anything the model has seen.",
+  "howItWorks": "Common implementations compute the Tanimoto similarity of a query to its nearest training neighbors, the Mahalanobis distance or leverage in descriptor space, or ensemble disagreement. If the query falls outside a threshold, its prediction is labeled unreliable. Performance is often reported separately for in-domain and out-of-domain compounds.",
+  "whyItMatters": "Regulatory acceptance of in silico predictions requires a defined applicability domain, and ignoring it is a frequent cause of failed prospective predictions.",
+  "example": "A mutagenicity model trained mostly on small aromatic compounds should flag a large macrocyclic peptide as outside its domain rather than confidently predicting it negative.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-chemicals",
+    "industry-government"
+  ],
+  "relatedConceptIds": [
+    "concept-qsar-model",
+    "concept-tanimoto-similarity",
+    "concept-read-across",
+    "concept-chemical-space"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-uncertainty-quantification"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Leverage",
+    "latex": "h_i = \\mathbf{x}_i^{\\top}(X^{\\top}X)^{-1}\\mathbf{x}_i, \\qquad h^* = \\frac{3(p+1)}{n}",
+    "description": "Leverage of a query descriptor vector relative to the training design matrix; values above the warning threshold h* indicate extrapolation.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{x}_i",
+        "meaning": "descriptor vector of the query compound"
+      },
+      {
+        "symbol": "X",
+        "meaning": "training descriptor matrix"
+      },
+      {
+        "symbol": "p",
+        "meaning": "number of descriptors"
+      },
+      {
+        "symbol": "n",
+        "meaning": "number of training compounds"
+      }
+    ]
+  },
+  "limitations": "There is no single agreed definition, different methods disagree, and being inside the domain does not guarantee an accurate prediction, especially near activity cliffs.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "OECD principles",
+    "extrapolation",
+    "QSAR validation",
+    "uncertainty"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

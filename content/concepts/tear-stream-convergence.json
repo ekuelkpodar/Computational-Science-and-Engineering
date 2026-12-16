@@ -1,0 +1,60 @@
+{
+  "id": "concept-tear-stream-convergence",
+  "slug": "tear-stream-convergence",
+  "name": "Tear-stream convergence",
+  "aliases": [
+    "recycle convergence",
+    "Wegstein method"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-process-engineering"
+  ],
+  "plainDefinition": "The trick of cutting a recycle loop open, guessing what flows through the cut, and correcting the guess until the loop closes consistently.",
+  "scientificDefinition": "Tear-stream convergence solves the fixed-point problem x = g(x) arising when recycle streams in a sequential-modular flowsheet are torn, using successive substitution, Wegstein's bounded secant acceleration, dominant-eigenvalue methods or quasi-Newton (Broyden) updates on the tear variables.",
+  "purpose": "It makes it possible to compute plants with recycle loops — almost all real plants — using unit modules that only know how to calculate outputs from inputs.",
+  "howItWorks": "Graph algorithms choose a minimal or well-conditioned set of streams to tear. Each iteration evaluates the flowsheet once with guessed tear values to produce new values; the update rule then combines old and new values, with acceleration factors bounded to avoid oscillation, until the relative change falls below a tolerance.",
+  "whyItMatters": "Convergence speed and robustness of tear loops often dominate total simulation time in large flowsheets with heat integration and multiple recycles.",
+  "example": "In a methanol synthesis loop with high recycle ratio, plain successive substitution may need hundreds of iterations, while Wegstein acceleration typically reduces this substantially.",
+  "industryIds": [
+    "industry-chemicals"
+  ],
+  "relatedConceptIds": [
+    "concept-sequential-modular-simulation",
+    "concept-newton-raphson-method"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Successive substitution on tear variables",
+    "latex": "x_{k+1} = g(x_k), \\qquad \\lVert x_{k+1}-x_k\\rVert < \\varepsilon",
+    "description": "Fixed-point iteration converges linearly when the spectral radius of the Jacobian of g is below one.",
+    "variables": [
+      {
+        "symbol": "x_k",
+        "meaning": "tear-stream variables"
+      },
+      {
+        "symbol": "g",
+        "meaning": "one pass through the flowsheet"
+      },
+      {
+        "symbol": "\\varepsilon",
+        "meaning": "convergence tolerance"
+      }
+    ]
+  },
+  "limitations": "Acceleration can cause divergence for strongly nonlinear loops; poor tear choices lead to slow convergence, and nested loops can interact badly.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "recycle",
+    "fixed point",
+    "Wegstein",
+    "Broyden"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

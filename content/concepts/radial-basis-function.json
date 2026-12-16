@@ -1,0 +1,77 @@
+{
+  "id": "concept-radial-basis-function",
+  "slug": "radial-basis-function",
+  "name": "Radial basis function",
+  "aliases": [
+    "RBF",
+    "RBF interpolation"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-approximation-theory",
+    "discipline-spatial-statistics"
+  ],
+  "plainDefinition": "A bump-shaped function centered at a data point whose value depends only on distance from that point; adding many of them creates a smooth surface through scattered data.",
+  "scientificDefinition": "A radial basis function interpolant has the form s(x) = Σⱼ λⱼ φ(‖x − xⱼ‖) + low-degree polynomial, where φ is a radial kernel (Gaussian, multiquadric, inverse multiquadric, polyharmonic spline, Wendland compactly supported); coefficients solve a symmetric linear system that is uniquely solvable for positive definite or conditionally positive definite kernels.",
+  "purpose": "RBFs interpolate and approximate scattered data in any dimension without a mesh and serve as basis functions for meshfree PDE solvers and neural-network layers.",
+  "howItWorks": "Assemble the interpolation matrix Aᵢⱼ = φ(‖xᵢ − xⱼ‖), add polynomial constraints if φ is conditionally positive definite, and solve for the weights. Shape parameters trade accuracy against conditioning; for large data sets, compactly supported kernels, partition-of-unity schemes or fast multipole summation reduce cost.",
+  "whyItMatters": "They offer spectral accuracy for smooth functions on scattered nodes and handle irregular geometry naturally, connecting approximation theory with kernel methods and kriging.",
+  "example": "Reconstructing a smooth seabed surface from irregular sonar soundings with a thin-plate spline RBF produces a surface passing exactly through each sounding without building a mesh.",
+  "industryIds": [
+    "industry-mining",
+    "industry-oil-and-gas",
+    "industry-environmental-services",
+    "industry-media-and-entertainment"
+  ],
+  "relatedConceptIds": [
+    "concept-kriging",
+    "concept-gaussian-process",
+    "concept-b-spline",
+    "concept-kernel-trick"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-spatial-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "RBF interpolant",
+    "latex": "s(\\mathbf{x}) = \\sum_{j=1}^{N} \\lambda_j\\, \\varphi\\big(\\lVert \\mathbf{x} - \\mathbf{x}_j \\rVert\\big), \\qquad s(\\mathbf{x}_i) = f_i",
+    "description": "Weights λ_j are chosen so the interpolant reproduces the data values f_i.",
+    "variables": [
+      {
+        "symbol": "\\varphi",
+        "meaning": "radial kernel, e.g. Gaussian e^{−(εr)²}"
+      },
+      {
+        "symbol": "\\mathbf{x}_j",
+        "meaning": "data centers"
+      },
+      {
+        "symbol": "\\lambda_j",
+        "meaning": "weights"
+      }
+    ]
+  },
+  "limitations": "Dense interpolation matrices cost O(N³) to solve directly, become severely ill-conditioned for smooth kernels with small shape parameters, and results are sensitive to the shape parameter choice.",
+  "references": [
+    {
+      "title": "Scattered Data Approximation",
+      "authors": [
+        "Holger Wendland"
+      ],
+      "year": 2004,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "scattered data",
+    "meshfree",
+    "kernel interpolation",
+    "thin-plate spline"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

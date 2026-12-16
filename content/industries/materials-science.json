@@ -1,0 +1,263 @@
+{
+  "id": "industry-materials-science",
+  "number": 33,
+  "slug": "materials-science",
+  "name": "Materials science",
+  "icon": "Atom",
+  "overview": "Materials science and engineering develops metals, ceramics, polymers, composites and functional materials by connecting chemistry and processing to microstructure and properties. Experimental development is slow and expensive, so computation now screens candidate compositions, predicts phase stability and mechanical behavior, and interprets characterization data. The field spans quantum calculations of individual atoms through mesoscale microstructure simulation to continuum part performance, and increasingly relies on curated databases and machine learning to guide which experiments to run.",
+  "problems": [
+    "Finding compositions with a target combination of strength, ductility, conductivity or stability",
+    "Predicting phase diagrams and microstructures that result from a heat treatment",
+    "Understanding failure mechanisms such as fatigue, creep and corrosion",
+    "Reducing reliance on critical or toxic elements",
+    "Interpreting large volumes of diffraction and microscopy data",
+    "Linking processing parameters to defects in additively manufactured parts"
+  ],
+  "datasets": [
+    "DFT-computed property databases such as the Materials Project",
+    "Thermodynamic assessments in CALPHAD format",
+    "X-ray diffraction patterns and crystal structure files (CIF)",
+    "Electron microscopy images and EBSD orientation maps",
+    "Mechanical test curves (tensile, fatigue, creep)",
+    "High-throughput combinatorial synthesis results"
+  ],
+  "models": [
+    "Kohn–Sham density functional theory",
+    "Interatomic potentials (EAM, machine-learned potentials)",
+    "CALPHAD Gibbs-energy models",
+    "Phase-field models of microstructure evolution",
+    "Crystal plasticity finite element models",
+    "Surrogate property-prediction models trained on materials databases"
+  ],
+  "methodIds": [
+    "method-molecular-simulation",
+    "method-multiscale-modeling",
+    "method-machine-learning",
+    "method-differential-equations",
+    "method-mathematical-optimization",
+    "method-uncertainty-quantification"
+  ],
+  "toolIds": [
+    "tool-quantum-espresso",
+    "tool-vasp",
+    "tool-lammps",
+    "tool-ase",
+    "tool-pymatgen",
+    "tool-matminer",
+    "tool-thermo-calc",
+    "tool-moose",
+    "tool-scikit-image",
+    "tool-pytorch"
+  ],
+  "implementationIdeas": [
+    "Query formation energies with pymatgen and plot a convex hull to identify stable compounds in a ternary system",
+    "Train a random forest with matminer composition features to predict band gaps and examine feature importance",
+    "Run a LAMMPS tensile test on a copper nanowire using an EAM potential and extract the stress–strain curve",
+    "Segment grains in an optical micrograph with scikit-image and compute a grain-size distribution"
+  ],
+  "researchOpportunities": [
+    "Active learning loops that couple autonomous laboratories with Bayesian optimization of compositions",
+    "Machine-learned interatomic potentials with quantified uncertainty for long molecular dynamics runs",
+    "Process–structure–property models for additive manufacturing that predict porosity and residual stress",
+    "Inverse design of microstructures for target property combinations"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-semiconductor-manufacturing",
+      "explanation": "New dielectrics, interconnect metals and channel materials are discovered and qualified using materials modeling before entering chip fabrication."
+    },
+    {
+      "id": "industry-renewable-energy",
+      "explanation": "Photovoltaic absorbers, battery electrodes and catalysts for renewable energy are prime targets for computational materials discovery."
+    },
+    {
+      "id": "industry-aerospace",
+      "explanation": "Aerospace depends on lightweight alloys, composites and high-temperature materials whose qualification uses multiscale materials simulation."
+    },
+    {
+      "id": "industry-chemicals",
+      "explanation": "Polymers, catalysts and specialty chemicals sit at the boundary between chemistry and materials science and share molecular modeling tools."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-materials-science-high-throughput-screening",
+      "title": "High-throughput screening of candidate compounds",
+      "disciplineId": "discipline-computational-materials-discovery",
+      "explanation": "The space of possible compositions and crystal structures is vast, and first-principles calculations can evaluate stability and electronic properties far faster and cheaper than synthesis, narrowing the field to a few promising candidates.",
+      "description": "Automatically generates candidate structures, computes formation energy, band gap and other properties with DFT, and ranks compounds by stability and suitability for a target application.",
+      "method": "Automated density functional theory workflows with convex-hull stability analysis",
+      "methodIds": [
+        "method-molecular-simulation",
+        "method-numerical-methods"
+      ],
+      "inputs": [
+        "Chemical system and element constraints",
+        "Prototype crystal structures",
+        "Target property criteria"
+      ],
+      "outputs": [
+        "Formation energies and energy above hull",
+        "Band gaps and densities of states",
+        "Ranked candidate list"
+      ],
+      "toolIds": [
+        "tool-quantum-espresso",
+        "tool-vasp",
+        "tool-pymatgen",
+        "tool-ase"
+      ]
+    },
+    {
+      "id": "application-materials-science-property-prediction",
+      "title": "Machine-learned property prediction",
+      "disciplineId": "discipline-materials-informatics",
+      "explanation": "Even DFT is too slow for screening millions of candidates or properties like hardness that it cannot compute directly; materials informatics learns structure–property relationships from existing data to make instant predictions.",
+      "description": "Trains models on curated databases to predict properties such as band gap, bulk modulus or thermal conductivity from composition or structure, and suggests which compositions to test next.",
+      "method": "Composition and graph-based featurization with gradient boosting or graph neural networks, plus Bayesian optimization for experiment selection",
+      "methodIds": [
+        "method-machine-learning",
+        "method-mathematical-optimization",
+        "method-uncertainty-quantification"
+      ],
+      "inputs": [
+        "Materials database records",
+        "Composition and structure descriptors",
+        "Experimental measurements for calibration"
+      ],
+      "outputs": [
+        "Property predictions with uncertainty",
+        "Feature importance insights",
+        "Ranked suggestions for next experiments"
+      ],
+      "toolIds": [
+        "tool-matminer",
+        "tool-scikit-learn",
+        "tool-pytorch-geometric",
+        "tool-optuna"
+      ]
+    },
+    {
+      "id": "application-materials-science-phase-diagrams",
+      "title": "Alloy phase stability and heat-treatment design",
+      "disciplineId": "discipline-computational-materials-thermodynamics",
+      "explanation": "Which phases form, and in what fractions, controls the strength and corrosion resistance of alloys; thermodynamic models let engineers predict this across composition and temperature instead of mapping it experimentally.",
+      "description": "Computes equilibrium phase diagrams, solidification paths and precipitate fractions to select alloy compositions and heat-treatment temperatures.",
+      "method": "CALPHAD Gibbs-energy minimization and Scheil solidification simulation",
+      "methodIds": [
+        "method-mathematical-optimization",
+        "method-numerical-methods"
+      ],
+      "inputs": [
+        "Alloy composition ranges",
+        "Thermodynamic database",
+        "Processing temperatures"
+      ],
+      "outputs": [
+        "Phase diagrams and phase fractions",
+        "Solidification and liquidus temperatures",
+        "Recommended heat-treatment windows"
+      ],
+      "toolIds": [
+        "tool-thermo-calc",
+        "tool-numpy",
+        "tool-matplotlib"
+      ]
+    },
+    {
+      "id": "application-materials-science-microstructure-evolution",
+      "title": "Microstructure evolution simulation",
+      "disciplineId": "discipline-integrated-computational-materials-engineering",
+      "explanation": "Grain growth, precipitation and solidification determine final properties, and ICME connects processing histories to these mesoscale structures so that processing can be designed rather than tuned by trial and error.",
+      "description": "Simulates the evolution of grains, phases and precipitates during solidification, annealing or welding, and passes the resulting microstructure to mechanical property models.",
+      "method": "Phase-field modeling solved with finite elements, coupled to crystal plasticity",
+      "methodIds": [
+        "method-multiscale-modeling",
+        "method-differential-equations",
+        "method-multiphysics-modeling"
+      ],
+      "inputs": [
+        "Thermal history from processing",
+        "Interface energies and mobilities",
+        "Thermodynamic driving forces"
+      ],
+      "outputs": [
+        "Grain and phase morphology over time",
+        "Grain-size and precipitate distributions",
+        "Inputs for property prediction"
+      ],
+      "toolIds": [
+        "tool-moose",
+        "tool-fenicsx",
+        "tool-paraview"
+      ]
+    },
+    {
+      "id": "application-materials-science-atomistic-mechanics",
+      "title": "Atomistic simulation of deformation and defects",
+      "disciplineId": "discipline-molecular-dynamics",
+      "explanation": "Dislocation motion, grain-boundary sliding and crack-tip processes happen at atomic scales that experiments cannot easily observe, and molecular dynamics reveals the mechanisms that set strength and ductility.",
+      "description": "Simulates deformation, fracture or radiation damage at the atomic level to compute defect energies and mechanisms that inform higher-scale constitutive models.",
+      "method": "Classical molecular dynamics with embedded-atom or machine-learned interatomic potentials",
+      "methodIds": [
+        "method-molecular-simulation",
+        "method-multiscale-modeling"
+      ],
+      "inputs": [
+        "Interatomic potential",
+        "Atomic configuration with defects",
+        "Loading conditions and temperature"
+      ],
+      "outputs": [
+        "Stress–strain response",
+        "Defect formation and migration energies",
+        "Visualized deformation mechanisms"
+      ],
+      "toolIds": [
+        "tool-lammps",
+        "tool-ase",
+        "tool-paraview"
+      ]
+    },
+    {
+      "id": "application-materials-science-microscopy-analysis",
+      "title": "Automated microscopy and diffraction analysis",
+      "disciplineId": "discipline-computational-crystallography",
+      "explanation": "Characterization instruments generate far more diffraction patterns and images than people can analyze by hand, and crystallographic computation is needed to index phases and quantify texture consistently.",
+      "description": "Identifies phases from diffraction patterns, refines lattice parameters, and segments microscopy images to quantify grain size, porosity and texture.",
+      "method": "Pattern matching and Rietveld-style refinement combined with convolutional image segmentation",
+      "methodIds": [
+        "method-machine-learning",
+        "method-inverse-problems",
+        "method-signal-processing"
+      ],
+      "inputs": [
+        "X-ray or electron diffraction patterns",
+        "SEM, TEM or optical micrographs",
+        "Reference crystal structures"
+      ],
+      "outputs": [
+        "Phase identification and fractions",
+        "Grain-size and porosity statistics",
+        "Lattice parameters and texture"
+      ],
+      "toolIds": [
+        "tool-pymatgen",
+        "tool-scikit-image",
+        "tool-opencv",
+        "tool-pytorch"
+      ]
+    }
+  ],
+  "keywords": [
+    "materials discovery",
+    "DFT",
+    "microstructure",
+    "alloys",
+    "materials informatics",
+    "ICME"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

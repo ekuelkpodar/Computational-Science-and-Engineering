@@ -1,0 +1,93 @@
+{
+  "id": "concept-geometric-brownian-motion",
+  "slug": "geometric-brownian-motion",
+  "name": "Geometric Brownian motion",
+  "aliases": [
+    "GBM",
+    "log-normal price process"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-finance",
+    "discipline-quantitative-finance",
+    "discipline-econophysics"
+  ],
+  "plainDefinition": "A random-walk model for prices in which each moment's percentage change is random, so prices stay positive and grow exponentially on average with random wiggles.",
+  "scientificDefinition": "Geometric Brownian motion is the stochastic process solving dS_t = μS_t dt + σS_t dW_t, where W is a standard Wiener process; its solution S_t = S_0 exp((μ − σ²/2)t + σW_t) is log-normally distributed with constant drift μ and volatility σ.",
+  "purpose": "It is the baseline model of stock and index prices underlying the Black–Scholes formula and countless simulation exercises.",
+  "howItWorks": "Log-returns over any interval Δt are independent and normally distributed with mean (μ − σ²/2)Δt and variance σ²Δt. Simulation is exact: draw a standard normal Z and set S_{t+Δt} = S_t exp((μ − σ²/2)Δt + σ√Δt Z). Under the risk-neutral measure μ is replaced by the risk-free rate r. Parameters are estimated from the sample mean and variance of historical log-returns, or σ is backed out of option prices.",
+  "whyItMatters": "Its tractability gives closed-form option prices and exact simulation, making it the reference against which numerical methods and richer models are tested.",
+  "example": "A stock at 100 with σ = 20% per year has, under GBM, a one-year log-return standard deviation of 0.2, so about two-thirds of simulated year-end prices fall roughly between 82 and 122 before drift.",
+  "industryIds": [
+    "industry-investment-management",
+    "industry-banking"
+  ],
+  "relatedConceptIds": [
+    "concept-wiener-process",
+    "concept-ito-lemma",
+    "concept-black-scholes-equation",
+    "concept-heavy-tailed-distribution",
+    "concept-volatility-clustering"
+  ],
+  "methodIds": [
+    "method-stochastic-modeling",
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "GBM stochastic differential equation",
+    "latex": "dS_t = \\mu S_t\\,dt + \\sigma S_t\\,dW_t \\;\\Rightarrow\\; S_t = S_0\\exp\\!\\Big(\\big(\\mu-\\tfrac{\\sigma^2}{2}\\big)t + \\sigma W_t\\Big)",
+    "description": "Price follows proportional drift plus proportional Brownian noise; the explicit solution is log-normal.",
+    "variables": [
+      {
+        "symbol": "S_t",
+        "meaning": "asset price at time t"
+      },
+      {
+        "symbol": "\\mu",
+        "meaning": "expected rate of return (drift)"
+      },
+      {
+        "symbol": "\\sigma",
+        "meaning": "volatility"
+      },
+      {
+        "symbol": "W_t",
+        "meaning": "standard Wiener process"
+      }
+    ]
+  },
+  "limitations": "Real returns violate GBM: volatility clusters and changes over time, return distributions have fat tails and skew, prices jump, and implied volatilities form a smile. Using GBM for tail risk badly underestimates the probability of crashes such as October 1987.",
+  "references": [
+    {
+      "title": "Stochastic Calculus for Finance II: Continuous-Time Models",
+      "authors": [
+        "Steven E. Shreve"
+      ],
+      "type": "book",
+      "year": 2004,
+      "publisher": "Springer"
+    },
+    {
+      "title": "The Pricing of Options and Corporate Liabilities",
+      "authors": [
+        "Fischer Black",
+        "Myron Scholes"
+      ],
+      "type": "article",
+      "year": 1973,
+      "venue": "Journal of Political Economy",
+      "doi": "10.1086/260062",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "log-normal",
+    "stock price model",
+    "SDE",
+    "random walk"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

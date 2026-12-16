@@ -1,0 +1,72 @@
+{
+  "id": "concept-similarity-network-fusion",
+  "slug": "similarity-network-fusion",
+  "name": "Similarity network fusion",
+  "aliases": [
+    "SNF"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-multi-omics-integration"
+  ],
+  "plainDefinition": "A method that builds a patient-similarity network from each type of data and then merges the networks so patients who look alike in several data types end up strongly linked.",
+  "scientificDefinition": "Similarity network fusion (SNF) constructs a sample-similarity matrix per data type with scaled exponential kernels, then iteratively updates each network by diffusing information through the others using local kNN-sparsified affinities, converging to a fused network that is clustered spectrally to define integrated subtypes.",
+  "purpose": "It integrates heterogeneous data types without requiring features on a common scale and is robust to noise in any single layer.",
+  "howItWorks": "For each view, pairwise distances become affinities W and a sparse local kernel S (k nearest neighbors). Each view's status matrix is updated as P^(v) ← S^(v)(mean of other views' P)S^(v)ᵀ for several iterations; the average is the fused network; spectral clustering defines groups; survival or clinical differences validate them.",
+  "whyItMatters": "SNF produced cancer subtypes with stronger survival separation than single-omics clustering in several tumor types.",
+  "example": "Fusing methylation, mRNA and miRNA networks for glioblastoma patients yields three subtypes with distinct survival and treatment response.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-pharmaceuticals"
+  ],
+  "relatedConceptIds": [
+    "concept-multi-omics-factor-analysis",
+    "concept-community-detection",
+    "concept-canonical-correlation-analysis"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "SNF update for two views",
+    "latex": "\\mathbf{P}^{(1)}_{t+1}=\\mathbf{S}^{(1)}\\mathbf{P}^{(2)}_{t}\\mathbf{S}^{(1)\\top},\\qquad \\mathbf{P}^{(2)}_{t+1}=\\mathbf{S}^{(2)}\\mathbf{P}^{(1)}_{t}\\mathbf{S}^{(2)\\top}",
+    "description": "Cross-diffusion of patient similarity between views using local kNN kernels S.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{P}^{(v)}",
+        "meaning": "full similarity (status) matrix of view v"
+      },
+      {
+        "symbol": "\\mathbf{S}^{(v)}",
+        "meaning": "sparse local affinity matrix"
+      }
+    ]
+  },
+  "limitations": "Results depend on kernel width, neighbor number and iterations; the method produces sample clusters but not directly interpretable feature contributions; and all samples must have all views.",
+  "references": [
+    {
+      "title": "Similarity network fusion for aggregating data types on a genomic scale",
+      "authors": [
+        "Bo Wang",
+        "Aziz M. Mezlini",
+        "Anna Goldenberg"
+      ],
+      "year": 2014,
+      "type": "article",
+      "venue": "Nature Methods",
+      "doi": "10.1038/nmeth.2810",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "patient similarity",
+    "network fusion",
+    "subtyping",
+    "spectral clustering"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

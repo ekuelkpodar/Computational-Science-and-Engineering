@@ -1,0 +1,318 @@
+{
+  "id": "discipline-probabilistic-programming",
+  "slug": "probabilistic-programming",
+  "name": "Probabilistic programming",
+  "acronym": "PPL",
+  "aliases": [
+    "Probabilistic programming languages",
+    "Bayesian programming"
+  ],
+  "primaryCategoryId": "category-03",
+  "categoryIds": [
+    "category-03"
+  ],
+  "summary": "Probabilistic programming lets scientists write statistical models as ordinary code and have general-purpose inference engines automatically compute posterior distributions and predictions.",
+  "beginnerExplanation": "Suppose you want to estimate how fast a disease spreads from incomplete case counts. You could describe, step by step, how you think the data were generated — infections, delays, reporting errors — but working out what that implies about the unknowns is mathematically hard. Probabilistic programming lets you write that story as a short program. The language then automatically runs clever algorithms that work backward from the data, telling you which values of the unknowns are plausible and how uncertain they are.",
+  "technicalExplanation": "A probabilistic programming language (PPL) extends a host language with primitives for sampling random variables and conditioning on observations, defining a joint density p(θ, y) whose posterior p(θ | y) is computed by a generic inference back end. Systems differ in model class and inference: Stan compiles a log-density over continuous parameters and uses NUTS-based Hamiltonian Monte Carlo plus variational and optimization modes; PyMC and NumPyro use JAX- or PyTensor-based automatic differentiation for HMC/NUTS and variational inference; Pyro and Gen support stochastic control flow, programmable inference and amortized inference with neural guides; Church/Anglican/WebPPL-style universal PPLs use trace-based MCMC and sequential Monte Carlo. Essential techniques include automatic differentiation, change-of-variables transforms for constrained parameters, reparameterization (non-centered hierarchical models), marginalization of discrete latents, and diagnostics such as R̂, effective sample size, divergences and posterior predictive checks within an iterative Bayesian workflow. Research addresses inference compilation, semantics of measure-theoretic programs, scalability to large data and simulator-based (likelihood-free) inference.",
+  "studies": "Languages, semantics, compilers and inference algorithms that represent probabilistic models as programs and automate Bayesian inference, model checking and prediction.",
+  "uses": [
+    "Fitting hierarchical Bayesian models in epidemiology, ecology and social science",
+    "Pharmacometric and clinical-trial models with full uncertainty quantification",
+    "Calibrating simulators and inverse problems with posterior distributions",
+    "Building Bayesian A/B-testing and forecasting systems",
+    "Cognitive-science models of human reasoning expressed as generative programs"
+  ],
+  "problemsSolved": [
+    "Hand-deriving and coding custom samplers for every new statistical model",
+    "Point estimates that hide parameter and prediction uncertainty",
+    "Difficulty combining multiple data sources and partial pooling in complex models",
+    "Unreliable inference that goes unnoticed without diagnostics"
+  ],
+  "buildIdeas": [
+    "A hierarchical model of radon levels across counties in PyMC with partial pooling",
+    "A Stan model of an SIR epidemic fitted to daily case counts",
+    "A Bayesian linear regression in NumPyro comparing NUTS with variational inference",
+    "A posterior predictive check dashboard with ArviZ"
+  ],
+  "inputs": [
+    "Generative model code with priors and likelihoods",
+    "Observed data",
+    "Inference algorithm choices and settings (warm-up, chains, step size)",
+    "Prior knowledge from domain experts"
+  ],
+  "outputs": [
+    "Posterior samples or variational approximations",
+    "Credible intervals and posterior predictive distributions",
+    "Convergence and fit diagnostics",
+    "Model comparison metrics such as LOO and WAIC"
+  ],
+  "howItWorks": {
+    "inputs": "The analyst writes a generative model of how data arise, with priors on unknowns.",
+    "model": "The program defines a joint probability density, transformed to an unconstrained space with automatic differentiation available.",
+    "processing": "Generic inference engines — HMC/NUTS, variational inference or sequential Monte Carlo — approximate the posterior.",
+    "outputs": "Posterior draws are summarized, checked with diagnostics and predictive checks, and used for decisions or revised models."
+  },
+  "conceptIds": [
+    "concept-bayes-theorem",
+    "concept-markov-chain-monte-carlo",
+    "concept-hamiltonian-monte-carlo",
+    "concept-variational-inference",
+    "concept-posterior-predictive-check",
+    "concept-effective-sample-size",
+    "concept-automatic-differentiation",
+    "concept-probabilistic-programming"
+  ],
+  "mathematicalFoundationIds": [
+    "math-bayesian-statistics",
+    "math-probability-theory",
+    "math-measure-theory",
+    "math-statistics",
+    "math-stochastic-processes"
+  ],
+  "algorithms": [
+    "No-U-Turn Sampler (NUTS)",
+    "Automatic differentiation variational inference (ADVI)",
+    "Sequential Monte Carlo",
+    "Gibbs sampling",
+    "Pareto-smoothed importance-sampling leave-one-out cross-validation"
+  ],
+  "models": [
+    "Hierarchical (multilevel) Bayesian models",
+    "Bayesian generalized linear models",
+    "State-space and ODE-based models",
+    "Gaussian process models"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-monte-carlo-simulation",
+    "method-uncertainty-quantification",
+    "method-machine-learning"
+  ],
+  "industries": [
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Population pharmacokinetic and dose-response models are fitted with Bayesian tools to quantify uncertainty for dosing and trial decisions."
+    },
+    {
+      "id": "industry-public-health",
+      "explanation": "Epidemic models written in Stan or PyMC estimate transmission and reporting parameters with credible intervals for policy."
+    },
+    {
+      "id": "industry-insurance",
+      "explanation": "Hierarchical Bayesian models pool claims experience across regions and product lines for robust pricing and reserving."
+    },
+    {
+      "id": "industry-digital-commerce",
+      "explanation": "Bayesian experimentation and demand models give decision-makers probabilities rather than p-values."
+    },
+    {
+      "id": "industry-scientific-research",
+      "explanation": "Researchers in astronomy, ecology and the social sciences use PPLs to fit custom models without writing bespoke samplers."
+    }
+  ],
+  "applications": [
+    "Hierarchical meta-analysis",
+    "Epidemic nowcasting",
+    "Bayesian calibration of mechanistic models",
+    "Sports and election forecasting",
+    "Marketing mix modeling"
+  ],
+  "toolIds": [
+    "tool-stan",
+    "tool-pymc",
+    "tool-numpyro",
+    "tool-pyro",
+    "tool-arviz",
+    "tool-julia"
+  ],
+  "datasets": [
+    "posteriordb collection of Bayesian models and reference posteriors",
+    "Radon (Minnesota) multilevel modeling data set"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-bayesian-computation",
+      "explanation": "Bayesian computation develops the samplers and approximations that PPLs automate."
+    },
+    {
+      "id": "discipline-probabilistic-artificial-intelligence",
+      "explanation": "Probabilistic AI uses PPLs to build generative models for reasoning under uncertainty."
+    },
+    {
+      "id": "discipline-computational-statistics",
+      "explanation": "Computational statistics supplies Monte Carlo methods and diagnostics embedded in inference engines."
+    },
+    {
+      "id": "discipline-uncertainty-quantification",
+      "explanation": "PPLs are a principal tool for Bayesian calibration and uncertainty propagation in simulation models."
+    },
+    {
+      "id": "discipline-computational-pharmacometrics",
+      "explanation": "Pharmacometric models are routinely implemented in Stan and related tools for Bayesian population analysis."
+    }
+  ],
+  "prerequisites": [
+    "Probability distributions and Bayes' theorem",
+    "Regression modeling",
+    "Programming in Python, R or Julia",
+    "Basic calculus and linear algebra"
+  ],
+  "prerequisiteIds": [
+    "math-bayesian-statistics",
+    "math-probability-theory",
+    "discipline-bayesian-computation"
+  ],
+  "limitations": [
+    "Inference can be slow or fail for large data sets, multimodal posteriors or difficult geometries such as hierarchical funnels.",
+    "Discrete latent variables are not supported by gradient-based samplers without marginalization.",
+    "Users can write models that compile and run but are misspecified or unidentifiable; automation does not replace statistical judgment.",
+    "Variational approximations may underestimate uncertainty."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Bayesian statistician",
+    "Data scientist",
+    "Pharmacometrician",
+    "Probabilistic-programming language developer"
+  ],
+  "computationalRequirements": "Most models run on a laptop in minutes; large hierarchical models and big data benefit from multicore CPUs or GPUs (e.g. NumPyro on JAX).",
+  "learningResources": [
+    {
+      "title": "Statistical Rethinking",
+      "type": "book",
+      "authors": [
+        "Richard McElreath"
+      ]
+    },
+    {
+      "title": "Bayesian Data Analysis",
+      "type": "book",
+      "authors": [
+        "Andrew Gelman",
+        "John B. Carlin",
+        "Hal S. Stern",
+        "David B. Dunson",
+        "Aki Vehtari",
+        "Donald B. Rubin"
+      ]
+    },
+    {
+      "title": "Stan User's Guide",
+      "type": "documentation",
+      "provider": "Stan Development Team",
+      "url": "https://mc-stan.org/"
+    },
+    {
+      "title": "PyMC documentation and example gallery",
+      "type": "documentation",
+      "provider": "PyMC developers"
+    }
+  ],
+  "references": [
+    {
+      "title": "Stan: A probabilistic programming language",
+      "authors": [
+        "Bob Carpenter",
+        "Andrew Gelman",
+        "Matthew D. Hoffman",
+        "Daniel Lee",
+        "Ben Goodrich",
+        "Michael Betancourt",
+        "Marcus Brubaker",
+        "Jiqiang Guo",
+        "Peter Li",
+        "Allen Riddell"
+      ],
+      "year": 2017,
+      "type": "article",
+      "venue": "Journal of Statistical Software",
+      "peerReviewed": true
+    },
+    {
+      "title": "The No-U-Turn Sampler: Adaptively setting path lengths in Hamiltonian Monte Carlo",
+      "authors": [
+        "Matthew D. Hoffman",
+        "Andrew Gelman"
+      ],
+      "year": 2014,
+      "type": "article",
+      "venue": "Journal of Machine Learning Research",
+      "peerReviewed": true
+    },
+    {
+      "title": "Bayesian Data Analysis",
+      "authors": [
+        "Andrew Gelman",
+        "John B. Carlin",
+        "Hal S. Stern",
+        "David B. Dunson",
+        "Aki Vehtari",
+        "Donald B. Rubin"
+      ],
+      "year": 2013,
+      "type": "book",
+      "publisher": "CRC Press"
+    },
+    {
+      "title": "An Introduction to Probabilistic Programming",
+      "authors": [
+        "Jan-Willem van de Meent",
+        "Brooks Paige",
+        "Hongseok Yang",
+        "Frank Wood"
+      ],
+      "year": 2018,
+      "type": "preprint",
+      "venue": "arXiv"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Posterior defined by a probabilistic program",
+      "latex": "p(\\theta \\mid y) \\propto p(y \\mid \\theta)\\, p(\\theta)",
+      "description": "The program specifies prior and likelihood; inference computes the normalized posterior.",
+      "variables": [
+        {
+          "symbol": "\\theta",
+          "meaning": "latent parameters"
+        },
+        {
+          "symbol": "y",
+          "meaning": "observed data"
+        }
+      ]
+    },
+    {
+      "name": "Evidence lower bound (ELBO)",
+      "latex": "\\mathcal{L}(\\phi) = \\mathbb{E}_{q_\\phi(\\theta)}\\big[\\log p(y,\\theta) - \\log q_\\phi(\\theta)\\big] \\le \\log p(y)",
+      "description": "Objective maximized by variational inference to fit an approximating distribution q.",
+      "variables": [
+        {
+          "symbol": "q_\\phi",
+          "meaning": "variational approximation with parameters φ"
+        },
+        {
+          "symbol": "p(y,\\theta)",
+          "meaning": "joint density defined by the program"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-probability",
+    "engine-statistical",
+    "engine-uncertainty-quantification",
+    "engine-scientific-inference"
+  ],
+  "keywords": [
+    "Stan",
+    "PyMC",
+    "Bayesian inference",
+    "MCMC",
+    "HMC",
+    "variational inference"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

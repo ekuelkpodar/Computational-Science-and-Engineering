@@ -1,0 +1,70 @@
+{
+  "id": "concept-langevin-dynamics",
+  "slug": "langevin-dynamics",
+  "name": "Langevin dynamics",
+  "aliases": [
+    "Stochastic dynamics",
+    "Langevin thermostat"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-soft-matter-physics",
+    "discipline-computational-statistical-mechanics"
+  ],
+  "plainDefinition": "A way of simulating particles that also feel a gentle drag and random kicks from an invisible surrounding liquid, which keeps them at the right temperature without simulating every solvent molecule.",
+  "scientificDefinition": "Langevin dynamics augments Newton's equations with a friction force −γm v and a Gaussian white-noise force whose variance 2γm k_BT is fixed by the fluctuation–dissipation theorem; the resulting stochastic differential equations sample the canonical ensemble, and in the high-friction limit reduce to Brownian (overdamped) dynamics.",
+  "purpose": "It acts both as a thermostat in molecular dynamics and as a physical model of particles in an implicit solvent, such as colloids and coarse-grained polymers.",
+  "howItWorks": "At each time step, deterministic forces from the potential are combined with a velocity-proportional damping term and a random force drawn from a Gaussian distribution. Splitting integrators such as BAOAB treat the stochastic Ornstein–Uhlenbeck part exactly and the Hamiltonian parts with Verlet steps.",
+  "whyItMatters": "It provides robust temperature control, models diffusion and thermal activation over barriers, and is a basis of stochastic sampling algorithms in statistics and machine learning.",
+  "example": "A coarse-grained polymer in implicit water simulated with Langevin dynamics at γ = 1 ps⁻¹ equilibrates its radius of gyration without explicit water molecules, saving most of the computational cost.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-chemicals",
+    "industry-materials-science"
+  ],
+  "relatedConceptIds": [
+    "concept-dissipative-particle-dynamics",
+    "concept-coarse-grained-model",
+    "concept-detailed-balance",
+    "concept-bead-spring-polymer-model"
+  ],
+  "methodIds": [
+    "method-molecular-simulation",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Langevin equation",
+    "latex": "m\\ddot{\\mathbf{r}} = -\\nabla U(\\mathbf{r}) - \\gamma m\\dot{\\mathbf{r}} + \\sqrt{2\\gamma m k_B T}\\,\\boldsymbol{\\eta}(t)",
+    "description": "Newtonian dynamics with friction and thermal noise; η is unit Gaussian white noise.",
+    "variables": [
+      {
+        "symbol": "U",
+        "meaning": "potential energy"
+      },
+      {
+        "symbol": "\\gamma",
+        "meaning": "friction coefficient"
+      },
+      {
+        "symbol": "k_B T",
+        "meaning": "thermal energy"
+      },
+      {
+        "symbol": "\\boldsymbol\\eta",
+        "meaning": "white noise"
+      }
+    ]
+  },
+  "limitations": "Implicit-solvent friction neglects hydrodynamic interactions and distorts dynamics, so kinetic properties such as diffusion coefficients depend on the arbitrary friction value.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "thermostat",
+    "stochastic differential equation",
+    "Brownian motion",
+    "fluctuation–dissipation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

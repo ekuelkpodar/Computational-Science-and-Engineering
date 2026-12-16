@@ -1,0 +1,275 @@
+{
+  "id": "discipline-computational-factory-simulation",
+  "slug": "computational-factory-simulation",
+  "name": "Computational factory simulation",
+  "aliases": [
+    "Manufacturing system simulation",
+    "Production simulation",
+    "Plant simulation"
+  ],
+  "primaryCategoryId": "category-27",
+  "categoryIds": [
+    "category-27"
+  ],
+  "summary": "Computational factory simulation builds stochastic, time-stepped virtual replicas of production systems to predict throughput, lead time, utilization and buffer needs before physical changes are made.",
+  "beginnerExplanation": "Picture a video game version of a factory in which parts arrive, wait in line, get processed by machines, and occasionally machines break down. Factory simulation builds exactly that on a computer, using random numbers to mimic real-life unpredictability. Managers can ask what happens if they add a robot, change the shift pattern or double orders next month, and watch the virtual factory run months of production in minutes. Because nothing real is moved or bought, risky ideas can be tested cheaply and the best one chosen with evidence.",
+  "technicalExplanation": "Factory simulation is dominated by discrete-event simulation (DES), in which state changes occur at event times held in a future event list ordered by timestamp; process-interaction and event-scheduling world views are implemented in tools such as SimPy, Arena, AnyLogic and Plant Simulation. Entities (parts, orders, AGVs) flow through resources with stochastic processing times, breakdowns (MTBF/MTTR), setups and routing logic; input models are fitted distributions validated with goodness-of-fit tests or empirical traces. Because outputs are autocorrelated random variables, statistically valid analysis requires warm-up deletion (Welch's method, MSER), independent replications or batch means, and confidence intervals; variance-reduction techniques such as common random numbers sharpen comparisons of alternatives, and ranking-and-selection procedures pick the best design. Simulation optimization couples models with metaheuristics or Bayesian optimization to tune buffers and dispatching rules. Queueing-network approximations (Jackson networks, mean-value analysis, decomposition) provide fast cross-checks. Hybrid models add agent-based behaviors for AGVs and operators or continuous system-dynamics elements, and simulation-based digital twins are re-initialized from MES state for short-term what-if forecasting. Verification and validation against historical throughput and cycle-time data is essential.",
+  "studies": "The dynamic, stochastic behavior of production systems — flows of parts, resources, failures, setups and control rules — and how design choices change throughput, lead time and inventory.",
+  "uses": [
+    "Evaluating new line layouts and automation investments before purchase",
+    "Sizing buffers between unreliable machines",
+    "Testing dispatching and release rules",
+    "Planning AGV fleets and material-handling systems",
+    "Short-term what-if forecasting with a simulation-based digital twin"
+  ],
+  "problemsSolved": [
+    "Unexpected throughput shortfalls after a new line is commissioned",
+    "Buffers that are too small (blocking, starving) or too large (excess WIP)",
+    "Congestion of shared transport resources such as forklifts or AGVs",
+    "Uncertainty about whether capacity will meet a demand ramp-up"
+  ],
+  "buildIdeas": [
+    "A SimPy model of a five-machine serial line with random failures and finite buffers, validated against an analytical two-machine line",
+    "A comparison of FIFO, SPT and EDD dispatching rules using common random numbers",
+    "A small simulation-optimization loop that tunes buffer sizes with Bayesian optimization"
+  ],
+  "inputs": [
+    "Process routings and cycle-time distributions",
+    "Machine failure and repair data",
+    "Product mix and order arrival patterns",
+    "Layout, transport times and resource counts",
+    "Control logic and shift calendars"
+  ],
+  "outputs": [
+    "Throughput and cycle-time distributions",
+    "Resource utilization, blocking and starvation statistics",
+    "WIP and buffer-occupancy profiles",
+    "Confidence intervals and rankings of alternative designs"
+  ],
+  "howItWorks": {
+    "inputs": "Routings, stochastic processing and failure data, demand patterns and control rules are collected and fitted to distributions.",
+    "model": "A discrete-event model represents entities, resources, queues and events, optionally with agent-based or continuous components.",
+    "processing": "Random-number streams drive event execution; warm-up is removed and multiple replications produce statistically independent estimates.",
+    "outputs": "Performance measures with confidence intervals are compared across scenarios to choose a design or policy."
+  },
+  "conceptIds": [
+    "concept-future-event-list",
+    "concept-warm-up-period",
+    "concept-mm1-queue",
+    "concept-independent-replications",
+    "concept-littles-law",
+    "concept-kingmans-formula"
+  ],
+  "mathematicalFoundationIds": [
+    "math-queueing-theory",
+    "math-probability-theory",
+    "math-stochastic-processes",
+    "math-statistics"
+  ],
+  "algorithms": [
+    "Next-event time-advance algorithm",
+    "Inverse-transform and acceptance–rejection variate generation",
+    "Welch and MSER warm-up detection",
+    "Ranking-and-selection procedures (e.g. KN)"
+  ],
+  "models": [
+    "Discrete-event simulation models",
+    "Jackson open queueing networks",
+    "Two-machine finite-buffer line models",
+    "Hybrid agent-based/DES models"
+  ],
+  "methodIds": [
+    "method-discrete-event-simulation",
+    "method-monte-carlo-simulation",
+    "method-agent-based-modeling",
+    "method-statistical-inference",
+    "method-digital-twins",
+    "method-verification-and-validation"
+  ],
+  "industries": [
+    {
+      "id": "industry-automotive",
+      "explanation": "Body, paint and final-assembly shops are simulated to size conveyors and buffers before multi-million-dollar line investments."
+    },
+    {
+      "id": "industry-semiconductor-manufacturing",
+      "explanation": "Re-entrant wafer fabs with hundreds of tools rely on simulation to evaluate dispatching and predict cycle time."
+    },
+    {
+      "id": "industry-logistics",
+      "explanation": "Distribution centers simulate conveyors, sorters and pickers to verify peak-season throughput."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Batch and packaging lines are simulated to plan capacity and cleaning schedules."
+    },
+    {
+      "id": "industry-food-and-beverage",
+      "explanation": "Bottling and packaging lines use simulation to balance high-speed machines with accumulation tables."
+    }
+  ],
+  "applications": [
+    "Virtual commissioning of a new assembly line",
+    "Wafer-fab cycle-time prediction",
+    "Warehouse sortation system design",
+    "AGV fleet sizing"
+  ],
+  "toolIds": [
+    "tool-simpy",
+    "tool-arena-simulation",
+    "tool-anylogic",
+    "tool-python",
+    "tool-numpy",
+    "tool-optuna"
+  ],
+  "datasets": [
+    "MES event logs and machine state histories",
+    "SEMATECH/MIMAC semiconductor fab test data sets"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-industrial-engineering",
+      "explanation": "Industrial engineers use factory simulation as their main analysis tool for system design."
+    },
+    {
+      "id": "discipline-computational-scheduling",
+      "explanation": "Scheduling and dispatching policies are evaluated in simulated factories."
+    },
+    {
+      "id": "discipline-stochastic-simulation",
+      "explanation": "Stochastic simulation provides the random-variate generation and output-analysis theory used here."
+    },
+    {
+      "id": "discipline-digital-twin-engineering",
+      "explanation": "Simulation models become operational digital twins when synchronized with live plant data."
+    },
+    {
+      "id": "discipline-computational-operations-research",
+      "explanation": "Queueing theory and simulation optimization connect factory simulation to operations research."
+    }
+  ],
+  "prerequisites": [
+    "Probability and statistics",
+    "Queueing theory basics",
+    "Programming (Python or a simulation language)",
+    "Manufacturing systems fundamentals"
+  ],
+  "prerequisiteIds": [
+    "math-probability-theory",
+    "math-queueing-theory",
+    "method-discrete-event-simulation"
+  ],
+  "limitations": [
+    "Models are labor-intensive to build and validate and can become outdated as the plant changes.",
+    "Results depend on input distributions that are often fitted to sparse or biased data.",
+    "Simulation estimates performance but does not by itself find optimal designs; optimization over many scenarios is costly.",
+    "Human decision-making and informal workarounds on the shop floor are hard to represent."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Simulation engineer",
+    "Manufacturing systems analyst",
+    "Industrial engineer",
+    "Digital twin developer"
+  ],
+  "computationalRequirements": "Typical models run in seconds to minutes per replication on a workstation; simulation optimization with thousands of replications benefits from parallel cloud execution.",
+  "learningResources": [
+    {
+      "title": "Simulation Modeling and Analysis",
+      "type": "book",
+      "authors": [
+        "Averill M. Law"
+      ]
+    },
+    {
+      "title": "Discrete-Event System Simulation",
+      "type": "book",
+      "authors": [
+        "Jerry Banks",
+        "John S. Carson",
+        "Barry L. Nelson",
+        "David M. Nicol"
+      ]
+    },
+    {
+      "title": "SimPy documentation",
+      "type": "documentation",
+      "provider": "SimPy"
+    }
+  ],
+  "references": [
+    {
+      "title": "Simulation Modeling and Analysis",
+      "authors": [
+        "Averill M. Law"
+      ],
+      "year": 2015,
+      "type": "book",
+      "publisher": "McGraw-Hill"
+    },
+    {
+      "title": "Discrete-Event System Simulation",
+      "authors": [
+        "Jerry Banks",
+        "John S. Carson",
+        "Barry L. Nelson",
+        "David M. Nicol"
+      ],
+      "year": 2010,
+      "type": "book",
+      "publisher": "Pearson"
+    },
+    {
+      "title": "Factory Physics",
+      "authors": [
+        "Wallace J. Hopp",
+        "Mark L. Spearman"
+      ],
+      "year": 2008,
+      "type": "book",
+      "publisher": "Waveland Press"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Confidence interval from independent replications",
+      "latex": "\\bar{Y} \\pm t_{n-1,1-\\alpha/2}\\,\\frac{S}{\\sqrt{n}}",
+      "description": "Interval estimate for a mean performance measure from n independent replications with sample mean and standard deviation.",
+      "variables": [
+        {
+          "symbol": "\\bar{Y}",
+          "meaning": "mean of replication averages"
+        },
+        {
+          "symbol": "S",
+          "meaning": "sample standard deviation across replications"
+        },
+        {
+          "symbol": "n",
+          "meaning": "number of replications"
+        },
+        {
+          "symbol": "t",
+          "meaning": "Student t quantile"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-simulation",
+    "engine-statistical",
+    "engine-optimization"
+  ],
+  "keywords": [
+    "discrete-event simulation",
+    "production line",
+    "buffers",
+    "throughput",
+    "AnyLogic",
+    "SimPy",
+    "virtual commissioning"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,71 @@
+{
+  "id": "concept-microkinetic-modeling",
+  "slug": "microkinetic-modeling",
+  "name": "Microkinetic modeling",
+  "aliases": [
+    "MKM",
+    "elementary-step kinetic modeling"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-reaction-engineering",
+    "discipline-computational-industrial-chemistry"
+  ],
+  "plainDefinition": "Building a reaction model from every individual molecular step — adsorption, surface reaction, desorption — instead of a single overall rate formula.",
+  "scientificDefinition": "Microkinetic modeling constructs a network of elementary steps with rate constants from transition-state theory or experiment and solves the coupled mass-action rate equations for surface coverages and gas-phase species, typically at steady state, yielding turnover frequencies, rate-determining steps and degrees of rate control without assuming a rate-limiting step a priori.",
+  "purpose": "It connects atomistic calculations of catalysts to measurable reactor-scale rates and selectivities, and reveals which step and intermediate control catalytic performance.",
+  "howItWorks": "Elementary steps are listed with forward and reverse rate constants computed from DFT energies via the Eyring equation and partition functions. Site-balance and coverage ODEs are integrated to steady state with stiff solvers. Sensitivity analysis gives Campbell's degree of rate control for each step, and the model is embedded in reactor balances.",
+  "whyItMatters": "It provides a mechanistic route to design catalysts and conditions instead of fitting empirical rate laws that cannot extrapolate.",
+  "example": "A microkinetic model of ammonia synthesis on ruthenium identifies N2 dissociation as the step with highest degree of rate control at industrial conditions.",
+  "industryIds": [
+    "industry-chemicals",
+    "industry-energy",
+    "industry-oil-and-gas"
+  ],
+  "relatedConceptIds": [
+    "concept-transition-state-theory",
+    "concept-arrhenius-equation",
+    "concept-sabatier-principle",
+    "concept-density-functional-theory",
+    "concept-kinetic-monte-carlo"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-molecular-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Surface-coverage rate equation",
+    "latex": "\\frac{d\\theta_j}{dt} = \\sum_s \\nu_{j,s}\\left(k_s^{+}\\prod_{i}\\theta_i^{a_{i,s}}p_i^{b_{i,s}} - k_s^{-}\\prod_i \\theta_i^{c_{i,s}}p_i^{d_{i,s}}\\right)",
+    "description": "Each surface intermediate's coverage changes by the net rates of all elementary steps in which it participates (mass-action kinetics).",
+    "variables": [
+      {
+        "symbol": "\\theta_j",
+        "meaning": "fractional coverage of intermediate j"
+      },
+      {
+        "symbol": "\\nu_{j,s}",
+        "meaning": "stoichiometric coefficient in step s"
+      },
+      {
+        "symbol": "k_s^{\\pm}",
+        "meaning": "forward and reverse rate constants"
+      },
+      {
+        "symbol": "p_i",
+        "meaning": "partial pressures"
+      }
+    ]
+  },
+  "limitations": "Predicted rates are exponentially sensitive to DFT energy errors; adsorbate–adsorbate interactions, surface restructuring and multiple site types are hard to capture, and mean-field assumptions can fail where kinetic Monte Carlo is needed.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "catalysis",
+    "elementary steps",
+    "turnover frequency",
+    "degree of rate control"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

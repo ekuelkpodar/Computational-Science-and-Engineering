@@ -1,0 +1,73 @@
+{
+  "id": "concept-burrows-wheeler-transform",
+  "slug": "burrows-wheeler-transform",
+  "name": "Burrows–Wheeler transform",
+  "aliases": [
+    "BWT",
+    "FM-index"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-genomics",
+    "discipline-computational-metagenomics"
+  ],
+  "plainDefinition": "A reversible way of rearranging the letters of a text so that repeated patterns cluster together, which makes huge genomes both compressible and quickly searchable.",
+  "scientificDefinition": "The Burrows–Wheeler transform (BWT) of a string T$ is the last column of the lexicographically sorted matrix of all its cyclic rotations; combined with occurrence tables and a sampled suffix array it forms the FM-index, which supports backward search for exact pattern occurrences in time proportional to pattern length.",
+  "purpose": "It allows a whole reference genome to be indexed in modest memory so that billions of reads can be located rapidly.",
+  "howItWorks": "All rotations of the text are sorted and the last characters are kept. Because characters preceding identical contexts cluster, the result compresses well. The LF-mapping property links each character in the last column to its position in the first column, so a pattern can be matched from its last letter backward, narrowing a suffix-array interval at each step.",
+  "whyItMatters": "BWT-based aligners such as BWA and Bowtie made routine human genome resequencing computationally practical on ordinary servers.",
+  "example": "The BWT of 'banana$' is 'annb$aa'; searching for 'ana' in its FM-index returns two occurrences after three backward-search steps.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-biotechnology"
+  ],
+  "relatedConceptIds": [
+    "concept-read-mapping",
+    "concept-sequence-alignment"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "LF-mapping for backward search",
+    "latex": "\\mathrm{LF}(i) = C[L_i] + \\mathrm{Occ}(L_i, i)",
+    "description": "Maps row i of the last column L to the row of the same character occurrence in the first column, enabling backward traversal of the text.",
+    "variables": [
+      {
+        "symbol": "L_i",
+        "meaning": "character at row i of the BWT"
+      },
+      {
+        "symbol": "C[c]",
+        "meaning": "number of characters in the text smaller than c"
+      },
+      {
+        "symbol": "\\mathrm{Occ}(c,i)",
+        "meaning": "occurrences of c in L before row i"
+      }
+    ]
+  },
+  "limitations": "The FM-index handles exact matches efficiently but mismatches and gaps require backtracking or seeding heuristics; building the index for very large or highly variable pangenomes remains memory-intensive.",
+  "references": [
+    {
+      "title": "A block-sorting lossless data compression algorithm",
+      "authors": [
+        "Michael Burrows",
+        "David J. Wheeler"
+      ],
+      "year": 1994,
+      "type": "report",
+      "publisher": "Digital Equipment Corporation Systems Research Center"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "FM-index",
+    "suffix array",
+    "string indexing",
+    "compression"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

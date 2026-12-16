@@ -1,0 +1,81 @@
+{
+  "id": "concept-lateral-boundary-relaxation",
+  "slug": "lateral-boundary-relaxation",
+  "name": "Lateral boundary relaxation",
+  "aliases": [
+    "Davies relaxation",
+    "Boundary nudging"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-regional-climate-modeling",
+    "discipline-numerical-weather-prediction"
+  ],
+  "plainDefinition": "A way of smoothly blending a regional model's edges with the larger-scale model that drives it, so weather can flow in and out without causing artificial bumps or reflections.",
+  "scientificDefinition": "Lateral boundary relaxation (Davies relaxation) adds a nudging term −K(x)(ψ − ψ_LBC) within a buffer zone of a limited-area model, with relaxation coefficients decreasing inward from the boundary, to impose driving-model fields while damping reflections and noise from the ill-posed open-boundary problem.",
+  "purpose": "It is the standard method for supplying boundary conditions in regional climate and limited-area weather models.",
+  "howItWorks": "Driving-model fields are interpolated in space and time to the regional grid's outer rows. In a buffer zone typically 5–15 points wide, prognostic variables are relaxed toward these fields with weights that taper (e.g. exponentially or with tanh profiles) toward the interior, and sometimes complemented by spectral nudging of large scales throughout the domain.",
+  "whyItMatters": "Poor boundary treatment causes noise and drift that contaminate regional climate signals; well-designed relaxation keeps the regional model consistent with its driver.",
+  "example": "A regional model with a 10-point Davies relaxation zone lets a mid-latitude cyclone enter smoothly from the driving global model without spurious gravity waves.",
+  "industryIds": [
+    "industry-weather-forecasting",
+    "industry-energy",
+    "industry-agriculture"
+  ],
+  "relatedConceptIds": [
+    "concept-dynamical-downscaling",
+    "concept-convection-permitting-model",
+    "concept-primitive-equations"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Davies relaxation",
+    "latex": "\\frac{\\partial \\psi}{\\partial t} = \\mathcal{F}(\\psi) - K(x)\\left( \\psi - \\psi_{\\mathrm{LBC}} \\right)",
+    "description": "Model tendency plus a relaxation term toward boundary data with coefficient K decreasing away from the boundary.",
+    "variables": [
+      {
+        "symbol": "\\psi",
+        "meaning": "prognostic variable"
+      },
+      {
+        "symbol": "\\mathcal{F}",
+        "meaning": "model tendency"
+      },
+      {
+        "symbol": "K(x)",
+        "meaning": "relaxation coefficient"
+      },
+      {
+        "symbol": "\\psi_{\\mathrm{LBC}}",
+        "meaning": "driving (boundary) field"
+      }
+    ]
+  },
+  "limitations": "The open-boundary problem remains mathematically ill-posed, inconsistencies between driving and regional physics accumulate near boundaries, and domain size influences results.",
+  "references": [
+    {
+      "title": "A lateral boundary formulation for multi-level prediction models",
+      "authors": [
+        "H. C. Davies"
+      ],
+      "year": 1976,
+      "type": "article",
+      "venue": "Quarterly Journal of the Royal Meteorological Society",
+      "doi": "10.1002/qj.49710243303",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "limited-area model",
+    "boundary conditions",
+    "nesting",
+    "nudging"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

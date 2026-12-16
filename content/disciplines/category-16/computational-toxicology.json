@@ -1,0 +1,254 @@
+{
+  "id": "discipline-computational-toxicology",
+  "slug": "computational-toxicology",
+  "name": "Computational toxicology",
+  "acronym": "CompTox",
+  "aliases": [
+    "In silico toxicology",
+    "Predictive toxicology"
+  ],
+  "primaryCategoryId": "category-16",
+  "categoryIds": [
+    "category-16"
+  ],
+  "summary": "Computational toxicology predicts the harmful effects of drugs and chemicals from their structure, in vitro assay results and biological mechanisms, reducing reliance on animal testing.",
+  "beginnerExplanation": "Before a new medicine, pesticide or cosmetic ingredient is used, someone has to ask whether it could damage the liver, the heart or DNA. Testing every chemical in animals is slow, expensive and ethically troubling. Computational toxicology looks for patterns instead: certain chemical groups are known to react with DNA, and similar molecules often have similar hazards. Computers learn these patterns from thousands of previously tested substances and flag likely problems in new ones, so experiments can focus on the chemicals that really need them.",
+  "technicalExplanation": "Computational toxicology combines structure–activity modeling, high-throughput in vitro data and mechanistic biology to estimate hazard and risk. Expert-rule systems encode structural alerts (e.g. aromatic nitro groups, Michael acceptors) for mutagenicity and sensitization; statistical QSAR models — random forests, gradient boosting, support vector machines and graph neural networks trained on curated endpoints such as Ames mutagenicity, hERG inhibition or drug-induced liver injury — provide complementary predictions, and regulatory guidance for mutagenic impurities accepts the combination of an expert-rule and a statistical system. Read-across fills data gaps by analog reasoning within chemical categories. Model credibility is assessed through the OECD QSAR validation principles: a defined endpoint, unambiguous algorithm, applicability domain, appropriate measures of fit and predictivity, and mechanistic interpretation. Mechanistic frameworks such as adverse outcome pathways (AOPs) link molecular initiating events to adverse outcomes, while high-throughput toxicokinetics and in vitro–in vivo extrapolation convert bioactive concentrations into oral equivalent doses. Dose–response analysis uses benchmark-dose modeling rather than no-observed-adverse-effect levels. Class imbalance, noisy labels and assay-to-outcome translation are key technical challenges.",
+  "studies": "How chemical structure, exposure and biological mechanisms determine toxic outcomes such as mutagenicity, organ toxicity, cardiotoxicity, endocrine disruption and skin sensitization.",
+  "uses": [
+    "Screening drug candidates and impurities for mutagenicity and cardiac ion-channel liabilities",
+    "Prioritizing environmental and industrial chemicals for further testing",
+    "Filling data gaps for regulatory submissions by read-across from tested analogs",
+    "Organizing mechanistic knowledge into adverse outcome pathways",
+    "Estimating points of departure for risk assessment from dose–response data"
+  ],
+  "problemsSolved": [
+    "Tens of thousands of chemicals in commerce with little or no toxicity data",
+    "Late-stage drug failures caused by toxicity that could have been flagged earlier",
+    "Ethical pressure and legal requirements to reduce animal testing",
+    "Difficulty translating in vitro assay concentrations into human-relevant doses"
+  ],
+  "buildIdeas": [
+    "An Ames mutagenicity classifier with RDKit fingerprints and an explicit applicability-domain check",
+    "A structural-alert matcher that highlights reactive substructures using SMARTS patterns",
+    "A benchmark-dose fitting tool comparing several dose–response models"
+  ],
+  "inputs": [
+    "Chemical structures (SMILES, SDF)",
+    "Curated toxicity endpoints (Ames, hERG, hepatotoxicity)",
+    "High-throughput screening assay results",
+    "Toxicokinetic parameters",
+    "Mechanistic pathway knowledge"
+  ],
+  "outputs": [
+    "Hazard classifications and probabilities",
+    "Highlighted structural alerts",
+    "Read-across justifications",
+    "Benchmark doses and points of departure",
+    "Applicability-domain flags"
+  ],
+  "howItWorks": {
+    "inputs": "Chemical structures paired with toxicity labels or assay readouts, plus exposure and mechanistic information.",
+    "model": "Expert structural-alert rules, statistical QSAR and machine-learning classifiers, read-across analogs and mechanistic AOP networks.",
+    "processing": "Descriptors and fingerprints are computed, models are trained and validated with external test sets, and predictions are checked against the applicability domain.",
+    "outputs": "Hazard predictions with confidence and mechanistic rationale, used to prioritize testing or support regulatory assessments."
+  },
+  "conceptIds": [
+    "concept-qsar-model",
+    "concept-structural-alert",
+    "concept-applicability-domain",
+    "concept-read-across",
+    "concept-adverse-outcome-pathway",
+    "concept-benchmark-dose",
+    "concept-herg-channel-blockade",
+    "concept-molecular-fingerprint"
+  ],
+  "mathematicalFoundationIds": [
+    "math-statistics",
+    "math-probability-theory",
+    "math-graph-theory",
+    "math-ordinary-differential-equations"
+  ],
+  "algorithms": [
+    "Random forests and gradient boosting on molecular fingerprints",
+    "Graph neural networks for molecular property prediction",
+    "SMARTS substructure matching",
+    "k-nearest-neighbor read-across",
+    "Benchmark-dose model averaging"
+  ],
+  "models": [
+    "QSAR classification and regression models",
+    "Expert-rule structural alert systems",
+    "Adverse outcome pathway networks",
+    "High-throughput toxicokinetic models"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-statistical-inference",
+    "method-knowledge-representation",
+    "method-uncertainty-quantification"
+  ],
+  "industries": [
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Drug developers screen candidates and synthetic impurities for mutagenic and cardiac liabilities to avoid late failures and satisfy impurity guidelines."
+    },
+    {
+      "id": "industry-chemicals",
+      "explanation": "Chemical manufacturers use QSAR and read-across to meet registration requirements without testing every substance in animals."
+    },
+    {
+      "id": "industry-consumer-goods",
+      "explanation": "Cosmetics companies, which face animal-testing bans in some markets, rely on in silico and in vitro methods to assess skin sensitization."
+    },
+    {
+      "id": "industry-environmental-services",
+      "explanation": "Environmental agencies and consultancies prioritize pollutants and pesticides for monitoring based on predicted toxicity."
+    },
+    {
+      "id": "industry-government",
+      "explanation": "Regulators use computational screening to triage large chemical inventories for which experimental data are missing."
+    }
+  ],
+  "applications": [
+    "Mutagenic impurity assessment",
+    "Cardiac safety screening of drug candidates",
+    "Chemical prioritization for regulatory testing",
+    "Skin sensitization prediction for cosmetics"
+  ],
+  "toolIds": [
+    "tool-rdkit",
+    "tool-scikit-learn",
+    "tool-xgboost",
+    "tool-pytorch-geometric",
+    "tool-open-babel",
+    "tool-r"
+  ],
+  "datasets": [
+    "Tox21 assay data",
+    "US EPA ToxCast and CompTox Chemicals Dashboard",
+    "Ames mutagenicity benchmark collections",
+    "TDC (Therapeutics Data Commons) toxicity tasks"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-medicinal-chemistry",
+      "explanation": "Toxicity predictions feed back into molecular design to remove liabilities during optimization."
+    },
+    {
+      "id": "discipline-cheminformatics",
+      "explanation": "Provides the descriptors, fingerprints and similarity methods that QSAR toxicity models use."
+    },
+    {
+      "id": "discipline-computational-environmental-health",
+      "explanation": "Applies toxicity predictions to human exposure from environmental chemicals."
+    },
+    {
+      "id": "discipline-computational-pharmacokinetics",
+      "explanation": "Toxicokinetic models translate hazardous concentrations into exposures and doses."
+    },
+    {
+      "id": "discipline-computational-regulatory-science",
+      "explanation": "Defines how in silico toxicity evidence is validated and accepted in regulation."
+    }
+  ],
+  "prerequisites": [
+    "Organic chemistry fundamentals",
+    "Basic toxicology and pharmacology",
+    "Statistics and machine learning",
+    "Python with RDKit or similar cheminformatics toolkit"
+  ],
+  "prerequisiteIds": [
+    "math-statistics",
+    "method-machine-learning",
+    "discipline-cheminformatics"
+  ],
+  "limitations": [
+    "Training data are imbalanced, noisy and biased toward certain chemical classes, so predictions outside the applicability domain are unreliable.",
+    "Complex endpoints such as idiosyncratic liver injury or developmental toxicity involve mechanisms poorly captured by structure alone.",
+    "In vitro assay activity does not always translate into in vivo toxicity because of kinetics and metabolism.",
+    "Black-box models may be hard to justify to regulators without mechanistic interpretation."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Computational toxicologist",
+    "Regulatory toxicology scientist",
+    "Cheminformatics scientist",
+    "Chemical risk assessor"
+  ],
+  "computationalRequirements": "QSAR training and screening of large libraries runs comfortably on a workstation; deep graph models benefit from a GPU.",
+  "learningResources": [
+    {
+      "title": "US EPA CompTox Chemicals Dashboard",
+      "type": "website",
+      "provider": "US Environmental Protection Agency"
+    },
+    {
+      "title": "OECD QSAR Toolbox",
+      "type": "documentation",
+      "provider": "OECD"
+    },
+    {
+      "title": "RDKit documentation",
+      "type": "documentation",
+      "provider": "RDKit",
+      "url": "https://www.rdkit.org/docs/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Best practices for QSAR model development, validation, and exploitation",
+      "authors": [
+        "Alexander Tropsha"
+      ],
+      "type": "article",
+      "year": 2010,
+      "venue": "Molecular Informatics",
+      "doi": "10.1002/minf.201000061",
+      "peerReviewed": true
+    },
+    {
+      "title": "Adverse outcome pathways: a conceptual framework to support ecotoxicology research and risk assessment",
+      "authors": [
+        "Gerald T. Ankley",
+        "Richard S. Bennett",
+        "Russell J. Erickson",
+        "Dale J. Hoff",
+        "Michael W. Hornung",
+        "Rodney D. Johnson",
+        "David R. Mount",
+        "John W. Nichols",
+        "Christine L. Russom",
+        "Patricia K. Schmieder",
+        "Jose A. Serrrano",
+        "Joseph E. Tietge",
+        "Daniel L. Villeneuve"
+      ],
+      "type": "article",
+      "year": 2010,
+      "venue": "Environmental Toxicology and Chemistry",
+      "doi": "10.1002/etc.34",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [],
+  "engineIds": [
+    "engine-machine-learning",
+    "engine-knowledge-representation",
+    "engine-statistical",
+    "engine-uncertainty-quantification"
+  ],
+  "keywords": [
+    "toxicity prediction",
+    "QSAR",
+    "structural alerts",
+    "read-across",
+    "adverse outcome pathway",
+    "Tox21",
+    "mutagenicity",
+    "hERG"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

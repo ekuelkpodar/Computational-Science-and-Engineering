@@ -1,0 +1,97 @@
+{
+  "id": "concept-deeponet",
+  "slug": "deeponet",
+  "name": "DeepONet",
+  "aliases": [
+    "Deep operator network"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-neural-operators",
+    "discipline-physics-informed-machine-learning"
+  ],
+  "plainDefinition": "A neural network made of two parts — one that reads the input function and one that reads the location where you want the answer — combined to predict the output of a physical system for any input it is given.",
+  "scientificDefinition": "DeepONet (deep operator network) approximates a nonlinear operator G by G_θ(u)(y) = Σ_{k=1}^p b_k(u(x_1),…,u(x_m)) t_k(y) + b_0, where a branch network encodes the input function sampled at m fixed sensor locations and a trunk network encodes the query coordinate y; it is motivated by Chen and Chen's universal approximation theorem for operators.",
+  "purpose": "It learns solution operators of ODEs and PDEs from data, enabling fast evaluation for new inputs and arbitrary query points.",
+  "howItWorks": "Training data consist of input functions (e.g. forcing terms) and corresponding solution values at scattered points. The branch net turns sensor readings of the input into p coefficients; the trunk net turns a query location into p basis functions; their dot product is the prediction. Physics-informed DeepONets add PDE residual losses, reducing the need for paired solution data. Variants use POD bases for the trunk or multiple-input branches.",
+  "whyItMatters": "Because outputs can be queried anywhere, DeepONets suit problems with sparse sensors, irregular geometries and multi-physics coupling.",
+  "example": "A DeepONet trained on heat-source distributions and resulting temperature fields of a chip package predicts the temperature at any point for a new power map almost instantly, supporting rapid thermal-design iterations.",
+  "industryIds": [
+    "industry-electronics",
+    "industry-aerospace",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-fourier-neural-operator",
+    "concept-universal-approximation-theorem",
+    "concept-physics-informed-neural-network",
+    "concept-discretization-invariance"
+  ],
+  "methodIds": [
+    "method-scientific-machine-learning",
+    "method-model-reduction"
+  ],
+  "mathematicalRepresentation": {
+    "name": "DeepONet output",
+    "latex": "\\mathcal G_\\theta(u)(\\mathbf y) = \\sum_{k=1}^{p} b_k\\big(u(\\mathbf x_1),\\dots,u(\\mathbf x_m)\\big)\\, t_k(\\mathbf y) + b_0",
+    "description": "Inner product of branch-network coefficients and trunk-network basis functions.",
+    "variables": [
+      {
+        "symbol": "b_k",
+        "meaning": "branch network outputs"
+      },
+      {
+        "symbol": "t_k",
+        "meaning": "trunk network outputs"
+      },
+      {
+        "symbol": "\\mathbf x_1,\\dots,\\mathbf x_m",
+        "meaning": "fixed sensor locations"
+      },
+      {
+        "symbol": "\\mathbf y",
+        "meaning": "query location"
+      }
+    ]
+  },
+  "limitations": "The basic architecture requires inputs on fixed sensor locations, struggles with sharp or advection-dominated solutions, and generalizes poorly to inputs unlike the training distribution.",
+  "references": [
+    {
+      "title": "Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators",
+      "authors": [
+        "Lu Lu",
+        "Pengzhan Jin",
+        "Guofei Pang",
+        "Zhongqiang Zhang",
+        "George Em Karniadakis"
+      ],
+      "year": 2021,
+      "type": "article",
+      "venue": "Nature Machine Intelligence",
+      "doi": "10.1038/s42256-021-00302-5",
+      "peerReviewed": true
+    },
+    {
+      "title": "Universal approximation to nonlinear operators by neural networks with arbitrary activation functions and its application to dynamical systems",
+      "authors": [
+        "Tianping Chen",
+        "Hong Chen"
+      ],
+      "year": 1995,
+      "type": "article",
+      "venue": "IEEE Transactions on Neural Networks",
+      "doi": "10.1109/72.392253",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "operator learning",
+    "branch network",
+    "trunk network",
+    "PDE surrogate"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

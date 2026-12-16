@@ -1,0 +1,92 @@
+{
+  "id": "concept-message-passing-neural-network",
+  "slug": "message-passing-neural-network",
+  "name": "Message-passing neural network",
+  "aliases": [
+    "MPNN"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-graph-machine-learning",
+    "discipline-geometric-deep-learning"
+  ],
+  "plainDefinition": "A recipe for graph neural networks in which, round after round, every node sends a 'message' to its neighbors, collects the messages it receives and updates its own summary.",
+  "scientificDefinition": "The message-passing neural network (MPNN) framework defines a GNN by a message function M_t, an aggregation over neighbors and an update function U_t: m_v^{t+1} = Σ_{u∈N(v)} M_t(h_v^t, h_u^t, e_{uv}), h_v^{t+1} = U_t(h_v^t, m_v^{t+1}), followed by a readout ŷ = R({h_v^T}); graph convolutional networks, GraphSAGE, graph attention networks and graph networks are special cases.",
+  "purpose": "It unifies many graph architectures and provides a clear template for building GNNs for chemistry, physics and networks.",
+  "howItWorks": "For T rounds, every edge computes a message from its endpoint states and edge features; each node sums messages and updates its state with a neural network such as a GRU or MLP. Edge states may also be updated. Finally, a readout aggregates node states into a graph-level prediction. Choices of message and aggregation determine expressivity, symmetry properties and computational cost.",
+  "whyItMatters": "MPNNs set state-of-the-art results in molecular property prediction and form the core of learned mesh-based simulators and interatomic potentials.",
+  "example": "On the QM9 dataset of small organic molecules, an MPNN using interatomic distances as edge features predicts DFT-computed properties such as HOMO–LUMO gap far faster than running DFT.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-chemicals",
+    "industry-materials-science"
+  ],
+  "relatedConceptIds": [
+    "concept-graph-neural-network",
+    "concept-graph-network-simulator",
+    "concept-machine-learned-interatomic-potential"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-network-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "MPNN message and update",
+    "latex": "\\mathbf m_v^{t+1}=\\sum_{u\\in\\mathcal N(v)}M_t\\big(\\mathbf h_v^{t},\\mathbf h_u^{t},\\mathbf e_{uv}\\big),\\qquad \\mathbf h_v^{t+1}=U_t\\big(\\mathbf h_v^{t},\\mathbf m_v^{t+1}\\big)",
+    "description": "Messages from neighbors are summed and used to update each node's hidden state.",
+    "variables": [
+      {
+        "symbol": "M_t",
+        "meaning": "message function"
+      },
+      {
+        "symbol": "U_t",
+        "meaning": "update function"
+      },
+      {
+        "symbol": "\\mathbf e_{uv}",
+        "meaning": "edge features"
+      }
+    ]
+  },
+  "limitations": "Long-range interactions require many rounds, which causes over-smoothing and over-squashing; information is limited to what local aggregation can distinguish.",
+  "references": [
+    {
+      "title": "Neural message passing for quantum chemistry",
+      "authors": [
+        "Justin Gilmer",
+        "Samuel S. Schoenholz",
+        "Patrick F. Riley",
+        "Oriol Vinyals",
+        "George E. Dahl"
+      ],
+      "year": 2017,
+      "type": "article",
+      "venue": "Proceedings of the 34th International Conference on Machine Learning (ICML)",
+      "peerReviewed": true
+    },
+    {
+      "title": "Relational inductive biases, deep learning, and graph networks",
+      "authors": [
+        "Peter W. Battaglia",
+        "Jessica B. Hamrick",
+        "Victor Bapst",
+        "Alvaro Sanchez-Gonzalez",
+        "Vinicius Zambaldi"
+      ],
+      "year": 2018,
+      "type": "preprint",
+      "venue": "arXiv"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "MPNN",
+    "message passing",
+    "graph network",
+    "readout"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

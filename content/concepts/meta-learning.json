@@ -1,0 +1,92 @@
+{
+  "id": "concept-meta-learning",
+  "slug": "meta-learning",
+  "name": "Meta-learning",
+  "aliases": [
+    "Learning to learn"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-artificial-general-intelligence-research",
+    "discipline-deep-learning",
+    "discipline-reinforcement-learning"
+  ],
+  "plainDefinition": "'Learning to learn': training a system on many different tasks so that it becomes quick at picking up a brand-new task from only a few examples.",
+  "scientificDefinition": "Meta-learning optimizes a learning procedure across a distribution of tasks p(T) so that adaptation to a new task from few samples is fast; formulations include optimization-based methods such as MAML, min_θ Σ_T L_T(θ − α∇_θ L_T(θ)), metric-based methods (prototypical networks), black-box recurrent learners and in-context learning in large sequence models.",
+  "purpose": "It targets the data efficiency and adaptability that distinguish human learning, a central goal in AGI research and in applications with scarce data.",
+  "howItWorks": "Training is organized into episodes: each samples a task, a small support set and a query set. The inner loop adapts to the support set; the outer loop updates the meta-parameters to minimize loss on the query set after adaptation. In MAML this yields an initialization from which a few gradient steps suffice; in metric-based methods it yields an embedding where class prototypes separate well.",
+  "whyItMatters": "It enables few-shot classification, rapid robot adaptation and personalized models, and connects to the in-context learning of LLMs.",
+  "example": "A robot arm meta-trained on many simulated objects with different masses adapts its grasping policy to a never-seen heavy tool after a handful of trials.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-healthcare",
+    "industry-artificial-intelligence"
+  ],
+  "relatedConceptIds": [
+    "concept-transfer-learning",
+    "concept-in-context-learning",
+    "concept-catastrophic-forgetting"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "MAML objective",
+    "latex": "\\min_{\\theta}\\ \\sum_{\\mathcal T_i\\sim p(\\mathcal T)}\\mathcal L_{\\mathcal T_i}\\big(\\theta-\\alpha\\nabla_\\theta\\mathcal L_{\\mathcal T_i}(\\theta)\\big)",
+    "description": "Find an initialization that performs well after one gradient step on each task.",
+    "variables": [
+      {
+        "symbol": "\\theta",
+        "meaning": "meta-learned initialization"
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "inner-loop learning rate"
+      },
+      {
+        "symbol": "\\mathcal T_i",
+        "meaning": "task sampled from the task distribution"
+      }
+    ]
+  },
+  "limitations": "Meta-learning assumes new tasks resemble training tasks, second-order optimization is expensive and unstable, and benchmark gains often shrink against strong pretrained baselines.",
+  "references": [
+    {
+      "title": "Model-agnostic meta-learning for fast adaptation of deep networks",
+      "authors": [
+        "Chelsea Finn",
+        "Pieter Abbeel",
+        "Sergey Levine"
+      ],
+      "year": 2017,
+      "type": "article",
+      "venue": "Proceedings of the 34th International Conference on Machine Learning (ICML)",
+      "peerReviewed": true
+    },
+    {
+      "title": "Meta-learning in neural networks: a survey",
+      "authors": [
+        "Timothy Hospedales",
+        "Antreas Antoniou",
+        "Paul Micaelli",
+        "Amos Storkey"
+      ],
+      "year": 2022,
+      "type": "review",
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "doi": "10.1109/TPAMI.2021.3079209",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "learning to learn",
+    "MAML",
+    "few-shot learning",
+    "episodic training"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

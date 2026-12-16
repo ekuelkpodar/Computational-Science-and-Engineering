@@ -1,0 +1,80 @@
+{
+  "id": "concept-one-class-svm",
+  "slug": "one-class-svm",
+  "name": "One-class support vector machine",
+  "aliases": [
+    "One-class SVM",
+    "Support vector data description"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-anomaly-detection"
+  ],
+  "plainDefinition": "A model trained only on normal examples that learns a boundary around them, so anything falling outside the boundary is treated as unusual.",
+  "scientificDefinition": "The one-class SVM estimates the support of a distribution by finding, in a kernel-induced feature space, a hyperplane that separates the training data from the origin with maximum margin, with parameter ν upper-bounding the fraction of training outliers and lower-bounding the fraction of support vectors.",
+  "purpose": "It performs novelty detection when only normal operating data are available.",
+  "howItWorks": "Data are mapped implicitly by a kernel such as the Gaussian RBF. A quadratic program finds weights and offset maximizing the margin while allowing a fraction ν of points on the wrong side. The decision function, a kernel expansion over support vectors, is positive inside the learned region and negative for novelties.",
+  "whyItMatters": "In equipment monitoring and security, labeled failures or attacks are scarce, so methods that learn normality are needed.",
+  "example": "A one-class SVM trained on vibration features from healthy pumps flags new measurements outside the learned region as possible faults.",
+  "industryIds": [
+    "industry-industrial-manufacturing",
+    "industry-cybersecurity",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-support-vector-machine",
+    "concept-isolation-forest",
+    "concept-local-outlier-factor"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "One-class SVM primal problem",
+    "latex": "\\min_{\\mathbf{w},\\boldsymbol{\\xi},\\rho} \\frac{1}{2}\\lVert\\mathbf{w}\\rVert^2 + \\frac{1}{\\nu n}\\sum_i \\xi_i - \\rho \\;\\; \\text{s.t.} \\;\\; \\mathbf{w}^{\\top}\\phi(\\mathbf{x}_i) \\ge \\rho - \\xi_i,\\; \\xi_i \\ge 0",
+    "description": "Maximum-margin separation of mapped data from the origin with slack for a fraction ν of outliers.",
+    "variables": [
+      {
+        "symbol": "\\phi",
+        "meaning": "feature map induced by the kernel"
+      },
+      {
+        "symbol": "\\nu",
+        "meaning": "outlier-fraction parameter"
+      },
+      {
+        "symbol": "\\rho",
+        "meaning": "offset of the separating hyperplane"
+      }
+    ]
+  },
+  "limitations": "Training scales poorly to very large datasets, results depend on kernel bandwidth and ν, and contaminated training data shift the boundary.",
+  "references": [
+    {
+      "title": "Estimating the support of a high-dimensional distribution",
+      "authors": [
+        "Bernhard Schölkopf",
+        "John C. Platt",
+        "John Shawe-Taylor",
+        "Alex J. Smola",
+        "Robert C. Williamson"
+      ],
+      "year": 2001,
+      "type": "article",
+      "venue": "Neural Computation",
+      "doi": "10.1162/089976601750264965",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "novelty detection",
+    "kernel methods",
+    "SVM",
+    "normal-data modeling"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

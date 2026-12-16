@@ -1,0 +1,64 @@
+{
+  "id": "concept-normalized-compression-distance",
+  "slug": "normalized-compression-distance",
+  "name": "Normalized compression distance",
+  "aliases": [],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-algorithmic-information-theory"
+  ],
+  "plainDefinition": "A way to measure how similar two files are by checking how much better they compress together than separately.",
+  "scientificDefinition": "The normalized compression distance NCD(x, y) = [C(xy) − min{C(x), C(y)}] / max{C(x), C(y)} uses a real compressor C as a computable approximation of the normalized information distance, which is defined via Kolmogorov complexity and is universal among admissible similarity metrics.",
+  "purpose": "It provides a parameter-free, feature-free similarity measure that can cluster or classify data of almost any type — genomes, texts, music, malware — without domain-specific feature engineering.",
+  "howItWorks": "Compress x alone, y alone and their concatenation xy. If x and y share structure, the compressor reuses patterns from x when encoding y, so C(xy) is close to the larger single size and NCD is near 0; unrelated objects give values near 1. A matrix of pairwise NCDs is then fed to hierarchical clustering or nearest-neighbor classifiers.",
+  "whyItMatters": "It turns an abstract, uncomputable concept into a practical tool and offers a strong baseline for classification when labeled data or domain features are scarce.",
+  "example": "Computing NCD with a general-purpose compressor between mitochondrial genomes of different mammals yields clusterings that broadly resemble accepted phylogenetic groupings, without any alignment or biological model.",
+  "industryIds": [],
+  "relatedConceptIds": [
+    "concept-kolmogorov-complexity",
+    "concept-huffman-coding"
+  ],
+  "methodIds": [
+    "method-information-theory",
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Normalized compression distance",
+    "latex": "\\mathrm{NCD}(x,y) = \\frac{C(xy) - \\min\\{C(x),C(y)\\}}{\\max\\{C(x),C(y)\\}}",
+    "description": "Compression-based approximation to the normalized information distance between two objects.",
+    "variables": [
+      {
+        "symbol": "C(\\cdot)",
+        "meaning": "compressed length produced by a real compressor"
+      },
+      {
+        "symbol": "xy",
+        "meaning": "concatenation of x and y"
+      }
+    ]
+  },
+  "limitations": "Results depend heavily on the compressor's window size and model (e.g. gzip cannot see repeats beyond its window), the measure can exceed 1 or violate metric axioms with real compressors, and it is slow for large collections because every pair must be compressed.",
+  "references": [
+    {
+      "title": "Clustering by compression",
+      "authors": [
+        "Rudi Cilibrasi",
+        "Paul M. B. Vitányi"
+      ],
+      "year": 2005,
+      "type": "article",
+      "venue": "IEEE Transactions on Information Theory",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "NCD",
+    "compression-based similarity",
+    "clustering",
+    "information distance"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

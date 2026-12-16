@@ -1,0 +1,62 @@
+{
+  "id": "concept-independent-replications",
+  "slug": "independent-replications",
+  "name": "Method of independent replications",
+  "aliases": [],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-factory-simulation"
+  ],
+  "plainDefinition": "Running a simulation several times with different random numbers and averaging the results to get a trustworthy estimate with an error range.",
+  "scientificDefinition": "The method of independent replications estimates a simulation performance measure by running n statistically independent runs with distinct random-number streams, treating each run's average as an i.i.d. observation, and forming a Student-t confidence interval for the mean.",
+  "purpose": "It turns autocorrelated within-run data into independent observations so that standard confidence intervals are valid.",
+  "howItWorks": "Each replication uses separate seeds and, for steady-state analysis, deletes a warm-up period. The replication means are averaged; their sample variance yields a confidence interval, and the half-width guides how many more replications are needed (sequential procedures).",
+  "whyItMatters": "Decisions based on a single run can be badly wrong because simulation outputs are random; replications quantify that uncertainty.",
+  "example": "Ten replications of a line model give mean throughput 412 parts/day with a 95% confidence half-width of 6 parts, enough to distinguish two buffer designs differing by 25 parts.",
+  "industryIds": [
+    "industry-industrial-manufacturing",
+    "industry-logistics",
+    "industry-hospitals"
+  ],
+  "relatedConceptIds": [
+    "concept-warm-up-period",
+    "concept-future-event-list",
+    "concept-variance-reduction"
+  ],
+  "methodIds": [
+    "method-discrete-event-simulation",
+    "method-monte-carlo-simulation",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Required number of replications",
+    "latex": "n \\approx \\left(\\frac{t_{1-\\alpha/2}\\, S}{h}\\right)^{2}",
+    "description": "Approximate number of replications needed to reach target half-width h.",
+    "variables": [
+      {
+        "symbol": "S",
+        "meaning": "sample standard deviation of replication means"
+      },
+      {
+        "symbol": "h",
+        "meaning": "desired half-width"
+      },
+      {
+        "symbol": "t",
+        "meaning": "Student t quantile"
+      }
+    ]
+  },
+  "limitations": "Each replication pays the warm-up cost again, making the method expensive for long transients; batch means may be more efficient for steady-state analysis of a single long run.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "output analysis",
+    "confidence interval",
+    "random number streams",
+    "simulation statistics"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

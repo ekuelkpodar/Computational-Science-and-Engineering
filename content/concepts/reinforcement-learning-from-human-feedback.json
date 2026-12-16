@@ -1,0 +1,97 @@
+{
+  "id": "concept-reinforcement-learning-from-human-feedback",
+  "slug": "reinforcement-learning-from-human-feedback",
+  "name": "Reinforcement learning from human feedback",
+  "aliases": [
+    "RLHF",
+    "Preference-based reinforcement learning"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-generative-artificial-intelligence",
+    "discipline-artificial-general-intelligence-research",
+    "discipline-reinforcement-learning"
+  ],
+  "plainDefinition": "A training method in which people compare pairs of AI responses, a model learns to predict which one people prefer, and the AI is then tuned to produce responses that score well under that learned preference.",
+  "scientificDefinition": "Reinforcement learning from human feedback (RLHF) fits a reward model r_φ(x, y) to pairwise human preference data under a Bradley–Terry likelihood and then optimizes a policy π_θ(y|x), usually a pretrained language model, to maximize E[r_φ(x,y)] − β KL(π_θ ‖ π_ref) with a policy-gradient method such as PPO; direct preference optimization (DPO) solves the same KL-regularized objective without an explicit reward model.",
+  "purpose": "It aligns the behavior of generative models with hard-to-specify human goals such as helpfulness, honesty and harmlessness.",
+  "howItWorks": "First, a pretrained model is fine-tuned on demonstrations. Then human raters compare sampled outputs for many prompts. A reward model is trained to assign higher scores to preferred outputs. Finally, the policy is optimized with reinforcement learning against the reward model, while a KL penalty keeps it close to the original model to prevent it from exploiting flaws in the reward model.",
+  "whyItMatters": "RLHF was a key step in turning raw language models into usable assistants and is a central technique in AI alignment research.",
+  "example": "When raters consistently prefer concise answers that cite uncertainty over confident guesses, the RLHF-tuned model learns to say when it is unsure instead of fabricating details.",
+  "industryIds": [
+    "industry-artificial-intelligence",
+    "industry-software-engineering"
+  ],
+  "relatedConceptIds": [
+    "concept-policy-gradient",
+    "concept-large-language-model",
+    "concept-proximal-policy-optimization",
+    "concept-ai-alignment"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "KL-regularized RLHF objective",
+    "latex": "\\max_{\\pi_\\theta}\\ \\mathbb E_{x\\sim\\mathcal D,\\ y\\sim\\pi_\\theta(\\cdot\\mid x)}\\big[r_\\phi(x,y)\\big] - \\beta\\,\\mathrm{KL}\\big(\\pi_\\theta(\\cdot\\mid x)\\,\\|\\,\\pi_{\\text{ref}}(\\cdot\\mid x)\\big)",
+    "description": "Maximize learned reward while staying close to a reference policy.",
+    "variables": [
+      {
+        "symbol": "r_\\phi",
+        "meaning": "reward model fitted to human preferences"
+      },
+      {
+        "symbol": "\\pi_{\\text{ref}}",
+        "meaning": "reference (supervised fine-tuned) policy"
+      },
+      {
+        "symbol": "\\beta",
+        "meaning": "KL penalty weight"
+      }
+    ]
+  },
+  "limitations": "Human preferences are noisy, inconsistent and can be gamed; reward models can be over-optimized (reward hacking), and the approach may encourage persuasive rather than correct answers.",
+  "references": [
+    {
+      "title": "Deep reinforcement learning from human preferences",
+      "authors": [
+        "Paul F. Christiano",
+        "Jan Leike",
+        "Tom B. Brown",
+        "Miljan Martic",
+        "Shane Legg",
+        "Dario Amodei"
+      ],
+      "year": 2017,
+      "type": "article",
+      "venue": "Advances in Neural Information Processing Systems 30",
+      "peerReviewed": true
+    },
+    {
+      "title": "Training language models to follow instructions with human feedback",
+      "authors": [
+        "Long Ouyang",
+        "Jeff Wu",
+        "Xu Jiang",
+        "Diogo Almeida",
+        "Carroll L. Wainwright"
+      ],
+      "year": 2022,
+      "type": "article",
+      "venue": "Advances in Neural Information Processing Systems 35",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "RLHF",
+    "preference learning",
+    "reward model",
+    "DPO",
+    "alignment"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,71 @@
+{
+  "id": "concept-markov-reliability-model",
+  "slug": "markov-reliability-model",
+  "name": "Markov reliability model",
+  "aliases": [
+    "Markov availability model",
+    "Markov chain reliability model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-systems-reliability",
+    "discipline-computational-systems-resilience"
+  ],
+  "plainDefinition": "A model that describes a system as moving between conditions such as 'working', 'partly broken' and 'under repair' with certain rates, which lets you compute how often it is available.",
+  "scientificDefinition": "A Markov reliability model represents system configurations as states of a continuous-time Markov chain with transition rates for failures and repairs; transient state probabilities solve the Kolmogorov forward equations dP/dt = PQ, and steady-state availability follows from πQ = 0, Σπ = 1.",
+  "purpose": "It handles repair, standby redundancy, imperfect switching and degraded states that simple block diagrams cannot.",
+  "howItWorks": "Enumerate system states (e.g. both units up, one up one in repair, both down). Assign exponential transition rates: failure rates move to worse states and repair rates to better ones, forming the generator matrix Q. Solve the linear ODE system for time-dependent probabilities or the linear system πQ = 0 for long-run availability, summing probabilities of up states.",
+  "whyItMatters": "Many safety and availability standards, such as IEC 61508 probability-of-failure calculations, use Markov models for redundant architectures.",
+  "example": "A two-pump standby system with failure rate λ and repair rate μ has states {2 up, 1 up, 0 up}; solving πQ = 0 gives availability well above that of a single pump when μ ≫ λ.",
+  "industryIds": [
+    "industry-electricity",
+    "industry-rail-transportation",
+    "industry-chemicals",
+    "industry-data-centers"
+  ],
+  "relatedConceptIds": [
+    "concept-reliability-block-diagram",
+    "concept-mean-time-between-failures",
+    "concept-fault-tree-analysis",
+    "concept-safety-integrity-level"
+  ],
+  "methodIds": [
+    "method-stochastic-modeling",
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Steady-state balance equations",
+    "latex": "\\boldsymbol{\\pi} Q = \\mathbf{0},\\qquad \\sum_i \\pi_i = 1,\\qquad A = \\sum_{i \\in \\mathcal{U}} \\pi_i",
+    "description": "Long-run state probabilities from the generator matrix; availability is the total probability of up states.",
+    "variables": [
+      {
+        "symbol": "\\boldsymbol{\\pi}",
+        "meaning": "steady-state probability vector"
+      },
+      {
+        "symbol": "Q",
+        "meaning": "transition-rate (generator) matrix"
+      },
+      {
+        "symbol": "\\mathcal{U}",
+        "meaning": "set of operational states"
+      },
+      {
+        "symbol": "A",
+        "meaning": "availability"
+      }
+    ]
+  },
+  "limitations": "Exponential (memoryless) transition times are assumed; the number of states grows exponentially with components; and non-exponential repair times require semi-Markov models or simulation.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "CTMC",
+    "availability",
+    "state transition",
+    "generator matrix"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

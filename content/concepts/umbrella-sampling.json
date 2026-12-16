@@ -1,0 +1,83 @@
+{
+  "id": "concept-umbrella-sampling",
+  "slug": "umbrella-sampling",
+  "name": "Umbrella sampling",
+  "aliases": [
+    "PMF calculation"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-molecular-dynamics",
+    "discipline-computational-biochemistry",
+    "discipline-computational-physical-chemistry"
+  ],
+  "plainDefinition": "A simulation technique that adds artificial springs to hold a system at different points along a path (such as a molecule being pulled out of a pocket), so rarely visited states can be sampled and then stitched into an energy profile.",
+  "scientificDefinition": "Umbrella sampling is an enhanced-sampling method in which biasing potentials, usually harmonic in a collective variable ξ, restrain simulations in overlapping windows along ξ; the unbiased free-energy profile (potential of mean force) is recovered by reweighting with the weighted histogram analysis method (WHAM) or MBAR.",
+  "purpose": "It computes free-energy barriers and profiles for processes such as ligand unbinding, ion permeation and conformational transitions that unbiased MD rarely samples.",
+  "howItWorks": "Choose a collective variable (distance, angle, RMSD). Generate starting structures along it (e.g. via steered MD). Run independent simulations with bias w_i(ξ) = ½k(ξ − ξ_i)². Collect histograms of ξ in each window, ensuring overlap, and combine them self-consistently with WHAM to remove the biases and obtain A(ξ).",
+  "whyItMatters": "Potentials of mean force give barrier heights and binding free energies directly comparable with kinetics and thermodynamics experiments.",
+  "example": "Umbrella sampling of a potassium ion along the axis of the KcsA channel gives a free-energy profile showing low barriers between binding sites in the selectivity filter.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-biotechnology",
+    "industry-chemicals"
+  ],
+  "relatedConceptIds": [
+    "concept-metadynamics",
+    "concept-free-energy-perturbation",
+    "concept-gibbs-free-energy",
+    "concept-qm-mm-method"
+  ],
+  "methodIds": [
+    "method-molecular-simulation",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Biased sampling and potential of mean force",
+    "latex": "w_i(\\xi) = \\tfrac{1}{2}k_i(\\xi - \\xi_i)^2, \\qquad A(\\xi) = -k_B T\\ln P(\\xi) + C",
+    "description": "Harmonic umbrella biases restrain windows; the free energy follows from the unbiased probability distribution reconstructed by WHAM.",
+    "variables": [
+      {
+        "symbol": "\\xi",
+        "meaning": "collective variable"
+      },
+      {
+        "symbol": "k_i",
+        "meaning": "restraint force constant"
+      },
+      {
+        "symbol": "P(\\xi)",
+        "meaning": "unbiased probability density"
+      },
+      {
+        "symbol": "A(\\xi)",
+        "meaning": "potential of mean force"
+      }
+    ]
+  },
+  "limitations": "Results depend on choosing a collective variable that captures the slow motion; orthogonal slow degrees of freedom cause hysteresis; windows must overlap and each must be converged.",
+  "references": [
+    {
+      "title": "Nonphysical sampling distributions in Monte Carlo free-energy estimation: umbrella sampling",
+      "authors": [
+        "G. M. Torrie",
+        "J. P. Valleau"
+      ],
+      "year": 1977,
+      "type": "article",
+      "venue": "Journal of Computational Physics",
+      "doi": "10.1016/0021-9991(77)90121-8",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "potential of mean force",
+    "WHAM",
+    "enhanced sampling",
+    "collective variable"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

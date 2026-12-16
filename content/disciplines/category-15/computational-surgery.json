@@ -1,0 +1,271 @@
+{
+  "id": "discipline-computational-surgery",
+  "slug": "computational-surgery",
+  "name": "Computational surgery",
+  "aliases": [
+    "Surgical data science",
+    "Computer-assisted surgery"
+  ],
+  "primaryCategoryId": "category-15",
+  "categoryIds": [
+    "category-15"
+  ],
+  "summary": "Computational surgery applies image-based planning, navigation, robotic assistance, simulation and video analysis to make surgical procedures more precise, teachable and reproducible.",
+  "beginnerExplanation": "Surgery depends on knowing exactly where things are inside the body and on skilled hands. Computational surgery supports both. Before an operation, scans are turned into 3D models so the team can plan where to cut and print or display patient-specific guides. During the operation, navigation systems track instruments and show their position relative to the scan, and robotic systems steady the surgeon’s movements. Afterwards, algorithms analyze operating-room video to recognize the steps of a procedure and give feedback on technique. Training simulators let surgeons practice with haptic feedback before touching a patient.",
+  "technicalExplanation": "Planning pipelines segment anatomy from CT or MRI, build surface and volumetric meshes, and compute resection margins, osteotomy planes or implant positions, sometimes with finite-element analysis of bone or soft tissue. Navigation requires registration between preoperative images and intraoperative space using fiducials, surface matching (iterative closest point) or intraoperative imaging, with tracked instruments via optical or electromagnetic systems; accuracy is characterized by target registration error. Soft-tissue deformation breaks rigid registration, so biomechanical models (finite elements, mass–spring, position-based dynamics) and intraoperative imaging drive non-rigid updates. Robotic systems use kinematics, inverse-kinematics solvers and remote-center-of-motion constraints; teleoperation adds latency and force-feedback considerations. Surgical data science applies deep learning to endoscopic video for phase and step recognition, instrument detection and skill assessment, trained on annotated datasets such as Cholec80. Simulation for training combines real-time deformable models with haptic rendering at kilohertz update rates. Validation emphasizes accuracy phantoms, cadaver studies and prospective clinical evaluation, and autonomy remains restricted to narrow, supervised tasks.",
+  "studies": "The geometry and mechanics of surgical anatomy, the registration and tracking problems of intraoperative guidance, robotic manipulation under constraints, and the structure of surgical workflow captured in video and sensor data.",
+  "uses": [
+    "Patient-specific planning of orthopedic and craniofacial procedures",
+    "Intraoperative navigation for neurosurgery and spine surgery",
+    "Robot-assisted minimally invasive surgery",
+    "Surgical phase and skill assessment from endoscopic video",
+    "Virtual-reality surgical training with haptics"
+  ],
+  "problemsSolved": [
+    "Difficulty locating deep structures that cannot be seen directly",
+    "Brain shift and soft-tissue deformation invalidating preoperative plans",
+    "Variation in surgical technique and outcomes between surgeons",
+    "Limited opportunities for safe practice of rare procedures"
+  ],
+  "buildIdeas": [
+    "An iterative-closest-point registration demo aligning a point cloud to a segmented bone surface",
+    "A surgical phase classifier on the public Cholec80 cholecystectomy video dataset",
+    "A mass–spring soft-tissue deformation simulation with interactive cutting"
+  ],
+  "inputs": [
+    "Preoperative CT and MRI",
+    "Intraoperative tracking and imaging data",
+    "Endoscopic and microscope video",
+    "Robot kinematics and force signals"
+  ],
+  "outputs": [
+    "3D anatomical models and surgical plans",
+    "Registered instrument positions and guidance overlays",
+    "Recognized surgical phases and skill metrics",
+    "Simulated tissue deformation and training scores"
+  ],
+  "howItWorks": {
+    "inputs": "Preoperative images, intraoperative tracking, video and robot telemetry describe the patient and the procedure.",
+    "model": "Geometric registration models, biomechanical deformation models, robot kinematics and deep video models represent the surgical scene.",
+    "processing": "Anatomy is segmented and meshed, images registered to the operative field, deformation updated from intraoperative data, and video analyzed by trained networks.",
+    "outputs": "Outputs appear as navigation displays, robotic constraints, training feedback and quantitative workflow analytics."
+  },
+  "conceptIds": [
+    "concept-surgical-navigation",
+    "concept-image-registration",
+    "concept-surgical-phase-recognition",
+    "concept-finite-element-method",
+    "concept-tractography",
+    "concept-patient-digital-twin"
+  ],
+  "mathematicalFoundationIds": [
+    "math-linear-algebra",
+    "math-differential-geometry",
+    "math-continuum-mechanics",
+    "math-optimization-theory",
+    "math-numerical-analysis"
+  ],
+  "algorithms": [
+    "Iterative closest point registration",
+    "Marching cubes surface extraction",
+    "Inverse kinematics with remote-center-of-motion constraints",
+    "Position-based dynamics for deformable tissue",
+    "Temporal convolutional networks for video phase recognition"
+  ],
+  "models": [
+    "Rigid and non-rigid registration models",
+    "Finite-element soft-tissue and bone models",
+    "Robot kinematic chains",
+    "Deep video models of surgical workflow"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-multiphysics-modeling",
+    "method-computational-geometry",
+    "method-scientific-visualization",
+    "method-verification-and-validation"
+  ],
+  "industries": [
+    {
+      "id": "industry-medical-devices",
+      "explanation": "Navigation and robotic surgery platforms are regulated devices built on registration, tracking and control algorithms."
+    },
+    {
+      "id": "industry-hospitals",
+      "explanation": "Operating rooms use planning and navigation to improve implant placement accuracy and to document workflow."
+    },
+    {
+      "id": "industry-robotics",
+      "explanation": "Surgical robots are a demanding application of precise, safety-constrained teleoperated manipulation."
+    },
+    {
+      "id": "industry-education",
+      "explanation": "Simulation-based training with objective metrics is increasingly used in surgical curricula."
+    }
+  ],
+  "applications": [
+    "Image-guided neurosurgical tumor resection",
+    "Robotic prostatectomy and partial nephrectomy",
+    "Patient-specific orthopedic cutting guides",
+    "Automated assessment of laparoscopic skill"
+  ],
+  "toolIds": [
+    "tool-3d-slicer",
+    "tool-simpleitk",
+    "tool-ros-2",
+    "tool-pytorch",
+    "tool-gmsh",
+    "tool-vtk"
+  ],
+  "datasets": [
+    "Cholec80 laparoscopic cholecystectomy videos",
+    "JIGSAWS robotic surgical skill dataset",
+    "The Cancer Imaging Archive preoperative imaging collections"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-radiology",
+      "explanation": "Surgical planning depends on segmentation and registration of diagnostic images."
+    },
+    {
+      "id": "discipline-computational-robotics",
+      "explanation": "Surgical robots apply manipulator kinematics, control and teleoperation methods."
+    },
+    {
+      "id": "discipline-computational-biomechanics",
+      "explanation": "Soft-tissue and bone mechanics determine how anatomy deforms during surgery."
+    },
+    {
+      "id": "discipline-computational-neurology",
+      "explanation": "Neurosurgical planning uses tractography and functional mapping of eloquent brain regions."
+    },
+    {
+      "id": "discipline-computational-medical-device-modeling",
+      "explanation": "Implants and instruments are designed and verified with computational models."
+    }
+  ],
+  "prerequisites": [
+    "Linear algebra and 3D geometry",
+    "Medical imaging basics",
+    "Programming in C++ or Python",
+    "Introductory continuum mechanics"
+  ],
+  "prerequisiteIds": [
+    "math-linear-algebra",
+    "discipline-computational-radiology"
+  ],
+  "limitations": [
+    "Registration accuracy degrades with soft-tissue deformation, and reported phantom accuracy overstates clinical accuracy.",
+    "Real-time deformable simulation forces trade-offs between physical fidelity and interactive speed.",
+    "Video models are trained on curated procedures from few centers and may not generalize across surgeons and equipment.",
+    "Autonomous surgical actions raise unresolved safety, liability and regulatory questions."
+  ],
+  "difficulty": "expert",
+  "careers": [
+    "Surgical navigation software engineer",
+    "Medical robotics engineer",
+    "Surgical data scientist",
+    "Clinical applications specialist"
+  ],
+  "computationalRequirements": "Planning and registration run on workstations; real-time haptics requires 1 kHz update loops; video model training needs GPUs.",
+  "learningResources": [
+    {
+      "title": "3D Slicer documentation and tutorials",
+      "type": "documentation",
+      "provider": "3D Slicer community"
+    },
+    {
+      "title": "Computer-Integrated Surgery: Technology and Clinical Applications",
+      "type": "book",
+      "authors": [
+        "Russell H. Taylor",
+        "Stéphane Lavallée",
+        "Grigore C. Burdea",
+        "Ralph Mösges"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Surgical data science for next-generation interventions",
+      "authors": [
+        "Lena Maier-Hein",
+        "Swaroop S. Vedula",
+        "Stefanie Speidel",
+        "Pierre Jannin"
+      ],
+      "year": 2017,
+      "type": "review",
+      "venue": "Nature Biomedical Engineering",
+      "doi": "10.1038/s41551-017-0132-7",
+      "peerReviewed": true
+    },
+    {
+      "title": "A Method for Registration of 3-D Shapes",
+      "authors": [
+        "Paul J. Besl",
+        "Neil D. McKay"
+      ],
+      "year": 1992,
+      "type": "article",
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "doi": "10.1109/34.121791",
+      "peerReviewed": true
+    },
+    {
+      "title": "EndoNet: A Deep Architecture for Recognition Tasks on Laparoscopic Videos",
+      "authors": [
+        "Andru P. Twinanda",
+        "Sherif Shehata",
+        "Didier Mutter",
+        "Nicolas Padoy"
+      ],
+      "year": 2017,
+      "type": "article",
+      "venue": "IEEE Transactions on Medical Imaging",
+      "doi": "10.1109/TMI.2016.2593957",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Rigid registration objective",
+      "latex": "\\min_{\\mathbf{R},\\mathbf{t}} \\sum_{i=1}^{N} \\lVert \\mathbf{R}\\mathbf{p}_i + \\mathbf{t} - \\mathbf{q}_i \\rVert^2 \\quad \\text{s.t. } \\mathbf{R}^{\\top}\\mathbf{R} = \\mathbf{I}",
+      "description": "Find the rotation and translation that best align tracked intraoperative points with corresponding image points; the closed-form solution uses the singular value decomposition.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{p}_i",
+          "meaning": "points measured in the operating room"
+        },
+        {
+          "symbol": "\\mathbf{q}_i",
+          "meaning": "corresponding points in image space"
+        },
+        {
+          "symbol": "\\mathbf{R}",
+          "meaning": "rotation matrix"
+        },
+        {
+          "symbol": "\\mathbf{t}",
+          "meaning": "translation vector"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-numerical",
+    "engine-simulation",
+    "engine-machine-learning",
+    "engine-visualization"
+  ],
+  "keywords": [
+    "image-guided surgery",
+    "navigation",
+    "surgical robotics",
+    "registration",
+    "surgical video"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

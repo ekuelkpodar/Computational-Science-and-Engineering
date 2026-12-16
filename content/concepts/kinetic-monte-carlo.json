@@ -1,0 +1,82 @@
+{
+  "id": "concept-kinetic-monte-carlo",
+  "slug": "kinetic-monte-carlo",
+  "name": "Kinetic Monte Carlo",
+  "aliases": [
+    "kMC",
+    "dynamic Monte Carlo"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-reaction-kinetics",
+    "discipline-computational-catalysis",
+    "discipline-computational-polymer-chemistry"
+  ],
+  "plainDefinition": "A simulation method that jumps from one rare event to the next — such as a molecule hopping between surface sites — picking each event at random according to its rate, so long timescales can be reached.",
+  "scientificDefinition": "Kinetic Monte Carlo (kMC) simulates the stochastic time evolution of a system as a continuous-time Markov chain over discrete states, using a catalog of thermally activated processes with rate constants (often from transition-state theory and DFT); the residence-time (BKL/Gillespie) algorithm selects an event with probability proportional to its rate and advances time by an exponentially distributed increment.",
+  "purpose": "It bridges atomistic rate constants and macroscopic behavior over seconds or longer, for surface catalysis, crystal growth, diffusion and polymerization.",
+  "howItWorks": "A lattice or list of sites and configurations is defined. All possible events and their rates k_i are enumerated; the total rate R = Σk_i is formed; event i is chosen with probability k_i/R; the configuration is updated; time advances by Δt = −ln(u)/R with u uniform. On-the-fly kMC identifies new events by saddle-point searches. Statistics over many runs give turnover frequencies, coverages and morphologies.",
+  "whyItMatters": "Unlike mean-field microkinetic models, kMC captures spatial correlations, island formation and site heterogeneity on catalyst surfaces.",
+  "example": "A lattice kMC model of CO oxidation on RuO2(110) using DFT-derived rates reproduces the measured turnover frequency over a range of O2 and CO pressures.",
+  "industryIds": [
+    "industry-chemicals",
+    "industry-materials-science",
+    "industry-semiconductor-manufacturing",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-microkinetic-modeling",
+    "concept-transition-state-theory",
+    "concept-chemical-master-equation"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Residence-time algorithm",
+    "latex": "P(i) = \\frac{k_i}{R}, \\quad R = \\sum_i k_i, \\quad \\Delta t = -\\frac{\\ln u}{R}",
+    "description": "Event i is selected with probability proportional to its rate; the clock advances by an exponentially distributed waiting time.",
+    "variables": [
+      {
+        "symbol": "k_i",
+        "meaning": "rate constant of event i"
+      },
+      {
+        "symbol": "R",
+        "meaning": "total escape rate"
+      },
+      {
+        "symbol": "u",
+        "meaning": "uniform random number in (0,1]"
+      }
+    ]
+  },
+  "limitations": "Results are only as complete as the event catalog: missing processes bias the dynamics; widely separated rates (fast diffusion vs slow reaction) cause inefficiency, and lattice models may not represent restructuring surfaces.",
+  "references": [
+    {
+      "title": "A new algorithm for Monte Carlo simulation of Ising spin systems",
+      "authors": [
+        "A. B. Bortz",
+        "M. H. Kalos",
+        "J. L. Lebowitz"
+      ],
+      "year": 1975,
+      "type": "article",
+      "venue": "Journal of Computational Physics",
+      "doi": "10.1016/0021-9991(75)90060-1",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "kMC",
+    "residence-time algorithm",
+    "rare events",
+    "surface kinetics",
+    "BKL algorithm"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

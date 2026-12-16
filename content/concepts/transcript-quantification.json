@@ -1,0 +1,79 @@
+{
+  "id": "concept-transcript-quantification",
+  "slug": "transcript-quantification",
+  "name": "Transcript quantification",
+  "aliases": [
+    "Isoform quantification",
+    "Pseudoalignment"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-transcriptomics"
+  ],
+  "plainDefinition": "Estimating how many copies of each RNA transcript, including different versions of the same gene, were present in a sample from sequencing reads.",
+  "scientificDefinition": "Transcript quantification infers relative transcript abundances from reads that may be compatible with several isoforms, by maximizing a likelihood over abundance parameters given read–transcript compatibility, fragment-length and bias models, usually via expectation–maximization or variational Bayes.",
+  "purpose": "It produces the isoform- and gene-level abundance estimates needed for expression analysis and splicing studies.",
+  "howItWorks": "Each read is pseudoaligned or selectively aligned to the set of transcripts it is compatible with (an equivalence class). The EM algorithm alternates between fractionally assigning reads to transcripts in proportion to current abundance estimates and length, and updating abundances from these assignments, until convergence. Bootstrap or Gibbs sampling gives uncertainty.",
+  "whyItMatters": "Accurate quantification in minutes made large-scale RNA-seq reanalysis feasible and improved isoform-level studies.",
+  "example": "Salmon assigns reads shared by two isoforms of a gene in proportion to their estimated abundance, reporting TPM values of 120 and 15 for the two isoforms.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-biotechnology"
+  ],
+  "relatedConceptIds": [
+    "concept-expression-normalization",
+    "concept-alternative-splicing",
+    "concept-read-mapping"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "EM update for transcript abundances",
+    "latex": "\\alpha_t^{(n+1)}=\\frac{1}{N}\\sum_{r}\\frac{\\alpha_t^{(n)}/\\tilde{\\ell}_t}{\\sum_{t'\\in T_r}\\alpha_{t'}^{(n)}/\\tilde{\\ell}_{t'}}\\,\\mathbb{1}[t\\in T_r]",
+    "description": "Each read r is split among its compatible transcripts T_r according to current abundances normalized by effective length.",
+    "variables": [
+      {
+        "symbol": "\\alpha_t",
+        "meaning": "fraction of reads from transcript t"
+      },
+      {
+        "symbol": "\\tilde{\\ell}_t",
+        "meaning": "effective transcript length"
+      },
+      {
+        "symbol": "N",
+        "meaning": "total reads"
+      }
+    ]
+  },
+  "limitations": "Isoforms differing by small segments are hard to distinguish, annotation incompleteness biases estimates, and estimates for low-expression isoforms have large uncertainty.",
+  "references": [
+    {
+      "title": "Salmon provides fast and bias-aware quantification of transcript expression",
+      "authors": [
+        "Rob Patro",
+        "Geet Duggal",
+        "Michael I. Love",
+        "Rafael A. Irizarry",
+        "Carl Kingsford"
+      ],
+      "year": 2017,
+      "type": "article",
+      "venue": "Nature Methods",
+      "doi": "10.1038/nmeth.4197",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "kallisto",
+    "Salmon",
+    "EM algorithm",
+    "equivalence classes"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

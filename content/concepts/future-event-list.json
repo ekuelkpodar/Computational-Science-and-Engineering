@@ -1,0 +1,53 @@
+{
+  "id": "concept-future-event-list",
+  "slug": "future-event-list",
+  "name": "Future event list",
+  "aliases": [
+    "Event calendar",
+    "FEL"
+  ],
+  "conceptType": "data-structure",
+  "parentDisciplineIds": [
+    "discipline-computational-factory-simulation"
+  ],
+  "plainDefinition": "The schedule a simulation keeps of everything that will happen next, sorted by time, so it can jump from one event to the next.",
+  "scientificDefinition": "The future event list (FEL) is the priority queue of scheduled events, each with a timestamp and type, that drives next-event time advance in discrete-event simulation; the simulation clock jumps to the minimum-timestamp event, executes its state changes and schedules new events.",
+  "purpose": "It lets a discrete-event simulation skip idle periods and process events in correct chronological order efficiently.",
+  "howItWorks": "At initialization, the first arrivals and failures are scheduled. In the main loop the event with the smallest time is removed, the clock is set to it, its handler updates system state (queues, resources) and inserts future events such as service completions. Binary heaps, calendar queues or splay trees implement the list.",
+  "whyItMatters": "Event-list operations dominate the run time of large simulations, so its data structure determines scalability.",
+  "example": "In a bank model, removing a 'service complete' event at t = 12.4 min frees a teller, who takes the next customer and schedules that customer's completion at t = 17.1 min.",
+  "industryIds": [
+    "industry-industrial-manufacturing",
+    "industry-logistics",
+    "industry-telecommunications"
+  ],
+  "relatedConceptIds": [
+    "concept-warm-up-period",
+    "concept-independent-replications",
+    "concept-mm1-queue"
+  ],
+  "methodIds": [
+    "method-discrete-event-simulation"
+  ],
+  "limitations": "Ties between simultaneous events must be resolved by explicit priority rules, and in parallel discrete-event simulation keeping a globally consistent event order requires conservative or optimistic synchronization.",
+  "references": [
+    {
+      "title": "Simulation Modeling and Analysis",
+      "authors": [
+        "Averill M. Law"
+      ],
+      "year": 2015,
+      "type": "book",
+      "publisher": "McGraw-Hill"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "discrete-event simulation",
+    "priority queue",
+    "next-event time advance"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

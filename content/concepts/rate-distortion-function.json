@@ -1,0 +1,81 @@
+{
+  "id": "concept-rate-distortion-function",
+  "slug": "rate-distortion-function",
+  "name": "Rate–distortion function",
+  "aliases": [],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-information-theory"
+  ],
+  "plainDefinition": "A curve telling you the fewest bits per sample needed to compress data if you are willing to accept a given amount of error or quality loss.",
+  "scientificDefinition": "For a source X and distortion measure d(x, x̂), the rate–distortion function is R(D) = min_{p(x̂|x): E[d(X, X̂)] ≤ D} I(X; X̂); Shannon's rate–distortion theorem shows R(D) is the minimum achievable rate for lossy compression at average distortion D. For a Gaussian source with variance σ² under squared error, R(D) = ½ log₂(σ²/D) for D ≤ σ².",
+  "purpose": "It provides the theoretical limit for lossy compression of images, audio, video and sensor data and frames trade-offs in learned compression and representation learning.",
+  "howItWorks": "Choose a reconstruction distribution that minimizes mutual information between source and reconstruction subject to a distortion budget; the Blahut–Arimoto algorithm computes R(D) numerically for discrete sources. Practical codecs approach the curve using transforms, quantization and entropy coding, and learned codecs optimize a rate-plus-λ-distortion objective directly.",
+  "whyItMatters": "Rate–distortion theory explains why each halving of mean squared error costs about half a bit per Gaussian sample and underlies the rate–distortion optimization used inside every modern video encoder.",
+  "example": "For Gaussian samples with variance 1, reducing mean squared error from 0.25 to 0.0625 raises the minimum rate from 1 to 2 bits per sample, i.e. each additional bit cuts the error by a factor of four (about 6 dB).",
+  "industryIds": [
+    "industry-media-and-entertainment",
+    "industry-telecommunications"
+  ],
+  "relatedConceptIds": [
+    "concept-mutual-information",
+    "concept-shannon-entropy",
+    "concept-kullback-leibler-divergence"
+  ],
+  "methodIds": [
+    "method-information-theory",
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Rate–distortion function",
+    "latex": "R(D) = \\min_{p(\\hat x\\mid x)\\,:\\ \\mathbb{E}[d(X,\\hat X)] \\le D} I(X;\\hat X)",
+    "description": "Minimum mutual information between source and reconstruction at expected distortion at most D.",
+    "variables": [
+      {
+        "symbol": "D",
+        "meaning": "allowed average distortion"
+      },
+      {
+        "symbol": "d",
+        "meaning": "distortion measure"
+      },
+      {
+        "symbol": "\\hat X",
+        "meaning": "reconstruction"
+      }
+    ]
+  },
+  "limitations": "Closed forms exist only for a few source–distortion pairs; the theory is asymptotic in block length and uses simple distortion measures that correlate imperfectly with perceived quality.",
+  "references": [
+    {
+      "title": "Coding theorems for a discrete source with a fidelity criterion",
+      "authors": [
+        "Claude E. Shannon"
+      ],
+      "year": 1959,
+      "type": "article",
+      "venue": "IRE National Convention Record",
+      "peerReviewed": true
+    },
+    {
+      "title": "Elements of Information Theory",
+      "authors": [
+        "Thomas M. Cover",
+        "Joy A. Thomas"
+      ],
+      "year": 2006,
+      "type": "book",
+      "publisher": "Wiley-Interscience"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "lossy compression",
+    "distortion",
+    "Blahut-Arimoto",
+    "rate-distortion optimization"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

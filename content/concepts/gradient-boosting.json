@@ -1,0 +1,90 @@
+{
+  "id": "concept-gradient-boosting",
+  "slug": "gradient-boosting",
+  "name": "Gradient boosting",
+  "aliases": [
+    "Gradient-boosted trees",
+    "GBM"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-machine-learning"
+  ],
+  "plainDefinition": "A method that builds a strong predictor by adding many small decision trees one after another, each new tree correcting the mistakes left by the ones before it.",
+  "scientificDefinition": "Gradient boosting constructs an additive model F_M(x) = Σ ν h_m(x) by stagewise functional gradient descent: at each stage a weak learner h_m (typically a shallow regression tree) is fit to the negative gradient of the loss with respect to the current predictions, and added with a shrinkage factor ν.",
+  "purpose": "It achieves state-of-the-art accuracy on structured, tabular data and supports arbitrary differentiable losses.",
+  "howItWorks": "Starting from a constant prediction, the algorithm computes pseudo-residuals — the negative gradients of the loss at each training point — fits a small tree to them, and adds a scaled version of the tree to the ensemble. Repeating hundreds or thousands of times steadily reduces bias. Shrinkage, row and column subsampling, tree-depth limits and early stopping control overfitting. Modern implementations (XGBoost, LightGBM, CatBoost) add second-order gradients and histogram-based split finding.",
+  "whyItMatters": "Gradient-boosted trees dominate many industrial prediction tasks such as credit scoring, click-through prediction and demand forecasting.",
+  "example": "Predicting insurance claim costs from policyholder attributes: after the first tree captures the effect of age, the next tree models what age missed, such as vehicle type, and so on until validation error stops improving.",
+  "industryIds": [
+    "industry-banking",
+    "industry-insurance",
+    "industry-retail",
+    "industry-digital-commerce"
+  ],
+  "relatedConceptIds": [
+    "concept-random-forest",
+    "concept-gradient-descent",
+    "concept-bias-variance-tradeoff",
+    "concept-loss-function"
+  ],
+  "methodIds": [
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Stagewise boosting update",
+    "latex": "F_m(\\mathbf x) = F_{m-1}(\\mathbf x) + \\nu\\, h_m(\\mathbf x),\\qquad h_m \\approx \\arg\\min_h \\sum_i \\Big(-\\frac{\\partial \\ell(y_i,F_{m-1}(\\mathbf x_i))}{\\partial F_{m-1}(\\mathbf x_i)} - h(\\mathbf x_i)\\Big)^2",
+    "description": "Each weak learner fits the negative gradient (pseudo-residuals) of the loss.",
+    "variables": [
+      {
+        "symbol": "F_m",
+        "meaning": "ensemble after m stages"
+      },
+      {
+        "symbol": "h_m",
+        "meaning": "weak learner added at stage m"
+      },
+      {
+        "symbol": "\\nu",
+        "meaning": "shrinkage (learning rate)"
+      }
+    ]
+  },
+  "limitations": "Sequential training is harder to parallelize than random forests, many hyperparameters interact, and boosted ensembles can overfit noisy labels and extrapolate poorly.",
+  "references": [
+    {
+      "title": "Greedy function approximation: a gradient boosting machine",
+      "authors": [
+        "Jerome H. Friedman"
+      ],
+      "year": 2001,
+      "type": "article",
+      "venue": "The Annals of Statistics",
+      "doi": "10.1214/aos/1013203451",
+      "peerReviewed": true
+    },
+    {
+      "title": "XGBoost: A scalable tree boosting system",
+      "authors": [
+        "Tianqi Chen",
+        "Carlos Guestrin"
+      ],
+      "year": 2016,
+      "type": "article",
+      "venue": "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+      "doi": "10.1145/2939672.2939785",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "boosting",
+    "XGBoost",
+    "LightGBM",
+    "additive model",
+    "weak learner"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,257 @@
+{
+  "id": "discipline-computational-systems-integration",
+  "slug": "computational-systems-integration",
+  "name": "Computational systems integration",
+  "aliases": [
+    "Virtual integration",
+    "Simulation-based integration and test"
+  ],
+  "primaryCategoryId": "category-29",
+  "categoryIds": [
+    "category-29"
+  ],
+  "summary": "Computational systems integration uses co-simulation, interface models and hardware-in-the-loop testing to assemble subsystems virtually and verify they work together before and during physical integration.",
+  "beginnerExplanation": "When different teams build the parts of a robot — motors, sensors, software, battery — the scariest moment is plugging everything together for the first time. Plugs may not fit, signals may be in the wrong units, or the software may expect data faster than the sensor sends it. Computational systems integration rehearses that moment on the computer: each part is represented by a model or by real hardware connected to a simulator, and they are run together to catch mismatches early, when fixing them is cheap.",
+  "technicalExplanation": "Integration is where interface assumptions meet reality, and the computational approach makes interfaces explicit and testable. Interface control documents and SysML interface blocks define signals, units, data rates, timing and physical ports. Subsystem models from different tools are coupled through co-simulation standards — the Functional Mock-up Interface (FMI) for model exchange and co-simulation, the Distributed Co-Simulation Protocol, and HLA for distributed simulation — with master algorithms that handle communication step size, algebraic loops and numerical stability of the coupling (Jacobi versus Gauss–Seidel schemes, step-size control, energy-preserving port coupling). The integration chain progresses through model-in-the-loop, software-in-the-loop, processor-in-the-loop and hardware-in-the-loop, where real controllers are tested against real-time plant simulations with deterministic timing. Integration planning uses dependency graphs and design structure matrices to sequence builds, and integration-readiness metrics track interface maturity. Continuous integration pipelines rerun regression scenarios against virtual test benches. Key problems include co-simulation stability, real-time constraints, intellectual-property protection of supplier models and fidelity gaps between models and hardware.",
+  "studies": "How independently developed subsystems, models and software are assembled into a working whole, and how their interfaces, timing and coupled dynamics can be verified virtually.",
+  "uses": [
+    "Coupling supplier models from different tools into a whole-vehicle or whole-aircraft co-simulation",
+    "Testing embedded controllers against real-time plant models on hardware-in-the-loop rigs",
+    "Sequencing integration builds and test campaigns from dependency information",
+    "Running automated regression tests of integrated software against virtual test benches"
+  ],
+  "problemsSolved": [
+    "Interface mismatches in units, timing or protocol discovered late in physical integration",
+    "Lack of physical prototypes early in a program",
+    "Unsafe or expensive testing of fault conditions on real hardware",
+    "Long integration and test phases that delay delivery"
+  ],
+  "buildIdeas": [
+    "Export two Modelica models as FMUs and co-simulate them in Python with a fixed-step master algorithm",
+    "A software-in-the-loop test of a cruise-control algorithm against a vehicle longitudinal model",
+    "An integration-sequence planner that orders subsystem builds using a dependency graph"
+  ],
+  "inputs": [
+    "Interface control documents and signal definitions",
+    "Subsystem models (FMUs, Simulink, Modelica)",
+    "Controller software and hardware under test",
+    "Integration test scenarios"
+  ],
+  "outputs": [
+    "Co-simulation results of the integrated system",
+    "Interface conformance and test reports",
+    "Integration sequence and readiness status"
+  ],
+  "howItWorks": {
+    "inputs": "Interface definitions, subsystem models and real hardware or software under test are gathered.",
+    "model": "A coupled set of models exchanging signals through FMI or HLA under a master algorithm, possibly with real-time hardware in the loop.",
+    "processing": "Scenarios are executed, coupling steps orchestrated, interface signals monitored and compared against specifications.",
+    "outputs": "Verified interfaces, discovered integration defects, test evidence and integration readiness assessments."
+  },
+  "conceptIds": [
+    "concept-interface-control-document",
+    "concept-co-simulation",
+    "concept-functional-mock-up-interface",
+    "concept-hardware-in-the-loop-simulation",
+    "concept-v-model",
+    "concept-design-structure-matrix"
+  ],
+  "mathematicalFoundationIds": [
+    "math-ordinary-differential-equations",
+    "math-numerical-analysis",
+    "math-graph-theory",
+    "math-formal-languages-and-automata"
+  ],
+  "algorithms": [
+    "Jacobi and Gauss–Seidel co-simulation master algorithms",
+    "Adaptive communication step-size control",
+    "Topological sorting for integration and signal-dependency ordering",
+    "Fixed-step real-time ODE integration"
+  ],
+  "models": [
+    "Functional Mock-up Units",
+    "Real-time plant models for HIL",
+    "Interface and protocol state machines",
+    "Integration dependency graphs"
+  ],
+  "methodIds": [
+    "method-multiphysics-modeling",
+    "method-verification-and-validation",
+    "method-differential-equations",
+    "method-digital-twins"
+  ],
+  "industries": [
+    {
+      "id": "industry-automotive",
+      "explanation": "Carmakers integrate controllers from many suppliers and use HIL and FMI-based virtual vehicles to test them before prototype cars exist."
+    },
+    {
+      "id": "industry-aerospace",
+      "explanation": "Avionics are integrated on 'iron bird' rigs and virtual benches, where simulated aircraft dynamics exercise flight-control computers through failure scenarios."
+    },
+    {
+      "id": "industry-energy",
+      "explanation": "Power-plant and grid-control systems are validated on real-time simulators before commissioning because faults cannot be tested safely on live equipment."
+    },
+    {
+      "id": "industry-robotics",
+      "explanation": "Robot software stacks are integrated against simulated sensors and actuators so that perception, planning and control interfaces are checked before hardware trials."
+    }
+  ],
+  "applications": [
+    "Virtual vehicle integration of powertrain, chassis and ADAS controllers",
+    "Flight-control computer testing on hardware-in-the-loop rigs",
+    "Battery-management-system validation with real-time cell models",
+    "Grid-protection relay testing on real-time digital simulators"
+  ],
+  "toolIds": [
+    "tool-modelica",
+    "tool-openmodelica",
+    "tool-matlab",
+    "tool-python",
+    "tool-ros-2",
+    "tool-gazebo"
+  ],
+  "datasets": [
+    "Modelica Standard Library example models",
+    "FMI cross-check reference FMUs published by the Modelica Association"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-model-based-systems-engineering",
+      "explanation": "Interfaces defined in the MBSE model become the contracts verified during computational integration."
+    },
+    {
+      "id": "discipline-computational-cyber-physical-systems",
+      "explanation": "Integration of embedded software with physical dynamics is the central concern of cyber-physical systems."
+    },
+    {
+      "id": "discipline-computational-control-theory",
+      "explanation": "Controllers are the most common items tested in software- and hardware-in-the-loop integration."
+    },
+    {
+      "id": "discipline-digital-twin-engineering",
+      "explanation": "The co-simulation assemblies built for integration are often reused as the core of operational digital twins."
+    },
+    {
+      "id": "discipline-computational-systems-engineering",
+      "explanation": "Integration and verification form the right-hand side of the systems engineering V-model."
+    }
+  ],
+  "prerequisites": [
+    "Ordinary differential equations and numerical integration",
+    "Signals and interfaces in embedded systems",
+    "Systems engineering life cycle"
+  ],
+  "prerequisiteIds": [
+    "math-ordinary-differential-equations",
+    "discipline-model-based-systems-engineering"
+  ],
+  "limitations": [
+    "Co-simulation coupling can introduce numerical instability or energy errors when step sizes are too large.",
+    "Real-time HIL requires simplified plant models whose fidelity may miss important dynamics.",
+    "Supplier IP protection limits access to model internals, making debugging integrated behavior difficult.",
+    "Virtual integration cannot fully replace physical tests for electromagnetic, thermal or mechanical interface issues."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Integration and test engineer",
+    "HIL test engineer",
+    "Simulation integration engineer",
+    "Verification engineer"
+  ],
+  "computationalRequirements": "Co-simulation runs on workstations; HIL requires dedicated real-time computers with deterministic I/O and microsecond-to-millisecond step times.",
+  "learningResources": [
+    {
+      "title": "Functional Mock-up Interface (FMI) specification and documentation",
+      "type": "documentation",
+      "provider": "Modelica Association"
+    },
+    {
+      "title": "Principles of Object-Oriented Modeling and Simulation with Modelica",
+      "type": "book",
+      "authors": [
+        "Peter Fritzson"
+      ]
+    },
+    {
+      "title": "OpenModelica user's guide",
+      "type": "documentation",
+      "provider": "Open Source Modelica Consortium"
+    }
+  ],
+  "references": [
+    {
+      "title": "Co-simulation: A Survey",
+      "authors": [
+        "Cláudio Gomes",
+        "Casper Thule",
+        "David Broman",
+        "Peter Gorm Larsen",
+        "Hans Vangheluwe"
+      ],
+      "year": 2018,
+      "type": "review",
+      "venue": "ACM Computing Surveys",
+      "peerReviewed": true
+    },
+    {
+      "title": "The Functional Mockup Interface for Tool independent Exchange of Simulation Models",
+      "authors": [
+        "Torsten Blochwitz",
+        "Martin Otter",
+        "Martin Arnold"
+      ],
+      "year": 2011,
+      "type": "article",
+      "venue": "Proceedings of the 8th International Modelica Conference",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Jacobi co-simulation step",
+      "latex": "x_i(t_{k+1}) = \\Phi_i\\big(x_i(t_k),\\, u_i(t_k),\\, H\\big),\\quad u_i(t_k) = \\sum_j L_{ij}\\, y_j(t_k)",
+      "description": "Each subsystem i advances its state over communication step H using inputs held constant from the other subsystems' outputs at the previous communication point; coupling matrix L routes outputs to inputs.",
+      "variables": [
+        {
+          "symbol": "x_i",
+          "meaning": "state of subsystem i"
+        },
+        {
+          "symbol": "\\Phi_i",
+          "meaning": "subsystem solver over one step"
+        },
+        {
+          "symbol": "u_i, y_j",
+          "meaning": "inputs of subsystem i and outputs of subsystem j"
+        },
+        {
+          "symbol": "H",
+          "meaning": "communication step size"
+        },
+        {
+          "symbol": "L_{ij}",
+          "meaning": "coupling (connection) matrix"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-simulation",
+    "engine-numerical",
+    "engine-model-validation"
+  ],
+  "keywords": [
+    "co-simulation",
+    "FMI",
+    "FMU",
+    "hardware-in-the-loop",
+    "interfaces",
+    "integration testing",
+    "virtual integration"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

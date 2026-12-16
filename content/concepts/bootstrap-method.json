@@ -1,0 +1,80 @@
+{
+  "id": "concept-bootstrap-method",
+  "slug": "bootstrap-method",
+  "name": "Bootstrap method",
+  "aliases": [
+    "Bootstrapping",
+    "Bootstrap resampling"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-statistics",
+    "discipline-statistical-learning",
+    "discipline-computational-inference"
+  ],
+  "plainDefinition": "A way to estimate how uncertain a result is by repeatedly drawing new samples, with replacement, from the data you already have and recomputing the result each time.",
+  "scientificDefinition": "The bootstrap approximates the sampling distribution of a statistic θ̂ = T(X₁, …, Xₙ) by the distribution of T computed on resamples drawn with replacement from the empirical distribution F̂ₙ (nonparametric) or from a fitted model (parametric); quantities such as standard errors, bias and confidence intervals are estimated from B Monte Carlo replicates.",
+  "purpose": "It provides uncertainty estimates for complicated estimators — medians, ratios, machine-learning metrics — without analytic formulas.",
+  "howItWorks": "Draw B resamples of size n with replacement, compute the statistic on each, and summarize their spread. Percentile intervals take quantiles of the bootstrap distribution; BCa intervals correct for bias and skewness; studentized intervals divide by bootstrap standard errors. For time series, block bootstraps resample contiguous blocks to preserve dependence.",
+  "whyItMatters": "It made reliable uncertainty quantification routine for estimators that statisticians previously could not analyze, and is a foundation of modern data analysis.",
+  "example": "To report uncertainty in median household income from 400 survey responses, an analyst draws 10,000 bootstrap resamples, computes each median, and takes the 2.5th and 97.5th percentiles as a 95% confidence interval.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-financial-services",
+    "industry-digital-commerce",
+    "industry-public-health"
+  ],
+  "relatedConceptIds": [
+    "concept-jackknife-resampling",
+    "concept-permutation-test",
+    "concept-cross-validation",
+    "concept-maximum-likelihood-estimation"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Bootstrap principle",
+    "latex": "\\hat\\theta^{*b} = T\\big(X_1^{*b}, \\dots, X_n^{*b}\\big),\\quad X_i^{*b} \\overset{\\text{iid}}{\\sim} \\hat F_n, \\qquad \\mathrm{Var}(\\hat\\theta) \\approx \\mathrm{Var}^{*}(\\hat\\theta^{*})",
+    "description": "The variability of the statistic under resampling from the empirical distribution approximates its true sampling variability.",
+    "variables": [
+      {
+        "symbol": "\\hat F_n",
+        "meaning": "empirical distribution of the data"
+      },
+      {
+        "symbol": "T",
+        "meaning": "statistic"
+      },
+      {
+        "symbol": "b",
+        "meaning": "resample index"
+      }
+    ]
+  },
+  "limitations": "It can fail for statistics depending on extremes (e.g. the maximum), for very small samples, heavy tails or dependent data without adaptation, and it cannot correct for biased sampling or model misspecification.",
+  "references": [
+    {
+      "title": "Bootstrap methods: another look at the jackknife",
+      "authors": [
+        "Bradley Efron"
+      ],
+      "year": 1979,
+      "type": "article",
+      "venue": "The Annals of Statistics",
+      "peerReviewed": true,
+      "doi": "10.1214/aos/1176344552"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "resampling",
+    "confidence interval",
+    "standard error",
+    "Efron"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

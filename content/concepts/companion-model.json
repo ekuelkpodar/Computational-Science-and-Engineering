@@ -1,0 +1,67 @@
+{
+  "id": "concept-companion-model",
+  "slug": "companion-model",
+  "name": "Companion model",
+  "aliases": [
+    "Associated discrete circuit",
+    "Equivalent discrete circuit"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-circuit-analysis"
+  ],
+  "plainDefinition": "A trick circuit simulators use to handle capacitors and inductors over time: at each time step, each one is temporarily replaced by a simple resistor and current source that mimic its behavior for that step.",
+  "scientificDefinition": "A companion model is the discrete-time equivalent circuit of a dynamic element obtained by applying an implicit integration formula to its constitutive equation; for a capacitor with the backward Euler rule, i_{n+1} = (C/h) v_{n+1} − (C/h) v_n becomes a conductance G_eq = C/h in parallel with a history current source, and the trapezoidal and Gear formulas give analogous stamps.",
+  "purpose": "It converts the differential–algebraic circuit equations into a sequence of resistive (algebraic) circuits that can be solved with the same MNA and Newton machinery used for DC analysis.",
+  "howItWorks": "At each time point, every capacitor and inductor is replaced by its companion conductance and current source computed from the step size and previous solution; nonlinear devices are linearized around the current Newton iterate into their own companion conductances. The MNA matrix is assembled and solved, local truncation error is estimated from the integration formula, and the step size is adjusted. Choosing trapezoidal versus backward Euler trades accuracy against numerical damping and possible ringing.",
+  "whyItMatters": "Companion models are why transient analysis in SPICE is essentially a sequence of DC solutions, which makes simulators simple and robust.",
+  "example": "For a 1 μF capacitor with a 1 μs time step under backward Euler, the companion model is a 1 S conductance in parallel with a current source equal to 1 S times the previous capacitor voltage.",
+  "industryIds": [
+    "industry-electronics",
+    "industry-semiconductor-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-modified-nodal-analysis",
+    "concept-differential-algebraic-equations",
+    "concept-newton-raphson-method"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Trapezoidal companion model of a capacitor",
+    "latex": "i_{n+1} = \\frac{2C}{h}\\, v_{n+1} - \\left(\\frac{2C}{h}\\, v_n + i_n\\right)",
+    "description": "Applying the trapezoidal rule to i = C dv/dt gives an equivalent conductance 2C/h and a history current source.",
+    "variables": [
+      {
+        "symbol": "C",
+        "meaning": "capacitance"
+      },
+      {
+        "symbol": "h",
+        "meaning": "time step"
+      },
+      {
+        "symbol": "v_n, i_n",
+        "meaning": "capacitor voltage and current at the previous step"
+      },
+      {
+        "symbol": "v_{n+1}, i_{n+1}",
+        "meaning": "unknowns at the new step"
+      }
+    ]
+  },
+  "limitations": "Trapezoidal companion models can produce spurious numerical oscillations after sharp transitions, while backward Euler adds artificial damping; step-size control is essential for accuracy.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "transient analysis",
+    "SPICE",
+    "numerical integration",
+    "backward Euler"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

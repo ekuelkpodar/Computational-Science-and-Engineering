@@ -1,0 +1,106 @@
+{
+  "id": "discipline-computational-management-science",
+  "slug": "computational-management-science",
+  "name": "Computational management science",
+  "aliases": ["Management science", "Operations research for management", "Quantitative management", "Decision science"],
+  "primaryCategoryId": "category-34",
+  "categoryIds": ["category-34"],
+  "summary": "Computational management science builds mathematical optimization, decision and simulation models that help managers allocate scarce resources, plan capacity and choose among alternatives under uncertainty.",
+  "beginnerExplanation": "A bakery owner must decide how many loaves to bake each morning: too many and bread is thrown away, too few and customers leave empty-handed. Management science turns choices like this into small mathematical models with goals, limits and uncertain demand, then uses a computer to find the best plan. The same idea scales up to airlines assigning crews, hospitals scheduling operating rooms and governments choosing which projects to fund. The model does not replace the manager, but it shows the trade-offs clearly and checks thousands of options no person could compare by hand.",
+  "technicalExplanation": "Management science formulates organizational decisions as mathematical programs and stochastic models. Core formulations include linear programs solved by the simplex or interior-point methods, mixed-integer programs solved by branch-and-bound and cutting planes, network-flow and assignment models, and stochastic or robust programs that hedge against uncertain parameters. Classic analytical models — economic order quantity, the newsvendor model, queueing formulas such as Little's law — provide closed-form insight, while discrete-event and Monte Carlo simulation handle systems too complex for analysis. Multi-criteria methods such as the analytic hierarchy process and goal programming support decisions with competing objectives, and data envelopment analysis benchmarks the relative efficiency of comparable units. Modern practice couples these prescriptive models with predictive estimates from statistics and machine learning, leading to 'predict-then-optimize' pipelines whose decisions are sensitive to forecast error. Key computational concerns are model size and integrality, solver tolerances, sensitivity analysis through dual prices, and validating that an optimal solution to the model is a good decision in the real organization.",
+  "studies": "How organizations should allocate limited money, time, capacity, staff and materials among competing uses, and how to evaluate decisions when objectives conflict and parameters are uncertain.",
+  "uses": [
+    "Setting production plans and product mixes that maximize contribution margin under capacity limits",
+    "Sizing orders and safety stocks for inventory systems",
+    "Choosing project portfolios and capital budgets under budget constraints",
+    "Benchmarking the efficiency of bank branches, schools or hospitals",
+    "Ranking strategic alternatives against several weighted criteria"
+  ],
+  "problemsSolved": [
+    "Wasted capacity or overtime caused by plans built without considering constraints jointly",
+    "Overstocking and stockouts from ad hoc ordering rules",
+    "Inconsistent, intuition-driven ranking of investment or vendor options",
+    "Inability to see how a plan changes when a cost or demand estimate is wrong"
+  ],
+  "buildIdeas": [
+    "A product-mix optimizer in PuLP that reports shadow prices for each machine constraint",
+    "A newsvendor simulator that compares the analytical critical-fractile order with simulated profit",
+    "A data envelopment analysis tool that scores the efficiency of a set of branches from input and output tables",
+    "An AHP worksheet that computes priority weights and the consistency ratio from pairwise comparisons"
+  ],
+  "inputs": ["Cost, price and margin data", "Capacity and resource limits", "Demand forecasts or distributions", "Decision criteria and managerial preferences", "Historical operational records"],
+  "outputs": ["Optimal or near-optimal decision plans", "Shadow prices and sensitivity ranges", "Efficiency scores and benchmarks", "Ranked alternatives with priority weights", "Simulated distributions of cost, profit or service level"],
+  "howItWorks": {
+    "inputs": "Managers and analysts supply costs, capacities, demand estimates and the objective the organization cares about.",
+    "model": "Decisions are encoded as variables in a linear, integer or stochastic program, or as an analytical or simulation model of the system.",
+    "processing": "Solvers such as simplex, interior-point or branch-and-bound find optimal solutions; simulations sample uncertain inputs; sensitivity analysis tests robustness.",
+    "outputs": "Recommended plans, trade-off curves and sensitivity reports are presented to decision makers for judgement and implementation."
+  },
+  "conceptIds": ["concept-linear-programming", "concept-simplex-algorithm", "concept-economic-order-quantity", "concept-newsvendor-model", "concept-analytic-hierarchy-process", "concept-data-envelopment-analysis", "concept-littles-law"],
+  "mathematicalFoundationIds": ["math-optimization-theory", "math-linear-algebra", "math-probability-theory", "math-decision-theory", "math-queueing-theory", "math-convex-analysis"],
+  "algorithms": ["Simplex method", "Interior-point (barrier) methods", "Branch-and-bound and branch-and-cut", "Dynamic programming", "Monte Carlo simulation of stochastic models"],
+  "models": ["Linear and mixed-integer programs", "Economic order quantity model", "Newsvendor model", "Analytic hierarchy process", "Data envelopment analysis (CCR and BCC models)"],
+  "methodIds": ["method-mathematical-optimization", "method-stochastic-modeling", "method-monte-carlo-simulation", "method-discrete-event-simulation", "method-uncertainty-quantification"],
+  "industries": [
+    { "id": "industry-business-consulting", "explanation": "Consultancies build optimization and decision models to restructure networks, budgets and operations for clients and to quantify the savings of proposed changes." },
+    { "id": "industry-airlines", "explanation": "Airlines solve large integer programs for fleet assignment, crew pairing and rostering because small percentage savings in crew and aircraft use are worth a great deal." },
+    { "id": "industry-hospitals", "explanation": "Hospitals use capacity and scheduling models to balance bed, staff and operating-room utilization against patient waiting times." },
+    { "id": "industry-government", "explanation": "Public agencies use multi-criteria and efficiency models to allocate budgets and compare the performance of service units fairly." },
+    { "id": "industry-industrial-manufacturing", "explanation": "Manufacturers use production-planning and lot-sizing models to decide what to make, when and on which line." }
+  ],
+  "applications": [
+    "Aggregate production planning across plants",
+    "Crew scheduling and rostering",
+    "Capital budgeting and project selection",
+    "Efficiency benchmarking of service branches",
+    "Vendor selection with multiple criteria"
+  ],
+  "toolIds": ["tool-pulp", "tool-pyomo", "tool-gurobi", "tool-highs", "tool-or-tools", "tool-simpy", "tool-jump"],
+  "datasets": ["OR-Library benchmark instances", "MIPLIB mixed-integer programming library", "Enterprise ERP transaction and cost data"],
+  "relatedDisciplines": [
+    { "id": "discipline-computational-operations-research", "explanation": "Operations research supplies the optimization and stochastic-modeling theory that management science applies to organizational decisions." },
+    { "id": "discipline-computational-operations-management", "explanation": "Operations management applies management-science models specifically to production, service and supply processes." },
+    { "id": "discipline-computational-decision-engineering", "explanation": "Decision engineering shares the multi-criteria and decision-analysis tools used to structure managerial choices." },
+    { "id": "discipline-computational-optimization", "explanation": "Advances in optimization algorithms and solvers directly determine which management-science models can be solved at scale." },
+    { "id": "discipline-computational-business-analytics", "explanation": "Business analytics provides the predictive estimates that feed management-science optimization models." }
+  ],
+  "prerequisites": ["Linear algebra", "Probability and statistics", "Calculus", "Programming in Python or a modeling language"],
+  "prerequisiteIds": ["math-linear-algebra", "math-optimization-theory", "math-probability-theory"],
+  "limitations": [
+    "Optimal solutions are only as good as the cost and demand parameters, which are often estimated with substantial error.",
+    "Large integer programs can be intractable to solve to proven optimality within planning deadlines.",
+    "Models omit organizational politics, incentives and qualitative factors that determine whether a plan is adopted.",
+    "Deterministic models can recommend fragile plans that perform badly when conditions shift."
+  ],
+  "difficulty": "intermediate",
+  "careers": ["Operations research analyst", "Decision scientist", "Management consultant", "Planning and optimization engineer"],
+  "computationalRequirements": "Most textbook models solve instantly on a laptop; industrial integer programs with millions of variables need commercial or high-performance open solvers and multi-core servers.",
+  "learningResources": [
+    { "title": "Introduction to Operations Research", "type": "book", "authors": ["Frederick S. Hillier", "Gerald J. Lieberman"] },
+    { "title": "Pyomo documentation", "type": "documentation", "provider": "Pyomo" },
+    { "title": "Optimization Methods in Management Science (MIT OpenCourseWare 15.053)", "type": "course", "provider": "MIT OpenCourseWare" }
+  ],
+  "references": [
+    { "title": "Introduction to Operations Research", "authors": ["Frederick S. Hillier", "Gerald J. Lieberman"], "type": "book", "publisher": "McGraw-Hill" },
+    { "title": "Linear Programming and Extensions", "authors": ["George B. Dantzig"], "year": 1963, "type": "book", "publisher": "Princeton University Press" },
+    { "title": "Measuring the efficiency of decision making units", "authors": ["A. Charnes", "W. W. Cooper", "E. Rhodes"], "year": 1978, "type": "article", "venue": "European Journal of Operational Research", "doi": "10.1016/0377-2217(78)90138-8", "peerReviewed": true }
+  ],
+  "equations": [
+    {
+      "name": "Linear program in standard form",
+      "latex": "\\max_{\\mathbf{x}} \\; \\mathbf{c}^{\\top}\\mathbf{x} \\quad \\text{s.t.} \\quad A\\mathbf{x} \\le \\mathbf{b}, \\; \\mathbf{x} \\ge \\mathbf{0}",
+      "description": "Choose activity levels x that maximize total contribution c·x without exceeding the resource limits b.",
+      "variables": [
+        { "symbol": "\\mathbf{x}", "meaning": "vector of decision variables (activity levels)" },
+        { "symbol": "\\mathbf{c}", "meaning": "contribution or profit per unit of each activity" },
+        { "symbol": "A", "meaning": "resource consumption per unit of each activity" },
+        { "symbol": "\\mathbf{b}", "meaning": "available amount of each resource" }
+      ]
+    }
+  ],
+  "engineIds": ["engine-optimization", "engine-decision-intelligence", "engine-simulation"],
+  "keywords": ["operations research", "linear programming", "decision analysis", "resource allocation", "efficiency benchmarking", "inventory models"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

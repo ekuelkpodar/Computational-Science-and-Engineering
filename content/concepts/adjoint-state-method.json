@@ -1,0 +1,81 @@
+{
+  "id": "concept-adjoint-state-method",
+  "slug": "adjoint-state-method",
+  "name": "Adjoint-state method",
+  "aliases": [
+    "Adjoint method",
+    "Adjoint sensitivity analysis"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-geophysics",
+    "discipline-computational-seismology",
+    "discipline-numerical-weather-prediction"
+  ],
+  "plainDefinition": "A shortcut for working out how a simulation's mismatch with data would change if you tweaked every one of millions of model inputs, at the cost of just one extra simulation.",
+  "scientificDefinition": "The adjoint-state method computes the gradient of an objective functional constrained by a PDE with respect to all model parameters by solving one forward problem and one adjoint (backward-in-time) problem whose source is the misfit residual, then combining the two wavefields or states.",
+  "purpose": "It makes gradient-based inversion and sensitivity analysis feasible when the number of parameters is enormous, as in seismic tomography, 4D-Var data assimilation and aerodynamic shape optimization.",
+  "howItWorks": "A Lagrangian couples the misfit with the governing equations through adjoint variables. Setting its variation with respect to the state to zero yields the adjoint equation; solving it backward in time and integrating the product of forward and adjoint states gives the gradient for every parameter simultaneously.",
+  "whyItMatters": "Finite differences would need one simulation per parameter, which is impossible for 3D Earth models with millions of cells; the adjoint cost is independent of parameter count.",
+  "example": "In global seismic tomography, sensitivity kernels for each earthquake are computed from one forward and one adjoint spectral-element simulation and summed to update the mantle model.",
+  "industryIds": [
+    "industry-oil-and-gas",
+    "industry-weather-forecasting",
+    "industry-aerospace"
+  ],
+  "relatedConceptIds": [
+    "concept-full-waveform-inversion",
+    "concept-four-dimensional-variational-assimilation",
+    "concept-tikhonov-regularization"
+  ],
+  "methodIds": [
+    "method-inverse-problems",
+    "method-differential-equations",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Gradient via adjoint state",
+    "latex": "\\frac{d\\chi}{d\\mathbf{m}} = \\frac{\\partial \\chi}{\\partial \\mathbf{m}} - \\boldsymbol{\\lambda}^{\\mathsf T} \\frac{\\partial \\mathbf{F}}{\\partial \\mathbf{m}}, \\qquad \\left( \\frac{\\partial \\mathbf{F}}{\\partial \\mathbf{u}} \\right)^{\\mathsf T} \\boldsymbol{\\lambda} = \\left( \\frac{\\partial \\chi}{\\partial \\mathbf{u}} \\right)^{\\mathsf T}",
+    "description": "For a state u satisfying F(u, m) = 0, the adjoint variable λ solves a linear system driven by the misfit sensitivity and yields the full gradient.",
+    "variables": [
+      {
+        "symbol": "\\chi",
+        "meaning": "objective (misfit) function"
+      },
+      {
+        "symbol": "\\mathbf{F}",
+        "meaning": "discretized governing equations"
+      },
+      {
+        "symbol": "\\mathbf{u}",
+        "meaning": "state (e.g. wavefield)"
+      },
+      {
+        "symbol": "\\boldsymbol{\\lambda}",
+        "meaning": "adjoint variable"
+      }
+    ]
+  },
+  "limitations": "Storing or recomputing the forward wavefield for the backward pass is memory-intensive (checkpointing is required), deriving and maintaining adjoint code is laborious, and the method gives local gradients only.",
+  "references": [
+    {
+      "title": "Full Seismic Waveform Modelling and Inversion",
+      "authors": [
+        "Andreas Fichtner"
+      ],
+      "year": 2011,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "expert",
+  "keywords": [
+    "gradient",
+    "sensitivity kernel",
+    "PDE-constrained optimization",
+    "checkpointing"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

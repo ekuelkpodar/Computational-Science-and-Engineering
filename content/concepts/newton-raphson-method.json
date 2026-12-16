@@ -1,0 +1,68 @@
+{
+  "id": "concept-newton-raphson-method",
+  "slug": "newton-raphson-method",
+  "name": "Newton–Raphson method",
+  "aliases": [
+    "Newton's method"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-mechanics",
+    "discipline-computational-plasticity",
+    "discipline-computational-contact-mechanics",
+    "discipline-computational-solid-mechanics",
+    "discipline-computational-thermomechanics"
+  ],
+  "plainDefinition": "A step-by-step guessing method for solving hard nonlinear equations: at each step it approximates the problem with a straight line (or flat plane) and jumps to where that line gives zero.",
+  "scientificDefinition": "The Newton–Raphson method solves a nonlinear system R(u) = 0 by repeatedly linearizing it about the current iterate, solving K_T Δu = −R(u_k) with the Jacobian (tangent stiffness) K_T = ∂R/∂u, and updating u_{k+1} = u_k + Δu; near a regular root it converges quadratically.",
+  "purpose": "It is the standard solver for nonlinear static and implicit dynamic finite element analysis involving large deformations, plasticity and contact.",
+  "howItWorks": "Load is applied in increments. Within each increment the residual (out-of-balance force) is computed, the tangent stiffness is assembled, a linear system is solved and the displacements are updated until the residual and displacement correction fall below tolerances. Modified Newton reuses the tangent to save factorization cost; line searches and arc-length (Riks) methods improve robustness and allow tracing beyond limit points.",
+  "whyItMatters": "Quadratic convergence means only a handful of iterations per load step when the tangent is exact, which is why a consistent tangent modulus is so valuable in plasticity codes.",
+  "example": "In a large-deflection analysis of a rubber seal, each load step typically converges in three to six Newton iterations, with the residual norm dropping roughly as 1e-2, 1e-4, 1e-8 once in the quadratic regime.",
+  "industryIds": [
+    "industry-automotive",
+    "industry-aerospace",
+    "industry-civil-engineering"
+  ],
+  "relatedConceptIds": [
+    "concept-consistent-tangent-modulus",
+    "concept-stiffness-matrix",
+    "concept-return-mapping-algorithm",
+    "concept-buckling"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Newton update",
+    "latex": "\\mathbf{K}_T(\\mathbf{u}_k)\\,\\Delta\\mathbf{u}=-\\mathbf{R}(\\mathbf{u}_k),\\qquad \\mathbf{u}_{k+1}=\\mathbf{u}_k+\\Delta\\mathbf{u}",
+    "description": "Linearize the residual about the current state and solve for the correction.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{R}",
+        "meaning": "residual (internal minus external forces)"
+      },
+      {
+        "symbol": "\\mathbf{K}_T",
+        "meaning": "tangent stiffness ∂R/∂u"
+      },
+      {
+        "symbol": "\\Delta\\mathbf{u}",
+        "meaning": "displacement increment"
+      }
+    ]
+  },
+  "limitations": "Convergence is only local; poor starting guesses, softening, contact changes and snap-through instabilities can cause divergence, and each iteration requires an expensive matrix factorization.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "nonlinear solver",
+    "tangent stiffness",
+    "quadratic convergence",
+    "load stepping"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

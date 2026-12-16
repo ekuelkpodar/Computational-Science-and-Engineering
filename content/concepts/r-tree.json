@@ -1,0 +1,56 @@
+{
+  "id": "concept-r-tree",
+  "slug": "r-tree",
+  "name": "R-tree",
+  "aliases": [
+    "R*-tree",
+    "Spatial index tree"
+  ],
+  "conceptType": "data-structure",
+  "parentDisciplineIds": [
+    "discipline-computational-geographic-information-science"
+  ],
+  "plainDefinition": "A tree-shaped index that groups nearby shapes inside nested rectangles so a computer can find what is in a given area without checking every shape.",
+  "scientificDefinition": "An R-tree is a height-balanced tree in which each node stores minimum bounding rectangles (MBRs) of its children; leaves reference data objects, and search descends only into nodes whose MBRs intersect the query window, giving logarithmic expected query cost for well-structured data.",
+  "purpose": "It accelerates range, intersection and nearest-neighbor queries in spatial databases and GIS software.",
+  "howItWorks": "Objects are inserted by choosing the subtree whose rectangle needs the least enlargement; overflowing nodes are split to minimize overlap and area. Variants such as the R*-tree use forced reinsertion and better split heuristics, and bulk-loading methods such as Sort-Tile-Recursive build compact trees for static data. Queries return candidate objects whose rectangles match, followed by an exact geometry test.",
+  "whyItMatters": "Without spatial indexing, joining millions of points to polygons would require comparing every pair, which is infeasible at modern data volumes.",
+  "example": "PostGIS builds a GiST-based R-tree index on a geometry column so that a query for all buildings within a flood polygon inspects only a tiny fraction of the table.",
+  "industryIds": [
+    "industry-software-engineering",
+    "industry-logistics",
+    "industry-telecommunications"
+  ],
+  "relatedConceptIds": [
+    "concept-vector-data-model",
+    "concept-kd-tree",
+    "concept-discrete-global-grid-system"
+  ],
+  "methodIds": [
+    "method-computational-geometry"
+  ],
+  "limitations": "Performance degrades when rectangles overlap heavily, for elongated or diagonal features, and in high dimensions; frequent updates can fragment the tree.",
+  "references": [
+    {
+      "title": "R-trees: a dynamic index structure for spatial searching",
+      "authors": [
+        "Antonin Guttman"
+      ],
+      "year": 1984,
+      "type": "article",
+      "venue": "Proceedings of ACM SIGMOD",
+      "doi": "10.1145/602259.602266",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "spatial index",
+    "bounding rectangle",
+    "R*-tree",
+    "spatial database"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

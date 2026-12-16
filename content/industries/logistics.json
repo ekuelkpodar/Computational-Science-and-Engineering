@@ -1,0 +1,296 @@
+{
+  "id": "industry-logistics",
+  "number": 31,
+  "slug": "logistics",
+  "name": "Logistics",
+  "icon": "Truck",
+  "overview": "Logistics covers the physical movement and storage of goods: line-haul trucking, parcel and last-mile delivery, warehousing, cross-docking and freight forwarding. Its core decisions — where to place stock, which vehicle carries which order, in what sequence and at what time — are combinatorial problems with millions of feasible answers and thin margins, so computational optimization, simulation and forecasting directly determine cost, service level and emissions. Modern logistics operators combine telematics, warehouse management systems and order streams with solvers that re-plan routes and labor in near real time.",
+  "problems": [
+    "Planning delivery routes under vehicle capacity, driver-hour and customer time-window constraints",
+    "Deciding how many warehouses to operate and where to locate them",
+    "Slotting products and batching picks to reduce travel inside warehouses",
+    "Forecasting parcel volumes to staff sort centers and book carrier capacity",
+    "Re-planning in real time when traffic, breakdowns or late orders disrupt the schedule",
+    "Reducing empty backhaul miles and fuel consumption"
+  ],
+  "datasets": [
+    "Order histories with delivery addresses, weights and service windows",
+    "Vehicle telematics and GPS traces (speed, stops, idling, fuel use)",
+    "Road network graphs with historical travel times",
+    "Warehouse management system pick logs and slot assignments",
+    "Freight rate tables and carrier tender acceptance records",
+    "Proof-of-delivery scans and exception codes"
+  ],
+  "models": [
+    "Capacitated vehicle routing problem with time windows (CVRPTW)",
+    "Capacitated facility location mixed-integer programs",
+    "Time-dependent shortest-path models on road graphs",
+    "Discrete-event models of sorting hubs and docks",
+    "Hierarchical demand forecasting models for parcel volume",
+    "Bin-packing and three-dimensional container loading models"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-constraint-programming",
+    "method-discrete-event-simulation",
+    "method-network-modeling",
+    "method-time-series-modeling",
+    "method-machine-learning",
+    "method-spatial-modeling"
+  ],
+  "toolIds": [
+    "tool-or-tools",
+    "tool-pyomo",
+    "tool-gurobi",
+    "tool-highs",
+    "tool-networkx",
+    "tool-osmnx",
+    "tool-simpy",
+    "tool-anylogic",
+    "tool-pandas",
+    "tool-lightgbm"
+  ],
+  "implementationIdeas": [
+    "Build a CVRPTW solver with OR-Tools on an OpenStreetMap road graph extracted with OSMnx and compare against a nearest-neighbor heuristic",
+    "Simulate a cross-dock with SimPy to size the number of doors and forklifts needed for a target trailer turnaround time",
+    "Train a gradient-boosted model that predicts stop-level service time from address type, parcel count and time of day",
+    "Write a facility-location MILP in Pyomo that trades fixed warehouse costs against outbound transport costs"
+  ],
+  "researchOpportunities": [
+    "Stochastic and dynamic vehicle routing that re-optimizes as new orders and travel-time information arrive",
+    "Learning-augmented solvers that use graph neural networks to guide branch-and-bound or local search",
+    "Joint optimization of electric-vehicle routing and charging under battery and charger constraints",
+    "Modeling the emissions and congestion effects of crowd-shipping and parcel lockers in cities"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-supply-chains",
+      "explanation": "Logistics executes the physical flows that supply-chain planning decides on, so inventory and network design choices directly set routing and warehousing workloads."
+    },
+    {
+      "id": "industry-transportation",
+      "explanation": "Logistics fleets share the road and rail networks studied in transportation engineering, and congestion and travel-time models feed route planning."
+    },
+    {
+      "id": "industry-digital-commerce",
+      "explanation": "Online retail creates the high-volume, small-parcel, tight-deadline demand that drives last-mile delivery and fulfillment-center automation."
+    },
+    {
+      "id": "industry-maritime-transportation",
+      "explanation": "Container shipping and port operations form the long-haul leg of international logistics chains, and port dwell times affect inland scheduling."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-logistics-vehicle-routing",
+      "title": "Delivery route optimization with time windows",
+      "disciplineId": "discipline-computational-operations-research",
+      "explanation": "Every delivery day is a large combinatorial problem — assign orders to vehicles and sequence stops — where the number of possible plans grows factorially, so operations-research formulations and solvers are the only practical way to find low-cost feasible plans.",
+      "description": "Determines efficient delivery routes that respect vehicle capacity, customer delivery windows, driver shift limits and transportation costs, producing a dispatch plan for each vehicle.",
+      "method": "Mixed-integer optimization and vehicle routing metaheuristics (guided local search, large neighborhood search)",
+      "methodIds": [
+        "method-mathematical-optimization",
+        "method-constraint-programming",
+        "method-network-modeling"
+      ],
+      "inputs": [
+        "Orders with quantities and delivery locations",
+        "Customer time windows",
+        "Vehicle capacities and shift lengths",
+        "Road-network travel times and costs"
+      ],
+      "outputs": [
+        "Route assignments per vehicle",
+        "Stop sequences and planned arrival times",
+        "Estimated distance, time and cost per route"
+      ],
+      "toolIds": [
+        "tool-or-tools",
+        "tool-pyomo",
+        "tool-networkx",
+        "tool-osmnx"
+      ]
+    },
+    {
+      "id": "application-logistics-network-design",
+      "title": "Distribution network and warehouse location design",
+      "disciplineId": "discipline-computational-supply-chain-engineering",
+      "explanation": "Warehouse locations lock in transport costs and delivery lead times for years, and the trade-off between fixed facility cost and outbound freight cost can only be evaluated systematically across many candidate sites and demand scenarios.",
+      "description": "Chooses how many distribution centers to open, where to place them and which customer regions each one serves, minimizing combined facility and transport cost subject to service-time targets.",
+      "method": "Capacitated facility location mixed-integer programming with scenario analysis",
+      "methodIds": [
+        "method-mathematical-optimization",
+        "method-spatial-modeling"
+      ],
+      "inputs": [
+        "Candidate site list with fixed and operating costs",
+        "Regional demand forecasts",
+        "Freight cost per distance and weight",
+        "Service-level lead-time targets"
+      ],
+      "outputs": [
+        "Selected warehouse sites",
+        "Customer-to-warehouse assignments",
+        "Total landed cost and service coverage per scenario"
+      ],
+      "toolIds": [
+        "tool-pyomo",
+        "tool-gurobi",
+        "tool-geopandas",
+        "tool-highs"
+      ]
+    },
+    {
+      "id": "application-logistics-sort-center-simulation",
+      "title": "Sort center and cross-dock capacity simulation",
+      "disciplineId": "discipline-computational-factory-simulation",
+      "explanation": "Parcel hubs have queues, conveyors and dock doors whose interactions create nonlinear congestion, so throughput and delay cannot be read off a spreadsheet and must be simulated over realistic arrival patterns.",
+      "description": "Simulates trailer arrivals, unloading, sorting and outbound loading to size doors, staff and conveyor capacity and to test operating rules before peak season.",
+      "method": "Discrete-event simulation with stochastic arrival and service-time distributions",
+      "methodIds": [
+        "method-discrete-event-simulation",
+        "method-stochastic-modeling"
+      ],
+      "inputs": [
+        "Trailer arrival schedules",
+        "Parcel mix and sorting rates",
+        "Number of doors, staff and conveyor speeds",
+        "Cut-off times for outbound departures"
+      ],
+      "outputs": [
+        "Throughput and queue lengths over the shift",
+        "Missed cut-offs and parcel dwell times",
+        "Resource utilization by area"
+      ],
+      "toolIds": [
+        "tool-simpy",
+        "tool-anylogic",
+        "tool-arena-simulation"
+      ]
+    },
+    {
+      "id": "application-logistics-volume-forecasting",
+      "title": "Parcel volume forecasting for capacity planning",
+      "disciplineId": "discipline-computational-time-series-analysis",
+      "explanation": "Labor and linehaul capacity must be booked days or weeks before parcels arrive, and volumes have strong weekly, holiday and promotion-driven seasonality that only time-series models can separate from noise.",
+      "description": "Forecasts daily and hourly parcel volumes per hub and lane so planners can schedule shifts, book trucks and avoid both overtime and idle capacity.",
+      "method": "Hierarchical time-series forecasting with seasonal decomposition and gradient-boosted regressors",
+      "methodIds": [
+        "method-time-series-modeling",
+        "method-machine-learning"
+      ],
+      "inputs": [
+        "Historical volumes per hub and lane",
+        "Calendar and holiday features",
+        "Shipper promotion schedules"
+      ],
+      "outputs": [
+        "Volume forecasts with prediction intervals",
+        "Recommended staffing levels",
+        "Linehaul capacity bookings"
+      ],
+      "toolIds": [
+        "tool-prophet",
+        "tool-sktime",
+        "tool-lightgbm",
+        "tool-pandas"
+      ]
+    },
+    {
+      "id": "application-logistics-warehouse-picking",
+      "title": "Warehouse slotting and order batching",
+      "disciplineId": "discipline-computational-industrial-engineering",
+      "explanation": "Walking accounts for much of manual picking time, and where products sit and how orders are grouped determine that travel, which is a layout-and-assignment problem suited to industrial-engineering optimization.",
+      "description": "Assigns products to storage locations based on pick frequency and co-occurrence, and groups orders into batches and pick paths that minimize picker travel.",
+      "method": "Assignment and clustering heuristics combined with traveling-salesman routing inside aisle graphs",
+      "methodIds": [
+        "method-mathematical-optimization",
+        "method-network-modeling",
+        "method-machine-learning"
+      ],
+      "inputs": [
+        "Pick logs with order lines",
+        "Warehouse layout and slot dimensions",
+        "Product sizes and weights"
+      ],
+      "outputs": [
+        "Slot assignments per SKU",
+        "Order batches and pick sequences",
+        "Estimated travel distance per batch"
+      ],
+      "toolIds": [
+        "tool-or-tools",
+        "tool-networkx",
+        "tool-scikit-learn"
+      ]
+    },
+    {
+      "id": "application-logistics-eta-prediction",
+      "title": "Arrival time prediction from telematics",
+      "disciplineId": "discipline-machine-learning",
+      "explanation": "Customers and dispatchers need reliable arrival times, but travel and service times depend on traffic, address type and driver behavior in ways that simple distance-over-speed estimates miss.",
+      "description": "Predicts the arrival time at each remaining stop on a route and updates it as GPS pings arrive, flagging routes at risk of missing time windows.",
+      "method": "Gradient-boosted regression on route, stop and traffic features with online updating",
+      "methodIds": [
+        "method-machine-learning",
+        "method-time-series-modeling",
+        "method-spatial-modeling"
+      ],
+      "inputs": [
+        "GPS traces and stop completion events",
+        "Historical travel times by road segment and hour",
+        "Stop attributes (building type, parcel count)"
+      ],
+      "outputs": [
+        "Predicted arrival times with uncertainty",
+        "At-risk stop alerts",
+        "Service-time estimates for future planning"
+      ],
+      "toolIds": [
+        "tool-xgboost",
+        "tool-lightgbm",
+        "tool-pandas",
+        "tool-geopandas"
+      ]
+    },
+    {
+      "id": "application-logistics-container-loading",
+      "title": "Truck and container load building",
+      "disciplineId": "discipline-computational-geometry",
+      "explanation": "Packing boxes of different sizes into a trailer while respecting weight distribution, stacking limits and unload order is a three-dimensional packing problem where geometric reasoning prevents wasted space and damaged goods.",
+      "description": "Generates loading plans that place packages or pallets in a trailer or container to maximize fill rate while keeping axle loads legal and stops unloadable in sequence.",
+      "method": "Three-dimensional bin-packing heuristics with geometric feasibility checks",
+      "methodIds": [
+        "method-computational-geometry",
+        "method-mathematical-optimization",
+        "method-constraint-programming"
+      ],
+      "inputs": [
+        "Package dimensions, weights and fragility",
+        "Container internal dimensions and axle limits",
+        "Delivery stop sequence"
+      ],
+      "outputs": [
+        "Placement coordinates for each item",
+        "Fill rate and weight distribution",
+        "Number of vehicles required"
+      ],
+      "toolIds": [
+        "tool-or-tools",
+        "tool-numpy",
+        "tool-plotly"
+      ]
+    }
+  ],
+  "keywords": [
+    "vehicle routing",
+    "last-mile delivery",
+    "warehousing",
+    "fleet management",
+    "facility location",
+    "cross-docking"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

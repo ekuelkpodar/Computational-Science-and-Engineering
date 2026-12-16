@@ -1,0 +1,194 @@
+{
+  "id": "method-discrete-event-simulation",
+  "number": 7,
+  "slug": "discrete-event-simulation",
+  "name": "Discrete-event simulation",
+  "icon": "ListOrdered",
+  "definition": "Discrete-event simulation (DES) models a system as a sequence of instantaneous events—arrivals, service starts, breakdowns, departures—that change its state at discrete points in time, with entities flowing through queues and constrained resources.",
+  "whatItDoes": "A DES engine keeps a future event list ordered by time, repeatedly removes the earliest event, updates the system state and schedules new events, jumping over idle periods. Random inter-arrival and service times are sampled from fitted distributions, and statistics such as waiting times, queue lengths and utilization are collected over many replications so that capacity, staffing and scheduling decisions can be evaluated before they are implemented.",
+  "whenToUse": [
+    "Operations are dominated by queues, waiting and limited resources: factories, hospitals, ports, call centers, IT systems",
+    "Randomness and variability (arrivals, breakdowns, service durations) drive performance",
+    "Decision makers need to compare staffing, layout or scheduling alternatives quantitatively",
+    "Analytical queueing formulas do not apply because of complex routing, priorities or non-exponential times"
+  ],
+  "whenNotToUse": [
+    "System behavior is continuous and governed by physics (fluid flow, heat), better modeled with differential equations",
+    "Only aggregate, long-term feedback structure matters; system dynamics is simpler and more transparent",
+    "Simple single-queue questions that an M/M/c formula answers exactly"
+  ],
+  "requiredData": [
+    "Process flow maps and routing logic",
+    "Arrival processes and service-time distributions fitted to data",
+    "Resource capacities, schedules and shift patterns",
+    "Failure and repair distributions",
+    "Performance metrics of interest"
+  ],
+  "assumptions": [
+    "Fitted input distributions represent real variability, including correlations and non-stationarity",
+    "Warm-up periods are removed so steady-state statistics are unbiased",
+    "The process logic is a valid abstraction of the real system as confirmed by stakeholders and historical data"
+  ],
+  "mathematicalFoundationIds": [
+    "math-queueing-theory",
+    "math-probability-theory",
+    "math-statistics",
+    "math-stochastic-processes"
+  ],
+  "costConsiderations": "Cost scales with the number of events processed, which depends on traffic intensity and simulated horizon, plus the number of replications needed for narrow confidence intervals. Event-list operations cost O(log n) with a heap. Optimization via simulation multiplies runs; parallel replications are trivial while parallel DES of one large model needs conservative or optimistic synchronization.",
+  "outputs": [
+    "Waiting-time and throughput distributions",
+    "Resource utilization and bottleneck identification",
+    "Queue length statistics",
+    "Confidence intervals across replications",
+    "Animated process visualizations"
+  ],
+  "applications": [
+    "Emergency department patient flow and bed capacity planning",
+    "Semiconductor fab and assembly line throughput analysis",
+    "Container terminal and warehouse operations design",
+    "Airport security checkpoint and gate staffing",
+    "Network packet simulation and data-center job scheduling"
+  ],
+  "industryIds": [
+    "industry-hospitals",
+    "industry-industrial-manufacturing",
+    "industry-logistics",
+    "industry-airlines",
+    "industry-semiconductor-manufacturing",
+    "industry-telecommunications",
+    "industry-supply-chains"
+  ],
+  "toolIds": [
+    "tool-simpy",
+    "tool-arena-simulation",
+    "tool-anylogic",
+    "tool-r",
+    "tool-python"
+  ],
+  "educationalExamples": [
+    "Simulate a single-server coffee shop queue in SimPy and verify the average wait against the M/M/1 formula",
+    "Model a clinic with doctors and nurses as resources and find how many staff keep waits under 30 minutes",
+    "Compare FIFO and shortest-job-first scheduling for a print queue"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-next-event-time-advance",
+      "name": "Next-event time advance",
+      "description": "The core DES loop: the clock jumps to the time of the earliest scheduled event in a priority queue, processes it and schedules consequent events.",
+      "useCase": "Every event-scheduling DES engine",
+      "complexity": "O(log n) per event with a binary heap"
+    },
+    {
+      "id": "algorithm-process-interaction-worldview",
+      "name": "Process-interaction worldview",
+      "description": "Describes each entity's life cycle as a process that requests, holds and releases resources; implemented with coroutines in SimPy.",
+      "useCase": "Intuitive modeling of manufacturing and service processes"
+    },
+    {
+      "id": "algorithm-devs-formalism",
+      "name": "DEVS formalism",
+      "description": "Zeigler's Discrete Event System Specification defines atomic and coupled models with formal semantics, enabling modular, hierarchical composition.",
+      "useCase": "Large modular simulations and co-simulation"
+    },
+    {
+      "id": "algorithm-input-distribution-fitting",
+      "name": "Input modeling and distribution fitting",
+      "description": "Fits candidate distributions to observed times using maximum likelihood and checks goodness of fit with Q–Q plots and Kolmogorov–Smirnov or Anderson–Darling tests.",
+      "useCase": "Building credible stochastic inputs from operational data"
+    },
+    {
+      "id": "algorithm-replication-deletion-analysis",
+      "name": "Replication–deletion output analysis",
+      "description": "Runs independent replications, removes a warm-up period identified by Welch's method, and builds confidence intervals from replication means.",
+      "useCase": "Unbiased steady-state performance estimates"
+    },
+    {
+      "id": "algorithm-simulation-optimization",
+      "name": "Simulation optimization",
+      "description": "Searches decision variables using ranking-and-selection, response surfaces or metaheuristics while accounting for simulation noise.",
+      "useCase": "Choosing staffing levels, buffer sizes or inventory policies"
+    },
+    {
+      "id": "algorithm-parallel-discrete-event-simulation",
+      "name": "Parallel discrete-event simulation",
+      "description": "Distributes logical processes across processors using conservative (Chandy–Misra–Bryant) or optimistic (Time Warp) synchronization.",
+      "useCase": "Very large network and military simulations"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-agent-based-modeling",
+    "method-system-dynamics",
+    "method-stochastic-modeling",
+    "method-monte-carlo-simulation",
+    "method-mathematical-optimization",
+    "method-digital-twins"
+  ],
+  "equations": [
+    {
+      "name": "Little's law",
+      "latex": "L = \\lambda W",
+      "description": "In steady state the average number of entities in a system equals the arrival rate times the average time each spends in it; a basic validity check for DES outputs.",
+      "variables": [
+        {
+          "symbol": "L",
+          "meaning": "average number in system"
+        },
+        {
+          "symbol": "\\lambda",
+          "meaning": "average arrival rate"
+        },
+        {
+          "symbol": "W",
+          "meaning": "average time in system"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Simulation Modeling and Analysis",
+      "authors": [
+        "Averill M. Law"
+      ],
+      "year": 2015,
+      "type": "book",
+      "publisher": "McGraw-Hill Education"
+    },
+    {
+      "title": "Discrete-Event System Simulation",
+      "authors": [
+        "Jerry Banks",
+        "John S. Carson II",
+        "Barry L. Nelson",
+        "David M. Nicol"
+      ],
+      "year": 2010,
+      "type": "book",
+      "publisher": "Pearson"
+    },
+    {
+      "title": "Theory of Modeling and Simulation",
+      "authors": [
+        "Bernard P. Zeigler",
+        "Herbert Praehofer",
+        "Tag Gon Kim"
+      ],
+      "year": 2000,
+      "type": "book",
+      "publisher": "Academic Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "queueing",
+    "event list",
+    "operations research",
+    "capacity planning",
+    "SimPy",
+    "DEVS"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

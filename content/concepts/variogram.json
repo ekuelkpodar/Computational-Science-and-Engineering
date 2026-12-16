@@ -1,0 +1,79 @@
+{
+  "id": "concept-variogram",
+  "slug": "variogram",
+  "name": "Variogram",
+  "aliases": [
+    "Semivariogram"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-geoscience",
+    "discipline-computational-geology",
+    "discipline-geoinformatics"
+  ],
+  "plainDefinition": "A curve that shows how different two measurements of the same property become as the distance between the places where they were taken grows.",
+  "scientificDefinition": "The semivariogram γ(h) is half the expected squared difference between values of a spatial random field at locations separated by lag vector h; under intrinsic stationarity it depends only on h and characterizes spatial continuity through its nugget, sill and range.",
+  "purpose": "It quantifies spatial correlation so that interpolation and simulation methods such as kriging can weight nearby samples according to how similar they are expected to be.",
+  "howItWorks": "Pairs of samples are binned by separation distance (and optionally direction), half the mean squared difference is computed for each bin to give the experimental variogram, and a permissible model such as spherical, exponential or Gaussian is fitted. The nugget captures measurement error and micro-scale variation, the sill the total variance, and the range the distance beyond which samples are effectively uncorrelated.",
+  "whyItMatters": "Almost every geostatistical estimate of ore grade, porosity, contamination or rainfall depends on the fitted variogram, so a poorly chosen model propagates directly into maps and resource figures.",
+  "example": "In a copper deposit, drill-hole assays 5 m apart differ little while those 200 m apart are as different as random pairs; a spherical variogram with a 120 m range captures that structure and guides block-grade estimation.",
+  "industryIds": [
+    "industry-mining",
+    "industry-oil-and-gas",
+    "industry-environmental-services",
+    "industry-agriculture"
+  ],
+  "relatedConceptIds": [
+    "concept-kriging",
+    "concept-sequential-gaussian-simulation",
+    "concept-spatial-autocorrelation"
+  ],
+  "methodIds": [
+    "method-spatial-modeling",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Experimental semivariogram",
+    "latex": "\\hat{\\gamma}(h) = \\frac{1}{2N(h)} \\sum_{i=1}^{N(h)} \\left[ z(x_i + h) - z(x_i) \\right]^2",
+    "description": "Average half squared difference over the N(h) sample pairs separated by lag h.",
+    "variables": [
+      {
+        "symbol": "h",
+        "meaning": "lag (separation) vector"
+      },
+      {
+        "symbol": "N(h)",
+        "meaning": "number of sample pairs in the lag bin"
+      },
+      {
+        "symbol": "z(x)",
+        "meaning": "measured value at location x"
+      }
+    ]
+  },
+  "limitations": "Experimental variograms are noisy at large lags and with few samples, anisotropy and trends (non-stationarity) bias them, and model fitting involves subjective choices that strongly affect downstream estimates.",
+  "references": [
+    {
+      "title": "Principles of geostatistics",
+      "authors": [
+        "Georges Matheron"
+      ],
+      "year": 1963,
+      "type": "article",
+      "venue": "Economic Geology",
+      "doi": "10.2113/gsecongeo.58.8.1246",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "geostatistics",
+    "spatial correlation",
+    "nugget",
+    "sill",
+    "range"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

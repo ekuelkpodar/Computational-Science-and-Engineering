@@ -1,0 +1,73 @@
+{
+  "id": "concept-abstract-interpretation",
+  "slug": "abstract-interpretation",
+  "name": "Abstract interpretation",
+  "aliases": [],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-formal-verification"
+  ],
+  "plainDefinition": "A way to analyze all possible runs of a program at once by tracking simplified summaries of values, such as 'positive' or 'between 0 and 100', instead of exact numbers.",
+  "scientificDefinition": "Abstract interpretation, formalized by Patrick and Radhia Cousot in 1977, is a theory of sound approximation of program semantics: concrete sets of states are mapped to elements of an abstract domain (intervals, octagons, polyhedra) via a Galois connection, abstract transfer functions over-approximate each statement, and fixpoints are computed with widening and narrowing operators to guarantee termination.",
+  "purpose": "It enables fully automatic static analyzers that prove the absence of run-time errors — overflows, out-of-bounds accesses, division by zero — in large code bases without running them.",
+  "howItWorks": "The analyzer walks the program's control-flow graph, updating an abstract state at each point; at loop heads it joins states from different iterations and applies widening to jump to a stable over-approximation. If no abstract state permits an error, the program is proved safe; otherwise an alarm is raised, which may be a real bug or a false positive due to imprecision.",
+  "whyItMatters": "Industrial analyzers based on abstract interpretation, such as Astrée, have proved the absence of run-time errors in flight-control software, and the framework unifies many dataflow analyses used in compilers.",
+  "example": "With the interval domain, analyzing 'for (i = 0; i < 10; i++) a[i] = 0;' infers i ∈ [0, 9] inside the loop, proving that every access to an array of length 10 is in bounds.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-automotive",
+    "industry-software-engineering"
+  ],
+  "relatedConceptIds": [
+    "concept-loop-invariant",
+    "concept-hoare-logic",
+    "concept-model-checking"
+  ],
+  "methodIds": [
+    "method-verification-and-validation",
+    "method-symbolic-computation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Galois connection and soundness",
+    "latex": "\\alpha(c) \\sqsubseteq a \\iff c \\subseteq \\gamma(a), \\qquad F^{\\sharp} \\sqsupseteq \\alpha \\circ F \\circ \\gamma",
+    "description": "Abstraction α and concretization γ form a Galois connection; abstract transfer functions must over-approximate concrete ones.",
+    "variables": [
+      {
+        "symbol": "\\alpha, \\gamma",
+        "meaning": "abstraction and concretization functions"
+      },
+      {
+        "symbol": "F",
+        "meaning": "concrete semantic function"
+      },
+      {
+        "symbol": "F^{\\sharp}",
+        "meaning": "abstract transfer function"
+      }
+    ]
+  },
+  "limitations": "Soundness comes at the price of false alarms when the abstract domain is too coarse; more precise relational domains are expensive, and analyzing dynamic memory, concurrency and floating point precisely remains challenging.",
+  "references": [
+    {
+      "title": "Abstract interpretation: A unified lattice model for static analysis of programs by construction or approximation of fixpoints",
+      "authors": [
+        "Patrick Cousot",
+        "Radhia Cousot"
+      ],
+      "year": 1977,
+      "type": "article",
+      "venue": "Proceedings of the 4th ACM Symposium on Principles of Programming Languages",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "static analysis",
+    "abstract domains",
+    "widening",
+    "sound analysis"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

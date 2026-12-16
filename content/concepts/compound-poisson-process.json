@@ -1,0 +1,75 @@
+{
+  "id": "concept-compound-poisson-process",
+  "slug": "compound-poisson-process",
+  "name": "Compound Poisson process",
+  "aliases": [
+    "Compound Poisson aggregate loss",
+    "Cramér–Lundberg surplus process"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-insurance-risk"
+  ],
+  "plainDefinition": "A model of total insurance losses in which claims arrive randomly over time and each claim has a random size; adding them up gives the total loss.",
+  "scientificDefinition": "A compound Poisson process S(t) = Σ_{i=1}^{N(t)} X_i sums i.i.d. claim severities X_i over a Poisson counting process N(t) with rate λ; it is the claim component of the Cramér–Lundberg surplus model, and its distribution is computed with Panjer recursion, fast Fourier transforms or Monte Carlo simulation.",
+  "purpose": "It models aggregate claims for pricing, reserving, reinsurance and ruin analysis.",
+  "howItWorks": "Claim frequency is modeled by a Poisson rate and severity by a distribution such as lognormal or Pareto fitted to claims. Moments follow from E[S] = λt E[X] and Var[S] = λt E[X²]. The full distribution is computed recursively after discretizing severities, by FFT of the characteristic function, or by simulating counts and severities. Extensions include negative-binomial frequency and dependence between lines.",
+  "whyItMatters": "Aggregate loss distributions determine premiums, risk margins and capital; the compound Poisson model is the standard starting point.",
+  "example": "With λ = 50 claims per year and mean severity 20,000, expected annual aggregate claims are 1,000,000; Panjer recursion gives the probability that losses exceed 2,000,000.",
+  "industryIds": [
+    "industry-insurance",
+    "industry-financial-services"
+  ],
+  "relatedConceptIds": [
+    "concept-collective-risk-model",
+    "concept-ruin-probability",
+    "concept-exceedance-probability-curve"
+  ],
+  "methodIds": [
+    "method-stochastic-modeling",
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Compound Poisson aggregate loss and moments",
+    "latex": "S(t) = \\sum_{i=1}^{N(t)} X_i, \\quad N(t) \\sim \\mathrm{Poisson}(\\lambda t), \\quad \\mathbb{E}[S] = \\lambda t\\,\\mathbb{E}[X], \\quad \\mathrm{Var}[S] = \\lambda t\\,\\mathbb{E}[X^2]",
+    "description": "Total claims over time t from Poisson arrivals and independent severities.",
+    "variables": [
+      {
+        "symbol": "N(t)",
+        "meaning": "number of claims by time t"
+      },
+      {
+        "symbol": "X_i",
+        "meaning": "size of claim i"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "claim arrival rate"
+      }
+    ]
+  },
+  "limitations": "Independence and constant rates are violated by catastrophes that generate correlated claim clusters and by trends such as inflation and climate change.",
+  "references": [
+    {
+      "title": "Loss Models: From Data to Decisions",
+      "authors": [
+        "Stuart A. Klugman",
+        "Harry H. Panjer",
+        "Gordon E. Willmot"
+      ],
+      "year": 2019,
+      "type": "book",
+      "publisher": "Wiley"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "aggregate claims",
+    "Panjer recursion",
+    "claim frequency",
+    "severity"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

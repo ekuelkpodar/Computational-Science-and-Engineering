@@ -1,0 +1,55 @@
+{
+  "id": "concept-mapreduce",
+  "slug": "mapreduce",
+  "name": "MapReduce",
+  "aliases": [],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-distributed-computing",
+    "discipline-parallel-computing"
+  ],
+  "plainDefinition": "A programming pattern for processing huge data sets on many computers: first transform each record independently (map), then group and combine the results (reduce).",
+  "scientificDefinition": "MapReduce is a data-parallel programming model and runtime in which a user-defined map function emits intermediate key–value pairs, the framework shuffles and sorts them by key across the cluster, and a reduce function aggregates the values for each key; the runtime handles partitioning, scheduling, data locality and fault tolerance by re-executing failed tasks.",
+  "purpose": "It made fault-tolerant processing of terabyte- to petabyte-scale data accessible to programmers without expertise in distributed systems, and its ideas live on in Hadoop, Spark and cloud dataflow systems.",
+  "howItWorks": "Input files are split into blocks stored across machines. Map tasks run near their data, write partitioned intermediate output locally, and reduce tasks fetch their partitions over the network, sort them by key and apply the reduce function. Because tasks are deterministic and side-effect free, failed or slow tasks are simply re-run elsewhere.",
+  "whyItMatters": "The model's restriction to map and reduce stages enables automatic parallelization and recovery, a design principle that shaped modern big-data analytics, log processing and large-scale index construction.",
+  "example": "Counting word frequencies across billions of web pages: map emits (word, 1) for each word, the shuffle groups identical words, and reduce sums the ones, producing a global frequency table.",
+  "industryIds": [
+    "industry-cloud-computing",
+    "industry-digital-commerce",
+    "industry-media-and-entertainment"
+  ],
+  "relatedConceptIds": [
+    "concept-external-memory-model",
+    "concept-load-balancing",
+    "concept-amdahls-law"
+  ],
+  "methodIds": [
+    "method-machine-learning"
+  ],
+  "limitations": "Iterative algorithms such as graph analytics and machine learning suffer from writing intermediate results to disk between rounds, which motivated in-memory successors like Spark; skewed keys cause stragglers, and the shuffle is a network bottleneck.",
+  "references": [
+    {
+      "title": "MapReduce: Simplified data processing on large clusters",
+      "authors": [
+        "Jeffrey Dean",
+        "Sanjay Ghemawat"
+      ],
+      "year": 2008,
+      "type": "article",
+      "venue": "Communications of the ACM",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "Hadoop",
+    "big data",
+    "shuffle",
+    "data parallelism",
+    "Spark"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

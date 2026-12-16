@@ -1,0 +1,79 @@
+{
+  "id": "concept-retrieval-augmented-generation",
+  "slug": "retrieval-augmented-generation",
+  "name": "Retrieval-augmented generation",
+  "aliases": [
+    "RAG"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-autonomous-scientific-agents",
+    "discipline-generative-artificial-intelligence",
+    "discipline-neuro-symbolic-artificial-intelligence"
+  ],
+  "plainDefinition": "A way of making an AI language model answer using relevant documents it looks up at question time, so its answers are grounded in actual sources rather than only in what it memorized during training.",
+  "scientificDefinition": "Retrieval-augmented generation (RAG) conditions a generative model on passages retrieved from an external corpus: a retriever (sparse BM25 or dense embedding similarity over a vector index) selects top-k documents for a query, and the generator produces output conditioned on query and documents, p(y|x) ≈ Σ_{z∈top-k} p(z|x) p(y|x,z) in the original formulation, or simply by inserting retrieved text into the prompt.",
+  "purpose": "RAG keeps answers current, cites sources, reduces hallucination and adapts general models to private or specialized knowledge without retraining.",
+  "howItWorks": "Documents are split into chunks and embedded into vectors stored in an index. At query time the question is embedded, the nearest chunks are retrieved (optionally re-ranked by a cross-encoder) and placed in the model's context with instructions to answer from them and cite. Iterative or agentic RAG lets the model issue follow-up queries. Evaluation checks both retrieval recall and answer faithfulness.",
+  "whyItMatters": "In science and engineering, it lets assistants answer from specific papers, standards, lab notebooks or code bases with traceable evidence.",
+  "example": "An engineer asks about allowable stresses for a pressure vessel; the RAG system retrieves the relevant clauses from the company's licensed design-code documents and the model answers with clause references.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-legal-services",
+    "industry-healthcare",
+    "industry-enterprise-technology"
+  ],
+  "relatedConceptIds": [
+    "concept-large-language-model",
+    "concept-language-model-agent",
+    "concept-node-embedding"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-knowledge-representation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "RAG marginalization",
+    "latex": "p(y\\mid x)\\approx\\sum_{z\\in\\mathrm{top}\\text{-}k(p_\\eta(\\cdot\\mid x))}p_\\eta(z\\mid x)\\,p_\\theta(y\\mid x,z)",
+    "description": "The answer distribution marginalizes over retrieved documents z weighted by retrieval scores.",
+    "variables": [
+      {
+        "symbol": "p_\\eta(z\\mid x)",
+        "meaning": "retriever's document relevance distribution"
+      },
+      {
+        "symbol": "p_\\theta(y\\mid x,z)",
+        "meaning": "generator conditioned on query and document"
+      }
+    ]
+  },
+  "limitations": "Answers are only as good as retrieval; irrelevant or conflicting passages can mislead the model, long contexts dilute attention, the model may still ignore or misquote sources, and retrieved text can carry prompt injections.",
+  "references": [
+    {
+      "title": "Retrieval-augmented generation for knowledge-intensive NLP tasks",
+      "authors": [
+        "Patrick Lewis",
+        "Ethan Perez",
+        "Aleksandra Piktus",
+        "Fabio Petroni",
+        "Vladimir Karpukhin",
+        "Naman Goyal"
+      ],
+      "year": 2020,
+      "type": "article",
+      "venue": "Advances in Neural Information Processing Systems 33",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "RAG",
+    "vector database",
+    "dense retrieval",
+    "grounding",
+    "semantic search"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

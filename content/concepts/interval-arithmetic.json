@@ -1,0 +1,68 @@
+{
+  "id": "concept-interval-arithmetic",
+  "slug": "interval-arithmetic",
+  "name": "Interval arithmetic",
+  "aliases": [
+    "Interval analysis"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-arithmetic",
+    "discipline-numerical-analysis"
+  ],
+  "plainDefinition": "A way of computing with ranges of numbers instead of single numbers, so the final answer is a range that is guaranteed to contain the true result.",
+  "scientificDefinition": "Interval arithmetic replaces real numbers by closed intervals [a, b] and defines operations so that [x] ∘ [y] ⊇ {x ∘ y : x ∈ [x], y ∈ [y]}; with outward rounding of endpoints, computed intervals rigorously enclose exact results despite floating-point error.",
+  "purpose": "It provides verified bounds for computer-assisted proofs, global optimization, robust geometric predicates and reliability-critical engineering calculations.",
+  "howItWorks": "Addition adds endpoints, subtraction pairs opposite endpoints, multiplication takes the min and max of the four endpoint products, and division excludes intervals containing zero. Lower endpoints round down and upper endpoints round up. Interval Newton methods and branch-and-bound subdivision tighten enclosures and can prove existence and uniqueness of solutions.",
+  "whyItMatters": "It turns numerical computation into proof: famous results such as the existence of the Lorenz attractor and the Kepler conjecture's verification relied on rigorous interval computations.",
+  "example": "Evaluating f(x) = x(1 − x) on [0, 1] with naive interval arithmetic gives [0, 1] · [0, 1] = [0, 1], a valid but loose enclosure of the true range [0, 0.25] — illustrating the dependency problem.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-scientific-research",
+    "industry-robotics"
+  ],
+  "relatedConceptIds": [
+    "concept-floating-point-arithmetic",
+    "concept-arbitrary-precision-arithmetic",
+    "concept-newton-raphson-method"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-verification-and-validation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Interval multiplication",
+    "latex": "[a,b]\\cdot[c,d] = \\big[\\min(ac,ad,bc,bd),\\ \\max(ac,ad,bc,bd)\\big]",
+    "description": "The product interval contains every product of elements from the two operand intervals.",
+    "variables": [
+      {
+        "symbol": "[a,b], [c,d]",
+        "meaning": "operand intervals"
+      }
+    ]
+  },
+  "limitations": "The dependency problem (repeated variables treated independently) and the wrapping effect in iterated maps can make enclosures uselessly wide; tighter variants such as affine or Taylor-model arithmetic cost more.",
+  "references": [
+    {
+      "title": "Introduction to Interval Analysis",
+      "authors": [
+        "Ramon E. Moore",
+        "R. Baker Kearfott",
+        "Michael J. Cloud"
+      ],
+      "year": 2009,
+      "type": "book",
+      "publisher": "SIAM"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "verified computing",
+    "enclosure",
+    "outward rounding",
+    "rigorous numerics"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

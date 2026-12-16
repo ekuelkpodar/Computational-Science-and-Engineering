@@ -1,0 +1,1641 @@
+[
+  {
+    "id": "problem-optimize-delivery-routes",
+    "slug": "optimize-delivery-routes",
+    "title": "Optimize delivery routes",
+    "theme": "optimization-and-operations",
+    "description": "Plan the routes and stop sequences for a fleet of vehicles so that all customers are served at minimum total distance, time or cost while respecting vehicle capacities, driver hours and customer time windows. This is the vehicle routing problem (VRP), an NP-hard combinatorial problem at the heart of parcel delivery, field service and waste collection.",
+    "synonyms": [
+      "vehicle routing problem",
+      "route optimization",
+      "How do I optimize truck deliveries?",
+      "plan delivery routes for my drivers",
+      "last-mile routing",
+      "VRP with time windows",
+      "minimize driving distance for deliveries"
+    ],
+    "keywords": [
+      "VRP",
+      "routing",
+      "time windows",
+      "fleet",
+      "last mile",
+      "TSP"
+    ],
+    "disciplineIds": [
+      "discipline-computational-logistics",
+      "discipline-computational-operations-research",
+      "discipline-computational-optimization",
+      "discipline-computational-combinatorics",
+      "discipline-computational-transportation-engineering"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-constraint-programming",
+      "method-evolutionary-computation"
+    ],
+    "approaches": [
+      "Formulate as a capacitated VRP with time windows and solve with metaheuristics (local search, large neighborhood search) for realistic sizes.",
+      "Use exact branch-and-price or column generation for smaller instances or to obtain lower bounds.",
+      "Re-optimise dynamically during the day as new orders and traffic information arrive."
+    ],
+    "algorithms": [
+      "Clarke-Wright savings heuristic",
+      "Adaptive large neighborhood search (ALNS)",
+      "Guided local search and tabu search",
+      "Branch-and-price with column generation",
+      "Hybrid genetic search (HGS)"
+    ],
+    "inputs": [
+      "Customer locations, demands and time windows",
+      "Road-network travel time and distance matrix",
+      "Vehicle capacities, depots and shift limits",
+      "Cost parameters"
+    ],
+    "outputs": [
+      "Assignment of customers to vehicles",
+      "Ordered stop sequences with arrival times",
+      "Total distance, cost and lateness"
+    ],
+    "dataRequirements": "Geocoded addresses and a realistic travel-time matrix (ideally time-dependent from road network data); accurate service times and demand per stop.",
+    "toolIds": [
+      "tool-or-tools",
+      "tool-osmnx",
+      "tool-gurobi",
+      "tool-pyomo",
+      "tool-networkx"
+    ],
+    "metrics": [
+      "Total distance or travel time",
+      "Number of vehicles used",
+      "Time-window violations",
+      "Gap to lower bound"
+    ],
+    "limitations": [
+      "Static plans degrade when traffic, cancellations or new orders occur.",
+      "Large real-world instances are solved heuristically without optimality guarantees.",
+      "Straight-line distances can badly misrepresent real travel times."
+    ],
+    "exampleProject": "A regional bakery uses OR-Tools to route 25 vans visiting 600 shops daily with morning delivery windows, built on an OSMnx-derived travel-time matrix, and compares the optimized plan against existing manual routes.",
+    "alternatives": [
+      "Fixed territory-based routes designed by dispatchers",
+      "Commercial routing software as a service"
+    ],
+    "industryIds": [
+      "industry-logistics",
+      "industry-retail",
+      "industry-food-and-beverage",
+      "industry-environmental-services"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-schedule-staff-shifts",
+    "slug": "schedule-staff-shifts",
+    "title": "Schedule staff shifts",
+    "theme": "optimization-and-operations",
+    "description": "Build rosters that assign employees to shifts over days or weeks so that required coverage is met in every period while respecting labor rules, skills, contracts, rest periods and individual preferences, at minimum cost and with fairness. Nurse rostering and retail scheduling are classic examples.",
+    "synonyms": [
+      "employee scheduling",
+      "rostering",
+      "How do I build a fair work schedule for my team?",
+      "nurse scheduling",
+      "shift planning",
+      "workforce scheduling"
+    ],
+    "keywords": [
+      "rostering",
+      "shifts",
+      "coverage",
+      "labor rules",
+      "fairness"
+    ],
+    "disciplineIds": [
+      "discipline-computational-scheduling",
+      "discipline-computational-operations-research",
+      "discipline-computational-optimization",
+      "discipline-computational-human-resource-analytics"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-constraint-programming"
+    ],
+    "approaches": [
+      "Formulate an integer program with coverage constraints and hard labor rules, with preferences as soft penalties.",
+      "Use constraint programming with global constraints (sequence, regular) for complex shift patterns.",
+      "Apply column generation where each column is a feasible individual roster."
+    ],
+    "algorithms": [
+      "Mixed-integer linear programming",
+      "CP-SAT constraint programming",
+      "Column generation / branch-and-price",
+      "Tabu search and variable neighborhood search"
+    ],
+    "inputs": [
+      "Demand or coverage requirements per period and skill",
+      "Employee contracts, skills and availability",
+      "Labor law and union rules",
+      "Preferences and requests"
+    ],
+    "outputs": [
+      "Individual rosters",
+      "Coverage and overtime reports",
+      "Fairness statistics across staff"
+    ],
+    "dataRequirements": "Accurate period-level coverage requirements and a complete encoding of rules; preference data need consistent collection.",
+    "toolIds": [
+      "tool-or-tools",
+      "tool-pulp",
+      "tool-gurobi",
+      "tool-pyomo"
+    ],
+    "metrics": [
+      "Under- and over-coverage hours",
+      "Labor cost",
+      "Preference satisfaction rate",
+      "Fairness (variance of undesirable shifts)"
+    ],
+    "limitations": [
+      "Hidden informal rules often surface only after deployment.",
+      "Rosters become infeasible when absences occur, requiring re-rostering.",
+      "Balancing many soft objectives requires careful weighting."
+    ],
+    "exampleProject": "A hospital ward schedules 40 nurses over four-week periods with CP-SAT, encoding minimum rest, skill-mix per shift and weekend fairness, and allows nurses to submit preference requests that enter as weighted soft constraints.",
+    "alternatives": [
+      "Self-scheduling with manager approval",
+      "Cyclic fixed rotas"
+    ],
+    "industryIds": [
+      "industry-hospitals",
+      "industry-retail",
+      "industry-airlines",
+      "industry-logistics"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-optimize-inventory-levels",
+    "slug": "optimize-inventory-levels",
+    "title": "Optimize inventory levels",
+    "theme": "optimization-and-operations",
+    "description": "Decide how much stock to hold and when to reorder for each item and location so that service-level targets are met at the lowest total cost of holding, ordering and shortages, given uncertain demand and lead times. Multi-echelon settings add the question of where in the network to position safety stock.",
+    "synonyms": [
+      "inventory optimization",
+      "safety stock calculation",
+      "How much stock should I keep?",
+      "reorder point planning",
+      "multi-echelon inventory",
+      "stock level optimization"
+    ],
+    "keywords": [
+      "safety stock",
+      "reorder point",
+      "service level",
+      "EOQ",
+      "multi-echelon"
+    ],
+    "disciplineIds": [
+      "discipline-computational-inventory-management",
+      "discipline-computational-supply-chain-engineering",
+      "discipline-computational-operations-research",
+      "discipline-computational-operations-management"
+    ],
+    "methodIds": [
+      "method-stochastic-modeling",
+      "method-mathematical-optimization",
+      "method-monte-carlo-simulation"
+    ],
+    "approaches": [
+      "Compute economic order quantities and reorder points from demand and lead-time distributions.",
+      "Optimise base-stock levels across a multi-echelon network with guaranteed-service or stochastic-service models.",
+      "Simulate candidate policies under demand scenarios to validate service and cost."
+    ],
+    "algorithms": [
+      "Economic order quantity (EOQ)",
+      "(s, S) and (R, Q) policy optimization",
+      "Newsvendor critical-fractile solution",
+      "Guaranteed-service model for multi-echelon networks",
+      "Simulation-based policy search"
+    ],
+    "inputs": [
+      "Demand forecasts with uncertainty",
+      "Lead time distributions",
+      "Holding, ordering and shortage costs",
+      "Network structure of warehouses and stores"
+    ],
+    "outputs": [
+      "Reorder points and order quantities",
+      "Safety stock by item and location",
+      "Expected service level and inventory cost"
+    ],
+    "dataRequirements": "Item-level demand history and forecast errors, supplier lead-time history, and credible cost parameters; shortage costs are often estimated rather than observed.",
+    "toolIds": [
+      "tool-scipy",
+      "tool-simpy",
+      "tool-pyomo",
+      "tool-pandas"
+    ],
+    "metrics": [
+      "Fill rate / cycle service level",
+      "Inventory turns",
+      "Total holding plus shortage cost"
+    ],
+    "limitations": [
+      "Normal-demand assumptions misestimate safety stock for skewed or intermittent items.",
+      "Shortage costs are hard to quantify.",
+      "Policies assume stationary demand and need frequent recalibration."
+    ],
+    "exampleProject": "A pharmaceutical distributor sets reorder points for 8,000 SKUs across three warehouses using a guaranteed-service multi-echelon model, verifies fill rates with SimPy simulation, and reduces stock duplication between regional sites.",
+    "alternatives": [
+      "ABC classification with rule-of-thumb weeks-of-cover targets",
+      "Vendor-managed inventory where suppliers hold the decision"
+    ],
+    "industryIds": [
+      "industry-retail",
+      "industry-supply-chains",
+      "industry-pharmaceuticals",
+      "industry-industrial-manufacturing"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-choose-locations-for-facilities",
+    "slug": "choose-locations-for-facilities",
+    "title": "Choose locations for facilities",
+    "theme": "optimization-and-operations",
+    "description": "Decide where to open warehouses, plants, stores, clinics or service centres—and which customers each should serve—to minimise total cost or travel distance or to maximise coverage. Facility location decisions are strategic and costly to reverse, so models compare many candidate configurations before committing.",
+    "synonyms": [
+      "facility location problem",
+      "warehouse location",
+      "Where should I build my new distribution center?",
+      "site selection optimization",
+      "p-median problem",
+      "network design"
+    ],
+    "keywords": [
+      "facility location",
+      "p-median",
+      "coverage",
+      "site selection",
+      "network design"
+    ],
+    "disciplineIds": [
+      "discipline-computational-operations-research",
+      "discipline-computational-logistics",
+      "discipline-computational-geographic-information-science",
+      "discipline-computational-optimization",
+      "discipline-computational-supply-chain-engineering"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-spatial-modeling"
+    ],
+    "approaches": [
+      "Formulate capacitated or uncapacitated facility location as a mixed-integer program.",
+      "Use p-median or maximal covering models for public services with distance targets.",
+      "Combine GIS-based candidate screening with optimization and scenario analysis on demand growth."
+    ],
+    "algorithms": [
+      "Mixed-integer facility location models",
+      "p-median and p-center formulations",
+      "Maximal covering location problem",
+      "Lagrangian relaxation heuristics",
+      "Greedy add/drop and interchange heuristics"
+    ],
+    "inputs": [
+      "Demand points with volumes",
+      "Candidate sites with fixed and variable costs",
+      "Transport costs or travel times",
+      "Capacity limits"
+    ],
+    "outputs": [
+      "Selected sites and capacities",
+      "Customer-to-facility assignments",
+      "Cost and service-coverage trade-off curves"
+    ],
+    "dataRequirements": "Geocoded demand aggregated at a suitable spatial resolution, realistic road-network travel costs and site cost estimates; future demand scenarios for long-lived decisions.",
+    "toolIds": [
+      "tool-pyomo",
+      "tool-gurobi",
+      "tool-geopandas",
+      "tool-osmnx",
+      "tool-pulp"
+    ],
+    "metrics": [
+      "Total network cost",
+      "Average and maximum travel distance",
+      "Population covered within a target time"
+    ],
+    "limitations": [
+      "Results are sensitive to demand forecasts years ahead.",
+      "Qualitative factors (zoning, labor availability) are hard to encode.",
+      "Aggregating demand points introduces spatial error."
+    ],
+    "exampleProject": "A retailer chooses between 30 candidate sites for two new distribution centres with a capacitated MILP over road-network costs, and tests the chosen configuration under three regional growth scenarios.",
+    "alternatives": [
+      "Centre-of-gravity analysis for a quick first estimate",
+      "Discrete-event simulation of shortlisted configurations"
+    ],
+    "industryIds": [
+      "industry-logistics",
+      "industry-retail",
+      "industry-healthcare",
+      "industry-government"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-pack-items-into-containers-efficiently",
+    "slug": "pack-items-into-containers-efficiently",
+    "title": "Pack items into containers efficiently",
+    "theme": "optimization-and-operations",
+    "description": "Load boxes, pallets or items of different sizes into the fewest containers, trucks or bins—or maximise the value loaded—while respecting dimensions, weight limits, stacking and stability rules. Bin packing and container loading problems determine shipping costs in logistics and cloud resource usage in computing.",
+    "synonyms": [
+      "bin packing",
+      "container loading",
+      "How do I fit boxes into the fewest trucks?",
+      "pallet loading optimization",
+      "3D packing",
+      "load planning"
+    ],
+    "keywords": [
+      "bin packing",
+      "knapsack",
+      "container loading",
+      "3D packing",
+      "pallets"
+    ],
+    "disciplineIds": [
+      "discipline-computational-combinatorics",
+      "discipline-computational-operations-research",
+      "discipline-computational-optimization",
+      "discipline-computational-logistics"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-constraint-programming",
+      "method-computational-geometry"
+    ],
+    "approaches": [
+      "Use fast constructive heuristics (first-fit decreasing) for one-dimensional packing.",
+      "Apply extreme-point or wall-building heuristics with local search for 3D container loading.",
+      "Solve exact integer or constraint programming models for small high-value instances."
+    ],
+    "algorithms": [
+      "First-fit decreasing and best-fit decreasing",
+      "Extreme-point based 3D placement heuristics",
+      "Column generation for bin packing",
+      "Genetic algorithms over packing sequences"
+    ],
+    "inputs": [
+      "Item dimensions, weights and quantities",
+      "Container or bin dimensions and limits",
+      "Orientation, stacking and fragility constraints"
+    ],
+    "outputs": [
+      "Number of containers required",
+      "Item placement coordinates and orientation",
+      "Volume and weight utilization"
+    ],
+    "dataRequirements": "Accurate item master data (dimensions, weight, allowed orientations); errors in dimensions make plans physically infeasible.",
+    "toolIds": [
+      "tool-or-tools",
+      "tool-pulp",
+      "tool-numpy",
+      "tool-matplotlib"
+    ],
+    "metrics": [
+      "Number of bins used",
+      "Volume utilization",
+      "Weight distribution and stability checks",
+      "Solve time"
+    ],
+    "limitations": [
+      "Real loads require stability, load-bearing and unloading-sequence rules that simple models omit.",
+      "3D problems are very hard to solve exactly.",
+      "Irregular shapes need geometric nesting methods."
+    ],
+    "exampleProject": "An e-commerce warehouse selects the smallest carton from a set of standard sizes for each multi-item order using a 3D extreme-point heuristic, reducing shipping volume and void-fill material.",
+    "alternatives": [
+      "Standardised packaging rules by product category",
+      "Commercial load-planning software with visual editing"
+    ],
+    "industryIds": [
+      "industry-logistics",
+      "industry-digital-commerce",
+      "industry-maritime-transportation",
+      "industry-cloud-computing"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-allocate-a-limited-budget-across-projects",
+    "slug": "allocate-a-limited-budget-across-projects",
+    "title": "Allocate a limited budget across projects",
+    "theme": "optimization-and-operations",
+    "description": "Select and fund a subset of candidate projects, investments or interventions to maximise total value under a fixed budget and other resource constraints, accounting for dependencies, mutually exclusive options and uncertain returns. Capital budgeting, R&D portfolio selection and public infrastructure prioritisation all share this knapsack-like structure.",
+    "synonyms": [
+      "capital budgeting",
+      "project portfolio selection",
+      "Which projects should we fund with our budget?",
+      "resource allocation optimization",
+      "knapsack problem",
+      "prioritize investments"
+    ],
+    "keywords": [
+      "knapsack",
+      "portfolio selection",
+      "capital budgeting",
+      "prioritization",
+      "multi-criteria"
+    ],
+    "disciplineIds": [
+      "discipline-computational-decision-engineering",
+      "discipline-computational-operations-research",
+      "discipline-computational-management-science",
+      "discipline-computational-optimization"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Model as a multi-dimensional knapsack integer program with dependency constraints.",
+      "Use stochastic or robust optimization when project returns are uncertain.",
+      "Combine multi-criteria decision analysis scores with optimization when value has several dimensions."
+    ],
+    "algorithms": [
+      "0-1 knapsack integer programming",
+      "Dynamic programming for small knapsacks",
+      "Stochastic programming with return scenarios",
+      "Multi-attribute utility and AHP scoring"
+    ],
+    "inputs": [
+      "Candidate projects with costs and benefit estimates",
+      "Budget and resource limits per period",
+      "Dependencies and exclusivity rules"
+    ],
+    "outputs": [
+      "Selected project set",
+      "Efficient frontier of value versus budget",
+      "Marginal value of extra budget"
+    ],
+    "dataRequirements": "Comparable benefit estimates across projects, ideally with uncertainty ranges; consistent cost estimates and timing.",
+    "toolIds": [
+      "tool-pulp",
+      "tool-pyomo",
+      "tool-highs",
+      "tool-cvxpy"
+    ],
+    "metrics": [
+      "Total expected value",
+      "Risk measures on value",
+      "Budget utilization"
+    ],
+    "limitations": [
+      "Benefit estimates are often optimistic and inconsistent across proposers.",
+      "Strategic or political considerations are hard to quantify.",
+      "Ignoring interactions between projects can mislead rankings."
+    ],
+    "exampleProject": "A city transportation department selects road-safety interventions across 200 intersections with an integer program maximising expected crash reductions under a five-year budget, and reports how outcomes change with each extra million spent.",
+    "alternatives": [
+      "Benefit-cost ratio ranking (greedy)",
+      "Deliberative scoring workshops"
+    ],
+    "industryIds": [
+      "industry-government",
+      "industry-pharmaceuticals",
+      "industry-energy",
+      "industry-business-consulting"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-tune-an-expensive-blackbox-system",
+    "slug": "tune-an-expensive-blackbox-system",
+    "title": "Tune an expensive black-box system",
+    "theme": "optimization-and-operations",
+    "description": "Find the settings of a system whose performance can only be measured by running it—a simulation, a lab experiment, a machine-learning training run—when each evaluation is costly and gradients are unavailable. Sample-efficient black-box optimization chooses where to evaluate next by balancing exploration and exploitation.",
+    "synonyms": [
+      "Bayesian optimization",
+      "hyperparameter tuning",
+      "How do I find the best settings with few experiments?",
+      "black-box optimization",
+      "optimize expensive simulations",
+      "derivative-free optimization"
+    ],
+    "keywords": [
+      "Bayesian optimization",
+      "surrogate model",
+      "acquisition function",
+      "hyperparameters",
+      "derivative-free"
+    ],
+    "disciplineIds": [
+      "discipline-computational-optimization",
+      "discipline-statistical-learning",
+      "discipline-computational-experimental-design",
+      "discipline-machine-learning"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-machine-learning",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Fit a Gaussian-process surrogate and choose new points via an acquisition function such as expected improvement.",
+      "Use tree-structured Parzen estimators for mixed and conditional search spaces.",
+      "Apply multi-fidelity methods that test many cheap low-fidelity evaluations before expensive ones."
+    ],
+    "algorithms": [
+      "Gaussian-process Bayesian optimization with expected improvement",
+      "Tree-structured Parzen estimator (TPE)",
+      "Hyperband and successive halving",
+      "CMA-ES",
+      "Nelder-Mead simplex"
+    ],
+    "inputs": [
+      "Parameter ranges and types",
+      "An evaluation function (simulation, experiment or training run)",
+      "Evaluation budget"
+    ],
+    "outputs": [
+      "Best-found configuration",
+      "Surrogate model of the response surface",
+      "Convergence history"
+    ],
+    "dataRequirements": "No historical data is required, but evaluations should be reproducible or noise should be quantified; parallel evaluation capacity influences method choice.",
+    "toolIds": [
+      "tool-optuna",
+      "tool-scikit-learn",
+      "tool-scipy",
+      "tool-ray"
+    ],
+    "metrics": [
+      "Best objective found versus number of evaluations",
+      "Simple regret",
+      "Wall-clock time to target"
+    ],
+    "limitations": [
+      "Gaussian-process methods scale poorly beyond roughly 20 dimensions and a few thousand evaluations.",
+      "Noisy objectives can mislead the search.",
+      "Results depend on search-space bounds chosen by the user."
+    ],
+    "exampleProject": "A battery research lab uses Bayesian optimization to choose electrolyte formulations, running about 40 coin-cell experiments instead of a full factorial grid to find a composition with improved cycle life.",
+    "alternatives": [
+      "Grid or random search when evaluations are cheap",
+      "Gradient-based optimization with adjoint or automatic differentiation when derivatives are available"
+    ],
+    "industryIds": [
+      "industry-artificial-intelligence",
+      "industry-chemicals",
+      "industry-materials-science",
+      "industry-semiconductor-manufacturing"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-balance-competing-objectives-in-design",
+    "slug": "balance-competing-objectives-in-design",
+    "title": "Balance competing objectives in design",
+    "theme": "optimization-and-operations",
+    "description": "Find solutions that trade off several conflicting goals—cost versus performance, emissions versus reliability, weight versus strength—without collapsing them into a single number prematurely. Multi-objective optimization computes the Pareto front of non-dominated designs so decision makers can see trade-offs explicitly.",
+    "synonyms": [
+      "multi-objective optimization",
+      "Pareto front",
+      "How do I trade off cost against performance?",
+      "trade-off analysis",
+      "many-objective optimization",
+      "Pareto optimal solutions"
+    ],
+    "keywords": [
+      "Pareto front",
+      "trade-off",
+      "NSGA-II",
+      "multi-criteria",
+      "non-dominated"
+    ],
+    "disciplineIds": [
+      "discipline-computational-optimization",
+      "discipline-computational-decision-engineering",
+      "discipline-computational-design",
+      "discipline-computational-systems-optimization"
+    ],
+    "methodIds": [
+      "method-evolutionary-computation",
+      "method-mathematical-optimization"
+    ],
+    "approaches": [
+      "Use evolutionary multi-objective algorithms to approximate the whole Pareto front.",
+      "Apply epsilon-constraint or weighted-sum scalarization with gradient-based solvers.",
+      "Visualise and filter the front interactively with decision makers."
+    ],
+    "algorithms": [
+      "NSGA-II and NSGA-III",
+      "MOEA/D",
+      "Epsilon-constraint method",
+      "Weighted-sum scalarization",
+      "Multi-objective Bayesian optimization"
+    ],
+    "inputs": [
+      "Design variables and bounds",
+      "Two or more objective functions",
+      "Constraints"
+    ],
+    "outputs": [
+      "Approximate Pareto front",
+      "Representative compromise solutions",
+      "Trade-off rates between objectives"
+    ],
+    "dataRequirements": "Objective functions that can be evaluated many times (or a surrogate of them); stakeholder input on which region of the front matters.",
+    "toolIds": [
+      "tool-pymoo",
+      "tool-deap",
+      "tool-optuna",
+      "tool-plotly"
+    ],
+    "metrics": [
+      "Hypervolume",
+      "Inverted generational distance (IGD)",
+      "Spread of solutions"
+    ],
+    "limitations": [
+      "Fronts become hard to approximate and visualise with more than three or four objectives.",
+      "Weighted sums miss non-convex parts of the front.",
+      "Evolutionary methods require many evaluations."
+    ],
+    "exampleProject": "A microgrid designer uses NSGA-II to explore combinations of solar, battery and diesel capacity, plotting the Pareto front of lifetime cost versus CO2 emissions versus unserved energy for community review.",
+    "alternatives": [
+      "Fix all but one objective as constraints with stakeholder-agreed limits",
+      "Monetise all objectives into a single cost"
+    ],
+    "industryIds": [
+      "industry-aerospace",
+      "industry-automotive",
+      "industry-renewable-energy",
+      "industry-architecture"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-make-decisions-that-hold-up-under-uncertainty",
+    "slug": "make-decisions-that-hold-up-under-uncertainty",
+    "title": "Make decisions that hold up under uncertainty",
+    "theme": "optimization-and-operations",
+    "description": "Optimise plans whose outcome depends on uncertain future parameters—demand, prices, yields, travel times—so that decisions remain good across plausible realisations, not just for a single forecast. Stochastic programming and robust optimization explicitly model recourse actions and risk preferences.",
+    "synonyms": [
+      "stochastic programming",
+      "robust optimization",
+      "How do I optimize when I don't know future demand?",
+      "planning under uncertainty",
+      "two-stage stochastic optimization",
+      "scenario-based optimization"
+    ],
+    "keywords": [
+      "stochastic programming",
+      "robust optimization",
+      "scenarios",
+      "recourse",
+      "CVaR"
+    ],
+    "disciplineIds": [
+      "discipline-computational-optimization",
+      "discipline-computational-operations-research",
+      "discipline-uncertainty-quantification",
+      "discipline-computational-decision-engineering"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-stochastic-modeling",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Build a two-stage stochastic program with here-and-now decisions and scenario-dependent recourse.",
+      "Use robust optimization with uncertainty sets when distributions are unknown.",
+      "Add risk measures like conditional value-at-risk to limit bad-scenario outcomes."
+    ],
+    "algorithms": [
+      "Sample average approximation",
+      "Benders (L-shaped) decomposition",
+      "Progressive hedging",
+      "Robust counterparts with box or ellipsoidal uncertainty sets",
+      "Stochastic dual dynamic programming (SDDP)"
+    ],
+    "inputs": [
+      "Deterministic optimization model",
+      "Scenario set or uncertainty set for parameters",
+      "Risk preferences"
+    ],
+    "outputs": [
+      "First-stage decisions",
+      "Scenario-dependent recourse plans",
+      "Distribution of costs and value of the stochastic solution"
+    ],
+    "dataRequirements": "Representative scenarios generated from historical data or forecasting models; the number of scenarios must balance fidelity against solve time.",
+    "toolIds": [
+      "tool-pyomo",
+      "tool-gurobi",
+      "tool-jump",
+      "tool-cvxpy"
+    ],
+    "metrics": [
+      "Expected cost",
+      "Value of the stochastic solution (VSS)",
+      "CVaR of cost",
+      "Out-of-sample performance"
+    ],
+    "limitations": [
+      "Problem size grows with the number of scenarios.",
+      "Results depend on how well scenarios represent the true uncertainty.",
+      "Robust solutions can be overly conservative if uncertainty sets are large."
+    ],
+    "exampleProject": "A farm cooperative decides crop areas before planting with a two-stage stochastic program over yield and price scenarios, choosing a mix that limits downside revenue via a CVaR constraint.",
+    "alternatives": [
+      "Deterministic optimization on the mean forecast plus safety margins",
+      "Simulation of a few candidate plans"
+    ],
+    "industryIds": [
+      "industry-energy",
+      "industry-agriculture",
+      "industry-supply-chains",
+      "industry-financial-services"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-match-tasks-to-workers",
+    "slug": "match-tasks-to-workers",
+    "title": "Match tasks to workers",
+    "theme": "optimization-and-operations",
+    "description": "Assign jobs, orders, patients or riders to workers, machines, vehicles or providers so that total cost is minimised or total value maximised, often with capacity limits and in real time. Assignment and matching problems also include two-sided markets where both sides have preferences.",
+    "synonyms": [
+      "assignment problem",
+      "task allocation",
+      "How do I assign jobs to the best available worker?",
+      "matching algorithm",
+      "dispatch optimization",
+      "stable matching"
+    ],
+    "keywords": [
+      "assignment",
+      "matching",
+      "Hungarian algorithm",
+      "bipartite graph",
+      "dispatch"
+    ],
+    "disciplineIds": [
+      "discipline-computational-combinatorics",
+      "discipline-computational-operations-research",
+      "discipline-computational-graph-theory",
+      "discipline-computational-mechanism-design"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-network-modeling",
+      "method-game-theory"
+    ],
+    "approaches": [
+      "Solve linear assignment as a bipartite matching with the Hungarian algorithm or min-cost flow.",
+      "Use generalised assignment integer programs when workers have capacities.",
+      "Use stable matching when both sides have preferences and incentives matter."
+    ],
+    "algorithms": [
+      "Hungarian (Kuhn-Munkres) algorithm",
+      "Min-cost flow",
+      "Auction algorithm",
+      "Gale-Shapley deferred acceptance",
+      "Generalised assignment problem MIP"
+    ],
+    "inputs": [
+      "Tasks and workers with attributes",
+      "Cost or value of each pairing",
+      "Capacity and eligibility constraints"
+    ],
+    "outputs": [
+      "Optimal assignment",
+      "Total cost or value",
+      "Unassigned tasks and bottlenecks"
+    ],
+    "dataRequirements": "Accurate pairwise cost or compatibility estimates; for real-time dispatch, low-latency data on availability and location.",
+    "toolIds": [
+      "tool-scipy",
+      "tool-or-tools",
+      "tool-networkx",
+      "tool-pulp"
+    ],
+    "metrics": [
+      "Total assignment cost",
+      "Waiting time for tasks",
+      "Workload balance",
+      "Match stability"
+    ],
+    "limitations": [
+      "Myopic batch assignments can be poor over time; future arrivals matter.",
+      "Estimating pairwise values is often the hardest part.",
+      "Strategic behavior may arise if participants can misreport preferences."
+    ],
+    "exampleProject": "A home-care agency assigns daily visits to carers with a min-cost flow model that respects skills, continuity of care and travel time, re-solving each morning after absence updates.",
+    "alternatives": [
+      "Greedy nearest-available dispatching",
+      "Rule-based queues managed by supervisors"
+    ],
+    "industryIds": [
+      "industry-healthcare",
+      "industry-logistics",
+      "industry-transportation",
+      "industry-digital-commerce"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-set-prices-dynamically",
+    "slug": "set-prices-dynamically",
+    "title": "Set prices dynamically",
+    "theme": "optimization-and-operations",
+    "description": "Adjust prices over time and across customer segments to maximise revenue or profit given limited capacity, perishable inventory and changing demand—as in airline seats, hotel rooms, ride-hailing and fashion markdowns. Dynamic pricing couples demand modeling with optimization, and often with online learning of price response.",
+    "synonyms": [
+      "dynamic pricing",
+      "revenue management",
+      "How should I change prices to maximize revenue?",
+      "markdown optimization",
+      "price optimization",
+      "yield management"
+    ],
+    "keywords": [
+      "revenue management",
+      "price elasticity",
+      "markdown",
+      "yield management",
+      "bandits"
+    ],
+    "disciplineIds": [
+      "discipline-computational-operations-management",
+      "discipline-computational-microeconomics",
+      "discipline-computational-business-analytics",
+      "discipline-computational-optimization"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-statistical-inference",
+      "method-machine-learning"
+    ],
+    "approaches": [
+      "Estimate a demand-response model and optimise prices subject to capacity with dynamic programming.",
+      "Use bid-price or expected marginal seat revenue controls for capacity-limited products.",
+      "Learn price response online with multi-armed bandits or Thompson sampling."
+    ],
+    "algorithms": [
+      "Expected marginal seat revenue (EMSR-b)",
+      "Bid-price control via linear programming",
+      "Dynamic programming for markdown pricing",
+      "Thompson sampling for price experimentation"
+    ],
+    "inputs": [
+      "Historical prices, sales and availability",
+      "Competitor prices",
+      "Capacity or inventory levels",
+      "Booking curves"
+    ],
+    "outputs": [
+      "Price schedules by time and segment",
+      "Booking limits or protection levels",
+      "Expected revenue and sell-through"
+    ],
+    "dataRequirements": "Historical data with enough price variation to estimate elasticity, and records of lost or unconstrained demand; without variation, controlled experiments are needed.",
+    "toolIds": [
+      "tool-scipy",
+      "tool-pyomo",
+      "tool-statsmodels",
+      "tool-scikit-learn"
+    ],
+    "metrics": [
+      "Revenue per available unit",
+      "Sell-through rate",
+      "Margin",
+      "Regret versus best fixed price"
+    ],
+    "limitations": [
+      "Observational price data are confounded by demand shocks that also drove price changes.",
+      "Customers may react strategically or perceive dynamic prices as unfair.",
+      "Regulation may limit price discrimination."
+    ],
+    "exampleProject": "A fashion retailer optimises end-of-season markdowns per store with a demand model estimated from past markdown events and a dynamic program over remaining weeks and stock.",
+    "alternatives": [
+      "Fixed cost-plus pricing with periodic reviews",
+      "Rule-based markdown calendars"
+    ],
+    "industryIds": [
+      "industry-airlines",
+      "industry-retail",
+      "industry-digital-commerce",
+      "industry-transportation"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-reduce-waiting-times-in-queues",
+    "slug": "reduce-waiting-times-in-queues",
+    "title": "Reduce waiting times in queues",
+    "theme": "optimization-and-operations",
+    "description": "Analyse and redesign service systems—clinics, checkouts, call centres, help desks, computing clusters—to cut waiting times and congestion by adjusting capacity, priority rules and routing. Queueing theory and simulation reveal how variability and utilization interact to produce long waits.",
+    "synonyms": [
+      "queueing analysis",
+      "waiting time reduction",
+      "Why do my customers wait so long?",
+      "How many servers do I need?",
+      "service capacity planning",
+      "queue simulation"
+    ],
+    "keywords": [
+      "queueing theory",
+      "utilization",
+      "Little's law",
+      "service level",
+      "simulation"
+    ],
+    "disciplineIds": [
+      "discipline-computational-operations-research",
+      "discipline-computational-probability",
+      "discipline-stochastic-simulation",
+      "discipline-computational-operations-management"
+    ],
+    "methodIds": [
+      "method-stochastic-modeling",
+      "method-discrete-event-simulation"
+    ],
+    "approaches": [
+      "Use analytical queueing models (M/M/c, M/G/1) for quick capacity estimates.",
+      "Build a discrete-event simulation for systems with priorities, time-varying arrivals and routing.",
+      "Test interventions such as pooling queues, triage rules or appointment systems in simulation."
+    ],
+    "algorithms": [
+      "M/M/c (Erlang C) formulas",
+      "Pollaczek-Khinchine formula for M/G/1",
+      "Little's law",
+      "Discrete-event simulation with variance reduction"
+    ],
+    "inputs": [
+      "Arrival times or rates",
+      "Service time distributions",
+      "Number of servers and schedules",
+      "Priority and routing rules"
+    ],
+    "outputs": [
+      "Waiting-time distributions",
+      "Utilization by resource",
+      "Capacity required for service targets"
+    ],
+    "dataRequirements": "Timestamped arrival and service start/end records to fit distributions; observation should cover peak and off-peak periods.",
+    "toolIds": [
+      "tool-simpy",
+      "tool-anylogic",
+      "tool-arena-simulation",
+      "tool-scipy"
+    ],
+    "metrics": [
+      "Mean and 90th-percentile wait",
+      "Queue length",
+      "Server utilization",
+      "Abandonment rate"
+    ],
+    "limitations": [
+      "Analytical formulas assume stationarity that rarely holds.",
+      "Human behavior such as balking and reneging is hard to model.",
+      "Simulation results need many replications for tight confidence intervals."
+    ],
+    "exampleProject": "An outpatient clinic builds a SimPy model of check-in, triage and consultation, then tests whether pooling two specialist queues and staggering appointments reduces the 90th-percentile wait.",
+    "alternatives": [
+      "Lean process redesign with observation-based value-stream mapping",
+      "Appointment systems that smooth arrivals"
+    ],
+    "industryIds": [
+      "industry-hospitals",
+      "industry-retail",
+      "industry-government",
+      "industry-cloud-computing"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-cut-raw-material-with-minimal-waste",
+    "slug": "cut-raw-material-with-minimal-waste",
+    "title": "Cut raw material with minimal waste",
+    "theme": "optimization-and-operations",
+    "description": "Decide how to cut stock material—paper rolls, steel coils, timber, glass sheets, fabric—into ordered pieces so that trim loss and the number of stock units used are minimised. Cutting stock and nesting problems are classic large-scale integer programs where column generation shines.",
+    "synonyms": [
+      "cutting stock problem",
+      "nesting optimization",
+      "How do I cut sheets with the least scrap?",
+      "trim loss minimization",
+      "2D nesting",
+      "roll cutting optimization"
+    ],
+    "keywords": [
+      "cutting stock",
+      "trim loss",
+      "column generation",
+      "nesting",
+      "patterns"
+    ],
+    "disciplineIds": [
+      "discipline-computational-combinatorics",
+      "discipline-computational-optimization",
+      "discipline-computational-production-engineering",
+      "discipline-computational-operations-research"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-computational-geometry"
+    ],
+    "approaches": [
+      "Generate cutting patterns with column generation (Gilmore-Gomory) and round to integer solutions.",
+      "Use guillotine-cut heuristics for 2D sheet cutting.",
+      "Apply nesting algorithms with no-fit polygons for irregular shapes."
+    ],
+    "algorithms": [
+      "Gilmore-Gomory column generation",
+      "Knapsack pricing subproblem",
+      "Guillotine and shelf heuristics",
+      "No-fit-polygon nesting with local search"
+    ],
+    "inputs": [
+      "Order list of piece sizes and quantities",
+      "Stock sizes and costs",
+      "Cutting technology constraints (kerf, guillotine)"
+    ],
+    "outputs": [
+      "Cutting patterns and frequencies",
+      "Material utilization",
+      "Leftover pieces for reuse"
+    ],
+    "dataRequirements": "Exact piece dimensions, stock inventory and machine constraints such as blade width and number of knives.",
+    "toolIds": [
+      "tool-or-tools",
+      "tool-pulp",
+      "tool-highs",
+      "tool-shapely"
+    ],
+    "metrics": [
+      "Trim loss percentage",
+      "Number of stock units used",
+      "Number of distinct patterns (setup changes)"
+    ],
+    "limitations": [
+      "Minimising waste may increase pattern changes and setup time.",
+      "Irregular nesting is computationally hard.",
+      "Defects in raw material require inspection-aware cutting."
+    ],
+    "exampleProject": "A paper mill plans daily slitting of jumbo rolls into customer widths using column generation, reducing trim loss while limiting the number of knife settings per shift.",
+    "alternatives": [
+      "Operator-designed standard patterns",
+      "Buying stock sizes closer to order sizes"
+    ],
+    "industryIds": [
+      "industry-industrial-manufacturing",
+      "industry-construction",
+      "industry-consumer-goods",
+      "industry-materials-science"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-speed-up-order-picking-in-warehouses",
+    "slug": "speed-up-order-picking-in-warehouses",
+    "title": "Speed up order picking in warehouses",
+    "theme": "optimization-and-operations",
+    "description": "Reduce the time and labor needed to collect items for customer orders by optimising where products are stored (slotting), how orders are grouped into picking batches and which routes pickers take through the aisles. Picking is often the largest labor cost in a warehouse.",
+    "synonyms": [
+      "order picking optimization",
+      "warehouse slotting",
+      "How do I make warehouse picking faster?",
+      "pick path optimization",
+      "order batching",
+      "storage location assignment"
+    ],
+    "keywords": [
+      "slotting",
+      "order batching",
+      "pick routing",
+      "warehouse",
+      "fulfillment"
+    ],
+    "disciplineIds": [
+      "discipline-computational-logistics",
+      "discipline-computational-operations-research",
+      "discipline-computational-industrial-engineering",
+      "discipline-computational-optimization"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-discrete-event-simulation"
+    ],
+    "approaches": [
+      "Place fast-moving and frequently co-ordered items near dispatch using correlation-aware slotting.",
+      "Batch orders to share picker trips using clustering or integer programming.",
+      "Route pickers with S-shape, largest-gap or exact TSP-based routing in the aisle layout."
+    ],
+    "algorithms": [
+      "Cube-per-order index slotting",
+      "Seed and savings-based order batching",
+      "S-shape and largest-gap routing heuristics",
+      "Ratliff-Rosenthal exact routing for rectangular warehouses"
+    ],
+    "inputs": [
+      "Warehouse layout",
+      "SKU velocities and co-occurrence in orders",
+      "Order lists with due times",
+      "Picker capacity"
+    ],
+    "outputs": [
+      "Slot assignments",
+      "Order batches and wave plans",
+      "Pick routes and travel distance"
+    ],
+    "dataRequirements": "Order-line history to compute item velocities and affinities; accurate layout coordinates for travel-distance calculation.",
+    "toolIds": [
+      "tool-or-tools",
+      "tool-networkx",
+      "tool-simpy",
+      "tool-pandas"
+    ],
+    "metrics": [
+      "Travel distance per order line",
+      "Picks per labor hour",
+      "Order cycle time"
+    ],
+    "limitations": [
+      "Re-slotting has its own labor cost.",
+      "Congestion between pickers is ignored by single-picker routing.",
+      "Demand changes make slotting decay over time."
+    ],
+    "exampleProject": "An online pharmacy re-slots its top 2,000 SKUs by velocity and co-purchase affinity, batches orders into carts by zone, and validates labor savings in a SimPy model before moving stock.",
+    "alternatives": [
+      "Goods-to-person automation",
+      "Zone picking with manual layout rules"
+    ],
+    "industryIds": [
+      "industry-logistics",
+      "industry-digital-commerce",
+      "industry-retail",
+      "industry-supply-chains"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-allocate-marketing-budget-across-channels",
+    "slug": "allocate-marketing-budget-across-channels",
+    "title": "Allocate marketing budget across channels",
+    "theme": "optimization-and-operations",
+    "description": "Estimate how sales respond to spending on TV, search, social, print and other channels—including carry-over and saturation effects—and reallocate budget to maximise return. Marketing mix modeling combines time-series regression with optimization and must separate marketing effects from seasonality and other drivers.",
+    "synonyms": [
+      "marketing mix modeling",
+      "media mix optimization",
+      "Where should I spend my advertising budget?",
+      "measure return on ad spend",
+      "MMM",
+      "advertising attribution"
+    ],
+    "keywords": [
+      "marketing mix model",
+      "adstock",
+      "saturation",
+      "ROI",
+      "budget allocation"
+    ],
+    "disciplineIds": [
+      "discipline-computational-marketing",
+      "discipline-computational-advertising",
+      "discipline-computational-econometrics",
+      "discipline-bayesian-computation"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-causal-inference",
+      "method-mathematical-optimization"
+    ],
+    "approaches": [
+      "Fit a Bayesian regression with adstock (carry-over) and saturation transforms per channel.",
+      "Calibrate channel effects with results from randomised geo or lift experiments.",
+      "Optimise budget allocation over the fitted response curves under total budget constraints."
+    ],
+    "algorithms": [
+      "Geometric and Weibull adstock transforms",
+      "Hill saturation curves",
+      "Bayesian hierarchical regression with MCMC",
+      "Constrained nonlinear budget optimization"
+    ],
+    "inputs": [
+      "Weekly sales or conversions",
+      "Spend or impressions by channel",
+      "Price, distribution and seasonality controls",
+      "Experiment results where available"
+    ],
+    "outputs": [
+      "Channel contribution and ROI estimates",
+      "Response curves",
+      "Recommended budget split"
+    ],
+    "dataRequirements": "Two to three years of weekly data with meaningful variation in spend across channels; correlated spending patterns make effects hard to separate without experiments.",
+    "toolIds": [
+      "tool-pymc",
+      "tool-stan",
+      "tool-scipy",
+      "tool-pandas"
+    ],
+    "metrics": [
+      "Out-of-sample fit",
+      "Agreement with experiment-measured lift",
+      "Posterior uncertainty of ROI"
+    ],
+    "limitations": [
+      "Channel spends are often correlated, making attribution ambiguous.",
+      "Results depend on chosen adstock and saturation priors.",
+      "Long-term brand effects are hard to capture with weekly sales."
+    ],
+    "exampleProject": "A beverage brand fits a Bayesian marketing mix model with adstock and saturation to three years of weekly sales across six channels, calibrates the search channel with a geo-holdout test, and shifts budget toward channels below saturation.",
+    "alternatives": [
+      "Multi-touch attribution from user-level digital paths",
+      "Randomised geo-experiments per channel"
+    ],
+    "industryIds": [
+      "industry-consumer-goods",
+      "industry-retail",
+      "industry-digital-commerce",
+      "industry-media-and-entertainment"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-find-good-solutions-to-hard-combinatorial-problems-quickly",
+    "slug": "find-good-solutions-to-hard-combinatorial-problems-quickly",
+    "title": "Find good solutions to hard combinatorial problems quickly",
+    "theme": "optimization-and-operations",
+    "description": "Obtain high-quality solutions to NP-hard combinatorial problems—sequencing, timetabling, layout, network design—within practical time limits when exact solvers cannot finish. Metaheuristics trade guaranteed optimality for speed and flexibility, and are tuned to exploit problem structure.",
+    "synonyms": [
+      "metaheuristics",
+      "heuristic optimization",
+      "My optimization model takes too long to solve—what can I do?",
+      "approximate combinatorial optimization",
+      "local search",
+      "simulated annealing"
+    ],
+    "keywords": [
+      "metaheuristics",
+      "local search",
+      "simulated annealing",
+      "genetic algorithm",
+      "NP-hard"
+    ],
+    "disciplineIds": [
+      "discipline-computational-optimization",
+      "discipline-computational-combinatorics",
+      "discipline-algorithm-engineering",
+      "discipline-computational-intelligence"
+    ],
+    "methodIds": [
+      "method-evolutionary-computation",
+      "method-swarm-intelligence",
+      "method-mathematical-optimization"
+    ],
+    "approaches": [
+      "Design problem-specific neighborhoods and use local search with diversification (tabu, simulated annealing).",
+      "Use population-based methods such as genetic algorithms with problem-aware crossover.",
+      "Hybridise: use a MIP solver inside a large neighborhood search to re-optimise parts of the solution."
+    ],
+    "algorithms": [
+      "Simulated annealing",
+      "Tabu search",
+      "Genetic algorithms",
+      "Ant colony optimization",
+      "Large neighborhood search with MIP repair"
+    ],
+    "inputs": [
+      "Problem representation and objective",
+      "Constraint handling strategy",
+      "Time limit"
+    ],
+    "outputs": [
+      "Best solution found within time limit",
+      "Convergence profile",
+      "Comparison against bounds where available"
+    ],
+    "dataRequirements": "Benchmark instances representative of real problems to tune parameters; bounds from relaxations help judge solution quality.",
+    "toolIds": [
+      "tool-deap",
+      "tool-or-tools",
+      "tool-pymoo",
+      "tool-python"
+    ],
+    "metrics": [
+      "Objective value relative to best known or lower bound",
+      "Time to reach target quality",
+      "Robustness over random seeds"
+    ],
+    "limitations": [
+      "No optimality guarantee and quality can vary between runs.",
+      "Parameter tuning can be time consuming.",
+      "Performance depends heavily on neighborhood design."
+    ],
+    "exampleProject": "A university timetabling office uses simulated annealing with room-swap and timeslot-move neighborhoods to schedule 1,500 exams, minimising students with back-to-back exams within a one-hour compute budget.",
+    "alternatives": [
+      "Exact MIP with decomposition and a time limit",
+      "Constraint programming solvers with search strategies"
+    ],
+    "industryIds": [
+      "industry-logistics",
+      "industry-education",
+      "industry-industrial-manufacturing",
+      "industry-telecommunications"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-optimize-a-system-that-can-only-be-simulated",
+    "slug": "optimize-a-system-that-can-only-be-simulated",
+    "title": "Optimize a system that can only be simulated",
+    "theme": "optimization-and-operations",
+    "description": "Find the best design or operating policy for a stochastic system—a factory, hospital, supply chain or network—when performance can only be estimated by noisy simulation runs. Simulation optimization must account for random noise in every evaluation and allocate replications efficiently.",
+    "synonyms": [
+      "simulation optimization",
+      "simulation-based optimization",
+      "How do I optimize using a simulation model?",
+      "optimize discrete-event simulation",
+      "ranking and selection",
+      "stochastic black-box optimization"
+    ],
+    "keywords": [
+      "simulation optimization",
+      "ranking and selection",
+      "common random numbers",
+      "OCBA",
+      "metamodel"
+    ],
+    "disciplineIds": [
+      "discipline-stochastic-simulation",
+      "discipline-computational-optimization",
+      "discipline-computational-operations-research",
+      "discipline-computational-factory-simulation"
+    ],
+    "methodIds": [
+      "method-discrete-event-simulation",
+      "method-mathematical-optimization",
+      "method-monte-carlo-simulation"
+    ],
+    "approaches": [
+      "Use ranking-and-selection procedures to pick the best among a finite set of alternatives with statistical guarantees.",
+      "Fit metamodels (kriging, regression) of simulation output and optimise the metamodel.",
+      "Use stochastic approximation or noisy evolutionary search for continuous parameters."
+    ],
+    "algorithms": [
+      "Optimal computing budget allocation (OCBA)",
+      "Indifference-zone ranking and selection",
+      "Stochastic kriging metamodels",
+      "Simultaneous perturbation stochastic approximation (SPSA)"
+    ],
+    "inputs": [
+      "Validated simulation model",
+      "Decision variables and ranges",
+      "Replication budget"
+    ],
+    "outputs": [
+      "Best configuration with confidence statement",
+      "Performance estimates with confidence intervals",
+      "Metamodel of response"
+    ],
+    "dataRequirements": "A validated simulation model and adequate computing budget for replications; common random numbers improve comparisons.",
+    "toolIds": [
+      "tool-simpy",
+      "tool-anylogic",
+      "tool-optuna",
+      "tool-scipy"
+    ],
+    "metrics": [
+      "Probability of correct selection",
+      "Expected opportunity cost",
+      "Simulation budget used"
+    ],
+    "limitations": [
+      "Each evaluation is noisy and potentially slow.",
+      "Optimizing a flawed simulation produces confidently wrong answers.",
+      "High-dimensional decision spaces require many replications."
+    ],
+    "exampleProject": "An emergency department evaluates 30 staffing and bed configurations in a discrete-event simulation, using OCBA to allocate replications and select the configuration minimising 95th-percentile length of stay within budget.",
+    "alternatives": [
+      "Analytical queueing approximations",
+      "Expert-chosen what-if scenarios"
+    ],
+    "industryIds": [
+      "industry-hospitals",
+      "industry-industrial-manufacturing",
+      "industry-logistics",
+      "industry-supply-chains"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-schedule-projects-with-limited-resources",
+    "slug": "schedule-projects-with-limited-resources",
+    "title": "Schedule projects with limited resources",
+    "theme": "optimization-and-operations",
+    "description": "Sequence the activities of a project—construction, product development, maintenance shutdown—respecting precedence relations and limited crews, equipment and budgets, so that the project finishes as early as possible or at lowest cost. This resource-constrained project scheduling problem goes beyond critical-path analysis, which ignores resource limits.",
+    "synonyms": [
+      "resource-constrained project scheduling",
+      "RCPSP",
+      "How do I schedule tasks when crews are limited?",
+      "project scheduling optimization",
+      "critical path with resources",
+      "shutdown planning"
+    ],
+    "keywords": [
+      "RCPSP",
+      "critical path",
+      "precedence",
+      "resource leveling",
+      "makespan"
+    ],
+    "disciplineIds": [
+      "discipline-computational-scheduling",
+      "discipline-computational-operations-research",
+      "discipline-computational-construction-engineering",
+      "discipline-computational-optimization"
+    ],
+    "methodIds": [
+      "method-constraint-programming",
+      "method-mathematical-optimization"
+    ],
+    "approaches": [
+      "Model as a constraint program with interval variables and cumulative resource constraints.",
+      "Use priority-rule heuristics with schedule-generation schemes for very large projects.",
+      "Analyse schedule risk by Monte Carlo sampling of activity durations."
+    ],
+    "algorithms": [
+      "Critical path method (CPM)",
+      "Serial and parallel schedule-generation schemes",
+      "CP-SAT with interval and cumulative constraints",
+      "Genetic algorithms over activity lists",
+      "Monte Carlo schedule risk analysis"
+    ],
+    "inputs": [
+      "Activities with durations",
+      "Precedence relationships",
+      "Resource requirements and availabilities"
+    ],
+    "outputs": [
+      "Start times for all activities",
+      "Resource usage profiles",
+      "Project duration and critical chain"
+    ],
+    "dataRequirements": "A complete activity network with realistic durations and resource demands, plus duration uncertainty ranges for risk analysis.",
+    "toolIds": [
+      "tool-or-tools",
+      "tool-pyomo",
+      "tool-numpy",
+      "tool-matplotlib"
+    ],
+    "metrics": [
+      "Makespan",
+      "Resource overload",
+      "Probability of finishing by deadline"
+    ],
+    "limitations": [
+      "Activity durations are uncertain and plans need buffering.",
+      "Large projects with many resources are hard to solve optimally.",
+      "Plans need re-optimization when delays occur."
+    ],
+    "exampleProject": "A refinery plans a four-week maintenance turnaround with 3,000 activities using CP-SAT with crane and specialist-crew constraints, then runs Monte Carlo duration sampling to estimate the probability of finishing on time.",
+    "alternatives": [
+      "CPM schedule with manual resource leveling",
+      "Agile/iterative scheduling with short planning horizons"
+    ],
+    "industryIds": [
+      "industry-construction",
+      "industry-oil-and-gas",
+      "industry-aerospace",
+      "industry-civil-engineering"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-autoscale-computing-resources-to-demand",
+    "slug": "autoscale-computing-resources-to-demand",
+    "title": "Autoscale computing resources to demand",
+    "theme": "optimization-and-operations",
+    "description": "Decide how many servers, containers or virtual machines to run—and where to place workloads—so that application latency targets are met at minimum cost as request load fluctuates. Autoscaling combines load forecasting, queueing performance models and bin-packing-like placement.",
+    "synonyms": [
+      "cloud autoscaling",
+      "capacity planning for servers",
+      "How many servers do I need for my traffic?",
+      "resource provisioning",
+      "workload placement",
+      "server consolidation"
+    ],
+    "keywords": [
+      "autoscaling",
+      "capacity planning",
+      "latency",
+      "workload placement",
+      "cloud cost"
+    ],
+    "disciplineIds": [
+      "discipline-distributed-computing",
+      "discipline-computational-operations-research",
+      "discipline-computational-control-engineering",
+      "discipline-computational-optimization"
+    ],
+    "methodIds": [
+      "method-control-theory",
+      "method-stochastic-modeling",
+      "method-mathematical-optimization"
+    ],
+    "approaches": [
+      "Use reactive threshold or feedback-control policies on utilization or latency metrics.",
+      "Use predictive scaling from load forecasts to provision ahead of demand spikes.",
+      "Solve placement as vector bin packing to consolidate workloads on fewer machines."
+    ],
+    "algorithms": [
+      "PID and threshold-based feedback scaling",
+      "Queueing models (M/M/c) for latency prediction",
+      "Model predictive control with load forecasts",
+      "Vector bin-packing heuristics",
+      "Reinforcement learning scaling policies"
+    ],
+    "inputs": [
+      "Request rate and latency metrics",
+      "Resource usage per workload",
+      "Instance types, costs and start-up times"
+    ],
+    "outputs": [
+      "Scaling policy and instance counts over time",
+      "Workload placement",
+      "Cost and SLA compliance estimates"
+    ],
+    "dataRequirements": "High-resolution telemetry of request load, latency and resource usage; information on scaling delays and capacity limits.",
+    "toolIds": [
+      "tool-simpy",
+      "tool-statsmodels",
+      "tool-or-tools",
+      "tool-gymnasium"
+    ],
+    "metrics": [
+      "SLA violation rate (e.g. p99 latency)",
+      "Compute cost",
+      "Average utilization",
+      "Number of scaling oscillations"
+    ],
+    "limitations": [
+      "Instance start-up delays make purely reactive policies lag behind spikes.",
+      "Performance models may not capture contention between co-located workloads.",
+      "Aggressive policies oscillate without damping."
+    ],
+    "exampleProject": "An online ticketing platform combines a seasonal load forecast with an M/M/c latency model to pre-scale web servers ahead of sales launches, while a feedback controller handles residual fluctuations.",
+    "alternatives": [
+      "Static over-provisioning for peak load",
+      "Serverless platforms that delegate scaling to the provider"
+    ],
+    "industryIds": [
+      "industry-cloud-computing",
+      "industry-data-centers",
+      "industry-digital-commerce",
+      "industry-software-engineering"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  }
+]

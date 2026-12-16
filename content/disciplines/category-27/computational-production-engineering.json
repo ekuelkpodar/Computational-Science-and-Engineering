@@ -1,0 +1,253 @@
+{
+  "id": "discipline-computational-production-engineering",
+  "slug": "computational-production-engineering",
+  "name": "Computational production engineering",
+  "aliases": [
+    "Computational production planning and control",
+    "Production systems engineering"
+  ],
+  "primaryCategoryId": "category-27",
+  "categoryIds": [
+    "category-27"
+  ],
+  "summary": "Computational production engineering models and optimizes how production is planned and controlled — what to make, when, in what quantities and with which resources.",
+  "beginnerExplanation": "A bakery must decide each evening how many loaves, cakes and rolls to bake tomorrow, which ovens to use and when flour must arrive. A factory faces the same decisions with thousands of parts. Computational production engineering uses software models to turn customer orders and forecasts into production plans, check that machines and people have enough capacity, order materials at the right time and spot the bottleneck that limits output. Good plans mean fewer late orders, less leftover stock and smoother days on the shop floor.",
+  "technicalExplanation": "Production planning and control is structured hierarchically: aggregate planning sets capacity and workforce levels, the master production schedule (MPS) states end-item quantities per period, and material requirements planning (MRP) explodes the bill of materials, nets requirements against inventory and offsets lead times to produce planned orders. Capacity requirements planning and rough-cut capacity checks detect overloads that MRP's infinite-capacity assumption ignores; advanced planning and scheduling systems address this with capacitated lot-sizing models (CLSP, multi-level MLCLSP) solved as mixed-integer programs, often with Lagrangian relaxation or relax-and-fix heuristics. Pull-based control — kanban and CONWIP — caps work-in-process, with card counts derived from demand, lead time and safety factors. The theory of constraints identifies and exploits bottlenecks using drum-buffer-rope logic. Takt time synchronizes flow lines to customer demand. Performance is analyzed with queueing relationships (Little's law, variability propagation) and validated by simulation, while rolling-horizon re-planning and stochastic programming address demand and yield uncertainty.",
+  "studies": "The planning and control of production quantities, timing, capacity and material flow, from aggregate plans down to order release on the shop floor.",
+  "uses": [
+    "Generating master production schedules and material plans",
+    "Checking capacity and identifying bottlenecks before orders are released",
+    "Choosing lot sizes that trade off setup and holding costs",
+    "Designing kanban and CONWIP pull systems",
+    "Re-planning production after disruptions"
+  ],
+  "problemsSolved": [
+    "Late orders caused by infeasible, infinite-capacity plans",
+    "Material shortages and excess inventory from poor lot sizing",
+    "Uncontrolled work-in-process and long lead times",
+    "Throughput limited by unrecognized bottlenecks"
+  ],
+  "buildIdeas": [
+    "An MRP engine that explodes a multi-level bill of materials and offsets lead times",
+    "A capacitated lot-sizing MIP in Pyomo compared with the Wagner–Whitin algorithm",
+    "A simulation comparing push MRP release with CONWIP on a five-station line"
+  ],
+  "inputs": [
+    "Customer orders and demand forecasts",
+    "Bills of materials and routings",
+    "Inventory and lead-time data",
+    "Resource capacities and setup times"
+  ],
+  "outputs": [
+    "Master production schedules",
+    "Planned and released production orders",
+    "Capacity load profiles",
+    "Lot sizes and kanban quantities"
+  ],
+  "howItWorks": {
+    "inputs": "Demand forecasts, orders, bills of materials, routings, inventories and capacities define the planning problem.",
+    "model": "Hierarchical planning models — aggregate plans, MPS, MRP and capacitated lot-sizing formulations — represent material and capacity requirements.",
+    "processing": "Requirements are exploded and netted, lot-sizing and capacity models are optimized, and plans are re-solved on a rolling horizon.",
+    "outputs": "Feasible production and purchase orders, capacity loads and WIP limits are released to execution systems."
+  },
+  "conceptIds": [
+    "concept-material-requirements-planning",
+    "concept-takt-time",
+    "concept-theory-of-constraints",
+    "concept-kanban-system",
+    "concept-littles-law",
+    "concept-economic-order-quantity"
+  ],
+  "mathematicalFoundationIds": [
+    "math-optimization-theory",
+    "math-queueing-theory",
+    "math-probability-theory",
+    "math-discrete-mathematics"
+  ],
+  "algorithms": [
+    "MRP gross-to-net explosion and lead-time offsetting",
+    "Wagner–Whitin dynamic programming for lot sizing",
+    "Silver–Meal and part-period balancing heuristics",
+    "Lagrangian relaxation for capacitated lot sizing"
+  ],
+  "models": [
+    "Capacitated lot-sizing problem (CLSP)",
+    "Aggregate production planning linear programs",
+    "Kanban and CONWIP pull-system models",
+    "Drum-buffer-rope bottleneck control"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-discrete-event-simulation",
+    "method-stochastic-modeling",
+    "method-time-series-modeling"
+  ],
+  "industries": [
+    {
+      "id": "industry-industrial-manufacturing",
+      "explanation": "Discrete manufacturers depend on MPS, MRP and lot-sizing models to coordinate thousands of components across work centers."
+    },
+    {
+      "id": "industry-automotive",
+      "explanation": "Just-in-time assembly relies on takt-time synchronization and kanban loops with suppliers."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Batch production must respect campaign lengths, cleaning setups and shelf life, which capacitated planning models capture."
+    },
+    {
+      "id": "industry-food-and-beverage",
+      "explanation": "Perishability and sequence-dependent changeovers make lot-sizing and production planning optimization valuable."
+    }
+  ],
+  "applications": [
+    "Advanced planning and scheduling in ERP systems",
+    "Kanban sizing for supplier pull loops",
+    "Campaign planning in batch pharmaceutical plants",
+    "Bottleneck analysis for capacity investment"
+  ],
+  "toolIds": [
+    "tool-pyomo",
+    "tool-gurobi",
+    "tool-highs",
+    "tool-simpy",
+    "tool-pandas",
+    "tool-anylogic"
+  ],
+  "datasets": [
+    "Trigeiro capacitated lot-sizing benchmark instances",
+    "Enterprise ERP order and bill-of-materials extracts"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-scheduling",
+      "explanation": "Scheduling takes the planned orders produced here and sequences them on individual machines."
+    },
+    {
+      "id": "discipline-computational-inventory-management",
+      "explanation": "Inventory models determine the safety stocks and lot sizes that production plans must respect."
+    },
+    {
+      "id": "discipline-computational-industrial-engineering",
+      "explanation": "Industrial engineering designs the lines and layouts whose capacity production planning allocates."
+    },
+    {
+      "id": "discipline-computational-supply-chain-engineering",
+      "explanation": "Supply chain engineering coordinates production plans across multiple plants and suppliers."
+    },
+    {
+      "id": "discipline-computational-operations-management",
+      "explanation": "Operations management sets the strategic capacity and service policies that production planning implements."
+    }
+  ],
+  "prerequisites": [
+    "Linear and integer programming",
+    "Probability and forecasting",
+    "Basic manufacturing processes",
+    "Spreadsheet or Python data handling"
+  ],
+  "prerequisiteIds": [
+    "method-mathematical-optimization",
+    "math-probability-theory"
+  ],
+  "limitations": [
+    "Classical MRP assumes infinite capacity and fixed lead times, producing plans that may be infeasible.",
+    "Plan quality depends on forecast accuracy and accurate bills of materials and inventory records.",
+    "Multi-level capacitated lot-sizing models become very hard to solve optimally for large product ranges.",
+    "Frequent re-planning can cause schedule nervousness that disrupts the shop floor."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Production planner",
+    "Production engineer",
+    "ERP/APS consultant",
+    "Manufacturing systems analyst"
+  ],
+  "computationalRequirements": "MRP runs are lightweight; capacitated lot-sizing MIPs for large plants may need commercial solvers and minutes to hours of compute.",
+  "learningResources": [
+    {
+      "title": "Manufacturing Planning and Control for Supply Chain Management",
+      "type": "book",
+      "authors": [
+        "F. Robert Jacobs",
+        "William L. Berry",
+        "D. Clay Whybark",
+        "Thomas E. Vollmann"
+      ]
+    },
+    {
+      "title": "Factory Physics",
+      "type": "book",
+      "authors": [
+        "Wallace J. Hopp",
+        "Mark L. Spearman"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Dynamic version of the economic lot size model",
+      "authors": [
+        "Harvey M. Wagner",
+        "Thomson M. Whitin"
+      ],
+      "year": 1958,
+      "type": "article",
+      "venue": "Management Science",
+      "doi": "10.1287/mnsc.5.1.89",
+      "peerReviewed": true
+    },
+    {
+      "title": "Manufacturing Planning and Control for Supply Chain Management",
+      "authors": [
+        "F. Robert Jacobs",
+        "William L. Berry",
+        "D. Clay Whybark",
+        "Thomas E. Vollmann"
+      ],
+      "year": 2011,
+      "type": "book",
+      "publisher": "McGraw-Hill"
+    },
+    {
+      "title": "The Goal: A Process of Ongoing Improvement",
+      "authors": [
+        "Eliyahu M. Goldratt",
+        "Jeff Cox"
+      ],
+      "year": 1984,
+      "type": "book",
+      "publisher": "North River Press"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Takt time",
+      "latex": "T_{\\text{takt}} = \\frac{\\text{available production time}}{\\text{customer demand}}",
+      "description": "The pace at which one unit must be completed to exactly match demand.",
+      "variables": [
+        {
+          "symbol": "T_{\\text{takt}}",
+          "meaning": "time allowed per unit"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-optimization",
+    "engine-simulation",
+    "engine-decision-intelligence"
+  ],
+  "keywords": [
+    "production planning",
+    "MRP",
+    "master production schedule",
+    "lot sizing",
+    "kanban",
+    "takt time",
+    "bottleneck"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

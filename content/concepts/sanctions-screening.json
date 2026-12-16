@@ -1,0 +1,78 @@
+{
+  "id": "concept-sanctions-screening",
+  "slug": "sanctions-screening",
+  "name": "Sanctions screening",
+  "aliases": [
+    "watchlist screening"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-compliance"
+  ],
+  "plainDefinition": "Checking customers, payments and trading partners against government lists of sanctioned people, companies and countries, even when names are spelled differently.",
+  "scientificDefinition": "Sanctions screening matches names and identifiers in customer records and payment messages against watchlists (e.g. consolidated sanctions lists published by national and supranational authorities) using approximate string matching — edit distances (Levenshtein, Jaro–Winkler), phonetic encodings, token-based similarity, transliteration handling — combined with secondary attributes (date of birth, nationality, address) and entity-resolution techniques to score potential matches for human review.",
+  "purpose": "It prevents prohibited transactions with sanctioned parties and supports legal obligations of banks, exporters and payment providers.",
+  "howItWorks": "Normalize and transliterate names; generate candidate matches with blocking (n-gram indexes); compute similarity scores; apply rules on secondary identifiers to suppress false positives; route remaining alerts to analysts; and screen real-time payment messages within latency constraints. Ownership-structure analysis extends screening to entities owned or controlled by listed parties.",
+  "whyItMatters": "Violations can lead to severe penalties; with millions of daily transactions, precise and fast fuzzy matching is essential.",
+  "example": "A payment to 'Mohamed Al-Hassan' triggers a review because it is a close Jaro–Winkler match to a listed 'Muhammad al Hasan', and the analyst clears it after checking date of birth. (Educational description, not legal advice.)",
+  "industryIds": [
+    "industry-banking",
+    "industry-financial-services",
+    "industry-logistics"
+  ],
+  "relatedConceptIds": [
+    "concept-entity-resolution",
+    "concept-transaction-monitoring",
+    "concept-compliance-checking"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Jaro–Winkler similarity",
+    "latex": "\\mathrm{sim}_{JW} = \\mathrm{sim}_J + \\ell\\,p\\,(1-\\mathrm{sim}_J),\\qquad \\mathrm{sim}_J = \\frac13\\Big(\\frac{m}{|s_1|}+\\frac{m}{|s_2|}+\\frac{m-t}{m}\\Big)",
+    "description": "String similarity boosting matches with common prefixes, used for fuzzy name matching.",
+    "variables": [
+      {
+        "symbol": "m",
+        "meaning": "number of matching characters"
+      },
+      {
+        "symbol": "t",
+        "meaning": "half the number of transpositions"
+      },
+      {
+        "symbol": "\\ell",
+        "meaning": "common prefix length (up to 4)"
+      },
+      {
+        "symbol": "p",
+        "meaning": "prefix scaling factor, typically 0.1"
+      }
+    ]
+  },
+  "limitations": "Common names and transliteration variants create large false-positive volumes; aggressive thresholds miss obfuscated names; lists change frequently; and ownership chains are hard to trace.",
+  "references": [
+    {
+      "title": "String Comparator Metrics and Enhanced Decision Rules in the Fellegi-Sunter Model of Record Linkage",
+      "authors": [
+        "William E. Winkler"
+      ],
+      "type": "article",
+      "year": 1990,
+      "venue": "Proceedings of the Section on Survey Research Methods, American Statistical Association",
+      "peerReviewed": false
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "watchlist screening",
+    "fuzzy matching",
+    "name matching",
+    "export controls"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

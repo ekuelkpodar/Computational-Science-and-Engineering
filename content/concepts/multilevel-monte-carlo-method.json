@@ -1,0 +1,75 @@
+{
+  "id": "concept-multilevel-monte-carlo-method",
+  "slug": "multilevel-monte-carlo-method",
+  "name": "Multilevel Monte Carlo method",
+  "aliases": [
+    "MLMC"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-financial-engineering",
+    "discipline-computational-finance"
+  ],
+  "plainDefinition": "A smarter way of running simulations that does most of the work with cheap, coarse simulations and only a little with expensive, fine ones, then combines them to get an accurate answer quickly.",
+  "scientificDefinition": "Multilevel Monte Carlo (MLMC) writes the expectation of a fine-discretization quantity as a telescoping sum E[P_L] = E[P_0] + Σ_{ℓ=1}^{L} E[P_ℓ − P_{ℓ−1}] over discretization levels and estimates each term independently, with coupled fine/coarse paths on each level so that correction variances shrink; for suitable SDE discretizations the cost to reach RMS error ε falls from O(ε^{−3}) to O(ε^{−2}(log ε)²) or O(ε^{−2}).",
+  "purpose": "It reduces the cost of pricing options and computing risk measures under SDE models where both time-discretization bias and statistical error must be controlled.",
+  "howItWorks": "Level 0 uses a coarse time grid and many paths. Each higher level ℓ simulates pairs of paths using the same Brownian increments on fine and coarse grids, so P_ℓ − P_{ℓ−1} has small variance and needs few samples. The number of samples per level is optimized from estimated variances and costs; levels are added until the estimated bias is below tolerance.",
+  "whyItMatters": "It provides near-optimal complexity for SDE-based expectations, making high-accuracy path simulation affordable in pricing, risk and uncertainty-quantification applications.",
+  "example": "Pricing a European option under an Euler-discretized Heston model, MLMC can reach a tight accuracy target at a small fraction of the cost of standard Monte Carlo on the finest grid.",
+  "industryIds": [
+    "industry-banking",
+    "industry-insurance"
+  ],
+  "relatedConceptIds": [
+    "concept-monte-carlo-option-pricing",
+    "concept-variance-reduction",
+    "concept-quasi-monte-carlo-method"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-uncertainty-quantification"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Telescoping MLMC estimator",
+    "latex": "\\mathbb E[P_L] = \\mathbb E[P_0] + \\sum_{\\ell=1}^{L}\\mathbb E[P_\\ell - P_{\\ell-1}],\\qquad \\hat Y = \\sum_{\\ell=0}^{L}\\frac{1}{N_\\ell}\\sum_{i=1}^{N_\\ell}\\big(P_\\ell^{(i)} - P_{\\ell-1}^{(i)}\\big)",
+    "description": "Expectation at the finest level as coarse expectation plus independently estimated level corrections.",
+    "variables": [
+      {
+        "symbol": "P_\\ell",
+        "meaning": "payoff approximation on discretization level ℓ"
+      },
+      {
+        "symbol": "N_\\ell",
+        "meaning": "number of samples on level ℓ"
+      },
+      {
+        "symbol": "L",
+        "meaning": "finest level"
+      }
+    ]
+  },
+  "limitations": "Gains depend on strong convergence of the coupled discretizations; discontinuous payoffs (digitals, barriers) reduce correction-variance decay and need smoothing, and implementation is more complex than plain Monte Carlo.",
+  "references": [
+    {
+      "title": "Multilevel Monte Carlo Path Simulation",
+      "authors": [
+        "Michael B. Giles"
+      ],
+      "type": "article",
+      "year": 2008,
+      "venue": "Operations Research",
+      "doi": "10.1287/opre.1070.0496",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "expert",
+  "keywords": [
+    "MLMC",
+    "SDE discretization",
+    "computational complexity",
+    "simulation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

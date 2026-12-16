@@ -1,0 +1,77 @@
+{
+  "id": "concept-roofline-model",
+  "slug": "roofline-model",
+  "name": "Roofline model",
+  "aliases": [],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-high-performance-computing",
+    "discipline-parallel-computing"
+  ],
+  "plainDefinition": "A simple chart that shows whether a program is limited by how fast a processor can calculate or by how fast it can fetch data from memory.",
+  "scientificDefinition": "The roofline model bounds attainable performance P of a kernel by P ≤ min(π, β·I), where π is peak floating-point throughput, β is peak memory bandwidth and I is arithmetic intensity (flops per byte moved); plotted on log–log axes, the bandwidth slope and compute ceiling form a 'roofline', with additional ceilings for caches, vectorization and fused multiply–add.",
+  "purpose": "It gives developers a quick, visual diagnosis of performance bottlenecks and of how far a kernel is from what the hardware can deliver.",
+  "howItWorks": "Measure or estimate the kernel's flop count and bytes moved, compute its arithmetic intensity, and place it on the chart. Kernels left of the ridge point (I = π/β) are memory-bound and benefit from better data reuse, blocking or compression; kernels to the right are compute-bound and benefit from vectorization and parallelism.",
+  "whyItMatters": "Most scientific kernels — stencils, sparse matrix–vector products, many CFD and climate loops — are memory-bound, and the roofline makes clear why adding more cores or faster arithmetic will not help them.",
+  "example": "A sparse matrix–vector product with intensity near 0.2 flop/byte on a node with 200 GB/s bandwidth can reach at most about 40 Gflop/s, a small fraction of a peak of several Tflop/s.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-semiconductor-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-memory-hierarchy",
+    "concept-floating-point-operations-per-second",
+    "concept-cache-oblivious-algorithm"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Roofline bound",
+    "latex": "P \\le \\min\\left(\\pi,\\ \\beta \\cdot I\\right), \\qquad I = \\frac{\\text{flops}}{\\text{bytes moved}}",
+    "description": "Attainable performance is capped by either peak compute or bandwidth times arithmetic intensity.",
+    "variables": [
+      {
+        "symbol": "P",
+        "meaning": "attainable performance (flop/s)"
+      },
+      {
+        "symbol": "\\pi",
+        "meaning": "peak compute throughput"
+      },
+      {
+        "symbol": "\\beta",
+        "meaning": "peak memory bandwidth (bytes/s)"
+      },
+      {
+        "symbol": "I",
+        "meaning": "arithmetic intensity"
+      }
+    ]
+  },
+  "limitations": "It is an upper-bound model that ignores latency, instruction mix, communication between nodes and contention, and intensity depends on which memory level is considered; it diagnoses bottlenecks but does not predict exact run time.",
+  "references": [
+    {
+      "title": "Roofline: An insightful visual performance model for multicore architectures",
+      "authors": [
+        "Samuel Williams",
+        "Andrew Waterman",
+        "David Patterson"
+      ],
+      "year": 2009,
+      "type": "article",
+      "venue": "Communications of the ACM",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "arithmetic intensity",
+    "memory-bound",
+    "compute-bound",
+    "performance modeling"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

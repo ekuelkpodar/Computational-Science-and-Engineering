@@ -1,0 +1,68 @@
+{
+  "id": "concept-karatsuba-multiplication",
+  "slug": "karatsuba-multiplication",
+  "name": "Karatsuba multiplication",
+  "aliases": [
+    "Karatsuba algorithm"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-arithmetic"
+  ],
+  "plainDefinition": "A clever trick for multiplying two large numbers using three smaller multiplications instead of four, which adds up to big savings for numbers with thousands of digits.",
+  "scientificDefinition": "Karatsuba's algorithm multiplies two n-digit numbers by splitting each into halves, x = x₁B + x₀ and y = y₁B + y₀, and computing x₁y₁, x₀y₀ and (x₁ + x₀)(y₁ + y₀) recursively, giving O(n^{log₂3}) ≈ O(n^{1.585}) operations instead of the schoolbook O(n²).",
+  "purpose": "It speeds up multi-precision multiplication, which in turn accelerates division, modular exponentiation, polynomial multiplication and cryptography.",
+  "howItWorks": "The middle coefficient x₁y₀ + x₀y₁ equals (x₁ + x₀)(y₁ + y₀) − x₁y₁ − x₀y₀, so one multiplication is replaced by additions. Applying the trick recursively halves the size at each level with three subproblems. Below a crossover size (tens of machine words) schoolbook multiplication is faster, so libraries switch between methods.",
+  "whyItMatters": "It was the first demonstration that multiplication can be done faster than quadratic time, opening the path to Toom–Cook and FFT-based methods culminating in O(n log n) algorithms.",
+  "example": "To compute 1234 × 5678 with B = 100: 12·56 = 672, 34·78 = 2652, and (12 + 34)(56 + 78) = 46·134 = 6164, so the middle term is 6164 − 672 − 2652 = 2840 and the product is 672·10⁴ + 2840·10² + 2652 = 7,006,652.",
+  "industryIds": [
+    "industry-cybersecurity",
+    "industry-semiconductor-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-arbitrary-precision-arithmetic",
+    "concept-fast-fourier-transform",
+    "concept-modular-exponentiation"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Karatsuba identity",
+    "latex": "xy = x_1y_1 B^2 + \\big[(x_1+x_0)(y_1+y_0) - x_1y_1 - x_0y_0\\big] B + x_0y_0",
+    "description": "Three half-size products suffice to form the full product.",
+    "variables": [
+      {
+        "symbol": "B",
+        "meaning": "base power at the split point"
+      },
+      {
+        "symbol": "x_1, x_0, y_1, y_0",
+        "meaning": "high and low halves of the operands"
+      }
+    ]
+  },
+  "limitations": "Overhead from additions and recursion makes it slower than schoolbook multiplication for small operands, and for very large operands FFT-based methods are asymptotically faster.",
+  "references": [
+    {
+      "title": "Multiplication of many-digital numbers by automatic computers",
+      "authors": [
+        "Anatolii Karatsuba",
+        "Yuri Ofman"
+      ],
+      "year": 1962,
+      "type": "article",
+      "venue": "Proceedings of the USSR Academy of Sciences",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "fast multiplication",
+    "divide and conquer",
+    "big integers"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

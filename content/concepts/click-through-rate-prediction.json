@@ -1,0 +1,77 @@
+{
+  "id": "concept-click-through-rate-prediction",
+  "slug": "click-through-rate-prediction",
+  "name": "Click-through-rate prediction",
+  "aliases": [
+    "CTR prediction",
+    "pCTR modeling"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-advertising"
+  ],
+  "plainDefinition": "Estimating the chance that a particular person will click a particular ad or link in a particular situation.",
+  "scientificDefinition": "Click-through-rate prediction is the supervised estimation of P(click | user, ad, context) from logged impressions using high-dimensional sparse categorical features, typically with logistic regression, factorization machines, gradient-boosted trees or deep embedding models, where calibration of predicted probabilities is essential because they enter auction ranking and pricing.",
+  "purpose": "To rank ads and recommendations by expected value and to compute bids and prices in advertising auctions.",
+  "howItWorks": "Every impression becomes a training example with features such as query terms, ad identifiers, position, device and user history, and a label of click or no click. Models learn embeddings or weights for these features and feature interactions, are trained online or in frequent batches on billions of examples, and are evaluated with log loss and AUC plus calibration checks.",
+  "whyItMatters": "Small improvements in log loss translate into better matching and substantial revenue changes, making CTR prediction one of the most heavily engineered machine-learning problems in industry.",
+  "example": "A factorization machine learns that the interaction between a 'running shoes' query and a sportswear advertiser raises click probability far more than either feature alone.",
+  "industryIds": [
+    "industry-social-media",
+    "industry-digital-commerce",
+    "industry-media-and-entertainment"
+  ],
+  "relatedConceptIds": [
+    "concept-real-time-bidding",
+    "concept-generalized-second-price-auction",
+    "concept-multi-armed-bandit"
+  ],
+  "methodIds": [
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Logistic CTR model with log loss",
+    "latex": "\\hat{p} = \\sigma(\\mathbf{w}^{\\top}\\mathbf{x}), \\qquad \\mathcal{L} = -\\sum_i \\left[y_i \\ln \\hat{p}_i + (1-y_i)\\ln(1-\\hat{p}_i)\\right]",
+    "description": "A sigmoid of a linear score over sparse features gives the click probability; training minimizes log loss.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{x}",
+        "meaning": "sparse feature vector of an impression"
+      },
+      {
+        "symbol": "\\mathbf{w}",
+        "meaning": "learned weights"
+      },
+      {
+        "symbol": "y_i",
+        "meaning": "1 if impression i was clicked, else 0"
+      }
+    ]
+  },
+  "limitations": "Training data are biased by the previous model's choices and by ad position; clicks are a noisy proxy for value and can be inflated by misleading creatives or fraud.",
+  "references": [
+    {
+      "title": "Ad click prediction: a view from the trenches",
+      "authors": [
+        "H. Brendan McMahan",
+        "Gary Holt",
+        "D. Sculley"
+      ],
+      "year": 2013,
+      "type": "article",
+      "venue": "Proceedings of the 19th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "CTR",
+    "logistic regression",
+    "factorization machines",
+    "calibration",
+    "ad ranking"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

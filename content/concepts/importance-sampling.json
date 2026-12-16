@@ -1,0 +1,71 @@
+{
+  "id": "concept-importance-sampling",
+  "slug": "importance-sampling",
+  "name": "Importance sampling",
+  "aliases": [
+    "IS",
+    "Weighted sampling",
+    "Biased sampling"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-structural-reliability"
+  ],
+  "plainDefinition": "A sampling trick that deliberately draws more random samples from the rare but important cases — such as near-failure conditions — and then corrects for that bias with weights, so rare probabilities can be estimated efficiently.",
+  "scientificDefinition": "Importance sampling estimates an expectation E_f[h(X)] by drawing samples from an alternative density q and weighting each by the likelihood ratio f(x)/q(x); for reliability, P_f = E_q[I(g(X) ≤ 0) f(X)/q(X)], and choosing q concentrated near the failure domain (for example centered at the FORM design point) can reduce variance by orders of magnitude.",
+  "purpose": "It makes Monte Carlo estimation of small probabilities and tail expectations feasible with far fewer samples than crude Monte Carlo.",
+  "howItWorks": "A sampling density is chosen — shifted normal around the design point, mixture densities for multiple design points, or adaptively updated densities via cross-entropy minimization. Samples are drawn, the model evaluated, and the indicator of failure multiplied by the weight f/q is averaged. The variance of the weights diagnoses the quality of q; a poorly chosen q in high dimensions leads to weight degeneracy, where a few samples dominate.",
+  "whyItMatters": "Beyond structural reliability, importance sampling underlies rare-event simulation in communications (bit error rates), finance (tail risk) and particle filtering.",
+  "example": "Centering a sampling density at the design point of a limit state with P_f ≈ 10⁻⁵ gives an estimate with 10 percent coefficient of variation from about 1000 samples, compared with about 10⁷ for crude Monte Carlo.",
+  "industryIds": [
+    "industry-civil-engineering",
+    "industry-telecommunications",
+    "industry-financial-services",
+    "industry-aerospace"
+  ],
+  "relatedConceptIds": [
+    "concept-first-order-reliability-method",
+    "concept-subset-simulation",
+    "concept-variance-reduction"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-uncertainty-quantification",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Importance sampling estimator of failure probability",
+    "latex": "\\hat{P}_f = \\frac{1}{N}\\sum_{k=1}^{N} I\\left[g(\\mathbf{x}_k) \\le 0\\right] \\frac{f_{\\mathbf{X}}(\\mathbf{x}_k)}{q(\\mathbf{x}_k)}, \\qquad \\mathbf{x}_k \\sim q",
+    "description": "Weighted average of failure indicators for samples drawn from the importance density.",
+    "variables": [
+      {
+        "symbol": "I[\\cdot]",
+        "meaning": "indicator function"
+      },
+      {
+        "symbol": "f_{\\mathbf{X}}",
+        "meaning": "original joint density"
+      },
+      {
+        "symbol": "q",
+        "meaning": "importance sampling density"
+      },
+      {
+        "symbol": "N",
+        "meaning": "number of samples"
+      }
+    ]
+  },
+  "limitations": "Efficiency depends critically on the choice of sampling density; in high dimensions or with multiple failure regions, weights can degenerate and give misleading estimates with deceptively small variance.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "variance reduction",
+    "rare events",
+    "likelihood ratio",
+    "Monte Carlo"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

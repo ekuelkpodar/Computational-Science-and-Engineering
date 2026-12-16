@@ -1,0 +1,76 @@
+{
+  "id": "concept-cell-transmission-model",
+  "slug": "cell-transmission-model",
+  "name": "Cell transmission model",
+  "aliases": [
+    "CTM",
+    "Daganzo cell transmission model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-transportation-engineering"
+  ],
+  "plainDefinition": "A traffic model that splits a road into short pieces and, every few seconds, moves as many cars from each piece to the next as the road ahead can accept, which naturally creates queues and jams.",
+  "scientificDefinition": "The cell transmission model (Daganzo, 1994) is a discrete Godunov-type approximation of the Lighthill–Whitham–Richards kinematic-wave model with a triangular or trapezoidal fundamental diagram, in which the flow between adjacent cells in each time step is the minimum of the upstream sending (demand) function and the downstream receiving (supply) function.",
+  "purpose": "It provides a simple, conservative and computationally cheap way to simulate queue formation, spillback and shockwaves on freeways and networks, and is widely used in dynamic traffic assignment and ramp-metering optimization.",
+  "howItWorks": "The road is divided into cells whose length equals the distance traveled at free-flow speed in one time step. For each cell boundary, the sending flow is min(v ρ_up, q_max) and the receiving flow is min(q_max, w(ρ_jam − ρ_down)); the transferred flow is the minimum of these. Cell densities are updated by conservation. Merge and diverge rules extend it to junctions, and because the update is piecewise linear, network control problems can be posed as linear programs.",
+  "whyItMatters": "It is the workhorse macroscopic model for freeway traffic estimation, control and dynamic network loading.",
+  "example": "A cell transmission simulation of a freeway with an on-ramp shows a queue forming at the merge during the peak hour and propagating 2 km upstream; adding ramp metering in the model keeps the mainline below critical density.",
+  "industryIds": [
+    "industry-transportation",
+    "industry-smart-cities"
+  ],
+  "relatedConceptIds": [
+    "concept-lighthill-whitham-richards-model",
+    "concept-fundamental-diagram-of-traffic-flow",
+    "concept-riemann-solver"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Cell transmission update",
+    "latex": "q_{i+1/2} = \\min\\left\\{ v\\rho_i,\\; q_{max},\\; w(\\rho_{jam} - \\rho_{i+1}) \\right\\}, \\qquad \\rho_i^{t+1} = \\rho_i^t + \\frac{\\Delta t}{\\Delta x}\\left(q_{i-1/2} - q_{i+1/2}\\right)",
+    "description": "Flow between cells is limited by upstream demand and downstream supply; densities update by conservation of vehicles.",
+    "variables": [
+      {
+        "symbol": "\\rho_i",
+        "meaning": "density in cell i"
+      },
+      {
+        "symbol": "q_{i+1/2}",
+        "meaning": "flow from cell i to cell i+1"
+      },
+      {
+        "symbol": "v",
+        "meaning": "free-flow speed"
+      },
+      {
+        "symbol": "w",
+        "meaning": "backward wave speed"
+      },
+      {
+        "symbol": "q_{max}",
+        "meaning": "capacity"
+      },
+      {
+        "symbol": "\\rho_{jam}",
+        "meaning": "jam density"
+      }
+    ]
+  },
+  "limitations": "As a first-order model it cannot reproduce capacity drop, stop-and-go oscillations or driver heterogeneity without extensions, and it requires a calibrated fundamental diagram.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "macroscopic traffic flow",
+    "Godunov scheme",
+    "queue spillback",
+    "dynamic traffic assignment"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

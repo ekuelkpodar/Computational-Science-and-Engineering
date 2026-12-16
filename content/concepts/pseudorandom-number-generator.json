@@ -1,0 +1,91 @@
+{
+  "id": "concept-pseudorandom-number-generator",
+  "slug": "pseudorandom-number-generator",
+  "name": "Pseudorandom number generator",
+  "aliases": [
+    "PRNG",
+    "Random number generator"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-probability",
+    "discipline-stochastic-simulation"
+  ],
+  "plainDefinition": "A deterministic program that produces a long sequence of numbers which look random enough to drive simulations and games, and can be replayed exactly from the same starting seed.",
+  "scientificDefinition": "A pseudorandom number generator is a deterministic recurrence sₙ₊₁ = f(sₙ), uₙ = g(sₙ) on a finite state space whose outputs approximate i.i.d. uniform variates; quality is judged by period, equidistribution in high dimensions, statistical test batteries (TestU01) and, for cryptographic generators, computational indistinguishability from true randomness.",
+  "purpose": "PRNGs supply the randomness for Monte Carlo simulation, randomized algorithms, statistical resampling, games and machine learning, with reproducibility via seeds.",
+  "howItWorks": "Linear congruential generators compute xₙ₊₁ = (a xₙ + c) mod m; modern simulation generators include the Mersenne Twister (period 2¹⁹⁹³⁷ − 1), xoshiro and PCG families, and counter-based generators (Philox) suited to parallel streams. Uniform outputs are transformed into other distributions by inverse transform, rejection or specialized methods. Cryptographic generators use block ciphers or hash functions and reseed from entropy sources.",
+  "whyItMatters": "Poor generators have caused published simulation results to be wrong; choosing and seeding generators properly is essential for valid and reproducible computation.",
+  "example": "IBM's RANDU generator, xₙ₊₁ = 65539 xₙ mod 2³¹, was widely used in the 1960s–70s, but consecutive triples fall on just 15 planes in the unit cube, biasing many Monte Carlo results.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-cybersecurity",
+    "industry-media-and-entertainment",
+    "industry-financial-services"
+  ],
+  "relatedConceptIds": [
+    "concept-inverse-transform-sampling",
+    "concept-markov-chain",
+    "concept-quasi-monte-carlo-method",
+    "concept-law-of-large-numbers"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Linear congruential generator",
+    "latex": "x_{n+1} = (a\\, x_n + c) \\bmod m, \\qquad u_n = x_n / m",
+    "description": "A classic generator; its quality depends critically on the multiplier a, increment c and modulus m.",
+    "variables": [
+      {
+        "symbol": "x_n",
+        "meaning": "internal state"
+      },
+      {
+        "symbol": "a, c, m",
+        "meaning": "multiplier, increment and modulus"
+      },
+      {
+        "symbol": "u_n",
+        "meaning": "uniform output in [0, 1)"
+      }
+    ]
+  },
+  "limitations": "Outputs are not truly random: all generators have finite period and structure that some applications can detect, simulation generators are predictable and unsuitable for cryptography, and parallel streams can be correlated if seeded carelessly.",
+  "references": [
+    {
+      "title": "Mersenne twister: a 623-dimensionally equidistributed uniform pseudo-random number generator",
+      "authors": [
+        "Makoto Matsumoto",
+        "Takuji Nishimura"
+      ],
+      "year": 1998,
+      "type": "article",
+      "venue": "ACM Transactions on Modeling and Computer Simulation",
+      "peerReviewed": true,
+      "doi": "10.1145/272991.272995"
+    },
+    {
+      "title": "TestU01: A C library for empirical testing of random number generators",
+      "authors": [
+        "Pierre L'Ecuyer",
+        "Richard Simard"
+      ],
+      "year": 2007,
+      "type": "article",
+      "venue": "ACM Transactions on Mathematical Software",
+      "peerReviewed": true,
+      "doi": "10.1145/1268776.1268777"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "Mersenne Twister",
+    "seed",
+    "LCG",
+    "reproducibility"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,73 @@
+{
+  "id": "concept-quasi-monte-carlo-method",
+  "slug": "quasi-monte-carlo-method",
+  "name": "Quasi-Monte Carlo method",
+  "aliases": [
+    "QMC"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-finance",
+    "discipline-computational-financial-engineering"
+  ],
+  "plainDefinition": "A version of Monte Carlo that replaces random numbers with carefully spread-out point sets that fill space more evenly, so averages converge faster.",
+  "scientificDefinition": "Quasi-Monte Carlo (QMC) estimates integrals over the unit hypercube using low-discrepancy sequences (Sobol', Halton, Niederreiter, lattice rules); the Koksma–Hlawka inequality bounds the error by the variation of the integrand times the star discrepancy, which is O((log N)^d / N) rather than the O(N^{-1/2}) of random sampling.",
+  "purpose": "It accelerates the pricing of path-dependent and multi-asset derivatives and the computation of sensitivities in high-dimensional but effectively low-dimensional problems.",
+  "howItWorks": "Map each simulation to a point of a d-dimensional low-discrepancy sequence, transform the coordinates to normals by the inverse CDF, and build paths — preferably with a Brownian bridge or principal-component construction so that the first, best-distributed coordinates determine the largest moves. Randomized QMC (scrambling or random shifts) restores error estimates by repeating the computation with independent randomizations.",
+  "whyItMatters": "In practice QMC often achieves accuracy close to 1/N for financial integrands, giving large speed-ups for risk engines that revalue portfolios many times.",
+  "example": "Pricing a 64-date Asian option with a Sobol' sequence and Brownian-bridge path construction typically reaches a given accuracy with far fewer paths than pseudo-random Monte Carlo.",
+  "industryIds": [
+    "industry-banking",
+    "industry-investment-management"
+  ],
+  "relatedConceptIds": [
+    "concept-monte-carlo-option-pricing",
+    "concept-variance-reduction"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Koksma–Hlawka inequality",
+    "latex": "\\left|\\frac1N\\sum_{i=1}^N f(\\mathbf u_i) - \\int_{[0,1]^d} f(\\mathbf u)\\,d\\mathbf u\\right| \\le V_{HK}(f)\\,D_N^*(\\mathbf u_1,\\dots,\\mathbf u_N)",
+    "description": "Integration error is bounded by the Hardy–Krause variation of f times the star discrepancy of the point set.",
+    "variables": [
+      {
+        "symbol": "V_{HK}(f)",
+        "meaning": "variation of the integrand in the sense of Hardy and Krause"
+      },
+      {
+        "symbol": "D_N^*",
+        "meaning": "star discrepancy of the N points"
+      },
+      {
+        "symbol": "d",
+        "meaning": "dimension"
+      }
+    ]
+  },
+  "limitations": "The theoretical advantage shrinks in very high nominal dimensions and for discontinuous payoffs (digitals, barriers); plain QMC gives no statistical error bar, and naive use of later sequence dimensions can produce visible correlations.",
+  "references": [
+    {
+      "title": "Monte Carlo Methods in Financial Engineering",
+      "authors": [
+        "Paul Glasserman"
+      ],
+      "type": "book",
+      "year": 2003,
+      "publisher": "Springer",
+      "doi": "10.1007/978-0-387-21617-1"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "Sobol sequence",
+    "low-discrepancy",
+    "Brownian bridge",
+    "numerical integration"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

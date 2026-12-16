@@ -1,0 +1,100 @@
+{
+  "id": "concept-diffusion-model",
+  "slug": "diffusion-model",
+  "name": "Diffusion model",
+  "aliases": [
+    "Denoising diffusion probabilistic model",
+    "Score-based generative model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-generative-artificial-intelligence",
+    "discipline-ai-assisted-simulation"
+  ],
+  "plainDefinition": "A generative AI model that learns to create images or other data by starting from pure random noise and gradually removing the noise, step by step, until a realistic sample appears.",
+  "scientificDefinition": "A denoising diffusion model defines a fixed forward Markov process q(x_t|x_{t−1}) = N(√(1−β_t) x_{t−1}, β_t I) that gradually corrupts data into Gaussian noise, and learns a reverse process by training a network ε_θ(x_t, t) to predict the added noise, equivalent to estimating the score ∇ log p_t(x); sampling integrates the reverse-time SDE or probability-flow ODE.",
+  "purpose": "Diffusion models produce high-fidelity, diverse samples with stable training and are state of the art for image, audio, video, molecule and weather-ensemble generation.",
+  "howItWorks": "During training a clean sample is noised to a random level t, and the network learns to predict the noise from the noisy sample and t. At generation time one starts from Gaussian noise and repeatedly applies the learned denoiser, moving toward the data distribution over tens to thousands of steps. Conditioning on text, class labels or physical observations (classifier-free guidance) steers generation; accelerated samplers and distillation reduce the number of steps.",
+  "whyItMatters": "Beyond media generation, diffusion models are used for probabilistic weather forecasting, protein backbone design, inverse problems and super-resolution of simulations.",
+  "example": "Conditioned on a coarse climate-model temperature field, a diffusion model generates many plausible kilometer-scale fields, giving an ensemble of high-resolution scenarios at a fraction of the cost of running a regional climate model.",
+  "industryIds": [
+    "industry-media-and-entertainment",
+    "industry-pharmaceuticals",
+    "industry-weather-forecasting",
+    "industry-artificial-intelligence"
+  ],
+  "relatedConceptIds": [
+    "concept-score-matching",
+    "concept-variational-autoencoder",
+    "concept-generative-adversarial-network",
+    "concept-latent-space"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Denoising training objective",
+    "latex": "\\mathcal L(\\theta)=\\mathbb E_{t,\\mathbf x_0,\\boldsymbol\\epsilon}\\Big[\\big\\|\\boldsymbol\\epsilon-\\boldsymbol\\epsilon_\\theta\\big(\\sqrt{\\bar\\alpha_t}\\,\\mathbf x_0+\\sqrt{1-\\bar\\alpha_t}\\,\\boldsymbol\\epsilon,\\ t\\big)\\big\\|^2\\Big]",
+    "description": "The network learns to predict the Gaussian noise ε that was mixed into clean data at noise level t.",
+    "variables": [
+      {
+        "symbol": "\\mathbf x_0",
+        "meaning": "clean data sample"
+      },
+      {
+        "symbol": "\\boldsymbol\\epsilon",
+        "meaning": "standard Gaussian noise"
+      },
+      {
+        "symbol": "\\bar\\alpha_t",
+        "meaning": "cumulative signal-retention factor at step t"
+      },
+      {
+        "symbol": "\\boldsymbol\\epsilon_\\theta",
+        "meaning": "denoising network"
+      }
+    ]
+  },
+  "limitations": "Sampling requires many network evaluations and is slow compared with GANs, likelihoods are expensive to compute, and generated samples can memorize training data or violate physical constraints unless these are enforced.",
+  "references": [
+    {
+      "title": "Denoising diffusion probabilistic models",
+      "authors": [
+        "Jonathan Ho",
+        "Ajay Jain",
+        "Pieter Abbeel"
+      ],
+      "year": 2020,
+      "type": "article",
+      "venue": "Advances in Neural Information Processing Systems 33",
+      "peerReviewed": true
+    },
+    {
+      "title": "Score-based generative modeling through stochastic differential equations",
+      "authors": [
+        "Yang Song",
+        "Jascha Sohl-Dickstein",
+        "Diederik P. Kingma",
+        "Abhishek Kumar",
+        "Stefano Ermon",
+        "Ben Poole"
+      ],
+      "year": 2021,
+      "type": "article",
+      "venue": "International Conference on Learning Representations (ICLR)",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "DDPM",
+    "denoising",
+    "score-based model",
+    "generative model",
+    "image generation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,65 @@
+{
+  "id": "concept-stain-normalization",
+  "slug": "stain-normalization",
+  "name": "Stain normalization",
+  "aliases": [
+    "Color normalization",
+    "Stain standardization"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-pathology"
+  ],
+  "plainDefinition": "Adjusting the colors of microscope slide images so that slides prepared in different labs, with slightly different dyes and scanners, look more alike to a computer.",
+  "scientificDefinition": "A family of methods that map the color distribution of a histology image to a reference, either globally in a perceptual color space (Reinhard) or by estimating stain vectors via optical-density decomposition (Macenko, Vahadane) and rescaling stain concentrations, or with learned generative mappings.",
+  "purpose": "To reduce non-biological variation that causes models to fail across sites and scanners.",
+  "howItWorks": "RGB intensities are converted to optical density via the Beer–Lambert law; the dominant hematoxylin and eosin stain vectors are estimated (e.g. by singular value decomposition of tissue pixels); concentrations are rescaled to match a reference image and converted back to RGB.",
+  "whyItMatters": "Color differences are among the strongest sources of dataset shift in computational pathology.",
+  "example": "A tumor classifier trained on slides from one hospital loses accuracy on another hospital’s paler slides; Macenko normalization of the test slides recovers much of the gap.",
+  "industryIds": [
+    "industry-hospitals",
+    "industry-medical-devices"
+  ],
+  "relatedConceptIds": [
+    "concept-whole-slide-image",
+    "concept-dataset-shift"
+  ],
+  "methodIds": [
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Optical density (Beer–Lambert)",
+    "latex": "\\mathrm{OD} = -\\log_{10}\\left(\\frac{I}{I_0}\\right) = \\mathbf{V}\\,\\mathbf{c}",
+    "description": "Optical density is linear in stain concentrations, so pixels can be decomposed into stain vectors V and concentrations c.",
+    "variables": [
+      {
+        "symbol": "I",
+        "meaning": "transmitted intensity"
+      },
+      {
+        "symbol": "I_0",
+        "meaning": "incident light intensity"
+      },
+      {
+        "symbol": "\\mathbf{V}",
+        "meaning": "stain color matrix"
+      },
+      {
+        "symbol": "\\mathbf{c}",
+        "meaning": "stain concentrations"
+      }
+    ]
+  },
+  "limitations": "Normalization can introduce artifacts, depends on the chosen reference, and does not correct differences in focus, tissue thickness or scanner optics; color augmentation during training is a complementary strategy.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "H&E",
+    "Macenko",
+    "color augmentation",
+    "domain shift"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

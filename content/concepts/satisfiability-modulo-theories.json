@@ -1,0 +1,70 @@
+{
+  "id": "concept-satisfiability-modulo-theories",
+  "slug": "satisfiability-modulo-theories",
+  "name": "Satisfiability modulo theories",
+  "aliases": [],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-automated-reasoning",
+    "discipline-formal-verification"
+  ],
+  "plainDefinition": "An extension of SAT solving that can handle conditions involving numbers, arrays, bit-vectors and other data types, not just true/false variables.",
+  "scientificDefinition": "Satisfiability modulo theories (SMT) decides the satisfiability of first-order formulas with respect to background theories such as linear integer/real arithmetic, bit-vectors, arrays, uninterpreted functions and strings; the dominant DPLL(T) architecture couples a CDCL SAT solver over the Boolean abstraction with theory solvers that check conjunctions of theory literals and return explanations for conflicts.",
+  "purpose": "SMT solvers are the reasoning back end for program verifiers, symbolic execution engines, test generators, type checkers and synthesis tools.",
+  "howItWorks": "The formula's atoms (e.g. x + y ≤ 5) are replaced by Boolean variables; the SAT engine proposes an assignment, and theory solvers (simplex for linear arithmetic, congruence closure for uninterpreted functions, bit-blasting for bit-vectors) check consistency. Inconsistent assignments produce theory lemmas that the SAT solver learns, and Nelson–Oppen combination coordinates multiple theories.",
+  "whyItMatters": "SMT made automated verification of real software practical: tools such as Dafny, Boogie, KLEE-style symbolic executors and cloud-policy analyzers issue very large numbers of SMT queries to solvers such as Z3 and cvc5.",
+  "example": "To check whether array index i can overflow in 'if (i < n) a[i+1] = 0', a verifier asks the solver whether i < n ∧ n = len(a) ∧ i + 1 ≥ len(a) is satisfiable; the model i = n − 1 reveals an off-by-one bug.",
+  "industryIds": [
+    "industry-software-engineering",
+    "industry-cybersecurity",
+    "industry-cloud-computing"
+  ],
+  "relatedConceptIds": [
+    "concept-boolean-satisfiability",
+    "concept-conflict-driven-clause-learning",
+    "concept-hoare-logic",
+    "concept-model-checking"
+  ],
+  "methodIds": [
+    "method-constraint-programming",
+    "method-symbolic-computation",
+    "method-verification-and-validation"
+  ],
+  "limitations": "Theories with quantifiers or nonlinear integer arithmetic are undecidable, so solvers may return 'unknown' or time out; performance is sensitive to encoding, and results are only as trustworthy as the solver unless proofs are checked independently.",
+  "references": [
+    {
+      "title": "Z3: An efficient SMT solver",
+      "authors": [
+        "Leonardo de Moura",
+        "Nikolaj Bjørner"
+      ],
+      "year": 2008,
+      "type": "article",
+      "venue": "Tools and Algorithms for the Construction and Analysis of Systems (TACAS)",
+      "peerReviewed": true
+    },
+    {
+      "title": "Handbook of Satisfiability",
+      "authors": [
+        "Armin Biere",
+        "Marijn Heule",
+        "Hans van Maaren",
+        "Toby Walsh"
+      ],
+      "year": 2009,
+      "type": "book",
+      "publisher": "IOS Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "SMT",
+    "DPLL(T)",
+    "Z3",
+    "theory solvers",
+    "program verification"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

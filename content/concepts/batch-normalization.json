@@ -1,0 +1,72 @@
+{
+  "id": "concept-batch-normalization",
+  "slug": "batch-normalization",
+  "name": "Batch normalization",
+  "aliases": [
+    "BatchNorm"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-deep-learning"
+  ],
+  "plainDefinition": "A training trick that rescales the values flowing through each layer of a neural network so they have a consistent average and spread, which makes training faster and more stable.",
+  "scientificDefinition": "Batch normalization standardizes each feature of a layer's pre-activations using the mini-batch mean μ_B and variance σ²_B, then applies a learned affine transform, y = γ (x − μ_B)/√(σ²_B + ε) + β; at inference time running averages of the statistics are used.",
+  "purpose": "It allows higher learning rates, reduces sensitivity to initialization and has a mild regularizing effect, accelerating the training of deep convolutional networks.",
+  "howItWorks": "For every channel, the mean and variance over the current mini-batch are computed and used to normalize activations; trainable scale γ and shift β restore representational freedom. During backpropagation gradients flow through the batch statistics too. Related schemes — layer normalization (per example, used in transformers), group and instance normalization — avoid dependence on batch size.",
+  "whyItMatters": "Normalization layers are a standard ingredient that made very deep CNNs practical to train reliably.",
+  "example": "Adding batch normalization after each convolution in an image classifier lets it be trained with a learning rate ten times higher, reaching the same accuracy in far fewer steps.",
+  "industryIds": [
+    "industry-artificial-intelligence"
+  ],
+  "relatedConceptIds": [
+    "concept-stochastic-gradient-descent",
+    "concept-convolutional-neural-network",
+    "concept-residual-connection"
+  ],
+  "methodIds": [
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Batch normalization transform",
+    "latex": "\\hat x_i = \\frac{x_i - \\mu_B}{\\sqrt{\\sigma_B^2+\\epsilon}},\\qquad y_i = \\gamma\\,\\hat x_i + \\beta",
+    "description": "Normalize with mini-batch statistics, then apply a learned scale and shift.",
+    "variables": [
+      {
+        "symbol": "\\mu_B,\\sigma_B^2",
+        "meaning": "mini-batch mean and variance"
+      },
+      {
+        "symbol": "\\gamma,\\beta",
+        "meaning": "learned scale and shift"
+      },
+      {
+        "symbol": "\\epsilon",
+        "meaning": "small constant for numerical stability"
+      }
+    ]
+  },
+  "limitations": "Behavior depends on batch size and differs between training and inference, which causes problems for small batches, recurrent models and distribution shift; the reasons it helps are still debated.",
+  "references": [
+    {
+      "title": "Batch normalization: accelerating deep network training by reducing internal covariate shift",
+      "authors": [
+        "Sergey Ioffe",
+        "Christian Szegedy"
+      ],
+      "year": 2015,
+      "type": "article",
+      "venue": "Proceedings of the 32nd International Conference on Machine Learning (ICML)",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "normalization",
+    "layer normalization",
+    "training stability",
+    "BatchNorm"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

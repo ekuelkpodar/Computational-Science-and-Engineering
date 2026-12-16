@@ -1,0 +1,76 @@
+{
+  "id": "concept-position-weight-matrix",
+  "slug": "position-weight-matrix",
+  "name": "Position weight matrix",
+  "aliases": [
+    "PWM",
+    "Position-specific scoring matrix",
+    "PSSM"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-molecular-biology",
+    "discipline-computational-immunology"
+  ],
+  "plainDefinition": "A table that scores how well a short DNA or protein sequence matches the pattern recognized by a binding protein, letter by letter.",
+  "scientificDefinition": "A position weight matrix (PWM) is an L × |alphabet| matrix of log-odds scores, W(b,i) = log[p_i(b)/q(b)], estimated from aligned binding sites; assuming positions contribute independently, a candidate site's score is the sum of entries and approximates its relative binding energy.",
+  "purpose": "PWMs summarize the sequence specificity of transcription factors, splice signals or MHC molecules so that genomes or proteomes can be scanned for likely binding sites.",
+  "howItWorks": "Known binding sites are aligned and the frequency of each base at each position is counted, adding pseudocounts. Frequencies are divided by background base frequencies and log-transformed. To score a new sequence window, the matrix entries for its letters are summed; windows above a threshold are reported as predicted sites.",
+  "whyItMatters": "PWMs are the standard representation in motif databases such as JASPAR and remain the interpretable baseline against which deep sequence models are compared.",
+  "example": "A PWM built from 50 known sites of a yeast transcription factor is scanned across 1,000-base promoters; windows scoring near the maximum are prioritized for ChIP or reporter validation.",
+  "industryIds": [
+    "industry-biotechnology",
+    "industry-healthcare"
+  ],
+  "relatedConceptIds": [
+    "concept-hidden-markov-model",
+    "concept-gene-regulatory-network"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-information-theory"
+  ],
+  "mathematicalRepresentation": {
+    "name": "PWM log-odds score",
+    "latex": "S(x_1\\dots x_L) = \\sum_{i=1}^{L}\\log\\frac{p_i(x_i)}{q(x_i)}",
+    "description": "Score of a candidate site as the sum of per-position log-odds of observing each letter in true sites versus background.",
+    "variables": [
+      {
+        "symbol": "p_i(b)",
+        "meaning": "frequency of letter b at position i in known sites"
+      },
+      {
+        "symbol": "q(b)",
+        "meaning": "background frequency of b"
+      },
+      {
+        "symbol": "L",
+        "meaning": "motif length"
+      }
+    ]
+  },
+  "limitations": "The independence assumption ignores dependencies between positions, spacing flexibility and cooperative binding, and genome scans produce many false positives because chromatin accessibility is not considered.",
+  "references": [
+    {
+      "title": "DNA binding sites: representation and discovery",
+      "authors": [
+        "Gary D. Stormo"
+      ],
+      "year": 2000,
+      "type": "article",
+      "venue": "Bioinformatics",
+      "peerReviewed": true,
+      "doi": "10.1093/bioinformatics/16.1.16"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "motif",
+    "transcription factor",
+    "binding site",
+    "log-odds"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,78 @@
+{
+  "id": "concept-variance-reduction",
+  "slug": "variance-reduction",
+  "name": "Variance reduction",
+  "aliases": [],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-finance",
+    "discipline-computational-financial-engineering",
+    "discipline-computational-risk-management"
+  ],
+  "plainDefinition": "A collection of tricks that make Monte Carlo estimates more precise for the same number of simulations, by cancelling out or steering randomness intelligently.",
+  "scientificDefinition": "Variance-reduction techniques construct alternative unbiased (or consistent) estimators of E[f(X)] whose variance is smaller than that of the crude sample mean, e.g. antithetic variates, control variates, importance sampling, stratified sampling, conditional Monte Carlo and moment matching.",
+  "purpose": "They cut the computing time needed to reach a target accuracy in pricing, Greeks and tail-risk estimation, sometimes by orders of magnitude.",
+  "howItWorks": "Antithetic variates pair each normal draw Z with −Z to induce negative correlation. Control variates subtract β(Y − E[Y]) where Y is correlated with the payoff and has known mean — e.g. a geometric Asian option with a closed form used to price an arithmetic one. Importance sampling shifts the sampling distribution toward rare but important outcomes (deep out-of-the-money payoffs or large portfolio losses) and reweights by the likelihood ratio. Stratification forces samples to cover quantiles of a key variable evenly.",
+  "whyItMatters": "Because Monte Carlo error falls only as 1/√N, a tenfold variance reduction is worth a tenfold cut in runtime — critical for intraday risk and XVA calculations involving millions of path-trade evaluations.",
+  "example": "Pricing an arithmetic-average Asian option with the geometric-average Asian price as a control variate commonly reduces variance by a very large factor because the two payoffs are almost perfectly correlated.",
+  "industryIds": [
+    "industry-banking",
+    "industry-insurance",
+    "industry-investment-management"
+  ],
+  "relatedConceptIds": [
+    "concept-monte-carlo-option-pricing",
+    "concept-quasi-monte-carlo-method",
+    "concept-multilevel-monte-carlo-method",
+    "concept-expected-shortfall"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Control-variate estimator",
+    "latex": "\\hat\\theta_{cv} = \\frac{1}{N}\\sum_{i=1}^N\\big[f(X_i) - \\beta\\,(Y_i - \\mathbb E[Y])\\big],\\qquad \\beta^* = \\frac{\\operatorname{Cov}(f(X),Y)}{\\operatorname{Var}(Y)}",
+    "description": "Subtracting a correlated quantity with known mean; the optimal β reduces variance by the factor 1 − ρ².",
+    "variables": [
+      {
+        "symbol": "f(X_i)",
+        "meaning": "simulated payoff"
+      },
+      {
+        "symbol": "Y_i",
+        "meaning": "control variate with known mean"
+      },
+      {
+        "symbol": "\\beta",
+        "meaning": "control coefficient"
+      },
+      {
+        "symbol": "\\rho",
+        "meaning": "correlation between f(X) and Y"
+      }
+    ]
+  },
+  "limitations": "Gains are problem-specific; a poorly chosen importance-sampling density can increase variance or produce estimators with infinite variance, and some techniques break the independence needed for simple error bars.",
+  "references": [
+    {
+      "title": "Monte Carlo Methods in Financial Engineering",
+      "authors": [
+        "Paul Glasserman"
+      ],
+      "type": "book",
+      "year": 2003,
+      "publisher": "Springer",
+      "doi": "10.1007/978-0-387-21617-1"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "antithetic variates",
+    "control variates",
+    "importance sampling",
+    "stratified sampling"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

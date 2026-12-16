@@ -1,0 +1,72 @@
+{
+  "id": "concept-volume-of-fluid-method",
+  "slug": "volume-of-fluid-method",
+  "name": "Volume-of-fluid method",
+  "aliases": [
+    "VOF"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-multiphase-flow"
+  ],
+  "plainDefinition": "A way of tracking a moving boundary between two fluids, like water and air, by storing in every grid cell what fraction of it is filled with water.",
+  "scientificDefinition": "The volume-of-fluid (VOF) method represents an interface implicitly through a cell-averaged volume fraction α advected by the flow; the interface is reconstructed geometrically (e.g., PLIC) or kept sharp with compressive schemes, and a single momentum equation with mixture properties and a surface-tension force is solved.",
+  "purpose": "It simulates free-surface and immiscible two-fluid flows with excellent mass conservation, handling breakup and coalescence automatically.",
+  "howItWorks": "Each time step, the volume fraction is transported with the velocity field using geometric fluxes or algebraic interface-compression schemes; density and viscosity are interpolated from α. Surface tension is computed with the continuum-surface-force model using curvature estimated from α gradients, and pressure–velocity coupling updates the flow.",
+  "whyItMatters": "VOF is the workhorse for wave impact, tank sloshing, die filling, jet breakup and inkjet printing simulations.",
+  "example": "Simulating a dam break with VOF reproduces the collapsing water column and its run-up against a downstream wall, a standard validation case.",
+  "industryIds": [
+    "industry-maritime-transportation",
+    "industry-chemicals",
+    "industry-industrial-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-level-set-method",
+    "concept-two-fluid-model",
+    "concept-navier-stokes-equations"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Phase-fraction advection",
+    "latex": "\\frac{\\partial \\alpha}{\\partial t} + \\nabla\\cdot(\\alpha\\mathbf{u}) = 0",
+    "description": "Conservation of the volume fraction of one phase.",
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "meaning": "volume fraction"
+      },
+      {
+        "symbol": "\\mathbf{u}",
+        "meaning": "velocity"
+      }
+    ]
+  },
+  "limitations": "Curvature estimation from a volume fraction is inaccurate, causing parasitic currents in surface-tension-dominated flows; interfaces thinner than a cell, such as fine droplets, are lost without very fine meshes.",
+  "references": [
+    {
+      "title": "Volume of fluid (VOF) method for the dynamics of free boundaries",
+      "authors": [
+        "C. W. Hirt",
+        "B. D. Nichols"
+      ],
+      "year": 1981,
+      "type": "article",
+      "venue": "Journal of Computational Physics",
+      "peerReviewed": true,
+      "doi": "10.1016/0021-9991(81)90145-5"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "free surface",
+    "interface capturing",
+    "multiphase CFD",
+    "PLIC"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

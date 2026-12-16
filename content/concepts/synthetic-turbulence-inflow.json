@@ -1,0 +1,66 @@
+{
+  "id": "concept-synthetic-turbulence-inflow",
+  "slug": "synthetic-turbulence-inflow",
+  "name": "Synthetic turbulence inflow generation",
+  "aliases": [
+    "Inflow turbulence generation",
+    "Synthetic eddy method",
+    "Digital filter inflow"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-wind-engineering"
+  ],
+  "plainDefinition": "A way of feeding realistic gusty, swirling wind into the upstream side of a computer simulation so that buildings in it feel wind like the real atmosphere instead of a perfectly smooth breeze.",
+  "scientificDefinition": "Synthetic turbulence inflow generation produces time-dependent velocity fluctuations at the inlet of a large-eddy or detached-eddy simulation that reproduce prescribed mean profiles, Reynolds stresses, integral length scales and spectra, using methods such as digital filters (Klein et al.), the synthetic eddy method, divergence-free variants, random Fourier-mode (spectral) methods, or recycling and precursor simulations.",
+  "purpose": "Peak wind pressures and dynamic responses of structures depend on incoming turbulence, so LES without realistic inflow turbulence gives wrong loads.",
+  "howItWorks": "Digital-filter methods convolve random fields with filter kernels whose widths match target length scales and then impose the Reynolds stress tensor via Cholesky scaling (Lund transformation). Spectral methods sum Fourier modes with random phases whose amplitudes follow a von Kármán spectrum. Precursor methods run a separate periodic boundary-layer simulation with roughness elements and sample planes as inflow. Divergence-free formulations reduce spurious pressure fluctuations near the inlet, and generated turbulence is checked downstream to confirm it has not decayed.",
+  "whyItMatters": "It is one of the main technical barriers to using LES in place of wind-tunnel tests for design loads.",
+  "example": "An LES of a tall building with digital-filter inflow matching 15 percent turbulence intensity reproduces wind-tunnel peak suction coefficients on the side faces, whereas the same simulation with smooth inflow underpredicts them substantially.",
+  "industryIds": [
+    "industry-civil-engineering",
+    "industry-renewable-energy",
+    "industry-aerospace"
+  ],
+  "relatedConceptIds": [
+    "concept-log-wind-profile",
+    "concept-turbulence",
+    "concept-navier-stokes-equations"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-stochastic-modeling",
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Lund scaling of random fluctuations",
+    "latex": "u_i' = a_{ij}\\, \\tilde{u}_j, \\qquad \\mathbf{a}\\,\\mathbf{a}^{\\mathsf T} = \\mathbf{R}, \\quad R_{ij} = \\overline{u_i' u_j'}",
+    "description": "Spatially correlated unit-variance random signals are scaled by the Cholesky factor of the target Reynolds-stress tensor.",
+    "variables": [
+      {
+        "symbol": "\\tilde{u}_j",
+        "meaning": "correlated random signal with unit variance"
+      },
+      {
+        "symbol": "a_{ij}",
+        "meaning": "Cholesky factor of the Reynolds stress tensor"
+      },
+      {
+        "symbol": "R_{ij}",
+        "meaning": "target Reynolds stresses"
+      }
+    ]
+  },
+  "limitations": "Synthetic turbulence lacks realistic phase relationships and needs a development distance; precursor methods are expensive, and matching all target statistics simultaneously is difficult.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "large-eddy simulation",
+    "inflow boundary condition",
+    "atmospheric turbulence",
+    "wind loads"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

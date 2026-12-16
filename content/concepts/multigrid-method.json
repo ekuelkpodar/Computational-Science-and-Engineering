@@ -1,0 +1,84 @@
+{
+  "id": "concept-multigrid-method",
+  "slug": "multigrid-method",
+  "name": "Multigrid method",
+  "aliases": [
+    "Multigrid",
+    "Algebraic multigrid",
+    "AMG"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-scientific-computing",
+    "discipline-numerical-linear-algebra",
+    "discipline-numerical-differential-equations"
+  ],
+  "plainDefinition": "A fast way of solving huge systems of equations by fixing small-scale errors on a fine grid and large-scale errors on progressively coarser grids.",
+  "scientificDefinition": "Multigrid methods solve discretized elliptic problems by combining smoothing iterations (e.g. Gauss–Seidel), which damp high-frequency error, with coarse-grid correction, which removes low-frequency error by solving a restricted residual equation on a coarser grid recursively; for many elliptic problems they reach a given accuracy in O(N) work.",
+  "purpose": "They provide optimal-complexity solvers and preconditioners for Poisson-type equations in fluid dynamics, structural mechanics, electromagnetics and image processing.",
+  "howItWorks": "A V-cycle pre-smooths on the fine grid, computes the residual, restricts it to a coarser grid, recursively solves for the error there, interpolates (prolongs) the correction back, and post-smooths. Geometric multigrid uses a mesh hierarchy; algebraic multigrid (AMG) builds coarse levels directly from matrix entries using strength-of-connection heuristics, making it usable as a black-box preconditioner.",
+  "whyItMatters": "Convergence independent of grid size means that refining a simulation does not increase the number of iterations, which is essential at extreme scale.",
+  "example": "Solving a 3D pressure Poisson equation with 10⁸ unknowns in an incompressible flow code, an AMG-preconditioned CG converges in roughly the same number of iterations as for 10⁶ unknowns.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-oil-and-gas",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-preconditioner",
+    "concept-conjugate-gradient-method",
+    "concept-domain-decomposition-method",
+    "concept-sparse-matrix"
+  ],
+  "methodIds": [
+    "method-linear-algebra",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Two-grid error propagation",
+    "latex": "e^{\\text{new}} = S^{\\nu_2} \\big(I - P A_c^{-1} R A\\big) S^{\\nu_1} e",
+    "description": "Error after pre-smoothing, coarse-grid correction and post-smoothing.",
+    "variables": [
+      {
+        "symbol": "S",
+        "meaning": "smoothing iteration matrix"
+      },
+      {
+        "symbol": "P, R",
+        "meaning": "prolongation and restriction operators"
+      },
+      {
+        "symbol": "A_c",
+        "meaning": "coarse-grid operator (often RAP)"
+      },
+      {
+        "symbol": "\\nu_1, \\nu_2",
+        "meaning": "number of smoothing steps"
+      }
+    ]
+  },
+  "limitations": "Performance relies on smoothers and transfer operators matched to the problem; strongly anisotropic, convection-dominated, indefinite or highly heterogeneous problems can degrade convergence, and coarse levels limit parallel scalability.",
+  "references": [
+    {
+      "title": "A Multigrid Tutorial",
+      "authors": [
+        "William L. Briggs",
+        "Van Emden Henson",
+        "Steve F. McCormick"
+      ],
+      "year": 2000,
+      "type": "book",
+      "publisher": "SIAM"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "V-cycle",
+    "smoothing",
+    "coarse-grid correction",
+    "optimal solver"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

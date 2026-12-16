@@ -1,0 +1,79 @@
+{
+  "id": "concept-column-generation",
+  "slug": "column-generation",
+  "name": "Column generation",
+  "aliases": [
+    "Dantzig–Wolfe decomposition",
+    "Delayed column generation",
+    "Branch-and-price"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-operations-research",
+    "discipline-computational-logistics",
+    "discipline-computational-scheduling"
+  ],
+  "plainDefinition": "A way to solve huge optimization problems by starting with only a few options and adding new useful ones one at a time.",
+  "scientificDefinition": "Column generation solves linear programs with exponentially many variables by iterating between a restricted master problem over a subset of columns and a pricing subproblem that uses the master's dual values to find a column with negative reduced cost; when none exists, the LP is optimal. Embedded in branch-and-bound it becomes branch-and-price.",
+  "purpose": "It makes set-partitioning formulations of routing, crew scheduling and cutting stock solvable and yields strong bounds.",
+  "howItWorks": "Solve the master LP, pass duals to the pricing problem (e.g. a knapsack for cutting stock or a resource-constrained shortest path for routing), add improving columns, and repeat. Dual stabilization accelerates convergence.",
+  "whyItMatters": "Many of the largest deployed optimization systems in airlines and logistics rely on column generation.",
+  "example": "In cutting stock, each column is a pattern for cutting a roll; the knapsack pricing problem generates new patterns until no pattern can reduce the number of rolls.",
+  "industryIds": [
+    "industry-airlines",
+    "industry-logistics",
+    "industry-industrial-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-lagrangian-relaxation",
+    "concept-branch-and-bound",
+    "concept-vehicle-routing-problem"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Reduced cost in pricing",
+    "latex": "\\bar{c}_j = c_j - \\pi^{\\top} a_j < 0",
+    "description": "A column j improves the master LP if its reduced cost with respect to dual prices π is negative.",
+    "variables": [
+      {
+        "symbol": "c_j",
+        "meaning": "cost of column j"
+      },
+      {
+        "symbol": "\\pi",
+        "meaning": "dual prices of master constraints"
+      },
+      {
+        "symbol": "a_j",
+        "meaning": "constraint coefficients of column j"
+      }
+    ]
+  },
+  "limitations": "Convergence can be slow (tailing-off), pricing problems can themselves be NP-hard, and integrality requires branch-and-price with complex branching rules.",
+  "references": [
+    {
+      "title": "A linear programming approach to the cutting-stock problem",
+      "authors": [
+        "P. C. Gilmore",
+        "R. E. Gomory"
+      ],
+      "year": 1961,
+      "type": "article",
+      "venue": "Operations Research",
+      "doi": "10.1287/opre.9.6.849",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "decomposition",
+    "pricing problem",
+    "cutting stock",
+    "set partitioning"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

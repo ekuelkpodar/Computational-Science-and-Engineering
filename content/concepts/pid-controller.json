@@ -1,0 +1,64 @@
+{
+  "id": "concept-pid-controller",
+  "slug": "pid-controller",
+  "name": "PID controller",
+  "aliases": [
+    "Three-term controller",
+    "PID control"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-control-theory"
+  ],
+  "plainDefinition": "The most common automatic controller: it looks at how far you are from the goal now, how long you have been off, and how fast the error is changing, and mixes these three to decide how hard to push.",
+  "scientificDefinition": "A proportional–integral–derivative (PID) controller computes the control input u(t) = K_p e(t) + K_i ∫e dt + K_d de/dt from the tracking error e; practical implementations add derivative filtering, setpoint weighting, anti-windup and bumpless transfer, and gains are tuned by rules (Ziegler–Nichols, SIMC), loop shaping or optimization.",
+  "purpose": "PID provides robust, simple feedback suitable for the vast majority of industrial loops without a detailed plant model.",
+  "howItWorks": "The proportional term reacts to the current error, the integral term accumulates past error to eliminate steady-state offset, and the derivative term anticipates future error from its rate of change. In digital form these are computed each sample period. Tuning sets the three gains to balance speed, overshoot and robustness, and anti-windup stops the integral from growing while the actuator is saturated.",
+  "whyItMatters": "PID loops regulate temperatures, pressures, flows, speeds and positions across industry, making them the most deployed control algorithm.",
+  "example": "A drone's altitude loop uses PID: P lifts it toward the target, I compensates the battery's gradually falling voltage, D damps overshoot when it arrives.",
+  "industryIds": [
+    "industry-chemicals",
+    "industry-industrial-manufacturing",
+    "industry-robotics",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-transfer-function",
+    "concept-model-predictive-control",
+    "concept-hardware-in-the-loop-simulation"
+  ],
+  "methodIds": [
+    "method-control-theory"
+  ],
+  "mathematicalRepresentation": {
+    "name": "PID control law",
+    "latex": "u(t) = K_p\\, e(t) + K_i \\int_0^t e(\\tau)\\, d\\tau + K_d \\frac{de(t)}{dt}",
+    "description": "Control input as a weighted sum of current, accumulated and rate-of-change of error.",
+    "variables": [
+      {
+        "symbol": "u(t)",
+        "meaning": "control input"
+      },
+      {
+        "symbol": "e(t)",
+        "meaning": "error = setpoint − measurement"
+      },
+      {
+        "symbol": "K_p, K_i, K_d",
+        "meaning": "proportional, integral and derivative gains"
+      }
+    ]
+  },
+  "limitations": "PID handles constraints, long dead times and strongly coupled multivariable plants poorly; derivative action amplifies noise; and fixed gains may be inadequate across wide operating ranges.",
+  "references": [],
+  "difficulty": "beginner",
+  "keywords": [
+    "PID",
+    "feedback control",
+    "Ziegler–Nichols",
+    "anti-windup"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

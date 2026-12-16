@@ -1,0 +1,78 @@
+{
+  "id": "concept-deep-q-network",
+  "slug": "deep-q-network",
+  "name": "Deep Q-network",
+  "aliases": [
+    "DQN"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-reinforcement-learning",
+    "discipline-deep-learning"
+  ],
+  "plainDefinition": "A reinforcement learning agent that uses a neural network to estimate how good each action is from raw inputs such as screen pixels, famous for learning to play dozens of Atari games.",
+  "scientificDefinition": "A deep Q-network (DQN) approximates the optimal action-value function with a neural network Q(s,a;θ) trained by minimizing the squared TD error against targets r + γ max_{a'} Q(s',a';θ⁻) computed with a periodically updated target network θ⁻, using minibatches sampled from an experience replay buffer to decorrelate updates.",
+  "purpose": "It showed that combining Q-learning with deep networks and stabilizing tricks enables learning control directly from high-dimensional observations.",
+  "howItWorks": "The agent stores transitions (s, a, r, s') in a replay buffer. Training samples random minibatches, computes targets with a frozen copy of the network and regresses the online network toward them. The target network is synchronized every few thousand steps. Extensions — double DQN, dueling networks, prioritized replay, distributional RL — address overestimation and sample efficiency.",
+  "whyItMatters": "DQN marked the start of modern deep reinforcement learning and its components are reused throughout the field.",
+  "example": "Given the last four 84×84 grayscale frames of Breakout, a DQN outputs values for 'left', 'right' and 'stay' and learns to tunnel the ball behind the bricks.",
+  "industryIds": [
+    "industry-media-and-entertainment",
+    "industry-robotics",
+    "industry-artificial-intelligence"
+  ],
+  "relatedConceptIds": [
+    "concept-q-learning",
+    "concept-neural-network",
+    "concept-convolutional-neural-network",
+    "concept-bellman-equation"
+  ],
+  "methodIds": [
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "DQN loss",
+    "latex": "\\mathcal L(\\theta)=\\mathbb E_{(s,a,r,s')\\sim\\mathcal B}\\Big[\\big(r+\\gamma\\max_{a'}Q(s',a';\\theta^{-})-Q(s,a;\\theta)\\big)^2\\Big]",
+    "description": "Squared TD error with targets from a frozen target network and data from a replay buffer.",
+    "variables": [
+      {
+        "symbol": "\\mathcal B",
+        "meaning": "experience replay buffer"
+      },
+      {
+        "symbol": "\\theta^{-}",
+        "meaning": "target network parameters"
+      }
+    ]
+  },
+  "limitations": "DQN requires millions of interactions, is limited to discrete actions, overestimates values without corrections and is brittle to hyperparameters.",
+  "references": [
+    {
+      "title": "Human-level control through deep reinforcement learning",
+      "authors": [
+        "Volodymyr Mnih",
+        "Koray Kavukcuoglu",
+        "David Silver",
+        "Andrei A. Rusu",
+        "Joel Veness",
+        "Marc G. Bellemare"
+      ],
+      "year": 2015,
+      "type": "article",
+      "venue": "Nature",
+      "doi": "10.1038/nature14236",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "DQN",
+    "experience replay",
+    "target network",
+    "Atari",
+    "deep reinforcement learning"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

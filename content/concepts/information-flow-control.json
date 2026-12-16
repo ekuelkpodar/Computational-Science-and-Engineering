@@ -1,0 +1,74 @@
+{
+  "id": "concept-information-flow-control",
+  "slug": "information-flow-control",
+  "name": "Information flow control",
+  "aliases": [
+    "Noninterference",
+    "Taint tracking",
+    "Secure information flow"
+  ],
+  "conceptType": "principle",
+  "parentDisciplineIds": [
+    "discipline-computational-security-science",
+    "discipline-computational-privacy"
+  ],
+  "plainDefinition": "Techniques that check, often automatically, that a program never lets secret data leak into places where untrusted parties can see it.",
+  "scientificDefinition": "Information flow control enforces confidentiality and integrity policies by tracking how data labeled with security levels propagate through computation; its semantic goal is noninterference — high-security inputs must not affect low-security outputs — enforced statically by security type systems or dynamically by taint tracking.",
+  "purpose": "It provides end-to-end guarantees about data confidentiality that access control alone cannot.",
+  "howItWorks": "Variables and channels are labeled with levels in a lattice (e.g. public ⊑ secret). A type checker ensures explicit flows (assignments) and implicit flows (branches depending on secrets) never move data downward in the lattice, with controlled declassification where policy allows. Dynamic taint tracking marks untrusted or sensitive data at runtime and checks sinks. Formal proofs show well-typed programs satisfy noninterference.",
+  "whyItMatters": "Many privacy and security failures are unintended data flows; principled flow analysis prevents classes of leaks and injection vulnerabilities in defensive software engineering.",
+  "example": "A security type system rejects a program that writes a value computed from a user's password into a public log, even indirectly through a conditional branch.",
+  "industryIds": [
+    "industry-software-engineering",
+    "industry-cybersecurity",
+    "industry-healthcare"
+  ],
+  "relatedConceptIds": [
+    "concept-differential-privacy",
+    "concept-zero-trust-architecture"
+  ],
+  "methodIds": [
+    "method-knowledge-representation",
+    "method-verification-and-validation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Noninterference",
+    "latex": "\\forall s_1, s_2:\\; s_1 =_L s_2 \\;\\Rightarrow\\; [\\![P]\\!](s_1) =_L [\\![P]\\!](s_2)",
+    "description": "If two initial states agree on low (public) parts, the program's outputs agree on low parts, so secret parts cannot influence public outputs.",
+    "variables": [
+      {
+        "symbol": "=_L",
+        "meaning": "equality on low-security components"
+      },
+      {
+        "symbol": "[\\![P]\\!]",
+        "meaning": "semantics of program P"
+      }
+    ]
+  },
+  "limitations": "Strict noninterference is too restrictive for real systems that must declassify; timing and other covert channels are hard to cover, and annotation burden limits adoption.",
+  "references": [
+    {
+      "title": "Language-based information-flow security",
+      "authors": [
+        "Andrei Sabelfeld",
+        "Andrew C. Myers"
+      ],
+      "year": 2003,
+      "type": "review",
+      "venue": "IEEE Journal on Selected Areas in Communications",
+      "doi": "10.1109/JSAC.2002.806121",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "noninterference",
+    "taint analysis",
+    "security type systems",
+    "declassification"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

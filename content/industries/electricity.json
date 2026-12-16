@@ -1,0 +1,159 @@
+{
+  "id": "industry-electricity",
+  "number": 18,
+  "slug": "electricity",
+  "name": "Electricity",
+  "icon": "Zap",
+  "overview": "The electricity industry generates, transmits, distributes and trades power that must be balanced with demand second by second because it cannot easily be stored. Computation is inseparable from this: power-flow and stability analysis determine whether a network state is feasible and secure, unit commitment and economic dispatch decide which generators run and at what output, market-clearing algorithms set prices, and state estimation turns noisy measurements into a usable picture of the grid. Growing shares of wind and solar, plus storage and flexible demand, make forecasting and stochastic optimization central.",
+  "problems": [
+    "Keeping generation and demand balanced while respecting transmission limits",
+    "Committing and dispatching generators economically under uncertainty in renewables",
+    "Maintaining voltage and frequency stability as synchronous inertia declines",
+    "Planning transmission and distribution reinforcement for electrification",
+    "Integrating distributed solar, storage and flexible loads into distribution networks",
+    "Restoring service quickly after storms and equipment failures"
+  ],
+  "datasets": [
+    "SCADA and phasor measurement unit (PMU) measurements",
+    "Smart meter interval consumption data",
+    "Network models: line impedances, transformer ratings, topology",
+    "Wind and solar generation histories with weather reanalysis",
+    "Market bid, clearing price and congestion records",
+    "Outage and asset condition records"
+  ],
+  "models": [
+    "AC and DC power-flow and optimal power-flow models",
+    "Unit commitment mixed-integer models with reserves and ramping",
+    "Transient and small-signal stability models of machines and converters",
+    "Weighted least-squares state estimation",
+    "Probabilistic wind and solar forecasting models",
+    "Capacity expansion models over multi-year horizons"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-numerical-methods",
+    "method-stochastic-modeling",
+    "method-time-series-modeling",
+    "method-network-modeling",
+    "method-control-theory",
+    "method-monte-carlo-simulation"
+  ],
+  "toolIds": [
+    "tool-pypsa",
+    "tool-pandapower",
+    "tool-matpower",
+    "tool-opendss",
+    "tool-gridlab-d",
+    "tool-pyomo",
+    "tool-gurobi",
+    "tool-xarray"
+  ],
+  "implementationIdeas": [
+    "Solve DC and AC optimal power flow on a standard IEEE test case and compare dispatch and prices",
+    "Build a unit commitment model with reserve and ramp constraints and study the cost of wind forecast error",
+    "Simulate a distribution feeder with high rooftop solar in OpenDSS and evaluate voltage rise",
+    "Train a probabilistic day-ahead solar forecast and score it with the continuous ranked probability score"
+  ],
+  "researchOpportunities": [
+    "Stability analysis and control of grids dominated by inverter-based resources",
+    "Scalable stochastic and robust unit commitment with high renewable penetration",
+    "Coordinated operation of distribution-level flexibility with transmission markets",
+    "Physics-constrained machine learning surrogates for fast contingency screening"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-renewable-energy",
+      "explanation": "Wind, solar and storage assets are dispatched and interconnected through the same grid models and markets."
+    },
+    {
+      "id": "industry-energy",
+      "explanation": "Electricity is one carrier within broader energy systems, coupled to fuels, heat and hydrogen through conversion technologies."
+    },
+    {
+      "id": "industry-data-centers",
+      "explanation": "Large, growing and partly flexible data center loads influence interconnection queues and local network planning."
+    },
+    {
+      "id": "industry-smart-cities",
+      "explanation": "Electrified transport, buildings and local energy communities link distribution network operation to urban systems."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-electricity-unit-commitment",
+      "title": "Unit commitment and economic dispatch",
+      "disciplineId": "discipline-computational-power-systems",
+      "explanation": "Which plants to start and how to load them is a large mixed-integer problem with startup costs, ramp limits and reserves that power systems optimization solves every day for real markets.",
+      "description": "Schedules generator on/off decisions and output levels over a day-ahead horizon to meet forecast demand and reserve requirements at least cost, respecting network transfer limits.",
+      "method": "Security-constrained mixed-integer unit commitment with economic dispatch",
+      "methodIds": ["method-mathematical-optimization", "method-stochastic-modeling"],
+      "inputs": ["Demand and renewable forecasts", "Generator cost, ramp and minimum up/down data", "Reserve requirements", "Network limits"],
+      "outputs": ["Commitment schedule", "Dispatch and locational prices", "Reserve allocation"],
+      "toolIds": ["tool-pypsa", "tool-pyomo", "tool-gurobi"]
+    },
+    {
+      "id": "application-electricity-power-flow",
+      "title": "Power flow and contingency analysis",
+      "disciplineId": "discipline-computational-electrical-grid-modeling",
+      "explanation": "Operators must know whether the network stays within limits after any single failure, which requires repeatedly solving nonlinear power-flow equations across contingency lists.",
+      "description": "Solves AC power flow for the current and forecast states, screens N-1 contingencies for thermal and voltage violations, and identifies required redispatch or switching actions.",
+      "method": "Newton–Raphson AC power flow with contingency screening and sensitivity factors",
+      "methodIds": ["method-numerical-methods", "method-network-modeling", "method-linear-algebra"],
+      "inputs": ["Network topology and impedances", "Generation and load injections", "Equipment ratings", "Contingency list"],
+      "outputs": ["Bus voltages and line flows", "Violation lists per contingency", "Redispatch sensitivities"],
+      "toolIds": ["tool-pandapower", "tool-matpower", "tool-petsc"]
+    },
+    {
+      "id": "application-electricity-renewable-forecasting",
+      "title": "Probabilistic wind and solar forecasting",
+      "disciplineId": "discipline-computational-time-series-analysis",
+      "explanation": "Dispatch and reserve decisions depend on the distribution of future renewable output, not a single number, so time-series forecasting with calibrated uncertainty is essential.",
+      "description": "Combines numerical weather prediction output with site measurements to produce probabilistic power forecasts at the horizons used for market bidding and reserve sizing.",
+      "method": "Statistical post-processing of weather forecasts with quantile regression and ensemble calibration",
+      "methodIds": ["method-time-series-modeling", "method-statistical-inference", "method-machine-learning"],
+      "inputs": ["Numerical weather prediction fields", "Historical plant output", "Turbine or panel characteristics", "Ensemble forecast members"],
+      "outputs": ["Quantile forecasts of power output", "Calibration and sharpness scores", "Scenario sets for stochastic optimization"],
+      "toolIds": ["tool-xarray", "tool-sktime", "tool-pvlib"]
+    },
+    {
+      "id": "application-electricity-distribution-hosting-capacity",
+      "title": "Distribution hosting capacity and voltage management",
+      "disciplineId": "discipline-computational-power-engineering",
+      "explanation": "Rooftop solar and electric-vehicle charging push distribution feeders beyond their original design, and detailed unbalanced feeder analysis shows where voltage and thermal limits bind.",
+      "description": "Simulates unbalanced three-phase feeders under many generation and load scenarios to determine how much distributed generation can connect and which control or reinforcement options help.",
+      "method": "Unbalanced three-phase power flow with time-series and stochastic scenario analysis",
+      "methodIds": ["method-numerical-methods", "method-monte-carlo-simulation", "method-network-modeling"],
+      "inputs": ["Feeder models with phasing", "Smart meter load profiles", "Distributed generation locations and sizes", "Voltage regulation equipment settings"],
+      "outputs": ["Hosting capacity per feeder and node", "Voltage and loading profiles", "Reinforcement and control recommendations"],
+      "toolIds": ["tool-opendss", "tool-gridlab-d", "tool-pandapower"]
+    },
+    {
+      "id": "application-electricity-capacity-expansion",
+      "title": "Generation and transmission capacity expansion planning",
+      "disciplineId": "discipline-computational-energy-systems-optimization",
+      "explanation": "Decarbonization requires choosing which generation, storage and transmission to build over decades, a multi-period investment problem that energy systems optimization formulates with operational detail.",
+      "description": "Co-optimizes investment and operation over representative periods and years to find least-cost portfolios meeting emissions and reliability constraints, and tests their robustness to fuel and demand scenarios.",
+      "method": "Multi-period linear and mixed-integer capacity expansion with representative-period operations",
+      "methodIds": ["method-mathematical-optimization", "method-stochastic-modeling", "method-time-series-modeling"],
+      "inputs": ["Technology cost and performance assumptions", "Demand growth scenarios", "Renewable resource time series", "Emission and reliability constraints"],
+      "outputs": ["Investment portfolios by technology and location", "System cost and emission trajectories", "Scenario robustness analysis"],
+      "toolIds": ["tool-pypsa", "tool-pyomo", "tool-highs"]
+    },
+    {
+      "id": "application-electricity-outage-restoration",
+      "title": "Storm outage prediction and restoration planning",
+      "disciplineId": "discipline-computational-systems-resilience",
+      "explanation": "Restoration speed depends on pre-positioning crews before a storm, which requires predicting where damage will occur and optimizing crew assignment across a damaged network.",
+      "description": "Predicts outage counts by area from forecast wind and vegetation exposure, then optimizes crew staging and repair sequencing to restore the most customers and critical loads soonest.",
+      "method": "Damage prediction models combined with routing and sequencing optimization",
+      "methodIds": ["method-machine-learning", "method-mathematical-optimization", "method-network-modeling"],
+      "inputs": ["Weather forecasts", "Historical outage and damage records", "Network topology and customer counts", "Crew availability and locations"],
+      "outputs": ["Predicted outages by area", "Crew staging plan", "Restoration sequence and estimated restoration times"],
+      "toolIds": ["tool-xgboost", "tool-or-tools", "tool-networkx"]
+    }
+  ],
+  "keywords": ["power flow", "unit commitment", "grid stability", "renewable forecasting", "distribution networks", "capacity expansion"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

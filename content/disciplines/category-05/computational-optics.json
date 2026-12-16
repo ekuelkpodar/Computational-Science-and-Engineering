@@ -1,0 +1,273 @@
+{
+  "id": "discipline-computational-optics",
+  "slug": "computational-optics",
+  "name": "Computational optics",
+  "aliases": [
+    "Computational photonics modeling",
+    "Numerical optics"
+  ],
+  "primaryCategoryId": "category-05",
+  "categoryIds": [
+    "category-05"
+  ],
+  "summary": "Computational optics simulates how light propagates, diffracts, scatters and forms images, and uses computation to design optical systems and recover information from optical measurements.",
+  "beginnerExplanation": "A camera lens, a fiber-optic cable and a microscope all shape light, but light behaves partly like rays and partly like waves, so predicting what an optical system does is surprisingly hard. Computational optics uses computers in two ways. First, it simulates light: tracing millions of rays through a lens, or calculating how waves spread and interfere when passing through tiny structures. Second, it reconstructs images by combining clever hardware with algorithms, as when a smartphone merges several photos into one sharp picture or a microscope recovers details finer than its lens can normally see.",
+  "technicalExplanation": "Modeling spans a hierarchy of approximations. Geometric optics uses sequential and non-sequential ray tracing with Snell's law, aberration theory (Seidel and Zernike expansions) and merit-function optimization (damped least squares) for lens design. Scalar wave optics computes Fresnel and Fraunhofer diffraction with FFT-based angular-spectrum and transfer-function propagators, giving point-spread and optical transfer functions; the beam propagation method and split-step Fourier schemes handle slowly varying fields in waveguides and fibers, including nonlinear Schrödinger dynamics. Full-vector methods — FDTD, finite-element, rigorous coupled-wave analysis (Fourier modal method) and T-matrix/Mie theory — are needed when structures are comparable to the wavelength, as in gratings, metasurfaces and photonic crystals (plane-wave expansion for band diagrams). Computational imaging inverts the forward model: phase retrieval (Gerchberg–Saxton, ptychography), deconvolution, compressive sensing, holographic and tomographic reconstruction, increasingly regularized by learned priors or solved with differentiable optics for end-to-end design. Partial coherence, polarization (Jones and Mueller calculus) and sampling constraints must be handled consistently.",
+  "studies": "Propagation, diffraction, interference, scattering and polarization of light through optical components and structured media, and the computational inversion of optical measurements into images and parameters.",
+  "uses": [
+    "Designing camera, microscope and telescope lenses by ray tracing and optimization",
+    "Simulating diffraction gratings, metasurfaces and photonic crystals",
+    "Modeling pulse propagation in optical fibers",
+    "Reconstructing phase and high-resolution images from intensity measurements",
+    "Computing lithography aerial images for chip manufacturing"
+  ],
+  "problemsSolved": [
+    "Correcting aberrations in compact multi-element lenses",
+    "Recovering phase information that detectors cannot record directly",
+    "Predicting performance of nanostructured optics too small for ray optics",
+    "Exceeding hardware resolution limits through computational reconstruction"
+  ],
+  "buildIdeas": [
+    "An angular-spectrum propagator that reproduces Fresnel diffraction from a square aperture",
+    "A Gerchberg–Saxton phase-retrieval demo recovering a phase mask from two intensity images",
+    "A split-step Fourier simulation of soliton propagation in a fiber",
+    "A simple sequential ray tracer that computes spot diagrams for a singlet lens"
+  ],
+  "inputs": [
+    "Optical prescription (surface shapes, glasses, spacings)",
+    "Refractive-index distributions and material dispersion",
+    "Illumination wavelength, coherence and polarization",
+    "Measured intensity images for inverse problems"
+  ],
+  "outputs": [
+    "Field and intensity distributions",
+    "Point-spread functions, MTF and aberration coefficients",
+    "Transmission, reflection and diffraction efficiencies",
+    "Reconstructed images and phase maps"
+  ],
+  "howItWorks": {
+    "inputs": "Lens prescriptions, structure geometries, materials and illumination define the optical system, or measured data define an inverse problem.",
+    "model": "Ray optics, scalar diffraction, paraxial wave equations or full Maxwell equations, chosen according to feature size relative to wavelength.",
+    "processing": "Rays are traced, fields propagated with FFTs or full-wave solvers, and inverse problems solved by iterative projection or regularized optimization.",
+    "outputs": "Image-quality metrics, efficiencies and reconstructed images guide design changes or scientific interpretation."
+  },
+  "conceptIds": [
+    "concept-beam-propagation-method",
+    "concept-angular-spectrum-method",
+    "concept-rigorous-coupled-wave-analysis",
+    "concept-point-spread-function",
+    "concept-phase-retrieval",
+    "concept-maxwells-equations"
+  ],
+  "mathematicalFoundationIds": [
+    "math-fourier-analysis",
+    "math-electromagnetic-theory",
+    "math-partial-differential-equations",
+    "math-optimization-theory",
+    "math-linear-algebra",
+    "math-numerical-analysis"
+  ],
+  "algorithms": [
+    "Sequential and non-sequential ray tracing",
+    "FFT angular-spectrum and Fresnel propagation",
+    "Beam propagation method and split-step Fourier",
+    "Rigorous coupled-wave analysis",
+    "Gerchberg–Saxton and ptychographic phase retrieval",
+    "Damped least-squares lens optimization"
+  ],
+  "models": [
+    "Geometric (ray) optics",
+    "Scalar Fresnel–Kirchhoff diffraction",
+    "Paraxial Helmholtz and nonlinear Schrödinger equations",
+    "Full-vector Maxwell models"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-inverse-problems",
+    "method-signal-processing",
+    "method-mathematical-optimization",
+    "method-machine-learning"
+  ],
+  "industries": [
+    {
+      "id": "industry-consumer-goods",
+      "explanation": "Smartphone camera modules depend on computationally designed aspheric lenses and computational photography pipelines to deliver image quality from tiny optics."
+    },
+    {
+      "id": "industry-semiconductor-manufacturing",
+      "explanation": "Photolithography relies on optical proximity correction and source–mask optimization computed from rigorous imaging simulations."
+    },
+    {
+      "id": "industry-telecommunications",
+      "explanation": "Fiber links and photonic integrated circuits are designed with beam-propagation and mode-solver simulations to control loss, dispersion and nonlinearity."
+    },
+    {
+      "id": "industry-healthcare",
+      "explanation": "Optical coherence tomography, computational microscopy and endoscopy use reconstruction algorithms to produce diagnostic images."
+    }
+  ],
+  "applications": [
+    "Lens and imaging-system design",
+    "Lithography simulation and mask optimization",
+    "Fiber and integrated-photonics design",
+    "Computational microscopy and holography"
+  ],
+  "toolIds": [
+    "tool-numpy",
+    "tool-scipy",
+    "tool-jax",
+    "tool-pytorch",
+    "tool-comsol-multiphysics",
+    "tool-matlab"
+  ],
+  "datasets": [
+    "Refractive index databases (e.g. refractiveindex.info compilation)",
+    "Glass catalogs from optical manufacturers",
+    "Public microscopy and holography benchmark datasets"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-electrodynamics",
+      "explanation": "Full-wave optical modeling is electrodynamics at optical frequencies, using FDTD and FEM solvers."
+    },
+    {
+      "id": "discipline-computational-photonics",
+      "explanation": "Photonics engineering applies these optical simulations to waveguides, lasers and integrated circuits."
+    },
+    {
+      "id": "discipline-computational-imaging",
+      "explanation": "Computational imaging co-designs optics and reconstruction algorithms, building on optical forward models."
+    },
+    {
+      "id": "discipline-computational-quantum-mechanics",
+      "explanation": "The paraxial wave equation is mathematically identical to the Schrödinger equation, so split-step propagators are shared."
+    },
+    {
+      "id": "discipline-computer-vision",
+      "explanation": "Camera models, deconvolution and image formation link optical modeling to vision algorithms."
+    }
+  ],
+  "prerequisites": [
+    "Wave optics and electromagnetism",
+    "Fourier transforms and linear systems",
+    "Numerical programming with FFT libraries"
+  ],
+  "prerequisiteIds": [
+    "math-fourier-analysis",
+    "math-electromagnetic-theory"
+  ],
+  "limitations": [
+    "Each approximation level (ray, scalar, paraxial) fails outside its validity range, and choosing wrongly gives misleading results.",
+    "Full-wave simulation of optically large systems is prohibitively expensive.",
+    "Phase retrieval and computational imaging are ill-posed and sensitive to noise and model mismatch.",
+    "Fabrication tolerances and material data uncertainty limit how well designs transfer to hardware."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Optical design engineer",
+    "Photonics simulation engineer",
+    "Computational imaging scientist",
+    "Lithography modeling engineer"
+  ],
+  "computationalRequirements": "Ray tracing and 2D diffraction run on laptops; full-wave 3D metasurface and lithography simulations need GPUs or clusters with large memory.",
+  "learningResources": [
+    {
+      "title": "Introduction to Fourier Optics",
+      "type": "book",
+      "authors": [
+        "Joseph W. Goodman"
+      ]
+    },
+    {
+      "title": "Principles of Optics",
+      "type": "book",
+      "authors": [
+        "Max Born",
+        "Emil Wolf"
+      ]
+    },
+    {
+      "title": "Computational Fourier Optics: A MATLAB Tutorial",
+      "type": "book",
+      "authors": [
+        "David G. Voelz"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Introduction to Fourier Optics",
+      "authors": [
+        "Joseph W. Goodman"
+      ],
+      "year": 2005,
+      "type": "book",
+      "publisher": "Roberts & Company"
+    },
+    {
+      "title": "Phase retrieval algorithms: a comparison",
+      "authors": [
+        "J. R. Fienup"
+      ],
+      "year": 1982,
+      "type": "article",
+      "venue": "Applied Optics",
+      "doi": "10.1364/AO.21.002758",
+      "peerReviewed": true
+    },
+    {
+      "title": "Rigorous coupled-wave analysis of planar-grating diffraction",
+      "authors": [
+        "M. G. Moharam",
+        "T. K. Gaylord"
+      ],
+      "year": 1981,
+      "type": "article",
+      "venue": "Journal of the Optical Society of America",
+      "doi": "10.1364/JOSA.71.000811",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Angular-spectrum propagation",
+      "latex": "U(x,y,z) = \\mathcal{F}^{-1}\\!\\left\\{ \\mathcal{F}\\{U(x,y,0)\\}\\, e^{\\,i z\\sqrt{k^2 - k_x^2 - k_y^2}} \\right\\}",
+      "description": "Exact scalar propagation of a monochromatic field between parallel planes, implemented with two FFTs.",
+      "variables": [
+        {
+          "symbol": "U",
+          "meaning": "complex scalar field"
+        },
+        {
+          "symbol": "k",
+          "meaning": "wavenumber 2π/λ"
+        },
+        {
+          "symbol": "k_x, k_y",
+          "meaning": "transverse spatial frequencies"
+        },
+        {
+          "symbol": "\\mathcal{F}",
+          "meaning": "2D Fourier transform"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-numerical",
+    "engine-optimization",
+    "engine-machine-learning"
+  ],
+  "keywords": [
+    "ray tracing",
+    "diffraction",
+    "Fourier optics",
+    "phase retrieval",
+    "lens design",
+    "photonics",
+    "computational imaging"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

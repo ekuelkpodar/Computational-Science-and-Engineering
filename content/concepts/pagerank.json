@@ -1,0 +1,86 @@
+{
+  "id": "concept-pagerank",
+  "slug": "pagerank",
+  "name": "PageRank",
+  "aliases": [
+    "Google PageRank",
+    "Personalized PageRank"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-network-science",
+    "discipline-computational-information-propagation",
+    "discipline-computational-diffusion-dynamics"
+  ],
+  "plainDefinition": "PageRank scores web pages (or any nodes) by imagining a surfer who randomly follows links and occasionally jumps to a random page; pages where the surfer spends the most time rank highest.",
+  "scientificDefinition": "PageRank is the stationary distribution of a random walk with teleportation on a directed graph: p = α Pᵀ p + (1−α) v, where P is the row-stochastic transition matrix, α (typically 0.85) the damping factor and v the teleportation distribution. Teleportation makes the chain irreducible and aperiodic, guaranteeing a unique solution.",
+  "purpose": "It ranks nodes in directed networks robustly, handling dangling nodes and disconnected parts where plain eigenvector centrality fails.",
+  "howItWorks": "Build P by dividing each node's out-links by its out-degree, redistribute dangling nodes uniformly, then iterate p ← αPᵀp + (1−α)v until the change falls below a tolerance; convergence is geometric with rate α. Personalized PageRank sets v to a single node or seed set and measures proximity to it, which is used for local community detection and recommendation.",
+  "whyItMatters": "Beyond web search, PageRank and its personalized variants rank genes, papers, species in food webs and accounts in social networks, and serve as features in graph machine learning.",
+  "example": "In a citation network, a paper cited by a few highly cited reviews can outrank one cited by many obscure papers, because PageRank weights incoming links by the importance of their sources.",
+  "industryIds": [
+    "industry-software-engineering",
+    "industry-digital-commerce",
+    "industry-social-media",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-eigenvector-centrality",
+    "concept-random-walk",
+    "concept-degree-centrality",
+    "concept-adjacency-matrix"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-linear-algebra",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "PageRank equation",
+    "latex": "p_i = \\frac{1-\\alpha}{N} + \\alpha \\sum_{j \\to i} \\frac{p_j}{k_j^{\\text{out}}}",
+    "description": "Each node's score is a teleportation share plus the damped scores flowing in from nodes that link to it, divided by their out-degrees.",
+    "variables": [
+      {
+        "symbol": "p_i",
+        "meaning": "PageRank of node i"
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "damping factor, commonly 0.85"
+      },
+      {
+        "symbol": "k_j^{\\text{out}}",
+        "meaning": "out-degree of node j"
+      },
+      {
+        "symbol": "N",
+        "meaning": "number of nodes"
+      }
+    ]
+  },
+  "limitations": "Rankings depend on the damping factor and teleportation vector; link farms and coordinated linking can manipulate scores; and the random-surfer assumption may not match how influence actually flows.",
+  "references": [
+    {
+      "title": "The anatomy of a large-scale hypertextual Web search engine",
+      "authors": [
+        "Sergey Brin",
+        "Lawrence Page"
+      ],
+      "year": 1998,
+      "type": "article",
+      "venue": "Computer Networks and ISDN Systems",
+      "doi": "10.1016/S0169-7552(98)00110-X",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "random surfer",
+    "damping factor",
+    "ranking",
+    "Markov chain"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

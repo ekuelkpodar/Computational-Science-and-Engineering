@@ -1,0 +1,74 @@
+{
+  "id": "concept-runge-kutta-method",
+  "slug": "runge-kutta-method",
+  "name": "Runge–Kutta method",
+  "aliases": [
+    "RK4",
+    "Runge–Kutta methods"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-numerical-differential-equations",
+    "discipline-computational-dynamical-systems"
+  ],
+  "plainDefinition": "A family of recipes for stepping the solution of a differential equation forward in time by sampling the rate of change at several trial points within each step.",
+  "scientificDefinition": "An s-stage Runge–Kutta method advances y' = f(t, y) by yₙ₊₁ = yₙ + h Σᵢ bᵢkᵢ with stages kᵢ = f(tₙ + cᵢh, yₙ + h Σⱼ aᵢⱼkⱼ), defined by a Butcher tableau (A, b, c); order conditions on the coefficients determine accuracy, and explicit (aᵢⱼ = 0 for j ≥ i) or implicit variants trade cost for stability.",
+  "purpose": "Runge–Kutta methods are the default general-purpose ODE integrators in scientific software and the time steppers for many PDE solvers.",
+  "howItWorks": "Each step evaluates f at intermediate points and combines them with weights chosen to cancel Taylor-series error terms up to the desired order. Embedded pairs (Dormand–Prince 5(4), used in MATLAB's ode45 and SciPy's RK45) compute two solutions of different order whose difference estimates the error, driving automatic step-size control. Implicit methods (Gauss, Radau IIA) handle stiff problems.",
+  "whyItMatters": "They give high accuracy per step, are self-starting and easy to adapt, which makes them central to simulation in physics, engineering and biology.",
+  "example": "The classical fourth-order method RK4 applied to a pendulum with step size h = 0.01 keeps the energy error around 10⁻¹⁰ over a few swings, while explicit Euler with the same step drifts visibly.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-pharmaceuticals",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-stiff-differential-equation",
+    "concept-order-of-convergence",
+    "concept-symplectic-integrator",
+    "concept-truncation-error"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Classical RK4",
+    "latex": "y_{n+1} = y_n + \\tfrac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4),\\ \\ k_1 = f(t_n, y_n),\\ k_2 = f(t_n + \\tfrac h2, y_n + \\tfrac h2 k_1),\\ k_3 = f(t_n + \\tfrac h2, y_n + \\tfrac h2 k_2),\\ k_4 = f(t_n + h, y_n + h k_3)",
+    "description": "Fourth-order explicit Runge–Kutta method.",
+    "variables": [
+      {
+        "symbol": "h",
+        "meaning": "step size"
+      },
+      {
+        "symbol": "k_i",
+        "meaning": "stage derivatives"
+      }
+    ]
+  },
+  "limitations": "Explicit Runge–Kutta methods have bounded stability regions and are inefficient for stiff problems; standard methods do not preserve invariants such as energy over long times, and high-order implicit variants require costly nonlinear solves.",
+  "references": [
+    {
+      "title": "Solving Ordinary Differential Equations I: Nonstiff Problems",
+      "authors": [
+        "Ernst Hairer",
+        "Syvert P. Nørsett",
+        "Gerhard Wanner"
+      ],
+      "year": 1993,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "ODE solver",
+    "Butcher tableau",
+    "Dormand–Prince",
+    "adaptive step size"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

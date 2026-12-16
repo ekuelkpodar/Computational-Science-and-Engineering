@@ -1,0 +1,287 @@
+{
+  "id": "discipline-computational-reservoir-engineering",
+  "slug": "computational-reservoir-engineering",
+  "name": "Computational reservoir engineering",
+  "aliases": [
+    "Reservoir simulation",
+    "Numerical reservoir modeling"
+  ],
+  "primaryCategoryId": "category-26",
+  "categoryIds": [
+    "category-26"
+  ],
+  "summary": "Computational reservoir engineering simulates multiphase flow of oil, gas, water and injected fluids through porous rock to forecast recovery and manage subsurface reservoirs, including CO2 and hydrogen storage.",
+  "beginnerExplanation": "Oil and gas are not stored in underground lakes but in the tiny pores of rock, like water in a sponge. When wells pump fluid out or inject water or carbon dioxide in, the fluids move slowly through the rock in complicated ways. Computational reservoir engineering builds a 3D digital model of the rock and fluids, then simulates years of production in minutes, helping engineers decide where to drill, what to inject and how much can ultimately be recovered or safely stored.",
+  "technicalExplanation": "Reservoir simulators solve mass conservation for each phase or component coupled with multiphase Darcy's law using relative permeability and capillary pressure functions. The black-oil formulation treats oil, gas and water with pressure-dependent formation volume factors and solution gas–oil ratio; compositional simulation tracks hydrocarbon components with cubic equations of state and flash calculations; thermal simulation adds energy balance for steam injection. Discretization is by cell-centered finite volumes on corner-point, unstructured or PEBI grids with two-point or multipoint flux approximations, upstream weighting and fully implicit (FIM), IMPES or adaptive-implicit time stepping; the resulting large, ill-conditioned Jacobians are solved with CPR-AMG preconditioned Krylov methods. Wells are coupled through Peaceman's well index. Geological models from geostatistics (kriging, sequential Gaussian simulation, multipoint statistics) are upscaled to simulation grids. History matching calibrates permeability, porosity and other uncertain properties to production data using adjoint gradients, ensemble Kalman filters or ensemble smoothers, producing ensembles for probabilistic forecasts. Applications include waterflood and enhanced oil recovery optimization, gas storage, and increasingly CO2 sequestration (with trapping mechanisms and geomechanics) and underground hydrogen storage. Distinct from petroleum production engineering, the focus is subsurface flow at field scale.",
+  "studies": "Multiphase, multicomponent flow and transport in subsurface porous and fractured rock formations, and how reservoir properties and well operations determine recovery or storage performance.",
+  "uses": [
+    "Forecasting oil and gas recovery under different development plans",
+    "Optimizing waterflooding and enhanced oil recovery",
+    "Designing and monitoring CO2 storage projects",
+    "Evaluating underground gas and hydrogen storage",
+    "Quantifying uncertainty in reserves through ensemble history matching"
+  ],
+  "problemsSolved": [
+    "Uncertain recovery estimates for multi-billion-dollar field developments",
+    "Early water or gas breakthrough that cuts production",
+    "Risk of CO2 leakage or pressure buildup in storage formations",
+    "Poorly placed infill wells that fail to contact unswept oil"
+  ],
+  "buildIdeas": [
+    "A 1D Buckley–Leverett waterflood solver compared with the analytical solution",
+    "A two-phase incompressible simulator on a 2D heterogeneous permeability field from a public benchmark",
+    "An ensemble Kalman filter history-matching experiment on a small synthetic reservoir"
+  ],
+  "inputs": [
+    "Geological models (structure, facies, porosity, permeability)",
+    "Fluid PVT data",
+    "Relative permeability and capillary pressure curves",
+    "Well locations, completions and controls",
+    "Production and pressure history"
+  ],
+  "outputs": [
+    "Pressure and saturation fields over time",
+    "Well production and injection forecasts",
+    "Recovery factors and reserves estimates",
+    "CO2 plume migration and trapping estimates",
+    "Calibrated ensembles of reservoir models"
+  ],
+  "howItWorks": {
+    "inputs": "Geological, fluid, rock-fluid interaction and well data.",
+    "model": "Multiphase Darcy flow with black-oil, compositional or thermal formulations on a 3D grid.",
+    "processing": "Finite-volume discretization and implicit Newton solves advance the solution in time; history matching and optimization loop around the simulator.",
+    "outputs": "Forecasts of production, storage capacity and plume behavior with quantified uncertainty."
+  },
+  "conceptIds": [
+    "concept-darcys-law",
+    "concept-relative-permeability",
+    "concept-black-oil-model",
+    "concept-buckley-leverett-displacement",
+    "concept-material-balance-equation",
+    "concept-history-matching",
+    "concept-thermo-hydro-mechanical-coupling"
+  ],
+  "mathematicalFoundationIds": [
+    "math-partial-differential-equations",
+    "math-numerical-analysis",
+    "math-linear-algebra",
+    "math-bayesian-statistics",
+    "math-thermodynamics"
+  ],
+  "algorithms": [
+    "Fully implicit finite-volume discretization",
+    "CPR-AMG preconditioned Krylov solvers",
+    "Ensemble Kalman filter and ensemble smoother",
+    "Adjoint gradient computation",
+    "Flash calculations with cubic equations of state",
+    "Upscaling and streamline simulation"
+  ],
+  "models": [
+    "Black-oil model",
+    "Compositional equation-of-state model",
+    "Dual-porosity fractured reservoir model",
+    "Peaceman well model"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-data-assimilation",
+    "method-inverse-problems",
+    "method-uncertainty-quantification",
+    "method-mathematical-optimization",
+    "method-model-reduction"
+  ],
+  "industries": [
+    {
+      "id": "industry-oil-and-gas",
+      "explanation": "Operators base field development plans, investment decisions and reserves reporting on reservoir simulation forecasts."
+    },
+    {
+      "id": "industry-climate-technology",
+      "explanation": "Carbon capture and storage projects must simulate CO2 plume migration and pressure to obtain permits and ensure containment."
+    },
+    {
+      "id": "industry-energy",
+      "explanation": "Underground gas and hydrogen storage operators model injection and withdrawal cycles to guarantee deliverability."
+    },
+    {
+      "id": "industry-water-and-wastewater",
+      "explanation": "Aquifer storage and contaminant remediation use the same multiphase porous-media flow models."
+    }
+  ],
+  "applications": [
+    "Field development planning",
+    "Waterflood and EOR optimization",
+    "CO2 sequestration site assessment",
+    "Underground hydrogen storage studies",
+    "Closed-loop reservoir management"
+  ],
+  "toolIds": [
+    "tool-petsc",
+    "tool-scipy",
+    "tool-dapper",
+    "tool-pyvista",
+    "tool-julia",
+    "tool-matlab"
+  ],
+  "datasets": [
+    "SPE Comparative Solution Projects (e.g. SPE10)",
+    "Norne field benchmark",
+    "Volve field data",
+    "Sleipner CO2 storage benchmark"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-petroleum-engineering",
+      "explanation": "Petroleum engineering connects reservoir forecasts to wells, drilling and surface production systems."
+    },
+    {
+      "id": "discipline-computational-geothermal-engineering",
+      "explanation": "Geothermal reservoir models extend porous-media flow to non-isothermal water–steam systems."
+    },
+    {
+      "id": "discipline-computational-hydrology",
+      "explanation": "Groundwater hydrology solves related Darcy-flow equations for aquifers."
+    },
+    {
+      "id": "discipline-computational-geology",
+      "explanation": "Geological modeling provides the structural and property models on which simulations are built."
+    },
+    {
+      "id": "discipline-uncertainty-quantification",
+      "explanation": "Ensemble history matching and probabilistic forecasting are applied uncertainty quantification."
+    }
+  ],
+  "prerequisites": [
+    "Fluid flow in porous media",
+    "Partial differential equations and numerical methods",
+    "Petroleum geology",
+    "Statistics and inverse problems"
+  ],
+  "prerequisiteIds": [
+    "math-partial-differential-equations",
+    "math-numerical-analysis",
+    "method-inverse-problems"
+  ],
+  "limitations": [
+    "Subsurface properties are sampled only at wells, so geological uncertainty dominates forecast uncertainty.",
+    "History-matched models are non-unique and may match the past yet forecast poorly.",
+    "High-resolution compositional or thermal simulations are computationally expensive, forcing upscaling that loses detail.",
+    "Relative permeability and capillary pressure data are scarce and often extrapolated from few core samples."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Reservoir engineer",
+    "Reservoir simulation specialist",
+    "CO2 storage modeler",
+    "Subsurface data scientist"
+  ],
+  "computationalRequirements": "Synthetic 2D cases run on laptops; full-field models with millions of cells and ensembles of hundreds of realizations need HPC clusters and parallel simulators.",
+  "learningResources": [
+    {
+      "title": "An Introduction to Reservoir Simulation Using MATLAB/GNU Octave",
+      "type": "book",
+      "authors": [
+        "Knut-Andreas Lie"
+      ]
+    },
+    {
+      "title": "Petroleum Reservoir Simulation",
+      "type": "book",
+      "authors": [
+        "Khalid Aziz",
+        "Antonin Settari"
+      ]
+    },
+    {
+      "title": "MATLAB Reservoir Simulation Toolbox (MRST) documentation",
+      "type": "documentation",
+      "provider": "SINTEF"
+    }
+  ],
+  "references": [
+    {
+      "title": "An Introduction to Reservoir Simulation Using MATLAB/GNU Octave: User Guide for the MATLAB Reservoir Simulation Toolbox (MRST)",
+      "authors": [
+        "Knut-Andreas Lie"
+      ],
+      "year": 2019,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "Petroleum Reservoir Simulation",
+      "authors": [
+        "Khalid Aziz",
+        "Antonin Settari"
+      ],
+      "year": 1979,
+      "type": "book",
+      "publisher": "Applied Science Publishers"
+    },
+    {
+      "title": "Mechanism of fluid displacement in sands",
+      "authors": [
+        "S. E. Buckley",
+        "M. C. Leverett"
+      ],
+      "year": 1942,
+      "type": "article",
+      "venue": "Transactions of the AIME",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Multiphase mass conservation with Darcy's law",
+      "latex": "\\frac{\\partial}{\\partial t}\\left(\\phi\\,\\rho_\\alpha S_\\alpha\\right) - \\nabla\\cdot\\left(\\rho_\\alpha\\,\\frac{k\\,k_{r\\alpha}}{\\mu_\\alpha}\\left(\\nabla p_\\alpha - \\rho_\\alpha \\mathbf{g}\\right)\\right) = q_\\alpha",
+      "description": "Accumulation of each phase α in pore space balances Darcy flux divergence and well source terms.",
+      "variables": [
+        {
+          "symbol": "\\phi",
+          "meaning": "porosity"
+        },
+        {
+          "symbol": "S_\\alpha",
+          "meaning": "phase saturation"
+        },
+        {
+          "symbol": "k",
+          "meaning": "absolute permeability"
+        },
+        {
+          "symbol": "k_{r\\alpha}",
+          "meaning": "relative permeability"
+        },
+        {
+          "symbol": "\\mu_\\alpha",
+          "meaning": "phase viscosity"
+        },
+        {
+          "symbol": "p_\\alpha",
+          "meaning": "phase pressure"
+        },
+        {
+          "symbol": "q_\\alpha",
+          "meaning": "source/sink from wells"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-simulation",
+    "engine-numerical",
+    "engine-uncertainty-quantification",
+    "engine-scientific-inference"
+  ],
+  "keywords": [
+    "reservoir simulation",
+    "porous media",
+    "history matching",
+    "CO2 storage",
+    "black-oil",
+    "waterflooding"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

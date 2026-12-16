@@ -1,0 +1,65 @@
+{
+  "id": "concept-convex-hull-phase-stability",
+  "slug": "convex-hull-phase-stability",
+  "name": "Convex hull of formation energies",
+  "aliases": [
+    "energy above hull",
+    "thermodynamic stability analysis"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-materials-thermodynamics",
+    "discipline-computational-materials-discovery"
+  ],
+  "plainDefinition": "A way to decide whether a compound is stable by checking if its energy is lower than any mixture of other compounds with the same overall composition.",
+  "scientificDefinition": "Phase stability at zero kelvin is assessed by constructing the lower convex hull of formation energies in composition space; compounds on the hull are thermodynamically stable, while the energy above hull ΔE_hull — the distance to the hull — measures the driving force for decomposition into the hull phases at that composition.",
+  "purpose": "It is the primary filter in high-throughput materials discovery and gives decomposition products and synthesis feasibility hints.",
+  "howItWorks": "Compute formation energies of all known and hypothetical phases in a chemical system relative to elemental references (with consistent DFT corrections), then build the convex hull with computational-geometry algorithms such as Quickhull. For any compound, find the hull facet below its composition and compute the vertical energy difference.",
+  "whyItMatters": "A database-wide hull makes stability comparable across millions of compounds and guides experimentalists toward synthesizable targets.",
+  "example": "A hypothetical ternary oxide with energy 5 meV/atom above the hull may be accessible as a metastable phase, while one at 200 meV/atom is unlikely to be made.",
+  "industryIds": [
+    "industry-materials-science",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-phase-diagram",
+    "concept-convex-hull",
+    "concept-high-throughput-screening",
+    "concept-quasi-harmonic-approximation"
+  ],
+  "methodIds": [
+    "method-computational-geometry",
+    "method-molecular-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Energy above hull",
+    "latex": "\\Delta E_{\\mathrm{hull}}(x) = E_f(x) - \\min_{\\{\\lambda_k\\}}\\sum_k \\lambda_k E_f(x_k)\\;\\;\\text{s.t.}\\;\\;\\sum_k\\lambda_k x_k = x,\\;\\sum_k\\lambda_k = 1,\\;\\lambda_k\\ge 0",
+    "description": "Formation energy relative to the lowest-energy combination of competing phases with the same composition.",
+    "variables": [
+      {
+        "symbol": "E_f",
+        "meaning": "formation energy per atom"
+      },
+      {
+        "symbol": "x",
+        "meaning": "composition vector"
+      },
+      {
+        "symbol": "\\lambda_k",
+        "meaning": "phase fractions of competing phases"
+      }
+    ]
+  },
+  "limitations": "Zero-kelvin hulls ignore entropy, so high-temperature phases may be misclassified; DFT errors of tens of meV/atom are comparable to typical hull distances, and many metastable materials are synthesizable.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "phase stability",
+    "formation energy",
+    "high-throughput",
+    "decomposition"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

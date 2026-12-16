@@ -1,0 +1,81 @@
+{
+  "id": "concept-influence-maximization",
+  "slug": "influence-maximization",
+  "name": "Influence maximization",
+  "aliases": [
+    "Seed selection",
+    "Viral marketing optimization"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-information-propagation"
+  ],
+  "plainDefinition": "Influence maximization is the problem of choosing a small group of starting people (seeds) in a social network so that an idea or product spreads to as many others as possible.",
+  "scientificDefinition": "Given a graph, a diffusion model (independent cascade or linear threshold) and a budget k, influence maximization seeks S* = argmax_{|S|=k} σ(S), where σ(S) is the expected number of activated nodes. Kempe, Kleinberg and Tardos (2003) proved the problem NP-hard but showed that σ is monotone submodular under these models, so the greedy algorithm achieves a (1 − 1/e) approximation.",
+  "purpose": "It turns campaign and intervention design — marketing, public-health messaging, misinformation containment — into a well-posed optimization problem.",
+  "howItWorks": "The greedy algorithm repeatedly adds the node with the largest marginal gain in estimated spread; CELF uses lazy evaluation to skip recomputation; reverse-influence-sampling algorithms (e.g. IMM, TIM+) estimate σ via random reverse-reachable sets with near-linear time and probabilistic guarantees. Heuristics such as degree discount or k-shell ranking are faster but lack guarantees.",
+  "whyItMatters": "It shows that the best seeds are rarely just the highest-degree nodes because their audiences overlap, and it underlies tools for health promotion, product launches and blocking harmful content.",
+  "example": "For a campaign promoting HIV testing among homeless youth, researchers used influence-maximization algorithms on surveyed friendship networks to choose peer leaders, outperforming selection by degree in field pilots.",
+  "industryIds": [
+    "industry-social-media",
+    "industry-digital-commerce",
+    "industry-public-health",
+    "industry-media-and-entertainment"
+  ],
+  "relatedConceptIds": [
+    "concept-independent-cascade-model",
+    "concept-watts-threshold-model",
+    "concept-degree-centrality",
+    "concept-information-cascade"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-network-modeling",
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Influence maximization problem",
+    "latex": "S^* = \\arg\\max_{S \\subseteq V,\\ |S| = k} \\sigma(S), \\qquad \\sigma(S^{\\text{greedy}}) \\ge \\left(1 - \\tfrac{1}{e}\\right)\\sigma(S^*)",
+    "description": "Choose k seeds maximizing expected spread; submodularity guarantees the greedy solution is within a factor 1 − 1/e ≈ 0.63 of optimal.",
+    "variables": [
+      {
+        "symbol": "S",
+        "meaning": "seed set"
+      },
+      {
+        "symbol": "k",
+        "meaning": "seed budget"
+      },
+      {
+        "symbol": "\\sigma(S)",
+        "meaning": "expected number of activated nodes"
+      }
+    ]
+  },
+  "limitations": "Guarantees hold only within the assumed diffusion model with known parameters; real spreading is non-stationary and competitive, and network data are incomplete; ethically, the same tools can amplify manipulation.",
+  "references": [
+    {
+      "title": "Maximizing the spread of influence through a social network",
+      "authors": [
+        "David Kempe",
+        "Jon Kleinberg",
+        "Éva Tardos"
+      ],
+      "year": 2003,
+      "type": "article",
+      "venue": "Proceedings of the Ninth ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+      "doi": "10.1145/956750.956769",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "seed set",
+    "submodularity",
+    "greedy algorithm",
+    "viral marketing"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

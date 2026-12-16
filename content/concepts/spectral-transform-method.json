@@ -1,0 +1,75 @@
+{
+  "id": "concept-spectral-transform-method",
+  "slug": "spectral-transform-method",
+  "name": "Spectral transform method",
+  "aliases": [
+    "Spectral method (atmospheric)",
+    "Spherical-harmonic transform method"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-numerical-weather-prediction",
+    "discipline-computational-meteorology",
+    "discipline-earth-system-modeling"
+  ],
+  "plainDefinition": "A way for global weather models to represent the atmosphere as a sum of smooth wave patterns around the globe, switching back and forth to a grid to handle the parts that are easier there.",
+  "scientificDefinition": "The spectral transform method represents prognostic fields by truncated spherical-harmonic expansions, evaluating linear terms and horizontal derivatives exactly in spectral space while computing nonlinear products and physics on a Gaussian grid, with Legendre and fast Fourier transforms linking the two representations each time step.",
+  "purpose": "It gives highly accurate, alias-free treatment of large-scale dynamics on the sphere and has been the basis of many leading global weather and climate models.",
+  "howItWorks": "At each step spectral coefficients are transformed to grid space via inverse Legendre transforms and FFTs, nonlinear tendencies and physics are computed on the grid, and results are transformed back. Semi-implicit gravity-wave terms reduce to simple Helmholtz problems because spherical harmonics are eigenfunctions of the Laplacian.",
+  "whyItMatters": "Exact derivatives and easy Helmholtz solves made spectral models fast and accurate for decades of operational forecasting.",
+  "example": "A T639 spectral model truncates the expansion at total wavenumber 639, corresponding to a grid spacing of roughly 30 km.",
+  "industryIds": [
+    "industry-weather-forecasting",
+    "industry-climate-technology"
+  ],
+  "relatedConceptIds": [
+    "concept-spherical-harmonic-expansion",
+    "concept-semi-lagrangian-advection",
+    "concept-primitive-equations"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Spectral representation of a field",
+    "latex": "\\psi(\\lambda, \\mu, t) = \\sum_{m=-M}^{M}\\sum_{n=|m|}^{N} \\psi_n^m(t)\\, P_n^m(\\mu)\\, e^{i m \\lambda}",
+    "description": "Truncated expansion in spherical harmonics with longitude λ and μ = sin(latitude).",
+    "variables": [
+      {
+        "symbol": "\\psi_n^m",
+        "meaning": "spectral coefficient"
+      },
+      {
+        "symbol": "P_n^m",
+        "meaning": "associated Legendre function"
+      },
+      {
+        "symbol": "N,M",
+        "meaning": "truncation limits"
+      }
+    ]
+  },
+  "limitations": "Legendre transforms cost O(N³) and communication-heavy global transposes limit scalability at very high resolution; spectral truncation also causes Gibbs ringing near sharp features such as orography.",
+  "references": [
+    {
+      "title": "Atmospheric Modeling, Data Assimilation and Predictability",
+      "authors": [
+        "Eugenia Kalnay"
+      ],
+      "year": 2003,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "spherical harmonics",
+    "Gaussian grid",
+    "global model",
+    "FFT"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,82 @@
+{
+  "id": "concept-signal-temporal-logic",
+  "slug": "signal-temporal-logic",
+  "name": "Signal temporal logic",
+  "aliases": [
+    "STL"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-cyber-physical-systems",
+    "discipline-computational-autonomous-systems"
+  ],
+  "plainDefinition": "A precise language for writing timing requirements on signals, such as 'the speed must settle within 2 seconds and stay below the limit afterwards'.",
+  "scientificDefinition": "Signal temporal logic (STL) is a temporal logic over real-valued, dense-time signals with predicates μ(x) ≥ 0 and bounded temporal operators (always, eventually, until); its quantitative (robustness) semantics ρ(φ, x, t) gives a real number whose sign indicates satisfaction and magnitude the margin.",
+  "purpose": "It specifies requirements for CPS formally and enables automated testing, monitoring and controller synthesis.",
+  "howItWorks": "Requirements are written as formulas, e.g. G_{[0,10]}(|v − v_ref| < 1). Robustness is computed recursively with min/max over time windows; falsification minimizes robustness by optimization over test inputs; MILP or gradient methods synthesize controllers that maximize robustness.",
+  "whyItMatters": "It turns informal requirements into checkable, quantitative specifications for autonomous and embedded systems.",
+  "example": "For the formula F_{[0,5]} G_{[0,2]} (temperature < 25), a recorded trace that cools to 23 °C by second 4 and stays there has robustness 2.",
+  "industryIds": [
+    "industry-automotive",
+    "industry-aerospace",
+    "industry-medical-devices"
+  ],
+  "relatedConceptIds": [
+    "concept-hybrid-automaton",
+    "concept-reachability-analysis",
+    "concept-runtime-assurance"
+  ],
+  "methodIds": [
+    "method-verification-and-validation",
+    "method-knowledge-representation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Robustness of 'always'",
+    "latex": "\\rho\\!\\left(\\mathbf{G}_{[a,b]}\\varphi, x, t\\right) = \\min_{t' \\in [t+a,\\, t+b]} \\rho(\\varphi, x, t')",
+    "description": "Quantitative semantics: the worst-case margin over the time window.",
+    "variables": [
+      {
+        "symbol": "\\rho",
+        "meaning": "robustness value"
+      },
+      {
+        "symbol": "\\varphi",
+        "meaning": "subformula"
+      },
+      {
+        "symbol": "x",
+        "meaning": "signal"
+      },
+      {
+        "symbol": "[a,b]",
+        "meaning": "time interval"
+      }
+    ]
+  },
+  "limitations": "Writing correct specifications is hard; robustness landscapes are nonconvex, so falsification may miss violations.",
+  "references": [
+    {
+      "title": "Monitoring temporal properties of continuous signals",
+      "authors": [
+        "Oded Maler",
+        "Dejan Nickovic"
+      ],
+      "year": 2004,
+      "type": "article",
+      "venue": "Formal Techniques, Modelling and Analysis of Timed and Fault-Tolerant Systems (FORMATS/FTRTFT)",
+      "doi": "10.1007/978-3-540-30206-3_12",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "temporal logic",
+    "requirements",
+    "robustness",
+    "falsification",
+    "runtime monitoring"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

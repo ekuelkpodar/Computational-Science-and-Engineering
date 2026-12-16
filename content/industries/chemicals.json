@@ -1,0 +1,159 @@
+{
+  "id": "industry-chemicals",
+  "number": 9,
+  "slug": "chemicals",
+  "name": "Chemicals",
+  "icon": "FlaskConical",
+  "overview": "The chemical industry converts feedstocks into fuels, polymers, fertilizers, solvents and specialty products through continuous and batch processes operating at large scale and narrow margins. Computation spans scales: quantum chemistry and molecular simulation predict reaction energetics and material properties, reaction engineering and thermodynamic models size reactors and separation trains, flowsheet simulation balances whole plants, and real-time optimization and advanced process control keep units near constraints. Safety and emissions analysis also depend on simulation of dispersion, explosions and runaway reactions.",
+  "problems": [
+    "Predicting reaction rates, selectivity and catalyst behavior for new chemistries",
+    "Designing distillation and separation sequences with minimum energy use",
+    "Operating plants closer to constraints without risking safety or product quality",
+    "Reducing greenhouse-gas and pollutant emissions and shifting to lower-carbon feedstocks",
+    "Scheduling batch plants and multi-product campaigns with shared equipment",
+    "Assessing hazards such as runaway reactions and toxic release dispersion"
+  ],
+  "datasets": [
+    "Thermophysical property databases and vapor–liquid equilibrium measurements",
+    "Reaction kinetics and catalyst screening results",
+    "Plant historian time series (temperatures, pressures, flows, compositions)",
+    "Laboratory and online analyzer composition measurements",
+    "Equipment design data sheets and maintenance records",
+    "Safety data sheets, incident reports and hazard study outputs"
+  ],
+  "models": [
+    "Equation-of-state and activity-coefficient thermodynamic models (e.g. Peng–Robinson, NRTL, UNIQUAC)",
+    "Detailed and lumped reaction kinetic mechanisms",
+    "Steady-state and dynamic flowsheet models of process units",
+    "Computational fluid dynamics models of reactors, mixers and burners",
+    "Density functional theory models of catalytic surfaces",
+    "Data-driven soft sensors and model-predictive controllers"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods",
+    "method-mathematical-optimization",
+    "method-control-theory",
+    "method-molecular-simulation",
+    "method-multiscale-modeling",
+    "method-uncertainty-quantification"
+  ],
+  "toolIds": [
+    "tool-cantera",
+    "tool-aspen-plus",
+    "tool-dwsim",
+    "tool-openfoam",
+    "tool-quantum-espresso",
+    "tool-pyomo",
+    "tool-thermo-calc",
+    "tool-rdkit"
+  ],
+  "implementationIdeas": [
+    "Model a methane combustion or reforming mechanism in Cantera and study ignition delay versus temperature",
+    "Build a DWSIM flowsheet of a distillation train and minimize reboiler duty by varying reflux and feed stage",
+    "Fit NRTL binary interaction parameters to published vapor–liquid equilibrium data",
+    "Simulate dense-gas dispersion of a hypothetical release and compare with a Gaussian plume model"
+  ],
+  "researchOpportunities": [
+    "Machine-learned interatomic potentials that make catalyst screening affordable at realistic coverages",
+    "Automated retrosynthesis and reaction-condition prediction validated by robotic experimentation",
+    "Rigorous uncertainty quantification of kinetic mechanisms used in reactor design",
+    "Integrated process and heat-network optimization for electrified and hydrogen-based chemical routes"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-oil-and-gas",
+      "explanation": "Refineries and petrochemical complexes share feedstocks, process units and the same thermodynamic and process-simulation toolchain."
+    },
+    {
+      "id": "industry-materials-science",
+      "explanation": "Polymers, coatings and composites are chemical products whose properties are predicted with the same atomistic and mesoscale models."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Active ingredient manufacture is batch chemistry, using reaction engineering, crystallization modeling and process scheduling from the chemical industry."
+    },
+    {
+      "id": "industry-environmental-services",
+      "explanation": "Emissions treatment, waste handling and dispersion modeling connect chemical plants to environmental compliance services."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-chemicals-reactor-design",
+      "title": "Catalytic reactor design and kinetics",
+      "disciplineId": "discipline-computational-reaction-engineering",
+      "explanation": "Yield and selectivity depend on the interaction of reaction kinetics with heat and mass transport inside the reactor, which only coupled reaction-engineering models can predict across scales.",
+      "description": "Builds a kinetic mechanism from laboratory data, embeds it in a packed-bed or fluidized-bed reactor model with heat and mass transfer, and sizes the reactor for target conversion and selectivity.",
+      "method": "Kinetic mechanism regression with one- and two-dimensional reactor transport modeling",
+      "methodIds": ["method-differential-equations", "method-inverse-problems", "method-numerical-methods"],
+      "inputs": ["Laboratory rate measurements", "Catalyst properties and bed geometry", "Feed composition and temperature", "Thermodynamic property data"],
+      "outputs": ["Fitted kinetic parameters", "Conversion and selectivity profiles", "Reactor sizing and hot-spot predictions"],
+      "toolIds": ["tool-cantera", "tool-scipy", "tool-openfoam"]
+    },
+    {
+      "id": "application-chemicals-separation-design",
+      "title": "Distillation and separation train design",
+      "disciplineId": "discipline-computational-separation-processes",
+      "explanation": "Separations consume much of a plant's energy, and column design depends on phase equilibrium behavior that must be computed from thermodynamic models rather than assumed ideal.",
+      "description": "Selects thermodynamic models, simulates column sequences rigorously stage by stage, and optimizes reflux ratios, feed stages and heat integration to minimize energy at required purities.",
+      "method": "Rigorous stage-by-stage equilibrium modeling with sequence and heat-integration optimization",
+      "methodIds": ["method-numerical-methods", "method-mathematical-optimization"],
+      "inputs": ["Feed composition and conditions", "Product purity specifications", "Vapor–liquid equilibrium data", "Utility costs"],
+      "outputs": ["Column configurations and stage counts", "Energy duties", "Optimized separation sequence"],
+      "toolIds": ["tool-dwsim", "tool-aspen-plus", "tool-pyomo"]
+    },
+    {
+      "id": "application-chemicals-catalyst-screening",
+      "title": "First-principles catalyst screening",
+      "disciplineId": "discipline-computational-catalysis",
+      "explanation": "Catalyst activity is set by adsorption energies and barriers on specific surface sites, quantities that electronic-structure calculations can estimate before synthesis.",
+      "description": "Computes adsorption energies and transition states on candidate surfaces and alloys, builds scaling relations and volcano plots, and ranks materials for experimental testing.",
+      "method": "Density functional theory with nudged-elastic-band barrier calculations and microkinetic modeling",
+      "methodIds": ["method-molecular-simulation", "method-multiscale-modeling"],
+      "inputs": ["Candidate surface structures", "Adsorbate species", "Exchange-correlation functional settings", "Reaction conditions"],
+      "outputs": ["Adsorption and activation energies", "Predicted turnover frequencies", "Ranked catalyst candidates"],
+      "toolIds": ["tool-quantum-espresso", "tool-ase", "tool-vasp"]
+    },
+    {
+      "id": "application-chemicals-real-time-optimization",
+      "title": "Advanced process control and real-time optimization",
+      "disciplineId": "discipline-computational-process-optimization",
+      "explanation": "Continuous plants drift with feedstock and ambient conditions, so model-based control is needed to hold product quality while running near economic constraints.",
+      "description": "Identifies dynamic models from plant step tests, implements model predictive controllers on key units, and layers a steady-state economic optimizer that updates setpoints as prices and conditions change.",
+      "method": "System identification with model predictive control and economic steady-state optimization",
+      "methodIds": ["method-control-theory", "method-mathematical-optimization", "method-time-series-modeling"],
+      "inputs": ["Plant historian data", "Step-test responses", "Constraint limits", "Feed and product prices"],
+      "outputs": ["Dynamic process models", "Controller moves and setpoints", "Realized benefit estimates"],
+      "toolIds": ["tool-casadi", "tool-ipopt", "tool-statsmodels"]
+    },
+    {
+      "id": "application-chemicals-batch-scheduling",
+      "title": "Multi-product batch plant scheduling",
+      "disciplineId": "discipline-computational-scheduling",
+      "explanation": "Specialty plants make many products on shared reactors and dryers with changeovers and storage limits, a combinatorial problem that scheduling optimization handles far better than manual planning.",
+      "description": "Formulates production as a resource-constrained scheduling model with changeover times and shared utilities, and generates schedules that meet due dates while maximizing throughput.",
+      "method": "Mixed-integer scheduling with state-task network formulations",
+      "methodIds": ["method-mathematical-optimization", "method-constraint-programming", "method-discrete-event-simulation"],
+      "inputs": ["Recipes and processing times", "Equipment availability and compatibility", "Changeover matrices", "Order due dates"],
+      "outputs": ["Equipment-level schedules", "Makespan and utilization metrics", "Campaign plans"],
+      "toolIds": ["tool-gurobi", "tool-or-tools", "tool-pyomo"]
+    },
+    {
+      "id": "application-chemicals-process-safety",
+      "title": "Process hazard and dispersion analysis",
+      "disciplineId": "discipline-computational-safety-engineering",
+      "explanation": "Consequence modeling of releases, fires and runaway reactions is how plants demonstrate that protective systems and plant layout keep risk tolerable.",
+      "description": "Simulates release rates, dense-gas dispersion and thermal or overpressure effects for credible scenarios, and combines them with failure frequencies to produce risk contours and protection requirements.",
+      "method": "Source-term and dispersion modeling combined with quantitative risk assessment",
+      "methodIds": ["method-numerical-methods", "method-monte-carlo-simulation", "method-uncertainty-quantification"],
+      "inputs": ["Inventory and operating conditions", "Weather statistics", "Plant layout", "Equipment failure frequencies"],
+      "outputs": ["Concentration and overpressure footprints", "Individual and societal risk estimates", "Protective-layer recommendations"],
+      "toolIds": ["tool-openfoam", "tool-cantera", "tool-numpy"]
+    }
+  ],
+  "keywords": ["process simulation", "reaction engineering", "thermodynamics", "catalysis", "process control", "process safety"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

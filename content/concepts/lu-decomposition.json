@@ -1,0 +1,64 @@
+{
+  "id": "concept-lu-decomposition",
+  "slug": "lu-decomposition",
+  "name": "LU decomposition",
+  "aliases": [
+    "LU factorization",
+    "Gaussian elimination"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-numerical-linear-algebra"
+  ],
+  "plainDefinition": "Splitting a square matrix into a lower-triangular and an upper-triangular matrix so that systems of equations can be solved by easy forward and backward substitution.",
+  "scientificDefinition": "LU decomposition factors a matrix as PA = LU, where P is a permutation matrix, L is unit lower triangular and U is upper triangular; it is Gaussian elimination recorded as a factorization and costs about (2/3)n³ flops for a dense n × n matrix.",
+  "purpose": "It solves linear systems, computes determinants and inverts matrices, and once computed can be reused for many right-hand sides at O(n²) cost each.",
+  "howItWorks": "Eliminate entries below each pivot by subtracting multiples of the pivot row, storing the multipliers in L. Partial pivoting swaps rows so the largest available entry in the column becomes the pivot, controlling growth of entries. Blocked, recursive implementations use matrix–matrix kernels (BLAS-3) for cache efficiency; sparse versions use fill-reducing orderings.",
+  "whyItMatters": "It is the default dense direct solver in LAPACK, MATLAB's backslash and NumPy's solve, and the basis of the HPL benchmark that ranks supercomputers.",
+  "example": "Circuit simulators factor the nodal-analysis matrix once per Newton iteration and then solve for node voltages by forward and back substitution.",
+  "industryIds": [
+    "industry-electronics",
+    "industry-aerospace",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-qr-decomposition",
+    "concept-backward-error-analysis",
+    "concept-sparse-matrix",
+    "concept-condition-number"
+  ],
+  "methodIds": [
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Pivoted LU factorization",
+    "latex": "PA = LU, \\qquad Ax = b \\iff Ly = Pb,\\ Ux = y",
+    "description": "Factor once, then solve with forward substitution for y and back substitution for x.",
+    "variables": [
+      {
+        "symbol": "P",
+        "meaning": "permutation matrix"
+      },
+      {
+        "symbol": "L",
+        "meaning": "unit lower triangular factor"
+      },
+      {
+        "symbol": "U",
+        "meaning": "upper triangular factor"
+      }
+    ]
+  },
+  "limitations": "Partial pivoting is stable in practice but has exponential worst-case growth factors; dense LU scales as O(n³), and sparse LU can suffer heavy fill-in and parallel bottlenecks.",
+  "references": [],
+  "difficulty": "beginner",
+  "keywords": [
+    "Gaussian elimination",
+    "pivoting",
+    "triangular solve",
+    "LAPACK"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

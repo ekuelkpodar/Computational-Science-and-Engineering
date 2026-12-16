@@ -1,0 +1,91 @@
+{
+  "id": "concept-koopman-operator",
+  "slug": "koopman-operator",
+  "name": "Koopman operator",
+  "aliases": [],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-scientific-machine-learning"
+  ],
+  "plainDefinition": "A mathematical trick that turns a complicated nonlinear system into a linear one by looking at how measurements of the system, rather than the system's state itself, change over time.",
+  "scientificDefinition": "For a dynamical system x_{k+1} = F(x_k), the Koopman operator K acts linearly on observable functions g by Kg = g ∘ F; although infinite-dimensional, its spectrum (eigenvalues and eigenfunctions) characterizes the nonlinear dynamics. Dynamic mode decomposition (DMD), extended DMD and learned (deep) Koopman embeddings compute finite-dimensional approximations from data.",
+  "purpose": "It allows linear tools — spectral analysis, linear prediction, linear control design — to be applied to nonlinear systems directly from measurements.",
+  "howItWorks": "Collect snapshot pairs of observables, then solve a least-squares problem for the linear operator that best advances them one step (DMD). Eigenvalues give growth rates and frequencies of coherent modes; eigenvectors give spatial patterns. Neural-network autoencoders can learn observables in which the dynamics are approximately linear.",
+  "whyItMatters": "Koopman and DMD methods extract coherent structures from fluid flows, power-grid oscillations, neural recordings and epidemics, and they form a theoretical foundation for data-driven reduced-order modeling and control.",
+  "example": "Applying DMD to snapshots of flow behind a cylinder identifies the vortex-shedding frequency and its harmonics as eigenvalues on the unit circle, with corresponding modes showing the alternating vortex pattern.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-electricity",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-sparse-identification-of-nonlinear-dynamics",
+    "concept-reduced-order-model",
+    "concept-neural-ordinary-differential-equation"
+  ],
+  "methodIds": [
+    "method-dynamical-systems",
+    "method-model-reduction",
+    "method-scientific-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Koopman operator and DMD approximation",
+    "latex": "(\\mathcal{K} g)(x) = g(F(x)), \\qquad A = \\arg\\min_{A}\\|Y - AX\\|_F = Y X^{+}",
+    "description": "The Koopman operator advances observables; DMD approximates it by a matrix mapping snapshot matrix X to its successor Y.",
+    "variables": [
+      {
+        "symbol": "\\mathcal{K}",
+        "meaning": "Koopman operator"
+      },
+      {
+        "symbol": "g",
+        "meaning": "observable function"
+      },
+      {
+        "symbol": "F",
+        "meaning": "nonlinear flow map"
+      },
+      {
+        "symbol": "X, Y",
+        "meaning": "snapshot matrices at consecutive times"
+      },
+      {
+        "symbol": "X^{+}",
+        "meaning": "pseudoinverse"
+      }
+    ]
+  },
+  "limitations": "Finite-dimensional approximations may miss continuous spectra and can produce spurious eigenvalues; choosing observables is difficult for strongly nonlinear or chaotic systems, and DMD is sensitive to noise and to transients in the data.",
+  "references": [
+    {
+      "title": "Dynamic mode decomposition of numerical and experimental data",
+      "authors": [
+        "Peter J. Schmid"
+      ],
+      "year": 2010,
+      "type": "article",
+      "venue": "Journal of Fluid Mechanics",
+      "peerReviewed": true
+    },
+    {
+      "title": "Hamiltonian systems and transformation in Hilbert space",
+      "authors": [
+        "Bernard O. Koopman"
+      ],
+      "year": 1931,
+      "type": "article",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "DMD",
+    "dynamic mode decomposition",
+    "spectral analysis",
+    "data-driven dynamics"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,309 @@
+{
+  "id": "discipline-computational-reaction-kinetics",
+  "slug": "computational-reaction-kinetics",
+  "name": "Computational reaction kinetics",
+  "aliases": [
+    "Computational chemical kinetics",
+    "Kinetic modeling"
+  ],
+  "primaryCategoryId": "category-06",
+  "categoryIds": [
+    "category-06"
+  ],
+  "summary": "Computational reaction kinetics predicts rate constants from first principles and builds kinetic mechanisms that simulate how concentrations evolve in reacting chemical systems.",
+  "beginnerExplanation": "Knowing that a reaction can happen is not enough — we also need to know how fast. Engines, the atmosphere, chemical plants and living cells all contain hundreds of reactions running at once at different speeds. Computational reaction kinetics calculates the speed of individual reaction steps from the properties of molecules, then combines them into large models that predict how concentrations change over time — for example, how quickly a fuel ignites or how long a pollutant lasts in the air.",
+  "technicalExplanation": "Elementary-step rate constants are computed from potential energy surfaces using conventional and variational transition state theory with tunneling corrections (Wigner, Eckart, small-curvature), and for unimolecular and association reactions using RRKM theory coupled to the energy-grained master equation to capture pressure-dependent falloff and chemically activated pathways. High-accuracy barrier heights come from composite coupled-cluster protocols, and hindered-rotor and anharmonic treatments refine partition functions. Automated reaction mechanism generators (e.g. RMG) enumerate species and reactions using rate rules and group additivity, producing mechanisms of thousands of reactions. These are integrated as stiff ODE systems with implicit BDF or Rosenbrock solvers, coupled to reactor models (ignition, flames, plug flow). Sensitivity, rate-of-production and uncertainty analyses identify key reactions; mechanism reduction (directed relation graph, quasi-steady-state and partial-equilibrium approximations) yields compact models. At small scales, stochastic simulation with the chemical master equation and kinetic Monte Carlo describes fluctuations. Bayesian calibration against shock-tube, flow-reactor and flame data constrains parameters.",
+  "studies": "Rates and mechanisms of chemical reactions — elementary rate constants, pressure and temperature dependence, and the time evolution of complex reaction networks.",
+  "uses": [
+    "Computing rate constants for reactions lacking measurements",
+    "Building detailed combustion and pyrolysis mechanisms",
+    "Modeling atmospheric oxidation chemistry of pollutants",
+    "Simulating reactor performance and product distributions",
+    "Identifying rate-limiting steps through sensitivity analysis"
+  ],
+  "problemsSolved": [
+    "Missing or uncertain rate data for important reactions",
+    "Large, stiff mechanisms that are slow to simulate in CFD",
+    "Unknown pressure dependence of unimolecular reactions",
+    "Predicting pollutant formation such as NOx and soot in engines"
+  ],
+  "buildIdeas": [
+    "An Eyring/Wigner rate-constant calculator using Psi4 frequencies",
+    "A Cantera ignition-delay simulation with sensitivity analysis for a hydrogen–air mechanism",
+    "A Gillespie stochastic simulation of a small reaction network compared with ODE results",
+    "A one-well RRKM/master-equation model of a unimolecular decomposition"
+  ],
+  "inputs": [
+    "Potential energy surface data (energies, frequencies, barriers)",
+    "Reaction networks and thermochemical data",
+    "Initial conditions, temperature and pressure histories",
+    "Experimental kinetic measurements for validation"
+  ],
+  "outputs": [
+    "Temperature- and pressure-dependent rate constants",
+    "Detailed and reduced kinetic mechanisms",
+    "Concentration time histories, ignition delays and yields",
+    "Sensitivity and uncertainty rankings of reactions"
+  ],
+  "howItWorks": {
+    "inputs": "Quantum-chemical energetics, thermochemistry and reaction networks supply the kinetic ingredients.",
+    "model": "Transition state theory, RRKM/master-equation theory and mass-action rate laws describe elementary and network kinetics.",
+    "processing": "Rate constants are computed and fitted (e.g. modified Arrhenius), mechanisms assembled and integrated as stiff ODEs or stochastic simulations.",
+    "outputs": "Predicted time histories, rates and sensitivities are validated against experiments and used in reactor or atmospheric models."
+  },
+  "conceptIds": [
+    "concept-arrhenius-equation",
+    "concept-transition-state-theory",
+    "concept-rrkm-theory",
+    "concept-chemical-master-equation",
+    "concept-kinetic-monte-carlo",
+    "concept-rate-law",
+    "concept-potential-energy-surface",
+    "concept-intrinsic-reaction-coordinate",
+    "concept-microkinetic-modeling",
+    "concept-stiff-differential-equation"
+  ],
+  "mathematicalFoundationIds": [
+    "math-ordinary-differential-equations",
+    "math-statistical-mechanics",
+    "math-stochastic-processes",
+    "math-numerical-analysis",
+    "math-probability-theory"
+  ],
+  "algorithms": [
+    "Variational transition state theory with tunneling corrections",
+    "Energy-grained master equation solution",
+    "BDF and Rosenbrock stiff ODE integration",
+    "Gillespie stochastic simulation algorithm",
+    "Directed relation graph mechanism reduction"
+  ],
+  "models": [
+    "Modified Arrhenius rate expressions",
+    "Troe and PLOG pressure-dependence forms",
+    "Detailed elementary-reaction mechanisms",
+    "Quasi-steady-state reduced mechanisms"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-stochastic-modeling",
+    "method-uncertainty-quantification",
+    "method-numerical-methods",
+    "method-statistical-inference"
+  ],
+  "industries": [
+    {
+      "id": "industry-energy",
+      "explanation": "Gas-turbine, engine and burner designers use validated combustion mechanisms to predict efficiency, ignition and pollutant emissions."
+    },
+    {
+      "id": "industry-chemicals",
+      "explanation": "Pyrolysis, oxidation and polymerization processes are optimized using kinetic models for yield and safety."
+    },
+    {
+      "id": "industry-aerospace",
+      "explanation": "Rocket and scramjet propulsion modeling requires high-temperature kinetics of fuels and oxidizers."
+    },
+    {
+      "id": "industry-environmental-services",
+      "explanation": "Atmospheric lifetimes and secondary pollutant formation are predicted from kinetic mechanisms for regulatory assessment."
+    }
+  ],
+  "applications": [
+    "Combustion mechanism development for alternative fuels",
+    "Atmospheric oxidation mechanisms for volatile organic compounds",
+    "Steam-cracker yield prediction",
+    "Interstellar and planetary atmospheric chemistry",
+    "Thermal runaway and process safety analysis"
+  ],
+  "toolIds": [
+    "tool-cantera",
+    "tool-psi4",
+    "tool-orca",
+    "tool-scipy",
+    "tool-numpy",
+    "tool-python"
+  ],
+  "datasets": [
+    "NIST Chemical Kinetics Database",
+    "JPL/IUPAC evaluated atmospheric kinetic data",
+    "Shock-tube and flame-speed experimental data compilations"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-physical-chemistry",
+      "explanation": "Rate theories and statistical thermodynamics underlying kinetics come from physical chemistry."
+    },
+    {
+      "id": "discipline-computational-reaction-engineering",
+      "explanation": "Reactor engineering embeds kinetic mechanisms in models of industrial equipment."
+    },
+    {
+      "id": "discipline-computational-atmospheric-chemistry",
+      "explanation": "Atmospheric chemistry relies on large kinetic mechanisms for trace-gas oxidation."
+    },
+    {
+      "id": "discipline-computational-catalysis",
+      "explanation": "Catalytic kinetics extends reaction-kinetics methods to surface reactions."
+    },
+    {
+      "id": "discipline-stochastic-simulation",
+      "explanation": "Stochastic kinetic simulation methods are general stochastic-simulation techniques."
+    },
+    {
+      "id": "discipline-computational-fluid-dynamics",
+      "explanation": "Reacting-flow CFD couples kinetic mechanisms with transport to simulate flames and reactors."
+    }
+  ],
+  "prerequisites": [
+    "Chemical kinetics and thermodynamics",
+    "Ordinary differential equations and numerical integration",
+    "Quantum chemistry basics",
+    "Python or C++ programming"
+  ],
+  "prerequisiteIds": [
+    "math-ordinary-differential-equations",
+    "discipline-computational-physical-chemistry"
+  ],
+  "limitations": [
+    "Rate constants depend exponentially on barrier heights, so small electronic-structure errors produce large rate uncertainties.",
+    "Detailed mechanisms contain thousands of uncertain parameters, and agreement with limited data does not guarantee correctness.",
+    "Stiffness and size make full mechanisms too expensive for coupling with 3D CFD without reduction.",
+    "Collisional energy-transfer parameters for master equations are poorly known."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Kinetic modeling scientist",
+    "Combustion engineer",
+    "Atmospheric chemistry modeler",
+    "Process safety specialist"
+  ],
+  "computationalRequirements": "Rate-constant calculations need workstation-to-cluster quantum chemistry; mechanism simulations run quickly for 0D reactors but become expensive when coupled with CFD.",
+  "learningResources": [
+    {
+      "title": "Chemical Kinetics and Dynamics",
+      "type": "book",
+      "authors": [
+        "Jeffrey I. Steinfeld",
+        "Joseph S. Francisco",
+        "William L. Hase"
+      ]
+    },
+    {
+      "title": "Cantera documentation and examples",
+      "type": "documentation",
+      "provider": "Cantera"
+    },
+    {
+      "title": "Unimolecular Reactions",
+      "type": "book",
+      "authors": [
+        "Kenneth A. Holbrook",
+        "Michael J. Pilling",
+        "Struan H. Robertson"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Chemical Kinetics and Dynamics",
+      "authors": [
+        "Jeffrey I. Steinfeld",
+        "Joseph S. Francisco",
+        "William L. Hase"
+      ],
+      "year": 1999,
+      "type": "book",
+      "publisher": "Prentice Hall"
+    },
+    {
+      "title": "Current status of transition-state theory",
+      "authors": [
+        "Donald G. Truhlar",
+        "Bruce C. Garrett",
+        "Stephen J. Klippenstein"
+      ],
+      "year": 1996,
+      "type": "article",
+      "venue": "The Journal of Physical Chemistry",
+      "doi": "10.1021/jp953748q",
+      "peerReviewed": true
+    },
+    {
+      "title": "Exact stochastic simulation of coupled chemical reactions",
+      "authors": [
+        "Daniel T. Gillespie"
+      ],
+      "year": 1977,
+      "type": "article",
+      "venue": "The Journal of Physical Chemistry",
+      "doi": "10.1021/j100540a008",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Modified Arrhenius expression",
+      "latex": "k(T) = A\\,T^{n}\\,e^{-E_a/RT}",
+      "description": "Three-parameter fit of temperature-dependent rate constants used in kinetic mechanisms.",
+      "variables": [
+        {
+          "symbol": "A",
+          "meaning": "pre-exponential factor"
+        },
+        {
+          "symbol": "n",
+          "meaning": "temperature exponent"
+        },
+        {
+          "symbol": "E_a",
+          "meaning": "activation energy"
+        },
+        {
+          "symbol": "R",
+          "meaning": "gas constant"
+        },
+        {
+          "symbol": "T",
+          "meaning": "temperature"
+        }
+      ]
+    },
+    {
+      "name": "Mechanism ODE system",
+      "latex": "\\frac{d\\mathbf{c}}{dt} = \\mathbf{S}\\,\\mathbf{r}(\\mathbf{c},T)",
+      "description": "Species concentrations evolve according to the stoichiometric matrix times the vector of reaction rates.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{c}",
+          "meaning": "species concentrations"
+        },
+        {
+          "symbol": "\\mathbf{S}",
+          "meaning": "stoichiometric matrix"
+        },
+        {
+          "symbol": "\\mathbf{r}",
+          "meaning": "reaction rate vector"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-simulation",
+    "engine-numerical",
+    "engine-uncertainty-quantification",
+    "engine-dynamical-systems"
+  ],
+  "keywords": [
+    "rate constants",
+    "combustion kinetics",
+    "RRKM",
+    "master equation",
+    "stiff ODE",
+    "mechanism reduction",
+    "atmospheric chemistry"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

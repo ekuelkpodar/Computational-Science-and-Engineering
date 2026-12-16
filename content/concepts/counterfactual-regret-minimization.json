@@ -1,0 +1,92 @@
+{
+  "id": "concept-counterfactual-regret-minimization",
+  "slug": "counterfactual-regret-minimization",
+  "name": "Counterfactual regret minimization",
+  "aliases": [
+    "CFR"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-game-theory",
+    "discipline-computational-mechanism-design"
+  ],
+  "plainDefinition": "A self-play learning method that lets a computer find near-unbeatable strategies in card games like poker by repeatedly playing against itself and regretting choices it could have made differently.",
+  "scientificDefinition": "Counterfactual regret minimization (CFR; Zinkevich et al., 2007) decomposes total regret in an extensive-form game with imperfect information into counterfactual regrets at each information set, weighted by the opponents' reach probabilities, and applies regret matching locally; in two-player zero-sum games the average strategy profile converges to a Nash equilibrium with exploitability O(1/√T). Variants include CFR+, Monte Carlo CFR, discounted CFR and Deep CFR with neural-network function approximation.",
+  "purpose": "It computes equilibrium strategies for large imperfect-information games and underpins superhuman poker programs and security-game solvers.",
+  "howItWorks": "Traverse the game tree; at each information set compute counterfactual values of each action; accumulate positive regrets; set the current strategy proportional to positive cumulative regret (regret matching); average strategies over iterations. Abstraction groups similar hands and bet sizes; subgame solving refines strategies at play time.",
+  "whyItMatters": "It scaled equilibrium computation to games with on the order of 10^14 or more information sets, a feat impossible with linear programming.",
+  "example": "Libratus, built on CFR variants with abstraction and real-time subgame solving, defeated top professionals in heads-up no-limit Texas hold'em in 2017.",
+  "industryIds": [
+    "industry-artificial-intelligence",
+    "industry-cybersecurity",
+    "industry-media-and-entertainment"
+  ],
+  "relatedConceptIds": [
+    "concept-nash-equilibrium",
+    "concept-regret-bound",
+    "concept-correlated-equilibrium",
+    "concept-experience-weighted-attraction-learning"
+  ],
+  "methodIds": [
+    "method-game-theory",
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Regret matching at information set I",
+    "latex": "\\sigma^{T+1}(I,a) = \\frac{\\max\\big(R^T(I,a),0\\big)}{\\sum_{b}\\max\\big(R^T(I,b),0\\big)},\\qquad R^T(I,a) = \\sum_{t=1}^{T}\\pi_{-i}^{\\sigma^t}(I)\\big(v^{\\sigma^t}(I,a) - v^{\\sigma^t}(I)\\big)",
+    "description": "Next strategy is proportional to positive cumulative counterfactual regret.",
+    "variables": [
+      {
+        "symbol": "R^T(I,a)",
+        "meaning": "cumulative counterfactual regret of action a"
+      },
+      {
+        "symbol": "\\pi_{-i}",
+        "meaning": "opponents' reach probability"
+      },
+      {
+        "symbol": "v",
+        "meaning": "counterfactual value"
+      }
+    ]
+  },
+  "limitations": "Convergence guarantees hold for two-player zero-sum games; in multiplayer or general-sum games the average does not generally converge to Nash; abstraction can introduce exploitable errors; and memory requirements are large.",
+  "references": [
+    {
+      "title": "Regret Minimization in Games with Incomplete Information",
+      "authors": [
+        "Martin Zinkevich",
+        "Michael Johanson",
+        "Michael Bowling",
+        "Carmelo Piccione"
+      ],
+      "type": "article",
+      "year": 2007,
+      "venue": "Advances in Neural Information Processing Systems 20",
+      "peerReviewed": true
+    },
+    {
+      "title": "Superhuman AI for Heads-Up No-Limit Poker: Libratus Beats Top Professionals",
+      "authors": [
+        "Noam Brown",
+        "Tuomas Sandholm"
+      ],
+      "type": "article",
+      "year": 2018,
+      "venue": "Science",
+      "doi": "10.1126/science.aao1733",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "expert",
+  "keywords": [
+    "CFR",
+    "poker AI",
+    "imperfect information",
+    "self-play",
+    "regret matching"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

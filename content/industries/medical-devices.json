@@ -1,0 +1,264 @@
+{
+  "id": "industry-medical-devices",
+  "number": 35,
+  "slug": "medical-devices",
+  "name": "Medical devices",
+  "icon": "Stethoscope",
+  "overview": "The medical device industry designs, tests and manufactures products ranging from stents, implants and catheters to infusion pumps, imaging scanners, wearables and diagnostic software. Devices interact with living tissue and must be shown to be safe and effective before regulators clear them, so computational modeling is used to predict mechanical stresses, blood flow, heating and electrical behavior, to analyze imaging and physiological signals, and increasingly as in-silico evidence in regulatory submissions. Software itself is now a regulated device when it supports diagnosis or treatment.",
+  "problems": [
+    "Predicting fatigue life of implants and stents under millions of loading cycles",
+    "Assessing blood damage and thrombosis risk in pumps and valves",
+    "Ensuring MRI safety by limiting radio-frequency heating near implants",
+    "Detecting arrhythmias and other events reliably from wearable signals",
+    "Demonstrating model credibility for regulatory submissions",
+    "Designing patient-specific devices from imaging data"
+  ],
+  "datasets": [
+    "CT and MRI scans for anatomy reconstruction",
+    "Bench test data (fatigue, burst, flow loops)",
+    "ECG, PPG and accelerometer recordings from wearables",
+    "Device complaint and adverse event reports",
+    "Clinical trial outcome data",
+    "Material property test data for biomaterials"
+  ],
+  "models": [
+    "Finite element models of implants and tissue",
+    "Computational fluid dynamics of blood flow in devices",
+    "Electromagnetic models of RF heating (specific absorption rate)",
+    "Signal classification models for physiological data",
+    "Lumped-parameter cardiovascular circulation models",
+    "Reliability and risk models (FMEA, fault trees)"
+  ],
+  "methodIds": [
+    "method-multiphysics-modeling",
+    "method-differential-equations",
+    "method-signal-processing",
+    "method-machine-learning",
+    "method-uncertainty-quantification",
+    "method-verification-and-validation",
+    "method-inverse-problems"
+  ],
+  "toolIds": [
+    "tool-ansys",
+    "tool-comsol-multiphysics",
+    "tool-abaqus",
+    "tool-fenicsx",
+    "tool-3d-slicer",
+    "tool-simpleitk",
+    "tool-monai",
+    "tool-pytorch",
+    "tool-scipy",
+    "tool-openfoam"
+  ],
+  "implementationIdeas": [
+    "Segment an aorta from a public CT dataset in 3D Slicer and export a surface mesh for flow simulation",
+    "Run a finite element bending analysis of a simplified stent strut in FEniCSx and estimate peak strain",
+    "Build an arrhythmia classifier on a public ECG dataset and report sensitivity and specificity",
+    "Write a three-element Windkessel model in SciPy and fit it to a pressure waveform"
+  ],
+  "researchOpportunities": [
+    "In-silico clinical trials that use virtual patient cohorts to supplement or reduce human trials",
+    "Uncertainty quantification frameworks that establish model credibility for regulatory decisions",
+    "Patient-specific digital twins that guide device sizing and placement before surgery",
+    "Robust, explainable machine learning for wearable diagnostics across diverse populations"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-healthcare",
+      "explanation": "Devices are deployed in clinical care, and their performance and data feed healthcare decision-making."
+    },
+    {
+      "id": "industry-hospitals",
+      "explanation": "Hospitals are the main operational setting for imaging systems, monitors and surgical devices, and they generate post-market performance data."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Drug–device combination products such as inhalers, auto-injectors and drug-eluting stents require modeling both drug release and device mechanics."
+    },
+    {
+      "id": "industry-electronics",
+      "explanation": "Wearables, implantable electronics and imaging systems depend on low-power circuit and sensor design from the electronics industry."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-medical-devices-stent-fatigue",
+      "title": "Implant and stent structural fatigue analysis",
+      "disciplineId": "discipline-computational-medical-device-modeling",
+      "explanation": "Implants experience hundreds of millions of loading cycles in the body, and fatigue failures can be catastrophic, so stresses and strains must be predicted across worst-case anatomies and loads before bench testing.",
+      "description": "Computes stress and strain fields in stents, heart valves or orthopedic implants under crimping, deployment and cyclic physiological loads, and estimates fatigue safety factors.",
+      "method": "Nonlinear finite element analysis with superelastic or elastoplastic material models and fatigue criteria",
+      "methodIds": [
+        "method-multiphysics-modeling",
+        "method-numerical-methods",
+        "method-verification-and-validation"
+      ],
+      "inputs": [
+        "Device CAD geometry",
+        "Material constitutive data",
+        "Physiological loading conditions and vessel geometry"
+      ],
+      "outputs": [
+        "Stress and strain distributions",
+        "Fatigue safety factors",
+        "Critical locations for bench testing"
+      ],
+      "toolIds": [
+        "tool-abaqus",
+        "tool-ansys",
+        "tool-calculix"
+      ]
+    },
+    {
+      "id": "application-medical-devices-blood-pump-hemodynamics",
+      "title": "Blood flow and hemolysis prediction in devices",
+      "disciplineId": "discipline-computational-cardiovascular-engineering",
+      "explanation": "Pumps, valves and cannulas expose blood to shear stresses and stagnation zones that can rupture red cells or form clots, and these flow features are only visible through simulation.",
+      "description": "Simulates blood flow through ventricular assist devices, valves or catheters to quantify shear stress, residence time and predicted hemolysis.",
+      "method": "Computational fluid dynamics with non-Newtonian blood models and power-law hemolysis indices",
+      "methodIds": [
+        "method-differential-equations",
+        "method-multiphysics-modeling",
+        "method-verification-and-validation"
+      ],
+      "inputs": [
+        "Device flow-path geometry",
+        "Operating flow rates and speeds",
+        "Blood rheology parameters"
+      ],
+      "outputs": [
+        "Velocity and shear-stress fields",
+        "Hemolysis index",
+        "Stagnation and recirculation regions"
+      ],
+      "toolIds": [
+        "tool-openfoam",
+        "tool-ansys",
+        "tool-paraview"
+      ]
+    },
+    {
+      "id": "application-medical-devices-mri-safety",
+      "title": "MRI radio-frequency heating assessment for implants",
+      "disciplineId": "discipline-computational-electromagnetics",
+      "explanation": "Metallic implants can concentrate radio-frequency fields during MRI and heat surrounding tissue, so regulators require electromagnetic simulation to bound heating across scanner conditions.",
+      "description": "Computes induced electric fields and specific absorption rate around implants in human body models to set MRI-conditional labeling limits.",
+      "method": "Full-wave electromagnetic simulation coupled to the Pennes bioheat equation",
+      "methodIds": [
+        "method-multiphysics-modeling",
+        "method-differential-equations",
+        "method-uncertainty-quantification"
+      ],
+      "inputs": [
+        "Implant geometry and materials",
+        "Anatomical body models and tissue properties",
+        "MRI coil and field strength"
+      ],
+      "outputs": [
+        "Local SAR maps",
+        "Predicted temperature rise",
+        "Scan condition limits"
+      ],
+      "toolIds": [
+        "tool-comsol-multiphysics",
+        "tool-ansys"
+      ]
+    },
+    {
+      "id": "application-medical-devices-wearable-signal-analysis",
+      "title": "Wearable physiological signal analysis",
+      "disciplineId": "discipline-computational-signal-processing",
+      "explanation": "Wearable sensors record noisy, motion-corrupted signals, and reliable detection of heart rhythm or oxygen changes depends on filtering and feature extraction before any clinical claim can be made.",
+      "description": "Cleans ECG, PPG and accelerometer streams and detects events such as atrial fibrillation, falls or desaturation for alerts and reports.",
+      "method": "Digital filtering, beat detection and convolutional or recurrent neural network classifiers",
+      "methodIds": [
+        "method-signal-processing",
+        "method-machine-learning",
+        "method-time-series-modeling"
+      ],
+      "inputs": [
+        "Raw sensor signals",
+        "Annotated reference recordings",
+        "Device sampling characteristics"
+      ],
+      "outputs": [
+        "Detected events with confidence",
+        "Heart rate and rhythm metrics",
+        "Signal quality indicators"
+      ],
+      "toolIds": [
+        "tool-scipy",
+        "tool-pytorch",
+        "tool-numpy"
+      ]
+    },
+    {
+      "id": "application-medical-devices-patient-specific-planning",
+      "title": "Patient-specific anatomy reconstruction for device sizing",
+      "disciplineId": "discipline-computational-biomedical-imaging",
+      "explanation": "Correct device size and placement depend on each patient's anatomy, and imaging-based reconstruction turns scans into accurate 3D models that can be measured and simulated.",
+      "description": "Segments anatomy from CT or MRI, builds surface and volume meshes, and measures dimensions used to select or customize devices and plan procedures.",
+      "method": "Deep-learning image segmentation followed by mesh generation and geometric measurement",
+      "methodIds": [
+        "method-machine-learning",
+        "method-computational-geometry",
+        "method-scientific-visualization"
+      ],
+      "inputs": [
+        "CT or MRI volumes",
+        "Annotated training segmentations",
+        "Device size catalogs"
+      ],
+      "outputs": [
+        "3D anatomical models",
+        "Key dimensions and landmarks",
+        "Recommended device size"
+      ],
+      "toolIds": [
+        "tool-3d-slicer",
+        "tool-monai",
+        "tool-simpleitk",
+        "tool-gmsh"
+      ]
+    },
+    {
+      "id": "application-medical-devices-in-silico-credibility",
+      "title": "Model credibility and in-silico evidence for regulatory submission",
+      "disciplineId": "discipline-computational-regulatory-science",
+      "explanation": "Regulators accept simulation as evidence only when its credibility is demonstrated through verification, validation and uncertainty quantification proportional to the risk of the decision it informs.",
+      "description": "Plans and documents verification, validation and uncertainty quantification activities so computational results can support device safety claims in regulatory submissions.",
+      "method": "Risk-informed credibility assessment with code verification, validation comparisons and uncertainty propagation",
+      "methodIds": [
+        "method-verification-and-validation",
+        "method-uncertainty-quantification",
+        "method-statistical-inference"
+      ],
+      "inputs": [
+        "Computational model and its context of use",
+        "Bench and clinical comparator data",
+        "Input parameter uncertainties"
+      ],
+      "outputs": [
+        "Credibility evidence report",
+        "Validation metrics",
+        "Prediction intervals for quantities of interest"
+      ],
+      "toolIds": [
+        "tool-openturns",
+        "tool-salib",
+        "tool-chaospy"
+      ]
+    }
+  ],
+  "keywords": [
+    "medical devices",
+    "implants",
+    "in-silico trials",
+    "biomechanics",
+    "wearables",
+    "regulatory science"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

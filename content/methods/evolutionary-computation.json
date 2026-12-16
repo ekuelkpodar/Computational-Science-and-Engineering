@@ -1,0 +1,265 @@
+{
+  "id": "method-evolutionary-computation",
+  "number": 12,
+  "slug": "evolutionary-computation",
+  "name": "Evolutionary computation",
+  "icon": "Dna",
+  "definition": "Evolutionary computation is a cross-disciplinary family of population-based search and optimization methods inspired by natural selection—genetic algorithms, evolution strategies, genetic programming and differential evolution—reclassified in this atlas from a discipline into a method family because engineers, biologists and AI researchers apply the same algorithms across domains.",
+  "whatItDoes": "An evolutionary algorithm maintains a population of candidate solutions, evaluates each with a fitness function, selects better ones to reproduce, and creates offspring through recombination (crossover) and mutation. Over generations the population concentrates in promising regions without needing gradients, convexity or even a closed-form objective. Variants adapt their own search distributions (CMA-ES), evolve programs or formulas (genetic programming), or maintain diverse Pareto fronts for multi-objective design (NSGA-II), making them robust tools for rugged, discontinuous, multimodal or black-box problems.",
+  "whenToUse": [
+    "The objective is a black box (a simulation, experiment or legacy code) with no gradients",
+    "The landscape is multimodal, discontinuous or noisy so local gradient methods get trapped",
+    "Several conflicting objectives must be traded off and a Pareto front is wanted",
+    "Solutions are structured objects—programs, circuits, neural architectures, molecular graphs—rather than real vectors",
+    "Massive parallel evaluation is available, since population members can be evaluated independently"
+  ],
+  "whenNotToUse": [
+    "The problem is smooth and convex or has exploitable structure; gradient or LP/MIP solvers are vastly more efficient and give guarantees",
+    "Each evaluation is extremely expensive and only a few dozen are affordable; surrogate-based Bayesian optimization is more sample-efficient",
+    "Provable optimality or reproducible exact answers are required"
+  ],
+  "requiredData": [
+    "A solution representation (encoding) such as bit strings, real vectors, permutations or trees",
+    "A fitness or objective function, possibly multi-objective",
+    "Constraint-handling rules",
+    "Algorithm settings: population size, operators, rates and stopping criteria"
+  ],
+  "assumptions": [
+    "Better solutions tend to be found near combinations or perturbations of good solutions (some exploitable landscape structure)",
+    "The fitness function measures what is actually desired; evolutionary search will exploit any loophole",
+    "Enough evaluations are affordable for the population to explore and converge"
+  ],
+  "mathematicalFoundationIds": [
+    "math-optimization-theory",
+    "math-probability-theory",
+    "math-combinatorics",
+    "math-stochastic-processes",
+    "math-statistics"
+  ],
+  "costConsiderations": "Total cost is roughly population size times generations times evaluation cost, often thousands to millions of fitness evaluations. Evaluations parallelize trivially across cores, GPUs or clusters. Algorithm overhead is small except for CMA-ES covariance updates (O(n^2) per sample, O(n^3) for decompositions) and non-dominated sorting in many-objective problems. Repeated runs with different seeds are necessary because results are stochastic.",
+  "outputs": [
+    "Best-found solutions and fitness histories",
+    "Pareto fronts for multi-objective problems",
+    "Populations showing diversity of good designs",
+    "Evolved programs or symbolic expressions",
+    "Convergence statistics over independent runs"
+  ],
+  "applications": [
+    "Antenna and aerodynamic shape design (e.g. evolved antennas for NASA's ST5 mission)",
+    "Multi-objective engineering design trading weight, cost and performance",
+    "Symbolic regression to discover interpretable equations from data",
+    "Neural architecture search and hyperparameter optimization",
+    "Scheduling and timetabling problems with complex constraints",
+    "Protein and molecular design with evolutionary search over sequences or graphs"
+  ],
+  "industryIds": [
+    "industry-aerospace",
+    "industry-automotive",
+    "industry-industrial-manufacturing",
+    "industry-pharmaceuticals",
+    "industry-electronics",
+    "industry-artificial-intelligence",
+    "industry-energy"
+  ],
+  "toolIds": [
+    "tool-deap",
+    "tool-pymoo",
+    "tool-optuna",
+    "tool-scipy",
+    "tool-pysr",
+    "tool-python",
+    "tool-matlab"
+  ],
+  "educationalExamples": [
+    "Evolve a bit string to match a target phrase (the 'weasel' program) and study how mutation rate affects speed",
+    "Use a genetic algorithm to solve a 30-city traveling salesman problem with order crossover",
+    "Run NSGA-II in pymoo on the ZDT1 benchmark and plot the Pareto front",
+    "Use genetic-programming symbolic regression to rediscover Kepler's third law from planetary data"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-genetic-algorithm",
+      "name": "Genetic algorithm",
+      "description": "Holland's population-based search with selection (tournament, roulette), crossover and mutation on encoded chromosomes; the archetypal evolutionary algorithm.",
+      "useCase": "Combinatorial and mixed discrete–continuous design problems",
+      "complexity": "O(population × generations) fitness evaluations"
+    },
+    {
+      "id": "algorithm-evolution-strategies",
+      "name": "Evolution strategies",
+      "description": "Real-valued evolutionary algorithms using Gaussian mutation with self-adapted step sizes, in (mu, lambda) or (mu + lambda) selection schemes.",
+      "useCase": "Continuous engineering parameter optimization"
+    },
+    {
+      "id": "algorithm-cma-es",
+      "name": "CMA-ES",
+      "description": "Covariance Matrix Adaptation Evolution Strategy adapts the full covariance of a multivariate Gaussian search distribution from successful steps, learning variable scaling and correlations; state of the art for ill-conditioned black-box continuous problems.",
+      "useCase": "Black-box continuous optimization with up to a few hundred variables",
+      "complexity": "O(n^2) per sample for covariance updates"
+    },
+    {
+      "id": "algorithm-differential-evolution",
+      "name": "Differential evolution",
+      "description": "Creates trial vectors by adding scaled differences of population members to a base vector, followed by crossover and greedy selection; few control parameters.",
+      "useCase": "Continuous global optimization, e.g. calibrating model parameters"
+    },
+    {
+      "id": "algorithm-genetic-programming",
+      "name": "Genetic programming",
+      "description": "Evolves computer programs or expression trees with subtree crossover and mutation, used for symbolic regression and automatic program synthesis.",
+      "useCase": "Discovering interpretable formulas and controllers"
+    },
+    {
+      "id": "algorithm-nsga-ii",
+      "name": "NSGA-II multi-objective optimization",
+      "description": "Ranks the population by non-dominated sorting and preserves spread with crowding distance, producing an approximation of the Pareto front in a single run.",
+      "useCase": "Engineering trade-off studies with two or three objectives",
+      "complexity": "O(M N^2) per generation for M objectives and N individuals"
+    },
+    {
+      "id": "algorithm-estimation-of-distribution-algorithms",
+      "name": "Estimation of distribution algorithms",
+      "description": "Replace crossover and mutation with fitting and sampling a probabilistic model (e.g. Bayesian network) of the selected individuals.",
+      "useCase": "Problems with strong variable interactions that crossover disrupts"
+    },
+    {
+      "id": "algorithm-neuroevolution",
+      "name": "Neuroevolution",
+      "description": "Evolves neural network weights and/or topologies (e.g. NEAT) instead of training them by backpropagation.",
+      "useCase": "Reinforcement learning tasks with sparse rewards and architecture search"
+    },
+    {
+      "id": "algorithm-memetic-algorithms",
+      "name": "Memetic algorithms",
+      "description": "Hybridize evolutionary global search with local search refinement of individuals.",
+      "useCase": "Hard combinatorial problems such as vehicle routing and scheduling"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-mathematical-optimization",
+    "method-swarm-intelligence",
+    "method-machine-learning",
+    "method-agent-based-modeling",
+    "method-constraint-programming"
+  ],
+  "equations": [
+    {
+      "name": "CMA-ES sampling distribution",
+      "latex": "x_k^{(g+1)} \\sim m^{(g)} + \\sigma^{(g)} \\mathcal{N}\\big(0, C^{(g)}\\big), \\quad k = 1,\\dots,\\lambda",
+      "description": "Each generation samples lambda offspring from a Gaussian around the mean with adaptive step size sigma and covariance C, which are updated from the best offspring.",
+      "variables": [
+        {
+          "symbol": "m",
+          "meaning": "distribution mean"
+        },
+        {
+          "symbol": "\\sigma",
+          "meaning": "global step size"
+        },
+        {
+          "symbol": "C",
+          "meaning": "covariance matrix"
+        },
+        {
+          "symbol": "\\lambda",
+          "meaning": "offspring population size"
+        }
+      ]
+    },
+    {
+      "name": "Differential evolution mutation",
+      "latex": "v_i = x_{r_1} + F\\,(x_{r_2} - x_{r_3})",
+      "description": "A mutant vector is formed by adding a scaled difference of two random population members to a third.",
+      "variables": [
+        {
+          "symbol": "x_{r_k}",
+          "meaning": "distinct random population members"
+        },
+        {
+          "symbol": "F",
+          "meaning": "differential weight, typically between 0.4 and 1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Adaptation in Natural and Artificial Systems",
+      "authors": [
+        "John H. Holland"
+      ],
+      "year": 1975,
+      "type": "book",
+      "publisher": "University of Michigan Press"
+    },
+    {
+      "title": "Genetic Algorithms in Search, Optimization, and Machine Learning",
+      "authors": [
+        "David E. Goldberg"
+      ],
+      "year": 1989,
+      "type": "book",
+      "publisher": "Addison-Wesley"
+    },
+    {
+      "title": "A fast and elitist multiobjective genetic algorithm: NSGA-II",
+      "authors": [
+        "Kalyanmoy Deb",
+        "Amrit Pratap",
+        "Sameer Agarwal",
+        "T. Meyarivan"
+      ],
+      "year": 2002,
+      "type": "article",
+      "venue": "IEEE Transactions on Evolutionary Computation",
+      "peerReviewed": true,
+      "doi": "10.1109/4235.996017"
+    },
+    {
+      "title": "Completely derandomized self-adaptation in evolution strategies",
+      "authors": [
+        "Nikolaus Hansen",
+        "Andreas Ostermeier"
+      ],
+      "year": 2001,
+      "type": "article",
+      "venue": "Evolutionary Computation",
+      "peerReviewed": true,
+      "doi": "10.1162/106365601750190398"
+    },
+    {
+      "title": "Differential evolution – a simple and efficient heuristic for global optimization over continuous spaces",
+      "authors": [
+        "Rainer Storn",
+        "Kenneth Price"
+      ],
+      "year": 1997,
+      "type": "article",
+      "venue": "Journal of Global Optimization",
+      "peerReviewed": true,
+      "doi": "10.1023/A:1008202821328"
+    },
+    {
+      "title": "Introduction to Evolutionary Computing",
+      "authors": [
+        "A. E. Eiben",
+        "J. E. Smith"
+      ],
+      "year": 2015,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "genetic algorithm",
+    "evolution strategies",
+    "CMA-ES",
+    "genetic programming",
+    "multi-objective",
+    "metaheuristics"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

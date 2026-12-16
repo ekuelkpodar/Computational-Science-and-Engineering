@@ -1,0 +1,82 @@
+{
+  "id": "concept-probability-calibration",
+  "slug": "probability-calibration",
+  "name": "Probability calibration",
+  "aliases": [
+    "Calibration of risk predictions",
+    "Reliability of predicted probabilities"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-clinical-medicine",
+    "discipline-computational-diagnostics",
+    "discipline-computational-precision-medicine"
+  ],
+  "plainDefinition": "A model is well calibrated when its predicted chances match what actually happens: among patients told they have a 20% risk, about 20 out of 100 should experience the event.",
+  "scientificDefinition": "Calibration is the agreement between predicted probabilities p̂ and observed event frequencies, formally P(Y=1 | p̂ = p) = p for all p; it is assessed by calibration-in-the-large, the calibration slope and intercept from logistic recalibration, and smoothed reliability curves.",
+  "purpose": "To ensure that absolute risk estimates, not just rankings of patients, can be trusted for threshold-based decisions and counseling.",
+  "howItWorks": "Predictions are grouped or smoothed, and the observed event rate is plotted against the mean predicted risk. Regressing the outcome on the logit of the prediction yields an intercept (overall over- or under-prediction) and slope (predictions too extreme if below 1). Miscalibrated models can be corrected with intercept updating, logistic recalibration, Platt scaling or isotonic regression.",
+  "whyItMatters": "A model with excellent discrimination can still be dangerously miscalibrated in a new hospital, leading to systematic over- or under-treatment when fixed risk thresholds are applied.",
+  "example": "A sepsis model developed where prevalence is 10% may over-predict when deployed in a hospital with 4% prevalence; updating its intercept restores calibration-in-the-large without changing patient rankings.",
+  "industryIds": [
+    "industry-hospitals",
+    "industry-healthcare",
+    "industry-insurance"
+  ],
+  "relatedConceptIds": [
+    "concept-clinical-prediction-model",
+    "concept-receiver-operating-characteristic-curve",
+    "concept-dataset-shift",
+    "concept-decision-curve-analysis"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-verification-and-validation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Logistic recalibration",
+    "latex": "\\operatorname{logit} P(Y=1) = a + b\\,\\operatorname{logit}(\\hat{p})",
+    "description": "An intercept a of 0 and slope b of 1 indicate ideal calibration; b < 1 suggests overfitting.",
+    "variables": [
+      {
+        "symbol": "\\hat{p}",
+        "meaning": "original predicted probability"
+      },
+      {
+        "symbol": "a",
+        "meaning": "calibration intercept"
+      },
+      {
+        "symbol": "b",
+        "meaning": "calibration slope"
+      }
+    ]
+  },
+  "limitations": "Calibration assessment needs reasonably large validation samples; binned statistics such as the Hosmer–Lemeshow test depend on arbitrary grouping and have low power.",
+  "references": [
+    {
+      "title": "Calibration: the Achilles heel of predictive analytics",
+      "authors": [
+        "Ben Van Calster",
+        "David J. McLernon",
+        "Maarten van Smeden",
+        "Laure Wynants",
+        "Ewout W. Steyerberg"
+      ],
+      "year": 2019,
+      "type": "article",
+      "venue": "BMC Medicine",
+      "doi": "10.1186/s12916-019-1466-7",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "calibration slope",
+    "reliability diagram",
+    "recalibration"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

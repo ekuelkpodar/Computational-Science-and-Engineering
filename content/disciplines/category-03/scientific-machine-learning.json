@@ -1,0 +1,316 @@
+{
+  "id": "discipline-scientific-machine-learning",
+  "slug": "scientific-machine-learning",
+  "name": "Scientific machine learning",
+  "acronym": "SciML",
+  "aliases": [
+    "Physics-aware machine learning",
+    "Scientific ML"
+  ],
+  "primaryCategoryId": "category-03",
+  "categoryIds": [
+    "category-03"
+  ],
+  "summary": "Scientific machine learning combines machine learning with differential equations, numerical solvers and physical knowledge to build fast, data-efficient and physically consistent models of scientific systems.",
+  "beginnerExplanation": "Ordinary machine learning learns patterns purely from examples, which works poorly when data are scarce or the model must respect laws like conservation of energy. Scientific machine learning mixes the two worlds: neural networks are trained alongside the equations scientists already know. The result can fill gaps in measurements, discover missing equations, or create fast stand-ins for slow simulations — for example predicting airflow over a new wing in a second instead of hours.",
+  "technicalExplanation": "Scientific machine learning (SciML) integrates learning with numerical analysis and domain physics. Core approaches include physics-informed neural networks that penalize PDE residuals computed by automatic differentiation; neural operators (DeepONet, Fourier neural operators) that learn solution operators between function spaces; neural and universal differential equations trained with adjoint sensitivity methods; sparse regression (SINDy) and symbolic regression for equation discovery; Koopman and dynamic-mode-decomposition approaches for linear embeddings of nonlinear dynamics; and differentiable simulators that expose gradients for calibration, control and hybrid closure learning (e.g. learned subgrid turbulence models). Inductive biases such as symmetry equivariance, conservation and Hamiltonian structure improve generalization. Key numerical concerns are spectral bias, stiffness, stability of autoregressive rollouts, generalization outside training distributions, and rigorous error estimation; uncertainty quantification via Bayesian neural networks, ensembles or Gaussian processes, and multi-fidelity training that blends cheap and expensive simulations, are active topics. Frameworks such as JAX, PyTorch, Julia's SciML ecosystem, DeepXDE and PhysicsNeMo support these workflows.",
+  "studies": "Methods that embed scientific knowledge — differential equations, conservation laws, symmetries, numerical solvers — into machine-learning models, and the use of learning to accelerate, calibrate or discover scientific models.",
+  "uses": [
+    "Building fast surrogate models of expensive simulations for design and uncertainty quantification",
+    "Solving inverse problems by combining sparse measurements with governing equations",
+    "Discovering governing equations and closure terms from experimental data",
+    "Learning subgrid-scale or constitutive models inside numerical solvers",
+    "Calibrating simulator parameters with gradients from differentiable solvers"
+  ],
+  "problemsSolved": [
+    "Simulations too slow for many-query tasks such as optimization and real-time control",
+    "Purely data-driven models that violate physical laws or fail to extrapolate",
+    "Incomplete mechanistic models with unknown terms or parameters",
+    "Sparse, noisy experimental data that cannot constrain black-box models alone"
+  ],
+  "buildIdeas": [
+    "A PINN in DeepXDE that infers the diffusivity of a 1D heat equation from noisy data",
+    "A Fourier neural operator trained on Darcy-flow solutions, compared against the numerical solver",
+    "A PySINDy model that rediscovers the Lorenz equations from simulated trajectories",
+    "A universal differential equation for an epidemic model with a learned contact-rate term"
+  ],
+  "inputs": [
+    "Simulation outputs and experimental measurements",
+    "Governing equations, conservation laws and symmetries",
+    "Boundary and initial conditions, parameter ranges",
+    "Numerical solver code (ideally differentiable)"
+  ],
+  "outputs": [
+    "Trained surrogates and neural operators",
+    "Discovered equations and closure models",
+    "Calibrated parameters with uncertainty estimates",
+    "Fast predictions of fields and trajectories"
+  ],
+  "howItWorks": {
+    "inputs": "High-fidelity simulation data, measurements and known physics define the learning task.",
+    "model": "Neural networks, operators or sparse libraries constrained by PDE residuals, symmetries or embedded solvers.",
+    "processing": "Models are trained with automatic differentiation and adjoint gradients, validated against held-out solver runs and experiments.",
+    "outputs": "The trained model provides rapid predictions, inferred parameters or interpretable equations for downstream science and engineering."
+  },
+  "conceptIds": [
+    "concept-physics-informed-neural-network",
+    "concept-fourier-neural-operator",
+    "concept-neural-ordinary-differential-equation",
+    "concept-sparse-identification-of-nonlinear-dynamics",
+    "concept-differentiable-simulation",
+    "concept-koopman-operator",
+    "concept-automatic-differentiation",
+    "concept-surrogate-model"
+  ],
+  "mathematicalFoundationIds": [
+    "math-partial-differential-equations",
+    "math-numerical-analysis",
+    "math-linear-algebra",
+    "math-optimization-theory",
+    "math-functional-analysis",
+    "math-dynamical-systems-theory"
+  ],
+  "algorithms": [
+    "Physics-informed loss training (Adam + L-BFGS)",
+    "Adjoint sensitivity analysis",
+    "Sequentially thresholded least squares (SINDy)",
+    "Dynamic mode decomposition",
+    "DeepONet and FNO training"
+  ],
+  "models": [
+    "Physics-informed neural networks",
+    "Neural operators (FNO, DeepONet)",
+    "Neural and universal differential equations",
+    "Hybrid solver–ML closure models"
+  ],
+  "methodIds": [
+    "method-scientific-machine-learning",
+    "method-machine-learning",
+    "method-differential-equations",
+    "method-inverse-problems",
+    "method-model-reduction",
+    "method-uncertainty-quantification"
+  ],
+  "industries": [
+    {
+      "id": "industry-aerospace",
+      "explanation": "Learned surrogates of CFD and structural solvers accelerate design-space exploration and enable digital twins of engines and airframes."
+    },
+    {
+      "id": "industry-weather-forecasting",
+      "explanation": "Neural weather models and learned parameterizations promise faster forecasts and better representation of unresolved processes."
+    },
+    {
+      "id": "industry-energy",
+      "explanation": "Surrogates of reservoir, battery and plasma simulations support optimization and real-time control under uncertainty."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Universal differential equations combine pharmacokinetic models with learned components to fit sparse patient data."
+    },
+    {
+      "id": "industry-industrial-manufacturing",
+      "explanation": "Physics-constrained models of processes such as additive manufacturing predict defects quickly enough for in-process control."
+    }
+  ],
+  "applications": [
+    "Real-time surrogate CFD for design optimization",
+    "Inverse estimation of material or tissue properties",
+    "Learned turbulence closures in RANS and LES",
+    "Neural-operator weather and climate emulators",
+    "Equation discovery from experimental time series"
+  ],
+  "toolIds": [
+    "tool-deepxde",
+    "tool-neuraloperator",
+    "tool-pysindy",
+    "tool-sciml",
+    "tool-jax",
+    "tool-diffrax"
+  ],
+  "datasets": [
+    "PDEBench benchmark datasets",
+    "The Well collection of physics simulation data",
+    "Johns Hopkins Turbulence Databases",
+    "WeatherBench"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-physics-informed-machine-learning",
+      "explanation": "Physics-informed ML is a central branch of SciML focused on embedding physical laws into learning objectives."
+    },
+    {
+      "id": "discipline-neural-operators",
+      "explanation": "Neural operators learn mappings between function spaces and are a key SciML tool for parametric PDEs."
+    },
+    {
+      "id": "discipline-scientific-computing",
+      "explanation": "SciML relies on numerical methods for training data, validation and hybrid solver–network models."
+    },
+    {
+      "id": "discipline-deep-learning",
+      "explanation": "Deep-learning architectures and optimizers provide the trainable components of SciML models."
+    },
+    {
+      "id": "discipline-uncertainty-quantification",
+      "explanation": "SciML surrogates are frequently used to make UQ affordable and must themselves have quantified errors."
+    },
+    {
+      "id": "discipline-ai-assisted-simulation",
+      "explanation": "AI-assisted simulation applies SciML surrogates and closures inside production simulation workflows."
+    }
+  ],
+  "prerequisites": [
+    "Differential equations and numerical methods",
+    "Linear algebra and calculus",
+    "Machine learning and neural networks",
+    "Python with PyTorch or JAX, or Julia"
+  ],
+  "prerequisiteIds": [
+    "math-partial-differential-equations",
+    "math-numerical-analysis",
+    "discipline-machine-learning",
+    "discipline-numerical-differential-equations"
+  ],
+  "limitations": [
+    "Learned models can fail silently outside the range of their training data, especially for extrapolation in parameters or time.",
+    "Training PINNs and operators can be slow and unstable for stiff, multiscale or chaotic problems.",
+    "Generating enough high-fidelity training data can cost as much as the simulations the surrogate is meant to replace.",
+    "Error bounds comparable to classical numerical analysis are usually unavailable."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Scientific machine-learning engineer",
+    "Computational scientist",
+    "Simulation and digital-twin engineer",
+    "Research scientist in AI for science"
+  ],
+  "computationalRequirements": "Training requires GPUs (from one workstation GPU for 2D problems to multi-GPU clusters for 3D operators); generating training data may need HPC simulation campaigns.",
+  "learningResources": [
+    {
+      "title": "Data-Driven Science and Engineering",
+      "type": "book",
+      "authors": [
+        "Steven L. Brunton",
+        "J. Nathan Kutz"
+      ]
+    },
+    {
+      "title": "DeepXDE documentation",
+      "type": "documentation",
+      "provider": "DeepXDE developers"
+    },
+    {
+      "title": "SciML documentation and tutorials",
+      "type": "documentation",
+      "provider": "SciML Open Source Scientific Machine Learning"
+    }
+  ],
+  "references": [
+    {
+      "title": "Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations",
+      "authors": [
+        "Maziar Raissi",
+        "Paris Perdikaris",
+        "George E. Karniadakis"
+      ],
+      "year": 2019,
+      "type": "article",
+      "venue": "Journal of Computational Physics",
+      "peerReviewed": true
+    },
+    {
+      "title": "Physics-informed machine learning",
+      "authors": [
+        "George E. Karniadakis",
+        "Ioannis G. Kevrekidis",
+        "Lu Lu",
+        "Paris Perdikaris",
+        "Sifan Wang",
+        "Liu Yang"
+      ],
+      "year": 2021,
+      "type": "review",
+      "venue": "Nature Reviews Physics",
+      "peerReviewed": true
+    },
+    {
+      "title": "Discovering governing equations from data by sparse identification of nonlinear dynamical systems",
+      "authors": [
+        "Steven L. Brunton",
+        "Joshua L. Proctor",
+        "J. Nathan Kutz"
+      ],
+      "year": 2016,
+      "type": "article",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "peerReviewed": true
+    },
+    {
+      "title": "Data-Driven Science and Engineering: Machine Learning, Dynamical Systems, and Control",
+      "authors": [
+        "Steven L. Brunton",
+        "J. Nathan Kutz"
+      ],
+      "year": 2019,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Physics-informed loss",
+      "latex": "\\mathcal{L}(\\theta) = \\mathcal{L}_{\\mathrm{data}}(\\theta) + \\lambda \\frac{1}{N_r}\\sum_{j=1}^{N_r}\\big\\|\\mathcal{N}[u_\\theta](x_j)\\big\\|^2",
+      "description": "Data misfit plus a weighted penalty on the residual of the governing differential operator at collocation points.",
+      "variables": [
+        {
+          "symbol": "u_\\theta",
+          "meaning": "neural approximation of the solution"
+        },
+        {
+          "symbol": "\\mathcal{N}",
+          "meaning": "differential operator"
+        },
+        {
+          "symbol": "\\lambda",
+          "meaning": "residual weight"
+        },
+        {
+          "symbol": "N_r",
+          "meaning": "number of collocation points"
+        }
+      ]
+    },
+    {
+      "name": "Universal differential equation",
+      "latex": "\\frac{du}{dt} = f_{\\mathrm{known}}(u, t; p) + \\mathrm{NN}_\\theta(u, t)",
+      "description": "Mechanistic dynamics augmented by a neural network that learns missing physics.",
+      "variables": [
+        {
+          "symbol": "f_{\\mathrm{known}}",
+          "meaning": "known mechanistic terms with parameters p"
+        },
+        {
+          "symbol": "\\mathrm{NN}_\\theta",
+          "meaning": "neural network correction"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-scientific-machine-learning",
+    "engine-numerical",
+    "engine-uncertainty-quantification",
+    "engine-symbolic-regression"
+  ],
+  "keywords": [
+    "PINNs",
+    "neural operators",
+    "surrogate models",
+    "equation discovery",
+    "differentiable programming"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

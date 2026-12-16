@@ -1,0 +1,159 @@
+{
+  "id": "industry-investment-management",
+  "number": 29,
+  "slug": "investment-management",
+  "name": "Investment management",
+  "icon": "TrendingUp",
+  "overview": "Investment managers allocate client capital across assets and strategies, aiming to deliver returns against benchmarks and liabilities within risk and mandate constraints. Computation runs through the whole process: factor models explain and forecast the covariance of returns, portfolio construction turns views into holdings under transaction cost and constraint sets, backtesting evaluates strategies while guarding against overfitting, performance attribution explains results, and liability-driven investors simulate asset and liability paths over decades. The central methodological difficulty is that financial data are noisy, non-stationary and limited, so model validation discipline matters more than model complexity.",
+  "problems": [
+    "Estimating expected returns and risk from short, noisy, non-stationary data",
+    "Constructing portfolios that respect mandate, liquidity and turnover constraints",
+    "Avoiding overfitting when backtesting strategies over limited history",
+    "Attributing realized performance to decisions rather than luck",
+    "Matching assets to long-dated liabilities for pensions and insurers",
+    "Incorporating sustainability and climate criteria without unintended factor bets"
+  ],
+  "datasets": [
+    "Security price, return and corporate action histories",
+    "Fundamental financial statement data",
+    "Factor and benchmark index constituent data",
+    "Transaction cost and liquidity measures",
+    "Macroeconomic and rates data",
+    "Environmental and governance disclosures and emissions data"
+  ],
+  "models": [
+    "Multi-factor risk models with covariance shrinkage",
+    "Mean-variance, Black–Litterman and robust portfolio optimization models",
+    "Transaction cost and market impact models",
+    "Regime-switching and stochastic volatility return models",
+    "Asset-liability simulation models for long horizons",
+    "Brinson and factor-based performance attribution models"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-statistical-inference",
+    "method-time-series-modeling",
+    "method-stochastic-modeling",
+    "method-monte-carlo-simulation",
+    "method-machine-learning",
+    "method-linear-algebra"
+  ],
+  "toolIds": [
+    "tool-pyportfolioopt",
+    "tool-cvxpy",
+    "tool-statsmodels",
+    "tool-arch",
+    "tool-quantecon",
+    "tool-pandas",
+    "tool-numpy",
+    "tool-scikit-learn"
+  ],
+  "implementationIdeas": [
+    "Estimate a covariance matrix with Ledoit–Wolf shrinkage and compare out-of-sample portfolio risk against the sample estimate",
+    "Implement mean-variance optimization with turnover and sector constraints in CVXPY",
+    "Build a walk-forward backtest with purged cross-validation and report deflated performance statistics",
+    "Simulate a pension fund's funded ratio over 30 years under stochastic asset and liability scenarios"
+  ],
+  "researchOpportunities": [
+    "Statistical methods that quantify and correct for multiple-testing bias in strategy research",
+    "Covariance and expected-return estimation that remains stable across regime changes",
+    "Portfolio construction under climate transition scenarios with explicit factor neutrality",
+    "Reliable measurement of capacity and crowding effects in systematic strategies"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-financial-services",
+      "explanation": "Pricing, execution and risk analytics used by managers are produced within the broader financial services industry."
+    },
+    {
+      "id": "industry-banking",
+      "explanation": "Banks provide custody, financing and trading services, and their treasury portfolios use similar allocation models."
+    },
+    {
+      "id": "industry-insurance",
+      "explanation": "Insurers are major institutional investors whose asset-liability management shares methods with pension investing."
+    },
+    {
+      "id": "industry-commercial-real-estate",
+      "explanation": "Real estate is an allocation sleeve whose illiquidity and appraisal-based returns require adapted risk modeling."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-investment-management-portfolio-construction",
+      "title": "Portfolio construction and rebalancing",
+      "disciplineId": "discipline-computational-portfolio-optimization",
+      "explanation": "Translating return views into holdings subject to risk, turnover, liquidity and mandate constraints is a constrained optimization problem whose structure determines realized risk.",
+      "description": "Optimizes holdings against expected returns and a risk model with constraints on exposures, turnover and transaction cost, and produces rebalancing trade lists.",
+      "method": "Constrained mean-variance and robust optimization with transaction cost penalties",
+      "methodIds": ["method-mathematical-optimization", "method-statistical-inference"],
+      "inputs": ["Expected return estimates", "Risk model covariance", "Current holdings and cash", "Mandate and liquidity constraints"],
+      "outputs": ["Target portfolio weights", "Trade lists with expected cost", "Predicted tracking error and exposures"],
+      "toolIds": ["tool-cvxpy", "tool-pyportfolioopt", "tool-gurobi"]
+    },
+    {
+      "id": "application-investment-management-factor-risk-model",
+      "title": "Factor risk model estimation",
+      "disciplineId": "discipline-computational-asset-pricing",
+      "explanation": "Thousands of assets cannot have their covariance estimated directly from limited history, so asset pricing reduces dimension through factors that explain common return variation.",
+      "description": "Estimates factor exposures and returns, builds a structured covariance matrix with shrinkage and specific risk, and validates forecast accuracy through bias statistics.",
+      "method": "Cross-sectional factor regression with covariance shrinkage and bias testing",
+      "methodIds": ["method-statistical-inference", "method-linear-algebra", "method-time-series-modeling"],
+      "inputs": ["Security returns", "Fundamental and style characteristics", "Industry and country classifications", "Benchmark compositions"],
+      "outputs": ["Factor exposures and returns", "Covariance matrix and specific risk", "Risk forecast bias diagnostics"],
+      "toolIds": ["tool-statsmodels", "tool-numpy", "tool-arch"]
+    },
+    {
+      "id": "application-investment-management-backtesting",
+      "title": "Strategy backtesting and overfitting control",
+      "disciplineId": "discipline-quantitative-finance",
+      "explanation": "Historical performance is easy to manufacture by repeated testing, so quantitative finance applies statistical corrections and out-of-sample protocols to judge whether a signal is real.",
+      "description": "Runs walk-forward backtests with realistic costs and constraints, tracks the number of trials, and reports performance statistics adjusted for multiple testing and data snooping.",
+      "method": "Walk-forward backtesting with purged cross-validation and multiple-testing adjustment",
+      "methodIds": ["method-statistical-inference", "method-machine-learning", "method-time-series-modeling"],
+      "inputs": ["Signal definitions and parameter ranges", "Historical prices and fundamentals", "Transaction cost assumptions", "Trial counts and research log"],
+      "outputs": ["Out-of-sample performance statistics", "Deflated performance metrics", "Robustness and sensitivity analyses"],
+      "toolIds": ["tool-pandas", "tool-scikit-learn", "tool-statsmodels"]
+    },
+    {
+      "id": "application-investment-management-asset-liability",
+      "title": "Asset-liability management for long horizons",
+      "disciplineId": "discipline-computational-financial-engineering",
+      "explanation": "Pension and insurance portfolios must meet cash flows decades ahead, so financial engineering simulates joint asset and liability paths rather than optimizing returns alone.",
+      "description": "Projects liability cash flows under economic scenarios, simulates asset portfolios jointly with rates and inflation, and chooses allocations and hedges that control funded-ratio risk.",
+      "method": "Economic scenario generation with joint asset-liability simulation and hedge optimization",
+      "methodIds": ["method-monte-carlo-simulation", "method-stochastic-modeling", "method-mathematical-optimization"],
+      "inputs": ["Liability cash-flow profiles", "Economic scenario generator parameters", "Candidate asset allocations", "Funding and contribution policies"],
+      "outputs": ["Funded ratio distributions over time", "Hedge ratios and instrument choices", "Contribution risk estimates"],
+      "toolIds": ["tool-quantlib", "tool-numpy", "tool-quantecon"]
+    },
+    {
+      "id": "application-investment-management-attribution",
+      "title": "Performance and risk attribution",
+      "disciplineId": "discipline-computational-business-analytics",
+      "explanation": "Clients and investment committees need to know which decisions produced returns, and analytics decomposes performance into allocation, selection and factor components.",
+      "description": "Decomposes portfolio returns against benchmarks into allocation, selection and interaction effects and into factor and specific contributions, reconciling to total return.",
+      "method": "Brinson and factor-based return decomposition with reconciliation",
+      "methodIds": ["method-statistical-inference", "method-linear-algebra", "method-time-series-modeling"],
+      "inputs": ["Portfolio and benchmark holdings over time", "Security returns", "Factor model exposures", "Transaction records"],
+      "outputs": ["Attribution reports by segment and factor", "Risk contribution breakdowns", "Reconciliation diagnostics"],
+      "toolIds": ["tool-pandas", "tool-statsmodels", "tool-numpy"]
+    },
+    {
+      "id": "application-investment-management-sustainable-investing",
+      "title": "Sustainability-constrained portfolio analysis",
+      "disciplineId": "discipline-computational-environmental-economics",
+      "explanation": "Emissions and transition-risk objectives change portfolio composition, and environmental economics provides the metrics and scenarios needed to apply them without hidden factor tilts.",
+      "description": "Measures portfolio carbon intensity and transition exposure, applies constraints or tilts in optimization, and reports resulting factor and sector deviations and expected tracking error.",
+      "method": "Footprint accounting with constrained optimization and factor-neutrality analysis",
+      "methodIds": ["method-mathematical-optimization", "method-statistical-inference", "method-uncertainty-quantification"],
+      "inputs": ["Issuer emissions and disclosure data", "Portfolio and benchmark holdings", "Transition scenario assumptions", "Risk model exposures"],
+      "outputs": ["Portfolio footprint metrics", "Constrained portfolio weights", "Tracking error and factor deviation analysis"],
+      "toolIds": ["tool-cvxpy", "tool-pandas", "tool-statsmodels"]
+    }
+  ],
+  "keywords": ["portfolio optimization", "factor models", "backtesting", "asset-liability management", "attribution"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,65 @@
+{
+  "id": "concept-static-optimization",
+  "slug": "static-optimization",
+  "name": "Static optimization (muscle force sharing)",
+  "aliases": [
+    "Muscle redundancy optimization",
+    "Static optimization"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-musculoskeletal-modeling"
+  ],
+  "plainDefinition": "A method for deciding how much each muscle pulls when many muscles could produce the same movement, by assuming the body picks the least-effort combination.",
+  "scientificDefinition": "Static optimization solves, independently at each time frame, a constrained optimization problem that finds muscle activations or forces reproducing the joint moments from inverse dynamics while minimizing a cost such as the sum of squared or cubed activations, subject to physiological bounds.",
+  "purpose": "It resolves the muscle redundancy problem quickly enough to estimate muscle forces for every frame of a recorded movement.",
+  "howItWorks": "For each frame, moment arms and maximum muscle forces (adjusted for fiber length and velocity) are computed from the model posture. The optimizer, often quadratic programming or SQP, finds activations between 0 and 1 satisfying the moment equalities. Reserve actuators may be added to absorb unrealistic residuals. Results feed joint contact force calculations.",
+  "whyItMatters": "It is the most widely used muscle-force estimation step in clinical and sports biomechanics because it is fast and robust.",
+  "example": "During walking, static optimization predicts that the gluteus medius produces a large force in single-limb support to stabilize the pelvis, which in turn raises hip contact force to roughly two to three times body weight.",
+  "industryIds": [
+    "industry-medical-devices",
+    "industry-hospitals",
+    "industry-robotics"
+  ],
+  "relatedConceptIds": [
+    "concept-hill-type-muscle-model",
+    "concept-inverse-dynamics",
+    "concept-muscle-moment-arm"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Static optimization problem",
+    "latex": "\\min_{\\mathbf{a}} \\sum_i a_i^2 \\quad \\text{s.t.} \\quad \\sum_i a_i\\, F_i^{\\max}\\, r_{ij} = \\tau_j, \\quad 0 \\le a_i \\le 1",
+    "description": "Minimum sum of squared activations that reproduce each joint moment.",
+    "variables": [
+      {
+        "symbol": "a_i",
+        "meaning": "activation of muscle i"
+      },
+      {
+        "symbol": "F_i^{\\max}",
+        "meaning": "available force of muscle i at current length and velocity"
+      },
+      {
+        "symbol": "r_{ij}",
+        "meaning": "moment arm about joint j"
+      },
+      {
+        "symbol": "\\tau_j",
+        "meaning": "inverse-dynamics joint moment"
+      }
+    ]
+  },
+  "limitations": "It ignores activation dynamics and co-contraction, so it underestimates antagonist activity in tasks requiring joint stiffness; the effort criterion is an assumption rather than a law.",
+  "difficulty": "intermediate",
+  "keywords": [
+    "muscle redundancy",
+    "quadratic programming",
+    "muscle force estimation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

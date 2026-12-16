@@ -1,0 +1,86 @@
+{
+  "id": "concept-cusum-control-chart",
+  "slug": "cusum-control-chart",
+  "name": "CUSUM control chart",
+  "aliases": [
+    "Cumulative sum chart",
+    "Page's CUSUM",
+    "Sequential change detection"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-anomaly-detection",
+    "discipline-computational-reliability-science"
+  ],
+  "plainDefinition": "A monitoring method that keeps a running total of small deviations from normal, so a slow but persistent drift triggers an alarm even if each single reading looks fine.",
+  "scientificDefinition": "The cumulative sum (CUSUM) procedure detects a change in the mean or distribution of a sequence by accumulating log-likelihood ratios (or standardized deviations minus a reference value) and signaling when the statistic exceeds a threshold h; it is optimal in Lorden's minimax sense for detecting a known shift.",
+  "purpose": "It detects small sustained shifts quickly while controlling the false-alarm rate in process and system monitoring.",
+  "howItWorks": "For each new observation, the upper statistic S_t = max(0, S_{t−1} + x_t − μ₀ − k) accumulates evidence of an upward shift, resetting at zero when evidence disappears. An alarm sounds when S_t > h. The reference k is usually half the shift size of interest, and h is chosen to achieve a target average run length under normal operation.",
+  "whyItMatters": "Many failures, frauds and intrusions start as gradual drifts that threshold alarms on single values miss.",
+  "example": "A CUSUM on the daily rate of failed logins detects a slow credential-stuffing campaign days earlier than a fixed per-day threshold would.",
+  "industryIds": [
+    "industry-industrial-manufacturing",
+    "industry-cybersecurity",
+    "industry-public-health"
+  ],
+  "relatedConceptIds": [
+    "concept-mahalanobis-distance",
+    "concept-exponential-smoothing"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-time-series-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Tabular CUSUM",
+    "latex": "S_t = \\max\\left(0,\\; S_{t-1} + x_t - \\mu_0 - k\\right), \\qquad \\text{alarm if } S_t > h",
+    "description": "Upper one-sided CUSUM statistic for detecting an increase in mean.",
+    "variables": [
+      {
+        "symbol": "x_t",
+        "meaning": "observation at time t"
+      },
+      {
+        "symbol": "\\mu_0",
+        "meaning": "in-control mean"
+      },
+      {
+        "symbol": "k, h",
+        "meaning": "reference value and decision threshold"
+      }
+    ]
+  },
+  "limitations": "It requires a stable in-control model; autocorrelation, seasonality and unknown shift sizes degrade performance unless residuals are monitored.",
+  "references": [
+    {
+      "title": "Continuous inspection schemes",
+      "authors": [
+        "E. S. Page"
+      ],
+      "year": 1954,
+      "type": "article",
+      "venue": "Biometrika",
+      "doi": "10.1093/biomet/41.1-2.100",
+      "peerReviewed": true
+    },
+    {
+      "title": "Introduction to Statistical Quality Control",
+      "authors": [
+        "Douglas C. Montgomery"
+      ],
+      "year": 2019,
+      "type": "book",
+      "publisher": "Wiley"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "change detection",
+    "statistical process control",
+    "average run length",
+    "drift"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

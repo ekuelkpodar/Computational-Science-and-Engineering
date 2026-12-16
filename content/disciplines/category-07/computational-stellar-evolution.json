@@ -1,0 +1,278 @@
+{
+  "id": "discipline-computational-stellar-evolution",
+  "slug": "computational-stellar-evolution",
+  "name": "Computational stellar evolution",
+  "aliases": [
+    "Stellar evolution modeling",
+    "Stellar structure computation"
+  ],
+  "primaryCategoryId": "category-07",
+  "categoryIds": [
+    "category-07"
+  ],
+  "summary": "Computational stellar evolution solves the equations of stellar structure, energy transport and nuclear burning to follow stars from birth to their deaths as white dwarfs, neutron stars or black holes.",
+  "beginnerExplanation": "A star is a giant ball of gas balancing the inward pull of gravity against the outward push of hot gas heated by nuclear fusion in its core. As fuel burns, the balance shifts: the core shrinks, the outer layers swell, and the star may become a red giant or explode. Stellar evolution codes compute this balance layer by layer, from the center to the surface, and step forward in time as hydrogen turns into helium and heavier elements. The result predicts a star's brightness, color, size and lifetime, which astronomers compare with real stars to estimate their ages and masses.",
+  "technicalExplanation": "Stars are modeled as spherically symmetric (1D) structures governed by mass continuity, hydrostatic equilibrium, energy generation and energy transport equations in a Lagrangian mass coordinate, plus composition evolution from nuclear reaction networks. The coupled nonlinear boundary-value problem is solved at each time step with the Henyey method: finite-difference discretization over ~1000–5000 mass shells and Newton–Raphson iteration on a block-tridiagonal Jacobian, with adaptive remeshing and time-step control. Microphysics inputs include equations of state (OPAL, FreeEOS, HELM), Rosseland-mean radiative opacities (OPAL/OP, low-temperature molecular tables), conductive opacities, neutrino losses and thermonuclear reaction rates (JINA REACLIB, NACRE). Convection is parametrized by mixing-length theory with Schwarzschild or Ledoux criteria, overshooting, semiconvection and thermohaline mixing; rotation, magnetic transport and mass loss enter as diffusive or advective prescriptions. Binary evolution adds Roche-lobe overflow and common-envelope prescriptions, while population synthesis codes use fitting formulae for speed. Asteroseismology confronts models with oscillation frequencies via adiabatic and non-adiabatic pulsation codes (e.g. GYRE), and isochrone grids (MIST, PARSEC) support age dating.",
+  "studies": "The internal structure, nuclear burning, energy transport, mixing, mass loss and evolutionary pathways of stars of all masses, including binaries, and their end states and chemical yields.",
+  "uses": [
+    "Computing evolutionary tracks and isochrones for dating star clusters",
+    "Predicting stellar lifetimes, luminosities and radii versus mass and composition",
+    "Modeling progenitors of supernovae, white dwarfs and neutron stars",
+    "Interpreting asteroseismic oscillation frequencies",
+    "Providing chemical yields for galactic chemical evolution models"
+  ],
+  "problemsSolved": [
+    "Determining ages and masses of stars that cannot be measured directly",
+    "Explaining the Hertzsprung–Russell diagram and its features",
+    "Predicting which stars explode and what compact remnants they leave",
+    "Characterizing exoplanet host stars for planet parameter estimates"
+  ],
+  "buildIdeas": [
+    "A polytrope solver (Lane–Emden equation) compared with a full stellar model",
+    "A run of a public stellar-evolution code following a 1 and 15 solar-mass star to the end of core helium burning",
+    "An isochrone fit to a Gaia color–magnitude diagram of an open cluster",
+    "A small nuclear reaction network for the proton–proton chain integrated with an implicit solver"
+  ],
+  "inputs": [
+    "Initial mass, metallicity and rotation",
+    "Equation of state, opacity and nuclear reaction rate tables",
+    "Convection, overshoot and mass-loss parameters",
+    "Binary orbital parameters where relevant"
+  ],
+  "outputs": [
+    "Evolutionary tracks in the Hertzsprung–Russell diagram",
+    "Internal profiles of temperature, density and composition",
+    "Lifetimes, remnant masses and chemical yields",
+    "Oscillation frequencies and isochrones"
+  ],
+  "howItWorks": {
+    "inputs": "Initial mass, composition and physical parameters define a stellar model, along with microphysics tables.",
+    "model": "The 1D stellar structure equations with nuclear networks, mixing-length convection, mass loss and optional rotation.",
+    "processing": "The Henyey relaxation method solves the discretized equations implicitly at each time step, with mesh and time-step adaptation.",
+    "outputs": "Tracks, profiles, yields and seismic frequencies are compared with observations of stars and clusters."
+  },
+  "conceptIds": [
+    "concept-stellar-structure-equations",
+    "concept-henyey-method",
+    "concept-mixing-length-theory",
+    "concept-hertzsprung-russell-diagram",
+    "concept-nuclear-reaction-network",
+    "concept-equation-of-state"
+  ],
+  "mathematicalFoundationIds": [
+    "math-ordinary-differential-equations",
+    "math-partial-differential-equations",
+    "math-thermodynamics",
+    "math-numerical-analysis",
+    "math-statistical-mechanics"
+  ],
+  "algorithms": [
+    "Henyey relaxation (Newton–Raphson on block-tridiagonal systems)",
+    "Implicit stiff integration of nuclear networks",
+    "Adaptive mesh and time-step control",
+    "Diffusive mixing solvers",
+    "Pulsation eigenvalue solvers",
+    "Isochrone interpolation"
+  ],
+  "models": [
+    "Mixing-length theory of convection",
+    "OPAL and OP opacity tables",
+    "Wind mass-loss prescriptions",
+    "Roche-lobe overflow and common-envelope binary models"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations",
+    "method-multiphysics-modeling",
+    "method-statistical-inference",
+    "method-uncertainty-quantification"
+  ],
+  "industries": [
+    {
+      "id": "industry-scientific-research",
+      "explanation": "Stellar models underpin age dating, exoplanet host characterization and galactic archaeology across astronomy."
+    },
+    {
+      "id": "industry-space-exploration",
+      "explanation": "Space missions such as Kepler, TESS, Gaia and PLATO rely on stellar models to turn measurements into stellar and planetary parameters."
+    },
+    {
+      "id": "industry-education",
+      "explanation": "Open stellar-evolution codes with simple interfaces are widely used to teach stellar astrophysics through hands-on modeling."
+    }
+  ],
+  "applications": [
+    "Cluster and stellar age dating",
+    "Supernova progenitor modeling",
+    "Asteroseismic inference",
+    "Gravitational-wave source progenitor studies"
+  ],
+  "toolIds": [
+    "tool-fortran",
+    "tool-python",
+    "tool-numpy",
+    "tool-astropy",
+    "tool-matplotlib"
+  ],
+  "datasets": [
+    "MIST isochrone and evolutionary track grids",
+    "Gaia color–magnitude diagrams of star clusters",
+    "Kepler and TESS asteroseismic frequency catalogs"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-astrophysics",
+      "explanation": "Multidimensional simulations of convection and explosions build on 1D stellar models as initial conditions."
+    },
+    {
+      "id": "discipline-computational-nuclear-physics",
+      "explanation": "Thermonuclear reaction rates and neutrino processes come from nuclear physics."
+    },
+    {
+      "id": "discipline-computational-galactic-dynamics",
+      "explanation": "Stellar population models link stellar evolution to the light and mass of galaxies."
+    },
+    {
+      "id": "discipline-computational-gravitational-physics",
+      "explanation": "Binary stellar evolution predicts the black-hole and neutron-star binaries detected by gravitational waves."
+    },
+    {
+      "id": "discipline-computational-thermodynamics",
+      "explanation": "Equations of state for dense plasmas determine pressure and energy inside stars."
+    }
+  ],
+  "prerequisites": [
+    "Stellar astrophysics",
+    "Ordinary differential equations and boundary-value problems",
+    "Thermodynamics and basic nuclear physics"
+  ],
+  "prerequisiteIds": [
+    "math-ordinary-differential-equations",
+    "math-thermodynamics"
+  ],
+  "limitations": [
+    "One-dimensional models parametrize inherently 3D processes like convection, rotation and magnetic fields with tunable parameters.",
+    "Uncertain mass-loss rates strongly affect the evolution of massive stars.",
+    "Key nuclear reaction rates, such as carbon-12 alpha capture, remain uncertain.",
+    "Binary interactions, which affect most massive stars, rely on crude prescriptions such as common-envelope efficiencies."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Stellar astrophysicist",
+    "Asteroseismologist",
+    "Astrophysics software developer",
+    "Galactic archaeology researcher"
+  ],
+  "computationalRequirements": "A single evolutionary track runs in minutes to hours on a laptop; large grids and binary population synthesis need clusters.",
+  "learningResources": [
+    {
+      "title": "Stellar Structure and Evolution",
+      "type": "book",
+      "authors": [
+        "Rudolf Kippenhahn",
+        "Alfred Weigert",
+        "Achim Weiss"
+      ]
+    },
+    {
+      "title": "An Introduction to the Theory of Stellar Structure and Evolution",
+      "type": "book",
+      "authors": [
+        "Dina Prialnik"
+      ]
+    },
+    {
+      "title": "MESA documentation and instrument papers",
+      "type": "documentation",
+      "provider": "MESA developers"
+    }
+  ],
+  "references": [
+    {
+      "title": "Modules for Experiments in Stellar Astrophysics (MESA)",
+      "authors": [
+        "Bill Paxton",
+        "Lars Bildsten",
+        "Aaron Dotter",
+        "Falk Herwig",
+        "Pierre Lesaffre",
+        "Frank Timmes"
+      ],
+      "year": 2011,
+      "type": "article",
+      "venue": "The Astrophysical Journal Supplement Series",
+      "doi": "10.1088/0067-0049/192/1/3",
+      "peerReviewed": true
+    },
+    {
+      "title": "Stellar Structure and Evolution",
+      "authors": [
+        "Rudolf Kippenhahn",
+        "Alfred Weigert",
+        "Achim Weiss"
+      ],
+      "year": 2012,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "A Method for Computing Stellar Evolution",
+      "authors": [
+        "L. G. Henyey",
+        "J. E. Forbes",
+        "N. L. Gould"
+      ],
+      "year": 1964,
+      "type": "article",
+      "venue": "The Astrophysical Journal",
+      "doi": "10.1086/147787",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Stellar structure equations (Lagrangian form)",
+      "latex": "\\frac{\\partial r}{\\partial m} = \\frac{1}{4\\pi r^2\\rho},\\quad \\frac{\\partial P}{\\partial m} = -\\frac{Gm}{4\\pi r^4},\\quad \\frac{\\partial L}{\\partial m} = \\varepsilon_{\\mathrm{nuc}} - \\varepsilon_\\nu - T\\frac{\\partial s}{\\partial t},\\quad \\frac{\\partial T}{\\partial m} = -\\frac{GmT}{4\\pi r^4 P}\\nabla",
+      "description": "Mass continuity, hydrostatic equilibrium, energy conservation and energy transport in a spherical star using enclosed mass as coordinate.",
+      "variables": [
+        {
+          "symbol": "m",
+          "meaning": "enclosed mass"
+        },
+        {
+          "symbol": "L",
+          "meaning": "luminosity"
+        },
+        {
+          "symbol": "\\varepsilon_{\\mathrm{nuc}}, \\varepsilon_\\nu",
+          "meaning": "nuclear energy generation and neutrino losses"
+        },
+        {
+          "symbol": "s",
+          "meaning": "specific entropy"
+        },
+        {
+          "symbol": "\\nabla",
+          "meaning": "temperature gradient d ln T/d ln P (radiative or convective)"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-numerical",
+    "engine-simulation",
+    "engine-uncertainty-quantification"
+  ],
+  "keywords": [
+    "stellar evolution",
+    "stellar structure",
+    "HR diagram",
+    "nuclear burning",
+    "convection",
+    "isochrones",
+    "supernova progenitors"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

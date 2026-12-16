@@ -1,0 +1,290 @@
+{
+  "id": "discipline-computational-quantum-chemistry",
+  "slug": "computational-quantum-chemistry",
+  "name": "Computational quantum chemistry",
+  "aliases": [
+    "Quantum chemistry",
+    "Electronic structure theory",
+    "Ab initio quantum chemistry"
+  ],
+  "primaryCategoryId": "category-06",
+  "categoryIds": [
+    "category-06"
+  ],
+  "summary": "Computational quantum chemistry solves the Schrödinger equation for electrons in molecules to predict structures, energies, bonding and reactivity from first principles.",
+  "beginnerExplanation": "Every chemical property — why water is bent, why some reactions release heat, why a dye is colored — comes from how electrons arrange themselves around atomic nuclei. Quantum chemistry uses the laws of quantum mechanics to calculate those electron arrangements on a computer. With nothing but the types and positions of atoms as input, it predicts shapes, bond strengths and energies of molecules, even ones that have never been made. Chemists use it as a 'virtual laboratory' to test ideas before going to the bench.",
+  "technicalExplanation": "Computational quantum chemistry approximates the electronic Schrödinger equation within the Born–Oppenheimer approximation. Wavefunction methods start from the Hartree–Fock mean-field solution and recover electron correlation through Møller–Plesset perturbation theory, configuration interaction or coupled cluster theory, with CCSD(T) near the complete-basis-set limit as the accuracy benchmark for single-reference systems; multireference methods (CASSCF, CASPT2, NEVPT2, MRCI, DMRG) treat near-degeneracy. Kohn–Sham density functional theory trades systematic improvability for N^3–N^4 scaling and is the practical workhorse. Orbitals are expanded in Gaussian basis sets (Pople, Dunning, Karlsruhe), with effective core potentials for heavy elements and relativistic Hamiltonians where needed. Key numerical kernels are two-electron integral evaluation, SCF convergence (DIIS, second-order methods), tensor contractions for correlated methods, and density fitting, local correlation (DLPNO) and explicitly correlated F12 techniques that reduce cost. Analytic gradients and Hessians enable geometry optimization and vibrational analysis. Accuracy is quantified by benchmark sets (GMTKN55, W4-11) and composite schemes (Gn, Wn, HEAT).",
+  "studies": "The electronic structure of atoms and molecules — wavefunctions, electron densities, orbital energies and potential energy surfaces — and how these determine energies, geometries and molecular properties.",
+  "uses": [
+    "Computing reaction energies, barrier heights and thermochemistry for mechanistic studies",
+    "Generating high-accuracy reference data to train and benchmark force fields and machine-learned potentials",
+    "Predicting molecular properties such as dipole moments, polarizabilities and ionization energies",
+    "Characterizing reactive intermediates, radicals and species too short-lived to isolate",
+    "Explaining bonding in unusual molecules and main-group or transition-metal compounds"
+  ],
+  "problemsSolved": [
+    "Determining which of several proposed reaction mechanisms is energetically feasible",
+    "Obtaining thermochemical data for species with no experimental measurements",
+    "Assigning ground-state spin and electronic configuration of open-shell molecules",
+    "Providing accurate interaction energies where experiments cannot isolate the interaction"
+  ],
+  "buildIdeas": [
+    "A minimal restricted Hartree–Fock program in Python using PySCF integrals that reproduces the H2O energy",
+    "A basis-set convergence study of the N2 bond energy from HF, MP2 and CCSD(T)",
+    "A notebook comparing DFT functionals against a small benchmark set of reaction energies",
+    "An automated workflow that computes atomization energies for a list of SMILES strings"
+  ],
+  "inputs": [
+    "Atomic numbers and nuclear coordinates",
+    "Total charge and spin multiplicity",
+    "Choice of electronic-structure method and basis set",
+    "Optional environment model (solvent continuum, embedding)"
+  ],
+  "outputs": [
+    "Total electronic energies and energy differences",
+    "Molecular orbitals, electron densities and population analyses",
+    "Analytic gradients, optimized geometries and Hessians",
+    "Molecular properties (dipoles, polarizabilities, spectroscopic constants)"
+  ],
+  "howItWorks": {
+    "inputs": "Atom positions, charge, spin, method and basis set define the calculation.",
+    "model": "The electronic Schrödinger equation under the Born–Oppenheimer approximation, approximated by Hartree–Fock, correlated wavefunction methods or density functional theory.",
+    "processing": "Integrals over basis functions are computed, the SCF equations are iterated to self-consistency, and correlation treatments solve additional amplitude or perturbation equations.",
+    "outputs": "Energies, densities, orbitals and derivatives are analyzed to give structures, reaction energetics and properties."
+  },
+  "conceptIds": [
+    "concept-born-oppenheimer-approximation",
+    "concept-hartree-fock-method",
+    "concept-self-consistent-field-procedure",
+    "concept-basis-set",
+    "concept-electron-correlation",
+    "concept-moller-plesset-perturbation-theory",
+    "concept-coupled-cluster-theory",
+    "concept-density-functional-theory",
+    "concept-exchange-correlation-functional",
+    "concept-potential-energy-surface"
+  ],
+  "mathematicalFoundationIds": [
+    "math-quantum-mechanics",
+    "math-linear-algebra",
+    "math-functional-analysis",
+    "math-numerical-analysis",
+    "math-group-theory",
+    "math-tensor-analysis"
+  ],
+  "algorithms": [
+    "Roothaan–Hall self-consistent field iteration with DIIS acceleration",
+    "Obara–Saika and Rys quadrature two-electron integral evaluation",
+    "Coupled-cluster amplitude iteration",
+    "Density fitting (resolution of the identity)",
+    "Davidson iterative eigensolver for configuration interaction"
+  ],
+  "models": [
+    "Hartree–Fock",
+    "Kohn–Sham DFT with hybrid and range-separated functionals",
+    "MP2 and double-hybrid functionals",
+    "CCSD(T) and DLPNO-CCSD(T)",
+    "CASSCF/CASPT2 and NEVPT2"
+  ],
+  "methodIds": [
+    "method-molecular-simulation",
+    "method-linear-algebra",
+    "method-numerical-methods",
+    "method-mathematical-optimization",
+    "method-uncertainty-quantification"
+  ],
+  "industries": [
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Drug discovery teams compute conformational energies, tautomer preferences and reaction barriers for synthetic route design, and parameterize force fields for binding simulations."
+    },
+    {
+      "id": "industry-chemicals",
+      "explanation": "Process chemists use quantum chemistry to understand side reactions, catalyst decomposition and thermochemistry for safe scale-up."
+    },
+    {
+      "id": "industry-materials-science",
+      "explanation": "Electronic-structure calculations predict redox, optical and bonding properties of molecular components of organic electronics, batteries and coatings."
+    },
+    {
+      "id": "industry-quantum-technology",
+      "explanation": "Molecular electronic structure is a leading target application for quantum computers, and classical quantum chemistry supplies the Hamiltonians and benchmarks."
+    }
+  ],
+  "applications": [
+    "High-accuracy thermochemistry for combustion and atmospheric species",
+    "Mechanism elucidation of organic and organometallic reactions",
+    "Training-data generation for machine-learned interatomic potentials",
+    "Prediction of molecular properties for electrolyte and solvent screening",
+    "Benchmarking approximate methods against coupled-cluster references"
+  ],
+  "toolIds": [
+    "tool-psi4",
+    "tool-pyscf",
+    "tool-orca",
+    "tool-gaussian",
+    "tool-ase",
+    "tool-numpy",
+    "tool-python"
+  ],
+  "datasets": [
+    "GMTKN55 main-group thermochemistry and noncovalent benchmark database",
+    "QM9 data set of DFT properties for 134k small organic molecules",
+    "NIST Computational Chemistry Comparison and Benchmark Database (CCCBDB)"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-theoretical-chemistry",
+      "explanation": "Theoretical chemistry develops the formal electronic-structure theories that computational quantum chemistry implements and applies."
+    },
+    {
+      "id": "discipline-computational-quantum-mechanics",
+      "explanation": "Quantum chemistry is the application of computational quantum mechanics to many-electron molecular systems."
+    },
+    {
+      "id": "discipline-computational-condensed-matter-physics",
+      "explanation": "Periodic DFT and many-body methods are shared with condensed-matter physics for solids and surfaces."
+    },
+    {
+      "id": "discipline-computational-spectroscopy",
+      "explanation": "Spectroscopic predictions are built on quantum-chemical energies, gradients and response properties."
+    },
+    {
+      "id": "discipline-computational-catalysis",
+      "explanation": "Catalysis research relies on DFT and correlated methods to compute adsorption energies and barriers."
+    },
+    {
+      "id": "discipline-quantum-computation",
+      "explanation": "Quantum algorithms such as variational eigensolvers target the electronic-structure problem formulated by quantum chemistry."
+    }
+  ],
+  "prerequisites": [
+    "Undergraduate quantum mechanics and physical chemistry",
+    "Linear algebra (eigenvalue problems, matrix decompositions)",
+    "Programming in Python, C++ or Fortran",
+    "Basic numerical methods"
+  ],
+  "prerequisiteIds": [
+    "math-quantum-mechanics",
+    "math-linear-algebra",
+    "discipline-computational-quantum-mechanics"
+  ],
+  "limitations": [
+    "The most accurate methods scale steeply (CCSD(T) as N^7), restricting them to small molecules unless local approximations are used.",
+    "DFT results depend on the chosen functional, and no functional is reliable for every property; self-interaction and dispersion errors are common.",
+    "Strongly correlated and multireference systems require expert active-space choices and are difficult to treat systematically.",
+    "Gas-phase, zero-temperature calculations must be supplemented with solvation, thermal and conformational sampling to compare with experiment."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Computational chemist",
+    "Quantum chemistry software developer",
+    "Research scientist in pharmaceutical modeling",
+    "Quantum computing applications scientist"
+  ],
+  "computationalRequirements": "DFT on molecules of 50–200 atoms runs in minutes to hours on multicore workstations; canonical coupled-cluster on more than about 20 heavy atoms needs large-memory HPC nodes.",
+  "learningResources": [
+    {
+      "title": "Modern Quantum Chemistry: Introduction to Advanced Electronic Structure Theory",
+      "type": "book",
+      "authors": [
+        "Attila Szabo",
+        "Neil S. Ostlund"
+      ]
+    },
+    {
+      "title": "Psi4Education and Psi4NumPy tutorials",
+      "type": "tutorial",
+      "provider": "Psi4 project"
+    },
+    {
+      "title": "Introduction to Computational Chemistry",
+      "type": "book",
+      "authors": [
+        "Frank Jensen"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Molecular Electronic-Structure Theory",
+      "authors": [
+        "Trygve Helgaker",
+        "Poul Jørgensen",
+        "Jeppe Olsen"
+      ],
+      "year": 2000,
+      "type": "book",
+      "publisher": "Wiley"
+    },
+    {
+      "title": "Modern Quantum Chemistry: Introduction to Advanced Electronic Structure Theory",
+      "authors": [
+        "Attila Szabo",
+        "Neil S. Ostlund"
+      ],
+      "year": 1996,
+      "type": "book",
+      "publisher": "Dover Publications"
+    },
+    {
+      "title": "Self-consistent equations including exchange and correlation effects",
+      "authors": [
+        "W. Kohn",
+        "L. J. Sham"
+      ],
+      "year": 1965,
+      "type": "article",
+      "venue": "Physical Review",
+      "doi": "10.1103/PhysRev.140.A1133",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Electronic Schrödinger equation (atomic units)",
+      "latex": "\\hat H_{\\text{el}}\\Psi = \\left[-\\sum_i \\tfrac{1}{2}\\nabla_i^2 - \\sum_{i,A}\\frac{Z_A}{r_{iA}} + \\sum_{i<j}\\frac{1}{r_{ij}}\\right]\\Psi = E\\,\\Psi",
+      "description": "The fixed-nucleus electronic problem whose approximate solution is the goal of all quantum-chemical methods.",
+      "variables": [
+        {
+          "symbol": "\\Psi",
+          "meaning": "many-electron wavefunction"
+        },
+        {
+          "symbol": "Z_A",
+          "meaning": "charge of nucleus A"
+        },
+        {
+          "symbol": "r_{iA}",
+          "meaning": "electron–nucleus distance"
+        },
+        {
+          "symbol": "r_{ij}",
+          "meaning": "electron–electron distance"
+        },
+        {
+          "symbol": "E",
+          "meaning": "electronic energy"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-numerical",
+    "engine-simulation",
+    "engine-scientific-machine-learning",
+    "engine-uncertainty-quantification"
+  ],
+  "keywords": [
+    "electronic structure",
+    "ab initio",
+    "DFT",
+    "coupled cluster",
+    "Hartree-Fock",
+    "basis sets",
+    "thermochemistry"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

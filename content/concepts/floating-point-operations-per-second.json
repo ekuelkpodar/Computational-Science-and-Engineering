@@ -1,0 +1,70 @@
+{
+  "id": "concept-floating-point-operations-per-second",
+  "slug": "floating-point-operations-per-second",
+  "name": "Floating-point operations per second",
+  "aliases": [],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-high-performance-computing"
+  ],
+  "plainDefinition": "A measure of computer speed: how many arithmetic operations on decimal-point numbers a machine can do each second.",
+  "scientificDefinition": "FLOPS (floating-point operations per second) quantifies floating-point throughput; theoretical peak equals cores × clock frequency × floating-point operations per cycle per core (vector width × FMA units × 2), while sustained FLOPS is measured on benchmarks such as High-Performance Linpack (used for the TOP500 list) or HPCG. Prefixes denote scale: gigaflops (10⁹), teraflops (10¹²), petaflops (10¹⁵), exaflops (10¹⁸).",
+  "purpose": "It is the common currency for comparing supercomputers, estimating simulation costs and tracking progress in computing capability, and precision (FP64, FP32, FP16, BF16) must always be stated.",
+  "howItWorks": "Count the floating-point additions and multiplications an algorithm performs and divide by the run time; for hardware peak, multiply the number of vector lanes and fused multiply–add units by cores and clock rate. Benchmarks report the fraction of peak achieved, which differs greatly between dense (Linpack) and sparse, memory-bound (HPCG) workloads.",
+  "whyItMatters": "Exascale machines are defined by exceeding 10¹⁸ FP64 operations per second on Linpack, but most science codes achieve only a small fraction of peak, so FLOPS must be read together with memory bandwidth and the roofline model.",
+  "example": "A node with 2 sockets × 64 cores at 2 GHz, each core doing 16 double-precision flops per cycle (two 512-bit FMA units), has a theoretical peak of about 4.1 teraflops.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-data-centers",
+    "industry-artificial-intelligence"
+  ],
+  "relatedConceptIds": [
+    "concept-roofline-model",
+    "concept-strong-and-weak-scaling",
+    "concept-memory-hierarchy"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Theoretical peak performance",
+    "latex": "R_{\\mathrm{peak}} = N_{\\mathrm{cores}} \\times f_{\\mathrm{clock}} \\times \\text{flops/cycle/core}",
+    "description": "Upper bound on floating-point throughput from hardware parameters.",
+    "variables": [
+      {
+        "symbol": "N_{\\mathrm{cores}}",
+        "meaning": "number of cores"
+      },
+      {
+        "symbol": "f_{\\mathrm{clock}}",
+        "meaning": "clock frequency (cycles/s)"
+      }
+    ]
+  },
+  "limitations": "Peak FLOPS is rarely attainable, Linpack overstates performance for memory-bound applications, and comparisons are misleading unless precision and benchmark are specified; FLOPS also ignores energy, I/O and time-to-solution.",
+  "references": [
+    {
+      "title": "The LINPACK Benchmark: past, present and future",
+      "authors": [
+        "Jack J. Dongarra",
+        "Piotr Luszczek",
+        "Antoine Petitet"
+      ],
+      "year": 2003,
+      "type": "article",
+      "venue": "Concurrency and Computation: Practice and Experience",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "FLOPS",
+    "TOP500",
+    "Linpack",
+    "exascale",
+    "peak performance"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

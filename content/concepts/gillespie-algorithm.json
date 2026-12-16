@@ -1,0 +1,78 @@
+{
+  "id": "concept-gillespie-algorithm",
+  "slug": "gillespie-algorithm",
+  "name": "Gillespie algorithm",
+  "aliases": [
+    "Stochastic simulation algorithm",
+    "SSA"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-cellular-biology"
+  ],
+  "plainDefinition": "A recipe for simulating chemical reactions one random event at a time, so that the randomness of small numbers of molecules is captured exactly.",
+  "scientificDefinition": "The Gillespie stochastic simulation algorithm (SSA) generates statistically exact trajectories of the chemical master equation for a well-mixed system by sampling the waiting time to the next reaction from an exponential distribution with rate equal to the total propensity and choosing which reaction fires with probability proportional to its propensity.",
+  "purpose": "It simulates biochemical networks in which molecule counts are small enough that random fluctuations change behavior, such as gene expression and signaling in single cells.",
+  "howItWorks": "Compute each reaction's propensity from current molecule counts. Draw the time to the next event as an exponential random variable with rate a₀ = Σaⱼ, pick reaction j with probability aⱼ/a₀, update counts and time, and repeat. Variants such as the next-reaction method and tau-leaping speed up large systems.",
+  "whyItMatters": "Deterministic rate equations predict only averages; the SSA reveals bursts, bimodality and extinction events that matter for cell decisions.",
+  "example": "Simulating a gene that is transcribed at rate 2 per minute and whose mRNA decays at 0.1 per minute produces Poisson-distributed mRNA counts with mean 20 across many runs.",
+  "industryIds": [
+    "industry-biotechnology",
+    "industry-pharmaceuticals"
+  ],
+  "relatedConceptIds": [
+    "concept-intrinsic-gene-expression-noise",
+    "concept-michaelis-menten-kinetics"
+  ],
+  "methodIds": [
+    "method-stochastic-modeling",
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Next-reaction time and choice",
+    "latex": "\\tau = \\frac{1}{a_0}\\ln\\frac{1}{r_1}, \\qquad \\text{choose } j \\text{ such that } \\sum_{k=1}^{j-1}a_k < r_2 a_0 \\le \\sum_{k=1}^{j}a_k",
+    "description": "Two uniform random numbers determine when the next reaction occurs and which reaction it is.",
+    "variables": [
+      {
+        "symbol": "a_0",
+        "meaning": "sum of all reaction propensities"
+      },
+      {
+        "symbol": "a_k",
+        "meaning": "propensity of reaction k"
+      },
+      {
+        "symbol": "r_1,r_2",
+        "meaning": "independent uniform random numbers in (0,1)"
+      },
+      {
+        "symbol": "\\tau",
+        "meaning": "waiting time to the next reaction"
+      }
+    ]
+  },
+  "limitations": "Exact simulation becomes slow for systems with many fast reactions or large counts, and well-mixed assumptions ignore spatial gradients inside cells.",
+  "references": [
+    {
+      "title": "Exact stochastic simulation of coupled chemical reactions",
+      "authors": [
+        "Daniel T. Gillespie"
+      ],
+      "year": 1977,
+      "type": "article",
+      "venue": "The Journal of Physical Chemistry",
+      "peerReviewed": true,
+      "doi": "10.1021/j100540a008"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "stochastic simulation",
+    "chemical master equation",
+    "tau-leaping",
+    "kinetic Monte Carlo"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

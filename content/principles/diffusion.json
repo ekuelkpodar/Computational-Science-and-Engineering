@@ -1,0 +1,192 @@
+{
+  "id": "principle-diffusion",
+  "slug": "diffusion",
+  "name": "Diffusion",
+  "icon": "Waves",
+  "summary": "Diffusion is the spreading of a quantity from regions of high concentration to low concentration through many small, random, local exchanges.",
+  "explanation": "Diffusion describes how heat, particles, probability, prices, ideas or organisms spread when each unit moves or is passed on through many small, uncorrelated steps. At the microscopic level it is a random walk; averaged over many walkers it becomes a smooth flux proportional to the negative gradient of concentration (Fick's or Fourier's law), and combining that flux with conservation yields the diffusion (heat) equation. Its signature is that spread grows with the square root of time, so mean-squared displacement grows linearly with time, and sharp features are smoothed out irreversibly. The same parabolic partial differential equation, its stochastic counterpart (Brownian motion and Itô stochastic differential equations), and its discrete analogue on networks (the graph Laplacian) appear across physics, chemistry, biology, finance, ecology and computer science. Variants add drift (advection-diffusion), reactions (reaction-diffusion, which can create Turing patterns), position-dependent or tensor diffusivities, and anomalous diffusion in which spread scales as a non-linear power of time because of trapping, long jumps or crowded environments.",
+  "applications": [
+    {
+      "domain": "Physics",
+      "title": "Heat conduction in solids",
+      "disciplineId": "discipline-computational-heat-transfer",
+      "modeled": "The temperature field inside a conducting body, such as a turbine blade or a cooling electronic chip, as heat flows from hot to cold regions.",
+      "systemRepresentation": "A continuous temperature field T(x,t) governed by Fourier's law and energy conservation, discretized on a finite-difference, finite-volume or finite-element mesh.",
+      "changesOverTime": "Temperature at every point relaxes toward a steady profile set by boundary conditions and internal heat sources.",
+      "assumptions": "Continuum hypothesis, local thermodynamic equilibrium, linear Fourier flux q = -k grad T, constant or temperature-dependent conductivity, no wave-like heat propagation.",
+      "sharedProperties": "Parabolic smoothing, square-root-of-time spreading, gradient-driven flux and the same Laplacian operator used for chemical and graph diffusion.",
+      "analogyBreaksDown": "Heat is energy, not a count of conserved particles that can be tracked individually; at very short time or length scales (nanoscale phonon transport, ultrafast lasers) Fourier's law fails and ballistic or hyperbolic heat transport appears."
+    },
+    {
+      "domain": "Chemistry",
+      "title": "Molecular diffusion in solutions",
+      "disciplineId": "discipline-computational-physical-chemistry",
+      "modeled": "How solute molecules such as a drug, dye or reactant spread through a solvent or across a membrane, setting the rate of diffusion-limited reactions.",
+      "systemRepresentation": "A concentration field c(x,t) obeying Fick's laws, or individual molecules simulated as Brownian particles in molecular dynamics.",
+      "changesOverTime": "Concentration gradients flatten; individual molecules accumulate mean-squared displacement proportional to time.",
+      "assumptions": "Dilute solution, Fickian flux J = -D grad c, diffusion coefficient set by Stokes-Einstein relation for spherical particles, ideal mixing without strong interactions.",
+      "sharedProperties": "Random-walk microscopic picture, Gaussian spreading kernel and Laplacian operator shared with heat conduction and population dispersal.",
+      "analogyBreaksDown": "In concentrated or non-ideal mixtures the true driving force is a chemical potential gradient, not a concentration gradient, so 'uphill' diffusion can occur; Maxwell-Stefan coupling between species has no analogue in single-field heat flow."
+    },
+    {
+      "domain": "Finance",
+      "title": "Stochastic asset-price models",
+      "disciplineId": "discipline-quantitative-finance",
+      "modeled": "The uncertain evolution of a stock or index price used to price options and estimate risk.",
+      "systemRepresentation": "Geometric Brownian motion: the log-price performs a random walk with drift, and the option value satisfies the Black-Scholes partial differential equation, which transforms into the heat equation.",
+      "changesOverTime": "The probability distribution of future prices spreads out with time horizon, widening confidence intervals as the square root of time.",
+      "assumptions": "Continuous trading, constant volatility and interest rate, log-normal returns, no transaction costs, independent increments and no jumps.",
+      "sharedProperties": "Mathematically identical to a diffusion of probability: the Fokker-Planck equation for the price density has the same structure as Fick's law with drift.",
+      "analogyBreaksDown": "Nothing physical spreads; the 'diffusion' is in investors' uncertainty. Real returns show fat tails, volatility clustering, jumps and feedback from traders' beliefs, so the Gaussian random-walk assumption breaks exactly when risk matters most."
+    },
+    {
+      "domain": "Social science",
+      "title": "Diffusion of innovations and information",
+      "disciplineId": "discipline-computational-diffusion-dynamics",
+      "modeled": "How a new technology, behavior, rumor or opinion spreads through a population over time.",
+      "systemRepresentation": "Individuals as nodes in a social network; adoption spreads along edges through contagion rules, or aggregate adoption follows a Bass-type model.",
+      "changesOverTime": "The fraction of adopters grows, often along an S-shaped curve, as exposure accumulates through social ties.",
+      "assumptions": "Homogeneous mixing or a fixed network, constant adoption probabilities, simple contagion where each exposure acts independently.",
+      "sharedProperties": "Spreading from 'informed' to 'uninformed' regions and dependence on network connectivity mirror graph-Laplacian diffusion.",
+      "analogyBreaksDown": "Adoption is a decision, not passive flow: complex contagion needs multiple reinforcing contacts, people can resist, abandon or reinterpret ideas, and the 'quantity' is not conserved, so a gradient-driven Laplacian model misses thresholds and strategic behavior."
+    },
+    {
+      "domain": "Ecology",
+      "title": "Population dispersal and biological invasions",
+      "disciplineId": "discipline-computational-population-ecology",
+      "modeled": "The spatial spread of an animal, plant or pathogen population into new habitat, such as an invasive species front.",
+      "systemRepresentation": "A population density field obeying a reaction-diffusion equation such as the Fisher-KPP equation, combining random dispersal with logistic growth.",
+      "changesOverTime": "A traveling wave of occupation advances at a roughly constant speed set by diffusivity and growth rate.",
+      "assumptions": "Random, unbiased individual movement; homogeneous landscape; dispersal kernel with thin (Gaussian) tails; deterministic densities.",
+      "sharedProperties": "Fickian spreading term, square-root scaling of pure dispersal, and Laplacian smoothing shared with chemical diffusion.",
+      "analogyBreaksDown": "Organisms move with purpose (foraging, avoidance, migration), dispersal kernels are often fat-tailed so long-distance jumps cause accelerating invasions, and growth makes the total number non-conserved, unlike molecular diffusion."
+    },
+    {
+      "domain": "Computer science",
+      "title": "Graph diffusion algorithms",
+      "disciplineId": "discipline-computational-network-science",
+      "modeled": "Ranking, clustering, semi-supervised labeling and smoothing of data that live on graphs, as in PageRank or graph neural network message passing.",
+      "systemRepresentation": "A graph with nodes and weighted edges; a signal or probability vector diffuses according to the graph Laplacian L = D - A or a random-walk transition matrix.",
+      "changesOverTime": "Node values are iteratively averaged with neighbors until they approach a stationary distribution or a smoothed signal.",
+      "assumptions": "Linear, time-invariant update rule; connected graph; diffusion stopped at a chosen time or damped by a restart (teleportation) probability.",
+      "sharedProperties": "Discrete counterpart of the heat equation: the heat kernel exp(-tL) on a graph plays the same role as the Gaussian kernel in continuous space.",
+      "analogyBreaksDown": "There is no physical space or time; the 'time' is an algorithmic parameter chosen for performance, and over-smoothing in deep graph networks is a computational artifact rather than an equilibrium state of a real system."
+    },
+    {
+      "domain": "Materials science",
+      "title": "Atomic diffusion in solids",
+      "disciplineId": "discipline-computational-materials-science",
+      "modeled": "Movement of atoms through a crystal lattice that controls alloy homogenization, carburizing, dopant profiles in semiconductors and creep.",
+      "systemRepresentation": "Atoms hopping between lattice sites via vacancies or interstitials, simulated with kinetic Monte Carlo, or a continuum concentration field with an Arrhenius diffusivity.",
+      "changesOverTime": "Composition profiles broaden and phases coarsen as atoms make thermally activated jumps.",
+      "assumptions": "Arrhenius temperature dependence D = D0 exp(-Q/kT), uncorrelated jumps or known correlation factors, dilute solute, fixed lattice.",
+      "sharedProperties": "Random-walk origin and linear mean-squared displacement link it to Brownian motion in liquids and probability diffusion in finance.",
+      "analogyBreaksDown": "Jumps are discrete, lattice-directed and correlated with vacancy positions; grain boundaries and dislocations create fast paths, and in multicomponent alloys the Kirkendall effect shows that atomic species move at different rates, which simple scalar diffusion cannot capture."
+    }
+  ],
+  "mathematicalForms": [
+    {
+      "name": "Heat (diffusion) equation",
+      "latex": "\\frac{\\partial u}{\\partial t} = D\\,\\nabla^{2} u",
+      "description": "Combines a gradient-driven flux with conservation; describes temperature, concentration or probability density spreading in continuous space.",
+      "variables": [
+        {
+          "symbol": "u",
+          "meaning": "diffusing quantity (temperature, concentration, probability density)"
+        },
+        {
+          "symbol": "D",
+          "meaning": "diffusion coefficient or thermal diffusivity"
+        },
+        {
+          "symbol": "\\nabla^{2}",
+          "meaning": "Laplacian operator"
+        }
+      ]
+    },
+    {
+      "name": "Fick's first law",
+      "latex": "\\mathbf{J} = -D\\,\\nabla c",
+      "description": "Flux of a substance is proportional to the negative concentration gradient.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{J}",
+          "meaning": "diffusive flux"
+        },
+        {
+          "symbol": "c",
+          "meaning": "concentration"
+        },
+        {
+          "symbol": "D",
+          "meaning": "diffusion coefficient"
+        }
+      ]
+    },
+    {
+      "name": "Geometric Brownian motion",
+      "latex": "dS_t = \\mu S_t\\,dt + \\sigma S_t\\,dW_t",
+      "description": "Stochastic differential equation in which the logarithm of a price diffuses with drift; underlies the Black-Scholes model.",
+      "variables": [
+        {
+          "symbol": "S_t",
+          "meaning": "asset price"
+        },
+        {
+          "symbol": "\\mu",
+          "meaning": "drift rate"
+        },
+        {
+          "symbol": "\\sigma",
+          "meaning": "volatility"
+        },
+        {
+          "symbol": "W_t",
+          "meaning": "standard Wiener process"
+        }
+      ]
+    },
+    {
+      "name": "Graph Laplacian diffusion",
+      "latex": "\\frac{d\\mathbf{x}}{dt} = -L\\,\\mathbf{x}, \\quad \\mathbf{x}(t) = e^{-tL}\\mathbf{x}(0)",
+      "description": "Discrete diffusion of node values on a network; the heat kernel exp(-tL) smooths signals along edges.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{x}",
+          "meaning": "vector of node values"
+        },
+        {
+          "symbol": "L",
+          "meaning": "graph Laplacian D - A"
+        }
+      ]
+    }
+  ],
+  "caution": "Diffusion equations look the same whether they describe heat, molecules, stock prices or rumors, but the mechanisms differ: molecules are physically conserved random walkers, option-pricing diffusion is a model of uncertainty with fat-tailed real data, and social 'diffusion' involves choices, thresholds and non-conserved adoption. A shared Laplacian does not mean shared causes, parameters or validity limits.",
+  "relatedPrincipleIds": [
+    "principle-propagation",
+    "principle-flow",
+    "principle-entropy",
+    "principle-uncertainty",
+    "principle-conservation"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-stochastic-modeling",
+    "method-monte-carlo-simulation",
+    "method-network-modeling",
+    "method-numerical-methods"
+  ],
+  "keywords": [
+    "random walk",
+    "Brownian motion",
+    "Fick's law",
+    "heat equation",
+    "graph Laplacian",
+    "reaction-diffusion",
+    "anomalous diffusion"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,74 @@
+{
+  "id": "concept-harmonic-balance-method",
+  "slug": "harmonic-balance-method",
+  "name": "Harmonic balance method",
+  "aliases": [
+    "HB analysis",
+    "Spectral balance"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-circuit-analysis",
+    "discipline-computational-microwave-engineering"
+  ],
+  "plainDefinition": "A way of finding the steady, repeating behavior of a nonlinear circuit such as a radio amplifier by describing each signal as a sum of sine waves and adjusting them until every part of the circuit agrees.",
+  "scientificDefinition": "Harmonic balance computes the periodic or quasi-periodic steady state of nonlinear systems by representing state variables as truncated Fourier series, evaluating linear elements in the frequency domain and nonlinear elements in the time domain (via inverse and forward FFTs), and solving the resulting nonlinear algebraic system for the Fourier coefficients with Newton's method, typically using Krylov iterative linear solvers for large problems.",
+  "purpose": "It is the standard method for simulating RF and microwave circuits — amplifiers, mixers, oscillators — whose steady state is reached only after very long transients and whose distributed elements are naturally described in the frequency domain.",
+  "howItWorks": "Each node voltage is expanded in K harmonics of the fundamental(s). Linear components, including transmission lines and S-parameter blocks, contribute frequency-domain admittances. Device currents and charges are evaluated at sampled time points from the inverse FFT of the current guess, then transformed back. The residual of KCL at each harmonic is driven to zero by Newton iterations with a Jacobian built from frequency-domain conversion matrices; GMRES with block-diagonal preconditioning makes large circuits tractable. Multi-tone harmonic balance handles intermodulation analysis.",
+  "whyItMatters": "Power-amplifier efficiency, gain compression and intermodulation distortion specifications in wireless systems are verified primarily with harmonic balance.",
+  "example": "A two-tone harmonic balance simulation of a power amplifier at 2.40 and 2.41 GHz predicts third-order intermodulation products at 2.39 and 2.42 GHz and the input level at which they intercept the fundamental (IP3).",
+  "industryIds": [
+    "industry-telecommunications",
+    "industry-electronics",
+    "industry-aerospace"
+  ],
+  "relatedConceptIds": [
+    "concept-fast-fourier-transform",
+    "concept-newton-raphson-method",
+    "concept-modified-nodal-analysis",
+    "concept-scattering-parameters"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Harmonic balance residual",
+    "latex": "\\mathbf{F}(\\mathbf{V}) = \\mathbf{I}_{lin}(\\mathbf{V}) + \\mathcal{F}\\left\\{ \\mathbf{i}_{nl}\\left(\\mathcal{F}^{-1}\\{\\mathbf{V}\\}\\right) \\right\\} + j\\boldsymbol{\\Omega}\\,\\mathcal{F}\\left\\{ \\mathbf{q}_{nl}\\left(\\mathcal{F}^{-1}\\{\\mathbf{V}\\}\\right) \\right\\} - \\mathbf{I}_s = \\mathbf{0}",
+    "description": "Kirchhoff's current law enforced for each harmonic: linear currents plus Fourier-transformed nonlinear currents and charge derivatives balance the sources.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{V}",
+        "meaning": "vector of harmonic voltage coefficients"
+      },
+      {
+        "symbol": "\\mathcal{F}",
+        "meaning": "discrete Fourier transform"
+      },
+      {
+        "symbol": "\\mathbf{i}_{nl}, \\mathbf{q}_{nl}",
+        "meaning": "nonlinear device currents and charges"
+      },
+      {
+        "symbol": "\\boldsymbol{\\Omega}",
+        "meaning": "diagonal matrix of harmonic frequencies"
+      },
+      {
+        "symbol": "\\mathbf{I}_s",
+        "meaning": "source currents"
+      }
+    ]
+  },
+  "limitations": "Strongly nonlinear or switching circuits need many harmonics and may converge poorly, and autonomous oscillators require extra unknowns for the unknown frequency.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "RF simulation",
+    "periodic steady state",
+    "intermodulation",
+    "frequency domain"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

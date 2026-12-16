@@ -1,0 +1,77 @@
+{
+  "id": "concept-continuous-ranked-probability-score",
+  "slug": "continuous-ranked-probability-score",
+  "name": "Continuous ranked probability score",
+  "aliases": [
+    "CRPS"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-numerical-weather-prediction",
+    "discipline-computational-hydrology",
+    "discipline-climate-risk-modeling"
+  ],
+  "plainDefinition": "A single number that grades how good a probabilistic forecast was, rewarding forecasts that put high probability near what actually happened.",
+  "scientificDefinition": "The continuous ranked probability score (CRPS) is a strictly proper scoring rule equal to the integrated squared difference between the forecast cumulative distribution function and the step function of the observation; it generalizes mean absolute error to probabilistic forecasts and can be computed directly from ensembles.",
+  "purpose": "It is the standard metric for verifying and comparing ensemble and probabilistic forecasts of continuous variables such as temperature, wind and streamflow.",
+  "howItWorks": "For an ensemble of m members, CRPS = mean|X − y| − ½ mean|X − X′| over member pairs; values are averaged over many forecast cases. The CRPS skill score compares against a reference such as climatology, and decomposition separates reliability and resolution.",
+  "whyItMatters": "As a proper score it cannot be improved by hedging, so it fairly ranks forecasting systems, including machine-learning weather models.",
+  "example": "Two wind-power forecasts are compared over a year; the one with lower mean CRPS is chosen because it gives sharper yet well-calibrated distributions.",
+  "industryIds": [
+    "industry-weather-forecasting",
+    "industry-energy",
+    "industry-water-and-wastewater"
+  ],
+  "relatedConceptIds": [
+    "concept-ensemble-forecasting",
+    "concept-lorenz-system"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-uncertainty-quantification"
+  ],
+  "mathematicalRepresentation": {
+    "name": "CRPS",
+    "latex": "\\mathrm{CRPS}(F, y) = \\int_{-\\infty}^{\\infty} \\left( F(x) - \\mathbf{1}\\{x \\ge y\\} \\right)^2 dx = \\mathbb{E}|X - y| - \\tfrac{1}{2}\\mathbb{E}|X - X'|",
+    "description": "Integrated squared difference between forecast CDF F and the observation's step function; X, X′ are independent draws from F.",
+    "variables": [
+      {
+        "symbol": "F",
+        "meaning": "forecast cumulative distribution function"
+      },
+      {
+        "symbol": "y",
+        "meaning": "verifying observation"
+      },
+      {
+        "symbol": "X,X'",
+        "meaning": "independent forecast samples"
+      }
+    ]
+  },
+  "limitations": "CRPS is scale-dependent, summarizes performance across all thresholds so it can mask poor tail forecasts, and finite ensembles bias the estimate unless corrected.",
+  "references": [
+    {
+      "title": "Strictly proper scoring rules, prediction, and estimation",
+      "authors": [
+        "Tilmann Gneiting",
+        "Adrian E. Raftery"
+      ],
+      "year": 2007,
+      "type": "article",
+      "venue": "Journal of the American Statistical Association",
+      "doi": "10.1198/016214506000001437",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "forecast verification",
+    "proper scoring rule",
+    "ensembles",
+    "probabilistic forecast"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

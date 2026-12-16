@@ -1,0 +1,95 @@
+{
+  "id": "concept-dense-retrieval",
+  "slug": "dense-retrieval",
+  "name": "Dense retrieval",
+  "aliases": [],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-information-retrieval",
+    "discipline-knowledge-graph-computation"
+  ],
+  "plainDefinition": "Finding relevant documents by turning both questions and documents into lists of numbers that capture meaning, then looking for the documents whose numbers are closest to the question's.",
+  "scientificDefinition": "Dense retrieval encodes queries and passages with neural encoders (typically dual/bi-encoder transformers) into vectors q and d in a shared space and ranks by similarity s(q, d) = qᵀd or cosine; encoders are trained contrastively on query–passage pairs with in-batch and hard negatives, and retrieval at scale uses approximate nearest-neighbor indexes (HNSW graphs, product quantization). Late-interaction models such as ColBERT keep per-token vectors.",
+  "purpose": "It overcomes the vocabulary mismatch of lexical search by matching meaning rather than exact words, and it is the retrieval component of retrieval-augmented generation for large language models.",
+  "howItWorks": "Offline, every passage is encoded and stored in a vector index. At query time the query is encoded and the index returns the k nearest passage vectors, often followed by a cross-encoder reranker. Hybrid systems combine dense scores with BM25 to retain exact-match strengths.",
+  "whyItMatters": "Dense retrievers substantially improved open-domain question answering and semantic search, and vector databases built around them are now a standard part of AI application stacks.",
+  "example": "The query 'how do I lower my heart rate quickly' retrieves a passage about vagal maneuvers that never uses the words 'lower' or 'quickly', because both texts map to nearby vectors.",
+  "industryIds": [
+    "industry-artificial-intelligence",
+    "industry-digital-commerce",
+    "industry-enterprise-technology"
+  ],
+  "relatedConceptIds": [
+    "concept-word-embedding",
+    "concept-bm25",
+    "concept-inverted-index",
+    "concept-transformer-architecture"
+  ],
+  "methodIds": [
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Contrastive training loss",
+    "latex": "\\mathcal{L} = -\\log\\frac{\\exp(s(q,d^{+})/\\tau)}{\\exp(s(q,d^{+})/\\tau) + \\sum_{j}\\exp(s(q,d_j^{-})/\\tau)}",
+    "description": "InfoNCE-style objective pulling relevant passages toward the query and pushing negatives away.",
+    "variables": [
+      {
+        "symbol": "s(q,d)",
+        "meaning": "similarity between query and passage embeddings"
+      },
+      {
+        "symbol": "d^{+}",
+        "meaning": "relevant passage"
+      },
+      {
+        "symbol": "d_j^{-}",
+        "meaning": "negative passages"
+      },
+      {
+        "symbol": "\\tau",
+        "meaning": "temperature"
+      }
+    ]
+  },
+  "limitations": "Dense retrievers can fail on rare entities, exact identifiers and out-of-domain queries, require substantial training data and compute, and their errors are hard to interpret; index memory grows with corpus size and embedding dimension.",
+  "references": [
+    {
+      "title": "Dense passage retrieval for open-domain question answering",
+      "authors": [
+        "Vladimir Karpukhin",
+        "Barlas Oğuz",
+        "Sewon Min",
+        "Patrick Lewis",
+        "Ledell Wu",
+        "Sergey Edunov",
+        "Danqi Chen",
+        "Wen-tau Yih"
+      ],
+      "year": 2020,
+      "type": "article",
+      "venue": "Proceedings of EMNLP",
+      "peerReviewed": true
+    },
+    {
+      "title": "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs",
+      "authors": [
+        "Yu A. Malkov",
+        "D. A. Yashunin"
+      ],
+      "year": 2020,
+      "type": "article",
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "vector search",
+    "bi-encoder",
+    "approximate nearest neighbor",
+    "retrieval-augmented generation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

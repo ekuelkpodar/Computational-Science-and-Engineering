@@ -1,0 +1,159 @@
+{
+  "id": "industry-education",
+  "number": 17,
+  "slug": "education",
+  "name": "Education",
+  "icon": "GraduationCap",
+  "overview": "Education systems teach, assess and credential learners from early schooling through universities and workplace training. Computation enters in several distinct ways: psychometric models turn test responses into comparable ability estimates, learning analytics predict which students are at risk and which materials help, intelligent tutoring systems sequence practice based on models of knowledge growth, and simulation and optimization allocate teachers, courses, rooms and school places. Because measurements affect individuals' opportunities, validity, fairness and privacy constrain what models may be used and how.",
+  "problems": [
+    "Measuring learner ability and item difficulty on a common scale across different tests",
+    "Identifying students at risk of failing or dropping out early enough to help",
+    "Sequencing practice so that each learner works at the edge of their ability",
+    "Evaluating whether an intervention or curriculum change actually improved learning",
+    "Allocating courses, teachers, rooms and school places under capacity constraints",
+    "Detecting and reducing bias in assessments and predictive models"
+  ],
+  "datasets": [
+    "Item-response matrices from standardized and classroom assessments",
+    "Learning management system clickstreams and submission histories",
+    "Student information system records (enrollment, attendance, grades)",
+    "Longitudinal cohort studies and national assessment surveys",
+    "Curriculum and competency frameworks as structured taxonomies",
+    "Course catalogs, timetables and room inventories"
+  ],
+  "models": [
+    "Item response theory models (Rasch, two- and three-parameter logistic)",
+    "Bayesian knowledge tracing and deep knowledge tracing models",
+    "Hierarchical and multilevel growth models of achievement",
+    "Survival and classification models for dropout risk",
+    "Timetabling and assignment optimization models",
+    "Agent-based models of school choice and peer effects"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-machine-learning",
+    "method-causal-inference",
+    "method-mathematical-optimization",
+    "method-agent-based-modeling",
+    "method-knowledge-representation",
+    "method-constraint-programming"
+  ],
+  "toolIds": [
+    "tool-r",
+    "tool-statsmodels",
+    "tool-pymc",
+    "tool-scikit-learn",
+    "tool-or-tools",
+    "tool-networkx",
+    "tool-jupyter",
+    "tool-mesa"
+  ],
+  "implementationIdeas": [
+    "Fit a Rasch model to a public item-response dataset and examine item fit and differential item functioning",
+    "Implement Bayesian knowledge tracing on practice logs and compare predictions with a logistic baseline",
+    "Build a course timetabling model in OR-Tools that satisfies room, teacher and curriculum constraints",
+    "Create a prerequisite knowledge graph from a curriculum and compute learning path orderings"
+  ],
+  "researchOpportunities": [
+    "Causal evaluation of educational technology beyond correlational engagement metrics",
+    "Knowledge tracing models that transfer across subjects and generalize from small course populations",
+    "Fairness auditing of predictive risk models used for student support decisions",
+    "Combining cognitive theories of memory and practice with large-scale learning data"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-government",
+      "explanation": "Public education policy, funding formulas and accountability systems are designed and evaluated with the same statistical models."
+    },
+    {
+      "id": "industry-scientific-research",
+      "explanation": "Universities both teach and perform research, and bibliometric and training-pipeline analyses connect the two."
+    },
+    {
+      "id": "industry-artificial-intelligence",
+      "explanation": "Language models now generate explanations, feedback and assessment items, raising new validity and evaluation questions for education."
+    },
+    {
+      "id": "industry-public-health",
+      "explanation": "School attendance, nutrition and health programs are studied jointly with educational outcomes using shared cohort data."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-education-item-response-modeling",
+      "title": "Assessment calibration with item response theory",
+      "disciplineId": "discipline-computational-statistics",
+      "explanation": "Raw scores depend on which items a student happened to receive; statistical latent-trait models separate item difficulty from learner ability so results are comparable across forms and years.",
+      "description": "Estimates item difficulty, discrimination and learner ability parameters from response matrices, checks model fit and differential item functioning, and links test forms onto a common scale.",
+      "method": "Marginal maximum likelihood and Bayesian estimation of item response theory models",
+      "methodIds": ["method-statistical-inference", "method-stochastic-modeling"],
+      "inputs": ["Item-response matrices", "Item metadata and content codes", "Demographic groups for fairness checks", "Anchor items for linking"],
+      "outputs": ["Item parameter estimates", "Ability scores with standard errors", "Fit and differential item functioning diagnostics"],
+      "toolIds": ["tool-r", "tool-stan", "tool-pymc"]
+    },
+    {
+      "id": "application-education-knowledge-tracing",
+      "title": "Knowledge tracing for adaptive practice",
+      "disciplineId": "discipline-computational-learning-and-decision-making",
+      "explanation": "Adaptive practice requires an estimate of what a learner currently knows, and models of learning and decision making turn sequences of correct and incorrect attempts into evolving mastery estimates.",
+      "description": "Tracks mastery of each skill from practice attempt sequences and selects the next item to maximize expected learning, avoiding both boredom and overload.",
+      "method": "Bayesian and recurrent knowledge tracing with item-selection policies",
+      "methodIds": ["method-stochastic-modeling", "method-machine-learning", "method-statistical-inference"],
+      "inputs": ["Practice attempt logs with skill tags", "Item difficulty estimates", "Skill prerequisite structure"],
+      "outputs": ["Per-skill mastery probabilities", "Next-item recommendations", "Predicted performance on upcoming items"],
+      "toolIds": ["tool-pytorch", "tool-pymc", "tool-scikit-learn"]
+    },
+    {
+      "id": "application-education-early-warning",
+      "title": "Early-warning systems for student support",
+      "disciplineId": "discipline-machine-learning",
+      "explanation": "Patterns of attendance, assignment submission and grade trajectories carry early signal about disengagement, which supervised models can combine into actionable risk estimates.",
+      "description": "Predicts risk of course failure or withdrawal from administrative and activity data, with calibrated probabilities and explanations so advisors can target outreach rather than rank students.",
+      "method": "Calibrated gradient-boosted classification with fairness and explanation auditing",
+      "methodIds": ["method-machine-learning", "method-statistical-inference"],
+      "inputs": ["Attendance and submission records", "Prior grades and course load", "Engagement clickstream features", "Historical outcomes"],
+      "outputs": ["Calibrated risk scores", "Feature explanations per student", "Subgroup fairness metrics"],
+      "toolIds": ["tool-lightgbm", "tool-scikit-learn", "tool-pandas"]
+    },
+    {
+      "id": "application-education-intervention-evaluation",
+      "title": "Evaluating educational interventions",
+      "disciplineId": "discipline-computational-public-policy",
+      "explanation": "Policy decisions about curricula, class size or tutoring programs require credible effect estimates, which public policy analysis obtains through experimental and quasi-experimental designs.",
+      "description": "Analyzes randomized trials and natural experiments with multilevel models that respect clustering by classroom and school, and reports effects with uncertainty and heterogeneity across groups.",
+      "method": "Multilevel causal effect estimation with regression discontinuity and difference-in-differences designs",
+      "methodIds": ["method-causal-inference", "method-statistical-inference"],
+      "inputs": ["Outcome measures by student", "Treatment assignment or eligibility thresholds", "School and classroom identifiers", "Baseline covariates"],
+      "outputs": ["Average and subgroup treatment effects", "Design validity checks", "Policy recommendations with caveats"],
+      "toolIds": ["tool-r", "tool-statsmodels", "tool-econml"]
+    },
+    {
+      "id": "application-education-timetabling",
+      "title": "Course timetabling and resource allocation",
+      "disciplineId": "discipline-computational-optimization",
+      "explanation": "Assigning courses to teachers, rooms and time slots under curriculum, capacity and preference constraints is a hard combinatorial problem that optimization solves far better than manual scheduling.",
+      "description": "Generates timetables that satisfy hard constraints such as room capacity and teacher availability while optimizing soft goals like compact student days and balanced teacher loads.",
+      "method": "Constraint programming and integer programming for timetabling",
+      "methodIds": ["method-constraint-programming", "method-mathematical-optimization"],
+      "inputs": ["Course and section requirements", "Teacher availability and qualifications", "Room inventory", "Student course selections"],
+      "outputs": ["Timetable assignments", "Constraint violation reports", "Utilization and conflict statistics"],
+      "toolIds": ["tool-or-tools", "tool-gurobi", "tool-pyomo"]
+    },
+    {
+      "id": "application-education-curriculum-knowledge-graph",
+      "title": "Curriculum knowledge graphs and learning paths",
+      "disciplineId": "discipline-knowledge-graph-computation",
+      "explanation": "Topics depend on prerequisites in a structure that is naturally a graph, and knowledge-graph computation makes that structure explicit so content can be sequenced and gaps identified.",
+      "description": "Represents concepts, skills and resources with typed relations, computes valid orderings and shortest prerequisite paths to a target competency, and detects missing or redundant coverage.",
+      "method": "Graph construction with topological ordering and path analysis over typed relations",
+      "methodIds": ["method-knowledge-representation", "method-network-modeling"],
+      "inputs": ["Curriculum standards and competency frameworks", "Resource-to-concept mappings", "Prerequisite assertions"],
+      "outputs": ["Concept dependency graph", "Recommended learning paths", "Coverage gap reports"],
+      "toolIds": ["tool-neo4j", "tool-networkx", "tool-rdflib"]
+    }
+  ],
+  "keywords": ["psychometrics", "learning analytics", "knowledge tracing", "timetabling", "program evaluation"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

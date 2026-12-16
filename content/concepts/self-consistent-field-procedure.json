@@ -1,0 +1,75 @@
+{
+  "id": "concept-self-consistent-field-procedure",
+  "slug": "self-consistent-field-procedure",
+  "name": "Self-consistent field procedure",
+  "aliases": [
+    "SCF iteration"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-quantum-chemistry",
+    "discipline-computational-molecular-chemistry"
+  ],
+  "plainDefinition": "A repeat-until-stable loop: guess where the electrons are, compute the field they create, find the electrons' new arrangement in that field, and keep going until nothing changes.",
+  "scientificDefinition": "The self-consistent field (SCF) procedure is the fixed-point iteration used to solve nonlinear mean-field equations (Hartree–Fock or Kohn–Sham) in which the effective one-electron operator depends on the density built from its own eigenvectors; convergence is reached when the input and output densities agree within a threshold.",
+  "purpose": "It is the computational engine behind every HF and DFT calculation, turning a nonlinear eigenproblem into a sequence of linear ones.",
+  "howItWorks": "Starting from a guess density (for example a superposition of atomic densities), the code builds the Fock or Kohn–Sham matrix, diagonalizes it, occupies the lowest orbitals and forms a new density. Plain iteration often oscillates, so accelerators such as damping, level shifting and Pulay's direct inversion in the iterative subspace (DIIS), which extrapolates using the commutator error FDS − SDF, are applied; second-order methods are used for difficult cases.",
+  "whyItMatters": "SCF convergence failures are among the most common practical problems in quantum chemistry, and converging to the wrong (higher-energy or symmetry-broken) solution silently corrupts all downstream results.",
+  "example": "For an open-shell iron complex, a default SCF may converge to a high-energy state; a chemist uses a fragment-based guess and stability analysis to reach the true lowest-energy solution.",
+  "industryIds": [
+    "industry-chemicals",
+    "industry-materials-science"
+  ],
+  "relatedConceptIds": [
+    "concept-hartree-fock-method",
+    "concept-density-functional-theory",
+    "concept-basis-set"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "DIIS error vector",
+    "latex": "\\mathbf{e} = \\mathbf{F}\\mathbf{D}\\mathbf{S} - \\mathbf{S}\\mathbf{D}\\mathbf{F}",
+    "description": "At self-consistency the Fock and density matrices commute (in the metric S), so this commutator measures the remaining error that DIIS minimizes by extrapolation.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{F}",
+        "meaning": "Fock or Kohn–Sham matrix"
+      },
+      {
+        "symbol": "\\mathbf{D}",
+        "meaning": "density matrix"
+      },
+      {
+        "symbol": "\\mathbf{S}",
+        "meaning": "overlap matrix"
+      }
+    ]
+  },
+  "limitations": "Convergence is not guaranteed for small-gap, metallic, open-shell or strongly correlated systems; the solution found may be a saddle point in orbital space rather than the global minimum, so stability checks are needed.",
+  "references": [
+    {
+      "title": "Convergence acceleration of iterative sequences. The case of SCF iteration",
+      "authors": [
+        "Péter Pulay"
+      ],
+      "year": 1980,
+      "type": "article",
+      "venue": "Chemical Physics Letters",
+      "doi": "10.1016/0009-2614(80)80396-4",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "SCF",
+    "DIIS",
+    "convergence",
+    "fixed-point iteration"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

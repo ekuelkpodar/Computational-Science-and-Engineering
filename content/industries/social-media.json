@@ -1,0 +1,261 @@
+{
+  "id": "industry-social-media",
+  "number": 47,
+  "slug": "social-media",
+  "name": "Social media",
+  "icon": "MessageCircle",
+  "overview": "Social media platforms host user-generated posts, videos, messages and communities for very large audiences. Their products are built on computation: ranking feeds, recommending accounts and content, moderating harmful material, detecting spam and coordinated fake accounts, targeting advertising and measuring engagement. Because platforms shape what people see and how information spreads, they are also a central object of research on network dynamics, polarization and misinformation, and their algorithms face growing demands for transparency and accountability.",
+  "problems": [
+    "Ranking feeds to show relevant content while limiting harmful amplification",
+    "Detecting hate speech, harassment and other policy-violating content at scale",
+    "Identifying spam and coordinated inauthentic accounts",
+    "Understanding how misinformation spreads",
+    "Measuring the causal effect of product changes on wellbeing and engagement",
+    "Matching advertisers to audiences while protecting privacy"
+  ],
+  "datasets": [
+    "Interaction logs (views, likes, shares, follows)",
+    "Post text, images and videos",
+    "Social graph of follows and friendships",
+    "User reports and moderation decisions",
+    "Advertising auction logs",
+    "Experiment (A/B test) results"
+  ],
+  "models": [
+    "Two-tower and sequence recommendation models",
+    "Transformer language and vision models for content understanding",
+    "Graph-based account and community models",
+    "Information cascade and contagion models",
+    "Auction and pricing models for ads",
+    "Causal models for experiments with network interference"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-network-modeling",
+    "method-causal-inference",
+    "method-statistical-inference",
+    "method-game-theory",
+    "method-information-theory",
+    "method-agent-based-modeling"
+  ],
+  "toolIds": [
+    "tool-pytorch",
+    "tool-hugging-face-transformers",
+    "tool-pytorch-geometric",
+    "tool-networkx",
+    "tool-igraph",
+    "tool-scikit-learn",
+    "tool-apache-spark",
+    "tool-spacy",
+    "tool-gephi",
+    "tool-statsmodels"
+  ],
+  "implementationIdeas": [
+    "Build a retweet network from a public dataset and detect communities with the Louvain algorithm",
+    "Fine-tune a small transformer to classify toxic comments and analyze errors across dialects",
+    "Simulate an independent-cascade model on a synthetic network and compare seeding strategies",
+    "Analyze an A/B test with cluster randomization to account for network spillovers"
+  ],
+  "researchOpportunities": [
+    "Ranking objectives that incorporate long-term user wellbeing and content quality",
+    "Robust detection of coordinated manipulation and synthetic media",
+    "Causal estimation under network interference",
+    "Auditing algorithmic amplification for transparency and regulation"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-media-and-entertainment",
+      "explanation": "Social platforms are major distribution channels for entertainment and news content."
+    },
+    {
+      "id": "industry-digital-commerce",
+      "explanation": "Social commerce and advertising connect platforms to online retail."
+    },
+    {
+      "id": "industry-artificial-intelligence",
+      "explanation": "Content understanding, ranking and generative features rely on large AI models."
+    },
+    {
+      "id": "industry-cybersecurity",
+      "explanation": "Account takeover, spam and influence operations are security threats that platforms must defend against."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-social-media-feed-ranking",
+      "title": "Feed ranking and content recommendation",
+      "disciplineId": "discipline-machine-learning",
+      "explanation": "Users can see only a small fraction of eligible posts, and learned ranking models predict which items each person will find relevant from billions of interactions.",
+      "description": "Retrieves candidate posts and ranks them for each user by predicted engagement and quality signals, subject to integrity and diversity constraints.",
+      "method": "Two-stage retrieval and ranking with deep neural recommendation models",
+      "methodIds": [
+        "method-machine-learning",
+        "method-mathematical-optimization"
+      ],
+      "inputs": [
+        "Interaction histories",
+        "Content embeddings",
+        "User and context features"
+      ],
+      "outputs": [
+        "Ranked feed per user",
+        "Predicted engagement scores",
+        "Diversity and integrity metrics"
+      ],
+      "toolIds": [
+        "tool-pytorch",
+        "tool-apache-spark",
+        "tool-scikit-learn"
+      ]
+    },
+    {
+      "id": "application-social-media-content-moderation",
+      "title": "Harmful content detection",
+      "disciplineId": "discipline-computational-linguistics",
+      "explanation": "The volume of posts makes manual review impossible, and language models must interpret slang, context, sarcasm and many languages to detect policy violations accurately.",
+      "description": "Classifies text, images and video for policy violations, prioritizes items for human review and measures error rates across languages and groups.",
+      "method": "Multilingual transformer classifiers with human-in-the-loop review and calibration",
+      "methodIds": [
+        "method-machine-learning",
+        "method-statistical-inference"
+      ],
+      "inputs": [
+        "Post text and media",
+        "Policy-labeled training examples",
+        "User reports"
+      ],
+      "outputs": [
+        "Violation probabilities",
+        "Review queues",
+        "Precision and recall by category"
+      ],
+      "toolIds": [
+        "tool-hugging-face-transformers",
+        "tool-pytorch",
+        "tool-spacy"
+      ]
+    },
+    {
+      "id": "application-social-media-inauthentic-behavior",
+      "title": "Detecting coordinated inauthentic accounts",
+      "disciplineId": "discipline-computational-social-network-analysis",
+      "explanation": "Fake account networks act in coordination, and their structure — shared timing, shared content and dense ties — is often more revealing in the network than in any single account.",
+      "description": "Detects clusters of accounts with coordinated behavior and suspicious creation patterns for investigation and removal.",
+      "method": "Graph construction from co-activity with community detection and graph neural network classification",
+      "methodIds": [
+        "method-network-modeling",
+        "method-machine-learning"
+      ],
+      "inputs": [
+        "Account metadata",
+        "Co-posting and co-engagement events",
+        "Known inauthentic examples"
+      ],
+      "outputs": [
+        "Suspicious account clusters",
+        "Risk scores",
+        "Investigation reports"
+      ],
+      "toolIds": [
+        "tool-networkx",
+        "tool-igraph",
+        "tool-pytorch-geometric"
+      ]
+    },
+    {
+      "id": "application-social-media-misinformation-spread",
+      "title": "Modeling information diffusion and misinformation",
+      "disciplineId": "discipline-computational-information-propagation",
+      "explanation": "How false claims spread depends on network structure and sharing behavior, and diffusion models help evaluate interventions such as labels or friction prompts before rollout.",
+      "description": "Reconstructs diffusion cascades and simulates how interventions change the reach of misleading content.",
+      "method": "Cascade reconstruction with independent-cascade and threshold diffusion models",
+      "methodIds": [
+        "method-network-modeling",
+        "method-stochastic-modeling",
+        "method-agent-based-modeling"
+      ],
+      "inputs": [
+        "Reshare cascades",
+        "Follower graph",
+        "Fact-check labels"
+      ],
+      "outputs": [
+        "Cascade size and speed metrics",
+        "Simulated intervention effects",
+        "Key amplifying accounts"
+      ],
+      "toolIds": [
+        "tool-networkx",
+        "tool-numpy",
+        "tool-mesa"
+      ]
+    },
+    {
+      "id": "application-social-media-network-experiments",
+      "title": "Online experiments with network interference",
+      "disciplineId": "discipline-computational-causal-inference",
+      "explanation": "Users influence each other, so standard A/B tests that assume independence give biased estimates, and specialized causal designs are needed.",
+      "description": "Designs and analyzes experiments using cluster or ego-network randomization to estimate total effects of product changes.",
+      "method": "Graph cluster randomization with exposure-model estimators and variance correction",
+      "methodIds": [
+        "method-causal-inference",
+        "method-statistical-inference",
+        "method-network-modeling"
+      ],
+      "inputs": [
+        "Social graph",
+        "Experiment assignments",
+        "Outcome metrics"
+      ],
+      "outputs": [
+        "Effect estimates with corrected intervals",
+        "Spillover estimates",
+        "Launch decisions"
+      ],
+      "toolIds": [
+        "tool-statsmodels",
+        "tool-networkx",
+        "tool-dowhy"
+      ]
+    },
+    {
+      "id": "application-social-media-ad-auctions",
+      "title": "Advertising auctions and budget pacing",
+      "disciplineId": "discipline-computational-mechanism-design",
+      "explanation": "Ad slots are sold through auctions where advertisers bid strategically, and mechanism design determines prices and allocation rules that are efficient and robust to manipulation.",
+      "description": "Runs auctions that allocate ad impressions, sets reserve prices and paces advertiser budgets over time.",
+      "method": "Generalized second-price and VCG-style auctions with online optimization for pacing",
+      "methodIds": [
+        "method-game-theory",
+        "method-mathematical-optimization",
+        "method-machine-learning"
+      ],
+      "inputs": [
+        "Bids and budgets",
+        "Predicted click and conversion rates",
+        "Inventory forecasts"
+      ],
+      "outputs": [
+        "Allocated impressions and prices",
+        "Budget pacing multipliers",
+        "Revenue and advertiser value metrics"
+      ],
+      "toolIds": [
+        "tool-numpy",
+        "tool-cvxpy",
+        "tool-pytorch"
+      ]
+    }
+  ],
+  "keywords": [
+    "recommendation",
+    "content moderation",
+    "social networks",
+    "misinformation",
+    "information diffusion",
+    "online experiments"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,67 @@
+{
+  "id": "concept-baumgarte-stabilization",
+  "slug": "baumgarte-stabilization",
+  "name": "Baumgarte stabilization",
+  "aliases": [],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-multibody-dynamics"
+  ],
+  "plainDefinition": "A correction trick used in machine simulations to stop connected parts from slowly drifting apart because of small numerical errors.",
+  "scientificDefinition": "Baumgarte stabilization replaces the acceleration-level constraint Φ̈ = 0 with Φ̈ + 2αΦ̇ + β²Φ = 0, adding feedback terms that drive position and velocity constraint violations back to zero like a damped oscillator, when solving index-reduced multibody DAEs.",
+  "purpose": "It keeps simulations of mechanisms and vehicles physically consistent over long times at almost no computational cost.",
+  "howItWorks": "Solving index-1 (acceleration-level) equations integrates only second derivatives of the constraints, so integration error makes position and velocity constraints drift. Baumgarte adds terms proportional to the current violations to the right-hand side of the acceleration constraint. The parameters α and β are chosen relative to the time step; alternatives include coordinate projection after each step and the Gear–Gupta–Leimkuhler formulation.",
+  "whyItMatters": "Without stabilization, a simulated chain or suspension may visibly separate at its joints after many time steps, corrupting forces and energy.",
+  "example": "A real-time vehicle simulator integrating suspension kinematics at acceleration level uses Baumgarte terms so that wheel carriers stay attached to control arms throughout a long driving scenario.",
+  "industryIds": [
+    "industry-automotive",
+    "industry-robotics",
+    "industry-media-and-entertainment"
+  ],
+  "relatedConceptIds": [
+    "concept-differential-algebraic-equations",
+    "concept-holonomic-constraint",
+    "concept-numerical-stability"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-control-theory"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Baumgarte-stabilized constraint",
+    "latex": "\\ddot{\\boldsymbol{\\Phi}}+2\\alpha\\dot{\\boldsymbol{\\Phi}}+\\beta^{2}\\boldsymbol{\\Phi}=\\mathbf{0}",
+    "description": "Constraint violations decay like a damped second-order system.",
+    "variables": [
+      {
+        "symbol": "\\boldsymbol{\\Phi}",
+        "meaning": "constraint violation"
+      },
+      {
+        "symbol": "\\alpha,\\beta",
+        "meaning": "stabilization parameters"
+      }
+    ]
+  },
+  "limitations": "Parameter choice is heuristic and problem-dependent; poorly chosen values add stiffness or fail to suppress drift, and the method alters the dynamics slightly.",
+  "references": [
+    {
+      "title": "Stabilization of constraints and integrals of motion in dynamical systems",
+      "authors": [
+        "J. Baumgarte"
+      ],
+      "year": 1972,
+      "type": "article",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "constraint drift",
+    "index reduction",
+    "multibody simulation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

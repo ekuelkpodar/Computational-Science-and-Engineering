@@ -1,0 +1,159 @@
+{
+  "id": "industry-government",
+  "number": 24,
+  "slug": "government",
+  "name": "Government",
+  "icon": "Landmark",
+  "overview": "Governments raise revenue, deliver services, regulate markets and plan for emergencies, making decisions that affect whole populations and must be defensible in public. Computation supports this through official statistics and microsimulation of tax and benefit reform, forecasting of revenue and caseloads, optimization of service networks and emergency resources, evaluation of programs with quasi-experimental methods, and scenario modeling for hazards and infrastructure investment. Transparency requirements mean models often must be reproducible and open to external scrutiny, which shapes methodological choices toward interpretable and documented approaches.",
+  "problems": [
+    "Estimating who gains and loses from tax and benefit reforms",
+    "Forecasting revenue, caseloads and service demand under economic uncertainty",
+    "Siting and staffing public facilities and emergency services equitably",
+    "Evaluating whether programs achieved their intended effects",
+    "Planning for floods, earthquakes, pandemics and other large-scale hazards",
+    "Producing reliable statistics from surveys and administrative data while protecting privacy"
+  ],
+  "datasets": [
+    "Census and household survey microdata",
+    "Administrative tax, benefit and registry records",
+    "National accounts and labor market statistics",
+    "Hazard maps and emergency incident records",
+    "Service facility locations, capacity and utilization data",
+    "Procurement, budget execution and audit records"
+  ],
+  "models": [
+    "Static and dynamic tax-benefit microsimulation models",
+    "Macroeconomic forecasting models (VAR, structural and DSGE)",
+    "Small-area estimation models for local statistics",
+    "Facility location and districting optimization models",
+    "Agent-based and compartmental models of population behavior and disease",
+    "Difference-in-differences and regression discontinuity evaluation designs"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-causal-inference",
+    "method-agent-based-modeling",
+    "method-mathematical-optimization",
+    "method-time-series-modeling",
+    "method-spatial-modeling",
+    "method-monte-carlo-simulation"
+  ],
+  "toolIds": [
+    "tool-r",
+    "tool-statsmodels",
+    "tool-pandas",
+    "tool-geopandas",
+    "tool-or-tools",
+    "tool-mesa",
+    "tool-dynare",
+    "tool-qgis"
+  ],
+  "implementationIdeas": [
+    "Build a simplified tax-benefit microsimulation on public survey microdata and compute distributional effects of a rate change",
+    "Estimate small-area poverty rates by combining survey and administrative data with a hierarchical model",
+    "Optimize ambulance station locations to maximize population covered within a response-time threshold",
+    "Reproduce a published regression discontinuity evaluation and test its bandwidth sensitivity"
+  ],
+  "researchOpportunities": [
+    "Combining administrative and survey data with principled uncertainty and privacy protection",
+    "Behavioral response modeling in microsimulation beyond static arithmetic effects",
+    "Equity-aware optimization of public service allocation with explicit fairness criteria",
+    "Reproducible, auditable model pipelines for policy analysis subject to public scrutiny"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-public-health",
+      "explanation": "Health agencies are part of government and rely on surveillance, epidemic modeling and program evaluation for policy."
+    },
+    {
+      "id": "industry-education",
+      "explanation": "Public education funding, accountability and workforce planning are government analytic functions."
+    },
+    {
+      "id": "industry-smart-cities",
+      "explanation": "Municipal governments deploy sensing and analytics for transport, utilities and services at city scale."
+    },
+    {
+      "id": "industry-legal-services",
+      "explanation": "Regulation drafting, compliance monitoring and legal analytics connect government to legal practice."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-government-tax-benefit-microsimulation",
+      "title": "Tax and benefit microsimulation",
+      "disciplineId": "discipline-computational-public-policy",
+      "explanation": "Reform proposals affect households differently depending on income, composition and benefit entitlement, so public policy analysis simulates rules household by household rather than on averages.",
+      "description": "Applies current and proposed tax and transfer rules to representative household microdata, computes net incomes, and reports revenue cost and distributional effects across the income distribution.",
+      "method": "Rule-based microsimulation over weighted household microdata with distributional analysis",
+      "methodIds": ["method-statistical-inference", "method-monte-carlo-simulation", "method-knowledge-representation"],
+      "inputs": ["Household survey or administrative microdata", "Tax and benefit rule specifications", "Population weights and uprating factors", "Reform scenario definitions"],
+      "outputs": ["Revenue and expenditure estimates", "Gains and losses by decile and household type", "Poverty and inequality indicators"],
+      "toolIds": ["tool-r", "tool-pandas", "tool-statsmodels"]
+    },
+    {
+      "id": "application-government-revenue-forecasting",
+      "title": "Revenue and caseload forecasting",
+      "disciplineId": "discipline-computational-macroeconomics",
+      "explanation": "Budgets are set years ahead on forecasts of tax bases and benefit caseloads, which macroeconomic modeling links to growth, employment and prices with stated uncertainty.",
+      "description": "Estimates relationships between macroeconomic aggregates and revenue or caseload series, projects them under baseline and alternative scenarios, and reports fan charts of fiscal outcomes.",
+      "method": "Time-series and structural macroeconomic forecasting with scenario projection",
+      "methodIds": ["method-time-series-modeling", "method-statistical-inference", "method-stochastic-modeling"],
+      "inputs": ["Historical revenue and caseload series", "Macroeconomic indicators and forecasts", "Policy change schedules"],
+      "outputs": ["Revenue and caseload forecasts with intervals", "Scenario comparisons", "Forecast error diagnostics"],
+      "toolIds": ["tool-dynare", "tool-statsmodels", "tool-prophet"]
+    },
+    {
+      "id": "application-government-service-location",
+      "title": "Public service facility location and coverage",
+      "disciplineId": "discipline-computational-spatial-science",
+      "explanation": "Access to clinics, fire stations and offices depends on travel time over real networks, and spatial optimization finds placements that maximize coverage fairly rather than by convenience.",
+      "description": "Computes travel times from population centers to candidate sites and selects locations and capacities that maximize covered population within response thresholds, with equity constraints across areas.",
+      "method": "Maximal covering and p-median facility location optimization on travel-time networks",
+      "methodIds": ["method-mathematical-optimization", "method-spatial-modeling", "method-network-modeling"],
+      "inputs": ["Population distribution", "Candidate site locations", "Road network travel times", "Coverage thresholds and budget"],
+      "outputs": ["Selected facility locations and capacities", "Coverage maps and equity metrics", "Trade-off curves of coverage versus cost"],
+      "toolIds": ["tool-or-tools", "tool-geopandas", "tool-osmnx"]
+    },
+    {
+      "id": "application-government-program-evaluation",
+      "title": "Program impact evaluation",
+      "disciplineId": "discipline-computational-causal-inference",
+      "explanation": "Accountability requires knowing whether a program caused improvements, and causal inference supplies designs that use eligibility rules, staggered rollout or randomization to identify effects.",
+      "description": "Designs and executes evaluations using regression discontinuity, difference-in-differences or randomized assignment, including pre-registration of specifications and robustness checks.",
+      "method": "Quasi-experimental and experimental effect estimation with robustness and placebo testing",
+      "methodIds": ["method-causal-inference", "method-statistical-inference"],
+      "inputs": ["Outcome and administrative data", "Eligibility rules or assignment records", "Covariates and pre-period outcomes"],
+      "outputs": ["Treatment effect estimates", "Heterogeneity across subgroups", "Validity diagnostics"],
+      "toolIds": ["tool-econml", "tool-dowhy", "tool-r"]
+    },
+    {
+      "id": "application-government-emergency-planning",
+      "title": "Emergency and disaster response planning",
+      "disciplineId": "discipline-computational-emergency-management",
+      "explanation": "Response capability must be planned before events, which emergency management does by simulating hazard scenarios together with population behavior and resource logistics.",
+      "description": "Couples hazard scenarios with exposure data and models of evacuation, shelter demand and resource distribution to size stockpiles, staging areas and transport plans.",
+      "method": "Scenario-based hazard simulation combined with evacuation and resource allocation modeling",
+      "methodIds": ["method-agent-based-modeling", "method-mathematical-optimization", "method-monte-carlo-simulation"],
+      "inputs": ["Hazard scenario footprints", "Population and vulnerability data", "Road network and shelter capacities", "Resource inventories"],
+      "outputs": ["Evacuation and clearance time estimates", "Shelter and supply requirements", "Staging and distribution plans"],
+      "toolIds": ["tool-mesa", "tool-or-tools", "tool-geopandas"]
+    },
+    {
+      "id": "application-government-small-area-statistics",
+      "title": "Small-area estimation for official statistics",
+      "disciplineId": "discipline-computational-demography",
+      "explanation": "Surveys are too small to report reliably for every locality, so demographic modeling borrows strength across areas and from administrative data to produce usable local estimates.",
+      "description": "Fits hierarchical models that combine survey responses with administrative and census covariates to estimate indicators for small geographies, with measures of precision.",
+      "method": "Hierarchical Bayesian small-area estimation with model-based variance estimation",
+      "methodIds": ["method-statistical-inference", "method-spatial-modeling", "method-stochastic-modeling"],
+      "inputs": ["Survey microdata with design weights", "Administrative and census auxiliary variables", "Area boundaries and population counts"],
+      "outputs": ["Small-area indicator estimates with credible intervals", "Model diagnostics and validation", "Disclosure-safe published tables"],
+      "toolIds": ["tool-stan", "tool-pymc", "tool-r"]
+    }
+  ],
+  "keywords": ["microsimulation", "official statistics", "program evaluation", "facility location", "emergency planning", "forecasting"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,159 @@
+{
+  "id": "industry-industrial-manufacturing",
+  "number": 27,
+  "slug": "industrial-manufacturing",
+  "name": "Industrial manufacturing",
+  "icon": "Factory",
+  "overview": "Industrial manufacturing produces machinery, equipment and components through forming, machining, joining, assembly and increasingly additive processes. Computation appears at two levels. Process physics models predict how material behaves during forming, welding, heat treatment and printing, so tooling and parameters can be set without destructive trial and error. Production systems models then schedule and balance lines, predict machine failures from condition data, and control quality statistically. Digital twins increasingly link the two by connecting as-built process data to part performance.",
+  "problems": [
+    "Setting forming, welding and heat-treatment parameters without scrapping parts",
+    "Predicting residual stress and distortion that cause parts to fall out of tolerance",
+    "Scheduling job shops and flow lines with changeovers, due dates and bottlenecks",
+    "Predicting machine failures early enough to schedule maintenance",
+    "Controlling and diagnosing dimensional and surface quality variation",
+    "Qualifying additive manufacturing processes for load-bearing parts"
+  ],
+  "datasets": [
+    "Machine tool and PLC sensor streams (spindle load, vibration, temperature)",
+    "Coordinate measuring machine inspection results",
+    "Material constitutive test data (flow curves, formability limits)",
+    "Process monitoring data from welding, printing and heat treatment",
+    "Manufacturing execution system job and downtime records",
+    "Maintenance work orders and failure histories"
+  ],
+  "models": [
+    "Elastoplastic finite-element models of forming and springback",
+    "Thermo-mechanical models of welding and additive deposition with phase change",
+    "Job shop and flow shop scheduling models",
+    "Discrete-event simulation models of lines and buffers",
+    "Degradation and remaining-useful-life models from vibration signatures",
+    "Statistical process control and multivariate quality models"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-multiphysics-modeling",
+    "method-mathematical-optimization",
+    "method-discrete-event-simulation",
+    "method-machine-learning",
+    "method-signal-processing",
+    "method-digital-twins"
+  ],
+  "toolIds": [
+    "tool-abaqus",
+    "tool-calculix",
+    "tool-moose",
+    "tool-or-tools",
+    "tool-simpy",
+    "tool-scikit-learn",
+    "tool-statsmodels",
+    "tool-pyomo"
+  ],
+  "implementationIdeas": [
+    "Simulate deep drawing of a sheet part and predict springback, then compare with measured geometry",
+    "Build a job shop scheduler with sequence-dependent setup times and compare dispatch rules with optimization",
+    "Extract bearing fault features from vibration spectra and train a fault classifier",
+    "Model a line with buffers in SimPy to find which station limits throughput"
+  ],
+  "researchOpportunities": [
+    "Fast surrogate models of forming and welding physics usable for in-process parameter adjustment",
+    "Process-structure-property linkages for additive manufacturing that support certification",
+    "Transferable prognostics models that work across machines with little labeled failure data",
+    "Scheduling under uncertainty that integrates maintenance, quality and production decisions"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-automotive",
+      "explanation": "High-volume vehicle production drives much of the forming, joining and line-balancing methodology used across manufacturing."
+    },
+    {
+      "id": "industry-materials-science",
+      "explanation": "Process models depend on constitutive and microstructure models developed in computational materials science."
+    },
+    {
+      "id": "industry-robotics",
+      "explanation": "Automated cells, welding and assembly robots require motion planning, calibration and sensor fusion."
+    },
+    {
+      "id": "industry-supply-chains",
+      "explanation": "Component availability and lead times determine feasible production schedules and inventory buffers."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-industrial-manufacturing-forming-simulation",
+      "title": "Metal forming and springback simulation",
+      "disciplineId": "discipline-computational-plasticity",
+      "explanation": "Sheet and bulk forming involve large plastic strains, anisotropy and contact, so plasticity simulation is the only practical way to predict whether a part will form without cracking or distorting.",
+      "description": "Simulates stamping, bending or forging with anisotropic plasticity and friction models to predict thinning, failure and springback, and compensates tool geometry accordingly.",
+      "method": "Nonlinear finite-element forming analysis with anisotropic yield and damage criteria",
+      "methodIds": ["method-numerical-methods", "method-mathematical-optimization"],
+      "inputs": ["Blank material flow curves and anisotropy coefficients", "Tool geometry and blankholder forces", "Friction coefficients", "Target part geometry"],
+      "outputs": ["Thickness and strain distributions", "Failure risk against forming limit curves", "Springback-compensated tool geometry"],
+      "toolIds": ["tool-abaqus", "tool-calculix", "tool-paraview"]
+    },
+    {
+      "id": "application-industrial-manufacturing-welding-distortion",
+      "title": "Welding and heat-treatment distortion prediction",
+      "disciplineId": "discipline-computational-thermomechanics",
+      "explanation": "Localized heating creates residual stress and distortion through coupled thermal, metallurgical and mechanical effects, which thermomechanical modeling resolves so fixturing and sequence can be planned.",
+      "description": "Simulates moving heat sources, phase transformation and mechanical response to predict residual stress and distortion, and evaluates weld sequencing and clamping strategies.",
+      "method": "Coupled thermal-metallurgical-mechanical finite-element analysis with moving heat sources",
+      "methodIds": ["method-multiphysics-modeling", "method-numerical-methods", "method-differential-equations"],
+      "inputs": ["Joint geometry and weld parameters", "Temperature-dependent material properties", "Phase transformation data", "Clamping and sequence definitions"],
+      "outputs": ["Residual stress fields", "Predicted distortion", "Recommended sequence and fixturing"],
+      "toolIds": ["tool-moose", "tool-code-aster", "tool-abaqus"]
+    },
+    {
+      "id": "application-industrial-manufacturing-production-scheduling",
+      "title": "Job shop and line scheduling",
+      "disciplineId": "discipline-computational-production-engineering",
+      "explanation": "Throughput and due-date performance depend on sequencing across shared machines with setups, a combinatorial problem production engineering formulates and solves rather than leaving to dispatch rules.",
+      "description": "Assigns and sequences operations across machines with sequence-dependent setups and tooling constraints to minimize tardiness and makespan, and re-optimizes as disruptions occur.",
+      "method": "Mixed-integer and constraint-programming scheduling with rolling-horizon reoptimization",
+      "methodIds": ["method-mathematical-optimization", "method-constraint-programming", "method-discrete-event-simulation"],
+      "inputs": ["Order due dates and routings", "Machine capabilities and availability", "Setup time matrices", "Tooling and labor constraints"],
+      "outputs": ["Machine-level schedules", "Tardiness and makespan metrics", "Bottleneck identification"],
+      "toolIds": ["tool-or-tools", "tool-gurobi", "tool-simpy"]
+    },
+    {
+      "id": "application-industrial-manufacturing-predictive-maintenance",
+      "title": "Machine condition monitoring and predictive maintenance",
+      "disciplineId": "discipline-computational-maintenance-engineering",
+      "explanation": "Bearing, gear and spindle faults produce characteristic vibration and current signatures long before failure, and maintenance engineering converts those signals into actionable intervention timing.",
+      "description": "Extracts spectral and envelope features from vibration and current signals, classifies fault types and estimates remaining useful life to schedule maintenance during planned downtime.",
+      "method": "Vibration signal processing with fault classification and remaining-useful-life estimation",
+      "methodIds": ["method-signal-processing", "method-machine-learning", "method-time-series-modeling"],
+      "inputs": ["Vibration and motor current time series", "Machine kinematics and bearing geometry", "Maintenance and failure records", "Operating load conditions"],
+      "outputs": ["Fault diagnoses with confidence", "Remaining useful life estimates", "Maintenance scheduling recommendations"],
+      "toolIds": ["tool-scipy", "tool-scikit-learn", "tool-librosa"]
+    },
+    {
+      "id": "application-industrial-manufacturing-quality-control",
+      "title": "Dimensional quality control and variation reduction",
+      "disciplineId": "discipline-computational-quality-engineering",
+      "explanation": "Assemblies fail when tolerances stack, and quality engineering uses statistical models of variation to locate the contributing processes rather than inspecting parts after the fact.",
+      "description": "Analyzes inspection data with control charts and multivariate methods, performs tolerance stack-up analysis, and designs experiments to reduce the dominant variation sources.",
+      "method": "Statistical process control with tolerance stack-up analysis and designed experiments",
+      "methodIds": ["method-statistical-inference", "method-monte-carlo-simulation", "method-uncertainty-quantification"],
+      "inputs": ["Coordinate measuring machine data", "Process parameter logs", "Tolerance specifications and assembly geometry", "Gauge repeatability studies"],
+      "outputs": ["Control charts and capability indices", "Variation source ranking", "Tolerance allocation recommendations"],
+      "toolIds": ["tool-statsmodels", "tool-r", "tool-numpy"]
+    },
+    {
+      "id": "application-industrial-manufacturing-additive-qualification",
+      "title": "Additive manufacturing process qualification",
+      "disciplineId": "discipline-computational-additive-manufacturing",
+      "explanation": "In laser and electron-beam processes the thermal history during build determines porosity, microstructure and residual stress, so additive process modeling is central to qualifying printed parts.",
+      "description": "Simulates melt-pool and part-scale thermal history for candidate parameter sets, predicts distortion and defect-prone regions, and guides support strategy and parameter windows.",
+      "method": "Multiscale thermal and thermomechanical build simulation with process-window mapping",
+      "methodIds": ["method-multiscale-modeling", "method-multiphysics-modeling", "method-uncertainty-quantification"],
+      "inputs": ["Part geometry and build orientation", "Laser power, speed and hatch parameters", "Powder and solid material properties", "Monitoring data from prior builds"],
+      "outputs": ["Thermal history and melt-pool predictions", "Distortion and defect-risk maps", "Qualified parameter windows and support plans"],
+      "toolIds": ["tool-moose", "tool-abaqus", "tool-pymatgen"]
+    }
+  ],
+  "keywords": ["forming simulation", "welding distortion", "scheduling", "predictive maintenance", "quality engineering", "additive manufacturing"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

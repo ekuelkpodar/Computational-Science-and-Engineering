@@ -1,0 +1,82 @@
+{
+  "id": "concept-clique-expansion",
+  "slug": "clique-expansion",
+  "name": "Clique expansion",
+  "aliases": [
+    "Two-section graph",
+    "Pairwise projection",
+    "Clique projection"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-higher-order-networks"
+  ],
+  "plainDefinition": "Clique expansion turns every group interaction into ordinary pairwise links by connecting every member of the group to every other member.",
+  "scientificDefinition": "The clique expansion (two-section or pairwise projection) of a hypergraph H replaces each hyperedge e with a complete subgraph on its nodes, yielding a weighted graph with W_ij = Σ_e I_ie I_je (possibly normalized by 1/(|e|−1)). The bipartite 'star' expansion instead links nodes to hyperedge nodes and preserves full information.",
+  "purpose": "It lets standard network tools be applied to group data and serves as the pairwise baseline against which higher-order effects are measured.",
+  "howItWorks": "Multiply the incidence matrix by its transpose, W = I Iᵀ, and zero the diagonal; weights count co-memberships. Different normalizations (by hyperedge size or degree) change spectral properties. Comparing dynamics on H with dynamics on its clique expansion reveals whether group structure, rather than pairwise connectivity, drives behavior.",
+  "whyItMatters": "Many apparent network properties of collaboration and contact data are artifacts of projection — a single large hyperedge creates a big clique that inflates clustering — so understanding expansion is essential for honest analysis.",
+  "example": "A meeting of 20 people projected as a clique produces 190 pairwise edges and a local clustering coefficient of 1 for every attendee, even though no pairwise relationships beyond the meeting exist.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-social-media"
+  ],
+  "relatedConceptIds": [
+    "concept-hypergraph",
+    "concept-clustering-coefficient",
+    "concept-adjacency-matrix"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Weighted clique expansion",
+    "latex": "W = I\\,I^{\\top} - D_H",
+    "description": "Pairwise weight between nodes equals the number of hyperedges they share; subtracting the diagonal hyperdegree matrix removes self-loops.",
+    "variables": [
+      {
+        "symbol": "I",
+        "meaning": "node–hyperedge incidence matrix"
+      },
+      {
+        "symbol": "D_H",
+        "meaning": "diagonal matrix of hyperdegrees"
+      },
+      {
+        "symbol": "W",
+        "meaning": "weighted adjacency of the projected graph"
+      }
+    ]
+  },
+  "limitations": "Projection is lossy and non-invertible: distinct hypergraphs can map to the same graph, and group-level dynamics such as threshold-based group pressure cannot be recovered from pairwise weights.",
+  "references": [
+    {
+      "title": "Networks beyond pairwise interactions: structure and dynamics",
+      "authors": [
+        "Federico Battiston",
+        "Giulia Cencetti",
+        "Iacopo Iacopini",
+        "Vito Latora",
+        "Maxime Lucas",
+        "Alice Patania",
+        "Jean-Gabriel Young",
+        "Giovanni Petri"
+      ],
+      "year": 2020,
+      "type": "review",
+      "venue": "Physics Reports",
+      "doi": "10.1016/j.physrep.2020.05.004",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "projection",
+    "hypergraph",
+    "pairwise reduction"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,91 @@
+{
+  "id": "concept-simultaneous-localization-and-mapping",
+  "slug": "simultaneous-localization-and-mapping",
+  "name": "Simultaneous localization and mapping",
+  "aliases": [
+    "SLAM"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-robotics",
+    "discipline-computational-navigation"
+  ],
+  "plainDefinition": "The task of a robot building a map of an unknown place while at the same time figuring out where it is in that map.",
+  "scientificDefinition": "Simultaneous localization and mapping (SLAM) estimates the joint posterior over a robot trajectory and an environment map from odometry and exteroceptive measurements, using filtering (EKF-SLAM, FastSLAM particle filters) or, predominantly today, factor-graph optimization (pose-graph and bundle adjustment) with loop-closure detection.",
+  "purpose": "It enables robots to operate in places without prior maps or external positioning such as GNSS.",
+  "howItWorks": "Front-end modules extract features or scans and associate them across time and with earlier places (loop closures); the back end builds a graph of poses and landmarks connected by relative-measurement constraints and solves a sparse nonlinear least-squares problem that corrects accumulated drift.",
+  "whyItMatters": "SLAM underlies robot vacuums, AR headsets, warehouse robots and autonomous vehicles' map building.",
+  "example": "A robot exploring an office drifts by a meter around a corridor loop; recognizing the starting doorway closes the loop and the optimizer snaps the whole map into consistency.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-automotive",
+    "industry-electronics",
+    "industry-logistics"
+  ],
+  "relatedConceptIds": [
+    "concept-occupancy-grid-map",
+    "concept-visual-odometry",
+    "concept-extended-kalman-filter",
+    "concept-particle-filter"
+  ],
+  "methodIds": [
+    "method-data-assimilation",
+    "method-mathematical-optimization",
+    "method-computational-geometry"
+  ],
+  "mathematicalRepresentation": {
+    "name": "SLAM as nonlinear least squares",
+    "latex": "X^{*} = \\arg\\min_{X} \\sum_{k} \\left\\lVert h_k(X_k) - z_k \\right\\rVert^{2}_{\\Sigma_k}",
+    "description": "Maximum a posteriori trajectory and map that best explain all measurements under Gaussian noise.",
+    "variables": [
+      {
+        "symbol": "X",
+        "meaning": "robot poses and landmark positions"
+      },
+      {
+        "symbol": "h_k",
+        "meaning": "measurement function of factor k"
+      },
+      {
+        "symbol": "z_k",
+        "meaning": "measurement"
+      },
+      {
+        "symbol": "\\Sigma_k",
+        "meaning": "measurement covariance"
+      }
+    ]
+  },
+  "limitations": "Wrong loop closures can corrupt maps catastrophically; dynamic objects, repetitive structures and perceptual aliasing remain difficult, and long-term map maintenance is unsolved.",
+  "references": [
+    {
+      "title": "Past, present, and future of simultaneous localization and mapping: Toward the robust-perception age",
+      "authors": [
+        "Cesar Cadena",
+        "Luca Carlone",
+        "Henry Carrillo",
+        "Yasir Latif",
+        "Davide Scaramuzza",
+        "José Neira",
+        "Ian Reid",
+        "John J. Leonard"
+      ],
+      "year": 2016,
+      "type": "review",
+      "venue": "IEEE Transactions on Robotics",
+      "doi": "10.1109/TRO.2016.2624754",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "mapping",
+    "localization",
+    "loop closure",
+    "pose graph",
+    "factor graph"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

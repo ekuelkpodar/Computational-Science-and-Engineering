@@ -1,0 +1,66 @@
+{
+  "id": "concept-laplace-approximation",
+  "slug": "laplace-approximation",
+  "name": "Laplace approximation",
+  "aliases": [
+    "Laplace's method",
+    "Gaussian approximation"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-inference",
+    "discipline-bayesian-computation",
+    "discipline-spatial-statistics"
+  ],
+  "plainDefinition": "A shortcut that approximates a complicated probability distribution by a bell curve centered at its peak, with width set by how sharply the peak curves.",
+  "scientificDefinition": "The Laplace approximation replaces an integral ∫ exp(h(θ)) dθ by expanding h to second order around its mode θ̂, giving ≈ exp(h(θ̂)) (2π)^{d/2} |−∇²h(θ̂)|^{−1/2}; applied to posteriors it yields a Gaussian approximation N(θ̂, [−∇²log p(θ̂ | y)]⁻¹) and an approximation of the marginal likelihood.",
+  "purpose": "It provides fast approximate marginal likelihoods and posteriors for latent Gaussian models, mixed-effects models, Gaussian process classification and Bayesian neural networks.",
+  "howItWorks": "Find the mode by Newton or quasi-Newton optimization, compute the Hessian there (often by automatic differentiation or exploiting sparsity), and use the resulting Gaussian or the closed-form integral approximation. Nested schemes such as INLA apply Laplace approximations to latent fields and numerical integration over a few hyperparameters; TMB (Template Model Builder) automates it for random-effects models.",
+  "whyItMatters": "It is often orders of magnitude faster than MCMC while being accurate when posteriors are unimodal and close to Gaussian.",
+  "example": "Fitting a mixed-effects logistic regression to hospital outcomes with thousands of patient random effects, the Laplace approximation integrates out the random effects in seconds, enabling maximum likelihood estimation of fixed effects.",
+  "industryIds": [
+    "industry-public-health",
+    "industry-pharmaceuticals",
+    "industry-environmental-services"
+  ],
+  "relatedConceptIds": [
+    "concept-maximum-likelihood-estimation",
+    "concept-fisher-information",
+    "concept-variational-inference",
+    "concept-integrated-nested-laplace-approximation"
+  ],
+  "methodIds": [
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Laplace's method",
+    "latex": "\\int e^{h(\\theta)}\\, d\\theta \\approx e^{h(\\hat\\theta)} (2\\pi)^{d/2} \\left|-\\nabla^2 h(\\hat\\theta)\\right|^{-1/2}",
+    "description": "Second-order expansion of the exponent around its maximizer gives a Gaussian integral.",
+    "variables": [
+      {
+        "symbol": "h",
+        "meaning": "log integrand, e.g. log joint density"
+      },
+      {
+        "symbol": "\\hat\\theta",
+        "meaning": "mode of h"
+      },
+      {
+        "symbol": "d",
+        "meaning": "dimension"
+      }
+    ]
+  },
+  "limitations": "Accuracy degrades for skewed, multimodal or heavy-tailed posteriors, small data per latent variable (e.g. binary data clusters) and parameters near boundaries.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "approximate inference",
+    "Hessian",
+    "marginal likelihood",
+    "INLA"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

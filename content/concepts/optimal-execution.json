@@ -1,0 +1,95 @@
+{
+  "id": "concept-optimal-execution",
+  "slug": "optimal-execution",
+  "name": "Optimal execution",
+  "aliases": [
+    "optimal trade execution"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-market-microstructure",
+    "discipline-computational-portfolio-optimization"
+  ],
+  "plainDefinition": "Deciding how to split a big order into smaller trades over time so that the cost from moving the price is balanced against the risk of prices drifting while you wait.",
+  "scientificDefinition": "Optimal execution chooses a trading trajectory x(t) to liquidate (or acquire) X shares over horizon T minimizing expected cost plus a risk penalty. In the Almgren–Chriss model with linear temporary impact η and permanent impact γ, mean–variance optimal holdings are x(t) = X sinh(κ(T − t))/sinh(κT) with κ = √(λσ²/η); λ → 0 gives the risk-neutral linear (TWAP) schedule.",
+  "purpose": "It underlies the execution algorithms (VWAP, implementation shortfall, POV) that institutional investors use to trade large positions.",
+  "howItWorks": "Specify price dynamics and impact functions, set up a stochastic control or discrete-time quadratic program, and solve for a schedule; adaptive versions re-solve as prices and liquidity evolve. Extensions incorporate transient impact with resilience (Obizhaeva–Wang), limit-order placement, stochastic liquidity and multiple assets; reinforcement learning is used to adapt to order-book states.",
+  "whyItMatters": "Execution costs can consume a large share of a strategy's alpha, so systematic schedule optimization directly improves investor returns.",
+  "example": "A fund selling 1 million shares over a day with high risk aversion front-loads its trading to reduce exposure to price moves, accepting higher impact early.",
+  "industryIds": [
+    "industry-investment-management",
+    "industry-financial-services"
+  ],
+  "relatedConceptIds": [
+    "concept-market-impact",
+    "concept-limit-order-book",
+    "concept-bellman-equation"
+  ],
+  "methodIds": [
+    "method-control-theory",
+    "method-mathematical-optimization",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Almgren–Chriss optimal trajectory",
+    "latex": "x(t) = X\\,\\frac{\\sinh\\!\\big(\\kappa(T-t)\\big)}{\\sinh(\\kappa T)},\\qquad \\kappa = \\sqrt{\\frac{\\lambda\\sigma^2}{\\eta}}",
+    "description": "Remaining holdings over time for mean–variance optimal liquidation with linear temporary impact.",
+    "variables": [
+      {
+        "symbol": "X",
+        "meaning": "initial holdings"
+      },
+      {
+        "symbol": "T",
+        "meaning": "horizon"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "risk aversion"
+      },
+      {
+        "symbol": "\\sigma",
+        "meaning": "volatility"
+      },
+      {
+        "symbol": "\\eta",
+        "meaning": "temporary impact coefficient"
+      }
+    ]
+  },
+  "limitations": "Results hinge on impact parameters that are hard to estimate; models typically ignore predatory traders who detect the schedule; and the mean–variance criterion is not time-consistent in general.",
+  "references": [
+    {
+      "title": "Optimal Execution of Portfolio Transactions",
+      "authors": [
+        "Robert Almgren",
+        "Neil Chriss"
+      ],
+      "type": "article",
+      "year": 2001,
+      "venue": "Journal of Risk",
+      "peerReviewed": true
+    },
+    {
+      "title": "Algorithmic and High-Frequency Trading",
+      "authors": [
+        "Álvaro Cartea",
+        "Sebastian Jaimungal",
+        "José Penalva"
+      ],
+      "type": "book",
+      "year": 2015,
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "Almgren–Chriss",
+    "execution algorithm",
+    "implementation shortfall",
+    "VWAP"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

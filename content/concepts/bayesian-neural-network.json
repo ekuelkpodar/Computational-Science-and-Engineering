@@ -1,0 +1,91 @@
+{
+  "id": "concept-bayesian-neural-network",
+  "slug": "bayesian-neural-network",
+  "name": "Bayesian neural network",
+  "aliases": [
+    "BNN"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-probabilistic-artificial-intelligence",
+    "discipline-deep-learning",
+    "discipline-physics-informed-machine-learning"
+  ],
+  "plainDefinition": "A neural network that, instead of learning one fixed value for each connection, learns a range of plausible values, so it can say how confident it is in each prediction.",
+  "scientificDefinition": "A Bayesian neural network (BNN) places a prior p(θ) over network weights and infers the posterior p(θ | D) ∝ p(D|θ)p(θ); predictions are posterior averages p(y*|x*, D) = ∫ p(y*|x*, θ) p(θ|D) dθ, approximated with variational inference (Bayes by backprop), Monte Carlo dropout, Laplace approximations, stochastic-gradient MCMC or deep ensembles as a practical proxy.",
+  "purpose": "BNNs provide uncertainty estimates for neural-network predictions, which are critical for safety, active learning and scientific surrogate models.",
+  "howItWorks": "Rather than a single best weight vector, many plausible weight settings are considered, weighted by how well they explain the data and the prior. Each forward pass with sampled weights gives a different prediction; their spread reflects epistemic uncertainty, which grows for inputs unlike the training data. Aleatoric noise is modeled by predicting a variance as well as a mean.",
+  "whyItMatters": "Knowing when a neural model does not know is essential in medicine, autonomous driving and scientific discovery where errors are costly.",
+  "example": "A BNN surrogate predicting the formation energy of new crystals reports large uncertainty for compositions containing elements absent from the training set, warning researchers not to trust those predictions without DFT validation.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-automotive",
+    "industry-materials-science"
+  ],
+  "relatedConceptIds": [
+    "concept-dropout",
+    "concept-variational-inference",
+    "concept-gaussian-process",
+    "concept-neural-network"
+  ],
+  "methodIds": [
+    "method-uncertainty-quantification",
+    "method-statistical-inference",
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Bayesian predictive distribution",
+    "latex": "p(y_*\\mid\\mathbf x_*,\\mathcal D) = \\int p(y_*\\mid\\mathbf x_*,\\theta)\\,p(\\theta\\mid\\mathcal D)\\,d\\theta",
+    "description": "Predictions average over the posterior distribution of network weights.",
+    "variables": [
+      {
+        "symbol": "\\theta",
+        "meaning": "network weights"
+      },
+      {
+        "symbol": "\\mathcal D",
+        "meaning": "training data"
+      },
+      {
+        "symbol": "p(\\theta\\mid\\mathcal D)",
+        "meaning": "weight posterior"
+      }
+    ]
+  },
+  "limitations": "Exact posteriors are intractable, practical approximations are often miscalibrated, priors over weights are hard to interpret, and inference multiplies computational cost.",
+  "references": [
+    {
+      "title": "Weight uncertainty in neural networks",
+      "authors": [
+        "Charles Blundell",
+        "Julien Cornebise",
+        "Koray Kavukcuoglu",
+        "Daan Wierstra"
+      ],
+      "year": 2015,
+      "type": "article",
+      "venue": "Proceedings of the 32nd International Conference on Machine Learning (ICML)",
+      "peerReviewed": true
+    },
+    {
+      "title": "Bayesian Learning for Neural Networks",
+      "authors": [
+        "Radford M. Neal"
+      ],
+      "year": 1996,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "BNN",
+    "epistemic uncertainty",
+    "Bayes by backprop",
+    "deep ensembles",
+    "uncertainty quantification"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,78 @@
+{
+  "id": "concept-sequence-alignment",
+  "slug": "sequence-alignment",
+  "name": "Sequence alignment",
+  "aliases": [
+    "Pairwise alignment",
+    "Smith–Waterman alignment"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-genomics",
+    "discipline-computational-proteomics"
+  ],
+  "plainDefinition": "Lining up two or more DNA, RNA or protein sequences so that matching letters sit in the same column, revealing where they are similar and where they differ.",
+  "scientificDefinition": "Sequence alignment is the problem of finding an arrangement of sequences, with inserted gaps, that maximizes a similarity score defined by a substitution matrix and gap penalties; global (Needleman–Wunsch) and local (Smith–Waterman) optimal alignments are computed by dynamic programming.",
+  "purpose": "It is used to detect homology, transfer functional annotation, locate reads on a genome and identify mutations.",
+  "howItWorks": "A dynamic-programming matrix is filled in which each cell holds the best score for aligning the prefixes up to that point, choosing among a match/mismatch, a gap in one sequence or a gap in the other. Tracing back from the best cell recovers the alignment. Heuristic tools such as BLAST seed with short exact matches and extend only promising regions to search large databases quickly.",
+  "whyItMatters": "Nearly every comparison of biological sequences — from finding a disease mutation to identifying a newly discovered virus — rests on alignment.",
+  "example": "Aligning a patient's BRCA1 exon sequence with the reference reveals a two-base deletion that shifts the reading frame.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-biotechnology",
+    "industry-pharmaceuticals"
+  ],
+  "relatedConceptIds": [
+    "concept-read-mapping",
+    "concept-burrows-wheeler-transform",
+    "concept-hidden-markov-model"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Smith–Waterman recurrence",
+    "latex": "H_{i,j} = \\max\\{0,\\; H_{i-1,j-1}+s(a_i,b_j),\\; H_{i-1,j}-d,\\; H_{i,j-1}-d\\}",
+    "description": "Local alignment score of prefixes a_1..a_i and b_1..b_j with linear gap penalty d; resetting to zero lets alignments start anywhere.",
+    "variables": [
+      {
+        "symbol": "H_{i,j}",
+        "meaning": "best local alignment score ending at positions i, j"
+      },
+      {
+        "symbol": "s(a_i,b_j)",
+        "meaning": "substitution score (e.g. from BLOSUM62)"
+      },
+      {
+        "symbol": "d",
+        "meaning": "gap penalty"
+      }
+    ]
+  },
+  "limitations": "Exact dynamic programming costs time proportional to the product of sequence lengths, so large-scale searches rely on heuristics that can miss weak similarities; scores also depend on arbitrary substitution matrices and gap parameters, and multiple alignment of many sequences is NP-hard in general.",
+  "references": [
+    {
+      "title": "Identification of common molecular subsequences",
+      "authors": [
+        "Temple F. Smith",
+        "Michael S. Waterman"
+      ],
+      "year": 1981,
+      "type": "article",
+      "venue": "Journal of Molecular Biology",
+      "doi": "10.1016/0022-2836(81)90087-5",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "dynamic programming",
+    "BLAST",
+    "homology",
+    "gap penalty"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

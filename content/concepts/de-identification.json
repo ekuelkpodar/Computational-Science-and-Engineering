@@ -1,0 +1,68 @@
+{
+  "id": "concept-de-identification",
+  "slug": "de-identification",
+  "name": "De-identification",
+  "aliases": [
+    "Anonymization",
+    "Protected health information removal"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-biomedical-informatics",
+    "discipline-computational-privacy"
+  ],
+  "plainDefinition": "Removing or masking the details that could reveal who a patient is — names, dates, addresses, record numbers — so that data can be shared for research.",
+  "scientificDefinition": "The transformation of a dataset to reduce re-identification risk, by removing or generalizing direct and quasi-identifiers (as in HIPAA Safe Harbor-style enumerations), by expert determination that risk is very small, or through formal models such as k-anonymity, l-diversity and differential privacy; for text and images it also requires detection of identifiers in narrative and metadata.",
+  "purpose": "To enable secondary use of health data while limiting the risk and harm of re-identifying individuals.",
+  "howItWorks": "Structured fields are suppressed, generalized (ages banded, dates shifted consistently per patient) or hashed; free text is scanned by named-entity models and surrogate values substituted; image headers are scrubbed and burned-in annotations detected; residual risk is then estimated against plausible attack scenarios and linkage datasets.",
+  "whyItMatters": "Re-identification attacks on supposedly anonymous datasets have repeatedly succeeded using combinations of quasi-identifiers, so de-identification must be assessed as risk reduction rather than treated as a guarantee.",
+  "example": "Date shifting moves all of a patient’s dates by the same random offset, preserving intervals between events while obscuring actual calendar dates.",
+  "industryIds": [
+    "industry-hospitals",
+    "industry-healthcare",
+    "industry-government",
+    "industry-pharmaceuticals"
+  ],
+  "relatedConceptIds": [
+    "concept-electronic-health-record",
+    "concept-clinical-natural-language-processing",
+    "concept-federated-learning",
+    "concept-dicom"
+  ],
+  "methodIds": [
+    "method-knowledge-representation",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "k-anonymity condition",
+    "latex": "\\forall\\, q \\in Q:\\; |\\{ r \\in D : r[Q] = q \\}| \\ge k",
+    "description": "Every combination of quasi-identifier values in the released dataset must be shared by at least k records.",
+    "variables": [
+      {
+        "symbol": "Q",
+        "meaning": "set of quasi-identifier attributes"
+      },
+      {
+        "symbol": "D",
+        "meaning": "released dataset"
+      },
+      {
+        "symbol": "k",
+        "meaning": "minimum group size"
+      }
+    ]
+  },
+  "limitations": "De-identified data remain re-identifiable in principle, especially genomic data, rare diagnoses and high-dimensional records; stronger protection generally reduces analytic utility, and legal standards differ between jurisdictions.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "privacy",
+    "HIPAA",
+    "k-anonymity",
+    "date shifting",
+    "re-identification risk"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

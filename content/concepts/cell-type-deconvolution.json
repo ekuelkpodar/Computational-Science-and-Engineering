@@ -1,0 +1,79 @@
+{
+  "id": "concept-cell-type-deconvolution",
+  "slug": "cell-type-deconvolution",
+  "name": "Cell-type deconvolution",
+  "aliases": [
+    "Spot deconvolution",
+    "Bulk deconvolution"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-spatial-omics",
+    "discipline-computational-transcriptomics"
+  ],
+  "plainDefinition": "Estimating what mix of cell types produced a measurement that combines many cells, like working out the ingredients of a smoothie from its taste.",
+  "scientificDefinition": "Cell-type deconvolution infers the proportions (and sometimes cell-type-specific expression) of constituent cell types in a mixed sample — a bulk tissue profile or a multi-cell spatial spot — by modeling observed expression as a non-negative combination of reference signatures, using non-negative least squares, support-vector regression (CIBERSORT) or probabilistic count models (RCTD, cell2location).",
+  "purpose": "It recovers cellular composition from data that average over cells, essential for interpreting bulk RNA-seq and spot-based spatial transcriptomics.",
+  "howItWorks": "A signature matrix of cell-type expression is built from single-cell references; for each sample, proportions w ≥ 0 are found minimizing the discrepancy between observed counts and Σ w_k s_k, often in a negative-binomial or Poisson likelihood with platform-effect terms; uncertainty is estimated by Bayesian inference.",
+  "whyItMatters": "Without deconvolution, apparent expression changes may simply reflect shifts in cell composition.",
+  "example": "Deconvolving a Visium lymph node section shows germinal-center B cells concentrated in follicles and T cells in surrounding paracortex.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-pharmaceuticals",
+    "industry-biotechnology"
+  ],
+  "relatedConceptIds": [
+    "concept-spatially-variable-gene",
+    "concept-cell-clustering",
+    "concept-expression-normalization"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Linear mixing model",
+    "latex": "\\mathbf{y}\\approx\\mathbf{S}\\mathbf{w},\\qquad \\hat{\\mathbf{w}}=\\arg\\min_{\\mathbf{w}\\ge 0}\\|\\mathbf{y}-\\mathbf{S}\\mathbf{w}\\|_2^2",
+    "description": "Observed expression y modeled as a non-negative mixture of reference signatures S with proportions w.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{y}",
+        "meaning": "expression of the mixed sample or spot"
+      },
+      {
+        "symbol": "\\mathbf{S}",
+        "meaning": "genes × cell types signature matrix"
+      },
+      {
+        "symbol": "\\mathbf{w}",
+        "meaning": "cell-type proportions"
+      }
+    ]
+  },
+  "limitations": "Results depend on reference completeness and matching between reference and target platforms; closely related cell types are poorly separated; and missing cell types distort all proportions.",
+  "references": [
+    {
+      "title": "Robust enumeration of cell subsets from tissue expression profiles",
+      "authors": [
+        "Aaron M. Newman",
+        "Chih Long Liu",
+        "Ash A. Alizadeh"
+      ],
+      "year": 2015,
+      "type": "article",
+      "venue": "Nature Methods",
+      "doi": "10.1038/nmeth.3337",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "CIBERSORT",
+    "cell2location",
+    "RCTD",
+    "signature matrix"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

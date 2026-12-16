@@ -1,0 +1,67 @@
+{
+  "id": "concept-articulated-body-algorithm",
+  "slug": "articulated-body-algorithm",
+  "name": "Articulated-body algorithm",
+  "aliases": [
+    "ABA",
+    "Featherstone's algorithm"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-robot-dynamics"
+  ],
+  "plainDefinition": "A fast method that computes how a jointed robot or character will accelerate when given motor torques, used inside physics simulators.",
+  "scientificDefinition": "Featherstone's articulated-body algorithm (ABA) computes forward dynamics q̈ = FD(q, q̇, τ) for kinematic trees in O(n) operations using articulated-body inertias: an outward velocity pass, an inward pass computing articulated inertias and bias forces, and an outward acceleration pass.",
+  "purpose": "It provides efficient forward dynamics for simulating robots, humanoids and animated characters with many joints.",
+  "howItWorks": "Instead of assembling and inverting the full mass matrix, each subtree is condensed into an articulated-body inertia that captures how it responds to a force at its root, allowing accelerations to be resolved recursively.",
+  "whyItMatters": "Linear complexity makes it the method of choice for large articulated systems and real-time physics engines.",
+  "example": "Simulating a 30-DOF humanoid, ABA computes joint accelerations at each time step without forming the 30×30 mass matrix.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-media-and-entertainment",
+    "industry-artificial-intelligence"
+  ],
+  "relatedConceptIds": [
+    "concept-recursive-newton-euler-algorithm",
+    "concept-manipulator-equation"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Forward dynamics problem",
+    "latex": "\\ddot{q} = M(q)^{-1}\\left(\\tau - C(q,\\dot q)\\dot q - g(q)\\right)",
+    "description": "The quantity ABA computes recursively without explicit inversion of M.",
+    "variables": [
+      {
+        "symbol": "M",
+        "meaning": "mass matrix"
+      },
+      {
+        "symbol": "\\tau",
+        "meaning": "joint torques"
+      }
+    ]
+  },
+  "limitations": "For small systems a dense mass-matrix approach can be equally fast; handling closed loops and contacts requires additional constraint methods.",
+  "references": [
+    {
+      "title": "Rigid Body Dynamics Algorithms",
+      "authors": [
+        "Roy Featherstone"
+      ],
+      "year": 2008,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "forward dynamics",
+    "articulated-body inertia",
+    "physics simulation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

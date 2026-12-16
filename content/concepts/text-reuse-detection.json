@@ -1,0 +1,78 @@
+{
+  "id": "concept-text-reuse-detection",
+  "slug": "text-reuse-detection",
+  "name": "Text reuse detection",
+  "aliases": [
+    "text reuse analysis",
+    "near-duplicate detection"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-legislation-analysis",
+    "discipline-computational-legal-analytics",
+    "discipline-legal-informatics"
+  ],
+  "plainDefinition": "Finding passages that were copied or adapted from one document into another — for example, identical bill language appearing in many state legislatures because it came from a common template.",
+  "scientificDefinition": "Text reuse detection identifies shared or near-duplicate passages across documents using shingling (word n-grams), MinHash and locality-sensitive hashing for candidate retrieval, and local sequence alignment (Smith–Waterman with word-level scoring) to locate and score aligned passages; similarity measures such as Jaccard over shingles quantify overlap.",
+  "purpose": "It traces policy diffusion and model legislation across jurisdictions, tracks how bills change through amendments, and detects boilerplate in contracts and regulations.",
+  "howItWorks": "Normalize text (case, punctuation, section numbering); split into sections; build shingle sets; compute MinHash signatures and LSH buckets to find candidate pairs among millions of sections; align candidates with Smith–Waterman to extract matching spans; filter boilerplate (e.g. enacting clauses) by frequency; and assemble reuse networks among bills, sources and jurisdictions.",
+  "whyItMatters": "Legislative text often originates with interest groups or other jurisdictions; detecting reuse reveals influence that is not visible in sponsorship records.",
+  "example": "Comparing state bills, researchers have found clusters of near-identical sections traceable to model bills circulated by advocacy organizations, showing how policy ideas diffuse. (Educational description, not legal advice.)",
+  "industryIds": [
+    "industry-government",
+    "industry-legal-services",
+    "industry-media-and-entertainment"
+  ],
+  "relatedConceptIds": [
+    "concept-akoma-ntoso",
+    "concept-text-scaling-model",
+    "concept-legal-complexity-measure",
+    "concept-tf-idf"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Jaccard similarity of shingle sets",
+    "latex": "J(A,B) = \\frac{|S(A)\\cap S(B)|}{|S(A)\\cup S(B)|},\\qquad \\Pr\\big[h_{\\min}(S(A)) = h_{\\min}(S(B))\\big] = J(A,B)",
+    "description": "Overlap of n-gram shingle sets; MinHash collision probability equals the Jaccard similarity.",
+    "variables": [
+      {
+        "symbol": "S(A)",
+        "meaning": "set of word n-grams of document A"
+      },
+      {
+        "symbol": "h_{min}",
+        "meaning": "minimum hash under a random permutation"
+      }
+    ]
+  },
+  "limitations": "Shared language does not prove shared origin or meaning; boilerplate and statutory references inflate matches; thresholds trade precision for recall; and paraphrased reuse evades lexical methods (semantic embeddings help but blur exact provenance).",
+  "references": [
+    {
+      "title": "Tracing the Flow of Policy Ideas in Legislatures: A Text Reuse Approach",
+      "authors": [
+        "John Wilkerson",
+        "David Smith",
+        "Nicholas Stramp"
+      ],
+      "type": "article",
+      "year": 2015,
+      "venue": "American Journal of Political Science",
+      "doi": "10.1111/ajps.12175",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "policy diffusion",
+    "MinHash",
+    "sequence alignment",
+    "model legislation",
+    "plagiarism detection"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

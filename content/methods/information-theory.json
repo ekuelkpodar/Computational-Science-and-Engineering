@@ -1,0 +1,219 @@
+{
+  "id": "method-information-theory",
+  "number": 18,
+  "slug": "information-theory",
+  "name": "Information theory",
+  "icon": "Binary",
+  "definition": "Information theory quantifies information, uncertainty and statistical dependence using entropy, mutual information and divergence, and establishes the fundamental limits of data compression, transmission and inference.",
+  "whatItDoes": "Founded by Claude Shannon, information theory measures how many bits are needed to describe a random source (entropy), how much one variable reveals about another (mutual information), and how different two distributions are (Kullback–Leibler divergence). Its theorems set the best achievable compression rate and the maximum reliable rate over a noisy channel (capacity), guiding the design of codes from Huffman and arithmetic coding to turbo and LDPC codes. As a computational method it is also used to estimate dependence and directed information flow in data, select features, and define loss functions in machine learning.",
+  "whenToUse": [
+    "Designing or analyzing compression schemes and error-correcting codes for communication and storage",
+    "Quantifying nonlinear dependence between variables where correlation is insufficient",
+    "Measuring directed information flow between time series (e.g. brain regions, markets)",
+    "Defining principled objectives in learning, experimental design or model selection"
+  ],
+  "whenNotToUse": [
+    "Data are too few to estimate high-dimensional probability distributions reliably; entropy estimators are badly biased",
+    "Meaning or semantic value, rather than statistical uncertainty, is the quantity of interest",
+    "Causal conclusions are drawn from transfer entropy alone without accounting for confounding"
+  ],
+  "requiredData": [
+    "Probability distributions or samples from them",
+    "Symbol alphabets or discretization schemes for continuous data",
+    "Channel models (noise statistics) for coding problems",
+    "Time series for dynamical information measures"
+  ],
+  "assumptions": [
+    "Sources and channels are stationary and often memoryless or ergodic",
+    "Probability estimates (histograms, k-nearest-neighbor or kernel estimators) are adequately unbiased for the sample size",
+    "Asymptotic results (long block lengths) approximate finite-length practice"
+  ],
+  "mathematicalFoundationIds": [
+    "math-information-theory",
+    "math-probability-theory",
+    "math-statistics",
+    "math-combinatorics",
+    "math-abstract-algebra"
+  ],
+  "costConsiderations": "Entropy of discrete distributions is cheap, but estimating mutual information for continuous high-dimensional data requires nearest-neighbor estimators (O(n log n) with k-d trees) or neural estimators. Channel capacity for discrete memoryless channels is computed by the Blahut–Arimoto iteration. Decoding of modern codes (belief propagation for LDPC) is linear in block length per iteration and is implemented in dedicated hardware.",
+  "outputs": [
+    "Entropy and mutual information values",
+    "Channel capacities and rate–distortion bounds",
+    "Compression codes and achieved code lengths",
+    "Information flow networks between variables",
+    "Divergence-based model comparisons"
+  ],
+  "applications": [
+    "Error-correcting codes in 5G, Wi-Fi, deep-space communication and storage devices",
+    "Lossless and lossy compression standards for text, images and video",
+    "Neural information flow and connectivity analysis",
+    "Feature selection by mutual information in genomics and machine learning",
+    "Cross-entropy loss and KL regularization in deep learning and variational autoencoders"
+  ],
+  "industryIds": [
+    "industry-telecommunications",
+    "industry-electronics",
+    "industry-data-centers",
+    "industry-artificial-intelligence",
+    "industry-scientific-research",
+    "industry-space-exploration"
+  ],
+  "toolIds": [
+    "tool-numpy",
+    "tool-scipy",
+    "tool-scikit-learn",
+    "tool-gnu-radio",
+    "tool-matlab",
+    "tool-pytorch"
+  ],
+  "educationalExamples": [
+    "Compute the entropy of English letters from a text corpus and build a Huffman code for them",
+    "Simulate a binary symmetric channel and compare the bit error rate with and without a repetition code",
+    "Estimate mutual information between two nonlinearly related variables where the correlation coefficient is zero"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-huffman-coding",
+      "name": "Huffman coding",
+      "description": "Builds an optimal prefix-free code by repeatedly merging the two least-probable symbols, achieving average length within one bit of the entropy.",
+      "useCase": "Lossless compression inside DEFLATE, JPEG and many formats",
+      "complexity": "O(n log n) for n symbols"
+    },
+    {
+      "id": "algorithm-arithmetic-coding",
+      "name": "Arithmetic and range coding",
+      "description": "Encodes a whole message as a subinterval of [0,1) whose width equals its probability, approaching entropy for any adaptive probability model.",
+      "useCase": "High-efficiency compression in modern codecs (e.g. CABAC in video)"
+    },
+    {
+      "id": "algorithm-ldpc-belief-propagation-decoding",
+      "name": "LDPC codes with belief-propagation decoding",
+      "description": "Sparse parity-check codes decoded by iterative message passing on a factor graph, operating close to Shannon capacity.",
+      "useCase": "5G NR data channels, Wi-Fi, satellite and storage"
+    },
+    {
+      "id": "algorithm-blahut-arimoto-algorithm",
+      "name": "Blahut–Arimoto algorithm",
+      "description": "Alternating optimization that computes channel capacity or rate–distortion functions for discrete channels and sources.",
+      "useCase": "Computing theoretical limits for channel models"
+    },
+    {
+      "id": "algorithm-mutual-information-estimation",
+      "name": "Mutual information estimation",
+      "description": "Estimates dependence from samples with plug-in histograms, Kraskov–Stögbauer–Grassberger k-nearest-neighbor estimators or neural variational bounds.",
+      "useCase": "Feature selection and nonlinear dependence detection"
+    },
+    {
+      "id": "algorithm-transfer-entropy",
+      "name": "Transfer entropy",
+      "description": "Measures the reduction in uncertainty about a target's future from a source's past beyond the target's own past, a model-free directed dependence measure.",
+      "useCase": "Information flow in neural, climate and financial time series"
+    },
+    {
+      "id": "algorithm-maximum-entropy-modeling",
+      "name": "Maximum entropy modeling",
+      "description": "Chooses the least-committal distribution consistent with measured constraints, yielding exponential-family models.",
+      "useCase": "Species distribution models, protein contact prediction, natural language models"
+    },
+    {
+      "id": "algorithm-minimum-description-length",
+      "name": "Minimum description length",
+      "description": "Selects the model that minimizes the total code length of model plus data given the model, formalizing Occam's razor.",
+      "useCase": "Model selection and change-point detection"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-signal-processing",
+    "method-statistical-inference",
+    "method-machine-learning",
+    "method-time-series-modeling",
+    "method-network-modeling"
+  ],
+  "equations": [
+    {
+      "name": "Shannon entropy",
+      "latex": "H(X) = -\\sum_{x} p(x) \\log_2 p(x)",
+      "description": "The average number of bits needed to encode outcomes of X with an optimal code; maximal for a uniform distribution.",
+      "variables": [
+        {
+          "symbol": "p(x)",
+          "meaning": "probability of outcome x"
+        }
+      ]
+    },
+    {
+      "name": "Shannon–Hartley channel capacity",
+      "latex": "C = B \\log_2\\!\\left(1 + \\frac{S}{N}\\right)",
+      "description": "Maximum error-free data rate over a band-limited channel with additive white Gaussian noise.",
+      "variables": [
+        {
+          "symbol": "C",
+          "meaning": "capacity in bits per second"
+        },
+        {
+          "symbol": "B",
+          "meaning": "bandwidth in hertz"
+        },
+        {
+          "symbol": "S/N",
+          "meaning": "signal-to-noise power ratio"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "A Mathematical Theory of Communication",
+      "authors": [
+        "Claude E. Shannon"
+      ],
+      "year": 1948,
+      "type": "article",
+      "venue": "Bell System Technical Journal",
+      "peerReviewed": true,
+      "doi": "10.1002/j.1538-7305.1948.tb01338.x"
+    },
+    {
+      "title": "Elements of Information Theory",
+      "authors": [
+        "Thomas M. Cover",
+        "Joy A. Thomas"
+      ],
+      "year": 2006,
+      "type": "book",
+      "publisher": "Wiley-Interscience"
+    },
+    {
+      "title": "Information Theory, Inference, and Learning Algorithms",
+      "authors": [
+        "David J. C. MacKay"
+      ],
+      "year": 2003,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "Measuring information transfer",
+      "authors": [
+        "Thomas Schreiber"
+      ],
+      "year": 2000,
+      "type": "article",
+      "venue": "Physical Review Letters",
+      "peerReviewed": true,
+      "doi": "10.1103/PhysRevLett.85.461"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "entropy",
+    "mutual information",
+    "channel capacity",
+    "coding theory",
+    "compression",
+    "KL divergence"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

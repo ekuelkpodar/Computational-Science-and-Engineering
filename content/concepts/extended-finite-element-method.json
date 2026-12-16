@@ -1,0 +1,82 @@
+{
+  "id": "concept-extended-finite-element-method",
+  "slug": "extended-finite-element-method",
+  "name": "Extended finite element method",
+  "aliases": [
+    "XFEM"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-fracture-mechanics",
+    "discipline-computational-mechanics"
+  ],
+  "plainDefinition": "A version of the finite element method that can represent a crack cutting straight through elements, so the mesh does not need to be redrawn every time the crack grows.",
+  "scientificDefinition": "The extended finite element method (XFEM) enriches the standard finite element approximation through the partition of unity with discontinuous (Heaviside) functions for nodes whose support is cut by a crack and with asymptotic crack-tip functions near the tip, often with level sets to track crack geometry.",
+  "purpose": "It simulates arbitrary crack initiation and propagation, as well as material interfaces and voids, without conforming the mesh to the discontinuity.",
+  "howItWorks": "Level-set functions describe where the crack lies. Nodes of cut elements receive extra degrees of freedom multiplied by a jump function, and nodes near the tip receive branch functions spanning the √r singular field. Special quadrature subdivides cut elements. As the crack grows according to a criterion such as maximum hoop stress, enrichments are updated rather than remeshing.",
+  "whyItMatters": "Avoiding remeshing dramatically simplifies 3D crack-growth studies and enables automated fatigue-crack simulations in complex components.",
+  "example": "XFEM in Abaqus can propagate a crack from a fastener hole in an aluminum lug under cyclic loading, predicting the crack path without manual mesh changes.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-energy",
+    "industry-oil-and-gas"
+  ],
+  "relatedConceptIds": [
+    "concept-stress-intensity-factor",
+    "concept-shape-function",
+    "concept-cohesive-zone-model",
+    "concept-finite-element-method"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "XFEM displacement approximation",
+    "latex": "\\mathbf{u}^h(\\mathbf{x})=\\sum_{i}N_i\\mathbf{u}_i+\\sum_{j\\in J}N_jH(\\mathbf{x})\\mathbf{a}_j+\\sum_{k\\in K}N_k\\sum_{l}F_l(\\mathbf{x})\\mathbf{b}_{kl}",
+    "description": "Standard part plus Heaviside enrichment for cut elements and crack-tip enrichment near the tip.",
+    "variables": [
+      {
+        "symbol": "N",
+        "meaning": "standard shape functions"
+      },
+      {
+        "symbol": "H",
+        "meaning": "Heaviside jump function"
+      },
+      {
+        "symbol": "F_l",
+        "meaning": "crack-tip branch functions"
+      },
+      {
+        "symbol": "\\mathbf{a},\\mathbf{b}",
+        "meaning": "enriched degrees of freedom"
+      }
+    ]
+  },
+  "limitations": "Enrichment increases ill-conditioning, blending elements reduce accuracy, and robust 3D crack-front tracking and branching remain difficult.",
+  "references": [
+    {
+      "title": "A finite element method for crack growth without remeshing",
+      "authors": [
+        "Nicolas Moës",
+        "John Dolbow",
+        "Ted Belytschko"
+      ],
+      "year": 1999,
+      "type": "article",
+      "venue": "International Journal for Numerical Methods in Engineering",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "expert",
+  "keywords": [
+    "XFEM",
+    "partition of unity",
+    "level set",
+    "crack propagation",
+    "enrichment"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

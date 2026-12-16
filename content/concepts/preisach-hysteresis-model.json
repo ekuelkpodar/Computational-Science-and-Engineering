@@ -1,0 +1,77 @@
+{
+  "id": "concept-preisach-hysteresis-model",
+  "slug": "preisach-hysteresis-model",
+  "name": "Preisach hysteresis model",
+  "aliases": [
+    "Preisach model",
+    "Preisach–Mayergoyz model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-electrical-engineering"
+  ],
+  "plainDefinition": "A mathematical model that imitates how iron and other magnetic materials 'remember' their past, by imagining them as made of countless tiny switches that flip at different field strengths.",
+  "scientificDefinition": "The Preisach model represents a hysteretic material's output (e.g. magnetization) as a weighted superposition of elementary rectangular relay operators γ_{αβ} that switch up at field α and down at field β, M(t) = ∬_{α≥β} μ(α, β) γ_{αβ}[H(t)] dα dβ, where the Preisach density μ is identified from measured first-order reversal curves; it satisfies the wiping-out and congruency properties.",
+  "purpose": "It allows simulation of hysteresis loops, minor loops and hysteresis losses in magnetic cores under arbitrary excitation, which simple B–H curves cannot represent.",
+  "howItWorks": "The (α, β) half-plane is discretized; at each time step the input history is summarized by a staircase boundary separating relays in the up and down states, updated as the field rises or falls. The output is the integral of the density over the 'up' region, computed efficiently with the Everett function. The model is embedded in finite element solvers through iterative schemes (fixed-point or Newton with differential permeability) and extended to vector, dynamic and temperature-dependent forms. The Jiles–Atherton model is a common physically motivated alternative with five parameters.",
+  "whyItMatters": "Hysteresis loss is a major part of core loss in transformers, inductors and motors, and accurate hysteresis models improve efficiency predictions, especially under PWM and DC-biased excitation.",
+  "example": "A Preisach model identified from first-order reversal curves of an electrical steel predicts the small minor loops caused by PWM ripple in an inductor, giving a more accurate loss estimate than a single-valued B–H curve.",
+  "industryIds": [
+    "industry-electricity",
+    "industry-electronics",
+    "industry-automotive"
+  ],
+  "relatedConceptIds": [
+    "concept-eddy-current",
+    "concept-magnetic-vector-potential"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-inverse-problems"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Classical Preisach model",
+    "latex": "M(t) = \\iint_{\\alpha \\ge \\beta} \\mu(\\alpha, \\beta)\\, \\hat{\\gamma}_{\\alpha\\beta}\\left[H(t)\\right]\\, d\\alpha\\, d\\beta",
+    "description": "Magnetization is a weighted sum over relay hysterons with up-switching field α and down-switching field β.",
+    "variables": [
+      {
+        "symbol": "M",
+        "meaning": "magnetization"
+      },
+      {
+        "symbol": "H",
+        "meaning": "applied magnetic field"
+      },
+      {
+        "symbol": "\\mu(\\alpha,\\beta)",
+        "meaning": "Preisach distribution function"
+      },
+      {
+        "symbol": "\\hat{\\gamma}_{\\alpha\\beta}",
+        "meaning": "relay operator with output ±1"
+      }
+    ]
+  },
+  "limitations": "The classical model is rate-independent and scalar, requires extensive measurement for identification, and its congruency property does not hold for all real materials.",
+  "references": [
+    {
+      "title": "Mathematical Models of Hysteresis",
+      "authors": [
+        "Isaak D. Mayergoyz"
+      ],
+      "type": "book",
+      "year": 1991,
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "hysteresis",
+    "magnetic materials",
+    "core losses",
+    "first-order reversal curves"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

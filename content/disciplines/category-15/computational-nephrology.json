@@ -1,0 +1,262 @@
+{
+  "id": "discipline-computational-nephrology",
+  "slug": "computational-nephrology",
+  "name": "Computational nephrology",
+  "aliases": [
+    "Kidney modeling",
+    "Computational renal medicine"
+  ],
+  "primaryCategoryId": "category-15",
+  "categoryIds": [
+    "category-15"
+  ],
+  "summary": "Computational nephrology models kidney physiology and dialysis, estimates kidney function from routine data, and builds prediction models for acute and chronic kidney disease.",
+  "beginnerExplanation": "The kidneys filter the blood, removing waste and balancing water and salts. Because filtering cannot be measured easily, doctors estimate it with formulas that use a blood test called creatinine together with age and sex. Computational nephrology develops and tests such formulas, builds models of how the kidney’s tiny filtering units transport salt and water, calculates how much dialysis a patient receives, and uses hospital data to warn early when the kidneys are being injured. These tools help researchers understand kidney disease and make kidney measurements more consistent.",
+  "technicalExplanation": "Kidney function is estimated with equations such as CKD-EPI that relate serum creatinine and/or cystatin C to measured glomerular filtration rate via regression, raising questions of calibration, bias across populations and the removal of race coefficients in recent revisions. Mechanistic nephron models solve conservation equations for water and solutes along tubule segments with transporter kinetics and countercurrent geometry, explaining urine concentration and drug effects (e.g. SGLT2 inhibition). Dialysis adequacy uses urea kinetic modeling — single- or double-pool compartment models yielding Kt/V — and solute clearance models for membranes. Acute kidney injury (AKI) is staged by KDIGO criteria computed from creatinine and urine output; recurrent neural networks and gradient boosting on EHR data predict AKI risk hours to days ahead. Chronic kidney disease progression is modeled with mixed-effects slopes of eGFR, kidney-failure risk equations and multistate models. Transplant applications include kidney-exchange optimization as integer programming over compatibility graphs. Evaluation emphasizes calibration across populations, handling of informative missingness in labs and fairness of estimating equations.",
+  "studies": "Renal filtration, tubular transport and fluid–electrolyte balance, the computation of kidney function and dialysis dose, and data-driven prediction of kidney injury, progression and transplant outcomes.",
+  "uses": [
+    "Estimating glomerular filtration rate from creatinine and cystatin C",
+    "Predicting acute kidney injury from hospital records",
+    "Quantifying dialysis dose with urea kinetic modeling",
+    "Simulating nephron transport and drug effects",
+    "Optimizing kidney paired-donation exchanges"
+  ],
+  "problemsSolved": [
+    "Direct GFR measurement is impractical in routine care",
+    "AKI is often recognized only after creatinine has already risen",
+    "Ensuring adequate yet tolerable dialysis delivery",
+    "Few compatible donors for incompatible donor–recipient pairs"
+  ],
+  "buildIdeas": [
+    "A calculator implementing published CKD-EPI equations with a comparison of creatinine-only and combined versions",
+    "A single-pool urea kinetic model computing Kt/V from pre- and post-dialysis urea",
+    "A kidney-exchange cycle-finding optimizer on a simulated compatibility graph using OR-Tools"
+  ],
+  "inputs": [
+    "Serum creatinine, cystatin C and urea measurements",
+    "Urine output and fluid balance records",
+    "Dialysis session parameters",
+    "Donor–recipient compatibility data"
+  ],
+  "outputs": [
+    "Estimated GFR and CKD stage",
+    "AKI risk scores and stages",
+    "Dialysis adequacy indices (Kt/V)",
+    "Simulated tubular transport profiles and exchange matches"
+  ],
+  "howItWorks": {
+    "inputs": "Laboratory values, vital signs, medications and dialysis or transplant data are collected from clinical records and studies.",
+    "model": "Regression equations, compartment and transport ODE/PDE models, and machine-learning predictors represent kidney function and risk.",
+    "processing": "Models are fitted to reference measurements or outcomes, validated across populations and, for mechanistic models, compared with physiological data.",
+    "outputs": "Outputs are reported as eGFR, stages, risk alerts or optimized allocations for clinical research and decision support."
+  },
+  "conceptIds": [
+    "concept-estimated-glomerular-filtration-rate",
+    "concept-urea-kinetic-modeling",
+    "concept-nephron-transport-model",
+    "concept-disease-progression-model",
+    "concept-clinical-prediction-model",
+    "concept-probability-calibration"
+  ],
+  "mathematicalFoundationIds": [
+    "math-ordinary-differential-equations",
+    "math-partial-differential-equations",
+    "math-statistics",
+    "math-optimization-theory",
+    "math-graph-theory"
+  ],
+  "algorithms": [
+    "Linear and spline regression for estimating equations",
+    "Compartmental ODE integration",
+    "Recurrent neural networks over EHR sequences",
+    "Integer programming for kidney exchange cycles and chains",
+    "Mixed-effects modeling of eGFR slopes"
+  ],
+  "models": [
+    "CKD-EPI estimating equations",
+    "Single- and double-pool urea kinetic models",
+    "Segmental nephron transport models",
+    "Kidney failure risk equation"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-differential-equations",
+    "method-machine-learning",
+    "method-mathematical-optimization"
+  ],
+  "industries": [
+    {
+      "id": "industry-hospitals",
+      "explanation": "Hospitals compute eGFR automatically with every creatinine result and use AKI alerts to review nephrotoxic medications."
+    },
+    {
+      "id": "industry-medical-devices",
+      "explanation": "Dialysis machine makers use solute-kinetic and membrane models to design therapies and monitoring."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Kidney function estimates determine dose adjustments, and renal transport models help explain drug mechanisms."
+    },
+    {
+      "id": "industry-healthcare",
+      "explanation": "Transplant networks use optimization to find exchange cycles and chains among incompatible pairs."
+    }
+  ],
+  "applications": [
+    "Automated eGFR reporting",
+    "AKI early-warning research",
+    "Dialysis adequacy monitoring",
+    "Kidney paired-donation matching"
+  ],
+  "toolIds": [
+    "tool-scipy",
+    "tool-statsmodels",
+    "tool-r",
+    "tool-pytorch",
+    "tool-or-tools",
+    "tool-copasi"
+  ],
+  "datasets": [
+    "MIMIC-IV laboratory and ICU data (credentialed access)",
+    "Chronic Renal Insufficiency Cohort (CRIC) data (application required)",
+    "US Renal Data System (USRDS) research files (application required)"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-physiology",
+      "explanation": "Renal physiology models are part of the broader effort to model organ systems quantitatively."
+    },
+    {
+      "id": "discipline-computational-clinical-medicine",
+      "explanation": "AKI and CKD prediction models follow general clinical prediction methodology."
+    },
+    {
+      "id": "discipline-computational-pharmacokinetics",
+      "explanation": "Renal clearance determines drug elimination and dose adjustments in kidney disease."
+    },
+    {
+      "id": "discipline-computational-optimization",
+      "explanation": "Kidney exchange allocation is a combinatorial optimization problem."
+    },
+    {
+      "id": "discipline-computational-endocrinology",
+      "explanation": "Diabetes is a leading cause of kidney disease, linking glucose control models with renal outcomes."
+    }
+  ],
+  "prerequisites": [
+    "Renal physiology",
+    "Regression and survival analysis",
+    "Ordinary differential equations",
+    "Basic optimization"
+  ],
+  "prerequisiteIds": [
+    "math-ordinary-differential-equations",
+    "math-statistics"
+  ],
+  "limitations": [
+    "Creatinine-based estimates are affected by muscle mass, diet and non-steady states, so eGFR is unreliable during acute changes.",
+    "Estimating equations developed in specific cohorts may be biased in other populations.",
+    "Nephron models rely on parameters measured largely in animals.",
+    "AKI prediction labels depend on creatinine sampling, which itself reflects clinical suspicion."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Nephrology data scientist",
+    "Renal physiology modeler",
+    "Dialysis systems engineer",
+    "Transplant optimization analyst"
+  ],
+  "computationalRequirements": "Equations and compartment models run instantly; EHR deep learning needs GPUs; detailed nephron PDE models run on workstations.",
+  "learningResources": [
+    {
+      "title": "Mathematical Physiology (chapters on the kidney)",
+      "type": "book",
+      "authors": [
+        "James Keener",
+        "James Sneyd"
+      ]
+    },
+    {
+      "title": "KDIGO clinical practice guidelines",
+      "type": "website",
+      "provider": "Kidney Disease: Improving Global Outcomes"
+    }
+  ],
+  "references": [
+    {
+      "title": "A New Equation to Estimate Glomerular Filtration Rate",
+      "authors": [
+        "Andrew S. Levey",
+        "Lesley A. Stevens",
+        "Christopher H. Schmid"
+      ],
+      "year": 2009,
+      "type": "article",
+      "venue": "Annals of Internal Medicine",
+      "doi": "10.7326/0003-4819-150-9-200905050-00006",
+      "peerReviewed": true
+    },
+    {
+      "title": "A clinically applicable approach to continuous prediction of future acute kidney injury",
+      "authors": [
+        "Nenad Tomašev",
+        "Xavier Glorot",
+        "Jack W. Rae",
+        "Shakir Mohamed"
+      ],
+      "year": 2019,
+      "type": "article",
+      "venue": "Nature",
+      "doi": "10.1038/s41586-019-1390-1",
+      "peerReviewed": true
+    },
+    {
+      "title": "Mathematical Physiology",
+      "authors": [
+        "James Keener",
+        "James Sneyd"
+      ],
+      "year": 2009,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Urea clearance index",
+      "latex": "\\frac{Kt}{V}",
+      "description": "Dialyzer urea clearance multiplied by session time and divided by the urea distribution volume; a dimensionless measure of delivered dialysis dose.",
+      "variables": [
+        {
+          "symbol": "K",
+          "meaning": "dialyzer urea clearance (mL/min)"
+        },
+        {
+          "symbol": "t",
+          "meaning": "session duration (min)"
+        },
+        {
+          "symbol": "V",
+          "meaning": "urea distribution volume (mL)"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-statistical",
+    "engine-dynamical-systems",
+    "engine-optimization",
+    "engine-machine-learning"
+  ],
+  "keywords": [
+    "kidney",
+    "eGFR",
+    "dialysis",
+    "acute kidney injury",
+    "Kt/V",
+    "transplant"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

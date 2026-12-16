@@ -1,0 +1,159 @@
+{
+  "id": "industry-aerospace",
+  "number": 2,
+  "slug": "aerospace",
+  "name": "Aerospace",
+  "icon": "Rocket",
+  "overview": "The aerospace industry designs, certifies, builds and maintains aircraft, rotorcraft, launch vehicles and their engines and systems. Because full-scale testing is extremely expensive and safety margins are tightly regulated, aerospace was one of the first industries to depend on computation: aerodynamic and structural simulation replace many wind-tunnel and test-rig campaigns, multidisciplinary optimization trades weight against drag and strength, and certification increasingly relies on validated models with quantified uncertainty. Fleet sensor data now also drives predictive maintenance and digital twins of individual airframes and engines.",
+  "problems": [
+    "Predicting lift, drag and loads across the flight envelope, including transonic and separated flows",
+    "Minimizing structural weight while meeting strength, fatigue, buckling and damage-tolerance requirements",
+    "Avoiding flutter and other aeroelastic instabilities",
+    "Reducing engine fuel burn, emissions and noise",
+    "Demonstrating compliance for certification with fewer physical tests",
+    "Forecasting component degradation and remaining useful life across a fleet"
+  ],
+  "datasets": [
+    "Wind-tunnel force, pressure and PIV measurements",
+    "Flight-test telemetry and flight data recorder parameters",
+    "Material allowables and coupon fatigue test databases",
+    "Engine health-monitoring sensor streams (temperatures, pressures, vibration)",
+    "Maintenance, repair and overhaul (MRO) records and inspection findings",
+    "CAD geometry and finite-element meshes of components"
+  ],
+  "models": [
+    "Reynolds-averaged Navier–Stokes (RANS) and large-eddy simulation CFD",
+    "Finite-element structural models for stress, buckling and modal analysis",
+    "Coupled aeroelastic models (doublet-lattice aerodynamics with modal structures)",
+    "Six-degree-of-freedom flight dynamics models",
+    "Paris-law crack growth and damage-tolerance models",
+    "Reduced-order and surrogate models for design-space exploration"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-multiphysics-modeling",
+    "method-mathematical-optimization",
+    "method-uncertainty-quantification",
+    "method-model-reduction",
+    "method-digital-twins",
+    "method-verification-and-validation",
+    "method-control-theory"
+  ],
+  "toolIds": [
+    "tool-su2",
+    "tool-openfoam",
+    "tool-ansys",
+    "tool-abaqus",
+    "tool-calculix",
+    "tool-openturns",
+    "tool-paraview"
+  ],
+  "implementationIdeas": [
+    "Build an adjoint-based airfoil shape optimizer that minimizes drag at fixed lift using SU2",
+    "Train a Gaussian-process surrogate of wing structural mass versus planform parameters for rapid conceptual design",
+    "Create a fleet dashboard that estimates remaining useful life of turbofan modules from health-monitoring data",
+    "Implement a flutter-boundary calculator using the p-k method on a modal wing model"
+  ],
+  "researchOpportunities": [
+    "Credible use of simulation for certification by analysis, including validation metrics and model-form uncertainty",
+    "Scale-resolving CFD for high-lift and buffet conditions at affordable cost",
+    "Physics-informed surrogates and neural operators that generalize across geometries",
+    "Modeling hydrogen and electric propulsion architectures at the aircraft-system level"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-airlines",
+      "explanation": "Airlines operate the aircraft aerospace firms build, and their fuel, maintenance and reliability data feed back into design and support services."
+    },
+    {
+      "id": "industry-space-exploration",
+      "explanation": "Launch vehicles and spacecraft share structural, propulsion, aerothermal and guidance methods with aircraft engineering."
+    },
+    {
+      "id": "industry-materials-science",
+      "explanation": "Composite laminates, superalloys and thermal-protection materials are developed with computational materials methods and qualified with aerospace allowables."
+    },
+    {
+      "id": "industry-automotive",
+      "explanation": "Both industries rely on CFD, crash or impact simulation and lightweight structures, and many simulation tools are shared."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-aerospace-wing-aerodynamic-design",
+      "title": "Aerodynamic shape optimization of wings",
+      "disciplineId": "discipline-computational-aerodynamics",
+      "explanation": "Cruise drag dominates fuel burn, and small changes in wing section and twist affect shock strength and induced drag in ways only flow simulation can resolve before hardware exists.",
+      "description": "Couples a RANS flow solver with its adjoint to compute drag sensitivities with respect to hundreds of shape parameters, then runs gradient-based optimization under lift, thickness and pitching-moment constraints.",
+      "method": "Adjoint-based gradient optimization with RANS CFD",
+      "methodIds": ["method-numerical-methods", "method-mathematical-optimization"],
+      "inputs": ["Baseline wing geometry", "Cruise Mach number and Reynolds number", "Design variables (FFD control points)", "Geometric and lift constraints"],
+      "outputs": ["Optimized wing shape", "Drag and lift coefficients", "Surface pressure distributions"],
+      "toolIds": ["tool-su2", "tool-gmsh", "tool-paraview"]
+    },
+    {
+      "id": "application-aerospace-flutter-analysis",
+      "title": "Flutter and aeroelastic stability analysis",
+      "disciplineId": "discipline-computational-aeroelasticity",
+      "explanation": "Flutter is a self-excited interaction between aerodynamic forces and structural vibration that can destroy an airframe; aeroelastic models are required to show it lies outside the flight envelope.",
+      "description": "Combines a structural modal model with unsteady aerodynamic influence coefficients and tracks damping of each mode versus airspeed to find flutter boundaries and guide stiffness or mass-balance changes.",
+      "method": "Modal reduction with unsteady panel aerodynamics and p-k flutter solution",
+      "methodIds": ["method-multiphysics-modeling", "method-model-reduction", "method-dynamical-systems"],
+      "inputs": ["Structural finite-element model", "Mass distribution", "Aerodynamic panel mesh", "Flight conditions"],
+      "outputs": ["Velocity–damping and velocity–frequency diagrams", "Flutter speed margins", "Critical mode shapes"],
+      "toolIds": ["tool-calculix", "tool-numpy", "tool-scipy"]
+    },
+    {
+      "id": "application-aerospace-composite-structures",
+      "title": "Composite airframe stress and damage-tolerance analysis",
+      "disciplineId": "discipline-computational-aerospace-structures",
+      "explanation": "Composite laminates are anisotropic and fail through mechanisms such as delamination that simple hand calculations miss, so certification-grade structural sizing relies on detailed finite-element analysis.",
+      "description": "Builds layered shell and solid finite-element models of fuselage and wing panels, evaluates ply-level failure criteria and buckling under limit and ultimate loads, and simulates damage growth from impact.",
+      "method": "Nonlinear finite-element analysis with laminate failure criteria and cohesive-zone delamination models",
+      "methodIds": ["method-numerical-methods", "method-multiscale-modeling"],
+      "inputs": ["Laminate layups and ply properties", "Load cases from loads analysis", "Boundary conditions", "Damage scenarios"],
+      "outputs": ["Margins of safety per ply and panel", "Buckling eigenvalues", "Damage growth predictions"],
+      "toolIds": ["tool-abaqus", "tool-ansys", "tool-code-aster"]
+    },
+    {
+      "id": "application-aerospace-engine-prognostics",
+      "title": "Turbofan engine prognostics",
+      "disciplineId": "discipline-computational-maintenance-engineering",
+      "explanation": "Engine removals are costly and unplanned ones disrupt operations; maintenance engineering turns degradation signals into removal schedules that balance risk against shop-visit cost.",
+      "description": "Learns degradation trends from exhaust gas temperature margin and vibration data, estimates remaining useful life with uncertainty, and recommends removal timing across the fleet.",
+      "method": "Recurrent neural networks and Bayesian degradation models for remaining useful life",
+      "methodIds": ["method-machine-learning", "method-time-series-modeling", "method-statistical-inference"],
+      "inputs": ["Engine health-monitoring snapshots", "Flight cycles and operating conditions", "Shop-visit history"],
+      "outputs": ["Remaining useful life distributions", "Alert thresholds", "Recommended removal windows"],
+      "toolIds": ["tool-pytorch", "tool-sktime", "tool-pymc"]
+    },
+    {
+      "id": "application-aerospace-flight-control-design",
+      "title": "Flight control law design and verification",
+      "disciplineId": "discipline-computational-flight-dynamics",
+      "explanation": "Fly-by-wire aircraft depend on control laws that must give good handling across the whole envelope; flight dynamics models let engineers design and test them before flight test.",
+      "description": "Linearizes a six-degree-of-freedom aircraft model at many trim points, designs gain-scheduled controllers, and checks stability margins and handling qualities in nonlinear Monte Carlo simulation.",
+      "method": "Trim and linearization, gain-scheduled robust control and Monte Carlo verification",
+      "methodIds": ["method-control-theory", "method-monte-carlo-simulation", "method-verification-and-validation"],
+      "inputs": ["Aerodynamic coefficient database", "Mass and inertia properties", "Actuator models", "Handling-quality requirements"],
+      "outputs": ["Scheduled control gains", "Stability and robustness margins", "Simulated time responses"],
+      "toolIds": ["tool-matlab", "tool-casadi", "tool-scipy"]
+    },
+    {
+      "id": "application-aerospace-design-uq",
+      "title": "Uncertainty quantification for certification by analysis",
+      "disciplineId": "discipline-uncertainty-quantification",
+      "explanation": "Regulators need confidence that simulation results bound reality; uncertainty quantification propagates scatter in materials, loads and model form into probabilistic margins.",
+      "description": "Builds surrogate models of expensive simulations, propagates input distributions through them and computes Sobol sensitivity indices to show which uncertainties drive risk.",
+      "method": "Polynomial chaos and Gaussian-process surrogates with global sensitivity analysis",
+      "methodIds": ["method-uncertainty-quantification", "method-model-reduction"],
+      "inputs": ["Simulation model", "Probability distributions of material and load inputs", "Validation test data"],
+      "outputs": ["Probability of exceeding limits", "Sobol sensitivity indices", "Validation metrics"],
+      "toolIds": ["tool-openturns", "tool-chaospy", "tool-salib"]
+    }
+  ],
+  "keywords": ["aircraft design", "CFD", "aeroelasticity", "composites", "certification", "prognostics"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

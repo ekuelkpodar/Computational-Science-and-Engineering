@@ -1,0 +1,117 @@
+{
+  "id": "discipline-computational-structural-engineering",
+  "slug": "computational-structural-engineering",
+  "name": "Computational structural engineering",
+  "aliases": ["Structural analysis and design computation", "Computer-aided structural engineering"],
+  "primaryCategoryId": "category-21",
+  "categoryIds": ["category-21"],
+  "summary": "Computational structural engineering analyzes and designs the load-bearing systems of buildings, towers, stadiums and other constructed facilities so that they remain stable, stiff and safe.",
+  "beginnerExplanation": "Every building hides a skeleton of beams, columns, walls and floors that carries its weight, the people inside, snow on the roof and wind on the sides down into the ground. Computational structural engineering builds a digital version of that skeleton. The software pushes and pulls on the model with all the loads it might ever see and reports how much each beam bends and how hard each column is squeezed. Engineers use the answers to choose member sizes that are strong enough without wasting steel or concrete.",
+  "technicalExplanation": "Structural models discretize a facility into beam-column, truss, plate/shell and solid finite elements whose stiffness matrices are assembled into a global system. Linear static analysis for each load case is followed by load combination and code checking (Eurocode, AISC 360, ACI 318). Second-order effects are captured with geometric stiffness (P-Δ and P-δ), linearized buckling eigenvalue analysis K φ = λ K_G φ, or fully nonlinear corotational formulations. Material nonlinearity is represented by lumped plastic hinges, fiber sections with uniaxial steel and concrete laws, or continuum damage-plasticity models for concrete. Dynamic analysis uses the generalized eigenproblem for natural modes, modal superposition with response spectra, and direct time integration (Newmark-β, HHT-α) for blast, impact, footfall vibration and earthquakes. Design optimization ranges from discrete member sizing with genetic or gradient methods to topology optimization of floor systems and connections. Key numerical issues include shear locking in thin elements, ill-conditioning from stiff rigid links, mesh dependence of softening materials, and the difference between converged analysis and a correct idealization of connections and supports.",
+  "studies": "Forces, deformations, stability and dynamic response of load-bearing structural systems — frames, trusses, slabs, shells, walls and their connections — and the sizing of members to meet strength and serviceability limits.",
+  "uses": [
+    "Sizing steel, concrete, timber and composite members for code compliance",
+    "Checking global stability and second-order effects of tall and slender buildings",
+    "Predicting floor vibrations from footfall and machinery",
+    "Analyzing progressive collapse after loss of a column",
+    "Optimizing structural layouts to reduce material quantities and embodied carbon"
+  ],
+  "problemsSolved": [
+    "Excess material use from conservative manual design",
+    "Missed buckling or instability modes in slender structures",
+    "Uncomfortable floor vibrations in long-span lightweight floors",
+    "Uncertain capacity of existing structures being renovated or repurposed",
+    "Complex free-form geometries that cannot be designed with hand methods"
+  ],
+  "buildIdeas": [
+    "A 3D space-frame solver in Python with P-Δ geometric stiffness iterations",
+    "A linear buckling eigenvalue calculator for portal frames compared with Euler formulas",
+    "A parametric Grasshopper script that sizes roof trusses for minimum weight",
+    "A floor-vibration checker that computes natural frequency and response factor of a slab"
+  ],
+  "inputs": ["Structural geometry and member layout", "Section and material properties", "Support and connection conditions", "Dead, live, snow, wind, seismic and thermal loads", "Code design parameters and partial factors"],
+  "outputs": ["Member forces and moments", "Nodal displacements and story drifts", "Buckling load factors and mode shapes", "Natural frequencies and mode shapes", "Code utilization ratios and optimized member sizes"],
+  "howItWorks": {
+    "inputs": "An analytical model is built from architectural geometry, with members, supports, releases, materials and load cases defined according to the applicable code.",
+    "model": "Beam, shell and solid finite elements with linear or nonlinear material and geometric behavior, plus mass and damping for dynamics.",
+    "processing": "Static, eigenvalue, buckling or time-history analyses are solved; results for each load case are factored, combined and checked against resistance formulas.",
+    "outputs": "Envelopes of forces, deflections and utilization ratios guide member selection, connection design and drawings."
+  },
+  "conceptIds": [
+    "concept-stiffness-matrix",
+    "concept-finite-element-method",
+    "concept-p-delta-effect",
+    "concept-modal-analysis",
+    "concept-buckling",
+    "concept-plastic-hinge",
+    "concept-limit-state-design",
+    "concept-newmark-beta-method"
+  ],
+  "mathematicalFoundationIds": ["math-linear-algebra", "math-continuum-mechanics", "math-ordinary-differential-equations", "math-numerical-analysis", "math-optimization-theory"],
+  "algorithms": ["Sparse direct solvers (Cholesky, multifrontal)", "Subspace iteration and Lanczos eigenvalue solvers", "Newton–Raphson with load or arc-length control", "Newmark-β and HHT-α time integration", "Genetic algorithms and gradient methods for member sizing"],
+  "models": ["Euler–Bernoulli and Timoshenko beam elements", "Mindlin–Reissner shell elements", "Fiber-section beam-column elements", "Lumped plastic-hinge frame models", "Concrete damage-plasticity continuum models"],
+  "methodIds": ["method-numerical-methods", "method-linear-algebra", "method-differential-equations", "method-mathematical-optimization", "method-verification-and-validation"],
+  "industries": [
+    { "id": "industry-civil-engineering", "explanation": "Structural consultancies depend on analysis software to produce stamped calculations for nearly every building and bridge they design." },
+    { "id": "industry-architecture", "explanation": "Architects pursuing long spans, cantilevers and free-form roofs need structural computation to show the geometry can actually be built and supported." },
+    { "id": "industry-construction", "explanation": "Steel fabricators and contractors use structural models to design connections, check erection stages and temporary bracing." },
+    { "id": "industry-energy", "explanation": "Transmission towers, offshore platforms and power-plant structures require dynamic and fatigue analysis beyond standard building practice." },
+    { "id": "industry-commercial-real-estate", "explanation": "Owners use structural assessments to decide whether existing buildings can take extra floors, heavier occupancy or change of use." }
+  ],
+  "applications": [
+    "Design of high-rise lateral systems (cores, outriggers, braced frames)",
+    "Long-span roofs, stadiums and shell structures",
+    "Progressive-collapse and robustness assessment",
+    "Retrofit and strengthening of existing buildings",
+    "Structural optimization for reduced embodied carbon"
+  ],
+  "toolIds": ["tool-abaqus", "tool-ansys", "tool-code-aster", "tool-calculix", "tool-rhino-and-grasshopper", "tool-autodesk-revit", "tool-python", "tool-scipy"],
+  "datasets": ["Published benchmark problems from NAFEMS", "Steel section property tables (AISC shapes database)", "Experimental column and frame test databases used for model calibration"],
+  "relatedDisciplines": [
+    { "id": "discipline-computational-structural-mechanics", "explanation": "Structural mechanics provides the general theory of beams, plates and shells that structural engineering applies within design codes to real buildings." },
+    { "id": "discipline-computational-earthquake-engineering", "explanation": "Earthquake engineering extends structural analysis into nonlinear seismic response and performance-based design." },
+    { "id": "discipline-computational-bridge-engineering", "explanation": "Bridge engineering is a specialization that adds moving loads, staged construction and long-span dynamics." },
+    { "id": "discipline-computational-wind-engineering", "explanation": "Wind engineering supplies the wind pressures and dynamic loads that tall and flexible structures must resist." },
+    { "id": "discipline-computational-structural-reliability", "explanation": "Reliability analysis calibrates the safety factors used in structural design and assesses failure probabilities directly." },
+    { "id": "discipline-computational-generative-design", "explanation": "Generative design couples structural solvers with optimization to search for efficient forms and layouts." }
+  ],
+  "prerequisites": ["Statics and mechanics of materials", "Structural analysis (indeterminate structures)", "Linear algebra", "Basic programming"],
+  "prerequisiteIds": ["math-linear-algebra", "math-continuum-mechanics", "discipline-computational-solid-mechanics"],
+  "limitations": [
+    "Connection stiffness, support fixity and composite action are idealized, and small changes in these assumptions can shift force distributions markedly.",
+    "Nonlinear concrete models with softening are mesh-sensitive and need regularization or calibration to give objective results.",
+    "Designers can over-trust colorful output from complex models while missing basic load-path or modeling errors that a hand check would reveal.",
+    "Code checks embedded in software reflect code simplifications and may not apply to unusual structural forms."
+  ],
+  "difficulty": "intermediate",
+  "careers": ["Structural engineer", "Structural analyst", "Computational design specialist", "Steel connection designer", "Forensic structural engineer"],
+  "computationalRequirements": "Linear building models with tens of thousands of degrees of freedom solve in seconds on a laptop; nonlinear collapse or detailed shell models may need hours on multicore workstations.",
+  "learningResources": [
+    { "title": "Matrix Structural Analysis", "type": "book", "authors": ["William McGuire", "Richard H. Gallagher", "Ronald D. Ziemian"] },
+    { "title": "Finite Element Procedures", "type": "book", "authors": ["Klaus-Jürgen Bathe"] },
+    { "title": "Code_Aster documentation", "type": "documentation", "provider": "EDF" }
+  ],
+  "references": [
+    { "title": "Matrix Structural Analysis", "authors": ["William McGuire", "Richard H. Gallagher", "Ronald D. Ziemian"], "year": 2000, "type": "book", "publisher": "Wiley" },
+    { "title": "Finite Element Procedures", "authors": ["Klaus-Jürgen Bathe"], "year": 1996, "type": "book", "publisher": "Prentice Hall" },
+    { "title": "Theory of Elastic Stability", "authors": ["Stephen P. Timoshenko", "James M. Gere"], "year": 1961, "type": "book", "publisher": "McGraw-Hill" }
+  ],
+  "equations": [
+    {
+      "name": "Linearized buckling eigenproblem",
+      "latex": "\\left(\\mathbf{K}_0 + \\lambda\\, \\mathbf{K}_G\\right)\\boldsymbol{\\phi} = \\mathbf{0}",
+      "description": "The structure becomes unstable when the reference load is scaled by the critical factor λ that makes the combined elastic and geometric stiffness singular.",
+      "variables": [
+        { "symbol": "\\mathbf{K}_0", "meaning": "linear elastic stiffness matrix" },
+        { "symbol": "\\mathbf{K}_G", "meaning": "geometric stiffness matrix for the reference load" },
+        { "symbol": "\\lambda", "meaning": "buckling load factor" },
+        { "symbol": "\\boldsymbol{\\phi}", "meaning": "buckling mode shape" }
+      ]
+    }
+  ],
+  "engineIds": ["engine-numerical", "engine-simulation", "engine-optimization"],
+  "keywords": ["structural analysis", "finite elements", "buckling", "frames", "shells", "steel design", "concrete design", "member sizing"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

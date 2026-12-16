@@ -1,0 +1,72 @@
+{
+  "id": "concept-mean-squared-displacement",
+  "slug": "mean-squared-displacement",
+  "name": "Mean squared displacement",
+  "aliases": [
+    "MSD"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-molecular-dynamics",
+    "discipline-computational-polymer-chemistry",
+    "discipline-computational-electrochemistry"
+  ],
+  "plainDefinition": "A measure of how far, on average, particles wander from their starting points over time; its growth rate tells you how fast things diffuse.",
+  "scientificDefinition": "The mean squared displacement MSD(t) = ⟨|r(t0 + t) − r(t0)|²⟩ averaged over particles and time origins characterizes particle mobility; in the diffusive regime it grows linearly in time with slope 6D in three dimensions (Einstein relation), while ballistic, subdiffusive or caged regimes show other scalings.",
+  "purpose": "It is the standard way to extract diffusion coefficients and ionic conductivities from MD simulations for electrolytes, membranes, polymers and solids.",
+  "howItWorks": "Unwrapped trajectories (correcting for periodic wrapping) are used to compute displacements over many time origins (often via FFT for efficiency). A linear fit in the diffusive regime gives D; plotting log MSD versus log t reveals the scaling exponent. Finite-size corrections (Yeh–Hummer) are applied because periodic hydrodynamic interactions reduce D in small boxes. Collective MSDs of charge give conductivity, including ion correlations beyond Nernst–Einstein.",
+  "whyItMatters": "Diffusion and conductivity govern battery performance, drug release, membrane permeability and polymer processing.",
+  "example": "From MD of a lithium salt in ethylene carbonate, the Li⁺ MSD slope over 1–10 ns yields a self-diffusion coefficient on the order of 10⁻¹⁰ m²/s, used to estimate ionic conductivity.",
+  "industryIds": [
+    "industry-energy",
+    "industry-pharmaceuticals",
+    "industry-materials-science"
+  ],
+  "relatedConceptIds": [
+    "concept-periodic-boundary-conditions",
+    "concept-velocity-verlet-algorithm",
+    "concept-radial-distribution-function"
+  ],
+  "methodIds": [
+    "method-molecular-simulation",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Einstein relation",
+    "latex": "D = \\lim_{t\\to\\infty}\\frac{1}{6t}\\left\\langle |\\mathbf{r}(t) - \\mathbf{r}(0)|^2 \\right\\rangle",
+    "description": "Self-diffusion coefficient from the long-time slope of the 3D mean squared displacement.",
+    "variables": [
+      {
+        "symbol": "D",
+        "meaning": "self-diffusion coefficient"
+      },
+      {
+        "symbol": "\\mathbf{r}(t)",
+        "meaning": "unwrapped particle position at time t"
+      }
+    ]
+  },
+  "limitations": "Short simulations may not reach the diffusive regime, especially in glassy polymers and solids; statistical uncertainty is large for slow species, and finite-size and thermostat effects bias D.",
+  "references": [
+    {
+      "title": "Computer Simulation of Liquids",
+      "authors": [
+        "Michael P. Allen",
+        "Dominic J. Tildesley"
+      ],
+      "year": 2017,
+      "type": "book",
+      "publisher": "Oxford University Press"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "MSD",
+    "diffusion coefficient",
+    "Einstein relation",
+    "anomalous diffusion"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,89 @@
+{
+  "id": "concept-mixed-complementarity-problem",
+  "slug": "mixed-complementarity-problem",
+  "name": "Mixed complementarity problem",
+  "aliases": [
+    "MCP",
+    "nonlinear complementarity problem"
+  ],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-computational-general-equilibrium",
+    "discipline-computational-game-theory",
+    "discipline-computational-industrial-organization"
+  ],
+  "plainDefinition": "A mathematical format for equilibrium problems in which each variable is paired with a condition: either the condition holds exactly, or the variable sits at its limit — like a price that is zero only if supply exceeds demand.",
+  "scientificDefinition": "A mixed complementarity problem MCP(F, [l, u]) seeks z ∈ [l, u] such that for each i: z_i = l_i ⇒ F_i(z) ≥ 0, z_i = u_i ⇒ F_i(z) ≤ 0, and l_i < z_i < u_i ⇒ F_i(z) = 0. It generalizes nonlinear equations (unbounded z) and nonlinear complementarity problems (l = 0, u = ∞), and expresses KKT conditions, market equilibria with zero-profit and market-clearing conditions, and Nash equilibria of games with continuous strategies.",
+  "purpose": "It is the standard formulation for computable general equilibrium, energy-market and oligopoly models, letting regime switches (sectors shutting down, constraints binding) be found endogenously.",
+  "howItWorks": "Pair each equilibrium condition with a variable (zero profit ⊥ activity level, market clearing ⊥ price, income balance ⊥ income); reformulate with NCP functions such as Fischer–Burmeister and solve with semismooth or path-following Newton methods (PATH solver), typically via GAMS/MPSGE, AMPL or Julia's JuMP. Homotopy and good starting points (the calibrated benchmark) aid convergence.",
+  "whyItMatters": "It handles inequality-constrained equilibrium systems that plain nonlinear-equation solvers cannot, such as tariffs that make trade flows zero.",
+  "example": "In an energy-market model, the complementarity pair 'capacity price ≥ 0 ⊥ spare capacity ≥ 0' ensures a positive scarcity price arises only when capacity is fully used.",
+  "industryIds": [
+    "industry-government",
+    "industry-energy",
+    "industry-electricity"
+  ],
+  "relatedConceptIds": [
+    "concept-walrasian-equilibrium",
+    "concept-lemke-howson-algorithm",
+    "concept-nash-equilibrium",
+    "concept-cournot-competition"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Complementarity form",
+    "latex": "\\mathbf 0 \\le \\mathbf z \\;\\perp\\; F(\\mathbf z) \\ge \\mathbf 0",
+    "description": "Nonlinear complementarity: each component of z or of F(z) is zero, both non-negative.",
+    "variables": [
+      {
+        "symbol": "\\mathbf z",
+        "meaning": "decision variables (prices, activities)"
+      },
+      {
+        "symbol": "F",
+        "meaning": "equilibrium condition mapping"
+      },
+      {
+        "symbol": "\\perp",
+        "meaning": "componentwise complementarity"
+      }
+    ]
+  },
+  "limitations": "Existence and uniqueness are not guaranteed; solvers may fail without good initial points; and multiple solutions can correspond to different economic regimes.",
+  "references": [
+    {
+      "title": "Economic Equilibrium Modeling with GAMS: An Introduction to GAMS/MCP and GAMS/MPSGE",
+      "authors": [
+        "Thomas F. Rutherford"
+      ],
+      "type": "article",
+      "year": 1999,
+      "venue": "Computational Economics",
+      "peerReviewed": true
+    },
+    {
+      "title": "Finite-Dimensional Variational Inequalities and Complementarity Problems",
+      "authors": [
+        "Francisco Facchinei",
+        "Jong-Shi Pang"
+      ],
+      "type": "book",
+      "year": 2003,
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "MCP",
+    "complementarity",
+    "PATH solver",
+    "GAMS",
+    "equilibrium modeling"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

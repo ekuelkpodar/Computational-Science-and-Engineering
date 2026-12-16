@@ -1,0 +1,77 @@
+{
+  "id": "concept-max-flow-min-cut-theorem",
+  "slug": "max-flow-min-cut-theorem",
+  "name": "Max-flow min-cut theorem",
+  "aliases": [
+    "Max-flow/min-cut duality"
+  ],
+  "conceptType": "theorem",
+  "parentDisciplineIds": [
+    "discipline-computational-graph-theory"
+  ],
+  "plainDefinition": "A key fact about networks: the most stuff you can push from a source to a destination equals the capacity of the narrowest bottleneck that separates them.",
+  "scientificDefinition": "In a flow network with source s, sink t and edge capacities c, the value of a maximum s–t flow equals the minimum capacity of an s–t cut; this strong duality is a special case of linear programming duality and is constructive via augmenting-path algorithms.",
+  "purpose": "It allows network throughput, connectivity, bipartite matching, image segmentation and many assignment problems to be solved by flow algorithms.",
+  "howItWorks": "Ford–Fulkerson methods repeatedly find a path from s to t in the residual graph and push as much flow as its bottleneck allows; when no augmenting path remains, the vertices reachable from s define a minimum cut. Edmonds–Karp uses shortest augmenting paths for O(VE²) time, push–relabel and Dinic's algorithm are faster in practice.",
+  "whyItMatters": "It turns a seemingly global optimization into a certificate that is easy to verify: a flow and a cut of equal value prove each other optimal.",
+  "example": "In computer vision, separating foreground from background is posed as a minimum cut on a pixel graph, where cutting an edge costs more when neighboring pixels look similar; max-flow solves it exactly.",
+  "industryIds": [
+    "industry-telecommunications",
+    "industry-logistics",
+    "industry-transportation",
+    "industry-media-and-entertainment"
+  ],
+  "relatedConceptIds": [
+    "concept-shortest-path",
+    "concept-minimum-spanning-tree",
+    "concept-linear-programming"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Flow–cut duality",
+    "latex": "\\max_{f} |f| = \\min_{(S, \\bar S):\\, s \\in S,\\ t \\in \\bar S} \\ \\sum_{u \\in S,\\ v \\in \\bar S} c(u,v)",
+    "description": "The maximum flow value equals the minimum total capacity of edges crossing from the source side to the sink side of a cut.",
+    "variables": [
+      {
+        "symbol": "|f|",
+        "meaning": "value of flow f"
+      },
+      {
+        "symbol": "c(u,v)",
+        "meaning": "capacity of edge (u, v)"
+      },
+      {
+        "symbol": "(S,\\bar S)",
+        "meaning": "partition of vertices into source and sink sides"
+      }
+    ]
+  },
+  "limitations": "It applies to single-commodity flows; multicommodity flows lack such exact duality, and real networks have losses, dynamics and stochastic capacities not captured by static flows.",
+  "references": [
+    {
+      "title": "Maximal flow through a network",
+      "authors": [
+        "L. R. Ford Jr.",
+        "D. R. Fulkerson"
+      ],
+      "year": 1956,
+      "type": "article",
+      "venue": "Canadian Journal of Mathematics",
+      "peerReviewed": true,
+      "doi": "10.4153/CJM-1956-045-5"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "network flow",
+    "Ford–Fulkerson",
+    "minimum cut",
+    "bipartite matching"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

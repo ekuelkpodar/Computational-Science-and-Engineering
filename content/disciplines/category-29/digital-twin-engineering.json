@@ -1,0 +1,273 @@
+{
+  "id": "discipline-digital-twin-engineering",
+  "slug": "digital-twin-engineering",
+  "name": "Digital twin engineering",
+  "aliases": [
+    "Digital twinning"
+  ],
+  "primaryCategoryId": "category-29",
+  "categoryIds": [
+    "category-29"
+  ],
+  "summary": "Digital twin engineering builds virtual replicas of specific physical assets or processes that are continuously updated with sensor data to monitor, predict and optimize their real-world counterparts.",
+  "beginnerExplanation": "Picture a wind turbine with a 'video-game copy' on a computer. Sensors on the real turbine constantly send vibration, temperature and wind readings to the copy, which updates itself to match. Engineers can then ask the copy questions the real turbine cannot answer: how worn is that bearing, when will it need replacing, what if we run faster tomorrow? That living, data-fed copy is a digital twin, and building one means combining physics models, data and software that keep the two in sync.",
+  "technicalExplanation": "A digital twin couples a physical asset, a virtual model and bidirectional data flows. The virtual side typically combines physics-based models (finite element, CFD, multibody, lumped Modelica models) reduced for speed through projection-based model order reduction (POD-Galerkin, balanced truncation) or learned surrogates and neural operators, with data-driven components for unmodeled effects. Synchronization is a data-assimilation problem: Kalman, extended/unscented and ensemble Kalman filters, particle filters and Bayesian model updating estimate states and slowly varying parameters (stiffness loss, fouling, wear) from streaming measurements, with identifiability analysis to ensure the data constrain them. Prognostics propagate the updated model forward to estimate remaining useful life and failure probability; optimization and control modules use the twin for what-if analysis, predictive maintenance scheduling and model predictive control. Architecture concerns include the digital thread to design and manufacturing data, IoT ingestion, time-series databases, edge versus cloud computation, standards (ISO 23247, Asset Administration Shell) and cybersecurity. Credibility requires verification, validation and uncertainty quantification sustained over the asset's life as the physical system drifts.",
+  "studies": "How to build, synchronize and validate asset-specific virtual models that fuse physics, data and uncertainty to track the current state and predict the future behavior of physical systems.",
+  "uses": [
+    "Predictive maintenance and remaining-useful-life estimation for machinery",
+    "Virtual sensing of quantities that cannot be measured directly",
+    "What-if analysis of operating changes before applying them to the real asset",
+    "Real-time optimization and control of plants and production lines"
+  ],
+  "problemsSolved": [
+    "Unplanned downtime from undetected degradation",
+    "Conservative fixed maintenance intervals that waste component life",
+    "Inability to measure internal states such as stresses or temperatures",
+    "Risky trial-and-error changes to operating processes"
+  ],
+  "buildIdeas": [
+    "A digital twin of a DC motor that estimates winding temperature with an extended Kalman filter from current and voltage",
+    "A battery twin that updates capacity fade and predicts remaining useful life from cycling data",
+    "A reduced-order thermal twin of a building room fed by an IoT temperature sensor"
+  ],
+  "inputs": [
+    "Sensor time series from the physical asset",
+    "Physics-based design models and CAD/FE data",
+    "Maintenance and operational logs",
+    "Operating and environmental conditions"
+  ],
+  "outputs": [
+    "Estimated current state and parameters",
+    "Predicted future behavior and remaining useful life",
+    "Maintenance and control recommendations",
+    "Virtual sensor signals and anomaly alerts"
+  ],
+  "howItWorks": {
+    "inputs": "Streaming sensor data, design models and operational context are collected from the physical asset.",
+    "model": "A reduced physics model or hybrid physics–ML model of the specific asset with uncertain states and parameters.",
+    "processing": "Data assimilation continuously updates states and parameters; the calibrated model is propagated forward for prognostics and optimization.",
+    "outputs": "Real-time state estimates, forecasts, alerts and recommended actions sent back to operators or controllers."
+  },
+  "conceptIds": [
+    "concept-bayesian-model-updating",
+    "concept-remaining-useful-life",
+    "concept-reduced-order-model",
+    "concept-kalman-filter",
+    "concept-digital-thread",
+    "concept-co-simulation",
+    "concept-surrogate-model"
+  ],
+  "mathematicalFoundationIds": [
+    "math-bayesian-statistics",
+    "math-stochastic-processes",
+    "math-linear-algebra",
+    "math-ordinary-differential-equations",
+    "math-partial-differential-equations"
+  ],
+  "algorithms": [
+    "Extended, unscented and ensemble Kalman filters",
+    "Particle filtering",
+    "Proper orthogonal decomposition model reduction",
+    "Gaussian-process and neural-network surrogates",
+    "Bayesian parameter estimation via MCMC"
+  ],
+  "models": [
+    "Reduced-order physics models",
+    "Hybrid physics–machine-learning models",
+    "Degradation and prognostic models",
+    "Modelica system models exported as FMUs"
+  ],
+  "methodIds": [
+    "method-digital-twins",
+    "method-data-assimilation",
+    "method-model-reduction",
+    "method-scientific-machine-learning",
+    "method-uncertainty-quantification",
+    "method-time-series-modeling"
+  ],
+  "industries": [
+    {
+      "id": "industry-energy",
+      "explanation": "Turbine and plant operators use twins to estimate component damage and schedule maintenance around actual rather than nominal operating history."
+    },
+    {
+      "id": "industry-industrial-manufacturing",
+      "explanation": "Factory twins simulate production lines with live data to optimize throughput and detect machine degradation."
+    },
+    {
+      "id": "industry-aerospace",
+      "explanation": "Engine and airframe twins track individual tail numbers' load histories to predict fatigue life and plan inspections."
+    },
+    {
+      "id": "industry-oil-and-gas",
+      "explanation": "Offshore assets use structural and process twins to monitor integrity where inspection is costly and dangerous."
+    },
+    {
+      "id": "industry-smart-cities",
+      "explanation": "City twins combine traffic, utility and building data to test interventions before deploying them on streets."
+    }
+  ],
+  "applications": [
+    "Wind-turbine drivetrain health monitoring",
+    "Jet-engine fleet life tracking",
+    "Battery state-of-health estimation in electric vehicles",
+    "Bridge structural health monitoring twin"
+  ],
+  "toolIds": [
+    "tool-modelica",
+    "tool-openmodelica",
+    "tool-pymor",
+    "tool-scikit-learn",
+    "tool-pytorch",
+    "tool-dapper",
+    "tool-python"
+  ],
+  "datasets": [
+    "NASA C-MAPSS turbofan degradation dataset",
+    "NASA Ames prognostics data repository (bearing and battery data)",
+    "Asset SCADA and condition-monitoring histories"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-model-based-systems-engineering",
+      "explanation": "The MBSE model and digital thread describe the design from which the operational twin is instantiated."
+    },
+    {
+      "id": "discipline-computational-control-theory",
+      "explanation": "State estimators and predictive controllers from control theory are core twin components."
+    },
+    {
+      "id": "discipline-computational-systems-reliability",
+      "explanation": "Twins update reliability and remaining-life predictions with live condition data."
+    },
+    {
+      "id": "discipline-computational-cyber-physical-systems",
+      "explanation": "Twins are a software layer of cyber-physical systems, connecting sensing, computation and actuation."
+    },
+    {
+      "id": "discipline-computational-systems-integration",
+      "explanation": "Co-simulation assemblies built during integration are frequently reused as twin cores."
+    }
+  ],
+  "prerequisites": [
+    "Dynamical systems and numerical simulation",
+    "Probability and Bayesian estimation",
+    "Time-series data handling",
+    "Programming in Python or MATLAB"
+  ],
+  "prerequisiteIds": [
+    "math-bayesian-statistics",
+    "method-data-assimilation",
+    "discipline-computational-control-theory"
+  ],
+  "limitations": [
+    "Many parameters are not identifiable from available sensors, so the twin can fit data without being correct.",
+    "High-fidelity physics models are too slow for real time and must be reduced, losing accuracy.",
+    "Validating a twin over decades as the asset and sensors change is difficult and costly.",
+    "Data quality, connectivity and cybersecurity constrain deployment in practice."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Digital twin engineer",
+    "Prognostics and health management engineer",
+    "Simulation and data engineer",
+    "Asset performance analyst"
+  ],
+  "computationalRequirements": "Online twins must update within operational time limits on edge or cloud hardware; offline training of surrogates and reduced models can require GPUs or HPC.",
+  "learningResources": [
+    {
+      "title": "Foundational Research Gaps and Future Directions for Digital Twins",
+      "type": "book",
+      "provider": "National Academies of Sciences, Engineering, and Medicine"
+    },
+    {
+      "title": "Data-Driven Science and Engineering",
+      "type": "book",
+      "authors": [
+        "Steven L. Brunton",
+        "J. Nathan Kutz"
+      ]
+    },
+    {
+      "title": "Prognostics and Health Management of Engineering Systems",
+      "type": "book",
+      "authors": [
+        "Nam-Ho Kim",
+        "Dawn An",
+        "Joo-Ho Choi"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Foundational Research Gaps and Future Directions for Digital Twins",
+      "authors": [],
+      "year": 2024,
+      "type": "report",
+      "publisher": "National Academies Press"
+    },
+    {
+      "title": "Digital Twin: Mitigating Unpredictable, Undesirable Emergent Behavior in Complex Systems",
+      "authors": [
+        "Michael Grieves",
+        "John Vickers"
+      ],
+      "year": 2017,
+      "type": "article",
+      "venue": "Transdisciplinary Perspectives on Complex Systems (Springer)",
+      "peerReviewed": false
+    },
+    {
+      "title": "A probabilistic graphical model foundation for enabling predictive digital twins at scale",
+      "authors": [
+        "Michael G. Kapteyn",
+        "Jacob V. R. Pretorius",
+        "Karen E. Willcox"
+      ],
+      "year": 2021,
+      "type": "article",
+      "venue": "Nature Computational Science",
+      "doi": "10.1038/s43588-021-00069-0",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Bayesian state–parameter update",
+      "latex": "p(\\mathbf{x}_k, \\theta \\mid \\mathbf{y}_{1:k}) \\propto p(\\mathbf{y}_k \\mid \\mathbf{x}_k, \\theta)\\int p(\\mathbf{x}_k \\mid \\mathbf{x}_{k-1}, \\theta)\\, p(\\mathbf{x}_{k-1}, \\theta \\mid \\mathbf{y}_{1:k-1})\\, d\\mathbf{x}_{k-1}",
+      "description": "The recursive filtering equation that keeps a digital twin synchronized: the model prediction is corrected by the likelihood of each new measurement.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{x}_k",
+          "meaning": "asset state at time step k"
+        },
+        {
+          "symbol": "\\theta",
+          "meaning": "model parameters (e.g. damage, stiffness)"
+        },
+        {
+          "symbol": "\\mathbf{y}_{1:k}",
+          "meaning": "sensor measurements up to step k"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-scientific-machine-learning",
+    "engine-simulation",
+    "engine-uncertainty-quantification",
+    "engine-dynamical-systems"
+  ],
+  "keywords": [
+    "digital twin",
+    "data assimilation",
+    "prognostics",
+    "remaining useful life",
+    "predictive maintenance",
+    "reduced-order model",
+    "IoT"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

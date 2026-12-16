@@ -1,0 +1,77 @@
+{
+  "id": "concept-spectral-method",
+  "slug": "spectral-method",
+  "name": "Spectral method",
+  "aliases": [
+    "Pseudospectral method",
+    "Spectral collocation"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-numerical-differential-equations",
+    "discipline-computational-harmonic-analysis",
+    "discipline-computational-approximation-theory"
+  ],
+  "plainDefinition": "A way of solving differential equations by representing the solution as a sum of smooth global waves or polynomials, which gives extremely accurate answers for smooth problems.",
+  "scientificDefinition": "Spectral methods approximate the solution as u_N(x) = Σ_{k} ûₖ φₖ(x) in a global basis (Fourier modes for periodic problems, Chebyshev or Legendre polynomials otherwise) and determine coefficients by Galerkin, tau or collocation conditions; for analytic solutions the error decreases exponentially in N.",
+  "purpose": "They give the highest accuracy per unknown for smooth problems, used in turbulence DNS, weather and climate dynamical cores, and quantum dynamics.",
+  "howItWorks": "In Fourier collocation, derivatives are computed by transforming grid values with the FFT, multiplying mode k by ik, and transforming back. Nonlinear terms are evaluated pointwise in physical space (pseudospectral approach) with dealiasing (e.g. the 2/3 rule). Chebyshev methods use Chebyshev–Gauss–Lobatto points and differentiation matrices for nonperiodic domains.",
+  "whyItMatters": "Exponential convergence means a few dozen modes per dimension can match the accuracy of thousands of finite difference points.",
+  "example": "Direct numerical simulations of homogeneous turbulence in periodic boxes use Fourier pseudospectral methods with billions of modes because they resolve all scales with minimal numerical dissipation.",
+  "industryIds": [
+    "industry-weather-forecasting",
+    "industry-aerospace",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-fast-fourier-transform",
+    "concept-chebyshev-interpolation",
+    "concept-spectral-element-method",
+    "concept-finite-element-method"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Fourier spectral derivative",
+    "latex": "u(x) \\approx \\sum_{k=-N/2}^{N/2-1} \\hat{u}_k e^{ikx} \\ \\Rightarrow\\ u'(x) \\approx \\sum_{k} ik\\,\\hat{u}_k e^{ikx}",
+    "description": "Differentiation becomes multiplication by ik in Fourier space.",
+    "variables": [
+      {
+        "symbol": "\\hat u_k",
+        "meaning": "Fourier coefficients"
+      },
+      {
+        "symbol": "k",
+        "meaning": "wavenumber"
+      },
+      {
+        "symbol": "N",
+        "meaning": "number of modes"
+      }
+    ]
+  },
+  "limitations": "Accuracy degrades to slow algebraic convergence with Gibbs oscillations for discontinuous solutions; complex geometries are hard to handle with global bases, and dense differentiation matrices become ill-conditioned at high resolution.",
+  "references": [
+    {
+      "title": "Spectral Methods in MATLAB",
+      "authors": [
+        "Lloyd N. Trefethen"
+      ],
+      "year": 2000,
+      "type": "book",
+      "publisher": "SIAM"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "Fourier",
+    "Chebyshev",
+    "exponential convergence",
+    "pseudospectral"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,84 @@
+{
+  "id": "concept-single-diode-model",
+  "slug": "single-diode-model",
+  "name": "Single-diode model",
+  "aliases": [
+    "Five-parameter PV model",
+    "One-diode equivalent circuit"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-solar-engineering"
+  ],
+  "plainDefinition": "A simple electrical circuit — a current source, a diode and two resistors — that mimics how a solar cell or panel behaves, so its output can be calculated for any sunlight and temperature.",
+  "scientificDefinition": "The single-diode model represents a PV device as a photocurrent source I_L in parallel with a diode (saturation current I_0, ideality factor n) and shunt resistance R_sh, in series with resistance R_s; its implicit I–V equation is solved with the Lambert W function, and its five parameters are translated to operating conditions by auxiliary equations (e.g. De Soto model).",
+  "purpose": "It predicts module current–voltage behavior, maximum power and temperature and irradiance sensitivity in system performance simulations.",
+  "howItWorks": "Reference-condition parameters are extracted from datasheet points (short-circuit current, open-circuit voltage, maximum-power point, temperature coefficients) or from measured I–V curves by nonlinear fitting. For each timestep, I_L scales with effective irradiance and temperature, I_0 increases strongly with temperature, and the I–V curve is computed to find the maximum power point.",
+  "whyItMatters": "It is the physically grounded workhorse in tools such as SAM and pvlib, capturing why hot modules produce less power and how resistive losses shape fill factor.",
+  "example": "At 25 °C cell temperature a module produces its 400 W rating, but the model predicts roughly 10 percent less at 50 °C, mainly because increased I_0 lowers the open-circuit voltage.",
+  "industryIds": [
+    "industry-renewable-energy",
+    "industry-semiconductor-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-maximum-power-point-tracking",
+    "concept-shockley-queisser-limit",
+    "concept-plane-of-array-irradiance"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-inverse-problems"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Single-diode equation",
+    "latex": "I = I_L - I_0\\left[e^{\\frac{V + IR_s}{nN_sV_{th}}} - 1\\right] - \\frac{V + IR_s}{R_{sh}}",
+    "description": "Implicit current–voltage relation of a PV module with N_s series cells.",
+    "variables": [
+      {
+        "symbol": "I_L",
+        "meaning": "photogenerated current"
+      },
+      {
+        "symbol": "I_0",
+        "meaning": "saturation current"
+      },
+      {
+        "symbol": "n",
+        "meaning": "ideality factor"
+      },
+      {
+        "symbol": "R_s, R_{sh}",
+        "meaning": "series and shunt resistances"
+      },
+      {
+        "symbol": "V_{th}",
+        "meaning": "thermal voltage"
+      }
+    ]
+  },
+  "limitations": "Parameter extraction is non-unique; the model does not capture reverse-bias behavior, multi-junction or perovskite hysteresis effects well, and partially shaded strings need cell-level mismatch modeling.",
+  "references": [
+    {
+      "title": "Improvement and validation of a model for photovoltaic array performance",
+      "authors": [
+        "W. De Soto",
+        "S. A. Klein",
+        "W. A. Beckman"
+      ],
+      "year": 2006,
+      "type": "article",
+      "venue": "Solar Energy",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "I–V curve",
+    "PV module",
+    "equivalent circuit",
+    "Lambert W"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

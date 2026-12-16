@@ -1,0 +1,90 @@
+{
+  "id": "concept-multi-armed-bandit",
+  "slug": "multi-armed-bandit",
+  "name": "Multi-armed bandit",
+  "aliases": [
+    "Bandit problem"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-reinforcement-learning",
+    "discipline-automated-scientific-discovery"
+  ],
+  "plainDefinition": "A simple decision game, named after slot machines, in which you repeatedly choose one of several options with unknown payoffs and try to earn as much as possible while learning which option is best.",
+  "scientificDefinition": "The stochastic K-armed bandit is a sequential problem in which at each round t a learner chooses an arm A_t ∈ {1,…,K} and observes a reward drawn from an unknown distribution with mean μ_{A_t}; performance is measured by regret R_T = Tμ* − E[Σ_t μ_{A_t}], and algorithms such as UCB1 and Thompson sampling achieve regret growing logarithmically in T.",
+  "purpose": "It is the simplest setting in which to study and solve the exploration–exploitation tradeoff and directly models online experimentation.",
+  "howItWorks": "The learner keeps running estimates of each arm's mean reward and its uncertainty. UCB1 picks the arm with the highest mean plus a confidence bonus √(2 ln t / n_i) that shrinks as an arm is tried more. Thompson sampling samples a mean for each arm from its posterior and pulls the arm with the highest sample. Contextual bandits condition choices on side information.",
+  "whyItMatters": "Bandits are used for online advertising, website optimization, adaptive clinical trials and choosing experiments in automated science.",
+  "example": "A news site tests five headlines: a Thompson-sampling bandit quickly shifts most traffic to the headline with the highest click rate while still occasionally showing the others in case early data were misleading.",
+  "industryIds": [
+    "industry-digital-commerce",
+    "industry-media-and-entertainment",
+    "industry-healthcare"
+  ],
+  "relatedConceptIds": [
+    "concept-exploration-exploitation-tradeoff",
+    "concept-bayesian-optimization",
+    "concept-markov-decision-process"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-statistical-inference",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "UCB1 arm selection",
+    "latex": "A_t = \\arg\\max_{i}\\ \\Big(\\hat\\mu_i + \\sqrt{\\frac{2\\ln t}{n_i}}\\Big)",
+    "description": "Choose the arm with the highest optimistic estimate of mean reward.",
+    "variables": [
+      {
+        "symbol": "\\hat\\mu_i",
+        "meaning": "empirical mean reward of arm i"
+      },
+      {
+        "symbol": "n_i",
+        "meaning": "number of times arm i has been pulled"
+      },
+      {
+        "symbol": "t",
+        "meaning": "current round"
+      }
+    ]
+  },
+  "limitations": "Basic bandits ignore state transitions and delayed consequences, assume stationary reward distributions, and regret guarantees weaken with many arms or adversarial changes.",
+  "references": [
+    {
+      "title": "Finite-time analysis of the multiarmed bandit problem",
+      "authors": [
+        "Peter Auer",
+        "Nicolò Cesa-Bianchi",
+        "Paul Fischer"
+      ],
+      "year": 2002,
+      "type": "article",
+      "venue": "Machine Learning",
+      "doi": "10.1023/A:1013689704352",
+      "peerReviewed": true
+    },
+    {
+      "title": "Bandit Algorithms",
+      "authors": [
+        "Tor Lattimore",
+        "Csaba Szepesvári"
+      ],
+      "year": 2020,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "bandit",
+    "regret",
+    "UCB",
+    "Thompson sampling",
+    "online learning"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

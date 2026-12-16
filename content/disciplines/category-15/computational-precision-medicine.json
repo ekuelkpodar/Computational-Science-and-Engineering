@@ -1,0 +1,272 @@
+{
+  "id": "discipline-computational-precision-medicine",
+  "slug": "computational-precision-medicine",
+  "name": "Computational precision medicine",
+  "aliases": [
+    "Computational personalized medicine",
+    "Personalized medicine informatics",
+    "Genomic medicine computation"
+  ],
+  "primaryCategoryId": "category-15",
+  "categoryIds": [
+    "category-15"
+  ],
+  "summary": "Computational precision medicine integrates genomic, molecular, clinical and environmental data to predict which prevention or treatment strategy is most likely to work for a particular patient or subgroup.",
+  "beginnerExplanation": "Two people with the same diagnosis can respond very differently to the same medicine, partly because of differences in their genes, their tumors or their lifestyles. Precision medicine tries to match treatments to those differences. Computers are essential because a single genome contains billions of letters and there are thousands of possible interactions between genes, drugs and diseases. Computational precision medicine finds the meaningful patterns: which gene variants change how a drug is processed, which tumor mutations a targeted drug can attack, or which people carry a higher inherited risk of heart disease.",
+  "technicalExplanation": "Pipelines start with variant calling from sequencing data, annotation against resources such as ClinVar, gnomAD and pharmacogene databases, and interpretation of pathogenicity using ACMG/AMP criteria supported by in-silico predictors. Germline risk is summarized by polygenic risk scores built from genome-wide association summary statistics with clumping-and-thresholding or Bayesian shrinkage methods (e.g. LDpred, PRS-CS), whose transferability across ancestries is limited by linkage-disequilibrium and allele-frequency differences. Pharmacogenomic star-allele calling translates CYP2D6, CYP2C19, TPMT and similar genotypes into metabolizer phenotypes and guideline-based dosing recommendations. In oncology, somatic mutation, copy-number, fusion and expression profiles are matched to targeted therapies and trials via knowledge bases. Treatment-effect heterogeneity is estimated with causal machine learning (causal forests, meta-learners) on trial or observational data, and multi-omic integration uses matrix factorization, similarity-network fusion or graph neural networks. Clinical translation requires analytic validity, clinical validity and clinical utility evidence, and careful handling of incidental findings and privacy.",
+  "studies": "How inherited and acquired molecular variation, together with clinical and environmental factors, shapes disease risk, prognosis and response to specific treatments in individuals and subgroups.",
+  "uses": [
+    "Interpreting germline variants found by clinical genome or exome sequencing",
+    "Pharmacogenomic dose and drug-selection support (e.g. clopidogrel and CYP2C19)",
+    "Matching tumor molecular profiles to targeted therapies and clinical trials",
+    "Polygenic risk estimation to stratify screening intensity in research settings",
+    "Estimating heterogeneous treatment effects to identify responder subgroups"
+  ],
+  "problemsSolved": [
+    "Trial-and-error prescribing when drug response varies widely between people",
+    "Uninterpretable volume of variants produced by each sequenced genome",
+    "Average treatment effects from trials that hide subgroups who benefit or are harmed",
+    "Difficulty linking rare tumor mutations to the few patients and trials relevant to them"
+  ],
+  "buildIdeas": [
+    "A pipeline that converts VCF genotypes for CYP2C19 into metabolizer phenotypes using published allele-function tables",
+    "A polygenic score calculator on simulated or public summary statistics with an ancestry-stratified performance analysis",
+    "A causal-forest analysis of treatment-effect heterogeneity on a public randomized-trial dataset"
+  ],
+  "inputs": [
+    "Germline and tumor sequencing data (FASTQ, BAM, VCF)",
+    "GWAS summary statistics",
+    "Clinical phenotypes and treatment histories",
+    "Pharmacogene and variant knowledge bases"
+  ],
+  "outputs": [
+    "Annotated and classified variants",
+    "Polygenic risk scores and percentiles",
+    "Metabolizer phenotypes and therapy-matching reports",
+    "Estimated individualized treatment effects"
+  ],
+  "howItWorks": {
+    "inputs": "Sequencing reads, genotypes, clinical records and curated knowledge bases are gathered for each patient or cohort.",
+    "model": "Statistical genetics, knowledge-based rules and causal machine-learning models connect molecular features to risk or treatment response.",
+    "processing": "Variants are called and annotated, scores are computed with population-appropriate references, and treatment-effect models are fitted and cross-validated.",
+    "outputs": "Reports summarize actionable findings with evidence levels for expert review by molecular tumor boards or clinical geneticists."
+  },
+  "conceptIds": [
+    "concept-polygenic-risk-score",
+    "concept-pharmacogenomics",
+    "concept-biomarker",
+    "concept-genome-wide-association-study",
+    "concept-heterogeneous-treatment-effect",
+    "concept-tumor-mutational-burden",
+    "concept-algorithmic-bias"
+  ],
+  "mathematicalFoundationIds": [
+    "math-statistics",
+    "math-bayesian-statistics",
+    "math-linear-algebra",
+    "math-probability-theory"
+  ],
+  "algorithms": [
+    "GATK-style variant calling and joint genotyping",
+    "Clumping and thresholding for polygenic scores",
+    "Bayesian shrinkage PRS methods (LDpred, PRS-CS)",
+    "Star-allele calling for pharmacogenes",
+    "Causal forests and meta-learners for treatment heterogeneity",
+    "Similarity network fusion for multi-omic integration"
+  ],
+  "models": [
+    "Additive polygenic model of liability",
+    "Pharmacogenomic genotype-to-phenotype translation tables",
+    "Conditional average treatment effect models"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-causal-inference",
+    "method-machine-learning",
+    "method-knowledge-representation"
+  ],
+  "industries": [
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Drug developers use biomarker and genomic stratification to enrich trials with likely responders and to develop companion diagnostics."
+    },
+    {
+      "id": "industry-biotechnology",
+      "explanation": "Genomic testing companies depend on variant-interpretation pipelines and polygenic scoring to build clinical-grade assays."
+    },
+    {
+      "id": "industry-hospitals",
+      "explanation": "Academic medical centers run molecular tumor boards and pharmacogenomic programs that need automated annotation and reporting."
+    },
+    {
+      "id": "industry-healthcare",
+      "explanation": "Preemptive pharmacogenomic testing aims to reduce adverse drug reactions and failed therapies across a health system."
+    }
+  ],
+  "applications": [
+    "Targeted therapy selection from tumor sequencing panels",
+    "Preemptive pharmacogenomic testing programs",
+    "Rare-disease diagnosis from exome or genome sequencing",
+    "Research use of polygenic scores for cardiovascular risk stratification"
+  ],
+  "toolIds": [
+    "tool-gatk",
+    "tool-samtools",
+    "tool-bioconductor",
+    "tool-biopython",
+    "tool-econml",
+    "tool-r"
+  ],
+  "datasets": [
+    "gnomAD population allele frequencies",
+    "ClinVar variant–disease assertions",
+    "The Cancer Genome Atlas (TCGA)",
+    "PharmGKB / CPIC pharmacogenomic guidelines",
+    "UK Biobank (application required)"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-genomics",
+      "explanation": "Genomic sequence analysis provides the variant calls and annotations that precision medicine interprets clinically."
+    },
+    {
+      "id": "discipline-computational-pharmacogenomics",
+      "explanation": "Pharmacogenomics is the drug-response branch of precision medicine and supplies genotype-to-dosing models."
+    },
+    {
+      "id": "discipline-computational-oncology",
+      "explanation": "Oncology is the most mature clinical area for molecularly targeted therapy matching."
+    },
+    {
+      "id": "discipline-computational-causal-inference",
+      "explanation": "Estimating which patients benefit from a therapy is a causal question about heterogeneous treatment effects."
+    },
+    {
+      "id": "discipline-computational-genetics",
+      "explanation": "Statistical genetics provides GWAS and heritability methods underlying polygenic risk scores."
+    }
+  ],
+  "prerequisites": [
+    "Molecular biology and human genetics",
+    "Statistics and regression",
+    "Genomic file formats and command-line bioinformatics",
+    "Basic causal inference"
+  ],
+  "prerequisiteIds": [
+    "math-statistics",
+    "discipline-computational-genomics",
+    "discipline-bioinformatics"
+  ],
+  "limitations": [
+    "Polygenic scores built mainly from European-ancestry cohorts predict substantially less accurately in other ancestries.",
+    "Many variants remain of uncertain significance, limiting actionable conclusions.",
+    "Treatment-effect heterogeneity estimates are noisy and prone to false discoveries without large trials or replication.",
+    "Genomic data are highly identifying, raising privacy and consent concerns for data sharing."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Clinical bioinformatician",
+    "Statistical geneticist",
+    "Molecular tumor board analyst",
+    "Pharmacogenomics informatics specialist"
+  ],
+  "computationalRequirements": "Variant calling for whole genomes needs tens of CPU-hours per sample and large storage; polygenic scoring and treatment-effect models run on workstations once genotypes are prepared.",
+  "learningResources": [
+    {
+      "title": "GATK Best Practices documentation",
+      "type": "documentation",
+      "provider": "Broad Institute"
+    },
+    {
+      "title": "CPIC guidelines",
+      "type": "website",
+      "provider": "Clinical Pharmacogenetics Implementation Consortium"
+    },
+    {
+      "title": "Thompson & Thompson Genetics and Genomics in Medicine",
+      "type": "book",
+      "authors": [
+        "Ronald Cohn",
+        "Stephen Scherer",
+        "Ada Hamosh"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "A New Initiative on Precision Medicine",
+      "authors": [
+        "Francis S. Collins",
+        "Harold Varmus"
+      ],
+      "year": 2015,
+      "type": "article",
+      "venue": "New England Journal of Medicine",
+      "doi": "10.1056/NEJMp1500523",
+      "peerReviewed": true
+    },
+    {
+      "title": "The personal and clinical utility of polygenic risk scores",
+      "authors": [
+        "Ali Torkamani",
+        "Nathan E. Wineinger",
+        "Eric J. Topol"
+      ],
+      "year": 2018,
+      "type": "review",
+      "venue": "Nature Reviews Genetics",
+      "doi": "10.1038/s41576-018-0018-x",
+      "peerReviewed": true
+    },
+    {
+      "title": "Pharmacogenomics in the clinic",
+      "authors": [
+        "Mary V. Relling",
+        "William E. Evans"
+      ],
+      "year": 2015,
+      "type": "review",
+      "venue": "Nature",
+      "doi": "10.1038/nature15817",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Polygenic risk score",
+      "latex": "\\mathrm{PRS}_i = \\sum_{j=1}^{M} \\hat{\\beta}_j\\, G_{ij}",
+      "description": "Weighted sum of an individual’s risk-allele counts, using effect sizes estimated in a genome-wide association study.",
+      "variables": [
+        {
+          "symbol": "G_{ij}",
+          "meaning": "number of effect alleles (0, 1, 2) carried by person i at variant j"
+        },
+        {
+          "symbol": "\\hat{\\beta}_j",
+          "meaning": "estimated per-allele effect (log-odds) of variant j"
+        },
+        {
+          "symbol": "M",
+          "meaning": "number of variants included"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-statistical",
+    "engine-causal-inference",
+    "engine-knowledge-representation",
+    "engine-machine-learning"
+  ],
+  "keywords": [
+    "genomics",
+    "pharmacogenomics",
+    "polygenic risk",
+    "targeted therapy",
+    "biomarkers",
+    "personalized medicine"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,74 @@
+{
+  "id": "concept-local-outlier-factor",
+  "slug": "local-outlier-factor",
+  "name": "Local outlier factor",
+  "aliases": [
+    "LOF",
+    "Density-based outlier detection"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-anomaly-detection"
+  ],
+  "plainDefinition": "An outlier score that compares how crowded a point's neighborhood is with how crowded its neighbors' neighborhoods are; a point in a sparse spot next to a dense cluster stands out.",
+  "scientificDefinition": "The local outlier factor of a point is the average ratio of the local reachability densities of its k nearest neighbors to its own local reachability density; values near 1 indicate inlier density consistent with neighbors, while values substantially greater than 1 indicate local outliers.",
+  "purpose": "It detects anomalies in data with clusters of varying density, where global distance thresholds fail.",
+  "howItWorks": "For each point, find its k nearest neighbors and compute reachability distances, which smooth distances using neighbors' k-distances. Local reachability density is the inverse of the mean reachability distance. LOF divides neighbors' densities by the point's density and averages. Spatial indexes speed up neighbor search.",
+  "whyItMatters": "Real data often contain dense and sparse normal regions; LOF finds points anomalous relative to their own context.",
+  "example": "In network-flow records, a host whose traffic profile lies just outside a tight cluster of similar servers gets a high LOF even though it is not globally extreme.",
+  "industryIds": [
+    "industry-cybersecurity",
+    "industry-banking",
+    "industry-industrial-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-isolation-forest",
+    "concept-mahalanobis-distance",
+    "concept-kd-tree"
+  ],
+  "methodIds": [
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Local outlier factor",
+    "latex": "\\mathrm{LOF}_k(p) = \\frac{1}{|N_k(p)|}\\sum_{o \\in N_k(p)} \\frac{\\mathrm{lrd}_k(o)}{\\mathrm{lrd}_k(p)}",
+    "description": "Mean ratio of neighbors' local reachability density to that of point p.",
+    "variables": [
+      {
+        "symbol": "N_k(p)",
+        "meaning": "k nearest neighbors of p"
+      },
+      {
+        "symbol": "\\mathrm{lrd}_k",
+        "meaning": "local reachability density"
+      }
+    ]
+  },
+  "limitations": "Results are sensitive to k, scores are not probabilities, and nearest-neighbor computation degrades in high dimensions.",
+  "references": [
+    {
+      "title": "LOF: identifying density-based local outliers",
+      "authors": [
+        "Markus M. Breunig",
+        "Hans-Peter Kriegel",
+        "Raymond T. Ng",
+        "Jörg Sander"
+      ],
+      "year": 2000,
+      "type": "article",
+      "venue": "Proceedings of ACM SIGMOD",
+      "doi": "10.1145/342009.335388",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "outlier detection",
+    "density",
+    "nearest neighbors",
+    "LOF"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

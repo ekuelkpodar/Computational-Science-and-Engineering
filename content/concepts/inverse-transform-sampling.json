@@ -1,0 +1,60 @@
+{
+  "id": "concept-inverse-transform-sampling",
+  "slug": "inverse-transform-sampling",
+  "name": "Inverse transform sampling",
+  "aliases": [
+    "Inversion method",
+    "Quantile transform"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-stochastic-simulation",
+    "discipline-computational-probability"
+  ],
+  "plainDefinition": "A basic recipe for turning plain random numbers between 0 and 1 into random numbers that follow any desired distribution.",
+  "scientificDefinition": "If U ~ Uniform(0, 1) and F is a cumulative distribution function with generalized inverse F⁻¹(u) = inf{x : F(x) ≥ u}, then X = F⁻¹(U) has distribution F; this holds for continuous, discrete and mixed distributions.",
+  "purpose": "It generates random variates from distributions with computable quantile functions and is essential for quasi-Monte Carlo and copula sampling, where monotone transforms preserve structure.",
+  "howItWorks": "Draw a uniform number u, then solve F(x) = u for x — analytically (exponential: x = −ln(1 − u)/λ), by numerical root finding or table lookup, or for discrete distributions by searching the cumulative probabilities. Because the map is monotone, correlations and stratification in u carry over to x.",
+  "whyItMatters": "It is the simplest exact sampling method and the conceptual foundation for most random variate generation.",
+  "example": "To simulate time between customer arrivals with rate 3 per minute, draw u = 0.7 and compute −ln(0.3)/3 ≈ 0.40 minutes.",
+  "industryIds": [
+    "industry-financial-services",
+    "industry-logistics",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-rejection-sampling",
+    "concept-pseudorandom-number-generator",
+    "concept-copula",
+    "concept-quasi-monte-carlo-method"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Inverse transform",
+    "latex": "X = F^{-1}(U), \\qquad U \\sim \\mathrm{Uniform}(0,1) \\ \\Rightarrow\\ P(X \\le x) = F(x)",
+    "description": "Applying the quantile function to a uniform variate yields a sample from F.",
+    "variables": [
+      {
+        "symbol": "F",
+        "meaning": "target cumulative distribution function"
+      },
+      {
+        "symbol": "U",
+        "meaning": "uniform random variable"
+      }
+    ]
+  },
+  "limitations": "Many distributions (normal, gamma, beta) lack closed-form inverses, making numerical inversion slower than specialized methods, and inversion in the far tails is sensitive to floating-point precision.",
+  "references": [],
+  "difficulty": "beginner",
+  "keywords": [
+    "random variate generation",
+    "CDF",
+    "quantile function"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

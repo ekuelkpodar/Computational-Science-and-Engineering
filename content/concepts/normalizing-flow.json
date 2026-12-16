@@ -1,0 +1,88 @@
+{
+  "id": "concept-normalizing-flow",
+  "slug": "normalizing-flow",
+  "name": "Normalizing flow",
+  "aliases": [
+    "Flow-based model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-generative-artificial-intelligence",
+    "discipline-probabilistic-artificial-intelligence"
+  ],
+  "plainDefinition": "A generative model that turns simple random noise into complex data through a chain of reversible transformations, so it can both create samples and say exactly how likely any data point is.",
+  "scientificDefinition": "A normalizing flow represents a density by an invertible differentiable map x = f_θ(z) of a base density p_Z, giving the exact log-likelihood by the change-of-variables formula log p_X(x) = log p_Z(f⁻¹(x)) + log|det J_{f⁻¹}(x)|; layers (coupling, autoregressive, continuous-time) are designed so that inversion and Jacobian determinants are cheap.",
+  "purpose": "Flows provide exact likelihoods and efficient sampling, useful for density estimation, variational inference and simulation-based inference in physics.",
+  "howItWorks": "Each layer is a bijection with a triangular or otherwise tractable Jacobian, such as an affine coupling layer that transforms half of the variables conditioned on the other half. Composing many layers yields an expressive map; training maximizes exact log-likelihood of data. Continuous normalizing flows define the map via a neural ODE, and flow matching trains such maps by regression onto prescribed velocity fields.",
+  "whyItMatters": "They are used to sample Boltzmann distributions of molecules, to accelerate lattice field theory sampling and as flexible posteriors in Bayesian inference.",
+  "example": "In gravitational-wave astronomy, a conditional normalizing flow trained on simulated signals returns posterior samples of black-hole masses and spins for a detected event in seconds rather than hours of MCMC.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-space-exploration",
+    "industry-pharmaceuticals"
+  ],
+  "relatedConceptIds": [
+    "concept-variational-inference",
+    "concept-variational-autoencoder",
+    "concept-score-matching",
+    "concept-neural-ordinary-differential-equation"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Change-of-variables log-likelihood",
+    "latex": "\\log p_X(\\mathbf x) = \\log p_Z\\big(f_\\theta^{-1}(\\mathbf x)\\big) + \\log\\left|\\det \\frac{\\partial f_\\theta^{-1}(\\mathbf x)}{\\partial \\mathbf x}\\right|",
+    "description": "Exact density of x obtained by mapping back to the base distribution and correcting for volume change.",
+    "variables": [
+      {
+        "symbol": "f_\\theta",
+        "meaning": "invertible neural transformation"
+      },
+      {
+        "symbol": "p_Z",
+        "meaning": "simple base density, e.g. standard normal"
+      }
+    ]
+  },
+  "limitations": "Invertibility constrains architectures and requires latent and data dimensions to match, flows struggle with data on low-dimensional manifolds or with disconnected support, and sample quality on images lags diffusion models.",
+  "references": [
+    {
+      "title": "Variational inference with normalizing flows",
+      "authors": [
+        "Danilo Jimenez Rezende",
+        "Shakir Mohamed"
+      ],
+      "year": 2015,
+      "type": "article",
+      "venue": "Proceedings of the 32nd International Conference on Machine Learning (ICML)",
+      "peerReviewed": true
+    },
+    {
+      "title": "Normalizing flows for probabilistic modeling and inference",
+      "authors": [
+        "George Papamakarios",
+        "Eric Nalisnick",
+        "Danilo Jimenez Rezende",
+        "Shakir Mohamed",
+        "Balaji Lakshminarayanan"
+      ],
+      "year": 2021,
+      "type": "review",
+      "venue": "Journal of Machine Learning Research",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "flow",
+    "bijection",
+    "change of variables",
+    "coupling layer",
+    "density estimation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

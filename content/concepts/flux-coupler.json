@@ -1,0 +1,75 @@
+{
+  "id": "concept-flux-coupler",
+  "slug": "flux-coupler",
+  "name": "Flux coupler",
+  "aliases": [
+    "Model coupler",
+    "Coupling framework"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-earth-system-modeling"
+  ],
+  "plainDefinition": "The piece of software in a climate model that passes heat, water and momentum back and forth between the separate atmosphere, ocean, ice and land models, keeping the books balanced.",
+  "scientificDefinition": "A flux coupler is the infrastructure in an Earth system model that exchanges boundary fields and fluxes between component models running on different grids and time steps—regridding conservatively, computing or merging air–sea and air–land fluxes, time-averaging, and orchestrating parallel execution (e.g. CESM's CPL7/CMEPS, OASIS3-MCT).",
+  "purpose": "It enables modular coupling of independently developed atmosphere, ocean, sea-ice, land and biogeochemistry components while conserving energy, water and carbon.",
+  "howItWorks": "Components register their grids and decompositions; the coupler builds remapping weights (first- or second-order conservative, bilinear), receives fields such as surface temperature and wind stress, computes fluxes on an exchange grid, and sends them back at coupling intervals. Parallel communication libraries handle data redistribution between processor layouts.",
+  "whyItMatters": "Non-conservative coupling would cause spurious climate drift over century-long simulations; robust couplers make multi-model Earth system modeling feasible.",
+  "example": "OASIS3-MCT couples NEMO ocean and an atmospheric model in several European climate models, exchanging fluxes every hour with conservative remapping.",
+  "industryIds": [
+    "industry-climate-technology",
+    "industry-weather-forecasting"
+  ],
+  "relatedConceptIds": [
+    "concept-model-spin-up",
+    "concept-coupled-model-intercomparison-project",
+    "concept-subgrid-scale-parameterization"
+  ],
+  "methodIds": [
+    "method-multiphysics-modeling",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Conservative remapping",
+    "latex": "\\bar{F}_k^{\\,\\mathrm{dst}} = \\frac{1}{A_k}\\sum_{j} F_j^{\\,\\mathrm{src}}\\, A_{jk}",
+    "description": "Destination-cell flux is the area-weighted average of overlapping source cells, conserving the global integral.",
+    "variables": [
+      {
+        "symbol": "A_k",
+        "meaning": "destination cell area"
+      },
+      {
+        "symbol": "A_{jk}",
+        "meaning": "overlap area of source cell j and destination cell k"
+      },
+      {
+        "symbol": "F_j^{\\mathrm{src}}",
+        "meaning": "source flux"
+      }
+    ]
+  },
+  "limitations": "Coupling frequency and interpolation introduce errors at sharp coastlines and sea-ice edges, and load balancing between components complicates performance.",
+  "references": [
+    {
+      "title": "OASIS3-MCT: a coupler for climate modelling",
+      "authors": [
+        "S. Valcke"
+      ],
+      "year": 2013,
+      "type": "article",
+      "venue": "Geoscientific Model Development",
+      "doi": "10.5194/gmd-6-373-2013",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "coupled model",
+    "regridding",
+    "CESM",
+    "OASIS"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

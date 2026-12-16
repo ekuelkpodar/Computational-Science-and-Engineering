@@ -1,0 +1,78 @@
+{
+  "id": "concept-regret-bound",
+  "slug": "regret-bound",
+  "name": "Regret bound",
+  "aliases": [],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-learning-theory",
+    "discipline-computational-optimization"
+  ],
+  "plainDefinition": "A guarantee for decision-making over time that limits how much worse you do than the best single choice you could have made with hindsight.",
+  "scientificDefinition": "In online learning and online convex optimization, the regret after T rounds is R_T = Σ_t ℓ_t(x_t) − min_{x∈K} Σ_t ℓ_t(x); algorithms such as Hedge (multiplicative weights) and online gradient descent achieve R_T = O(√T) against arbitrary, even adversarial, loss sequences, so average regret vanishes.",
+  "purpose": "Regret analysis provides guarantees without statistical assumptions on the data, covering recommender systems, portfolio selection, routing, ad allocation and multi-armed bandit experiments.",
+  "howItWorks": "At each round the learner commits to a decision, the environment reveals a loss, and the learner updates — for example by exponentially down-weighting experts that performed badly. Potential-function arguments show that cumulative loss tracks the best fixed expert within a sublinear term; bandit variants add exploration to cope with partial feedback.",
+  "whyItMatters": "Sublinear regret is the standard performance criterion for online and bandit algorithms, and regret-minimizing dynamics also converge to equilibria in repeated games, linking learning theory to game theory.",
+  "example": "With N experts and losses in [0, 1], the Hedge algorithm with a well-chosen learning rate guarantees regret at most √((T/2) ln N); with 100 experts over 10,000 rounds this is at most about 152, i.e. under 1.6% per round.",
+  "industryIds": [
+    "industry-digital-commerce",
+    "industry-investment-management",
+    "industry-telecommunications"
+  ],
+  "relatedConceptIds": [
+    "concept-pac-learning",
+    "concept-gradient-descent",
+    "concept-no-free-lunch-theorem"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-mathematical-optimization",
+    "method-game-theory"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Regret",
+    "latex": "R_T = \\sum_{t=1}^{T} \\ell_t(x_t) - \\min_{x\\in\\mathcal{K}} \\sum_{t=1}^{T} \\ell_t(x)",
+    "description": "Cumulative loss of the learner minus that of the best fixed decision in hindsight.",
+    "variables": [
+      {
+        "symbol": "T",
+        "meaning": "number of rounds"
+      },
+      {
+        "symbol": "\\ell_t",
+        "meaning": "loss function revealed at round t"
+      },
+      {
+        "symbol": "x_t",
+        "meaning": "learner's decision at round t"
+      },
+      {
+        "symbol": "\\mathcal{K}",
+        "meaning": "set of feasible decisions"
+      }
+    ]
+  },
+  "limitations": "Comparing against the best fixed decision can be a weak benchmark when the environment changes over time (requiring dynamic or adaptive regret), and worst-case bounds may be pessimistic for benign stochastic data.",
+  "references": [
+    {
+      "title": "Prediction, Learning, and Games",
+      "authors": [
+        "Nicolò Cesa-Bianchi",
+        "Gábor Lugosi"
+      ],
+      "year": 2006,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "online learning",
+    "multiplicative weights",
+    "bandits",
+    "adversarial learning"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

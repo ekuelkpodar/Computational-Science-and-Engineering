@@ -1,0 +1,82 @@
+{
+  "id": "concept-learning-with-errors",
+  "slug": "learning-with-errors",
+  "name": "Learning with errors",
+  "aliases": [
+    "LWE problem",
+    "Ring-LWE",
+    "Module-LWE"
+  ],
+  "conceptType": "theorem",
+  "parentDisciplineIds": [
+    "discipline-computational-cryptography"
+  ],
+  "plainDefinition": "A math puzzle that is believed to be hard even for quantum computers: recover a secret from many equations that have each been slightly perturbed by small random errors.",
+  "scientificDefinition": "The (decision) learning-with-errors problem asks to distinguish samples (a, ⟨a, s⟩ + e mod q), with uniform a ∈ Z_q^n, secret s and small error e drawn from a discrete Gaussian, from uniform samples; Regev showed it is as hard as worst-case lattice problems under quantum reductions, making it a foundation of post-quantum cryptography.",
+  "purpose": "LWE and its structured variants underpin post-quantum public-key encryption, key encapsulation, signatures and fully homomorphic encryption.",
+  "howItWorks": "A public key consists of a random matrix A and b = As + e. Encryption combines random subsets of rows to hide a message bit near 0 or q/2; the holder of s removes ⟨a, s⟩ and the small accumulated error still allows correct rounding. Ring- and Module-LWE replace matrices with polynomial rings for efficiency. Parameters are set using lattice-reduction cost estimates.",
+  "whyItMatters": "Large quantum computers would break RSA and elliptic-curve cryptography; LWE-based schemes are leading standardized replacements.",
+  "example": "NIST's ML-KEM standard (derived from CRYSTALS-Kyber) for key establishment is based on the Module-LWE problem.",
+  "industryIds": [
+    "industry-cybersecurity",
+    "industry-telecommunications",
+    "industry-quantum-technology"
+  ],
+  "relatedConceptIds": [
+    "concept-lattice-basis-reduction",
+    "concept-homomorphic-encryption",
+    "concept-public-key-cryptography"
+  ],
+  "methodIds": [
+    "method-linear-algebra",
+    "method-information-theory"
+  ],
+  "mathematicalRepresentation": {
+    "name": "LWE samples",
+    "latex": "\\mathbf{b} = \\mathbf{A}\\mathbf{s} + \\mathbf{e} \\pmod q, \\qquad \\mathbf{A} \\in \\mathbb{Z}_q^{m \\times n},\\; \\mathbf{e} \\sim \\chi^m",
+    "description": "Noisy linear equations whose secret s is hard to recover when the error e is small but nonzero.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{A}",
+        "meaning": "uniformly random public matrix"
+      },
+      {
+        "symbol": "\\mathbf{s}",
+        "meaning": "secret vector"
+      },
+      {
+        "symbol": "\\mathbf{e}",
+        "meaning": "small error vector from distribution χ"
+      },
+      {
+        "symbol": "q",
+        "meaning": "modulus"
+      }
+    ]
+  },
+  "limitations": "Concrete security depends on evolving estimates of lattice-reduction algorithms; keys and ciphertexts are larger than in elliptic-curve schemes, and implementations must resist side channels.",
+  "references": [
+    {
+      "title": "On lattices, learning with errors, random linear codes, and cryptography",
+      "authors": [
+        "Oded Regev"
+      ],
+      "year": 2009,
+      "type": "article",
+      "venue": "Journal of the ACM",
+      "doi": "10.1145/1568318.1568324",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "expert",
+  "keywords": [
+    "post-quantum cryptography",
+    "lattices",
+    "Kyber",
+    "ML-KEM",
+    "Ring-LWE"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,66 @@
+{
+  "id": "concept-mesh-equations",
+  "slug": "mesh-equations",
+  "name": "MESH equations",
+  "aliases": [
+    "MESH model"
+  ],
+  "conceptType": "equation",
+  "parentDisciplineIds": [
+    "discipline-computational-separation-processes"
+  ],
+  "plainDefinition": "The four sets of equations — material balance, equilibrium, summation and heat balance — written for every stage of a separation column.",
+  "scientificDefinition": "The MESH equations for stage j comprise component Material balances, phase Equilibrium relations y_ij = K_ij x_ij, Summation constraints Σx_ij = Σy_ij = 1, and the Heat (enthalpy) balance; for an N-stage, C-component column they form N(2C+3) nonlinear equations solved by tridiagonal, inside-out or simultaneous Newton methods.",
+  "purpose": "They provide the rigorous model of staged separations used in process simulators to predict composition and temperature profiles.",
+  "howItWorks": "Unknowns are stage temperatures, vapor and liquid flows and compositions. In the bubble-point method, compositions are found by a tridiagonal Thomas solve for each component, temperatures from summation equations, and flows from energy balances, iterating to convergence. Newton approaches (Naphtali–Sandholm) linearize all equations at once.",
+  "whyItMatters": "Rigorous MESH solutions replace shortcut estimates in final design, revealing pinch zones, side-draw behavior and composition profiles that shortcut methods miss.",
+  "example": "A depropanizer simulated with MESH equations shows the temperature profile used to locate the control-tray thermocouple.",
+  "industryIds": [
+    "industry-chemicals",
+    "industry-oil-and-gas"
+  ],
+  "relatedConceptIds": [
+    "concept-equilibrium-stage-model",
+    "concept-vapor-liquid-equilibrium",
+    "concept-newton-raphson-method"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Component material balance on stage j",
+    "latex": "L_{j-1}x_{i,j-1} + V_{j+1}y_{i,j+1} + F_j z_{i,j} - (L_j + U_j)x_{i,j} - (V_j + W_j)y_{i,j} = 0",
+    "description": "Liquid from above, vapor from below and feed enter stage j; liquid, vapor and side draws leave.",
+    "variables": [
+      {
+        "symbol": "L_j, V_j",
+        "meaning": "liquid and vapor flows leaving stage j"
+      },
+      {
+        "symbol": "x, y, z",
+        "meaning": "liquid, vapor and feed mole fractions"
+      },
+      {
+        "symbol": "F_j",
+        "meaning": "feed flow"
+      },
+      {
+        "symbol": "U_j, W_j",
+        "meaning": "liquid and vapor side draws"
+      }
+    ]
+  },
+  "limitations": "The equations assume equilibrium on each stage; convergence can fail for highly non-ideal, three-phase or reactive systems without good initial profiles.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "distillation",
+    "rigorous column model",
+    "tridiagonal",
+    "inside-out"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

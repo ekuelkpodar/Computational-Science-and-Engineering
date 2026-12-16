@@ -1,0 +1,265 @@
+{
+  "id": "discipline-precision-agriculture-modeling",
+  "slug": "precision-agriculture-modeling",
+  "name": "Precision agriculture modeling",
+  "aliases": [
+    "Precision farming analytics",
+    "Site-specific crop management modeling"
+  ],
+  "primaryCategoryId": "category-14",
+  "categoryIds": [
+    "category-14"
+  ],
+  "summary": "Precision agriculture modeling quantifies variability within fields from sensors, yield monitors and imagery and computes site-specific prescriptions for seeding, fertilizer, irrigation and crop protection.",
+  "beginnerExplanation": "No field is uniform: some patches have better soil, more water or more weeds than others. Treating every square meter the same wastes inputs where they are not needed and starves areas that need more. Precision agriculture modeling maps these differences using yield monitors on combines, soil sensors and drone or satellite images, divides the field into zones, and produces prescription maps that tell GPS-guided machinery exactly how much seed, fertilizer or water to apply at each location.",
+  "technicalExplanation": "Precision agriculture modeling is spatial analytics applied to within-field variability. Yield-monitor data are cleaned of flow-delay, header-width and speed artifacts and interpolated by ordinary kriging, regression kriging or Gaussian processes; variograms characterize spatial structure. Apparent electrical conductivity, elevation, soil samples and multitemporal vegetation indices (NDVI, NDRE) are combined with fuzzy k-means or other clustering, constrained by spatial contiguity, to delineate management zones. Prescriptions follow from zone-specific yield-response functions, on-farm precision experiments with randomized strip or checkerboard designs analyzed by geographically weighted regression or spatial mixed models, crop-model simulations per zone, or sensor-based algorithms that adjust nitrogen from canopy reflectance in real time. Weed and disease detection uses deep-learning segmentation of camera images for spot spraying. Prescriptions are exported as ISOXML or shapefiles for variable-rate controllers, and economic analysis compares returns with uniform management. Difficulties include temporal instability of zones, sensor calibration, noisy yield data, and confounding in on-farm experiments.",
+  "studies": "Spatial and temporal variability of soils, crops and yields within fields and the models that convert this variability into site-specific management actions.",
+  "uses": [
+    "Creating variable-rate seeding and fertilizer prescriptions",
+    "Delineating management zones from soil and yield data",
+    "Cleaning and mapping yield-monitor data",
+    "Designing and analyzing on-farm precision experiments",
+    "Detecting weeds for targeted spot spraying"
+  ],
+  "problemsSolved": [
+    "Over-application of inputs in low-potential areas and under-application in high-potential ones",
+    "Noisy, artifact-laden yield maps",
+    "Converting many data layers into a few actionable zones",
+    "Estimating local yield responses without dedicated research plots"
+  ],
+  "buildIdeas": [
+    "A yield-monitor cleaning and kriging pipeline producing a smoothed yield map",
+    "A fuzzy k-means management-zone delineation from EC, elevation and NDVI layers",
+    "A geographically weighted regression of nitrogen response from an on-farm strip trial",
+    "A variable-rate prescription exporter that converts zone rates to a shapefile"
+  ],
+  "inputs": [
+    "Yield-monitor point data",
+    "Soil electrical conductivity and sample analyses",
+    "Multispectral satellite or drone imagery",
+    "Topography (elevation, slope, wetness index)",
+    "As-applied machine logs and trial designs"
+  ],
+  "outputs": [
+    "Cleaned yield and soil property maps",
+    "Management-zone maps",
+    "Variable-rate prescription maps",
+    "Site-specific response estimates",
+    "Economic comparison with uniform management"
+  ],
+  "howItWorks": {
+    "inputs": "Georeferenced layers describing soils, terrain, crop canopy and historical yields within each field.",
+    "model": "Geostatistical interpolation, clustering for zone delineation and spatial yield-response models.",
+    "processing": "Data cleaning, spatial interpolation, zone delineation, response estimation and rate optimization per zone or grid cell.",
+    "outputs": "Prescription maps that variable-rate machinery executes, with expected economic and environmental effects."
+  },
+  "conceptIds": [
+    "concept-management-zone-delineation",
+    "concept-variable-rate-application",
+    "concept-yield-map",
+    "concept-normalized-difference-vegetation-index",
+    "concept-kriging",
+    "concept-variogram",
+    "concept-geographically-weighted-regression",
+    "concept-image-segmentation"
+  ],
+  "mathematicalFoundationIds": [
+    "math-statistics",
+    "math-linear-algebra",
+    "math-optimization-theory",
+    "math-probability-theory"
+  ],
+  "algorithms": [
+    "Ordinary and regression kriging",
+    "Fuzzy k-means clustering",
+    "Geographically weighted regression",
+    "Spatial linear mixed models",
+    "Convolutional segmentation for weed detection"
+  ],
+  "models": [
+    "Variogram models (spherical, exponential)",
+    "Zone-specific yield-response functions",
+    "Sensor-based nitrogen algorithms using vegetation indices"
+  ],
+  "methodIds": [
+    "method-spatial-modeling",
+    "method-machine-learning",
+    "method-mathematical-optimization",
+    "method-statistical-inference"
+  ],
+  "industries": [
+    {
+      "id": "industry-agriculture",
+      "explanation": "Growers use variable-rate prescriptions to reduce seed and fertilizer costs while maintaining or increasing yields."
+    },
+    {
+      "id": "industry-industrial-manufacturing",
+      "explanation": "Machinery manufacturers integrate prescription maps with section and rate control on planters and sprayers."
+    },
+    {
+      "id": "industry-environmental-services",
+      "explanation": "Targeted nutrient and herbicide applications reduce runoff and chemical loads in sensitive watersheds."
+    },
+    {
+      "id": "industry-robotics",
+      "explanation": "Autonomous weeding and spraying robots rely on precision-agriculture perception and mapping models."
+    }
+  ],
+  "applications": [
+    "Variable-rate nitrogen in maize and wheat",
+    "Variable-rate seeding by management zone",
+    "Spot spraying of herbicides with camera-equipped booms",
+    "Variable-rate irrigation with center pivots"
+  ],
+  "toolIds": [
+    "tool-python",
+    "tool-qgis",
+    "tool-geopandas",
+    "tool-rasterio",
+    "tool-scikit-learn",
+    "tool-r"
+  ],
+  "datasets": [
+    "Sentinel-2 multispectral imagery",
+    "Farm yield-monitor datasets",
+    "SSURGO soil maps",
+    "On-farm experiment data repositories"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-agronomy",
+      "explanation": "Precision agriculture localizes the agronomic response models used for field-average recommendations."
+    },
+    {
+      "id": "discipline-spatial-statistics",
+      "explanation": "Kriging, variograms and spatial regression underpin yield mapping and zone analysis."
+    },
+    {
+      "id": "discipline-computational-remote-sensing",
+      "explanation": "Satellite and drone imagery provide in-season crop variability layers."
+    },
+    {
+      "id": "discipline-computational-robotics",
+      "explanation": "Robotic platforms execute precision operations and collect high-resolution data."
+    },
+    {
+      "id": "discipline-agricultural-informatics",
+      "explanation": "Machine data standards and farm information systems move prescriptions and as-applied data between software and equipment."
+    }
+  ],
+  "prerequisites": [
+    "Agronomy fundamentals",
+    "GIS and spatial statistics",
+    "Remote sensing basics",
+    "Programming in Python or R"
+  ],
+  "prerequisiteIds": [
+    "math-statistics",
+    "discipline-spatial-statistics",
+    "discipline-computational-agronomy"
+  ],
+  "limitations": [
+    "Management zones that are stable in one year may not predict response in another year with different weather.",
+    "Yield-monitor data contain systematic errors that cleaning only partly removes.",
+    "Economic benefits are often modest and vary widely between fields, limiting adoption.",
+    "On-farm experiments can be confounded by spatial trends unless designed and analyzed carefully."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Precision agriculture specialist",
+    "Agricultural GIS analyst",
+    "Agtech data scientist"
+  ],
+  "computationalRequirements": "Single-field analyses run on a laptop; processing many farms and imagery time series requires cloud storage and computing.",
+  "learningResources": [
+    {
+      "title": "Precision Agriculture Basics",
+      "type": "book",
+      "provider": "American Society of Agronomy"
+    },
+    {
+      "title": "QGIS training manual",
+      "type": "documentation",
+      "provider": "QGIS project",
+      "url": "https://docs.qgis.org/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Precision agriculture and food security",
+      "authors": [
+        "Robin Gebbers",
+        "Viacheslav I. Adamchuk"
+      ],
+      "year": 2010,
+      "type": "article",
+      "venue": "Science",
+      "doi": "10.1126/science.1183899",
+      "peerReviewed": true
+    },
+    {
+      "title": "Red and photographic infrared linear combinations for monitoring vegetation",
+      "authors": [
+        "Compton J. Tucker"
+      ],
+      "year": 1979,
+      "type": "article",
+      "venue": "Remote Sensing of Environment",
+      "doi": "10.1016/0034-4257(79)90013-0",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Ordinary kriging predictor",
+      "latex": "\\hat{Z}(\\mathbf{s}_0)=\\sum_{i=1}^{n}\\lambda_i Z(\\mathbf{s}_i),\\qquad \\sum_i\\lambda_i=1",
+      "description": "Best linear unbiased spatial prediction of yield or soil property at unsampled location s₀ from nearby observations, with weights from the fitted variogram.",
+      "variables": [
+        {
+          "symbol": "Z(\\mathbf{s}_i)",
+          "meaning": "observed value at location s_i"
+        },
+        {
+          "symbol": "\\lambda_i",
+          "meaning": "kriging weights"
+        },
+        {
+          "symbol": "\\hat{Z}(\\mathbf{s}_0)",
+          "meaning": "prediction at s₀"
+        }
+      ]
+    },
+    {
+      "name": "Normalized difference vegetation index",
+      "latex": "\\mathrm{NDVI}=\\frac{\\rho_{\\mathrm{NIR}}-\\rho_{\\mathrm{red}}}{\\rho_{\\mathrm{NIR}}+\\rho_{\\mathrm{red}}}",
+      "description": "Spectral index of green biomass and vigor used to map in-season crop variability.",
+      "variables": [
+        {
+          "symbol": "\\rho_{\\mathrm{NIR}}",
+          "meaning": "near-infrared reflectance"
+        },
+        {
+          "symbol": "\\rho_{\\mathrm{red}}",
+          "meaning": "red reflectance"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-optimization",
+    "engine-machine-learning",
+    "engine-statistical",
+    "engine-visualization"
+  ],
+  "keywords": [
+    "precision farming",
+    "variable-rate application",
+    "management zones",
+    "yield maps",
+    "kriging",
+    "NDVI"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

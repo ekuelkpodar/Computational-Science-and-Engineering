@@ -1,0 +1,81 @@
+{
+  "id": "concept-sequencing-coverage",
+  "slug": "sequencing-coverage",
+  "name": "Sequencing coverage",
+  "aliases": [
+    "Read depth",
+    "Sequencing depth"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-genomics",
+    "discipline-computational-metagenomics"
+  ],
+  "plainDefinition": "The number of sequencing reads that cover a given position of a genome — how many times, on average, each letter has been read.",
+  "scientificDefinition": "Sequencing coverage (depth) is the count of aligned reads overlapping a genomic position; its expected value under random fragmentation is given by the Lander–Waterman model, and its distribution (approximately Poisson, inflated by GC and mappability biases) determines detection power and breadth of coverage.",
+  "purpose": "Coverage determines how confidently variants can be called, how sequencing budgets are planned and, in metagenomics, how abundant each organism is.",
+  "howItWorks": "After mapping, reads overlapping each base are counted. Mean depth is planned from read number, read length and genome size. Positions with depth below a threshold are treated as uncalled, and coverage changes across samples or regions reveal copy-number variants, while coverage across samples helps bin metagenomic contigs.",
+  "whyItMatters": "Insufficient or uneven coverage is a leading cause of missed variants, and coverage patterns are themselves a signal of deletions and duplications.",
+  "example": "Sequencing 900 million 150-base reads on a 3.1-gigabase human genome gives roughly 43× mean coverage before duplicate removal.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-biotechnology"
+  ],
+  "relatedConceptIds": [
+    "concept-variant-calling",
+    "concept-read-mapping",
+    "concept-metagenomic-binning"
+  ],
+  "methodIds": [
+    "method-stochastic-modeling",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Lander–Waterman fraction uncovered",
+    "latex": "P(\\text{base uncovered}) \\approx e^{-C},\\qquad C=\\frac{NL}{G}",
+    "description": "Under random placement of reads, depth at a base is approximately Poisson with mean C, so the fraction of bases with zero coverage decays exponentially with mean coverage.",
+    "variables": [
+      {
+        "symbol": "C",
+        "meaning": "mean coverage"
+      },
+      {
+        "symbol": "N",
+        "meaning": "number of reads"
+      },
+      {
+        "symbol": "L",
+        "meaning": "read length"
+      },
+      {
+        "symbol": "G",
+        "meaning": "genome size"
+      }
+    ]
+  },
+  "limitations": "Real coverage is not Poisson: GC bias, PCR duplication, mappability and capture efficiency create systematic dips, so mean depth overstates effective coverage in difficult regions.",
+  "references": [
+    {
+      "title": "Genomic mapping by fingerprinting random clones: a mathematical analysis",
+      "authors": [
+        "Eric S. Lander",
+        "Michael S. Waterman"
+      ],
+      "year": 1988,
+      "type": "article",
+      "venue": "Genomics",
+      "doi": "10.1016/0888-7543(88)90007-9",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "depth",
+    "Lander-Waterman",
+    "Poisson",
+    "copy number"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

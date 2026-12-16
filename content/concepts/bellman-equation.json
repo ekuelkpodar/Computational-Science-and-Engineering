@@ -1,0 +1,85 @@
+{
+  "id": "concept-bellman-equation",
+  "slug": "bellman-equation",
+  "name": "Bellman equation",
+  "aliases": [
+    "Dynamic programming equation"
+  ],
+  "conceptType": "equation",
+  "parentDisciplineIds": [
+    "discipline-reinforcement-learning",
+    "discipline-computational-world-modeling"
+  ],
+  "plainDefinition": "A recursive rule saying that the value of being in a situation equals the immediate reward plus the (discounted) value of wherever you end up next.",
+  "scientificDefinition": "The Bellman equation expresses a value function as the fixed point of a one-step lookahead operator; the Bellman optimality equation Q*(s,a) = R(s,a) + γ Σ_{s'} P(s'|s,a) max_{a'} Q*(s',a') characterizes the optimal action-value function, and the associated operator is a γ-contraction in the sup norm, guaranteeing a unique fixed point.",
+  "purpose": "It reduces a long-horizon optimization problem to a set of self-consistency conditions that can be solved iteratively or used as learning targets.",
+  "howItWorks": "Dynamic programming applies the Bellman operator repeatedly (value iteration) until the values stop changing, or alternates policy evaluation and greedy improvement (policy iteration). Model-free methods such as Q-learning and TD learning replace the expectation by sampled transitions, nudging estimates toward the 'Bellman target' r + γ max Q(s',a'). In continuous time the analogous condition is the Hamilton–Jacobi–Bellman PDE.",
+  "whyItMatters": "Virtually every value-based reinforcement learning and optimal control algorithm is a way of solving or approximating a Bellman equation.",
+  "example": "In a gridworld where reaching the goal gives +10 and γ = 0.9, a cell one step from the goal has value 10, two steps away 9, three steps 8.1, as the Bellman equation propagates value backward from the goal.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-financial-services",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-markov-decision-process",
+    "concept-q-learning",
+    "concept-temporal-difference-learning",
+    "concept-curse-of-dimensionality"
+  ],
+  "methodIds": [
+    "method-control-theory",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Bellman optimality equation",
+    "latex": "Q^{*}(s,a) = R(s,a) + \\gamma\\sum_{s'}P(s'\\mid s,a)\\,\\max_{a'}Q^{*}(s',a')",
+    "description": "Optimal action value equals immediate reward plus discounted optimal value of the next state.",
+    "variables": [
+      {
+        "symbol": "Q^{*}",
+        "meaning": "optimal action-value function"
+      },
+      {
+        "symbol": "\\gamma",
+        "meaning": "discount factor"
+      },
+      {
+        "symbol": "P(s'\\mid s,a)",
+        "meaning": "transition probability"
+      }
+    ]
+  },
+  "limitations": "Exact solution scales with the size of the state space (the curse of dimensionality), and combining Bellman backups with function approximation and off-policy data can diverge (the 'deadly triad').",
+  "references": [
+    {
+      "title": "Dynamic Programming",
+      "authors": [
+        "Richard Bellman"
+      ],
+      "year": 1957,
+      "type": "book",
+      "publisher": "Princeton University Press"
+    },
+    {
+      "title": "Reinforcement Learning: An Introduction",
+      "authors": [
+        "Richard S. Sutton",
+        "Andrew G. Barto"
+      ],
+      "year": 2018,
+      "type": "book",
+      "publisher": "MIT Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "dynamic programming",
+    "value iteration",
+    "policy iteration",
+    "Hamilton-Jacobi-Bellman"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

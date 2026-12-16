@@ -1,0 +1,83 @@
+{
+  "id": "concept-weak-form",
+  "slug": "weak-form",
+  "name": "Weak form",
+  "aliases": [
+    "Variational formulation",
+    "Principle of virtual work"
+  ],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-computational-mechanics",
+    "discipline-computational-solid-mechanics",
+    "discipline-computational-elasticity",
+    "discipline-computational-heat-transfer"
+  ],
+  "plainDefinition": "A rewritten version of a physics equation that only asks for the equation to hold 'on average' when tested against many smooth weighting functions, which makes it much easier to solve on a computer.",
+  "scientificDefinition": "The weak (variational) form of a boundary-value problem is obtained by multiplying the strong-form PDE by an admissible test function, integrating over the domain and integrating by parts, which lowers the differentiability required of the solution and builds natural (Neumann) boundary conditions into the formulation; in solid mechanics it is equivalent to the principle of virtual work.",
+  "purpose": "It is the starting point of every finite element formulation and provides the functional-analytic setting for proving existence, uniqueness and convergence of approximate solutions.",
+  "howItWorks": "For linear elasticity, the equilibrium equation ∇·σ + f = 0 is multiplied by a virtual displacement v and integrated; integration by parts moves one derivative onto v, giving ∫σ(u):ε(v) dΩ = ∫f·v dΩ + ∫t·v dΓ. Essential (Dirichlet) conditions are imposed on the trial space, while traction conditions appear in the boundary integral. Choosing finite-dimensional trial and test spaces turns this into a matrix equation.",
+  "whyItMatters": "Because only first derivatives appear, piecewise-linear functions with kinks at element boundaries are admissible, which is what makes simple finite elements possible and lets solutions with stress concentrations or material interfaces be represented.",
+  "example": "The weak form of the steady heat equation −∇·(k∇T) = q is ∫k∇T·∇v dΩ = ∫q v dΩ + ∫h_n v dΓ, where the heat flux h_n on insulated or heated faces enters naturally without any special treatment.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-civil-engineering",
+    "industry-automotive"
+  ],
+  "relatedConceptIds": [
+    "concept-finite-element-method",
+    "concept-shape-function",
+    "concept-stiffness-matrix",
+    "concept-boundary-conditions"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Principle of virtual work (linear elasticity)",
+    "latex": "\\int_{\\Omega}\\boldsymbol{\\sigma}(\\mathbf{u}):\\boldsymbol{\\varepsilon}(\\mathbf{v})\\,d\\Omega=\\int_{\\Omega}\\mathbf{f}\\cdot\\mathbf{v}\\,d\\Omega+\\int_{\\Gamma_N}\\bar{\\mathbf{t}}\\cdot\\mathbf{v}\\,d\\Gamma",
+    "description": "Internal virtual work equals external virtual work for every kinematically admissible virtual displacement v.",
+    "variables": [
+      {
+        "symbol": "\\boldsymbol{\\sigma}",
+        "meaning": "stress"
+      },
+      {
+        "symbol": "\\boldsymbol{\\varepsilon}(\\mathbf{v})",
+        "meaning": "virtual strain"
+      },
+      {
+        "symbol": "\\mathbf{f}",
+        "meaning": "body force"
+      },
+      {
+        "symbol": "\\bar{\\mathbf{t}}",
+        "meaning": "prescribed traction"
+      }
+    ]
+  },
+  "limitations": "Not every PDE has a symmetric, coercive weak form; convection-dominated, mixed (saddle-point) and nonlinear problems need careful choice of spaces (inf–sup stability) or stabilization terms.",
+  "references": [
+    {
+      "title": "The Mathematical Theory of Finite Element Methods",
+      "authors": [
+        "Susanne C. Brenner",
+        "L. Ridgway Scott"
+      ],
+      "year": 2008,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "variational formulation",
+    "virtual work",
+    "Galerkin",
+    "integration by parts"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,92 @@
+{
+  "id": "concept-supra-adjacency-matrix",
+  "slug": "supra-adjacency-matrix",
+  "name": "Supra-adjacency matrix",
+  "aliases": [
+    "Supra-Laplacian",
+    "Multilayer adjacency tensor (flattened)"
+  ],
+  "conceptType": "data-structure",
+  "parentDisciplineIds": [
+    "discipline-computational-multilayer-networks"
+  ],
+  "plainDefinition": "A supra-adjacency matrix is one big table that combines all the layers of a multilayer network — each layer's connections sit in blocks on the diagonal and the links between layers sit off the diagonal.",
+  "scientificDefinition": "For a multiplex network with N nodes and L layers, the supra-adjacency matrix 𝒜 is the NL × NL block matrix 𝒜 = ⊕_α A^{[α]} + ω (J_L − I_L) ⊗ I_N, where ⊕ denotes the direct sum of layer adjacency matrices and the Kronecker product term couples node replicas. The supra-Laplacian ℒ is built analogously and governs diffusion on the multilayer system.",
+  "purpose": "It lets standard matrix methods — eigenvalues, random walks, centralities, community detection — be applied directly to multilayer systems.",
+  "howItWorks": "Place each layer's adjacency matrix in a diagonal block and fill off-diagonal blocks with inter-layer coupling, usually identity matrices scaled by ω for multiplexes. The second-smallest eigenvalue of the supra-Laplacian sets the diffusion time scale; for small ω it is about 2ω, and for large ω it approaches the value of the aggregated network divided by the number of layers, with possible superdiffusion in between.",
+  "whyItMatters": "Spectral properties of the supra-matrices determine multilayer epidemic thresholds, synchronizability and centrality, and connect multilayer theory to familiar single-network results.",
+  "example": "For two layers of 100 nodes each, the 200 × 200 supra-adjacency matrix lets a researcher compute multilayer PageRank (versatility) with an ordinary sparse eigen-solver.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-transportation",
+    "industry-telecommunications"
+  ],
+  "relatedConceptIds": [
+    "concept-adjacency-matrix",
+    "concept-multilayer-network",
+    "concept-multiplex-network",
+    "concept-graph-laplacian"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Supra-adjacency matrix of a multiplex",
+    "latex": "\\mathcal{A} = \\bigoplus_{\\alpha=1}^{L} A^{[\\alpha]} + \\omega\\,(J_L - I_L)\\otimes I_N",
+    "description": "Block-diagonal layer adjacency matrices plus uniform coupling ω between replicas of each node.",
+    "variables": [
+      {
+        "symbol": "A^{[\\alpha]}",
+        "meaning": "adjacency matrix of layer α"
+      },
+      {
+        "symbol": "\\omega",
+        "meaning": "inter-layer coupling strength"
+      },
+      {
+        "symbol": "J_L",
+        "meaning": "L×L all-ones matrix"
+      },
+      {
+        "symbol": "I_N",
+        "meaning": "N×N identity"
+      },
+      {
+        "symbol": "\\otimes",
+        "meaning": "Kronecker product"
+      }
+    ]
+  },
+  "limitations": "Flattening discards the tensorial structure and can obscure which indices are nodes versus layers; matrix size grows with N × L, and results depend on the chosen coupling ω.",
+  "references": [
+    {
+      "title": "Mathematical formulation of multilayer networks",
+      "authors": [
+        "Manlio De Domenico",
+        "Albert Solé-Ribalta",
+        "Emanuele Cozzo",
+        "Mikko Kivelä",
+        "Yamir Moreno",
+        "Mason A. Porter",
+        "Sergio Gómez",
+        "Alex Arenas"
+      ],
+      "year": 2013,
+      "type": "article",
+      "venue": "Physical Review X",
+      "doi": "10.1103/PhysRevX.3.041022",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "block matrix",
+    "Kronecker product",
+    "spectral analysis",
+    "multiplex"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

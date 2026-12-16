@@ -1,0 +1,84 @@
+{
+  "id": "concept-bulk-microphysics-scheme",
+  "slug": "bulk-microphysics-scheme",
+  "name": "Bulk microphysics scheme",
+  "aliases": [
+    "Bulk cloud microphysics",
+    "Moment-based microphysics"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-cloud-physics",
+    "discipline-numerical-weather-prediction",
+    "discipline-regional-climate-modeling"
+  ],
+  "plainDefinition": "A model component that tracks the total amounts (and sometimes numbers) of cloud droplets, raindrops, ice crystals, snow and hail in each grid box and how they turn into one another.",
+  "scientificDefinition": "Bulk microphysics schemes predict one or more moments (mass mixing ratio, number concentration, sometimes reflectivity) of assumed particle size distributions—typically gamma functions—for hydrometeor categories, with process rates (condensation, autoconversion, accretion, riming, melting, sedimentation) derived by integrating over the assumed distributions; predicted-particle-property schemes (P3) replace fixed ice categories with evolving properties.",
+  "purpose": "They determine precipitation amount, type and timing in weather and climate models at a cost far lower than bin schemes.",
+  "howItWorks": "At each time step and grid point, process rates are computed from the prognostic moments, applied with limiters to ensure positivity and conservation, and particles sediment with mass- or number-weighted fall speeds. Two-moment schemes allow mean particle size to evolve, improving representation of aerosol effects and size sorting.",
+  "whyItMatters": "Rain, snow and hail forecasts and cloud–radiation interactions depend directly on microphysical choices, a major source of model uncertainty.",
+  "example": "A double-moment scheme in a convection-permitting model reproduces a trailing stratiform region in a squall line that a single-moment scheme misses.",
+  "industryIds": [
+    "industry-weather-forecasting",
+    "industry-agriculture",
+    "industry-insurance",
+    "industry-airlines"
+  ],
+  "relatedConceptIds": [
+    "concept-kohler-theory",
+    "concept-collision-coalescence",
+    "concept-super-droplet-method",
+    "concept-subgrid-scale-parameterization"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-multiscale-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Gamma size distribution and its moments",
+    "latex": "N(D) = N_0 D^{\\mu} e^{-\\lambda D}, \\qquad M_p = \\int_0^\\infty D^p N(D)\\,dD = N_0 \\frac{\\Gamma(\\mu + p + 1)}{\\lambda^{\\mu + p + 1}}",
+    "description": "Assumed particle size distribution and the analytic moments used to compute bulk process rates.",
+    "variables": [
+      {
+        "symbol": "N_0",
+        "meaning": "intercept parameter"
+      },
+      {
+        "symbol": "\\mu",
+        "meaning": "shape parameter"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "slope parameter"
+      },
+      {
+        "symbol": "M_p",
+        "meaning": "p-th moment"
+      }
+    ]
+  },
+  "limitations": "Fixed distribution shapes and category boundaries cause structural errors, process-rate formulations rely on uncertain empirical fits, and ice processes are especially poorly constrained.",
+  "references": [
+    {
+      "title": "Confronting the challenge of modeling cloud and precipitation microphysics",
+      "authors": [
+        "Hugh Morrison"
+      ],
+      "year": 2020,
+      "type": "review",
+      "venue": "Journal of Advances in Modeling Earth Systems",
+      "doi": "10.1029/2019MS001689",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "hydrometeors",
+    "precipitation",
+    "two-moment",
+    "cloud microphysics"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

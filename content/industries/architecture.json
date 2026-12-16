@@ -1,0 +1,157 @@
+{
+  "id": "industry-architecture",
+  "number": 4,
+  "slug": "architecture",
+  "name": "Architecture",
+  "icon": "DraftingCompass",
+  "overview": "Architecture shapes buildings and spaces that must be beautiful, buildable, comfortable, safe and increasingly low-carbon. Computation has moved from drafting to design reasoning: parametric and generative tools explore thousands of massing and facade options, environmental simulation predicts daylight, thermal comfort and energy use early in design, and building information models coordinate geometry and data among architects, engineers and contractors. The challenge is to bring physics-based performance feedback into the creative design loop fast enough to influence decisions.",
+  "problems": [
+    "Evaluating daylight, glare and solar gains for alternative facade and massing options",
+    "Reducing operational energy and embodied carbon while meeting comfort requirements",
+    "Rationalizing complex free-form geometry into buildable, repeatable panels",
+    "Coordinating architectural, structural and MEP models without clashes",
+    "Generating floor plans that satisfy program adjacencies, circulation and code constraints",
+    "Predicting pedestrian wind comfort and acoustic performance around and inside buildings"
+  ],
+  "datasets": [
+    "Typical meteorological year (EPW) weather files",
+    "Building information models (IFC) with element properties",
+    "Material and product environmental product declarations (EPDs) for embodied carbon",
+    "Site terrain, context buildings and urban 3D models",
+    "Occupancy schedules and post-occupancy sensor data",
+    "Building code rule sets and zoning envelopes"
+  ],
+  "models": [
+    "Radiance-based backward ray tracing for daylight and glare metrics",
+    "Whole-building energy simulation (heat balance models as in EnergyPlus)",
+    "Parametric geometry models defined by visual scripting graphs",
+    "Multi-objective evolutionary optimization of design parameters",
+    "Space-syntax and graph models of circulation and visibility",
+    "Discrete differential geometry for panelization of free-form surfaces"
+  ],
+  "methodIds": [
+    "method-computational-geometry",
+    "method-evolutionary-computation",
+    "method-numerical-methods",
+    "method-mathematical-optimization",
+    "method-network-modeling",
+    "method-scientific-visualization"
+  ],
+  "toolIds": [
+    "tool-rhino-and-grasshopper",
+    "tool-ladybug-tools",
+    "tool-energyplus",
+    "tool-autodesk-revit",
+    "tool-ifcopenshell",
+    "tool-pymoo",
+    "tool-openfoam"
+  ],
+  "implementationIdeas": [
+    "Build a Grasshopper definition that varies window-to-wall ratio and shading depth and reports spatial daylight autonomy and energy use",
+    "Write an IfcOpenShell script that computes embodied carbon per building element from linked EPD data",
+    "Prototype a floor-plan generator that places rooms to satisfy an adjacency graph using constraint solving",
+    "Train a surrogate model that predicts annual daylight metrics in milliseconds for interactive design"
+  ],
+  "researchOpportunities": [
+    "Fast, accurate surrogates of daylight and energy simulation usable during early sketch design",
+    "Generative models that respect structural, code and constructability constraints rather than only visual style",
+    "Whole-life carbon optimization combining embodied and operational emissions under grid decarbonization scenarios",
+    "Closing the performance gap between simulated and measured building behavior using post-occupancy data"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-construction",
+      "explanation": "Architectural models become the basis for construction documentation, quantity takeoff and fabrication, so geometry and data must transfer cleanly to builders."
+    },
+    {
+      "id": "industry-civil-engineering",
+      "explanation": "Structural engineers analyze the frames and foundations architects propose, and early integrated structure–form exploration depends on shared models."
+    },
+    {
+      "id": "industry-commercial-real-estate",
+      "explanation": "Developers and owners judge designs by leasable area, energy cost and certification ratings that architectural simulation predicts."
+    },
+    {
+      "id": "industry-urban-development",
+      "explanation": "Buildings are designed within urban contexts of zoning, solar access and street life that urban design models analyze at district scale."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-architecture-daylight-facade-optimization",
+      "title": "Facade optimization for daylight and energy",
+      "disciplineId": "discipline-computational-building-performance",
+      "explanation": "Facades control how much light and heat enter a building, and the trade-off between daylight, glare and cooling load is too complex to judge by intuition alone.",
+      "description": "Parametrically varies glazing ratio, shading fins and glass properties, simulates annual daylight and energy for each variant and presents a Pareto front of options to the design team.",
+      "method": "Annual climate-based daylight simulation and energy simulation in a multi-objective genetic algorithm loop",
+      "methodIds": ["method-evolutionary-computation", "method-numerical-methods"],
+      "inputs": ["Parametric facade geometry", "EPW weather file", "Material optical and thermal properties", "Occupancy and lighting schedules"],
+      "outputs": ["Spatial daylight autonomy and glare metrics", "Annual heating and cooling energy", "Pareto-optimal facade options"],
+      "toolIds": ["tool-ladybug-tools", "tool-energyplus", "tool-rhino-and-grasshopper", "tool-pymoo"]
+    },
+    {
+      "id": "application-architecture-generative-massing",
+      "title": "Generative massing and site planning",
+      "disciplineId": "discipline-computational-generative-design",
+      "explanation": "Early massing decisions fix most of a project's area, views, solar exposure and cost; generative design explores far more options than a team could sketch by hand.",
+      "description": "Generates building massing alternatives within zoning envelopes and scores them on floor area, solar access to neighbors, views and daylight, allowing designers to steer the search interactively.",
+      "method": "Rule-based parametric generation with evolutionary multi-objective search",
+      "methodIds": ["method-evolutionary-computation", "method-computational-geometry"],
+      "inputs": ["Site boundary and zoning setbacks", "Height limits and solar-envelope rules", "Program area targets", "Context building geometry"],
+      "outputs": ["Massing alternatives", "Performance scores per option", "Trade-off visualizations"],
+      "toolIds": ["tool-rhino-and-grasshopper", "tool-deap", "tool-ladybug-tools"]
+    },
+    {
+      "id": "application-architecture-freeform-panelization",
+      "title": "Free-form surface panelization",
+      "disciplineId": "discipline-computational-architectural-geometry",
+      "explanation": "Double-curved facades are expensive unless the surface is approximated by planar or repeated panels; architectural geometry provides the mathematics to do this while preserving the design intent.",
+      "description": "Remeshes a free-form surface into planar quadrilateral panels or a limited set of mold shapes, minimizing deviation from the original surface and the number of unique parts.",
+      "method": "Discrete differential geometry and constrained mesh optimization",
+      "methodIds": ["method-computational-geometry", "method-mathematical-optimization"],
+      "inputs": ["Design NURBS surface", "Panel size limits", "Planarity and gap tolerances", "Fabrication constraints"],
+      "outputs": ["Panelized mesh", "Panel cutting geometry", "Deviation and uniqueness statistics"],
+      "toolIds": ["tool-rhino-and-grasshopper", "tool-scipy", "tool-pyvista"]
+    },
+    {
+      "id": "application-architecture-bim-coordination",
+      "title": "BIM model checking and clash detection",
+      "disciplineId": "discipline-building-information-modeling",
+      "explanation": "Buildings are designed by many disciplines in separate models; building information modeling lets their geometry and properties be checked together before conflicts reach the site.",
+      "description": "Federates architectural, structural and MEP IFC models, detects geometric clashes and checks rule-based requirements such as fire-door widths or clearances, producing issue reports for each discipline.",
+      "method": "Spatial indexing and geometric intersection testing with rule-based model checking",
+      "methodIds": ["method-computational-geometry", "method-knowledge-representation"],
+      "inputs": ["Discipline IFC models", "Clash tolerances", "Code and client requirement rules"],
+      "outputs": ["Clash lists with locations", "Rule-check violations", "Coordination issue reports"],
+      "toolIds": ["tool-ifcopenshell", "tool-autodesk-revit", "tool-python"]
+    },
+    {
+      "id": "application-architecture-floorplan-layout",
+      "title": "Automated floor-plan layout",
+      "disciplineId": "discipline-computational-spatial-design",
+      "explanation": "Hospital wings, schools and offices have programs with many required adjacencies and dimensional rules; spatial design algorithms formalize layout as a constrained search problem.",
+      "description": "Places rooms of required areas on a floor plate so that adjacency, daylight access and circulation-length objectives are satisfied, giving architects feasible starting layouts.",
+      "method": "Graph-based adjacency modeling with constraint programming and simulated annealing",
+      "methodIds": ["method-constraint-programming", "method-network-modeling", "method-mathematical-optimization"],
+      "inputs": ["Room program with areas", "Adjacency matrix", "Floor-plate boundary and cores", "Code egress rules"],
+      "outputs": ["Candidate floor plans", "Adjacency satisfaction score", "Circulation distances"],
+      "toolIds": ["tool-or-tools", "tool-networkx", "tool-shapely"]
+    },
+    {
+      "id": "application-architecture-pedestrian-wind-comfort",
+      "title": "Pedestrian wind comfort assessment",
+      "disciplineId": "discipline-computational-wind-engineering",
+      "explanation": "Tall buildings can accelerate wind at street level, making plazas uncomfortable or unsafe; wind engineering simulation reveals these effects at design stage.",
+      "description": "Simulates flow around the proposed building and its neighbors for many wind directions, combines results with local wind statistics, and maps comfort criteria exceedance at pedestrian height.",
+      "method": "Steady RANS CFD over the urban context combined with wind climate statistics",
+      "methodIds": ["method-numerical-methods", "method-statistical-inference"],
+      "inputs": ["Building and context geometry", "Wind rose and speed statistics", "Terrain roughness", "Comfort criteria"],
+      "outputs": ["Wind speed-up maps", "Comfort-class maps", "Mitigation recommendations"],
+      "toolIds": ["tool-openfoam", "tool-paraview", "tool-ladybug-tools"]
+    }
+  ],
+  "keywords": ["parametric design", "generative design", "BIM", "daylighting", "building performance", "architectural geometry"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

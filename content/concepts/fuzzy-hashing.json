@@ -1,0 +1,57 @@
+{
+  "id": "concept-fuzzy-hashing",
+  "slug": "fuzzy-hashing",
+  "name": "Fuzzy hashing",
+  "aliases": [
+    "Similarity hashing",
+    "Context-triggered piecewise hashing",
+    "Approximate matching"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-digital-forensics"
+  ],
+  "plainDefinition": "A kind of fingerprint for files that stays similar when the file changes a little, so investigators can find near-duplicates such as edited documents or variants of the same program.",
+  "scientificDefinition": "Fuzzy or similarity hashing produces digests whose comparison yields a similarity score correlated with byte-level or feature-level similarity between inputs; context-triggered piecewise hashing (e.g. ssdeep) splits data at content-defined boundaries chosen by a rolling hash, while other schemes (sdhash, TLSH) use statistically improbable features or locality-sensitive histograms.",
+  "purpose": "It supports triage and clustering of large evidence collections and identification of related files that exact hashes would treat as unrelated.",
+  "howItWorks": "In CTPH, a rolling hash over a sliding window triggers chunk boundaries whenever its value matches a condition, so boundaries are tied to content rather than offsets. Each chunk is hashed with a conventional function and a few bits are kept; the concatenated characters form the signature. Two signatures are compared with an edit distance normalized into a score. Locality-sensitive schemes compute byte n-gram statistics and compare them with distance metrics.",
+  "whyItMatters": "Attackers and users routinely modify files; investigators and security analysts need to recognize variants of known documents or malicious software.",
+  "example": "Security teams compute TLSH digests of new executables and cluster them with known samples to recognize variants of the same malware family for defensive signature updates.",
+  "industryIds": [
+    "industry-cybersecurity",
+    "industry-legal-services"
+  ],
+  "relatedConceptIds": [
+    "concept-cryptographic-hash-function",
+    "concept-file-carving"
+  ],
+  "methodIds": [
+    "method-information-theory",
+    "method-machine-learning"
+  ],
+  "limitations": "Similarity scores are not calibrated probabilities, can be evaded by deliberate restructuring, and perform poorly on small files or compressed and encrypted content.",
+  "references": [
+    {
+      "title": "Identifying almost identical files using context triggered piecewise hashing",
+      "authors": [
+        "Jesse Kornblum"
+      ],
+      "year": 2006,
+      "type": "article",
+      "venue": "Digital Investigation",
+      "doi": "10.1016/j.diin.2006.06.015",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "ssdeep",
+    "TLSH",
+    "similarity digest",
+    "triage",
+    "malware clustering"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

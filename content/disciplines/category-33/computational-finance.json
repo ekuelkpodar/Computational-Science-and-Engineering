@@ -1,0 +1,315 @@
+{
+  "id": "discipline-computational-finance",
+  "slug": "computational-finance",
+  "name": "Computational finance",
+  "aliases": [],
+  "primaryCategoryId": "category-33",
+  "categoryIds": [
+    "category-33"
+  ],
+  "summary": "Computational finance develops and analyzes the numerical algorithms — simulation, PDE solvers, lattices, optimization and differentiation — that price financial contracts and measure risk at scale.",
+  "beginnerExplanation": "Banks and investors hold contracts whose value depends on uncertain future prices, such as options that pay off only if a stock rises above a level. Most of these values have no simple formula. Computational finance is about the computer methods that calculate them anyway: simulating millions of possible futures, solving equations on grids, or building trees of possible prices. The same methods tell a bank how much it could lose on a bad day and how to hedge, and they must run fast enough to update prices as markets move.",
+  "technicalExplanation": "The field focuses on algorithms for evaluating risk-neutral expectations and their sensitivities under stochastic models. Monte Carlo simulation of SDEs (exact, Euler and Milstein schemes) with variance reduction, quasi-random Sobol' sequences, Brownian-bridge construction and multilevel estimators handles high-dimensional and path-dependent payoffs; Longstaff–Schwartz regression handles early exercise. Finite-difference methods (Crank–Nicolson, ADI splitting for multi-factor models, penalty or PSOR methods for American constraints) solve Black–Scholes-type PDEs; Fourier methods (Carr–Madan FFT, COS) price vanillas under models with known characteristic functions; lattices give robust American pricing. Greeks are computed by bumping with common random numbers, pathwise and likelihood-ratio estimators, or adjoint algorithmic differentiation, which yields all sensitivities at a small constant multiple of pricing cost. Calibration solves ill-posed inverse problems with regularized least squares. Portfolio-level risk (VaR, expected shortfall, XVA) requires nested or regression-based simulation across thousands of scenarios and trades, motivating GPU computing, proxy models and neural-network surrogates. Accuracy is assessed by convergence studies and by cross-checking methods against each other.",
+  "studies": "Numerical methods for valuing derivatives and portfolios, computing hedge sensitivities, calibrating models to market prices, and simulating portfolio losses — including their accuracy, convergence, stability and computational cost.",
+  "uses": [
+    "Pricing exotic and path-dependent derivatives that lack closed-form formulas",
+    "Computing Greeks for hedging and sensitivity-based capital",
+    "Calibrating volatility and interest-rate models to quoted market prices",
+    "Running portfolio-wide value-at-risk and expected-shortfall simulations",
+    "Computing counterparty exposure and XVA across large netting sets"
+  ],
+  "problemsSolved": [
+    "High-dimensional expectations that grids cannot handle because of the curse of dimensionality",
+    "Slow Monte Carlo convergence that makes intraday risk infeasible without variance reduction",
+    "Early-exercise features that require backward induction inside forward simulation",
+    "Noisy or unstable finite-difference Greeks near barriers and discontinuous payoffs"
+  ],
+  "buildIdeas": [
+    "A Monte Carlo pricer for Asian options with antithetic and control-variate variance reduction, validated against a geometric-Asian closed form",
+    "A Crank–Nicolson solver for American puts compared with a binomial tree and Longstaff–Schwartz",
+    "A Heston-model calibrator using the COS method and a least-squares optimizer",
+    "A GPU-accelerated historical-simulation VaR engine for a toy multi-asset portfolio"
+  ],
+  "inputs": [
+    "Market data (spot prices, yield curves, implied-volatility surfaces, credit spreads)",
+    "Contract terms (payoff, exercise schedule, barriers, notional)",
+    "Model specification and calibrated parameters",
+    "Historical return series for risk scenarios",
+    "Numerical settings (time steps, grid sizes, number of paths)"
+  ],
+  "outputs": [
+    "Prices with error estimates",
+    "Sensitivities (delta, gamma, vega, rho, cross-gammas)",
+    "Calibrated model parameters",
+    "Loss distributions, VaR and expected shortfall",
+    "Exposure profiles and valuation adjustments"
+  ],
+  "howItWorks": {
+    "inputs": "Market quotes, contract terms and model choices define the valuation problem.",
+    "model": "A stochastic model (e.g. geometric Brownian motion, Heston, a short-rate or LIBOR market model) specifies risk-neutral dynamics.",
+    "processing": "Numerical engines — Monte Carlo, finite differences, Fourier inversion or lattices — evaluate expectations, with variance reduction and algorithmic differentiation for speed and sensitivities.",
+    "outputs": "Prices, Greeks and risk figures are reported with convergence diagnostics and cross-method checks."
+  },
+  "conceptIds": [
+    "concept-monte-carlo-option-pricing",
+    "concept-black-scholes-equation",
+    "concept-variance-reduction",
+    "concept-quasi-monte-carlo-method",
+    "concept-longstaff-schwartz-algorithm",
+    "concept-option-greeks",
+    "concept-automatic-differentiation",
+    "concept-geometric-brownian-motion",
+    "concept-value-at-risk",
+    "concept-binomial-option-pricing-model"
+  ],
+  "mathematicalFoundationIds": [
+    "math-stochastic-calculus",
+    "math-partial-differential-equations",
+    "math-numerical-analysis",
+    "math-probability-theory",
+    "math-fourier-analysis",
+    "math-optimization-theory"
+  ],
+  "algorithms": [
+    "Monte Carlo with antithetic, control-variate and importance sampling",
+    "Sobol' quasi-Monte Carlo with Brownian-bridge path construction",
+    "Crank–Nicolson and ADI finite-difference schemes",
+    "Longstaff–Schwartz least-squares Monte Carlo",
+    "Carr–Madan FFT and COS Fourier pricing",
+    "Adjoint algorithmic differentiation for Greeks"
+  ],
+  "models": [
+    "Black–Scholes–Merton model",
+    "Heston stochastic volatility model",
+    "Dupire local volatility model",
+    "Hull–White short-rate model",
+    "LIBOR/SOFR market models"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-numerical-methods",
+    "method-differential-equations",
+    "method-stochastic-modeling",
+    "method-uncertainty-quantification"
+  ],
+  "industries": [
+    {
+      "id": "industry-banking",
+      "explanation": "Trading desks need fast, accurate prices and Greeks for thousands of derivatives to quote clients, hedge positions and meet capital rules."
+    },
+    {
+      "id": "industry-investment-management",
+      "explanation": "Asset managers value structured products and options overlays and run scenario risk on portfolios that hold them."
+    },
+    {
+      "id": "industry-insurance",
+      "explanation": "Life insurers value guarantees embedded in variable annuities, which behave like long-dated path-dependent options requiring simulation."
+    },
+    {
+      "id": "industry-energy",
+      "explanation": "Energy traders price swing contracts, spread options and storage, which involve early-exercise and multi-asset features solved numerically."
+    }
+  ],
+  "applications": [
+    "Exotic equity and FX option pricing",
+    "XVA and counterparty-exposure simulation",
+    "Variable-annuity guarantee valuation and hedging",
+    "Intraday market-risk VaR and expected-shortfall computation",
+    "Volatility-surface calibration"
+  ],
+  "toolIds": [
+    "tool-quantlib",
+    "tool-numpy",
+    "tool-scipy",
+    "tool-numba",
+    "tool-cuda",
+    "tool-jax",
+    "tool-julia",
+    "tool-cpp"
+  ],
+  "datasets": [
+    "Option price and implied-volatility data from exchanges (e.g. OptionMetrics IvyDB)",
+    "Treasury and swap yield curves from central banks",
+    "Historical equity and index returns (e.g. CRSP)"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-quantitative-finance",
+      "explanation": "Quantitative finance supplies the stochastic models whose expectations computational finance evaluates numerically."
+    },
+    {
+      "id": "discipline-computational-financial-engineering",
+      "explanation": "Financial engineering designs and hedges products using the pricing engines computational finance builds."
+    },
+    {
+      "id": "discipline-computational-risk-management",
+      "explanation": "Risk management relies on computational finance's simulation and revaluation methods to estimate loss distributions."
+    },
+    {
+      "id": "discipline-numerical-differential-equations",
+      "explanation": "PDE pricing uses the same finite-difference stability and convergence theory as other numerical PDE work."
+    },
+    {
+      "id": "discipline-computational-statistics",
+      "explanation": "Monte Carlo integration, variance reduction and bootstrap methods are shared with computational statistics."
+    },
+    {
+      "id": "discipline-high-performance-computing",
+      "explanation": "Large risk and XVA runs require parallel CPU/GPU computing on clusters."
+    }
+  ],
+  "prerequisites": [
+    "Probability and stochastic processes",
+    "Ordinary and partial differential equations",
+    "Numerical analysis",
+    "Programming in Python and C++"
+  ],
+  "prerequisiteIds": [
+    "math-stochastic-calculus",
+    "math-numerical-analysis",
+    "math-partial-differential-equations"
+  ],
+  "limitations": [
+    "Numerical precision cannot fix model risk: an accurately computed price under a misspecified volatility or correlation model is still wrong.",
+    "Monte Carlo error decreases only as one over the square root of the number of paths, so tight accuracy on large portfolios is expensive.",
+    "Discontinuous payoffs make Greeks noisy and finite-difference grids inaccurate near barriers without special treatment.",
+    "Nested simulations for XVA and insurance capital can exceed available compute, forcing proxy models whose approximation errors are hard to bound."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Quantitative developer",
+    "Derivatives pricing quant",
+    "Risk engine engineer",
+    "XVA analyst",
+    "Model validation quant"
+  ],
+  "computationalRequirements": "Single-trade pricing runs in milliseconds on a laptop; bank-wide risk and XVA require thousands of scenarios times millions of trade revaluations on CPU/GPU grids, often overnight.",
+  "learningResources": [
+    {
+      "title": "Monte Carlo Methods in Financial Engineering",
+      "type": "book",
+      "authors": [
+        "Paul Glasserman"
+      ]
+    },
+    {
+      "title": "Paul Wilmott Introduces Quantitative Finance",
+      "type": "book",
+      "authors": [
+        "Paul Wilmott"
+      ]
+    },
+    {
+      "title": "QuantLib documentation",
+      "type": "documentation",
+      "provider": "QuantLib project",
+      "url": "https://www.quantlib.org/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Monte Carlo Methods in Financial Engineering",
+      "authors": [
+        "Paul Glasserman"
+      ],
+      "type": "book",
+      "year": 2003,
+      "publisher": "Springer",
+      "doi": "10.1007/978-0-387-21617-1"
+    },
+    {
+      "title": "The Pricing of Options and Corporate Liabilities",
+      "authors": [
+        "Fischer Black",
+        "Myron Scholes"
+      ],
+      "type": "article",
+      "year": 1973,
+      "venue": "Journal of Political Economy",
+      "doi": "10.1086/260062",
+      "peerReviewed": true
+    },
+    {
+      "title": "Valuing American Options by Simulation: A Simple Least-Squares Approach",
+      "authors": [
+        "Francis A. Longstaff",
+        "Eduardo S. Schwartz"
+      ],
+      "type": "article",
+      "year": 2001,
+      "venue": "Review of Financial Studies",
+      "doi": "10.1093/rfs/14.1.113",
+      "peerReviewed": true
+    },
+    {
+      "title": "Finite Difference Methods in Financial Engineering: A Partial Differential Equation Approach",
+      "authors": [
+        "Daniel J. Duffy"
+      ],
+      "type": "book",
+      "year": 2006,
+      "publisher": "Wiley"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Black–Scholes PDE",
+      "latex": "\\frac{\\partial V}{\\partial t} + \\tfrac12\\sigma^2S^2\\frac{\\partial^2 V}{\\partial S^2} + rS\\frac{\\partial V}{\\partial S} - rV = 0",
+      "description": "No-arbitrage pricing equation for a derivative V(t, S) on an asset following geometric Brownian motion.",
+      "variables": [
+        {
+          "symbol": "V",
+          "meaning": "derivative value"
+        },
+        {
+          "symbol": "S",
+          "meaning": "underlying price"
+        },
+        {
+          "symbol": "\\sigma",
+          "meaning": "volatility"
+        },
+        {
+          "symbol": "r",
+          "meaning": "risk-free rate"
+        }
+      ]
+    },
+    {
+      "name": "Monte Carlo estimator",
+      "latex": "\\hat V_0 = \\frac{1}{N}\\sum_{i=1}^{N}e^{-rT}H\\big(S^{(i)}\\big)",
+      "description": "Discounted average of payoffs over N simulated risk-neutral paths.",
+      "variables": [
+        {
+          "symbol": "N",
+          "meaning": "number of paths"
+        },
+        {
+          "symbol": "H",
+          "meaning": "payoff function"
+        },
+        {
+          "symbol": "T",
+          "meaning": "maturity"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-numerical",
+    "engine-simulation",
+    "engine-uncertainty-quantification",
+    "engine-probability"
+  ],
+  "keywords": [
+    "derivative pricing",
+    "Monte Carlo",
+    "finite differences",
+    "Greeks",
+    "algorithmic differentiation",
+    "risk engine"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

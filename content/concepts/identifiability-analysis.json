@@ -1,0 +1,76 @@
+{
+  "id": "concept-identifiability-analysis",
+  "slug": "identifiability-analysis",
+  "name": "Identifiability analysis",
+  "aliases": [
+    "Structural identifiability",
+    "Practical identifiability"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-disease-modeling",
+    "discipline-computational-physiology"
+  ],
+  "plainDefinition": "Checking whether the data you can actually measure are enough to pin down the unknown numbers in a model, or whether different combinations of them would fit equally well.",
+  "scientificDefinition": "Assessment of whether model parameters can be uniquely determined from the model structure and chosen observables (structural identifiability, tested by differential-algebra, Taylor-series or Lie-symmetry methods) and from realistic, noisy, finite data (practical identifiability, assessed by profile likelihoods, Fisher information and posterior correlations).",
+  "purpose": "To avoid reporting parameter estimates and mechanistic conclusions that the data cannot actually support.",
+  "howItWorks": "Structural analysis treats the model symbolically and asks whether distinct parameter vectors produce identical outputs. Practical analysis profiles the likelihood over each parameter while re-optimizing the others: a flat profile indicates non-identifiability, and a profile bounded on only one side indicates a parameter identified only as an inequality. Remedies include reparameterizing to identifiable combinations, fixing parameters from literature, reducing the model or measuring additional observables.",
+  "whyItMatters": "Biomedical models routinely have more parameters than informative data, and unrecognized non-identifiability leads to overconfident mechanistic claims and misleading predictions.",
+  "example": "In a target-cell-limited viral model fitted only to plasma viral load, the production rate p and the infection rate β may be identifiable only through their product, so neither can be reported alone.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-scientific-research",
+    "industry-medical-devices"
+  ],
+  "relatedConceptIds": [
+    "concept-sensitivity-analysis",
+    "concept-viral-dynamics-model",
+    "concept-disease-progression-model"
+  ],
+  "methodIds": [
+    "method-uncertainty-quantification",
+    "method-statistical-inference",
+    "method-inverse-problems"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Profile likelihood",
+    "latex": "\\chi^2_{\\mathrm{PL}}(\\theta_i) = \\min_{\\theta_{j\\neq i}} \\chi^2(\\boldsymbol{\\theta})",
+    "description": "The best achievable fit as one parameter is held at each value; a profile that stays flat reveals a non-identifiable parameter.",
+    "variables": [
+      {
+        "symbol": "\\theta_i",
+        "meaning": "parameter being profiled"
+      },
+      {
+        "symbol": "\\chi^2",
+        "meaning": "objective function, e.g. weighted residual sum of squares"
+      }
+    ]
+  },
+  "limitations": "Structural methods become computationally hard for large nonlinear models, and practical identifiability conclusions depend on the assumed noise model and experimental design.",
+  "references": [
+    {
+      "title": "Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood",
+      "authors": [
+        "Andreas Raue",
+        "Clemens Kreutz",
+        "Thomas Maiwald",
+        "Jens Timmer"
+      ],
+      "year": 2009,
+      "type": "article",
+      "venue": "Bioinformatics",
+      "doi": "10.1093/bioinformatics/btp358",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "profile likelihood",
+    "parameter estimation",
+    "model calibration"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

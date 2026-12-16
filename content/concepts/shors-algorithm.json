@@ -1,0 +1,84 @@
+{
+  "id": "concept-shors-algorithm",
+  "slug": "shors-algorithm",
+  "name": "Shor's algorithm",
+  "aliases": [],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-quantum-computation",
+    "discipline-computational-complexity-theory"
+  ],
+  "plainDefinition": "A quantum algorithm that could factor very large numbers dramatically faster than any known ordinary method, which would break widely used encryption.",
+  "scientificDefinition": "Shor's algorithm factors an n-bit integer N in polynomial time (roughly O(n³) gates with schoolbook arithmetic) by reducing factoring to order finding: for random a coprime to N it finds the period r of f(x) = aˣ mod N using quantum phase estimation and the quantum Fourier transform, then computes gcd(a^{r/2} ± 1, N). A variant solves discrete logarithms, including on elliptic curves.",
+  "purpose": "It demonstrates an exponential separation between the best known classical and quantum algorithms for a practically important problem, and it motivates the migration to post-quantum cryptography.",
+  "howItWorks": "A register in uniform superposition over exponents x computes aˣ mod N into a second register by modular exponentiation. Applying the quantum Fourier transform to the first register produces peaks at multiples of 2ⁿ/r; measurement and continued-fraction expansion recover r. With probability bounded below, r is even and yields a nontrivial factor.",
+  "whyItMatters": "RSA and elliptic-curve cryptography, used to secure internet traffic and digital signatures, would be broken by a large fault-tolerant quantum computer running Shor's algorithm, which is why standards bodies are deploying lattice-based replacements.",
+  "example": "For N = 15 and a = 7, the powers 7ˣ mod 15 cycle 1, 7, 4, 13 with period r = 4; gcd(7² − 1, 15) = 3 and gcd(7² + 1, 15) = 5 give the factors. Small demonstrations of this kind have run on early quantum hardware.",
+  "industryIds": [
+    "industry-cybersecurity",
+    "industry-quantum-technology",
+    "industry-banking"
+  ],
+  "relatedConceptIds": [
+    "concept-qubit",
+    "concept-quantum-gate",
+    "concept-quantum-error-correction",
+    "concept-p-versus-np-problem"
+  ],
+  "methodIds": [
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Factor extraction from the period",
+    "latex": "a^{r} \\equiv 1 \\pmod N \\;\\Rightarrow\\; \\gcd\\!\\left(a^{r/2} \\pm 1,\\ N\\right) \\text{ gives nontrivial factors when } r \\text{ is even and } a^{r/2} \\not\\equiv -1",
+    "description": "Classical post-processing step converting the period found by the quantum subroutine into factors.",
+    "variables": [
+      {
+        "symbol": "N",
+        "meaning": "integer to factor"
+      },
+      {
+        "symbol": "a",
+        "meaning": "random base coprime to N"
+      },
+      {
+        "symbol": "r",
+        "meaning": "multiplicative order of a modulo N"
+      }
+    ]
+  },
+  "limitations": "Factoring cryptographically relevant numbers requires thousands of logical qubits and billions of fault-tolerant gates, far beyond current hardware; factoring is not known to be NP-complete, so the algorithm does not imply quantum computers solve NP-complete problems efficiently.",
+  "references": [
+    {
+      "title": "Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer",
+      "authors": [
+        "Peter W. Shor"
+      ],
+      "year": 1997,
+      "type": "article",
+      "venue": "SIAM Journal on Computing",
+      "peerReviewed": true
+    },
+    {
+      "title": "Quantum Computation and Quantum Information",
+      "authors": [
+        "Michael A. Nielsen",
+        "Isaac L. Chuang"
+      ],
+      "year": 2010,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "factoring",
+    "quantum Fourier transform",
+    "period finding",
+    "RSA",
+    "post-quantum cryptography"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

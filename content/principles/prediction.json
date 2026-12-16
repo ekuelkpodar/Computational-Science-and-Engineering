@@ -1,0 +1,123 @@
+{
+  "id": "principle-prediction",
+  "slug": "prediction",
+  "name": "Prediction",
+  "icon": "TrendingUp",
+  "summary": "Prediction is the use of models and data to estimate unobserved or future states of a system, together with an assessment of how reliable those estimates are.",
+  "explanation": "Prediction is both a goal of science and a test of understanding. Mechanistic prediction integrates equations derived from physical, chemical or biological laws forward in time from estimated initial conditions, as in weather forecasting. Statistical and machine-learning prediction learns patterns from data and extrapolates them, as in demand forecasting or image classification. Predictability is limited by chaos (sensitivity to initial conditions), by stochasticity, by model error, by non-stationarity, and in social systems by reflexivity — the fact that predictions can change the behavior they predict. Good practice therefore includes probabilistic forecasts, ensemble methods, data assimilation to continually correct the state, proper scoring rules (Brier, CRPS), out-of-sample validation and comparison with baselines. Explanation and prediction are distinct: a model can predict well without capturing mechanisms, and a mechanistically correct model can predict poorly if inputs are uncertain.",
+  "applications": [
+    {
+      "domain": "Meteorology",
+      "title": "Numerical weather prediction",
+      "disciplineId": "discipline-numerical-weather-prediction",
+      "modeled": "Atmospheric state over the next hours to two weeks.",
+      "systemRepresentation": "Discretized primitive equations of atmospheric dynamics with parameterized physics, initialized by data assimilation; ensemble forecasts.",
+      "changesOverTime": "The forecast state evolves forward; ensemble spread grows as small errors amplify.",
+      "assumptions": "Governing equations and parameterizations adequate; initial-state error well characterized; ensemble samples uncertainty.",
+      "sharedProperties": "Ensemble forecasting, data assimilation and probabilistic verification are now used in hydrology, epidemiology and energy.",
+      "analogyBreaksDown": "The atmosphere does not react to forecasts, and its governing physics is well established; epidemic or economic forecasts face behavior change in response to predictions."
+    },
+    {
+      "domain": "Public health",
+      "title": "Epidemic forecasting",
+      "disciplineId": "discipline-computational-epidemiological-surveillance",
+      "modeled": "Near-term cases, hospitalizations and deaths during outbreaks.",
+      "systemRepresentation": "Mechanistic compartmental models, statistical time-series models and ensembles combining many teams' forecasts.",
+      "changesOverTime": "Forecasts are updated weekly as new surveillance data arrive.",
+      "assumptions": "Reporting delays and under-ascertainment modeled; transmission parameters change slowly.",
+      "sharedProperties": "Ensemble and probabilistic forecasting borrowed from weather prediction.",
+      "analogyBreaksDown": "Interventions and behavior respond to forecasts and case counts, and data quality changes over time, so predictability horizons are much shorter than in weather."
+    },
+    {
+      "domain": "Chemistry",
+      "title": "Predicting molecular properties",
+      "disciplineId": "discipline-cheminformatics",
+      "modeled": "Properties such as solubility, toxicity or binding affinity of new compounds before synthesis.",
+      "systemRepresentation": "Quantitative structure-property relationship models and graph neural networks trained on molecular descriptors or structures, or physics-based calculations.",
+      "changesOverTime": "Models are retrained as new experimental data accumulate.",
+      "assumptions": "New molecules resemble training molecules (applicability domain); measurements are consistent across sources.",
+      "sharedProperties": "Learning input-output relations from data and validating out of sample, as in other machine-learning prediction tasks.",
+      "analogyBreaksDown": "Predictions are not temporal forecasts but interpolations in chemical space; extrapolation to novel scaffolds can fail silently, and physical laws (quantum chemistry) offer an independent check unavailable in social prediction."
+    },
+    {
+      "domain": "Economics",
+      "title": "Macroeconomic forecasting",
+      "disciplineId": "discipline-computational-econometrics",
+      "modeled": "Future GDP growth, inflation and unemployment.",
+      "systemRepresentation": "Vector autoregressions, dynamic factor models, DSGE models and nowcasting with high-frequency indicators.",
+      "changesOverTime": "Forecasts are revised as data releases and revisions arrive.",
+      "assumptions": "Relationships between variables are stable over the estimation window; data revisions are modest.",
+      "sharedProperties": "State-space and filtering methods identical to those in weather and engineering.",
+      "analogyBreaksDown": "Structural breaks, policy reactions and expectations make economic relationships non-stationary; forecasts can be self-fulfilling or self-defeating."
+    },
+    {
+      "domain": "Engineering",
+      "title": "Predictive maintenance and remaining useful life",
+      "disciplineId": "discipline-computational-maintenance-engineering",
+      "modeled": "When a machine component will fail, based on sensor data.",
+      "systemRepresentation": "Degradation models (physics-of-failure or data-driven), particle filters and machine-learning regressors on vibration and temperature signals.",
+      "changesOverTime": "Estimated remaining useful life decreases and is updated as condition data accumulate.",
+      "assumptions": "Degradation follows a learnable trajectory; operating conditions in training data resemble future use.",
+      "sharedProperties": "Sequential Bayesian updating of a hidden state, as in data assimilation.",
+      "analogyBreaksDown": "Failure modes are often rare in training data, and maintenance actions alter the system, so predicted failures that are prevented cannot be verified directly."
+    }
+  ],
+  "mathematicalForms": [
+    {
+      "name": "Forecast error growth",
+      "latex": "\\|\\delta\\mathbf{x}(t)\\| \\approx \\|\\delta\\mathbf{x}(0)\\|\\,e^{\\lambda t}",
+      "description": "Initial errors grow exponentially in chaotic systems at a rate set by the leading Lyapunov exponent, limiting the predictability horizon.",
+      "variables": [
+        {
+          "symbol": "\\delta\\mathbf{x}",
+          "meaning": "forecast error"
+        },
+        {
+          "symbol": "\\lambda",
+          "meaning": "leading Lyapunov exponent"
+        }
+      ]
+    },
+    {
+      "name": "Brier score",
+      "latex": "\\mathrm{BS} = \\frac{1}{N}\\sum_{n=1}^{N}\\left(p_n - o_n\\right)^{2}",
+      "description": "Proper scoring rule for probabilistic forecasts of binary events.",
+      "variables": [
+        {
+          "symbol": "p_n",
+          "meaning": "forecast probability"
+        },
+        {
+          "symbol": "o_n",
+          "meaning": "observed outcome (0 or 1)"
+        }
+      ]
+    }
+  ],
+  "caution": "Ensembles, data assimilation and scoring rules transfer from weather to epidemics, chemistry, economics and maintenance, but predictability differs fundamentally: the atmosphere obeys known physics and ignores forecasts, while epidemics and economies react to predictions, and molecular property models interpolate rather than forecast. Similar forecast skill metrics do not mean that models capture similar mechanisms.",
+  "relatedPrincipleIds": [
+    "principle-uncertainty",
+    "principle-state",
+    "principle-dynamics",
+    "principle-causality",
+    "principle-information"
+  ],
+  "methodIds": [
+    "method-data-assimilation",
+    "method-time-series-modeling",
+    "method-machine-learning",
+    "method-statistical-inference",
+    "method-uncertainty-quantification"
+  ],
+  "keywords": [
+    "forecasting",
+    "predictability",
+    "ensemble forecast",
+    "data assimilation",
+    "scoring rule",
+    "extrapolation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

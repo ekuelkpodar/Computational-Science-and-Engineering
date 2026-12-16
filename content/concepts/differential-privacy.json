@@ -1,0 +1,94 @@
+{
+  "id": "concept-differential-privacy",
+  "slug": "differential-privacy",
+  "name": "Differential privacy",
+  "aliases": [
+    "ε-differential privacy",
+    "DP",
+    "Privacy loss budget"
+  ],
+  "conceptType": "principle",
+  "parentDisciplineIds": [
+    "discipline-computational-privacy",
+    "discipline-computational-mobility-science"
+  ],
+  "plainDefinition": "A mathematical promise that the result of an analysis will look almost the same whether or not any one person's data is included, so nobody can learn much about an individual from it.",
+  "scientificDefinition": "A randomized mechanism M is (ε, δ)-differentially private if for all pairs of datasets D, D′ differing in one individual's record and all output sets S, Pr[M(D) ∈ S] ≤ e^ε Pr[M(D′) ∈ S] + δ; privacy loss composes across queries, enabling formal accounting of a privacy budget.",
+  "purpose": "It allows statistics and machine-learning models to be released from sensitive data with a provable, quantifiable bound on what can be inferred about any individual.",
+  "howItWorks": "Noise calibrated to a query's sensitivity — the maximum change one record can cause — is added to outputs, for example Laplace noise with scale Δf/ε for counts or Gaussian noise for (ε, δ) guarantees. Complex analyses are built from private building blocks; composition theorems and accountants (e.g. Rényi DP, moments accountant) track total privacy loss. DP-SGD clips per-example gradients and adds noise during model training.",
+  "whyItMatters": "Traditional anonymization has repeatedly failed against linkage with auxiliary data; differential privacy provides guarantees that hold regardless of what other information an adversary has.",
+  "example": "The U.S. Census Bureau used a differentially private disclosure avoidance system for 2020 Census redistricting data, adding calibrated noise to published counts.",
+  "industryIds": [
+    "industry-government",
+    "industry-healthcare",
+    "industry-software-engineering",
+    "industry-telecommunications"
+  ],
+  "relatedConceptIds": [
+    "concept-k-anonymity",
+    "concept-secure-multiparty-computation",
+    "concept-re-identification-risk"
+  ],
+  "methodIds": [
+    "method-information-theory",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Laplace mechanism",
+    "latex": "M(D) = f(D) + \\mathrm{Lap}\\!\\left(\\frac{\\Delta f}{\\varepsilon}\\right), \\qquad \\Delta f = \\max_{D \\sim D'} \\lVert f(D) - f(D') \\rVert_1",
+    "description": "Adding Laplace noise scaled to the L1 sensitivity of f gives ε-differential privacy.",
+    "variables": [
+      {
+        "symbol": "\\varepsilon",
+        "meaning": "privacy-loss parameter (smaller is more private)"
+      },
+      {
+        "symbol": "\\Delta f",
+        "meaning": "global L1 sensitivity of query f"
+      },
+      {
+        "symbol": "D \\sim D'",
+        "meaning": "neighboring datasets differing in one individual"
+      }
+    ]
+  },
+  "limitations": "Strong privacy (small ε) reduces accuracy, especially for small subgroups; choosing ε is a policy decision without universal guidance, and guarantees cover only the mechanism, not data collection practices.",
+  "references": [
+    {
+      "title": "Calibrating noise to sensitivity in private data analysis",
+      "authors": [
+        "Cynthia Dwork",
+        "Frank McSherry",
+        "Kobbi Nissim",
+        "Adam Smith"
+      ],
+      "year": 2006,
+      "type": "article",
+      "venue": "Theory of Cryptography Conference (TCC)",
+      "doi": "10.1007/11681878_14",
+      "peerReviewed": true
+    },
+    {
+      "title": "The Algorithmic Foundations of Differential Privacy",
+      "authors": [
+        "Cynthia Dwork",
+        "Aaron Roth"
+      ],
+      "year": 2014,
+      "type": "book",
+      "publisher": "Now Publishers",
+      "doi": "10.1561/0400000042"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "privacy",
+    "Laplace mechanism",
+    "privacy budget",
+    "DP-SGD",
+    "statistical disclosure control"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

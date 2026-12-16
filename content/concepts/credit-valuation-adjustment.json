@@ -1,0 +1,79 @@
+{
+  "id": "concept-credit-valuation-adjustment",
+  "slug": "credit-valuation-adjustment",
+  "name": "Credit valuation adjustment",
+  "aliases": [
+    "CVA",
+    "XVA"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-financial-engineering",
+    "discipline-computational-risk-management"
+  ],
+  "plainDefinition": "A price discount applied to a derivative contract to account for the chance that the other party defaults before paying what it owes.",
+  "scientificDefinition": "Credit valuation adjustment (CVA) is the difference between the risk-free value of a portfolio of derivatives with a counterparty and its value accounting for counterparty default; under standard assumptions CVA = (1 − R)∫₀ᵀ E^Q[D(t)E⁺(t)] dPD(t), where E⁺ is positive exposure, R the recovery rate and PD the counterparty's risk-neutral default probability. It belongs to a family of valuation adjustments (XVA) including DVA, FVA, MVA and KVA.",
+  "purpose": "Banks charge CVA to clients, hedge it actively and hold regulatory capital against its volatility.",
+  "howItWorks": "Simulate the joint evolution of all market risk factors on a time grid (often thousands of scenarios × hundreds of dates), revalue every trade in the netting set on each scenario (using closed forms, regression proxies or Longstaff–Schwartz), apply netting and collateral agreements to obtain exposure profiles, and integrate expected positive exposure against default probabilities implied by credit-default-swap spreads. Wrong-way risk — exposure rising as the counterparty's credit worsens — requires joint modeling of credit and market factors.",
+  "whyItMatters": "Counterparty credit losses on derivatives were a major part of bank losses during the 2007–2009 crisis, which made CVA a standard accounting and regulatory quantity.",
+  "example": "An uncollateralized 10-year interest-rate swap with a lower-rated corporate counterparty carries a CVA that the bank adds to the swap rate it quotes the client.",
+  "industryIds": [
+    "industry-banking",
+    "industry-financial-services"
+  ],
+  "relatedConceptIds": [
+    "concept-monte-carlo-option-pricing",
+    "concept-longstaff-schwartz-algorithm",
+    "concept-merton-structural-credit-model",
+    "concept-automatic-differentiation"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Unilateral CVA",
+    "latex": "\\mathrm{CVA} = (1-R)\\int_0^T \\mathbb{E}^{\\mathbb Q}\\!\\left[D(t)\\,\\max(V_t,0)\\right]\\,dPD(t)",
+    "description": "Expected discounted loss from counterparty default, integrating positive exposure against default probability.",
+    "variables": [
+      {
+        "symbol": "R",
+        "meaning": "recovery rate"
+      },
+      {
+        "symbol": "V_t",
+        "meaning": "netted portfolio value at t"
+      },
+      {
+        "symbol": "D(t)",
+        "meaning": "discount factor"
+      },
+      {
+        "symbol": "PD(t)",
+        "meaning": "cumulative default probability of the counterparty"
+      }
+    ]
+  },
+  "limitations": "Computationally heavy (full-portfolio revaluation across scenarios and dates), sensitive to illiquid credit spreads and recovery assumptions, and its wrong-way risk modeling relies on correlation assumptions that are hard to calibrate.",
+  "references": [
+    {
+      "title": "The xVA Challenge: Counterparty Risk, Funding, Collateral, Capital and Initial Margin",
+      "authors": [
+        "Jon Gregory"
+      ],
+      "type": "book",
+      "year": 2020,
+      "publisher": "Wiley"
+    }
+  ],
+  "difficulty": "expert",
+  "keywords": [
+    "XVA",
+    "counterparty risk",
+    "exposure",
+    "wrong-way risk"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

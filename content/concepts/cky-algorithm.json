@@ -1,0 +1,69 @@
+{
+  "id": "concept-cky-algorithm",
+  "slug": "cky-algorithm",
+  "name": "CKY algorithm",
+  "aliases": [
+    "Cocke–Kasami–Younger algorithm",
+    "CYK algorithm"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-syntax"
+  ],
+  "plainDefinition": "A step-by-step method that finds all ways a sentence can be built by a grammar, by first analyzing short word spans and then combining them into longer ones.",
+  "scientificDefinition": "The CKY algorithm is a bottom-up dynamic-programming chart parser for context-free grammars in Chomsky normal form that fills a triangular table whose cell (i, j) holds the nonterminals deriving the substring from i to j, running in O(n³|G|) time; its probabilistic (Viterbi) variant finds the most probable PCFG parse and its inside variant computes sentence probabilities.",
+  "purpose": "To parse sentences exactly and efficiently with context-free grammars and to compute quantities needed for grammar learning.",
+  "howItWorks": "Cells for single words are filled with their possible categories. For each longer span, every split point is tried: if a rule A → B C exists with B covering the left part and C the right part, A is added to the cell (with the best probability in the Viterbi version). The parse is read from the cell covering the whole sentence.",
+  "whyItMatters": "It is the canonical example of dynamic programming in NLP and underlies many constituency parsers and the inside–outside algorithm.",
+  "example": "For 'I saw the man with the telescope', CKY builds both attachments of 'with the telescope' (to 'saw' or to 'man') in the chart, and a PCFG chooses between them.",
+  "industryIds": [
+    "industry-artificial-intelligence",
+    "industry-software-engineering"
+  ],
+  "relatedConceptIds": [
+    "concept-context-free-grammar",
+    "concept-treebank"
+  ],
+  "methodIds": [
+    "method-symbolic-computation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Viterbi CKY recurrence",
+    "latex": "\\delta(i,j,A) = \\max_{A \\to B\\,C,\\; i<k<j} P(A \\to B\\,C)\\, \\delta(i,k,B)\\, \\delta(k,j,C)",
+    "description": "Best probability that nonterminal A spans words i to j, combining best sub-spans.",
+    "variables": [
+      {
+        "symbol": "\\delta(i,j,A)",
+        "meaning": "max probability of A deriving words i..j"
+      },
+      {
+        "symbol": "k",
+        "meaning": "split point"
+      }
+    ]
+  },
+  "limitations": "Cubic time is slow for long sentences with large grammars; requires conversion to Chomsky normal form; exhaustive charts become large.",
+  "references": [
+    {
+      "title": "Recognition and parsing of context-free languages in time n³",
+      "authors": [
+        "Daniel H. Younger"
+      ],
+      "year": 1967,
+      "type": "article",
+      "venue": "Information and Control",
+      "doi": "10.1016/S0019-9958(67)80007-X",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "chart parsing",
+    "dynamic programming",
+    "Chomsky normal form",
+    "Viterbi"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

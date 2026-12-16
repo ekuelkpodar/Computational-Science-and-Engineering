@@ -1,0 +1,1945 @@
+[
+  {
+    "id": "problem-improve-hospital-resource-allocation",
+    "slug": "improve-hospital-resource-allocation",
+    "title": "Improve hospital resource allocation",
+    "theme": "health-and-medicine",
+    "description": "Hospitals must decide how many beds, operating rooms, nurses and ventilators to staff when arrivals are random and length of stay varies widely. Discrete-event simulation and queueing models turn admission, census and staffing records into predictions of occupancy, waiting time and diversion risk, so managers can test a capacity or scheduling change before committing to it.",
+    "synonyms": [
+      "How do I decide how many ICU beds a hospital needs?",
+      "hospital capacity planning",
+      "emergency department crowding simulation",
+      "operating room scheduling model",
+      "nurse staffing optimization",
+      "patient flow modeling"
+    ],
+    "keywords": [
+      "patient flow",
+      "capacity planning",
+      "queueing",
+      "discrete-event simulation",
+      "bed management",
+      "operations research"
+    ],
+    "disciplineIds": [
+      "discipline-healthcare-operations-research",
+      "discipline-healthcare-systems-modeling",
+      "discipline-computational-operations-research",
+      "discipline-computational-health-services-research",
+      "discipline-computational-clinical-medicine"
+    ],
+    "methodIds": [
+      "method-discrete-event-simulation",
+      "method-mathematical-optimization",
+      "method-stochastic-modeling",
+      "method-statistical-inference"
+    ],
+    "approaches": [
+      "Build a discrete-event simulation of the admission-to-discharge pathway with stochastic arrivals and length-of-stay distributions fitted per service line",
+      "Use M/M/c and M/G/c queueing approximations for a fast first estimate of how occupancy drives waiting time and blocking",
+      "Formulate operating-room block scheduling and nurse rostering as integer programs with coverage and skill-mix constraints",
+      "Wrap the simulation in a scenario sweep or simulation-optimization loop to find staffing levels that meet a service-level target"
+    ],
+    "algorithms": [
+      "Erlang-C and Erlang-B loss formulas",
+      "Lindley recursion for waiting times",
+      "mixed-integer programming (branch and cut) for block schedules",
+      "sample-average approximation for stochastic staffing",
+      "Kaplan-Meier and phase-type fitting of length-of-stay distributions"
+    ],
+    "inputs": [
+      "Time-stamped admission, transfer and discharge records",
+      "arrival counts by hour of day and day of week",
+      "length-of-stay distributions by diagnosis-related group or service line",
+      "staffing rosters and skill categories",
+      "bed and theatre inventory with cleaning or turnover times"
+    ],
+    "outputs": [
+      "Predicted occupancy distributions by unit",
+      "waiting-time and boarding-time percentiles",
+      "probability of diversion or refused admission",
+      "staffing and block-schedule recommendations",
+      "sensitivity of service level to each added bed or nurse"
+    ],
+    "dataRequirements": "At minimum a year of de-identified admission/discharge/transfer timestamps with unit identifiers, plus rosters and physical bed counts; seasonal and weekday patterns need several years to estimate reliably, and surge events must be flagged rather than averaged away.",
+    "toolIds": [
+      "tool-simpy",
+      "tool-anylogic",
+      "tool-or-tools",
+      "tool-pyomo",
+      "tool-pandas",
+      "tool-scipy"
+    ],
+    "metrics": [
+      "Mean and 95th-percentile waiting time",
+      "bed occupancy rate",
+      "probability of exceeding capacity",
+      "percentage of elective cases cancelled",
+      "overtime hours",
+      "simulation validation error against historical census"
+    ],
+    "limitations": [
+      "Length of stay is not independent of congestion: crowded wards discharge earlier, so naive fitted distributions bias results",
+      "Models capture flow but not clinical judgement, informal escalation or staff goodwill, which often absorb real surges",
+      "Administrative timestamps are entered late or in batches, blurring the arrival process",
+      "Optimizing average throughput can quietly worsen equity of access between patient groups",
+      "Validated capacity plans still fail under correlated shocks such as an epidemic wave or a staffing strike"
+    ],
+    "exampleProject": "Reconstruct one year of emergency-department arrivals from a public synthetic dataset, fit hourly arrival rates and service-time distributions, build a SimPy model of triage, treatment bays and ward admission, then compare four-hour breach rates under the current roster against two alternative rosters with the same total staffed hours.",
+    "alternatives": [
+      "Deterministic spreadsheet capacity ratios, which are fast but hide variability",
+      "System dynamics models of whole-hospital flow when the question is strategic rather than operational",
+      "Machine-learning census forecasts feeding a simple staffing rule instead of a full simulation"
+    ],
+    "industryIds": [
+      "industry-hospitals",
+      "industry-healthcare",
+      "industry-government",
+      "industry-public-health"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-detect-disease-in-medical-images",
+    "slug": "detect-disease-in-medical-images",
+    "title": "Detect disease in medical images",
+    "theme": "health-and-medicine",
+    "description": "Radiologists and pathologists must find small, sometimes faint abnormalities in large image volumes. Supervised deep learning on annotated CT, MRI, X-ray or whole-slide images produces detection and segmentation models that flag candidate lesions for human review, with calibration and subgroup evaluation determining whether a model is safe to use as a second reader.",
+    "synonyms": [
+      "How do I train a model to find tumors on a CT scan?",
+      "medical image classification",
+      "lesion segmentation deep learning",
+      "computer-aided detection radiology",
+      "whole-slide image analysis",
+      "chest X-ray abnormality detection"
+    ],
+    "keywords": [
+      "medical imaging",
+      "segmentation",
+      "convolutional neural network",
+      "computer-aided detection",
+      "digital pathology",
+      "model calibration"
+    ],
+    "disciplineIds": [
+      "discipline-computational-radiology",
+      "discipline-computational-pathology",
+      "discipline-computational-biomedical-imaging",
+      "discipline-deep-learning",
+      "discipline-computational-diagnostics"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-scientific-visualization",
+      "method-statistical-inference",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Train an encoder-decoder segmentation network (U-Net family) with Dice plus cross-entropy loss on voxel-level annotations",
+      "Use transfer learning from large natural-image or domain-pretrained backbones when annotated scans are scarce",
+      "Apply multiple-instance learning for whole-slide pathology where only slide-level labels exist",
+      "Report calibrated probabilities and per-subgroup performance, and evaluate on data from scanners and sites unseen in training"
+    ],
+    "algorithms": [
+      "U-Net and nnU-Net",
+      "Vision Transformer and Swin Transformer backbones",
+      "Dice loss and focal loss",
+      "attention-based multiple-instance learning",
+      "test-time augmentation and deep ensembles for uncertainty"
+    ],
+    "inputs": [
+      "De-identified DICOM or whole-slide images",
+      "expert annotations: boxes, masks or slide-level labels",
+      "acquisition metadata (scanner, protocol, slice thickness, stain)",
+      "patient demographics for subgroup analysis",
+      "confirmed outcome or biopsy labels where available"
+    ],
+    "outputs": [
+      "Per-voxel or per-region probability maps",
+      "detected lesion locations with confidence",
+      "volumetric measurements",
+      "case-level triage scores",
+      "performance tables broken down by site, scanner and demographic subgroup"
+    ],
+    "dataRequirements": "Hundreds to thousands of annotated studies with consistent labeling protocol, inter-rater agreement measured on a subset, and at least one external site for held-out testing; de-identification and institutional approval are prerequisites, and label noise from single-reader annotation must be quantified.",
+    "toolIds": [
+      "tool-monai",
+      "tool-pytorch",
+      "tool-simpleitk",
+      "tool-scikit-image",
+      "tool-3d-slicer",
+      "tool-nilearn"
+    ],
+    "metrics": [
+      "Dice similarity coefficient",
+      "sensitivity at a fixed false positives per scan",
+      "area under the ROC and precision-recall curves",
+      "expected calibration error",
+      "external-site performance drop",
+      "reader-study agreement"
+    ],
+    "limitations": [
+      "Performance routinely degrades on scanners, protocols and populations absent from training, and the drop is invisible without external validation",
+      "Models learn spurious shortcuts such as scanner watermarks, body position or the presence of a chest drain",
+      "Pixel-level ground truth is itself uncertain; inter-reader Dice sets a ceiling on measurable accuracy",
+      "High area-under-curve numbers say little about clinical benefit without a prospective reader or outcome study",
+      "These are decision-support tools for trained clinicians, never autonomous diagnosis, and regulatory clearance is a separate process"
+    ],
+    "exampleProject": "Using a public chest-radiograph dataset with pneumothorax annotations, train an nnU-Net segmentation model, measure Dice and sensitivity per false-positive rate, then re-evaluate on a second public dataset from a different hospital system and report the generalization gap and calibration curve.",
+    "alternatives": [
+      "Classical radiomics features with gradient-boosted trees, which are more interpretable and need less data",
+      "Rule-based intensity thresholding and morphology for well-contrasted structures",
+      "Human double-reading with structured checklists where automation cannot be validated"
+    ],
+    "industryIds": [
+      "industry-hospitals",
+      "industry-healthcare",
+      "industry-medical-devices",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-plan-radiotherapy-dose",
+    "slug": "plan-radiotherapy-dose",
+    "title": "Plan radiotherapy dose distributions",
+    "theme": "health-and-medicine",
+    "description": "Radiation therapy must deliver a prescribed dose to a tumor while sparing nearby organs. Dose calculation solves radiation transport through a patient CT, and inverse treatment planning optimizes beam angles, intensities and segment shapes against competing dose-volume objectives, producing a plan that is then verified before delivery.",
+    "synonyms": [
+      "How is a radiotherapy treatment plan computed?",
+      "inverse treatment planning optimization",
+      "dose calculation Monte Carlo",
+      "IMRT fluence optimization",
+      "organ-at-risk sparing model",
+      "proton therapy dose simulation"
+    ],
+    "keywords": [
+      "radiation transport",
+      "inverse planning",
+      "dose-volume histogram",
+      "Monte Carlo dose",
+      "IMRT",
+      "organ at risk"
+    ],
+    "disciplineIds": [
+      "discipline-computational-oncology",
+      "discipline-computational-radiology",
+      "discipline-computational-medical-device-modeling",
+      "discipline-computational-nuclear-physics",
+      "discipline-computational-biomedical-imaging"
+    ],
+    "methodIds": [
+      "method-monte-carlo-simulation",
+      "method-mathematical-optimization",
+      "method-inverse-problems",
+      "method-numerical-methods"
+    ],
+    "approaches": [
+      "Compute dose with Monte Carlo particle transport for accuracy in heterogeneous tissue, or with pencil-beam and collapsed-cone convolution for speed",
+      "Solve fluence-map optimization as a convex program with dose-volume or mean-dose objectives per structure",
+      "Convert optimized fluence into deliverable multileaf-collimator segments through direct aperture optimization",
+      "Quantify robustness to setup error and range uncertainty by re-optimizing over a set of shifted scenarios"
+    ],
+    "algorithms": [
+      "Monte Carlo photon and electron transport (condensed history)",
+      "collapsed-cone convolution superposition",
+      "interior-point and projected-gradient fluence optimization",
+      "simulated annealing for direct aperture optimization",
+      "worst-case and probabilistic robust optimization"
+    ],
+    "inputs": [
+      "Planning CT with calibrated Hounsfield-to-density conversion",
+      "contoured target volumes and organs at risk",
+      "prescription dose and fractionation",
+      "machine commissioning data for the linear accelerator or proton beamline",
+      "setup-uncertainty margins and immobilization details"
+    ],
+    "outputs": [
+      "Three-dimensional dose distribution",
+      "dose-volume histograms per structure",
+      "deliverable machine instructions (segments, monitor units)",
+      "plan quality indices such as conformity and homogeneity",
+      "robustness envelopes across uncertainty scenarios"
+    ],
+    "dataRequirements": "Needs a commissioned beam model validated against water-phantom measurements, CT calibration curves, and consistently contoured structure sets; clinical use additionally requires independent dose verification and physics quality assurance before any delivery.",
+    "toolIds": [
+      "tool-geant4",
+      "tool-openmc",
+      "tool-monai",
+      "tool-3d-slicer",
+      "tool-simpleitk",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "Gamma pass rate against measurement or an independent dose engine",
+      "target coverage (for example D95)",
+      "organ-at-risk dose constraints met or violated",
+      "conformity and homogeneity indices",
+      "optimization runtime",
+      "plan robustness under setup shifts"
+    ],
+    "limitations": [
+      "Dose engines approximate lateral scatter and interface effects; errors concentrate exactly at tissue-air and bone boundaries",
+      "Contour variability between clinicians often exceeds the dose differences being optimized",
+      "Biological objectives such as tumor control probability rest on uncertain dose-response models fitted to small cohorts",
+      "Anatomy moves between and during fractions, so a static optimum is not what is delivered",
+      "This is educational modeling of the planning problem, not clinical treatment planning, which is a regulated activity performed with cleared systems by qualified medical physicists"
+    ],
+    "exampleProject": "Using an open CT phantom and a research planning toolkit, compute a photon dose distribution with both a pencil-beam and a Monte Carlo engine for a lung target, compare dose-volume histograms at the tumor-lung interface, and quantify how much the two engines disagree on target coverage.",
+    "alternatives": [
+      "Forward three-dimensional conformal planning with manually chosen beam weights",
+      "Knowledge-based planning that predicts achievable dose-volume histograms from a library of prior plans",
+      "Deep-learning dose prediction used to warm-start conventional optimization"
+    ],
+    "industryIds": [
+      "industry-hospitals",
+      "industry-healthcare",
+      "industry-medical-devices",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-model-cardiac-electrophysiology",
+    "slug": "model-cardiac-electrophysiology",
+    "title": "Model cardiac electrical activity",
+    "theme": "health-and-medicine",
+    "description": "Arrhythmias arise from how electrical waves propagate through heart tissue with heterogeneous ion-channel properties and scar. Coupling ionic cell models to a reaction-diffusion equation on a patient-derived mesh reproduces activation sequences, reentrant spiral waves and the effect of drugs or ablation lesions on them.",
+    "synonyms": [
+      "How do I simulate electrical waves in the heart?",
+      "cardiac arrhythmia simulation",
+      "monodomain bidomain model",
+      "ion channel model of a cardiomyocyte",
+      "virtual heart model ablation planning",
+      "ECG forward problem"
+    ],
+    "keywords": [
+      "electrophysiology",
+      "reaction-diffusion",
+      "monodomain equation",
+      "action potential",
+      "reentry",
+      "ion channel model"
+    ],
+    "disciplineIds": [
+      "discipline-computational-cardiology",
+      "discipline-computational-physiology",
+      "discipline-computational-cardiovascular-engineering",
+      "discipline-computational-biophysics",
+      "discipline-computational-disease-modeling"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-numerical-methods",
+      "method-multiscale-modeling",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Couple a Hodgkin-Huxley-style ionic model of the cardiomyocyte to the monodomain or bidomain reaction-diffusion equation",
+      "Discretize with finite elements on an anatomical mesh with fiber orientations, using operator splitting between the reaction and diffusion terms",
+      "Calibrate conductances and conduction velocity against activation maps or ECG features before predicting anything",
+      "Run population-of-models ensembles over plausible channel conductances instead of a single tuned parameter set"
+    ],
+    "algorithms": [
+      "ten Tusscher and O'Hara-Rudy ventricular ionic models",
+      "operator splitting with adaptive implicit-explicit time stepping",
+      "Rush-Larsen integration of gating variables",
+      "eikonal approximation for fast activation-time estimation",
+      "phase-singularity tracking for reentrant wave analysis"
+    ],
+    "inputs": [
+      "Segmented cardiac geometry from MRI or CT with scar maps",
+      "myocardial fiber orientation (DTI-derived or rule-based)",
+      "ionic model parameters and conductivity tensors",
+      "pacing protocol",
+      "electrocardiogram or electroanatomical mapping data for calibration"
+    ],
+    "outputs": [
+      "Transmembrane voltage fields over time",
+      "activation and repolarization time maps",
+      "simulated electrograms and body-surface ECG",
+      "arrhythmia inducibility under a pacing protocol",
+      "predicted effect of an ablation lesion or a drug-induced conductance change"
+    ],
+    "dataRequirements": "Requires high-resolution segmented anatomy, scar characterization, and at least one electrical measurement for calibration; sub-millimeter meshes and sub-millisecond time steps make single-beat simulations expensive, and ionic model parameters are known only as population ranges rather than per patient.",
+    "toolIds": [
+      "tool-fenicsx",
+      "tool-petsc",
+      "tool-cantera",
+      "tool-numpy",
+      "tool-paraview",
+      "tool-scipy"
+    ],
+    "metrics": [
+      "Conduction velocity error against measurement",
+      "activation-time correlation with electroanatomical maps",
+      "action-potential duration restitution agreement",
+      "mesh-convergence of wavefront position",
+      "arrhythmia inducibility concordance with clinical testing"
+    ],
+    "limitations": [
+      "Ionic model parameters are not identifiable from surface measurements, so very different parameter sets reproduce the same ECG",
+      "Fiber orientation is rarely measured in vivo and rule-based assignment introduces systematic error in propagation direction",
+      "Spiral-wave dynamics are chaotic: small mesh or time-step changes alter breakup timing even when the model is correct",
+      "Mechanical contraction and autonomic modulation are usually omitted, yet both feed back on electrical behavior",
+      "Patient-specific predictive claims are research-grade; clinical arrhythmia management is not driven by these models"
+    ],
+    "exampleProject": "Build a two-dimensional monodomain sheet with the ten Tusscher ionic model, induce reentry with an S1-S2 pacing protocol, then insert a non-conducting scar region and measure how scar geometry changes the spiral-wave period and whether reentry self-terminates.",
+    "alternatives": [
+      "Eikonal activation models when only activation sequence, not repolarization, is needed",
+      "Cellular-automaton propagation models for fast qualitative exploration",
+      "Machine-learning emulators trained on simulation ensembles for near-real-time scenario screening"
+    ],
+    "industryIds": [
+      "industry-hospitals",
+      "industry-medical-devices",
+      "industry-pharmaceuticals",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-predict-drug-toxicity",
+    "slug": "predict-drug-toxicity",
+    "title": "Predict drug toxicity before animal testing",
+    "theme": "health-and-medicine",
+    "description": "Most candidate compounds fail on safety, so toxicologists try to predict liver injury, cardiac arrhythmia risk and mutagenicity from chemical structure and in-vitro assays. Quantitative structure-activity models, physiologically based pharmacokinetic simulation and mechanistic pathway models together estimate whether an exposure reaches a toxic concentration at the target organ.",
+    "synonyms": [
+      "How can I predict if a compound is toxic?",
+      "in silico toxicology prediction",
+      "QSAR model for hepatotoxicity",
+      "hERG cardiotoxicity screening model",
+      "read-across chemical safety assessment",
+      "new approach methodologies toxicology"
+    ],
+    "keywords": [
+      "QSAR",
+      "hepatotoxicity",
+      "hERG",
+      "adverse outcome pathway",
+      "PBPK",
+      "in silico safety"
+    ],
+    "disciplineIds": [
+      "discipline-computational-toxicology",
+      "discipline-computational-pharmacology",
+      "discipline-cheminformatics",
+      "discipline-computational-medicinal-chemistry",
+      "discipline-computational-systems-pharmacology"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-statistical-inference",
+      "method-molecular-simulation",
+      "method-differential-equations"
+    ],
+    "approaches": [
+      "Fit classification and regression models on curated assay outcomes using molecular fingerprints and physicochemical descriptors, with scaffold-based splits",
+      "Use read-across from structurally similar compounds with measured data when a target endpoint has too few actives to train on",
+      "Simulate internal exposure with a physiologically based pharmacokinetic model to convert an in-vitro potency into a plausible in-vivo risk",
+      "Assemble mechanistic adverse-outcome pathways linking a molecular initiating event to organ-level injury and test each link separately"
+    ],
+    "algorithms": [
+      "random forest and gradient boosting on ECFP fingerprints",
+      "graph neural networks on molecular graphs",
+      "applicability-domain estimation by Tanimoto distance to training set",
+      "conformal prediction for calibrated uncertainty",
+      "in-vitro to in-vivo extrapolation with PBPK compartment models"
+    ],
+    "inputs": [
+      "Compound structures as SMILES or SDF",
+      "curated in-vitro assay results (hERG block, cytotoxicity, Ames mutagenicity)",
+      "physicochemical properties and plasma protein binding",
+      "species-specific physiological parameters for PBPK",
+      "known reference compounds with clinical safety outcomes"
+    ],
+    "outputs": [
+      "Predicted probability of each toxicity endpoint with uncertainty",
+      "applicability-domain flag for each compound",
+      "predicted organ concentration-time profiles",
+      "margin between predicted exposure and a toxic threshold",
+      "structural alerts and the nearest measured analogues"
+    ],
+    "dataRequirements": "Needs curated, assay-consistent toxicity data with clear positive and negative definitions; public collections mix protocols and are heavily biased toward actives, so negative controls and scaffold-aware splits matter more than dataset size, and chemical structures must be standardized and desalted before use.",
+    "toolIds": [
+      "tool-rdkit",
+      "tool-scikit-learn",
+      "tool-pytorch-geometric",
+      "tool-pk-sim",
+      "tool-open-babel",
+      "tool-pandas"
+    ],
+    "metrics": [
+      "Balanced accuracy and Matthews correlation on a scaffold-split test set",
+      "area under the precision-recall curve for rare toxic classes",
+      "calibration of predicted probabilities",
+      "fraction of queries inside the applicability domain",
+      "agreement between predicted and observed exposure margins"
+    ],
+    "limitations": [
+      "Training data are dominated by a few chemical series, so models extrapolate poorly to new scaffolds and silently report high confidence",
+      "Assay endpoints are proxies: hERG block is not arrhythmia, and cytotoxicity is not liver injury",
+      "Negative results are under-reported in the literature, biasing class balance in unknown ways",
+      "Idiosyncratic, immune-mediated toxicity has no usable structural signature at all",
+      "These models support prioritization and hypothesis generation in regulated safety programs; they do not replace required preclinical and clinical safety assessment"
+    ],
+    "exampleProject": "Assemble a public hERG inhibition dataset, standardize structures with RDKit, train a gradient-boosted fingerprint model and a graph neural network under a scaffold split, then compare how both behave on an external series of compounds outside the training scaffolds and report applicability-domain coverage.",
+    "alternatives": [
+      "Expert structural-alert rule systems, which are transparent but insensitive",
+      "Molecular docking against a known antitarget such as the hERG channel pore",
+      "High-content in-vitro screening cascades when experimental capacity is available"
+    ],
+    "industryIds": [
+      "industry-pharmaceuticals",
+      "industry-biotechnology",
+      "industry-chemicals",
+      "industry-healthcare"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-simulate-blood-flow-in-arteries",
+    "slug": "simulate-blood-flow-in-arteries",
+    "title": "Simulate blood flow in arteries",
+    "theme": "health-and-medicine",
+    "description": "Stenoses, aneurysms and bypass grafts change how blood moves, and the resulting wall shear stress and pressure drop drive disease progression and device performance. Patient-specific computational fluid dynamics on vessel geometries segmented from imaging estimates these quantities where catheters cannot easily measure them.",
+    "synonyms": [
+      "How do I simulate blood flow through an artery?",
+      "hemodynamics CFD patient specific",
+      "wall shear stress aneurysm simulation",
+      "fractional flow reserve computed from CT",
+      "stent hemodynamics modeling",
+      "coronary blood flow model"
+    ],
+    "keywords": [
+      "hemodynamics",
+      "wall shear stress",
+      "pulsatile flow",
+      "Windkessel boundary condition",
+      "fluid-structure interaction",
+      "aneurysm"
+    ],
+    "disciplineIds": [
+      "discipline-computational-cardiovascular-engineering",
+      "discipline-computational-biomechanics",
+      "discipline-computational-fluid-dynamics",
+      "discipline-computational-biomedical-imaging",
+      "discipline-computational-physiology"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-numerical-methods",
+      "method-multiphysics-modeling",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Segment the vessel lumen from CT or MR angiography, repair and mesh the geometry with boundary-layer refinement",
+      "Solve the incompressible Navier-Stokes equations with pulsatile inflow and lumped-parameter Windkessel outlets",
+      "Use fluid-structure interaction or a rigid-wall approximation depending on whether wall motion materially affects the quantity of interest",
+      "Propagate uncertainty in inflow waveform, viscosity model and outlet resistance to bound the reported shear stress or pressure drop"
+    ],
+    "algorithms": [
+      "finite-volume and stabilized finite-element Navier-Stokes solvers",
+      "three-element Windkessel outlet coupling",
+      "Carreau-Yasuda non-Newtonian viscosity model",
+      "arbitrary Lagrangian-Eulerian fluid-structure coupling",
+      "generalized polynomial chaos for uncertainty propagation"
+    ],
+    "inputs": [
+      "Segmented three-dimensional vessel geometry",
+      "inflow velocity or flow-rate waveform (Doppler or phase-contrast MRI)",
+      "distal pressure or resistance estimates",
+      "blood density and viscosity or a rheology model",
+      "wall thickness and stiffness for deformable-wall runs"
+    ],
+    "outputs": [
+      "Velocity and pressure fields over the cardiac cycle",
+      "time-averaged wall shear stress and oscillatory shear index",
+      "pressure drop across a stenosis and derived flow-reserve indices",
+      "flow-separation and recirculation zones",
+      "sensitivity of each output to boundary-condition assumptions"
+    ],
+    "dataRequirements": "Requires contrast-enhanced angiographic imaging at sufficient resolution to segment the lumen, at least one measured flow or pressure boundary condition, and consistent segmentation protocol; without a measured inflow waveform, results are qualitative at best.",
+    "toolIds": [
+      "tool-su2",
+      "tool-openfoam",
+      "tool-fenicsx",
+      "tool-gmsh",
+      "tool-simpleitk",
+      "tool-paraview",
+      "tool-pyvista"
+    ],
+    "metrics": [
+      "Mesh-convergence index on wall shear stress",
+      "agreement with phase-contrast MRI velocity fields",
+      "pressure-drop error against invasive measurement",
+      "sensitivity indices for boundary conditions",
+      "cycle-to-cycle periodicity residual"
+    ],
+    "limitations": [
+      "Wall shear stress is highly sensitive to segmentation of the lumen boundary, which is the least certain input",
+      "Outlet boundary conditions are rarely measured and strongly determine flow split between branches",
+      "Rigid-wall assumptions misestimate pressure waveforms in compliant large vessels",
+      "Transitional and mildly turbulent flow downstream of severe stenoses is poorly captured by laminar solvers",
+      "Linking a computed shear-stress field to clinical outcome requires longitudinal evidence the simulation itself cannot supply"
+    ],
+    "exampleProject": "Take a public cerebral aneurysm geometry, generate meshes at three refinement levels, run pulsatile Navier-Stokes simulations with a measured inflow waveform, and report how time-averaged wall shear stress on the aneurysm dome changes with mesh resolution and with a 20 percent change in inflow amplitude.",
+    "alternatives": [
+      "One-dimensional and lumped-parameter network models of the arterial tree for whole-circulation questions",
+      "Reduced-order or machine-learning surrogates trained on simulation libraries for near-instant estimates",
+      "Direct four-dimensional flow MRI measurement where available"
+    ],
+    "industryIds": [
+      "industry-medical-devices",
+      "industry-hospitals",
+      "industry-healthcare",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-evaluate-vaccination-strategies",
+    "slug": "evaluate-vaccination-strategies",
+    "title": "Evaluate vaccination and control strategies",
+    "theme": "health-and-medicine",
+    "description": "Public health agencies must choose who to vaccinate first, how much contact reduction is worth its cost, and when to stop. Compartmental and agent-based transmission models with age-structured contact matrices compare strategies on infections averted, deaths averted and equity, under explicit assumptions about waning immunity and behavior.",
+    "synonyms": [
+      "Which age group should be vaccinated first?",
+      "vaccine allocation modeling",
+      "SEIR model with age structure",
+      "non-pharmaceutical intervention evaluation",
+      "herd immunity threshold calculation",
+      "epidemic intervention cost effectiveness"
+    ],
+    "keywords": [
+      "compartmental model",
+      "contact matrix",
+      "vaccine allocation",
+      "basic reproduction number",
+      "waning immunity",
+      "intervention modeling"
+    ],
+    "disciplineIds": [
+      "discipline-computational-epidemiology",
+      "discipline-computational-public-policy",
+      "discipline-computational-health-economics",
+      "discipline-computational-population-health",
+      "discipline-computational-disease-modeling"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-agent-based-modeling",
+      "method-stochastic-modeling",
+      "method-statistical-inference",
+      "method-mathematical-optimization"
+    ],
+    "approaches": [
+      "Build an age- and risk-stratified SEIR-type compartmental model with an empirical contact matrix and vaccine efficacy against infection and severe disease",
+      "Use stochastic or agent-based implementations when household structure, small populations or superspreading matter",
+      "Calibrate transmission parameters to case, hospitalization and seroprevalence series with Bayesian inference",
+      "Rank allocation strategies by expected outcomes across the posterior rather than at a single best-fit parameter set"
+    ],
+    "algorithms": [
+      "next-generation matrix computation of the basic reproduction number",
+      "Gillespie stochastic simulation for small-population dynamics",
+      "Markov chain Monte Carlo and sequential Monte Carlo calibration",
+      "greedy and integer-programming dose allocation",
+      "incremental cost-effectiveness ratio computation with discounting"
+    ],
+    "inputs": [
+      "Age-stratified case, hospitalization and death counts",
+      "contact survey or mobility-derived contact matrices",
+      "vaccine efficacy and waning estimates by endpoint",
+      "population age structure and comorbidity prevalence",
+      "dose supply schedule and delivery capacity"
+    ],
+    "outputs": [
+      "Projected incidence, hospitalization and death trajectories per strategy",
+      "infections and deaths averted relative to a baseline",
+      "herd-immunity and critical-coverage thresholds",
+      "cost per quality-adjusted life year for each option",
+      "distributional outcomes across age and deprivation groups"
+    ],
+    "dataRequirements": "Needs consistently reported surveillance by age with known ascertainment, a contact matrix for the population or a defensible proxy, and vaccine efficacy estimates by endpoint; severity and seroprevalence data are essential because case counts alone cannot separate transmission from reporting changes.",
+    "toolIds": [
+      "tool-epimodel",
+      "tool-pymc",
+      "tool-mesa",
+      "tool-scipy",
+      "tool-numpyro",
+      "tool-r",
+      "tool-pandas"
+    ],
+    "metrics": [
+      "Posterior predictive fit to held-out surveillance weeks",
+      "coverage of prediction intervals",
+      "infections and deaths averted per dose",
+      "cost per quality-adjusted life year",
+      "robustness of the strategy ranking across posterior samples and scenarios"
+    ],
+    "limitations": [
+      "Case ascertainment changes with testing policy, confounding transmission estimates in ways no model can fully separate",
+      "Contact matrices are measured in peacetime and change exactly when interventions are applied",
+      "Behavioral response to policy is endogenous: projections assume compliance that itself depends on the projection",
+      "Compartmental homogeneity hides clustering of susceptibility, which inflates predicted epidemic sizes",
+      "Strategy rankings that look robust on aggregate outcomes can invert when equity is scored explicitly"
+    ],
+    "exampleProject": "Fit an age-structured SEIR model to a published influenza surveillance series using a national contact matrix, then compare vaccinating school-age children first against vaccinating the elderly first on deaths averted and years of life saved, repeating the comparison across the fitted posterior to see whether the ranking is stable.",
+    "alternatives": [
+      "Simple final-size and threshold calculations for order-of-magnitude answers",
+      "Network transmission models when contact structure is explicitly measured",
+      "Statistical regression on observational rollout data when a natural experiment exists"
+    ],
+    "industryIds": [
+      "industry-public-health",
+      "industry-government",
+      "industry-healthcare",
+      "industry-insurance",
+      "industry-pharmaceuticals"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-design-a-clinical-trial",
+    "slug": "design-a-clinical-trial",
+    "title": "Design and size a clinical trial",
+    "theme": "health-and-medicine",
+    "description": "Trial designers must choose a sample size, randomization scheme, interim analysis plan and endpoint that give adequate power without exposing more participants than necessary. Simulation-based design evaluates power, type I error and expected sample size for fixed, group-sequential and adaptive designs under realistic recruitment and dropout.",
+    "synonyms": [
+      "How many patients do I need for a trial?",
+      "clinical trial sample size simulation",
+      "adaptive trial design operating characteristics",
+      "group sequential stopping boundaries",
+      "Bayesian trial design",
+      "power analysis for a randomized trial"
+    ],
+    "keywords": [
+      "sample size",
+      "statistical power",
+      "group sequential design",
+      "adaptive design",
+      "type I error",
+      "randomization"
+    ],
+    "disciplineIds": [
+      "discipline-computational-clinical-trial-modeling",
+      "discipline-computational-experimental-design",
+      "discipline-computational-inference",
+      "discipline-computational-pharmacometrics",
+      "discipline-computational-health-economics"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-monte-carlo-simulation",
+      "method-stochastic-modeling",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Derive analytic sample sizes for simple endpoints, then verify and extend them by Monte Carlo simulation of the full trial",
+      "Compare fixed, group-sequential and response-adaptive designs on power, expected sample size and bias of the treatment-effect estimate",
+      "Simulate recruitment, dropout and missing-data mechanisms explicitly rather than inflating sample size by a fixed percentage",
+      "For Bayesian designs, pre-specify the decision rule and calibrate it until the frequentist type I error under the null is acceptable"
+    ],
+    "algorithms": [
+      "O'Brien-Fleming and Pocock alpha-spending boundaries",
+      "log-rank and Cox proportional-hazards power simulation for time-to-event endpoints",
+      "Bayesian predictive probability of success for interim futility",
+      "response-adaptive randomization rules",
+      "multiple-imputation handling of missing outcomes"
+    ],
+    "inputs": [
+      "Expected control-arm event rate or mean and variance",
+      "minimum clinically important difference",
+      "recruitment rate and site activation schedule",
+      "dropout and non-adherence assumptions",
+      "endpoint definition and follow-up duration"
+    ],
+    "outputs": [
+      "Sample size and number of events required",
+      "simulated operating characteristics: power, type I error, expected sample size",
+      "interim analysis timing and stopping boundaries",
+      "distribution of trial duration",
+      "sensitivity of power to each assumption"
+    ],
+    "dataRequirements": "Needs credible control-arm event rates from prior trials or registry data, a defensible minimum clinically important difference, and realistic recruitment and dropout estimates; assumptions, not sample-size formulas, dominate the result, so each should be varied and reported.",
+    "toolIds": [
+      "tool-r",
+      "tool-statsmodels",
+      "tool-pymc",
+      "tool-stan",
+      "tool-numpy",
+      "tool-scipy"
+    ],
+    "metrics": [
+      "Empirical power at the planned sample size",
+      "simulated type I error under the null",
+      "expected and maximum sample size",
+      "probability of early stopping for efficacy or futility",
+      "bias and coverage of the treatment-effect estimate"
+    ],
+    "limitations": [
+      "Power calculations are only as good as the assumed control event rate, which is routinely optimistic in grant applications",
+      "Adaptive designs that look efficient in simulation can bias effect estimates and complicate interpretation",
+      "Simulated dropout rarely captures informative, outcome-dependent withdrawal",
+      "A trial powered for a surrogate endpoint may be uninformative about the clinical outcome that matters",
+      "Design simulation is methodological work: actual trial conduct is governed by ethics review, regulatory requirements and good clinical practice"
+    ],
+    "exampleProject": "Simulate a two-arm time-to-event trial with a 20 percent control event rate, staggered recruitment and 10 percent annual dropout; compare a fixed design against an O'Brien-Fleming group-sequential design with two interim looks on power, expected sample size and the bias of the estimated hazard ratio when stopping early.",
+    "alternatives": [
+      "Closed-form power formulas where assumptions are simple and well satisfied",
+      "Platform and basket trial designs when several arms or subgroups share a control",
+      "External or synthetic control arms built from registry data when randomization is infeasible"
+    ],
+    "industryIds": [
+      "industry-pharmaceuticals",
+      "industry-biotechnology",
+      "industry-hospitals",
+      "industry-healthcare",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-personalize-drug-dosing",
+    "slug": "personalize-drug-dosing",
+    "title": "Personalize drug dosing for individual patients",
+    "theme": "health-and-medicine",
+    "description": "The same dose produces very different blood concentrations across patients because of weight, kidney function, genotype and co-medication. Population pharmacokinetic-pharmacodynamic models estimate between-patient variability and then use a patient's own measured concentrations to update a dose that keeps exposure within a therapeutic window.",
+    "synonyms": [
+      "How do I choose the right dose for a specific patient?",
+      "therapeutic drug monitoring Bayesian forecasting",
+      "population pharmacokinetics modeling",
+      "model informed precision dosing",
+      "PK/PD dose individualization",
+      "renal function dose adjustment model"
+    ],
+    "keywords": [
+      "population pharmacokinetics",
+      "nonlinear mixed effects",
+      "therapeutic drug monitoring",
+      "Bayesian forecasting",
+      "exposure-response",
+      "precision dosing"
+    ],
+    "disciplineIds": [
+      "discipline-computational-pharmacokinetics",
+      "discipline-computational-pharmacometrics",
+      "discipline-computational-precision-medicine",
+      "discipline-computational-pharmacodynamics",
+      "discipline-computational-clinical-medicine"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-statistical-inference",
+      "method-stochastic-modeling",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Fit a compartmental pharmacokinetic model as a nonlinear mixed-effects model, separating between-patient and residual variability",
+      "Test covariates such as weight, creatinine clearance and metabolizer genotype for their effect on clearance and volume",
+      "Use maximum a posteriori Bayesian estimation to update individual parameters from one or two measured concentrations",
+      "Link exposure to effect and toxicity with a pharmacodynamic model, then choose the dose that maximizes probability of target attainment"
+    ],
+    "algorithms": [
+      "first-order conditional estimation with interaction for mixed-effects fitting",
+      "maximum a posteriori Bayesian individual parameter estimation",
+      "Monte Carlo probability-of-target-attainment simulation",
+      "stepwise and full covariate modeling",
+      "visual predictive checks for model evaluation"
+    ],
+    "inputs": [
+      "Dosing histories with exact times and amounts",
+      "measured plasma or serum concentrations with sampling times",
+      "patient covariates: weight, age, renal and hepatic function, genotype",
+      "assay precision and lower limit of quantification",
+      "pharmacodynamic or outcome measurements such as minimum inhibitory concentration or response score"
+    ],
+    "outputs": [
+      "Population parameter estimates with between-subject variability",
+      "individual predicted concentration-time curves",
+      "recommended dose and interval for a target exposure",
+      "probability of target attainment per regimen",
+      "covariate effects quantified with confidence intervals"
+    ],
+    "dataRequirements": "Requires accurately recorded dose and sampling times, a validated assay, and enough patients to estimate variance components; sparse sampling works only when the population model is well identified, and errors in recorded infusion times corrupt clearance estimates more than assay noise does.",
+    "toolIds": [
+      "tool-nonmem",
+      "tool-pk-sim",
+      "tool-r",
+      "tool-stan",
+      "tool-pymc",
+      "tool-scipy"
+    ],
+    "metrics": [
+      "Visual predictive check coverage",
+      "prediction error of individual concentration forecasts",
+      "shrinkage of individual parameter estimates",
+      "probability of target attainment",
+      "proportion of patients within the therapeutic window after dose adjustment"
+    ],
+    "limitations": [
+      "Sparse sampling causes shrinkage: individual estimates collapse toward the population mean and look deceptively precise",
+      "Recorded dose and sampling times are often wrong in routine care, which biases clearance estimates",
+      "Models fitted in one population transfer badly to patients with different body composition or organ function",
+      "Target exposure ranges are themselves derived from limited exposure-response data, sometimes a single study",
+      "Dosing decisions are clinical acts: this modeling informs protocols and research, and prescribing remains with licensed clinicians"
+    ],
+    "exampleProject": "Use a public vancomycin population pharmacokinetic dataset to fit a two-compartment model with creatinine clearance on clearance, then show how Bayesian forecasting from a single trough concentration changes the predicted area under the curve and the recommended interval compared with a weight-based nomogram.",
+    "alternatives": [
+      "Fixed weight- or body-surface-area-based nomograms, simple but ignoring organ function",
+      "Physiologically based pharmacokinetic models when extrapolating to children or new formulations",
+      "Machine-learning dose prediction from electronic health records where mechanistic structure is unavailable"
+    ],
+    "industryIds": [
+      "industry-hospitals",
+      "industry-pharmaceuticals",
+      "industry-healthcare",
+      "industry-biotechnology"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-find-drug-repurposing-candidates",
+    "slug": "find-drug-repurposing-candidates",
+    "title": "Find new uses for existing drugs",
+    "theme": "health-and-medicine",
+    "description": "Approved drugs have known safety profiles, so finding an existing compound that acts on a new disease is faster than designing one. Repurposing combines target and pathway networks, transcriptomic signature reversal, and knowledge-graph link prediction to rank drug-disease pairs for experimental follow-up.",
+    "synonyms": [
+      "Can an existing drug treat another disease?",
+      "drug repurposing computational screening",
+      "signature reversion connectivity map",
+      "knowledge graph link prediction drug disease",
+      "network medicine proximity drug target",
+      "in silico repositioning"
+    ],
+    "keywords": [
+      "drug repurposing",
+      "signature reversion",
+      "knowledge graph",
+      "network proximity",
+      "transcriptomics",
+      "link prediction"
+    ],
+    "disciplineIds": [
+      "discipline-computational-drug-repurposing",
+      "discipline-network-medicine",
+      "discipline-computational-systems-pharmacology",
+      "discipline-knowledge-graph-computation",
+      "discipline-computational-transcriptomics"
+    ],
+    "methodIds": [
+      "method-network-modeling",
+      "method-machine-learning",
+      "method-knowledge-representation",
+      "method-statistical-inference"
+    ],
+    "approaches": [
+      "Compare disease and drug transcriptomic signatures and rank compounds whose perturbation signature reverses the disease signature",
+      "Measure network proximity between a drug's protein targets and a disease module in the human interactome, with degree-preserving null models",
+      "Train link-prediction models on a biomedical knowledge graph of drugs, targets, pathways and indications",
+      "Triage ranked candidates by mechanistic plausibility, achievable tissue exposure and existing clinical evidence before any wet-lab step"
+    ],
+    "algorithms": [
+      "connectivity-map style signature scoring (weighted Kolmogorov-Smirnov)",
+      "network proximity with degree-preserving randomization",
+      "knowledge-graph embeddings such as TransE and RotatE",
+      "graph neural network link prediction",
+      "gene set enrichment analysis for mechanism checking"
+    ],
+    "inputs": [
+      "Disease expression signatures from patient versus control samples",
+      "compound perturbation expression profiles",
+      "drug-target and protein-protein interaction networks",
+      "curated indication and contraindication data",
+      "pharmacokinetic properties indicating achievable tissue concentrations"
+    ],
+    "outputs": [
+      "Ranked drug-disease candidate pairs with scores",
+      "proposed mechanism linking drug targets to disease pathways",
+      "network or signature evidence supporting each candidate",
+      "flagged candidates lacking plausible exposure at the target tissue",
+      "a prioritized shortlist for experimental validation"
+    ],
+    "dataRequirements": "Needs disease signatures from adequately powered case-control cohorts, a perturbation profile library covering relevant cell types, and an interactome with documented interaction evidence; interactome coverage is strongly biased toward well-studied proteins, which must be corrected with degree-preserving nulls.",
+    "toolIds": [
+      "tool-networkx",
+      "tool-scanpy",
+      "tool-pytorch-geometric",
+      "tool-neo4j",
+      "tool-rdkit",
+      "tool-bioconductor",
+      "tool-pandas"
+    ],
+    "metrics": [
+      "Precision at k against known repurposed indications held out from training",
+      "area under the precision-recall curve for retrospective recovery",
+      "enrichment of candidates in clinical trial registries",
+      "statistical significance of network proximity against null models",
+      "experimental hit rate in follow-up assays"
+    ],
+    "limitations": [
+      "Retrospective recovery of known repurposings overstates prospective performance because the knowledge graph already encodes them",
+      "Interactome and literature bias makes well-studied drugs and proteins look systematically more promising",
+      "Transcriptional signature reversal in a cell line often has no bearing on clinical effect in tissue",
+      "Predictions ignore whether the drug reaches the relevant compartment at an active concentration",
+      "Computational candidates are hypotheses for regulated preclinical and clinical evaluation, never a basis for off-label use"
+    ],
+    "exampleProject": "Build a knowledge graph from public drug-target, protein-interaction and indication data, hold out a set of post-2015 approved indications, train an embedding-based link-prediction model and measure how many held-out indications appear in its top 100 predictions compared with a degree-matched random baseline.",
+    "alternatives": [
+      "Structure-based virtual screening against a newly implicated target",
+      "Electronic health record pharmacoepidemiology to detect unexpected protective associations",
+      "Phenotypic screening of approved-drug libraries in a disease-relevant assay"
+    ],
+    "industryIds": [
+      "industry-pharmaceuticals",
+      "industry-biotechnology",
+      "industry-healthcare",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-stratify-patients-into-disease-subtypes",
+    "slug": "stratify-patients-into-disease-subtypes",
+    "title": "Stratify patients into disease subtypes",
+    "theme": "health-and-medicine",
+    "description": "Conditions labeled as one disease often contain distinct subgroups with different trajectories and treatment responses. Unsupervised clustering and latent-variable models applied to multi-omic, imaging and longitudinal clinical data propose subtypes, which must then be shown to replicate in independent cohorts and to carry prognostic or predictive meaning.",
+    "synonyms": [
+      "How do I find subtypes of a disease?",
+      "patient clustering multi-omics",
+      "disease subtyping unsupervised learning",
+      "latent class analysis of patient trajectories",
+      "consensus clustering of tumor samples",
+      "endotype discovery"
+    ],
+    "keywords": [
+      "clustering",
+      "subtyping",
+      "multi-omics integration",
+      "latent class model",
+      "consensus clustering",
+      "cohort replication"
+    ],
+    "disciplineIds": [
+      "discipline-computational-precision-medicine",
+      "discipline-computational-multi-omics-integration",
+      "discipline-biomedical-informatics",
+      "discipline-computational-oncology",
+      "discipline-statistical-learning"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-statistical-inference",
+      "method-spatial-modeling",
+      "method-topological-data-analysis"
+    ],
+    "approaches": [
+      "Integrate modalities with similarity network fusion or multi-omics factor analysis before clustering rather than concatenating raw features",
+      "Use consensus clustering with resampling to assess how stable each proposed cluster is",
+      "Model longitudinal phenotypes with latent class mixed models when trajectories, not snapshots, define the subtype",
+      "Require replication in an independent cohort and association with outcome before calling a cluster a subtype"
+    ],
+    "algorithms": [
+      "similarity network fusion",
+      "multi-omics factor analysis and non-negative matrix factorization",
+      "consensus k-means and hierarchical clustering with resampling",
+      "latent class growth mixture models",
+      "UMAP and diffusion maps for structure inspection, not for defining clusters"
+    ],
+    "inputs": [
+      "Molecular profiles: transcriptomic, methylation, proteomic or genomic",
+      "longitudinal clinical measurements and treatment history",
+      "imaging-derived phenotypes",
+      "outcome data such as survival or exacerbation counts",
+      "batch and site metadata for confounder control"
+    ],
+    "outputs": [
+      "Subtype assignments with assignment confidence",
+      "molecular and clinical features distinguishing each subtype",
+      "survival or trajectory differences between subtypes",
+      "replication statistics in the validation cohort",
+      "a classifier that assigns new patients to a subtype"
+    ],
+    "dataRequirements": "Requires matched multi-modal data on the same patients, an independent replication cohort, and recorded batch and site variables; unmeasured batch effects are the most common source of spurious clusters, and small cohorts cannot support more than a handful of distinguishable subtypes.",
+    "toolIds": [
+      "tool-scanpy",
+      "tool-scikit-learn",
+      "tool-bioconductor",
+      "tool-r",
+      "tool-statsmodels",
+      "tool-seurat"
+    ],
+    "metrics": [
+      "Cluster stability under resampling (consensus index)",
+      "silhouette and gap statistic",
+      "replication rate of subtype labels in an external cohort",
+      "log-rank separation of outcome curves",
+      "proportion of variance explained by batch versus subtype"
+    ],
+    "limitations": [
+      "Clustering always returns clusters; nothing in the algorithm distinguishes real biology from batch structure",
+      "The number of subtypes is a modeling choice, and different reasonable choices yield incompatible taxonomies",
+      "Clusters defined on molecular data often fail to replicate because assay platforms differ between cohorts",
+      "A prognostic subtype is not a predictive one: subgroup treatment effects need randomized evidence",
+      "Subtype labels can entrench inequity if cohorts under-represent some populations"
+    ],
+    "exampleProject": "Using a public multi-omic cancer cohort, fuse expression and methylation similarity networks, run consensus clustering across two to eight clusters, then test whether the chosen clustering replicates in a second cohort and whether it separates survival after adjusting for stage and age.",
+    "alternatives": [
+      "Supervised risk models when a well-defined outcome already exists and subtypes are not the goal",
+      "Mechanistic pathway models that define subgroups a priori from biology",
+      "Clinical phenotype-based classification agreed by expert consensus"
+    ],
+    "industryIds": [
+      "industry-healthcare",
+      "industry-pharmaceuticals",
+      "industry-hospitals",
+      "industry-biotechnology",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-predict-protein-ligand-binding-affinity",
+    "slug": "predict-protein-ligand-binding-affinity",
+    "title": "Predict how strongly a molecule binds a protein",
+    "theme": "health-and-medicine",
+    "description": "Deciding which compounds to synthesize depends on predicting binding affinity to a target protein. Docking scores, physics-based free-energy calculations and machine-learned scoring functions trade accuracy against throughput, and the right choice depends on how many compounds must be ranked and how closely related they are.",
+    "synonyms": [
+      "How do I predict binding affinity of a compound to a protein?",
+      "molecular docking virtual screening",
+      "free energy perturbation binding affinity",
+      "scoring function machine learning protein ligand",
+      "structure based drug design affinity prediction",
+      "MM/PBSA binding energy"
+    ],
+    "keywords": [
+      "molecular docking",
+      "free energy perturbation",
+      "scoring function",
+      "virtual screening",
+      "binding affinity",
+      "structure-based design"
+    ],
+    "disciplineIds": [
+      "discipline-computational-drug-design",
+      "discipline-computational-structural-biology",
+      "discipline-computational-medicinal-chemistry",
+      "discipline-molecular-dynamics",
+      "discipline-computational-biophysics"
+    ],
+    "methodIds": [
+      "method-molecular-simulation",
+      "method-machine-learning",
+      "method-monte-carlo-simulation",
+      "method-statistical-inference"
+    ],
+    "approaches": [
+      "Dock large libraries with empirical scoring functions to triage, accepting that ranking within actives is unreliable",
+      "Run alchemical free-energy calculations for congeneric series where relative affinities matter and a reliable binding pose is known",
+      "Train machine-learned scoring functions on curated structure-affinity data with target-aware splits to avoid memorizing protein families",
+      "Validate any pipeline retrospectively on known actives and property-matched decoys for the same target before prospective use"
+    ],
+    "algorithms": [
+      "AutoDock Vina empirical scoring and search",
+      "free energy perturbation and thermodynamic integration with replica exchange",
+      "MM/PBSA and MM/GBSA endpoint estimates",
+      "graph neural network and 3D convolutional scoring functions",
+      "ensemble docking over multiple receptor conformations"
+    ],
+    "inputs": [
+      "Protein structure, experimental or predicted, with assigned protonation states",
+      "ligand structures with reasonable tautomers and stereochemistry",
+      "binding-site definition",
+      "force-field parameters for ligand and protein",
+      "experimental affinity data for calibration and testing"
+    ],
+    "outputs": [
+      "Ranked compound lists with predicted scores or free energies",
+      "predicted binding poses",
+      "relative binding free energies within a series with statistical error bars",
+      "per-residue interaction analysis",
+      "retrospective enrichment metrics for the pipeline"
+    ],
+    "dataRequirements": "Needs a reliable receptor structure for the relevant conformational state, consistently measured affinity data from a single assay type, and property-matched decoys for honest enrichment testing; mixing IC50 values across assays introduces noise larger than the differences being predicted.",
+    "toolIds": [
+      "tool-autodock-vina",
+      "tool-gromacs",
+      "tool-openmm",
+      "tool-rdkit",
+      "tool-pymol",
+      "tool-pytorch",
+      "tool-ase"
+    ],
+    "metrics": [
+      "Enrichment factor and area under the ROC curve in retrospective screening",
+      "Spearman correlation with measured affinity",
+      "mean unsigned error of relative free energies in kilocalories per mole",
+      "pose prediction success rate by root-mean-square deviation",
+      "statistical error from replicate free-energy runs"
+    ],
+    "limitations": [
+      "Docking scores correlate weakly with affinity; they are triage filters, not predictors of potency",
+      "Free-energy methods are accurate only for congeneric series with a correct, stable binding pose and ample sampling",
+      "Protein flexibility, water networks and protonation changes on binding are poorly treated by fast methods",
+      "Machine-learned scoring functions often exploit protein-family or ligand-size shortcuts and collapse on new targets",
+      "Public affinity data mix assay formats and conditions, capping achievable correlation regardless of method"
+    ],
+    "exampleProject": "Pick a target with many measured inhibitors, dock the actives together with property-matched decoys, compute the enrichment factor, then run relative free-energy perturbation on a ten-compound congeneric subset and compare the mean unsigned error against the docking-score ranking.",
+    "alternatives": [
+      "Ligand-based QSAR and similarity searching when no structure is available",
+      "Pharmacophore screening for scaffold hopping",
+      "Experimental fragment screening and surface plasmon resonance when throughput allows"
+    ],
+    "industryIds": [
+      "industry-pharmaceuticals",
+      "industry-biotechnology",
+      "industry-chemicals",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-model-tumor-growth-and-therapy-response",
+    "slug": "model-tumor-growth-and-therapy-response",
+    "title": "Model tumor growth and therapy response",
+    "theme": "health-and-medicine",
+    "description": "Tumors grow, respond and relapse under treatment in ways that depend on proliferation rates, nutrient limits and the fraction of resistant cells. Ordinary differential equation, agent-based and reaction-diffusion models fitted to volume or biomarker trajectories test dosing schedules and explain why resistance emerges when it does.",
+    "synonyms": [
+      "How do I model tumor growth under chemotherapy?",
+      "tumor growth model fitting",
+      "resistance evolution model cancer",
+      "agent-based tumor microenvironment simulation",
+      "adaptive therapy scheduling model",
+      "Gompertz logistic tumor kinetics"
+    ],
+    "keywords": [
+      "tumor growth kinetics",
+      "drug resistance",
+      "adaptive therapy",
+      "agent-based model",
+      "reaction-diffusion",
+      "clonal evolution"
+    ],
+    "disciplineIds": [
+      "discipline-computational-oncology",
+      "discipline-computational-disease-modeling",
+      "discipline-mathematical-biology",
+      "discipline-computational-systems-pharmacology",
+      "discipline-computational-cellular-biology"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-agent-based-modeling",
+      "method-stochastic-modeling",
+      "method-statistical-inference",
+      "method-multiscale-modeling"
+    ],
+    "approaches": [
+      "Fit exponential, logistic and Gompertz growth laws to longitudinal volume data and compare them by information criteria rather than assuming one",
+      "Extend to two-population models with sensitive and resistant compartments to reproduce response followed by relapse",
+      "Use agent-based or reaction-diffusion models when spatial structure, hypoxia gradients or invasion fronts drive the question",
+      "Couple a pharmacokinetic model of the drug to the kill term so that schedule, not just total dose, affects the prediction"
+    ],
+    "algorithms": [
+      "nonlinear least squares and mixed-effects fitting of growth laws",
+      "branching-process models of resistant-clone emergence",
+      "Gillespie simulation of stochastic clonal dynamics",
+      "hybrid discrete-continuum agent-based tumor models",
+      "optimal control for dose scheduling"
+    ],
+    "inputs": [
+      "Longitudinal tumor volume or biomarker measurements",
+      "treatment schedule with doses and timing",
+      "pharmacokinetic parameters for the agent",
+      "histology or imaging evidence of hypoxia and vasculature for spatial models",
+      "sequencing data on subclonal composition where available"
+    ],
+    "outputs": [
+      "Fitted growth and kill parameters with confidence intervals",
+      "predicted response and relapse trajectories",
+      "estimated resistant-fraction at diagnosis",
+      "comparison of dosing schedules on time to progression",
+      "spatial maps of cell density and oxygen for spatial models"
+    ],
+    "dataRequirements": "Needs at least four to six well-spaced volume measurements per subject for growth-law identifiability, accurate treatment timing, and ideally pre- and post-treatment sequencing to constrain resistant fractions; single measurement pairs cannot distinguish competing growth models.",
+    "toolIds": [
+      "tool-scipy",
+      "tool-copasi",
+      "tool-mesa",
+      "tool-pymc",
+      "tool-tellurium",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "Fit quality by Akaike information criterion across candidate growth laws",
+      "prediction error on held-out follow-up measurements",
+      "parameter identifiability from profile likelihood",
+      "agreement of predicted and observed time to progression",
+      "robustness of schedule rankings to parameter uncertainty"
+    ],
+    "limitations": [
+      "Volume trajectories rarely identify both growth and kill parameters; the likelihood surface has long flat valleys",
+      "Imaging-derived volume has large measurement error, especially for irregular or infiltrative tumors",
+      "Model structure dominates the conclusion: logistic and Gompertz fits give different extrapolations from the same data",
+      "Immune interactions and microenvironment remodeling are usually omitted yet shape real response",
+      "Schedule conclusions from such models are hypotheses requiring clinical trial evidence, not treatment recommendations"
+    ],
+    "exampleProject": "Fit exponential, logistic and Gompertz models to a public longitudinal xenograft tumor volume dataset, compare them by corrected Akaike information criterion, then add a resistant subpopulation and test whether the two-population model explains post-treatment regrowth better than a single-population model with time-varying kill rate.",
+    "alternatives": [
+      "Statistical survival modeling of progression without mechanistic growth dynamics",
+      "Radiomic machine-learning response prediction from baseline imaging",
+      "Quantitative systems pharmacology models when the mechanism of action is well characterized"
+    ],
+    "industryIds": [
+      "industry-pharmaceuticals",
+      "industry-hospitals",
+      "industry-healthcare",
+      "industry-biotechnology",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-accelerate-mri-reconstruction",
+    "slug": "accelerate-mri-reconstruction",
+    "title": "Reconstruct images from undersampled MRI data",
+    "theme": "health-and-medicine",
+    "description": "Magnetic resonance scans are slow because k-space must be sampled densely. Reconstructing diagnostic images from deliberately undersampled measurements is an ill-posed inverse problem solved with compressed sensing, parallel imaging and learned reconstruction networks, with artifact behavior rather than average error determining clinical acceptability.",
+    "synonyms": [
+      "How do I reconstruct an MRI image from undersampled k-space?",
+      "compressed sensing MRI reconstruction",
+      "parallel imaging SENSE GRAPPA",
+      "deep learning image reconstruction MRI",
+      "accelerated MRI artifact",
+      "inverse problem image reconstruction"
+    ],
+    "keywords": [
+      "k-space",
+      "compressed sensing",
+      "parallel imaging",
+      "inverse problem",
+      "regularization",
+      "image reconstruction"
+    ],
+    "disciplineIds": [
+      "discipline-computational-biomedical-imaging",
+      "discipline-computational-radiology",
+      "discipline-computational-signal-processing",
+      "discipline-deep-learning",
+      "discipline-computational-inference"
+    ],
+    "methodIds": [
+      "method-inverse-problems",
+      "method-signal-processing",
+      "method-machine-learning",
+      "method-numerical-methods",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Model acquisition as a linear operator combining coil sensitivities, Fourier sampling and noise, then solve a regularized least-squares problem",
+      "Use sparsity in wavelet or total-variation domains with incoherent undersampling for compressed sensing",
+      "Unroll an iterative solver into a trainable network that alternates data-consistency steps with learned denoising",
+      "Stress-test reconstructions on pathology absent from the training distribution, since learned priors can hallucinate plausible anatomy"
+    ],
+    "algorithms": [
+      "iterative soft thresholding and FISTA",
+      "alternating direction method of multipliers with total-variation regularization",
+      "SENSE and GRAPPA parallel-imaging reconstruction",
+      "variational networks and unrolled gradient-descent networks",
+      "ESPIRiT coil sensitivity estimation"
+    ],
+    "inputs": [
+      "Raw multi-coil k-space data with sampling trajectory",
+      "coil sensitivity maps or calibration region",
+      "noise covariance estimate",
+      "fully sampled reference scans for training and evaluation",
+      "acquisition parameters: field strength, sequence, resolution"
+    ],
+    "outputs": [
+      "Reconstructed magnitude and phase images",
+      "residual aliasing and artifact maps",
+      "quantitative error metrics against the fully sampled reference",
+      "uncertainty maps where the method provides them",
+      "achievable acceleration factor at a stated image-quality level"
+    ],
+    "dataRequirements": "Needs raw k-space rather than vendor-reconstructed images, fully sampled references for supervised training and honest evaluation, and a sampling pattern recorded exactly; training sets must include the pathologies the model will encounter or the learned prior will suppress them.",
+    "toolIds": [
+      "tool-monai",
+      "tool-pytorch",
+      "tool-simpleitk",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-scikit-image"
+    ],
+    "metrics": [
+      "Structural similarity index and peak signal-to-noise ratio against fully sampled reference",
+      "radiologist-scored diagnostic quality",
+      "detection sensitivity for small lesions at each acceleration factor",
+      "residual data-consistency error",
+      "artifact incidence on out-of-distribution pathology"
+    ],
+    "limitations": [
+      "Average error metrics reward smooth images and hide exactly the small focal findings that matter clinically",
+      "Learned priors can synthesize anatomically plausible structure that was never measured",
+      "Models trained at one field strength, coil configuration or sequence generalize poorly to another",
+      "Fully sampled references are themselves imperfect and scarce for moving anatomy",
+      "Clinical deployment requires reader studies and regulatory clearance, which image-quality metrics do not substitute for"
+    ],
+    "exampleProject": "Using a public raw k-space knee dataset, retrospectively undersample at acceleration factors four and eight, reconstruct with total-variation compressed sensing and with an unrolled variational network, then compare structural similarity alongside a focused visual check of whether small cartilage lesions survive each reconstruction.",
+    "alternatives": [
+      "Longer fully sampled acquisitions when scan time permits",
+      "Dictionary-learning and low-rank plus sparse reconstructions for dynamic imaging",
+      "Hardware-side acceleration through more coil channels or simultaneous multislice excitation"
+    ],
+    "industryIds": [
+      "industry-medical-devices",
+      "industry-hospitals",
+      "industry-healthcare",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-detect-clinical-deterioration-early",
+    "slug": "detect-clinical-deterioration-early",
+    "title": "Detect patient deterioration early from monitoring data",
+    "theme": "health-and-medicine",
+    "description": "Vital signs and laboratory values often drift for hours before a patient arrests or develops septic shock. Time-series models over electronic health record and monitor streams produce early-warning scores, but their value depends on alert burden, lead time and whether performance holds across wards and populations.",
+    "synonyms": [
+      "How do I build an early warning score for patient deterioration?",
+      "sepsis prediction from vital signs",
+      "clinical deterioration machine learning",
+      "early warning score validation",
+      "time series model ICU monitoring",
+      "alarm fatigue prediction model"
+    ],
+    "keywords": [
+      "early warning score",
+      "sepsis",
+      "time-series classification",
+      "alert burden",
+      "electronic health records",
+      "clinical prediction model"
+    ],
+    "disciplineIds": [
+      "discipline-computational-clinical-medicine",
+      "discipline-biomedical-informatics",
+      "discipline-computational-time-series-analysis",
+      "discipline-computational-diagnostics",
+      "discipline-healthcare-systems-modeling"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-time-series-modeling",
+      "method-statistical-inference",
+      "method-signal-processing"
+    ],
+    "approaches": [
+      "Define the outcome and prediction horizon precisely, excluding information recorded after the clinical decision point",
+      "Engineer features from irregularly sampled vitals and labs using last-value, trend and missingness indicators, or model them with recurrent and attention architectures",
+      "Calibrate the score and choose an operating point by alerts per patient-day and number needed to evaluate, not by area under the curve",
+      "Validate temporally and across sites, and monitor for drift after deployment"
+    ],
+    "algorithms": [
+      "gradient-boosted trees on time-windowed features",
+      "long short-term memory and temporal convolutional networks",
+      "Cox and discrete-time survival models for time-to-event framing",
+      "label-shift and calibration correction methods",
+      "SHAP-style attribution for clinician-facing explanation"
+    ],
+    "inputs": [
+      "Time-stamped vital signs and laboratory results",
+      "medication administration and intervention records",
+      "outcome labels with exact onset times",
+      "ward, unit and shift metadata",
+      "demographics for subgroup fairness evaluation"
+    ],
+    "outputs": [
+      "Continuously updated risk scores per patient",
+      "predicted time to deterioration",
+      "alert lists with contributing factors",
+      "alert burden and number needed to evaluate at each threshold",
+      "subgroup performance and calibration reports"
+    ],
+    "dataRequirements": "Needs high-frequency time-stamped clinical data with reliable outcome onset times and documented treatment timing; label definitions drive results more than model choice, and treatment-related censoring means patients who were successfully rescued look like negatives.",
+    "toolIds": [
+      "tool-pandas",
+      "tool-scikit-learn",
+      "tool-pytorch",
+      "tool-sktime",
+      "tool-xgboost",
+      "tool-statsmodels"
+    ],
+    "metrics": [
+      "Area under the precision-recall curve at a fixed prediction horizon",
+      "median lead time before the event",
+      "alerts per 1000 patient-days",
+      "number needed to evaluate per true positive",
+      "calibration slope and intercept",
+      "performance by ward and demographic subgroup"
+    ],
+    "limitations": [
+      "Treatment paradox: effective early intervention removes the event the model was trained to predict, penalizing the best care",
+      "Measurement frequency is itself a signal, so models learn that sicker patients are measured more rather than learning physiology",
+      "Area under the ROC curve looks excellent while positive predictive value at usable thresholds remains very low",
+      "Scores degrade when documentation practice, staffing or case mix changes, often without anyone noticing",
+      "Early-warning tools support escalation protocols and trained clinical judgement; they do not diagnose or direct treatment"
+    ],
+    "exampleProject": "Using a public intensive-care database, define sepsis onset by a published consensus rule, build a gradient-boosted model on six-hour feature windows with strict exclusion of post-onset data, then report precision-recall performance, median lead time, and alerts per 1000 patient-days at three thresholds, with a temporal validation split.",
+    "alternatives": [
+      "Published rule-based scores such as track-and-trigger charts, which are transparent and need no training data",
+      "Physiological state-space models of cardiorespiratory signals",
+      "Structured human surveillance rounds where data infrastructure does not support modeling"
+    ],
+    "industryIds": [
+      "industry-hospitals",
+      "industry-healthcare",
+      "industry-medical-devices",
+      "industry-public-health"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-measure-health-disparities",
+    "slug": "measure-health-disparities",
+    "title": "Measure and explain health disparities between populations",
+    "theme": "health-and-medicine",
+    "description": "Health outcomes differ systematically by income, geography, race and access to care, and policy needs more than a difference in means. Small-area estimation, decomposition methods and causal inference separate how much of a gap reflects composition, access, environment or care quality, with explicit attention to confounding and measurement bias.",
+    "synonyms": [
+      "How do I measure health inequality between neighborhoods?",
+      "health disparities statistical analysis",
+      "small area estimation of disease prevalence",
+      "decomposition of health outcome gaps",
+      "social determinants of health modeling",
+      "spatial inequity analysis healthcare access"
+    ],
+    "keywords": [
+      "health equity",
+      "small-area estimation",
+      "decomposition analysis",
+      "social determinants",
+      "spatial statistics",
+      "access to care"
+    ],
+    "disciplineIds": [
+      "discipline-computational-social-epidemiology",
+      "discipline-computational-population-health",
+      "discipline-computational-health-policy",
+      "discipline-spatial-statistics",
+      "discipline-computational-health-services-research"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-causal-inference",
+      "method-spatial-modeling",
+      "method-information-theory"
+    ],
+    "approaches": [
+      "Estimate small-area outcome rates with hierarchical Bayesian models that borrow strength across areas and shrink noisy small counts",
+      "Decompose gaps into explained and unexplained components with Oaxaca-Blinder or its nonlinear extensions",
+      "Model spatial access with travel-time-based accessibility measures rather than straight-line distance",
+      "Use quasi-experimental designs when evaluating a policy, and state the identifying assumption explicitly"
+    ],
+    "algorithms": [
+      "Besag-York-Mollie spatial conditional autoregressive models",
+      "Oaxaca-Blinder and Kitagawa decomposition",
+      "two-step floating catchment area accessibility",
+      "difference-in-differences and synthetic control estimators",
+      "concentration index and slope index of inequality"
+    ],
+    "inputs": [
+      "Georeferenced outcome or prevalence data with denominators",
+      "socioeconomic and demographic covariates by area",
+      "provider locations, capacity and transport networks",
+      "policy implementation dates and boundaries",
+      "survey weights and sampling design information"
+    ],
+    "outputs": [
+      "Smoothed small-area outcome estimates with credible intervals",
+      "inequality indices with uncertainty",
+      "decomposition of the gap into contributing factors",
+      "accessibility surfaces and underserved-area maps",
+      "estimated policy effects with assumption checks"
+    ],
+    "dataRequirements": "Requires outcome data with consistent area denominators, covariates measured at the same geography, and documented boundary changes over time; self-reported race and ethnicity categories differ between data systems, and area-level inference must not be read as individual-level risk.",
+    "toolIds": [
+      "tool-pysal",
+      "tool-geopandas",
+      "tool-r",
+      "tool-pymc",
+      "tool-statsmodels",
+      "tool-qgis",
+      "tool-dowhy"
+    ],
+    "metrics": [
+      "Posterior predictive fit of the small-area model",
+      "width of credible intervals for sparse areas",
+      "share of the gap explained by measured factors",
+      "sensitivity of policy estimates to unmeasured confounding",
+      "stability of findings across geographic aggregation levels"
+    ],
+    "limitations": [
+      "The modifiable areal unit problem means conclusions change with the chosen geography, and no aggregation is neutral",
+      "Ecological inference fallacies are easy: area-level associations need not hold for individuals",
+      "Administrative data systematically under-count people with least access to care, which is the group of interest",
+      "Decomposition attributes a gap to measured covariates that are themselves consequences of the same structural causes",
+      "Publishing fine-grained disparity estimates can stigmatize communities or risk re-identification in small populations"
+    ],
+    "exampleProject": "Combine a public county-level chronic disease prevalence dataset with census socioeconomic covariates, fit a spatial conditional autoregressive model to smooth small-county estimates, compute the slope index of inequality by deprivation decile, then decompose the gap between the highest and lowest deciles into demographic composition and residual components.",
+    "alternatives": [
+      "Direct survey estimates with design-based standard errors where samples are large enough",
+      "Microsimulation of population health under alternative policy scenarios",
+      "Qualitative and community-participatory assessment where quantitative data are too sparse to support inference"
+    ],
+    "industryIds": [
+      "industry-public-health",
+      "industry-government",
+      "industry-healthcare",
+      "industry-insurance",
+      "industry-hospitals"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-simulate-joint-and-muscle-loading",
+    "slug": "simulate-joint-and-muscle-loading",
+    "title": "Simulate joint and muscle loading in movement",
+    "theme": "health-and-medicine",
+    "description": "Clinicians and implant designers need the forces inside joints, which cannot be measured directly in living people. Musculoskeletal models combine motion capture, ground reaction forces and anatomical geometry, solving inverse dynamics and muscle redundancy to estimate muscle and joint contact forces during walking or other tasks.",
+    "synonyms": [
+      "How do I estimate forces inside a knee joint during walking?",
+      "musculoskeletal model inverse dynamics",
+      "muscle force estimation static optimization",
+      "gait analysis simulation",
+      "joint contact force prediction",
+      "biomechanics simulation of movement"
+    ],
+    "keywords": [
+      "inverse dynamics",
+      "muscle redundancy",
+      "joint contact force",
+      "gait analysis",
+      "static optimization",
+      "musculoskeletal model"
+    ],
+    "disciplineIds": [
+      "discipline-computational-musculoskeletal-modeling",
+      "discipline-computational-biomechanics",
+      "discipline-computational-rehabilitation-engineering",
+      "discipline-computational-multibody-dynamics",
+      "discipline-computational-motor-control"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-mathematical-optimization",
+      "method-numerical-methods",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Scale a generic musculoskeletal model to the subject using marker-based anthropometry, then compute joint angles by inverse kinematics",
+      "Solve inverse dynamics for net joint moments from measured kinematics and ground reaction forces",
+      "Resolve muscle redundancy by static optimization or computed muscle control under a physiologically motivated cost",
+      "Validate against measured electromyography timing and, where available, instrumented-implant contact force data"
+    ],
+    "algorithms": [
+      "inverse kinematics by weighted least squares marker tracking",
+      "Newton-Euler recursive inverse dynamics",
+      "static optimization minimizing summed muscle activation squared",
+      "computed muscle control and direct collocation forward simulation",
+      "Hill-type muscle-tendon force-length-velocity models"
+    ],
+    "inputs": [
+      "Three-dimensional marker trajectories from motion capture",
+      "ground reaction forces and moments from force plates",
+      "subject anthropometry and segment inertial parameters",
+      "electromyography signals for validation",
+      "medical imaging for subject-specific bone geometry where available"
+    ],
+    "outputs": [
+      "Joint angle and moment trajectories",
+      "estimated individual muscle forces and activations",
+      "joint contact force magnitudes and directions",
+      "muscle-tendon lengths and moment arms through the cycle",
+      "sensitivity of estimates to model scaling and cost-function choice"
+    ],
+    "dataRequirements": "Needs synchronized marker and force-plate data with clean foot strikes, careful marker placement, and subject anthropometry; soft-tissue artifact and marker misplacement dominate joint-angle error, and electromyography is needed to judge whether the predicted activation pattern is plausible at all.",
+    "toolIds": [
+      "tool-mujoco",
+      "tool-pybullet",
+      "tool-drake",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-casadi",
+      "tool-matplotlib"
+    ],
+    "metrics": [
+      "Root-mean-square error of predicted versus measured joint angles",
+      "residual forces and moments from the dynamic consistency check",
+      "correlation of predicted activation with measured electromyography onset and offset",
+      "agreement with instrumented-implant contact forces",
+      "sensitivity of muscle forces to the optimization cost"
+    ],
+    "limitations": [
+      "Muscle redundancy is mathematically indeterminate; the chosen cost function, not the data, decides the force distribution",
+      "Soft-tissue artifact moves markers relative to bone, biasing joint kinematics especially at the hip",
+      "Generic models scaled by height and mass misrepresent individual muscle paths and moment arms",
+      "Co-contraction is systematically underestimated by minimum-effort cost functions",
+      "Validation against in-vivo joint force is possible only in the few patients with instrumented implants"
+    ],
+    "exampleProject": "Take a public gait dataset with synchronized markers and force plates, scale a generic lower-limb model, run inverse kinematics and inverse dynamics, then compare muscle forces from static optimization under a sum-of-activations-squared cost against a sum-of-cubed-activations cost and report how much knee contact force changes.",
+    "alternatives": [
+      "Direct electromyography-driven forward models that bypass redundancy resolution by using measured activation",
+      "Simplified two-dimensional sagittal models for teaching and rapid screening",
+      "Instrumented implants and in-vivo load cells in the rare cases where they are available"
+    ],
+    "industryIds": [
+      "industry-medical-devices",
+      "industry-hospitals",
+      "industry-healthcare",
+      "industry-robotics",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-decode-neural-signals-for-assistive-devices",
+    "slug": "decode-neural-signals-for-assistive-devices",
+    "title": "Decode neural signals to control assistive devices",
+    "theme": "health-and-medicine",
+    "description": "People with paralysis can control cursors and prostheses if intended movement can be read out from neural or muscle activity. Decoders map spike trains, local field potentials, electroencephalography or electromyography to control signals, and must stay accurate as recordings drift from day to day.",
+    "synonyms": [
+      "How does a brain-computer interface decode movement intention?",
+      "neural decoding for prosthetic control",
+      "EEG motor imagery classification",
+      "spike train decoding Kalman filter",
+      "EMG pattern recognition prosthesis",
+      "brain computer interface signal processing"
+    ],
+    "keywords": [
+      "neural decoding",
+      "brain-computer interface",
+      "motor imagery",
+      "Kalman filter decoder",
+      "electromyography",
+      "nonstationarity"
+    ],
+    "disciplineIds": [
+      "discipline-computational-neural-engineering",
+      "discipline-computational-neuroscience",
+      "discipline-computational-motor-control",
+      "discipline-computational-signal-processing",
+      "discipline-computational-rehabilitation-engineering"
+    ],
+    "methodIds": [
+      "method-signal-processing",
+      "method-machine-learning",
+      "method-statistical-inference",
+      "method-control-theory"
+    ],
+    "approaches": [
+      "Extract features: spike counts in short bins, band power in sensorimotor rhythms, or envelope features from electromyography",
+      "Fit a linear state-space decoder such as a Kalman filter mapping neural state to velocity, which remains a strong baseline",
+      "Train deep sequence models when enough calibration data exist, with explicit day-to-day domain adaptation",
+      "Close the loop: evaluate with the user actively controlling the device, since offline accuracy overstates online usability"
+    ],
+    "algorithms": [
+      "Kalman and unscented Kalman filter decoders",
+      "common spatial patterns with linear discriminant analysis for motor imagery",
+      "recurrent and temporal convolutional decoders",
+      "latent-space alignment and manifold stabilization for cross-day transfer",
+      "Wiener cascade filters for electromyography-driven control"
+    ],
+    "inputs": [
+      "Multichannel neural or muscle recordings with timestamps",
+      "synchronized kinematics or task targets during calibration",
+      "electrode impedance and channel quality logs",
+      "task and trial structure metadata",
+      "user feedback on control quality during closed-loop sessions"
+    ],
+    "outputs": [
+      "Continuous decoded control signals such as velocity or grip force",
+      "discrete intent classifications",
+      "decoder parameters and recalibration schedule",
+      "closed-loop task performance measures",
+      "channel-level contribution and dropout diagnostics"
+    ],
+    "dataRequirements": "Needs synchronized neural and behavioral recordings with millisecond alignment, multiple sessions to characterize drift, and careful artifact logging; electroencephalography requires rigorous rejection of eye and muscle artifacts, and human recordings require ethics approval and informed consent.",
+    "toolIds": [
+      "tool-mne-python",
+      "tool-brian2",
+      "tool-pytorch",
+      "tool-scikit-learn",
+      "tool-scipy",
+      "tool-ros-2"
+    ],
+    "metrics": [
+      "Offline decoding correlation or classification accuracy",
+      "closed-loop task success rate and time to target",
+      "information transfer rate",
+      "performance retention across days without recalibration",
+      "robustness to simulated channel loss"
+    ],
+    "limitations": [
+      "Offline accuracy correlates weakly with closed-loop usability because the user adapts to the decoder in the loop",
+      "Recordings are nonstationary: electrode micromotion and tissue response change the signal within and across days",
+      "Electroencephalography decoders are easily contaminated by eye, jaw and neck muscle artifacts that mimic intent",
+      "Calibration time competes directly with usable time for the person relying on the device",
+      "Results come from small cohorts, often a handful of participants, limiting generality; clinical use is investigational and tightly regulated"
+    ],
+    "exampleProject": "Using a public motor-imagery electroencephalography dataset, implement a common-spatial-pattern plus linear discriminant pipeline as a baseline and a compact convolutional network, then evaluate both within-session and across-session to quantify the accuracy lost to day-to-day drift and how much recalibration data recovers it.",
+    "alternatives": [
+      "Residual-muscle electromyography control, which is simpler and far more robust where muscles remain",
+      "Eye-tracking and switch-based access methods as reliable fallbacks",
+      "Shared autonomy where the device handles low-level control and the decoder supplies only high-level intent"
+    ],
+    "industryIds": [
+      "industry-medical-devices",
+      "industry-healthcare",
+      "industry-robotics",
+      "industry-hospitals",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-allocate-scarce-donor-organs",
+    "slug": "allocate-scarce-donor-organs",
+    "title": "Allocate scarce donor organs fairly and efficiently",
+    "theme": "health-and-medicine",
+    "description": "Transplant systems must match a few donor organs to many waiting candidates while balancing survival benefit, waiting time, and equity across regions and blood types. Simulation of the waiting list plus matching and optimization models let policymakers test an allocation rule before it affects real patients.",
+    "synonyms": [
+      "How are donor organs allocated to patients?",
+      "kidney exchange matching algorithm",
+      "transplant allocation policy simulation",
+      "organ allocation fairness optimization",
+      "waiting list simulation model",
+      "paired kidney donation optimization"
+    ],
+    "keywords": [
+      "organ allocation",
+      "kidney exchange",
+      "matching",
+      "waiting list simulation",
+      "equity",
+      "survival benefit"
+    ],
+    "disciplineIds": [
+      "discipline-healthcare-operations-research",
+      "discipline-computational-health-policy",
+      "discipline-computational-operations-research",
+      "discipline-healthcare-systems-modeling",
+      "discipline-computational-mechanism-design"
+    ],
+    "methodIds": [
+      "method-discrete-event-simulation",
+      "method-mathematical-optimization",
+      "method-stochastic-modeling",
+      "method-game-theory",
+      "method-statistical-inference"
+    ],
+    "approaches": [
+      "Simulate the waiting list as a discrete-event system with stochastic arrivals, organ offers, acceptance behavior and death while waiting",
+      "Formulate kidney exchange as a cycle-and-chain packing problem on a compatibility graph and solve with integer programming",
+      "Estimate survival benefit with competing-risks models and rank candidates by expected benefit rather than waiting time alone",
+      "Score every candidate policy on both efficiency and distributional outcomes across geography, blood type and sensitization"
+    ],
+    "algorithms": [
+      "integer programming for cycle and chain packing in kidney exchange",
+      "deferred-acceptance and top trading cycle mechanisms",
+      "competing-risks survival models for benefit estimation",
+      "discrete-event simulation of offer and acceptance sequences",
+      "multi-objective scalarization and lexicographic optimization"
+    ],
+    "inputs": [
+      "Historical waiting list registrations with outcomes",
+      "donor organ arrival records and organ quality indices",
+      "compatibility data: blood type, tissue typing, panel reactive antibody",
+      "center-level acceptance behavior",
+      "post-transplant survival data for benefit models"
+    ],
+    "outputs": [
+      "Projected transplant counts and waiting-list mortality per policy",
+      "matching solutions with cycles and chains identified",
+      "equity metrics across regions and candidate groups",
+      "expected survival benefit distribution",
+      "sensitivity of outcomes to acceptance-behavior assumptions"
+    ],
+    "dataRequirements": "Requires registry-grade waiting list and outcome data with consistent definitions over time, organ quality and compatibility attributes, and center acceptance behavior; policy changes during the data period must be modeled explicitly rather than treated as one regime.",
+    "toolIds": [
+      "tool-simpy",
+      "tool-or-tools",
+      "tool-gurobi",
+      "tool-pyomo",
+      "tool-r",
+      "tool-pandas",
+      "tool-networkx"
+    ],
+    "metrics": [
+      "Number of transplants performed",
+      "waiting-list mortality rate",
+      "median waiting time by candidate group",
+      "equity measures such as the ratio of access rates between groups",
+      "expected life-years gained",
+      "simulation calibration error against historical outcomes"
+    ],
+    "limitations": [
+      "Acceptance behavior is strategic and responds to the policy being evaluated, breaking the simulation's assumption of fixed behavior",
+      "Survival benefit models extrapolate to candidate-organ combinations rarely observed, where they are least reliable",
+      "Efficiency and equity objectives genuinely conflict; optimization cannot resolve the value judgement",
+      "Registry data reflect historical access inequities, so models trained on them can perpetuate those patterns",
+      "Allocation policy is set through public and ethical deliberation; modeling informs that process rather than deciding it"
+    ],
+    "exampleProject": "Build a discrete-event simulation of a kidney waiting list with published arrival and mortality rates, implement two allocation rules (longest waiting time versus estimated survival benefit), and compare total life-years gained alongside access rates for highly sensitized candidates under each rule.",
+    "alternatives": [
+      "Pure points-based scoring rules set by committee, transparent but not optimized",
+      "Market-design mechanisms with explicit incentive-compatibility guarantees",
+      "Expanding supply through donation-rate interventions rather than reallocating a fixed pool"
+    ],
+    "industryIds": [
+      "industry-hospitals",
+      "industry-healthcare",
+      "industry-government",
+      "industry-public-health",
+      "industry-insurance"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  }
+]

@@ -1,0 +1,289 @@
+{
+  "id": "discipline-computational-statistical-mechanics",
+  "slug": "computational-statistical-mechanics",
+  "name": "Computational statistical mechanics",
+  "aliases": [
+    "Computer simulation in statistical physics",
+    "Computational statistical physics"
+  ],
+  "primaryCategoryId": "category-05",
+  "categoryIds": [
+    "category-05"
+  ],
+  "summary": "Computational statistical mechanics uses Monte Carlo sampling and molecular dynamics to compute thermodynamic averages, phase transitions and fluctuations of systems with enormous numbers of interacting particles.",
+  "beginnerExplanation": "A glass of water contains more molecules than there are stars in the observable universe, so tracking each one is hopeless. Statistical mechanics instead asks about averages: temperature, pressure, whether the water freezes. Computers help by simulating a small but representative sample — a few thousand molecules or magnetic spins — and letting them jiggle and rearrange according to the rules of probability. By watching many random configurations, the computer measures average energy, magnetization or density, and can show exactly when a magnet loses its magnetism or a liquid boils.",
+  "technicalExplanation": "Equilibrium properties are ensemble averages ⟨A⟩ = Z⁻¹ Σ A e^{−βE}, which are estimated by importance sampling with Markov chain Monte Carlo (Metropolis–Hastings, heat-bath, Swendsen–Wang and Wolff cluster updates) or by time averages of molecular dynamics coupled to thermostats and barostats (Nosé–Hoover, Langevin, Parrinello–Rahman). Detailed balance and ergodicity guarantee convergence to the target distribution; statistical errors require autocorrelation analysis, binning and jackknife estimates. Near continuous phase transitions, critical slowing down motivates cluster algorithms, and finite-size scaling of Binder cumulants and susceptibilities extracts critical temperatures and exponents. Free energies, which are not simple averages, come from thermodynamic integration, umbrella sampling, histogram reweighting (WHAM, multiple histogram), Wang–Landau and parallel tempering. Non-equilibrium problems use kinetic Monte Carlo, Langevin dynamics and fluctuation theorems such as Jarzynski's equality. Lattice models (Ising, Potts, XY, lattice gases) remain the main testbeds, alongside Lennard-Jones fluids for off-lattice systems.",
+  "studies": "How macroscopic thermodynamic behavior — phase transitions, critical phenomena, response functions and fluctuations — emerges from microscopic interactions of many particles or spins, in and out of equilibrium.",
+  "uses": [
+    "Computing phase diagrams and critical exponents of lattice and continuum models",
+    "Estimating free energies and entropies that cannot be measured directly",
+    "Studying non-equilibrium processes such as nucleation, coarsening and transport",
+    "Testing approximate theories (mean field, renormalization group) against exact sampling"
+  ],
+  "problemsSolved": [
+    "Evaluating high-dimensional partition-function sums that are impossible to enumerate",
+    "Locating phase transitions and their order in model systems",
+    "Overcoming critical slowing down and free-energy barriers in sampling",
+    "Quantifying statistical uncertainty of correlated simulation data"
+  ],
+  "buildIdeas": [
+    "A Metropolis simulation of the 2D Ising model that recovers Onsager's critical temperature by finite-size scaling",
+    "A Wolff cluster algorithm comparison showing reduced autocorrelation near criticality",
+    "A Wang–Landau estimator of the density of states for a small Potts model",
+    "A Lennard-Jones fluid MD code that computes the radial distribution function"
+  ],
+  "inputs": [
+    "Interaction Hamiltonian or force field",
+    "Lattice or simulation box geometry with boundary conditions",
+    "Thermodynamic control parameters (temperature, pressure, chemical potential, field)",
+    "Number of sweeps or time steps"
+  ],
+  "outputs": [
+    "Thermodynamic averages (energy, magnetization, density, specific heat)",
+    "Correlation functions and structure factors",
+    "Phase diagrams, critical points and exponents",
+    "Free-energy differences and histograms"
+  ],
+  "howItWorks": {
+    "inputs": "A microscopic energy function, system size and ensemble parameters define the model to sample.",
+    "model": "The Boltzmann distribution of the chosen ensemble, sampled through a Markov chain or thermostatted dynamics.",
+    "processing": "Configurations are updated by local or cluster Monte Carlo moves or by integrating equations of motion, after equilibration; reweighting and enhanced sampling extend coverage.",
+    "outputs": "Averages, fluctuations and correlation functions are computed with error bars and extrapolated in system size."
+  },
+  "conceptIds": [
+    "concept-partition-function",
+    "concept-ising-model",
+    "concept-metropolis-hastings-algorithm",
+    "concept-detailed-balance",
+    "concept-finite-size-scaling",
+    "concept-langevin-dynamics",
+    "concept-renormalization-group"
+  ],
+  "mathematicalFoundationIds": [
+    "math-statistical-mechanics",
+    "math-probability-theory",
+    "math-stochastic-processes",
+    "math-thermodynamics",
+    "math-statistics"
+  ],
+  "algorithms": [
+    "Metropolis–Hastings Monte Carlo",
+    "Swendsen–Wang and Wolff cluster algorithms",
+    "Wang–Landau sampling",
+    "Parallel tempering (replica exchange)",
+    "Histogram reweighting (Ferrenberg–Swendsen, WHAM)",
+    "Kinetic Monte Carlo"
+  ],
+  "models": [
+    "Ising, Potts and XY lattice models",
+    "Lennard-Jones fluid",
+    "Lattice gas models",
+    "Hard-sphere systems"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-molecular-simulation",
+    "method-stochastic-modeling",
+    "method-statistical-inference"
+  ],
+  "industries": [
+    {
+      "id": "industry-materials-science",
+      "explanation": "Alloy ordering, magnetic transitions and adsorption isotherms are predicted from statistical-mechanical sampling of microscopic models."
+    },
+    {
+      "id": "industry-chemicals",
+      "explanation": "Phase equilibria and adsorption in porous catalysts and separation media are computed with grand-canonical Monte Carlo before plant-scale testing."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Binding free energies of drug candidates are estimated with free-energy sampling methods derived from statistical mechanics."
+    },
+    {
+      "id": "industry-scientific-research",
+      "explanation": "Model systems such as the Ising model provide exact numerical benchmarks for theories of critical phenomena across physics."
+    }
+  ],
+  "applications": [
+    "Critical-phenomena benchmarks for theory",
+    "Gas adsorption in zeolites and metal–organic frameworks",
+    "Free-energy calculations in molecular design",
+    "Nucleation and crystallization studies"
+  ],
+  "toolIds": [
+    "tool-lammps",
+    "tool-numpy",
+    "tool-numba",
+    "tool-julia",
+    "tool-cpp",
+    "tool-matplotlib"
+  ],
+  "datasets": [
+    "Exact Onsager solution of the 2D Ising model as validation reference",
+    "NIST Standard Reference Simulation Website (Lennard-Jones fluid benchmark data)"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-thermodynamics",
+      "explanation": "Statistical mechanics provides the microscopic route to the free energies that computational thermodynamics tabulates and fits."
+    },
+    {
+      "id": "discipline-computational-soft-matter-physics",
+      "explanation": "Polymer and colloid simulations rely on the same thermostatted sampling and free-energy techniques."
+    },
+    {
+      "id": "discipline-computational-many-body-physics",
+      "explanation": "Quantum Monte Carlo generalizes classical importance sampling to quantum partition functions."
+    },
+    {
+      "id": "discipline-computational-quantum-field-theory",
+      "explanation": "Lattice field theory maps quantum fields onto statistical-mechanics sampling problems in Euclidean time."
+    },
+    {
+      "id": "discipline-computational-complex-systems",
+      "explanation": "Agent and network models borrow statistical-physics tools such as phase transitions and finite-size scaling."
+    }
+  ],
+  "prerequisites": [
+    "Thermodynamics and statistical mechanics",
+    "Probability theory and Markov chains",
+    "Programming in a compiled or JIT-compiled language"
+  ],
+  "prerequisiteIds": [
+    "math-statistical-mechanics",
+    "math-probability-theory",
+    "math-stochastic-processes"
+  ],
+  "limitations": [
+    "Finite system sizes and simulation times blur sharp transitions, requiring careful extrapolation.",
+    "Sampling can be trapped by free-energy barriers and broken ergodicity, giving silently wrong averages.",
+    "Results are only as good as the model Hamiltonian or force field.",
+    "Quantum fermionic systems suffer the sign problem, limiting direct extension of these methods."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Computational physicist",
+    "Molecular simulation scientist",
+    "Materials modeling scientist",
+    "Quantitative researcher"
+  ],
+  "computationalRequirements": "Lattice models run on a workstation; high-precision critical exponents and large free-energy studies use many CPU or GPU cores for weeks.",
+  "learningResources": [
+    {
+      "title": "A Guide to Monte Carlo Simulations in Statistical Physics",
+      "type": "book",
+      "authors": [
+        "David P. Landau",
+        "Kurt Binder"
+      ]
+    },
+    {
+      "title": "Statistical Mechanics: Algorithms and Computations",
+      "type": "book",
+      "authors": [
+        "Werner Krauth"
+      ]
+    },
+    {
+      "title": "Monte Carlo Methods in Statistical Physics",
+      "type": "book",
+      "authors": [
+        "M. E. J. Newman",
+        "G. T. Barkema"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "A Guide to Monte Carlo Simulations in Statistical Physics",
+      "authors": [
+        "David P. Landau",
+        "Kurt Binder"
+      ],
+      "year": 2014,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "Equation of State Calculations by Fast Computing Machines",
+      "authors": [
+        "Nicholas Metropolis",
+        "Arianna W. Rosenbluth",
+        "Marshall N. Rosenbluth",
+        "Augusta H. Teller",
+        "Edward Teller"
+      ],
+      "year": 1953,
+      "type": "article",
+      "venue": "The Journal of Chemical Physics",
+      "doi": "10.1063/1.1699114",
+      "peerReviewed": true
+    },
+    {
+      "title": "Statistical Mechanics: Algorithms and Computations",
+      "authors": [
+        "Werner Krauth"
+      ],
+      "year": 2006,
+      "type": "book",
+      "publisher": "Oxford University Press"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Canonical ensemble average",
+      "latex": "\\langle A \\rangle = \\frac{1}{Z}\\sum_{s} A(s)\\, e^{-\\beta E(s)}, \\qquad Z = \\sum_s e^{-\\beta E(s)}",
+      "description": "Thermal average of an observable over all microstates weighted by their Boltzmann factor; Monte Carlo estimates it by sampling states with probability proportional to the weight.",
+      "variables": [
+        {
+          "symbol": "A(s)",
+          "meaning": "observable evaluated in microstate s"
+        },
+        {
+          "symbol": "E(s)",
+          "meaning": "energy of microstate s"
+        },
+        {
+          "symbol": "\\beta",
+          "meaning": "inverse temperature 1/(k_B T)"
+        },
+        {
+          "symbol": "Z",
+          "meaning": "partition function"
+        }
+      ]
+    },
+    {
+      "name": "Metropolis acceptance probability",
+      "latex": "P_{\\mathrm{acc}}(s\\to s') = \\min\\left(1, e^{-\\beta [E(s')-E(s)]}\\right)",
+      "description": "Acceptance rule that enforces detailed balance with respect to the Boltzmann distribution for symmetric proposals.",
+      "variables": [
+        {
+          "symbol": "s, s'",
+          "meaning": "current and proposed configurations"
+        },
+        {
+          "symbol": "\\beta",
+          "meaning": "inverse temperature"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-probability",
+    "engine-simulation",
+    "engine-statistical"
+  ],
+  "keywords": [
+    "Monte Carlo",
+    "Ising model",
+    "phase transition",
+    "critical exponents",
+    "free energy",
+    "partition function",
+    "ensemble"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

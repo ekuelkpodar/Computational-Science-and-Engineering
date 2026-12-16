@@ -1,0 +1,295 @@
+{
+  "id": "discipline-computational-robot-dynamics",
+  "slug": "computational-robot-dynamics",
+  "name": "Computational robot dynamics",
+  "aliases": [
+    "Robot dynamics computation",
+    "Rigid-body dynamics algorithms for robots"
+  ],
+  "primaryCategoryId": "category-28",
+  "categoryIds": [
+    "category-28"
+  ],
+  "summary": "Computational robot dynamics derives and efficiently computes the equations linking robot motion to joint torques and contact forces, for control, simulation, identification and design.",
+  "beginnerExplanation": "Moving a robot arm quickly takes much more effort than moving it slowly, and an arm stretched out feels heavier to its shoulder motor than one tucked in. Robot dynamics is the physics that explains how much force each motor must produce to create a given motion, and how the robot will move when forces are applied. Computers solve these equations hundreds or thousands of times per second so that controllers can move robots fast and accurately, simulators can predict how a walking robot falls, and engineers can choose motors that are strong enough.",
+  "technicalExplanation": "For an n-joint rigid-body robot, Euler–Lagrange or Newton–Euler formulations yield the manipulator equation M(q)q̈ + C(q,q̇)q̇ + g(q) = τ + J_cᵀλ, where M is symmetric positive definite and Ṁ − 2C is skew-symmetric, properties exploited in passivity-based control. Featherstone's spatial-vector algebra enables recursive O(n) algorithms: the recursive Newton–Euler algorithm (RNEA) for inverse dynamics, the composite rigid-body algorithm (CRBA) for the mass matrix, and the articulated-body algorithm (ABA) for forward dynamics; analytical derivatives of these algorithms support trajectory optimization and MPC. Floating-base systems such as humanoids and quadrupeds add unactuated base coordinates, centroidal dynamics and contact constraints; contact is modeled with complementarity formulations (LCP/NCP), compliant penalty models or convex relaxations, and integrated with time-stepping schemes. Because the equations are linear in inertial parameters (τ = Y(q,q̇,q̈)π), dynamic parameters are identified by least squares with excitation trajectories and physical-consistency constraints. Dynamics underpins computed-torque, operational-space and whole-body control, and physics engines (MuJoCo, Drake, Bullet) trade accuracy, stability and speed for simulation and learning.",
+  "studies": "The relationship between forces, torques and motion of articulated rigid-body systems, including contact, and efficient algorithms to compute it.",
+  "uses": [
+    "Computing feedforward torques for fast, accurate trajectory tracking",
+    "Simulating robots and contacts in physics engines",
+    "Identifying inertial and friction parameters of robot arms",
+    "Whole-body control of humanoids and legged robots",
+    "Sizing motors and gearboxes from dynamic loads"
+  ],
+  "problemsSolved": [
+    "Tracking errors at high speed caused by ignoring inertia and Coriolis effects",
+    "Unrealistic simulation of falls, impacts and grasps",
+    "Unknown payload and link parameters degrading control",
+    "Infeasible motions that exceed torque limits"
+  ],
+  "buildIdeas": [
+    "An RNEA implementation for a 3-DOF arm checked against Pinocchio or Drake",
+    "A computed-torque controller in MuJoCo compared with independent-joint PID",
+    "A least-squares identification of link inertial parameters from simulated excitation data"
+  ],
+  "inputs": [
+    "Kinematic structure and inertial parameters",
+    "Joint positions, velocities and accelerations",
+    "Contact geometry and friction coefficients",
+    "Actuator limits and friction models"
+  ],
+  "outputs": [
+    "Joint torques for desired motions (inverse dynamics)",
+    "Accelerations and simulated trajectories (forward dynamics)",
+    "Mass matrices and dynamics derivatives",
+    "Identified dynamic parameters"
+  ],
+  "howItWorks": {
+    "inputs": "Robot model with masses, inertias and joint axes, plus desired motions or applied torques.",
+    "model": "Rigid-body equations of motion in spatial-vector form, with contact constraints and actuator models.",
+    "processing": "Recursive algorithms (RNEA, CRBA, ABA) compute torques or accelerations; integrators advance simulations; least squares identifies parameters.",
+    "outputs": "Torque commands, simulated motions, mass matrices and derivatives feed controllers, planners and design studies."
+  },
+  "conceptIds": [
+    "concept-manipulator-equation",
+    "concept-recursive-newton-euler-algorithm",
+    "concept-articulated-body-algorithm",
+    "concept-computed-torque-control",
+    "concept-inverse-dynamics",
+    "concept-manipulator-jacobian"
+  ],
+  "mathematicalFoundationIds": [
+    "math-classical-mechanics",
+    "math-linear-algebra",
+    "math-ordinary-differential-equations",
+    "math-differential-geometry",
+    "math-optimization-theory"
+  ],
+  "algorithms": [
+    "Recursive Newton–Euler algorithm",
+    "Composite rigid-body algorithm",
+    "Articulated-body algorithm",
+    "Time-stepping LCP contact solvers"
+  ],
+  "models": [
+    "Manipulator equation of motion",
+    "Floating-base and centroidal dynamics",
+    "Complementarity contact model",
+    "Linear-in-parameters regressor model"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods",
+    "method-control-theory",
+    "method-mathematical-optimization",
+    "method-inverse-problems"
+  ],
+  "industries": [
+    {
+      "id": "industry-robotics",
+      "explanation": "Robot controllers use dynamic models for feedforward torque, collision detection and payload estimation."
+    },
+    {
+      "id": "industry-automotive",
+      "explanation": "High-speed welding and handling robots need dynamics to keep path accuracy at short cycle times."
+    },
+    {
+      "id": "industry-artificial-intelligence",
+      "explanation": "Fast differentiable physics engines are the training environments for robot learning."
+    },
+    {
+      "id": "industry-space-exploration",
+      "explanation": "Free-floating space manipulators require dynamics that account for base reaction motion."
+    },
+    {
+      "id": "industry-healthcare",
+      "explanation": "Exoskeletons and prostheses compute assistive torques from human–robot dynamic models."
+    }
+  ],
+  "applications": [
+    "Model-based torque control of industrial arms",
+    "Legged-robot whole-body control",
+    "Physics simulation for robot learning",
+    "Collision detection by torque residual monitoring"
+  ],
+  "toolIds": [
+    "tool-mujoco",
+    "tool-drake",
+    "tool-pybullet",
+    "tool-casadi",
+    "tool-sympy",
+    "tool-numpy"
+  ],
+  "datasets": [
+    "Manufacturer CAD-derived inertial parameters",
+    "Recorded joint torque and motion logs for identification"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-kinematics",
+      "explanation": "Dynamics builds on kinematic models of joint and link frames."
+    },
+    {
+      "id": "discipline-computational-multibody-dynamics",
+      "explanation": "Multibody dynamics is the general mechanical-engineering framework of which robot dynamics is a specialized, real-time branch."
+    },
+    {
+      "id": "discipline-computational-motion-planning",
+      "explanation": "Kinodynamic planning and trajectory optimization require dynamics and its derivatives."
+    },
+    {
+      "id": "discipline-computational-control-engineering",
+      "explanation": "Model-based controllers such as computed torque rely on dynamic models."
+    },
+    {
+      "id": "discipline-computational-contact-mechanics",
+      "explanation": "Contact mechanics informs the contact models used in robot simulation."
+    }
+  ],
+  "prerequisites": [
+    "Classical mechanics (Lagrangian dynamics)",
+    "Linear algebra",
+    "Robot kinematics",
+    "Numerical integration"
+  ],
+  "prerequisiteIds": [
+    "math-classical-mechanics",
+    "discipline-computational-kinematics"
+  ],
+  "limitations": [
+    "Friction, gear elasticity and cable effects are poorly captured by rigid-body models.",
+    "Contact simulation is stiff and non-smooth, producing artifacts and sim-to-real gaps.",
+    "Identified inertial parameters may be physically inconsistent without constraints.",
+    "Floating-base systems with many contacts make real-time optimization demanding."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Robot dynamics and control engineer",
+    "Physics-engine developer",
+    "Legged locomotion researcher",
+    "Simulation engineer"
+  ],
+  "computationalRequirements": "Recursive algorithms take microseconds for typical arms, enabling kHz control; contact-rich simulation and trajectory optimization over many rollouts benefit from multi-core CPUs or GPUs.",
+  "learningResources": [
+    {
+      "title": "Rigid Body Dynamics Algorithms",
+      "type": "book",
+      "authors": [
+        "Roy Featherstone"
+      ]
+    },
+    {
+      "title": "Modern Robotics: Mechanics, Planning, and Control",
+      "type": "book",
+      "authors": [
+        "Kevin M. Lynch",
+        "Frank C. Park"
+      ]
+    },
+    {
+      "title": "MuJoCo documentation",
+      "type": "documentation",
+      "provider": "Google DeepMind"
+    }
+  ],
+  "references": [
+    {
+      "title": "Rigid Body Dynamics Algorithms",
+      "authors": [
+        "Roy Featherstone"
+      ],
+      "year": 2008,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "On-line computational scheme for mechanical manipulators",
+      "authors": [
+        "J. Y. S. Luh",
+        "M. W. Walker",
+        "R. P. C. Paul"
+      ],
+      "year": 1980,
+      "type": "article",
+      "venue": "Journal of Dynamic Systems, Measurement, and Control",
+      "doi": "10.1115/1.3149599",
+      "peerReviewed": true
+    },
+    {
+      "title": "Modern Robotics: Mechanics, Planning, and Control",
+      "authors": [
+        "Kevin M. Lynch",
+        "Frank C. Park"
+      ],
+      "year": 2017,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Manipulator equation with contact",
+      "latex": "M(q)\\ddot{q} + C(q,\\dot{q})\\dot{q} + g(q) = \\tau + J_c^{\\top}(q)\\,\\lambda",
+      "description": "Rigid-body dynamics including contact forces mapped through the contact Jacobian.",
+      "variables": [
+        {
+          "symbol": "M(q)",
+          "meaning": "joint-space inertia matrix"
+        },
+        {
+          "symbol": "C(q,\\dot q)\\dot q",
+          "meaning": "Coriolis and centrifugal terms"
+        },
+        {
+          "symbol": "g(q)",
+          "meaning": "gravity torques"
+        },
+        {
+          "symbol": "\\tau",
+          "meaning": "actuator torques"
+        },
+        {
+          "symbol": "J_c",
+          "meaning": "contact Jacobian"
+        },
+        {
+          "symbol": "\\lambda",
+          "meaning": "contact forces"
+        }
+      ]
+    },
+    {
+      "name": "Linear-in-parameters form",
+      "latex": "\\tau = Y(q,\\dot{q},\\ddot{q})\\,\\pi",
+      "description": "Joint torques are linear in the vector of inertial parameters, enabling least-squares identification.",
+      "variables": [
+        {
+          "symbol": "Y",
+          "meaning": "regressor matrix"
+        },
+        {
+          "symbol": "\\pi",
+          "meaning": "inertial parameter vector (masses, first moments, inertias)"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-simulation",
+    "engine-dynamical-systems",
+    "engine-numerical",
+    "engine-optimization"
+  ],
+  "keywords": [
+    "inverse dynamics",
+    "forward dynamics",
+    "RNEA",
+    "articulated body algorithm",
+    "contact",
+    "computed torque",
+    "parameter identification"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

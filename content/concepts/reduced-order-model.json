@@ -1,0 +1,74 @@
+{
+  "id": "concept-reduced-order-model",
+  "slug": "reduced-order-model",
+  "name": "Reduced-order model",
+  "aliases": [
+    "ROM",
+    "Model order reduction"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-digital-twin-engineering",
+    "discipline-computational-systems-integration",
+    "discipline-computational-systems-optimization"
+  ],
+  "plainDefinition": "A much smaller, faster version of a big simulation that keeps the behavior you care about, so it can run in real time or thousands of times.",
+  "scientificDefinition": "A reduced-order model (ROM) approximates a high-dimensional discretized model by projecting its dynamics onto a low-dimensional subspace (proper orthogonal decomposition with Galerkin or Petrov–Galerkin projection, reduced-basis methods, balanced truncation, Krylov moment matching) or by learning a low-dimensional dynamical representation (operator inference, DMD, autoencoder-based ROMs), with hyper-reduction (DEIM, gappy POD) for nonlinear terms.",
+  "purpose": "ROMs make expensive simulations fast enough for real-time digital twins, control, optimization and uncertainty quantification.",
+  "howItWorks": "Run the full model for representative inputs and collect state snapshots. Compute a basis capturing most of the snapshot energy, e.g. by singular value decomposition. Project the governing equations onto this basis to obtain a small system, and approximate nonlinear terms at a few sampled points. Validate the ROM against unseen full-model runs and estimate its error.",
+  "whyItMatters": "Without model reduction, physics-based digital twins and many-query analyses of PDE models would be computationally impossible.",
+  "example": "A finite-element thermal model of a battery pack with 500,000 unknowns is reduced by POD to 20 modes, running a drive-cycle simulation in milliseconds inside the battery-management twin.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-energy",
+    "industry-automotive",
+    "industry-industrial-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-surrogate-model",
+    "concept-co-simulation",
+    "concept-controllability",
+    "concept-bayesian-model-updating"
+  ],
+  "methodIds": [
+    "method-model-reduction",
+    "method-linear-algebra",
+    "method-scientific-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "POD-Galerkin reduction",
+    "latex": "\\mathbf{x} \\approx V\\mathbf{x}_r,\\qquad \\dot{\\mathbf{x}}_r = V^{\\top} f\\big(V\\mathbf{x}_r, \\mathbf{u}\\big),\\qquad V = \\text{leading left singular vectors of } [\\mathbf{x}_1,\\dots,\\mathbf{x}_m]",
+    "description": "Full state is approximated in a low-dimensional basis obtained from snapshots, and the dynamics are projected onto that basis.",
+    "variables": [
+      {
+        "symbol": "V",
+        "meaning": "reduced basis (n×r, r ≪ n)"
+      },
+      {
+        "symbol": "\\mathbf{x}_r",
+        "meaning": "reduced coordinates"
+      },
+      {
+        "symbol": "f",
+        "meaning": "full-order dynamics"
+      },
+      {
+        "symbol": "\\mathbf{x}_j",
+        "meaning": "state snapshots"
+      }
+    ]
+  },
+  "limitations": "ROMs can be inaccurate or unstable outside the training regime; advection-dominated and shock-containing problems reduce poorly with linear subspaces; and error certification is limited for nonlinear systems.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "ROM",
+    "POD",
+    "model order reduction",
+    "reduced basis",
+    "balanced truncation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

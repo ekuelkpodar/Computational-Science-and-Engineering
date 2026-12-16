@@ -1,0 +1,138 @@
+{
+  "id": "principle-uncertainty",
+  "slug": "uncertainty",
+  "name": "Uncertainty",
+  "icon": "HelpCircle",
+  "summary": "Uncertainty is the incompleteness of knowledge about a system's state, parameters, structure or future, which must be represented, propagated and reduced for reliable decisions.",
+  "explanation": "All models and measurements are uncertain. Aleatory uncertainty reflects inherent variability (turbulent fluctuations, genetic mutations, market noise) and cannot be reduced by more knowledge of the same kind; epistemic uncertainty reflects lack of knowledge (unknown parameters, missing processes, limited data) and can be reduced. Model-form uncertainty — whether the equations themselves are right — is often the largest and hardest to quantify. Uncertainty quantification provides tools to represent uncertainty with probability distributions, intervals or ensembles; propagate it through models using Monte Carlo sampling, polynomial chaos or surrogate models; infer it from data using Bayesian methods; and decompose output variance with sensitivity indices. Communicating uncertainty honestly — through confidence or credible intervals, ensemble spread and scenario ranges — is central to science-based decision-making in engineering safety, medicine, climate policy and finance.",
+  "applications": [
+    {
+      "domain": "Climate science",
+      "title": "Climate projection uncertainty",
+      "disciplineId": "discipline-climate-risk-modeling",
+      "modeled": "Range of future warming and regional impacts under different emissions scenarios.",
+      "systemRepresentation": "Multi-model and perturbed-physics ensembles of Earth system models, combined with scenario assumptions.",
+      "changesOverTime": "Projections spread over the century as internal variability, model and scenario uncertainty grow.",
+      "assumptions": "Ensemble members are plausible and informative; uncertainty partitioned into scenario, model and internal components.",
+      "sharedProperties": "Ensemble-based propagation and variance decomposition shared with engineering and finance.",
+      "analogyBreaksDown": "Climate models are not independent samples from a known distribution, and the dominant scenario uncertainty depends on human choices, which are not random variables."
+    },
+    {
+      "domain": "Engineering",
+      "title": "Reliability of structures under uncertain loads",
+      "disciplineId": "discipline-computational-structural-reliability",
+      "modeled": "Probability of failure of a bridge or aircraft component under uncertain loads and material strengths.",
+      "systemRepresentation": "Limit-state functions with random variables; first-order reliability methods (FORM) or Monte Carlo simulation.",
+      "changesOverTime": "Loads and degradation evolve over a service life; failure probability is computed over time.",
+      "assumptions": "Probability distributions of inputs known, limit-state model accurate, independence or known correlation.",
+      "sharedProperties": "Probabilistic propagation of input uncertainty to outputs, common to all UQ.",
+      "analogyBreaksDown": "Engineering inputs can be tested and controlled, so distributions are well characterized; in economics or social systems such distributions are often unknowable."
+    },
+    {
+      "domain": "Medicine",
+      "title": "Uncertainty in diagnosis and prognosis",
+      "disciplineId": "discipline-computational-diagnostics",
+      "modeled": "Probability that a patient has a disease or will experience an outcome given test results.",
+      "systemRepresentation": "Bayesian models combining prior prevalence with test sensitivity and specificity, or predictive models with calibrated probabilities.",
+      "changesOverTime": "Probabilities are updated as new tests and observations arrive.",
+      "assumptions": "Test characteristics known and transferable to the patient population; conditional independence of tests.",
+      "sharedProperties": "Bayesian updating of beliefs with evidence, used in data assimilation and engineering.",
+      "analogyBreaksDown": "Patients differ in ways not captured by population statistics, and clinical decisions also weigh values and preferences that are not probabilistic quantities."
+    },
+    {
+      "domain": "Finance",
+      "title": "Risk under uncertain returns",
+      "disciplineId": "discipline-computational-risk-management",
+      "modeled": "Potential losses of portfolios measured by value at risk or expected shortfall.",
+      "systemRepresentation": "Return distributions estimated from history or simulated scenarios; Monte Carlo and historical simulation.",
+      "changesOverTime": "Risk estimates change as markets move and volatility regimes shift.",
+      "assumptions": "Historical distributions represent future risks; dependence structure stable.",
+      "sharedProperties": "Probabilistic risk measures analogous to engineering failure probabilities.",
+      "analogyBreaksDown": "Financial risk includes Knightian uncertainty and reflexivity: the distributions change because participants use the same risk models."
+    },
+    {
+      "domain": "Physics",
+      "title": "Measurement uncertainty and error propagation",
+      "disciplineId": "discipline-computational-physical-chemistry",
+      "modeled": "Uncertainty in derived quantities from uncertain measurements, such as reaction rate constants from experiments.",
+      "systemRepresentation": "Measurement models with random and systematic errors; linear error propagation or Monte Carlo methods per metrology guidelines.",
+      "changesOverTime": "Uncertainties combine as measurements are processed into results.",
+      "assumptions": "Errors small enough for linearization, known or estimated correlations, systematic errors identified.",
+      "sharedProperties": "Propagation of input variance through a model, identical in principle to model-based UQ.",
+      "analogyBreaksDown": "Laboratory measurements can be repeated under controlled conditions, which makes aleatory uncertainty estimable in a way that historical, one-off processes (climate, economies) do not allow."
+    }
+  ],
+  "mathematicalForms": [
+    {
+      "name": "First-order uncertainty propagation",
+      "latex": "\\sigma_y^{2} \\approx \\sum_{i}\\left(\\frac{\\partial f}{\\partial x_i}\\right)^{2}\\sigma_{x_i}^{2}",
+      "description": "Linear propagation of independent input variances through a model y = f(x).",
+      "variables": [
+        {
+          "symbol": "\\sigma_y",
+          "meaning": "output standard deviation"
+        },
+        {
+          "symbol": "\\sigma_{x_i}",
+          "meaning": "input standard deviations"
+        }
+      ]
+    },
+    {
+      "name": "Bayes' theorem",
+      "latex": "p(\\boldsymbol{\\theta} \\mid \\mathcal{D}) = \\frac{p(\\mathcal{D} \\mid \\boldsymbol{\\theta})\\,p(\\boldsymbol{\\theta})}{p(\\mathcal{D})}",
+      "description": "Updates the probability distribution of parameters given data; the basis of Bayesian uncertainty quantification.",
+      "variables": [
+        {
+          "symbol": "\\boldsymbol{\\theta}",
+          "meaning": "parameters"
+        },
+        {
+          "symbol": "\\mathcal{D}",
+          "meaning": "observed data"
+        }
+      ]
+    },
+    {
+      "name": "First-order Sobol index",
+      "latex": "S_i = \\frac{\\operatorname{Var}_{x_i}\\!\\left(\\mathbb{E}[Y \\mid x_i]\\right)}{\\operatorname{Var}(Y)}",
+      "description": "Fraction of output variance attributable to input x_i alone.",
+      "variables": [
+        {
+          "symbol": "Y",
+          "meaning": "model output"
+        },
+        {
+          "symbol": "x_i",
+          "meaning": "uncertain input"
+        }
+      ]
+    }
+  ],
+  "caution": "The same probabilistic machinery is used for climate projections, bridge reliability, medical diagnosis and financial risk, but what the probabilities mean differs: measurable variability, expert belief, scenario choices or reflexive market behavior. Identical UQ workflows do not make uncertainties equally well characterized, and model-form uncertainty is often larger than any computed interval suggests.",
+  "relatedPrincipleIds": [
+    "principle-prediction",
+    "principle-information",
+    "principle-robustness",
+    "principle-entropy",
+    "principle-state"
+  ],
+  "methodIds": [
+    "method-uncertainty-quantification",
+    "method-monte-carlo-simulation",
+    "method-statistical-inference",
+    "method-data-assimilation",
+    "method-inverse-problems"
+  ],
+  "keywords": [
+    "aleatory uncertainty",
+    "epistemic uncertainty",
+    "uncertainty quantification",
+    "Bayesian inference",
+    "sensitivity analysis",
+    "ensemble"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

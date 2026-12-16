@@ -1,0 +1,130 @@
+{
+  "id": "principle-adaptation",
+  "slug": "adaptation",
+  "name": "Adaptation",
+  "icon": "Shuffle",
+  "summary": "Adaptation is the adjustment of a system's structure or behavior in response to its environment so as to maintain or improve performance.",
+  "explanation": "Adaptation occurs at many timescales. Organisms acclimate physiologically within hours, learn behaviorally over days and adapt genetically over generations. Engineered systems adapt through adaptive control and online learning; organizations adapt strategies; immune systems adapt to pathogens; algorithms adapt step sizes and meshes. Formally, adaptation couples a fast dynamics of the system state with a slower dynamics of parameters or rules that is driven by a performance signal, error or fitness. Complex adaptive systems theory emphasizes that agents adapt to each other, so the environment each one faces is itself changing. Computational treatments include reinforcement learning, adaptive filters, evolutionary algorithms, adaptive dynamics in evolutionary ecology and adaptive numerical methods. A recurring issue is the trade-off between responsiveness and stability: adapting too fast chases noise, too slowly misses real change.",
+  "applications": [
+    {
+      "domain": "Biology",
+      "title": "Bacterial chemotaxis adaptation",
+      "disciplineId": "discipline-computational-cellular-biology",
+      "modeled": "How bacteria such as E. coli respond to changes in attractant concentration and then return to baseline sensitivity.",
+      "systemRepresentation": "Biochemical signaling network with receptor methylation implementing integral feedback, modeled with ODEs.",
+      "changesOverTime": "Tumbling rate changes after a stimulus and then returns precisely to its pre-stimulus level.",
+      "assumptions": "Well-mixed cell, known reaction kinetics, separation between fast signaling and slow methylation.",
+      "sharedProperties": "Integral feedback that yields perfect adaptation is the same structure used in engineered integral controllers.",
+      "analogyBreaksDown": "The biological mechanism evolved and is implemented with noisy molecules, and its robustness emerges from network structure rather than designed tuning."
+    },
+    {
+      "domain": "Engineering",
+      "title": "Adaptive control and filtering",
+      "disciplineId": "discipline-computational-control-engineering",
+      "modeled": "Controllers that adjust their parameters when aircraft dynamics, loads or plant characteristics change.",
+      "systemRepresentation": "Model-reference adaptive control or least-mean-squares adaptive filters with parameter update laws.",
+      "changesOverTime": "Controller gains or filter weights are updated continuously based on tracking error.",
+      "assumptions": "Plant structure known up to parameters, persistent excitation of signals, parameter changes slower than adaptation.",
+      "sharedProperties": "Fast state dynamics plus slower parameter adaptation driven by error, as in learning organisms.",
+      "analogyBreaksDown": "Engineering adaptation has guaranteed stability proofs under stated assumptions, whereas biological adaptation has no designer and can fail in ways that are not analyzable beforehand."
+    },
+    {
+      "domain": "Ecology",
+      "title": "Adaptive behavior in foraging animals",
+      "disciplineId": "discipline-computational-behavioral-ecology",
+      "modeled": "How animals adjust where and how long they forage as resources are depleted.",
+      "systemRepresentation": "Optimal foraging models such as the marginal value theorem, or individual-based models with learning rules.",
+      "changesOverTime": "Patch residence times and movement patterns shift as resource density changes.",
+      "assumptions": "Animals approximately maximize energy intake; resources and travel costs known or learned.",
+      "sharedProperties": "Behavior tuned to environment via feedback from outcomes, as in reinforcement learning.",
+      "analogyBreaksDown": "Real animals trade off foraging with predation risk, mating and social factors, and they are not perfect optimizers; the optimality assumption is a modeling stance, not a mechanism."
+    },
+    {
+      "domain": "Computer science",
+      "title": "Reinforcement learning agents",
+      "disciplineId": "discipline-reinforcement-learning",
+      "modeled": "Agents that learn policies to maximize reward through interaction with an environment.",
+      "systemRepresentation": "A Markov decision process with value functions or policies parameterized by neural networks, updated from experience.",
+      "changesOverTime": "Policy and value estimates improve with episodes of experience.",
+      "assumptions": "Markovian environment, stationary reward function, sufficient exploration.",
+      "sharedProperties": "Trial-and-error adjustment driven by a performance signal, analogous to behavioral and evolutionary adaptation.",
+      "analogyBreaksDown": "The reward is specified by a designer and can be gamed by the agent, whereas biological 'reward' is shaped by evolution; artificial agents often fail when environments shift outside training conditions."
+    },
+    {
+      "domain": "Organizational science",
+      "title": "Organizational learning and adaptation",
+      "disciplineId": "discipline-computational-organizational-science",
+      "modeled": "How firms and institutions adjust routines and strategies in changing markets.",
+      "systemRepresentation": "Agent-based models on rugged NK fitness landscapes where organizations search for better configurations.",
+      "changesOverTime": "Organizational configurations change through local search, imitation and exploration.",
+      "assumptions": "Performance landscape fixed during search, bounded rational agents, measurable performance.",
+      "sharedProperties": "Local search on a fitness landscape shared with evolutionary biology and optimization.",
+      "analogyBreaksDown": "Organizations reflect, plan and imitate competitors, and their landscapes change because of competitors' moves, so a fixed-landscape adaptive walk captures only a part of real strategy."
+    }
+  ],
+  "mathematicalForms": [
+    {
+      "name": "Gradient-based adaptation rule",
+      "latex": "\\boldsymbol{\\theta}_{t+1} = \\boldsymbol{\\theta}_t - \\eta\\,\\nabla_{\\boldsymbol{\\theta}} \\mathcal{L}(\\boldsymbol{\\theta}_t)",
+      "description": "Parameters change in the direction that reduces a performance loss; the basis of adaptive filters and machine learning.",
+      "variables": [
+        {
+          "symbol": "\\boldsymbol{\\theta}",
+          "meaning": "adaptable parameters"
+        },
+        {
+          "symbol": "\\eta",
+          "meaning": "adaptation rate"
+        },
+        {
+          "symbol": "\\mathcal{L}",
+          "meaning": "loss or error"
+        }
+      ]
+    },
+    {
+      "name": "Integral feedback for perfect adaptation",
+      "latex": "\\frac{dz}{dt} = k\\,(y - y^{*})",
+      "description": "An integrator of the deviation from a set point forces the steady-state output back to y*, explaining perfect adaptation in biology and engineering.",
+      "variables": [
+        {
+          "symbol": "z",
+          "meaning": "integrated (memory) variable"
+        },
+        {
+          "symbol": "y",
+          "meaning": "output"
+        },
+        {
+          "symbol": "y^{*}",
+          "meaning": "set point"
+        }
+      ]
+    }
+  ],
+  "caution": "Adaptive controllers, bacteria, foraging animals, learning algorithms and firms all adjust to their environment, but the processes differ: designed update laws, evolved biochemical circuits, cognition and strategy. Similar update equations or similar adaptive trajectories do not imply similar mechanisms, objectives or guarantees, and 'adaptive' does not mean optimal.",
+  "relatedPrincipleIds": [
+    "principle-evolution",
+    "principle-feedback",
+    "principle-intelligence",
+    "principle-resilience",
+    "principle-optimization"
+  ],
+  "methodIds": [
+    "method-control-theory",
+    "method-machine-learning",
+    "method-evolutionary-computation",
+    "method-agent-based-modeling"
+  ],
+  "keywords": [
+    "adaptation",
+    "adaptive control",
+    "learning",
+    "complex adaptive systems",
+    "integral feedback",
+    "fitness landscape"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

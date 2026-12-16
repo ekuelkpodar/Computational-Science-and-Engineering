@@ -1,0 +1,77 @@
+{
+  "id": "concept-power-flow-equations",
+  "slug": "power-flow-equations",
+  "name": "Power-flow equations",
+  "aliases": [
+    "Load-flow equations",
+    "AC power flow"
+  ],
+  "conceptType": "equation",
+  "parentDisciplineIds": [
+    "discipline-computational-electrical-grid-modeling",
+    "discipline-computational-energy-systems-optimization"
+  ],
+  "plainDefinition": "The equations that say how much power flows into and out of every point of an electrical grid, given the voltages everywhere; solving them tells you the state of the grid.",
+  "scientificDefinition": "The AC power-flow equations express complex power balance at each bus, S_i = V_i (Σ_k Y_ik V_k)*, as 2N real nonlinear equations in voltage magnitudes and angles; with bus types PQ (load), PV (generator) and slack specified, they are solved for the unknown states, typically by Newton–Raphson.",
+  "purpose": "They determine voltages, flows and losses for any network operating condition and appear as constraints in optimal power flow and planning problems.",
+  "howItWorks": "Build the bus admittance matrix, specify known injections and voltages, guess a flat start (1 p.u., 0 rad) and iterate Newton–Raphson: compute power mismatches, form the Jacobian of injections with respect to angles and magnitudes, solve the sparse linear system for corrections and update until mismatches fall below tolerance. Reactive limits on PV buses switch them to PQ if violated.",
+  "whyItMatters": "Every planning, operational and market study involving physical network limits ultimately relies on solving or approximating these equations.",
+  "example": "For the IEEE 14-bus test system, Newton–Raphson converges in about four iterations and gives voltages between roughly 1.01 and 1.09 p.u., matching published benchmark results.",
+  "industryIds": [
+    "industry-electricity",
+    "industry-renewable-energy",
+    "industry-smart-cities"
+  ],
+  "relatedConceptIds": [
+    "concept-bus-admittance-matrix",
+    "concept-dc-power-flow",
+    "concept-newton-raphson-method",
+    "concept-optimal-power-flow"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-network-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Complex power balance at bus i",
+    "latex": "S_i = P_i + jQ_i = V_i \\sum_{k=1}^{N} Y_{ik}^{*} V_k^{*}",
+    "description": "Net complex power injection equals bus voltage times the conjugate of injected current.",
+    "variables": [
+      {
+        "symbol": "V_i",
+        "meaning": "complex bus voltage"
+      },
+      {
+        "symbol": "Y_{ik}",
+        "meaning": "bus admittance matrix element"
+      },
+      {
+        "symbol": "P_i, Q_i",
+        "meaning": "real and reactive injections"
+      }
+    ]
+  },
+  "limitations": "Solutions may not exist under heavy loading (voltage collapse), multiple solutions exist, and Newton's method can diverge from poor starting points; results are only as good as network and load data.",
+  "references": [
+    {
+      "title": "Power System Analysis",
+      "authors": [
+        "John J. Grainger",
+        "William D. Stevenson"
+      ],
+      "year": 1994,
+      "type": "book",
+      "publisher": "McGraw-Hill"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "load flow",
+    "Newton–Raphson",
+    "bus voltages",
+    "network analysis"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

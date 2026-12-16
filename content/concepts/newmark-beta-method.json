@@ -1,0 +1,77 @@
+{
+  "id": "concept-newmark-beta-method",
+  "slug": "newmark-beta-method",
+  "name": "Newmark-beta method",
+  "aliases": [
+    "Newmark method"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-mechanics",
+    "discipline-computational-structural-mechanics",
+    "discipline-computational-vibration-analysis",
+    "discipline-computational-multibody-dynamics"
+  ],
+  "plainDefinition": "A recipe for stepping a vibrating or moving structure forward in time, estimating where it will be and how fast it will be moving a short moment later.",
+  "scientificDefinition": "The Newmark-β family is a one-step implicit/explicit time integration scheme for second-order systems M ü + C u̇ + K u = f(t), approximating displacement and velocity updates with parameters β and γ; the average-acceleration choice (β = 1/4, γ = 1/2) is unconditionally stable and second-order accurate for linear problems.",
+  "purpose": "It is the workhorse integrator for structural dynamics, earthquake response, vibration and impact analyses in finite element codes.",
+  "howItWorks": "Displacement and velocity at the new time are expressed through the unknown new acceleration with weights β and γ. Substituting into the equation of motion yields an effective stiffness system for the new displacements. γ > 1/2 introduces numerical damping of high frequencies; β = 0, γ = 1/2 gives the explicit central-difference method used in crash codes. Generalized-α and HHT-α methods extend Newmark to damp spurious high-frequency modes while keeping second-order accuracy.",
+  "whyItMatters": "Selecting the integrator controls the trade-off between time-step size, accuracy and artificial damping, which can change predicted peak stresses in transient analyses.",
+  "example": "A seismic analysis of a building model applies a recorded ground acceleration and uses Newmark average acceleration with a 0.01 s step to compute floor displacements and inter-story drift over time.",
+  "industryIds": [
+    "industry-civil-engineering",
+    "industry-automotive",
+    "industry-aerospace"
+  ],
+  "relatedConceptIds": [
+    "concept-numerical-stability",
+    "concept-modal-analysis",
+    "concept-stiffness-matrix"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Newmark update formulas",
+    "latex": "\\mathbf{u}_{n+1}=\\mathbf{u}_n+\\Delta t\\,\\dot{\\mathbf{u}}_n+\\tfrac{\\Delta t^{2}}{2}\\left[(1-2\\beta)\\ddot{\\mathbf{u}}_n+2\\beta\\ddot{\\mathbf{u}}_{n+1}\\right],\\quad \\dot{\\mathbf{u}}_{n+1}=\\dot{\\mathbf{u}}_n+\\Delta t\\left[(1-\\gamma)\\ddot{\\mathbf{u}}_n+\\gamma\\ddot{\\mathbf{u}}_{n+1}\\right]",
+    "description": "Displacement and velocity updates parameterized by β and γ.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{u},\\dot{\\mathbf{u}},\\ddot{\\mathbf{u}}",
+        "meaning": "displacement, velocity, acceleration"
+      },
+      {
+        "symbol": "\\Delta t",
+        "meaning": "time step"
+      },
+      {
+        "symbol": "\\beta,\\gamma",
+        "meaning": "Newmark parameters"
+      }
+    ]
+  },
+  "limitations": "Unconditional stability for linear systems does not carry over to all nonlinear problems; the trapezoidal rule has no high-frequency dissipation, so spurious oscillations can persist, while dissipative variants lose accuracy.",
+  "references": [
+    {
+      "title": "A method of computation for structural dynamics",
+      "authors": [
+        "Nathan M. Newmark"
+      ],
+      "year": 1959,
+      "type": "article",
+      "venue": "Journal of the Engineering Mechanics Division, ASCE",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "time integration",
+    "structural dynamics",
+    "implicit",
+    "central difference"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

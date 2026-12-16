@@ -1,0 +1,62 @@
+{
+  "id": "concept-condition-number",
+  "slug": "condition-number",
+  "name": "Condition number",
+  "aliases": [
+    "Conditioning"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-numerical-analysis",
+    "discipline-numerical-linear-algebra"
+  ],
+  "plainDefinition": "A number that tells how much the answer to a problem can change when the input is changed a little; large values warn that the answer is fragile.",
+  "scientificDefinition": "The relative condition number of a problem f at x is κ = lim_{ε→0} sup_{‖δx‖≤ε‖x‖} (‖f(x + δx) − f(x)‖/‖f(x)‖)/(‖δx‖/‖x‖); for solving Ax = b it is κ(A) = ‖A‖‖A⁻¹‖, which equals σ_max/σ_min in the 2-norm.",
+  "purpose": "It separates the intrinsic sensitivity of a problem from the quality of the algorithm, predicting how many digits of accuracy can be trusted.",
+  "howItWorks": "Estimate how relative perturbations of input data are amplified in the output. For linear systems compute or estimate ‖A‖‖A⁻¹‖ (LAPACK provides cheap estimators). A rule of thumb: with κ ≈ 10ᵏ, expect to lose about k decimal digits relative to machine precision even with a stable algorithm.",
+  "whyItMatters": "Ill-conditioning explains why some fitted models, inverse problems and matrix computations give unreliable results, and it guides regularization and reformulation.",
+  "example": "The 12 × 12 Hilbert matrix has condition number around 10¹⁶, so solving a system with it in double precision may give a solution with no correct digits even though the solver is backward stable.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-financial-services",
+    "industry-aerospace"
+  ],
+  "relatedConceptIds": [
+    "concept-numerical-stability",
+    "concept-backward-error-analysis",
+    "concept-singular-value-decomposition",
+    "concept-machine-epsilon",
+    "concept-tikhonov-regularization"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Matrix condition number",
+    "latex": "\\kappa(A) = \\lVert A \\rVert\\, \\lVert A^{-1} \\rVert = \\frac{\\sigma_{\\max}(A)}{\\sigma_{\\min}(A)}",
+    "description": "Condition number of a nonsingular matrix; the second equality holds for the 2-norm.",
+    "variables": [
+      {
+        "symbol": "A",
+        "meaning": "nonsingular matrix"
+      },
+      {
+        "symbol": "\\sigma_{\\max}, \\sigma_{\\min}",
+        "meaning": "largest and smallest singular values"
+      }
+    ]
+  },
+  "limitations": "It is a worst-case measure that can be pessimistic for structured perturbations, depends on the chosen norm, and is itself expensive to compute exactly for large matrices.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "sensitivity",
+    "ill-conditioning",
+    "perturbation",
+    "Hilbert matrix"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

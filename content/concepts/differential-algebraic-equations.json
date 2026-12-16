@@ -1,0 +1,85 @@
+{
+  "id": "concept-differential-algebraic-equations",
+  "slug": "differential-algebraic-equations",
+  "name": "Differential–algebraic equations",
+  "aliases": [
+    "DAE"
+  ],
+  "conceptType": "equation",
+  "parentDisciplineIds": [
+    "discipline-computational-multibody-dynamics",
+    "discipline-computational-flight-dynamics"
+  ],
+  "plainDefinition": "Equations of motion that combine ordinary 'how things change' equations with fixed rules (constraints) that must always hold, such as two linked parts staying connected at a joint.",
+  "scientificDefinition": "Differential–algebraic equations (DAEs) are systems F(t, y, ẏ) = 0 in which some equations contain no derivatives; in multibody dynamics they take the index-3 form M(q)q̈ + Φ_qᵀλ = Q, Φ(q, t) = 0, coupling generalized coordinates q with Lagrange multipliers λ representing constraint forces.",
+  "purpose": "They are the natural mathematical model of mechanisms, vehicles, robots and electrical circuits where components are connected by joints or conservation constraints.",
+  "howItWorks": "Unlike ODEs, DAEs require consistent initial conditions and their difficulty is measured by the index — the number of differentiations needed to obtain an ODE. Multibody codes either solve index-3 equations with implicit integrators such as BDF or generalized-α, reduce the index and stabilize drift (Baumgarte, GGL projection), or eliminate constraints via coordinate partitioning to minimal coordinates.",
+  "whyItMatters": "Treating constraints properly gives accurate joint reaction forces, which are needed to size bearings and linkages, and avoids bodies drifting apart numerically.",
+  "example": "A planar slider–crank mechanism modeled with absolute coordinates has nine coordinates and eight constraint equations, leaving one degree of freedom that the DAE solver tracks while computing pin forces.",
+  "industryIds": [
+    "industry-automotive",
+    "industry-robotics",
+    "industry-aerospace"
+  ],
+  "relatedConceptIds": [
+    "concept-holonomic-constraint",
+    "concept-baumgarte-stabilization",
+    "concept-newmark-beta-method",
+    "concept-numerical-stability"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Constrained multibody equations of motion",
+    "latex": "\\mathbf{M}(\\mathbf{q})\\ddot{\\mathbf{q}}+\\boldsymbol{\\Phi}_{\\mathbf{q}}^{T}\\boldsymbol{\\lambda}=\\mathbf{Q}(\\mathbf{q},\\dot{\\mathbf{q}},t),\\qquad \\boldsymbol{\\Phi}(\\mathbf{q},t)=\\mathbf{0}",
+    "description": "Index-3 DAE coupling Newton–Euler dynamics with kinematic constraints.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{M}",
+        "meaning": "mass matrix"
+      },
+      {
+        "symbol": "\\mathbf{q}",
+        "meaning": "generalized coordinates"
+      },
+      {
+        "symbol": "\\boldsymbol{\\Phi}",
+        "meaning": "constraint equations"
+      },
+      {
+        "symbol": "\\boldsymbol{\\lambda}",
+        "meaning": "Lagrange multipliers (constraint forces)"
+      },
+      {
+        "symbol": "\\mathbf{Q}",
+        "meaning": "applied generalized forces"
+      }
+    ]
+  },
+  "limitations": "High-index DAEs are numerically delicate: explicit ODE solvers fail, constraint drift accumulates, and singular configurations (redundant constraints, mechanism lock-up) make the Jacobian rank-deficient.",
+  "references": [
+    {
+      "title": "Numerical Solution of Initial-Value Problems in Differential-Algebraic Equations",
+      "authors": [
+        "K. E. Brenan",
+        "S. L. Campbell",
+        "L. R. Petzold"
+      ],
+      "year": 1996,
+      "type": "book",
+      "publisher": "SIAM"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "DAE",
+    "index",
+    "constraint forces",
+    "BDF"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

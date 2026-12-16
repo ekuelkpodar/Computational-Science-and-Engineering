@@ -1,0 +1,71 @@
+{
+  "id": "concept-b-spline",
+  "slug": "b-spline",
+  "name": "B-spline",
+  "aliases": [
+    "Basis spline"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-approximation-theory",
+    "discipline-computational-geometry"
+  ],
+  "plainDefinition": "A smooth building-block curve that is nonzero only over a few intervals; combining many of them makes flexible, smooth shapes that are easy to edit locally.",
+  "scientificDefinition": "A B-spline of degree p on a knot vector t = (t₀ ≤ t₁ ≤ …) is a piecewise polynomial basis function N_{i,p} with support [tᵢ, t_{i+p+1}], defined by the Cox–de Boor recursion; B-splines are nonnegative, form a partition of unity, and any spline of degree p with those knots is a unique linear combination of them.",
+  "purpose": "They provide stable, local representations of curves, surfaces and functions for CAD, computer graphics, data smoothing and isogeometric analysis.",
+  "howItWorks": "Evaluate basis functions by the recursion N_{i,p}(x) = ((x − tᵢ)/(t_{i+p} − tᵢ))N_{i,p−1}(x) + ((t_{i+p+1} − x)/(t_{i+p+1} − t_{i+1}))N_{i+1,p−1}(x), or evaluate curves directly with de Boor's algorithm. Moving one control point changes the curve only locally; knot insertion refines without changing shape. NURBS add weights to represent conics exactly.",
+  "whyItMatters": "Local control, smoothness and numerical stability made B-splines the standard representation for engineering geometry and smoothing.",
+  "example": "A cubic B-spline curve with control points sketched by a designer passes smoothly near them with continuous curvature; moving one point reshapes only the nearby segment of a car body line.",
+  "industryIds": [
+    "industry-automotive",
+    "industry-aerospace",
+    "industry-media-and-entertainment",
+    "industry-industrial-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-nurbs-surface",
+    "concept-runge-phenomenon",
+    "concept-chebyshev-interpolation"
+  ],
+  "methodIds": [
+    "method-computational-geometry",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Spline curve",
+    "latex": "\\mathbf{C}(x) = \\sum_{i} \\mathbf{P}_i\\, N_{i,p}(x), \\qquad \\sum_i N_{i,p}(x) = 1",
+    "description": "A B-spline curve is a combination of control points weighted by basis functions that sum to one.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{P}_i",
+        "meaning": "control points"
+      },
+      {
+        "symbol": "N_{i,p}",
+        "meaning": "B-spline basis functions of degree p"
+      }
+    ]
+  },
+  "limitations": "Knot placement strongly affects fitting quality and is itself a hard optimization problem; tensor-product splines handle complex topology poorly and need trimming or T-splines.",
+  "references": [
+    {
+      "title": "A Practical Guide to Splines",
+      "authors": [
+        "Carl de Boor"
+      ],
+      "year": 2001,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "splines",
+    "de Boor algorithm",
+    "knot vector",
+    "CAD curves"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

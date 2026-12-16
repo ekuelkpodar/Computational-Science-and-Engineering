@@ -1,0 +1,70 @@
+{
+  "id": "concept-image-registration",
+  "slug": "image-registration",
+  "name": "Image registration",
+  "aliases": [
+    "Image alignment",
+    "Deformable registration",
+    "Spatial normalization"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-radiology",
+    "discipline-computational-surgery",
+    "discipline-computational-neurology"
+  ],
+  "plainDefinition": "Lining up two images of the same body part — taken at different times, with different scanners or from different people — so that the same anatomical point sits at the same location in both.",
+  "scientificDefinition": "The estimation of a spatial transformation T that maps coordinates of a moving image onto a fixed image by optimizing a similarity metric (sum of squared differences, normalized cross-correlation, mutual information) plus a regularization term, with transformation models ranging from rigid and affine to B-spline and diffeomorphic deformations; learning-based methods predict T directly with neural networks.",
+  "purpose": "To compare images over time, fuse modalities, map individuals to atlases and transfer plans or segmentations between images.",
+  "howItWorks": "An initial rigid alignment is refined with affine and then deformable transforms in a multiresolution scheme; an optimizer (gradient descent, L-BFGS) updates transformation parameters to maximize similarity while a smoothness penalty prevents implausible folding.",
+  "whyItMatters": "Registration underpins tumor-growth assessment, multimodal radiotherapy planning, surgical navigation and population neuroimaging studies.",
+  "example": "Registering a pre-operative MRI to an intra-operative CT so that a tumor outlined on MRI can be displayed in the surgeon’s navigation system.",
+  "industryIds": [
+    "industry-medical-devices",
+    "industry-hospitals"
+  ],
+  "relatedConceptIds": [
+    "concept-dicom",
+    "concept-surgical-navigation",
+    "concept-u-net"
+  ],
+  "methodIds": [
+    "method-inverse-problems",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Registration objective",
+    "latex": "\\hat{T} = \\arg\\min_{T} \\; \\mathcal{D}(I_F, I_M \\circ T) + \\lambda\\, \\mathcal{R}(T)",
+    "description": "Find the transformation that minimizes dissimilarity between fixed and warped moving images plus a regularization penalty.",
+    "variables": [
+      {
+        "symbol": "I_F, I_M",
+        "meaning": "fixed and moving images"
+      },
+      {
+        "symbol": "\\mathcal{D}",
+        "meaning": "dissimilarity measure"
+      },
+      {
+        "symbol": "\\mathcal{R}",
+        "meaning": "regularizer on the deformation"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "regularization weight"
+      }
+    ]
+  },
+  "limitations": "Registration is ill-posed where structures appear or disappear (e.g. tumor resection), accuracy is hard to verify without landmarks, and deformable methods can produce plausible-looking but wrong correspondences.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "deformable registration",
+    "mutual information",
+    "atlas",
+    "image fusion"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

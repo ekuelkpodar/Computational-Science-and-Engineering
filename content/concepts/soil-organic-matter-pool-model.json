@@ -1,0 +1,92 @@
+{
+  "id": "concept-soil-organic-matter-pool-model",
+  "slug": "soil-organic-matter-pool-model",
+  "name": "Multi-pool soil organic matter model",
+  "aliases": [
+    "soil carbon pool model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-biogeochemistry",
+    "discipline-computational-environmental-modeling"
+  ],
+  "plainDefinition": "A model that splits the organic carbon in soil into a few 'pools' that break down at very different speeds — from months for fresh litter to centuries for stable humus — to predict how soil carbon changes over time.",
+  "scientificDefinition": "Multi-pool soil organic matter models (e.g. CENTURY, RothC) represent soil carbon as a set of conceptual pools with first-order decay rate constants modified by temperature, moisture, clay content and cultivation, and with transfer coefficients routing decomposed carbon among pools or to CO2; the system is a linear compartmental ODE whose matrix form underlies Earth system model soil modules.",
+  "purpose": "They predict soil carbon responses to land management, climate change and crop residue inputs, supporting carbon accounting and sequestration projects.",
+  "howItWorks": "Inputs from plant litter are partitioned into pools (e.g. metabolic, structural, active, slow, passive). Each pool decays at k_i ξ(T, W), and fractions of the decomposed flux enter other pools or are respired. Equilibrium (spin-up) runs initialize pools; then scenarios are simulated monthly. Parameters are calibrated against long-term experiments and radiocarbon data; microbial-explicit models add Michaelis–Menten kinetics.",
+  "whyItMatters": "Soils store more carbon than vegetation and atmosphere combined, so small relative changes matter for climate and agricultural carbon markets.",
+  "example": "A RothC simulation of converting tilled cropland to grassland predicts soil organic carbon rising over several decades toward a new equilibrium.",
+  "industryIds": [
+    "industry-agriculture",
+    "industry-climate-technology",
+    "industry-environmental-services"
+  ],
+  "relatedConceptIds": [
+    "concept-q10-temperature-coefficient",
+    "concept-michaelis-menten-kinetics",
+    "concept-redfield-ratio",
+    "concept-rate-law"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-data-assimilation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Linear compartmental soil carbon model",
+    "latex": "\\frac{d\\mathbf{C}}{dt} = \\mathbf{B}\\,u(t) + \\xi(T,W)\\,\\mathbf{A}\\,\\mathbf{K}\\,\\mathbf{C}(t)",
+    "description": "Pool carbon changes by partitioned litter input and by decomposition with environmental scalar ξ, decay rates K and transfer matrix A.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{C}",
+        "meaning": "vector of pool carbon stocks"
+      },
+      {
+        "symbol": "u",
+        "meaning": "litter input"
+      },
+      {
+        "symbol": "\\mathbf{B}",
+        "meaning": "input partitioning vector"
+      },
+      {
+        "symbol": "\\mathbf{K}",
+        "meaning": "diagonal matrix of decay rates"
+      },
+      {
+        "symbol": "\\mathbf{A}",
+        "meaning": "transfer matrix (−1 diagonal, transfer fractions off-diagonal)"
+      },
+      {
+        "symbol": "\\xi",
+        "meaning": "temperature and moisture scalar"
+      }
+    ]
+  },
+  "limitations": "Conceptual pools are not directly measurable; first-order kinetics ignore microbial controls, priming and mineral protection mechanisms; parameter equifinality is common.",
+  "references": [
+    {
+      "title": "Analysis of factors controlling soil organic matter levels in Great Plains grasslands",
+      "authors": [
+        "W. J. Parton",
+        "D. S. Schimel",
+        "C. V. Cole",
+        "D. S. Ojima"
+      ],
+      "year": 1987,
+      "type": "article",
+      "venue": "Soil Science Society of America Journal",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "CENTURY",
+    "RothC",
+    "soil carbon",
+    "decomposition",
+    "compartment model"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

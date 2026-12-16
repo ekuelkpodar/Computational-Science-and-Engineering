@@ -1,0 +1,84 @@
+{
+  "id": "concept-endogenous-grid-method",
+  "slug": "endogenous-grid-method",
+  "name": "Endogenous grid method",
+  "aliases": [
+    "EGM",
+    "method of endogenous gridpoints"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-economics",
+    "discipline-computational-macroeconomics"
+  ],
+  "plainDefinition": "A fast trick for solving saving problems: instead of searching for the best saving amount at each wealth level, you fix the saving amounts and work backward to find which wealth levels they belong to.",
+  "scientificDefinition": "Carroll's endogenous grid method (EGM) solves consumption–saving problems by fixing a grid on end-of-period assets a', computing expected marginal value from next period's policy, inverting the Euler equation u'(c) = βRE[u'(c(a', z'))] analytically for c, and recovering the endogenous beginning-of-period resource grid m = a' + c; the policy is then interpolated on m, avoiding numerical root-finding at every grid point.",
+  "purpose": "It speeds up the solution of household problems by an order of magnitude or more, enabling heterogeneous-agent macroeconomic models with large state spaces.",
+  "howItWorks": "For each a' on the exogenous grid and each current shock, compute E[u'(c_{next})] using the previous iteration's policy; invert marginal utility to get c; compute m; interpolate c(m); handle the borrowing constraint by adding the region where the constraint binds (c = m − a_min). Iterate to convergence. Extensions (nested EGM, DC-EGM) handle discrete choices and multiple continuous controls.",
+  "whyItMatters": "It made it practical to solve millions of household problems inside equilibrium loops of Aiyagari, Krusell–Smith and HANK models.",
+  "example": "In an income-fluctuation problem with a 100-point asset grid, EGM obtains the consumption policy by one inversion of marginal utility per grid point instead of a nonlinear root-search, cutting solve time dramatically.",
+  "industryIds": [
+    "industry-government",
+    "industry-banking"
+  ],
+  "relatedConceptIds": [
+    "concept-value-function-iteration",
+    "concept-heterogeneous-agent-model",
+    "concept-bellman-equation",
+    "concept-projection-method"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Euler inversion step",
+    "latex": "c = (u')^{-1}\\!\\Big(\\beta R\\,\\mathbb E\\big[u'(c_{k}(Ra' + y'))\\big]\\Big),\\qquad m = a' + c",
+    "description": "Consumption is obtained in closed form from the Euler equation for each fixed end-of-period asset level.",
+    "variables": [
+      {
+        "symbol": "a'",
+        "meaning": "end-of-period assets (exogenous grid)"
+      },
+      {
+        "symbol": "c",
+        "meaning": "consumption"
+      },
+      {
+        "symbol": "m",
+        "meaning": "endogenous cash-on-hand"
+      },
+      {
+        "symbol": "R",
+        "meaning": "gross interest rate"
+      },
+      {
+        "symbol": "y'",
+        "meaning": "next-period income"
+      }
+    ]
+  },
+  "limitations": "Requires invertible marginal utility and a structure where the Euler equation pins down the control; non-concave problems with discrete choices need additional upper-envelope steps.",
+  "references": [
+    {
+      "title": "The Method of Endogenous Gridpoints for Solving Dynamic Stochastic Optimization Problems",
+      "authors": [
+        "Christopher D. Carroll"
+      ],
+      "type": "article",
+      "year": 2006,
+      "venue": "Economics Letters",
+      "doi": "10.1016/j.econlet.2005.09.013",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "EGM",
+    "consumption-saving",
+    "Euler equation",
+    "heterogeneous agents"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

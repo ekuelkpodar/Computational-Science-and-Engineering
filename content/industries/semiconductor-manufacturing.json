@@ -1,0 +1,291 @@
+{
+  "id": "industry-semiconductor-manufacturing",
+  "number": 45,
+  "slug": "semiconductor-manufacturing",
+  "name": "Semiconductor manufacturing",
+  "icon": "Cpu",
+  "overview": "Semiconductor manufacturing turns silicon wafers into integrated circuits through hundreds of process steps — lithography, etching, deposition, implantation, polishing and inspection — performed in fabs that cost billions to build. Feature sizes are measured in nanometers, so tiny variations matter, and yield determines profitability. Computation is essential to design chips and masks, simulate processes and devices (TCAD), correct lithographic distortions, control equipment, analyze defects and yield, and schedule wafers through complex re-entrant production flows.",
+  "problems": [
+    "Printing features smaller than the wavelength of light used in lithography",
+    "Controlling process variation across wafers and lots",
+    "Finding root causes of yield loss",
+    "Detecting and classifying defects from inspection images",
+    "Scheduling wafers through hundreds of re-entrant steps",
+    "Designing chips that meet timing and power targets"
+  ],
+  "datasets": [
+    "Wafer inspection and SEM defect images",
+    "Equipment sensor and fault-detection traces",
+    "Metrology measurements (critical dimension, overlay, thickness)",
+    "Wafer maps of electrical test results",
+    "Lot tracking and manufacturing execution data",
+    "Chip layout and design files"
+  ],
+  "models": [
+    "Optical proximity correction and lithography models",
+    "Technology computer-aided design (TCAD) process and device models",
+    "Run-to-run process control models",
+    "Statistical yield models",
+    "Re-entrant queueing models of fabs",
+    "Placement, routing and timing models in EDA"
+  ],
+  "methodIds": [
+    "method-inverse-problems",
+    "method-multiphysics-modeling",
+    "method-machine-learning",
+    "method-statistical-inference",
+    "method-discrete-event-simulation",
+    "method-mathematical-optimization",
+    "method-control-theory"
+  ],
+  "toolIds": [
+    "tool-openroad",
+    "tool-ngspice",
+    "tool-kicad",
+    "tool-pytorch",
+    "tool-scikit-learn",
+    "tool-opencv",
+    "tool-simpy",
+    "tool-pandas",
+    "tool-comsol-multiphysics",
+    "tool-cplex"
+  ],
+  "implementationIdeas": [
+    "Classify defect patterns on a public wafer-map dataset with a convolutional neural network",
+    "Implement an EWMA run-to-run controller for a simulated etch process with drift",
+    "Simulate a small re-entrant fab with SimPy and compare dispatching rules",
+    "Run an open-source flow with OpenROAD on a small design and examine timing reports"
+  ],
+  "researchOpportunities": [
+    "Machine-learning-accelerated computational lithography and inverse mask design",
+    "Virtual metrology that predicts wafer measurements from equipment sensor data",
+    "Modeling stochastic defects in extreme ultraviolet lithography",
+    "Design–technology co-optimization for new transistor architectures"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-electronics",
+      "explanation": "Chips produced by semiconductor fabs are the core components of electronics products."
+    },
+    {
+      "id": "industry-materials-science",
+      "explanation": "New materials for transistors, interconnects and dielectrics enable each technology generation."
+    },
+    {
+      "id": "industry-artificial-intelligence",
+      "explanation": "AI accelerators drive demand for advanced chips, and AI methods are used inside fabs for yield and defect analysis."
+    },
+    {
+      "id": "industry-industrial-manufacturing",
+      "explanation": "Fabs are among the most complex manufacturing systems and share scheduling and process-control methods."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-semiconductor-manufacturing-computational-lithography",
+      "title": "Optical proximity correction and mask synthesis",
+      "disciplineId": "discipline-computational-optics",
+      "explanation": "Features smaller than the exposure wavelength are distorted by diffraction, so mask shapes must be computed by inverting an optical imaging model to print the intended pattern.",
+      "description": "Modifies mask shapes so that the printed wafer pattern matches the design, accounting for diffraction, resist effects and process windows.",
+      "method": "Model-based optical proximity correction and inverse lithography by gradient-based optimization",
+      "methodIds": [
+        "method-inverse-problems",
+        "method-mathematical-optimization",
+        "method-multiphysics-modeling"
+      ],
+      "inputs": [
+        "Target layout",
+        "Optical system and resist models",
+        "Process window specifications"
+      ],
+      "outputs": [
+        "Corrected mask shapes",
+        "Simulated printed contours",
+        "Hotspot reports"
+      ],
+      "toolIds": [
+        "tool-numpy",
+        "tool-pytorch",
+        "tool-cupy"
+      ]
+    },
+    {
+      "id": "application-semiconductor-manufacturing-tcad",
+      "title": "Process and device simulation (TCAD)",
+      "disciplineId": "discipline-computational-semiconductor-engineering",
+      "explanation": "Developing a new transistor by experiment alone takes many costly wafer runs, and simulation of dopant diffusion, oxidation and carrier transport predicts device behavior before fabrication.",
+      "description": "Simulates fabrication steps and the resulting device's electrical characteristics to explore geometry and doping options for new technology nodes.",
+      "method": "Drift–diffusion and quantum-corrected transport equations solved with finite element or finite volume methods",
+      "methodIds": [
+        "method-differential-equations",
+        "method-multiphysics-modeling",
+        "method-numerical-methods"
+      ],
+      "inputs": [
+        "Process recipe",
+        "Device geometry",
+        "Material parameters"
+      ],
+      "outputs": [
+        "Doping profiles",
+        "Current–voltage characteristics",
+        "Sensitivity to process variation"
+      ],
+      "toolIds": [
+        "tool-comsol-multiphysics",
+        "tool-fenicsx",
+        "tool-petsc"
+      ]
+    },
+    {
+      "id": "application-semiconductor-manufacturing-defect-classification",
+      "title": "Automated defect inspection and classification",
+      "disciplineId": "discipline-computational-vision",
+      "explanation": "Inspection tools generate enormous numbers of images, and fast accurate classification of real defects versus nuisance signals is essential to react before yield is lost.",
+      "description": "Classifies defects in SEM and optical inspection images and recognizes spatial patterns on wafer maps that point to specific process problems.",
+      "method": "Convolutional neural networks and clustering of wafer-map patterns",
+      "methodIds": [
+        "method-machine-learning",
+        "method-signal-processing"
+      ],
+      "inputs": [
+        "Inspection images",
+        "Labeled defect classes",
+        "Wafer maps"
+      ],
+      "outputs": [
+        "Defect class labels",
+        "Pattern signatures",
+        "Excursion alerts"
+      ],
+      "toolIds": [
+        "tool-pytorch",
+        "tool-opencv",
+        "tool-scikit-image"
+      ]
+    },
+    {
+      "id": "application-semiconductor-manufacturing-yield-analysis",
+      "title": "Yield root-cause analysis",
+      "disciplineId": "discipline-computational-quality-engineering",
+      "explanation": "A yield loss may originate in any of hundreds of tools and steps, and statistical analysis of linked process and test data is needed to find the responsible step quickly.",
+      "description": "Correlates electrical test results with process history, equipment and metrology data to identify the steps and tools that explain yield variation.",
+      "method": "Commonality analysis, multivariate statistics and gradient-boosted models with feature attribution",
+      "methodIds": [
+        "method-statistical-inference",
+        "method-machine-learning",
+        "method-causal-inference"
+      ],
+      "inputs": [
+        "Wafer test results",
+        "Lot process history",
+        "Metrology and equipment data"
+      ],
+      "outputs": [
+        "Ranked suspect steps and tools",
+        "Yield models",
+        "Corrective action recommendations"
+      ],
+      "toolIds": [
+        "tool-pandas",
+        "tool-xgboost",
+        "tool-scikit-learn",
+        "tool-statsmodels"
+      ]
+    },
+    {
+      "id": "application-semiconductor-manufacturing-run-to-run-control",
+      "title": "Run-to-run process control and virtual metrology",
+      "disciplineId": "discipline-computational-control-engineering",
+      "explanation": "Equipment drifts between maintenance events, and feedback control from wafer to wafer keeps critical dimensions on target without measuring every wafer.",
+      "description": "Adjusts recipe parameters after each run based on measurements and predicts unmeasured wafers from equipment sensor data.",
+      "method": "Exponentially weighted moving average controllers and regression-based virtual metrology",
+      "methodIds": [
+        "method-control-theory",
+        "method-machine-learning",
+        "method-time-series-modeling"
+      ],
+      "inputs": [
+        "Metrology results",
+        "Equipment sensor traces",
+        "Recipe parameters"
+      ],
+      "outputs": [
+        "Recipe adjustments",
+        "Predicted wafer measurements",
+        "Fault detections"
+      ],
+      "toolIds": [
+        "tool-scipy",
+        "tool-scikit-learn",
+        "tool-numpy"
+      ]
+    },
+    {
+      "id": "application-semiconductor-manufacturing-fab-scheduling",
+      "title": "Fab dispatching and capacity simulation",
+      "disciplineId": "discipline-computational-factory-simulation",
+      "explanation": "Wafers revisit the same tools many times, creating re-entrant flows where local dispatching choices affect global cycle time in ways only simulation can evaluate.",
+      "description": "Simulates wafer flow through the fab to test dispatching rules, tool investments and product mixes, and supports real-time dispatching.",
+      "method": "Discrete-event simulation of re-entrant flow lines with dispatching-rule optimization",
+      "methodIds": [
+        "method-discrete-event-simulation",
+        "method-mathematical-optimization",
+        "method-stochastic-modeling"
+      ],
+      "inputs": [
+        "Process routes",
+        "Tool capacities and availability",
+        "Product mix and release plan"
+      ],
+      "outputs": [
+        "Cycle time and throughput forecasts",
+        "Bottleneck identification",
+        "Recommended dispatching policies"
+      ],
+      "toolIds": [
+        "tool-simpy",
+        "tool-anylogic",
+        "tool-cplex"
+      ]
+    },
+    {
+      "id": "application-semiconductor-manufacturing-physical-design",
+      "title": "Chip physical design and timing closure",
+      "disciplineId": "discipline-electronic-design-automation",
+      "explanation": "Billions of transistors must be placed and wired so that signals meet timing and power targets, a scale only achievable with automated design algorithms.",
+      "description": "Places standard cells, routes interconnect, and analyzes timing and power to produce a manufacturable layout.",
+      "method": "Analytical placement, maze and global routing and static timing analysis",
+      "methodIds": [
+        "method-mathematical-optimization",
+        "method-computational-geometry",
+        "method-network-modeling"
+      ],
+      "inputs": [
+        "Gate-level netlist",
+        "Technology library",
+        "Timing constraints"
+      ],
+      "outputs": [
+        "Placed and routed layout",
+        "Timing and power reports",
+        "Design rule check results"
+      ],
+      "toolIds": [
+        "tool-openroad",
+        "tool-ngspice"
+      ]
+    }
+  ],
+  "keywords": [
+    "lithography",
+    "TCAD",
+    "yield",
+    "defect inspection",
+    "EDA",
+    "process control"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

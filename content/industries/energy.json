@@ -1,0 +1,159 @@
+{
+  "id": "industry-energy",
+  "number": 20,
+  "slug": "energy",
+  "name": "Energy",
+  "icon": "Flame",
+  "overview": "The energy sector supplies the fuels, electricity, heat and hydrogen that power economies, spanning extraction, conversion, transport, storage and end use. Its central computational challenge is the whole-system question: which mix of technologies, built where and operated how, meets demand reliably at acceptable cost and emissions over decades. This is answered with energy-system optimization models coupled to detailed engineering models of plants, storage and networks, plus demand forecasting, market and policy analysis, and techno-economic assessment of emerging technologies such as hydrogen and carbon capture.",
+  "problems": [
+    "Choosing technology portfolios and investment timing under long-lived, uncertain assets",
+    "Matching variable supply to demand across hours, seasons and years with storage and flexibility",
+    "Modeling coupled electricity, heat, gas and hydrogen systems rather than one carrier at a time",
+    "Assessing techno-economics of emerging conversion and storage technologies",
+    "Forecasting demand under electrification and efficiency change",
+    "Evaluating policy instruments such as carbon pricing and subsidies"
+  ],
+  "datasets": [
+    "Hourly electricity, heat and fuel demand time series",
+    "Renewable resource reanalysis and measurement data",
+    "Technology cost and performance databases",
+    "Fuel price and commodity market histories",
+    "Energy balances and national statistics",
+    "Plant performance and emissions monitoring records"
+  ],
+  "models": [
+    "Linear and mixed-integer energy-system optimization models",
+    "Dispatch and storage operation models with multi-year horizons",
+    "Techno-economic process models with levelized cost calculations",
+    "Econometric and bottom-up demand models",
+    "Partial-equilibrium and computable general equilibrium policy models",
+    "Reliability and adequacy models using Monte Carlo sampling"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-system-dynamics",
+    "method-stochastic-modeling",
+    "method-time-series-modeling",
+    "method-monte-carlo-simulation",
+    "method-uncertainty-quantification",
+    "method-numerical-methods"
+  ],
+  "toolIds": [
+    "tool-pypsa",
+    "tool-pyomo",
+    "tool-highs",
+    "tool-system-advisor-model",
+    "tool-xarray",
+    "tool-pandas",
+    "tool-dynare",
+    "tool-cantera"
+  ],
+  "implementationIdeas": [
+    "Build a simplified national energy-system model in PyPSA with wind, solar, storage and a demand time series",
+    "Compute levelized cost of energy for a plant concept and perform sensitivity analysis on discount rate and capacity factor",
+    "Estimate resource adequacy with Monte Carlo sampling of outages and renewable variability",
+    "Model a sector-coupled system where surplus electricity produces hydrogen for industrial use"
+  ],
+  "researchOpportunities": [
+    "Handling deep uncertainty in long-horizon energy models through robust and adaptive planning rather than single scenarios",
+    "Representing operational detail and investment decisions together without intractable model size",
+    "Techno-economic and life-cycle assessment of hydrogen, carbon capture and long-duration storage with honest uncertainty",
+    "Integrating equity and distributional outcomes into energy-system optimization"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-electricity",
+      "explanation": "Power systems are the most computationally intensive part of the energy sector and the hub through which decarbonization flows."
+    },
+    {
+      "id": "industry-oil-and-gas",
+      "explanation": "Hydrocarbon production and refining remain major energy supply chains whose assets and infrastructure appear in system models."
+    },
+    {
+      "id": "industry-renewable-energy",
+      "explanation": "Wind, solar, hydro and bioenergy supply the growing variable share that drives storage and flexibility requirements."
+    },
+    {
+      "id": "industry-climate-technology",
+      "explanation": "Emission reduction technologies are evaluated against energy-system baselines and carbon accounting frameworks."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-energy-system-optimization",
+      "title": "Whole-energy-system optimization",
+      "disciplineId": "discipline-computational-energy-systems",
+      "explanation": "Decarbonization pathways depend on interactions between generation, storage, networks and demand sectors that only a coupled system model can represent consistently.",
+      "description": "Co-optimizes investment and hourly operation across electricity, heat, gas and hydrogen carriers to find least-cost pathways under emission constraints, and tests sensitivity to cost and demand assumptions.",
+      "method": "Multi-carrier linear and mixed-integer energy system optimization",
+      "methodIds": ["method-mathematical-optimization", "method-time-series-modeling", "method-uncertainty-quantification"],
+      "inputs": ["Demand time series by carrier", "Renewable resource profiles", "Technology costs and efficiencies", "Emission and policy constraints"],
+      "outputs": ["Technology capacity and dispatch pathways", "System cost and emission trajectories", "Shadow prices on constraints"],
+      "toolIds": ["tool-pypsa", "tool-pyomo", "tool-highs"]
+    },
+    {
+      "id": "application-energy-storage-sizing",
+      "title": "Storage sizing and operation strategy",
+      "disciplineId": "discipline-computational-energy-storage",
+      "explanation": "Storage value depends on how it is operated across many timescales and on degradation caused by that operation, which storage modeling captures by coupling dispatch with battery physics.",
+      "description": "Optimizes charge and discharge schedules against prices and renewable surpluses while accounting for efficiency, state-of-charge limits and degradation, and uses the result to size storage capacity.",
+      "method": "Rolling-horizon dispatch optimization with degradation-aware constraints",
+      "methodIds": ["method-mathematical-optimization", "method-differential-equations", "method-stochastic-modeling"],
+      "inputs": ["Price and renewable output time series", "Round-trip efficiency and power limits", "Degradation model parameters", "Capital cost assumptions"],
+      "outputs": ["Optimal dispatch schedules", "Revenue and cycle-life estimates", "Recommended power and energy ratings"],
+      "toolIds": ["tool-pybamm", "tool-pyomo", "tool-pandas"]
+    },
+    {
+      "id": "application-energy-techno-economic-analysis",
+      "title": "Techno-economic analysis of conversion technologies",
+      "disciplineId": "discipline-computational-energy-economics",
+      "explanation": "Comparing technologies requires translating engineering performance into levelized costs under consistent financial assumptions, which energy economics formalizes.",
+      "description": "Combines process models of plant performance with capital and operating cost estimates to compute levelized cost, breakeven prices and sensitivity to key drivers for technologies such as electrolysis or carbon capture.",
+      "method": "Process modeling linked to discounted cash-flow levelized cost calculation with sensitivity analysis",
+      "methodIds": ["method-numerical-methods", "method-uncertainty-quantification", "method-monte-carlo-simulation"],
+      "inputs": ["Process performance parameters", "Capital and operating cost estimates", "Feedstock and energy prices", "Financing and lifetime assumptions"],
+      "outputs": ["Levelized cost estimates with ranges", "Breakeven price thresholds", "Tornado sensitivity charts"],
+      "toolIds": ["tool-cantera", "tool-dwsim", "tool-salib"]
+    },
+    {
+      "id": "application-energy-demand-forecasting",
+      "title": "Long-term energy demand modeling",
+      "disciplineId": "discipline-computational-macroeconomics",
+      "explanation": "Future demand depends on economic growth, efficiency and electrification of transport and heat, relationships that macroeconomic and bottom-up models estimate jointly.",
+      "description": "Projects demand by sector and carrier using econometric relationships combined with technology stock turnover models, producing scenario-consistent inputs for system planning.",
+      "method": "Econometric demand estimation combined with bottom-up stock turnover modeling",
+      "methodIds": ["method-time-series-modeling", "method-statistical-inference", "method-system-dynamics"],
+      "inputs": ["Historical demand and economic indicators", "Appliance and vehicle stock data", "Efficiency standards", "Electrification scenarios"],
+      "outputs": ["Sectoral demand projections", "Peak and load-shape forecasts", "Scenario comparisons"],
+      "toolIds": ["tool-statsmodels", "tool-dynare", "tool-pysd"]
+    },
+    {
+      "id": "application-energy-resource-adequacy",
+      "title": "Resource adequacy and reliability assessment",
+      "disciplineId": "discipline-computational-risk-science",
+      "explanation": "Reliability targets such as loss-of-load expectation are probabilistic statements that require simulating correlated outages, weather and demand extremes rather than deterministic peak checks.",
+      "description": "Samples many synthetic years of weather-driven demand and renewable output together with generator outages to estimate loss-of-load probability and the capacity contribution of each resource.",
+      "method": "Sequential Monte Carlo adequacy simulation with capacity credit estimation",
+      "methodIds": ["method-monte-carlo-simulation", "method-stochastic-modeling", "method-statistical-inference"],
+      "inputs": ["Generator capacities and forced outage rates", "Weather-correlated demand and renewable series", "Storage and interconnection capacity", "Reliability standards"],
+      "outputs": ["Loss-of-load expectation and expected unserved energy", "Capacity credits by technology", "Critical period diagnostics"],
+      "toolIds": ["tool-numpy", "tool-pypsa", "tool-xarray"]
+    },
+    {
+      "id": "application-energy-policy-assessment",
+      "title": "Energy and climate policy assessment",
+      "disciplineId": "discipline-computational-environmental-economics",
+      "explanation": "Carbon pricing, subsidies and standards change investment and consumption behavior, and environmental economics models estimate their cost, emission and distributional effects before enactment.",
+      "description": "Simulates policy instruments in partial- or general-equilibrium frameworks linked to technology-rich system models, reporting emission reductions, costs and burden across household groups.",
+      "method": "Equilibrium policy modeling coupled with technology-rich system optimization",
+      "methodIds": ["method-mathematical-optimization", "method-system-dynamics", "method-causal-inference"],
+      "inputs": ["Baseline energy and economic data", "Policy instrument design parameters", "Technology response elasticities", "Household expenditure data"],
+      "outputs": ["Emission and cost pathways under policy", "Distributional impact estimates", "Policy comparison tables"],
+      "toolIds": ["tool-dynare", "tool-pyomo", "tool-quantecon"]
+    }
+  ],
+  "keywords": ["energy system modeling", "techno-economic analysis", "storage", "resource adequacy", "decarbonization", "policy analysis"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

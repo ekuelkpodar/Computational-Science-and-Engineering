@@ -1,0 +1,119 @@
+{
+  "id": "discipline-computational-photonics",
+  "slug": "computational-photonics",
+  "name": "Computational photonics",
+  "aliases": ["Computational nanophotonics", "Photonic device simulation", "Numerical photonics"],
+  "primaryCategoryId": "category-22",
+  "categoryIds": ["category-05", "category-22"],
+  "summary": "Computational photonics simulates and designs devices that guide, confine and manipulate light — optical waveguides, fibers, photonic crystals, metasurfaces, lasers and photonic integrated circuits.",
+  "beginnerExplanation": "Internet data travels as pulses of light in glass fibers, and new chips are starting to move information with light instead of electricity. The parts that steer this light — tiny waveguides, splitters, rings and gratings — are often smaller than the wavelength of light itself, so light bends, interferes and leaks in ways intuition cannot predict. Computational photonics uses computer models of light waves to see how light flows through these structures and to design shapes that guide it exactly where it is needed, sometimes letting optimization algorithms invent shapes no human would draw.",
+  "technicalExplanation": "Photonic devices are governed by Maxwell's equations at optical frequencies, and the field uses a hierarchy of solvers matched to device type. Waveguide and fiber cross-sections are analyzed by eigenmode solvers (finite-difference or finite element vectorial mode solvers) giving effective indices, dispersion and losses; the effective-index method reduces 3D problems to 2D. Long, slowly varying structures use the beam propagation method (paraxial or wide-angle, finite-difference with transparent or PML boundaries) or eigenmode expansion, which cascades scattering matrices of mode coefficients and excels for long periodic devices. Periodic structures — photonic crystals, gratings, metasurfaces — are treated by plane-wave expansion for band structures and band gaps, rigorous coupled-wave analysis (Fourier modal method) for diffraction efficiencies, and FDTD or FEM for finite devices, often with Bloch-periodic boundaries. Resonators use harmonic inversion or eigenfrequency solvers to extract quality factors. Active devices add carrier transport, gain and thermal effects, and nonlinear optics adds χ(2) and χ(3) polarization terms and the nonlinear Schrödinger equation for fibers. Inverse design formulates device layouts as density- or level-set-based topology optimization with gradients from adjoint simulations, requiring only two solves per iteration regardless of the number of design variables, plus fabrication constraints (minimum feature size, binarization). Process variability, foundry design rules and coupling to electronic simulation are essential for photonic integrated circuits.",
+  "studies": "Light propagation, confinement, scattering, resonance and nonlinear interaction in optical waveguides, fibers, photonic crystals, metamaterials, resonators, lasers and photonic integrated circuits.",
+  "uses": [
+    "Designing silicon photonic waveguides, splitters, couplers and modulators",
+    "Computing band structures of photonic crystals",
+    "Optimizing grating couplers and metasurface lenses",
+    "Analyzing optical fiber dispersion and nonlinear pulse propagation",
+    "Inverse-designing compact photonic components"
+  ],
+  "problemsSolved": [
+    "High insertion loss and back-reflection in photonic integrated circuits",
+    "Bulky optical components that cannot be integrated on chips",
+    "Limited bandwidth of couplers and wavelength multiplexers",
+    "Dispersion and nonlinear distortion in long fiber links",
+    "Fabrication-sensitive designs with low yield"
+  ],
+  "buildIdeas": [
+    "A slab-waveguide mode solver computing effective index versus thickness",
+    "A plane-wave expansion band-structure calculation of a 2D photonic crystal using MPB-style methods",
+    "A 2D FDTD simulation of a ring resonator showing its transmission spectrum",
+    "An adjoint-based inverse design of a 2D waveguide bend or mode converter"
+  ],
+  "inputs": ["Device geometry and layer stack", "Wavelength-dependent refractive indices and absorption", "Input modes, wavelengths and polarizations", "Periodicity and boundary conditions", "Fabrication constraints and design rules"],
+  "outputs": ["Guided modes, effective indices and dispersion", "Transmission, reflection and diffraction spectra", "Photonic band structures and band gaps", "Resonant wavelengths and quality factors", "Optimized device layouts"],
+  "howItWorks": {
+    "inputs": "Geometries, material dispersion data, sources and target performance define the photonic device problem.",
+    "model": "Maxwell's equations solved by mode solvers, beam propagation, eigenmode expansion, RCWA, plane-wave expansion, FDTD or FEM depending on device type.",
+    "processing": "Simulations compute modes and scattering; parameter sweeps or adjoint-based optimization adjust geometry; tolerance analysis checks robustness to fabrication variation.",
+    "outputs": "Spectra, losses, field profiles and layout files are used to fabricate devices and build compact models for circuit-level photonic simulation."
+  },
+  "conceptIds": [
+    "concept-photonic-crystal",
+    "concept-beam-propagation-method",
+    "concept-rigorous-coupled-wave-analysis",
+    "concept-eigenmode-expansion-method",
+    "concept-effective-index-method",
+    "concept-photonic-inverse-design",
+    "concept-waveguide-mode",
+    "concept-yee-lattice",
+    "concept-adjoint-state-method"
+  ],
+  "mathematicalFoundationIds": ["math-electromagnetic-theory", "math-partial-differential-equations", "math-fourier-analysis", "math-linear-algebra", "math-optimization-theory"],
+  "algorithms": ["Block-iterative plane-wave eigensolvers", "Finite-difference beam propagation (Crank–Nicolson)", "Fourier modal method / RCWA with S-matrix stabilization", "Harmonic inversion for resonance extraction", "Adjoint gradient computation for topology optimization"],
+  "models": ["Vectorial waveguide mode models", "Bloch-mode photonic band models", "Coupled-mode theory", "Nonlinear Schrödinger equation for fibers", "Lorentz–Drude material dispersion models"],
+  "methodIds": ["method-differential-equations", "method-numerical-methods", "method-mathematical-optimization", "method-inverse-problems", "method-multiphysics-modeling"],
+  "industries": [
+    { "id": "industry-telecommunications", "explanation": "Optical transceivers, multiplexers and amplifiers for fiber networks are designed with waveguide and fiber simulation." },
+    { "id": "industry-data-centers", "explanation": "Silicon photonic interconnects that cut power per bit in data centers depend on simulated couplers, modulators and multiplexers." },
+    { "id": "industry-semiconductor-manufacturing", "explanation": "Photonic foundries supply simulation-based component libraries and design rules for photonic integrated circuits." },
+    { "id": "industry-quantum-technology", "explanation": "Photonic quantum computers and quantum-communication systems require low-loss, precisely designed integrated optics." },
+    { "id": "industry-medical-devices", "explanation": "Optical sensors, endoscopes and imaging systems use photonic simulation to design waveguides, gratings and lenses." }
+  ],
+  "applications": [
+    "Silicon photonic transceiver components",
+    "Photonic-crystal cavities and lasers",
+    "Metasurface flat optics",
+    "Optical fiber design and nonlinear pulse propagation",
+    "Integrated photonic sensors and LiDAR"
+  ],
+  "toolIds": ["tool-python", "tool-numpy", "tool-scipy", "tool-fenicsx", "tool-comsol-multiphysics", "tool-jax", "tool-cuda", "tool-mpi"],
+  "datasets": ["Refractive index databases (e.g. refractiveindex.info)", "Foundry process design kits for silicon photonics", "Published photonic inverse-design benchmark problems"],
+  "relatedDisciplines": [
+    { "id": "discipline-computational-electromagnetics", "explanation": "Photonics uses the same Maxwell solvers as CEM, specialized for optical wavelengths, dielectric structures and periodic media." },
+    { "id": "discipline-computational-optics", "explanation": "Computational optics covers imaging and ray-based optical design, while photonics focuses on wave-scale guiding structures." },
+    { "id": "discipline-computational-microwave-engineering", "explanation": "Waveguide modes, resonators and S-parameters are shared concepts between microwave and photonic device design." },
+    { "id": "discipline-computational-nanoscience", "explanation": "Nanophotonics and plasmonics overlap with nanoscience in studying light–matter interaction at the nanoscale." },
+    { "id": "discipline-computational-generative-design", "explanation": "Inverse design in photonics applies topology optimization ideas shared with generative engineering design." }
+  ],
+  "prerequisites": ["Electromagnetic theory and optics", "Partial differential equations", "Linear algebra and eigenvalue problems", "Numerical methods"],
+  "prerequisiteIds": ["math-electromagnetic-theory", "math-partial-differential-equations", "discipline-computational-electromagnetics"],
+  "limitations": [
+    "3D full-wave simulations of large photonic circuits are computationally prohibitive, so circuit-level compact models are needed.",
+    "Inverse-designed structures can be sensitive to fabrication errors and may violate design rules without explicit constraints.",
+    "Material dispersion, sidewall roughness and absorption losses are difficult to model accurately.",
+    "Approximate methods such as paraxial BPM or the effective-index method fail for high-contrast or strongly scattering structures."
+  ],
+  "difficulty": "advanced",
+  "careers": ["Photonics design engineer", "Optical simulation engineer", "Silicon photonics engineer", "Nanophotonics researcher", "Fiber optics engineer"],
+  "computationalRequirements": "2D mode and band calculations run on laptops; 3D FDTD and adjoint optimization of photonic devices require multicore servers, clusters or GPUs.",
+  "learningResources": [
+    { "title": "Photonic Crystals: Molding the Flow of Light", "type": "book", "authors": ["John D. Joannopoulos", "Steven G. Johnson", "Joshua N. Winn", "Robert D. Meade"] },
+    { "title": "Fundamentals of Optical Waveguides", "type": "book", "authors": ["Katsunari Okamoto"] },
+    { "title": "Meep documentation and tutorials", "type": "documentation", "provider": "Meep project" }
+  ],
+  "references": [
+    { "title": "Photonic Crystals: Molding the Flow of Light", "authors": ["John D. Joannopoulos", "Steven G. Johnson", "Joshua N. Winn", "Robert D. Meade"], "year": 2008, "type": "book", "publisher": "Princeton University Press" },
+    { "title": "MEEP: A flexible free-software package for electromagnetic simulations by the FDTD method", "authors": ["Ardavan F. Oskooi", "David Roundy", "Mihai Ibanescu", "Peter Bermel", "J. D. Joannopoulos", "Steven G. Johnson"], "year": 2010, "type": "article", "venue": "Computer Physics Communications", "doi": "10.1016/j.cpc.2009.11.008", "peerReviewed": true },
+    { "title": "Inverse design in nanophotonics", "authors": ["Sean Molesky", "Zin Lin", "Alexander Y. Piggott", "Weiliang Jin", "Jelena Vučković", "Alejandro W. Rodriguez"], "year": 2018, "type": "review", "venue": "Nature Photonics", "doi": "10.1038/s41566-018-0246-9", "peerReviewed": true },
+    { "title": "Rigorous coupled-wave analysis of planar-grating diffraction", "authors": ["M. G. Moharam", "T. K. Gaylord"], "year": 1981, "type": "article", "venue": "Journal of the Optical Society of America", "doi": "10.1364/JOSA.71.000811", "peerReviewed": true }
+  ],
+  "equations": [
+    {
+      "name": "Master equation for photonic modes",
+      "latex": "\\nabla \\times \\left(\\frac{1}{\\varepsilon_r(\\mathbf{r})} \\nabla \\times \\mathbf{H}(\\mathbf{r})\\right) = \\left(\\frac{\\omega}{c}\\right)^2 \\mathbf{H}(\\mathbf{r}), \\qquad \\mathbf{H}(\\mathbf{r}) = e^{i\\mathbf{k}\\cdot\\mathbf{r}}\\,\\mathbf{u}_{\\mathbf{k}}(\\mathbf{r})",
+      "description": "A Hermitian eigenproblem for the magnetic field in a dielectric structure; in periodic media, Bloch's theorem gives band structures ω_n(k).",
+      "variables": [
+        { "symbol": "\\varepsilon_r(\\mathbf{r})", "meaning": "relative permittivity distribution" },
+        { "symbol": "\\mathbf{H}", "meaning": "magnetic field mode profile" },
+        { "symbol": "\\omega", "meaning": "angular frequency" },
+        { "symbol": "\\mathbf{k}", "meaning": "Bloch wave vector" },
+        { "symbol": "\\mathbf{u}_{\\mathbf{k}}", "meaning": "periodic part of the Bloch mode" }
+      ]
+    }
+  ],
+  "engineIds": ["engine-numerical", "engine-simulation", "engine-optimization", "engine-scientific-machine-learning"],
+  "keywords": ["photonics", "waveguides", "photonic crystals", "silicon photonics", "metasurfaces", "inverse design", "FDTD"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

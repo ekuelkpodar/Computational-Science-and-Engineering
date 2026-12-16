@@ -1,0 +1,82 @@
+{
+  "id": "concept-collective-risk-model",
+  "slug": "collective-risk-model",
+  "name": "Collective risk model",
+  "aliases": [
+    "compound loss model",
+    "frequency–severity model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-actuarial-science",
+    "discipline-computational-risk-management"
+  ],
+  "plainDefinition": "A model of an insurer's total claims in a period as a random number of claims, each of random size, added together.",
+  "scientificDefinition": "The collective risk model represents aggregate loss as a compound sum S = Σ_{k=1}^{N} X_k, where the claim count N (Poisson, negative binomial) is independent of i.i.d. severities X_k (gamma, log-normal, Pareto). Then E[S] = E[N]E[X] and Var(S) = E[N]Var(X) + Var(N)E[X]²; the distribution of S is computed by Panjer's recursion (for (a, b, 0) count distributions on discretized severities), fast Fourier transform of the characteristic function, or Monte Carlo.",
+  "purpose": "It prices insurance and reinsurance contracts, sets premiums with risk loadings, and estimates aggregate-loss quantiles for capital.",
+  "howItWorks": "Fit frequency and severity separately (GLMs with rating factors, extreme-value tails for large claims), discretize severity on a grid, run Panjer's recursion or FFT to obtain the aggregate distribution, and apply contract terms — deductibles, limits, aggregate stop-loss — to compute expected ceded losses and risk measures. Dependence between lines is added with copulas when aggregating portfolios.",
+  "whyItMatters": "Separating 'how many' from 'how big' matches how claims data arise and how coverage features act, giving accurate, interpretable loss distributions.",
+  "example": "A motor portfolio with Poisson(200) annual claims and mean severity 5,000 has expected aggregate loss 1 million; the 99.5% quantile from Panjer's recursion sets a capital buffer.",
+  "industryIds": [
+    "industry-insurance"
+  ],
+  "relatedConceptIds": [
+    "concept-heavy-tailed-distribution",
+    "concept-ruin-probability",
+    "concept-extreme-value-theory",
+    "concept-copula",
+    "concept-chain-ladder-method"
+  ],
+  "methodIds": [
+    "method-stochastic-modeling",
+    "method-monte-carlo-simulation",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Compound sum and Panjer recursion",
+    "latex": "S = \\sum_{k=1}^{N}X_k,\\qquad g_s = \\frac{1}{1-a f_0}\\sum_{j=1}^{s}\\Big(a + \\frac{bj}{s}\\Big)f_j\\,g_{s-j}",
+    "description": "Aggregate loss as a random sum; Panjer's recursion gives its discretized probabilities g_s from severity probabilities f_j.",
+    "variables": [
+      {
+        "symbol": "N",
+        "meaning": "claim count"
+      },
+      {
+        "symbol": "X_k",
+        "meaning": "claim severities"
+      },
+      {
+        "symbol": "g_s",
+        "meaning": "P(S = s) on the discretized grid"
+      },
+      {
+        "symbol": "a,b",
+        "meaning": "parameters of the (a,b,0) count distribution"
+      }
+    ]
+  },
+  "limitations": "Independence of frequency and severity, and of claims from one another, is often violated (catastrophes cause many correlated claims); heavy-tailed severities make results sensitive to tail fits; and the model is static over the period.",
+  "references": [
+    {
+      "title": "Loss Models: From Data to Decisions",
+      "authors": [
+        "Stuart A. Klugman",
+        "Harry H. Panjer",
+        "Gordon E. Willmot"
+      ],
+      "type": "book",
+      "year": 2019,
+      "publisher": "Wiley"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "aggregate loss",
+    "compound Poisson",
+    "Panjer recursion",
+    "frequency-severity"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,70 @@
+{
+  "id": "concept-lattice-boltzmann-method",
+  "slug": "lattice-boltzmann-method",
+  "name": "Lattice Boltzmann method",
+  "aliases": [
+    "LBM",
+    "Lattice BGK"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-fluid-physics",
+    "discipline-computational-soft-matter-physics"
+  ],
+  "plainDefinition": "A way of simulating fluids by tracking imaginary packets of particles that hop between neighboring grid points and collide according to simple rules; averaged over many packets, their behavior reproduces real fluid flow.",
+  "scientificDefinition": "The lattice Boltzmann method (LBM) evolves discrete-velocity distribution functions f_i(x, t) on a regular lattice (e.g. D2Q9, D3Q19) through local collision (BGK or multiple-relaxation-time) and streaming steps; a Chapman–Enskog expansion shows that its moments satisfy the weakly compressible Navier–Stokes equations with viscosity ν = c_s²(τ − ½)Δt.",
+  "purpose": "It simulates flows in complex geometries, porous media and multiphase systems with simple, highly parallel algorithms.",
+  "howItWorks": "At each node, populations relax toward a local equilibrium computed from density and velocity (collision), then move to neighboring nodes along their lattice velocity (streaming). Walls are imposed by bounce-back rules; multiphase and multicomponent extensions add interaction forces or free-energy terms.",
+  "whyItMatters": "Its locality makes it ideal for GPUs and for geometrically complicated domains such as rock pores, blood vessels and urban areas.",
+  "example": "A D2Q9 LBM simulation of flow past a cylinder at Re = 100 reproduces the von Kármán vortex street with a Strouhal number close to 0.16–0.17.",
+  "industryIds": [
+    "industry-oil-and-gas",
+    "industry-automotive",
+    "industry-medical-devices",
+    "industry-chemicals"
+  ],
+  "relatedConceptIds": [
+    "concept-navier-stokes-equations",
+    "concept-dissipative-particle-dynamics",
+    "concept-direct-numerical-simulation"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-multiscale-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Lattice BGK update",
+    "latex": "f_i(\\mathbf{x}+\\mathbf{c}_i\\Delta t, t+\\Delta t) = f_i(\\mathbf{x},t) - \\frac{1}{\\tau}\\left[f_i(\\mathbf{x},t) - f_i^{\\mathrm{eq}}(\\mathbf{x},t)\\right]",
+    "description": "Collision toward equilibrium followed by streaming along lattice velocity c_i.",
+    "variables": [
+      {
+        "symbol": "f_i",
+        "meaning": "distribution along velocity i"
+      },
+      {
+        "symbol": "\\mathbf{c}_i",
+        "meaning": "discrete lattice velocity"
+      },
+      {
+        "symbol": "\\tau",
+        "meaning": "relaxation time"
+      },
+      {
+        "symbol": "f_i^{\\mathrm{eq}}",
+        "meaning": "local equilibrium distribution"
+      }
+    ]
+  },
+  "limitations": "Standard LBM is limited to low Mach numbers, can be unstable at low viscosity, and requires care for thermal and high-density-ratio multiphase flows.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "mesoscopic",
+    "kinetic theory",
+    "GPU",
+    "porous media"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

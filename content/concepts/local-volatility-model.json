@@ -1,0 +1,85 @@
+{
+  "id": "concept-local-volatility-model",
+  "slug": "local-volatility-model",
+  "name": "Local volatility model",
+  "aliases": [
+    "Dupire model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-financial-engineering",
+    "discipline-quantitative-finance"
+  ],
+  "plainDefinition": "A pricing model in which volatility is a fixed function of the current price and time, chosen so that the model exactly reproduces the prices of all quoted vanilla options.",
+  "scientificDefinition": "In Dupire's local volatility model dS_t = (r − q)S_t dt + σ_loc(t, S_t)S_t dW_t, the function σ_loc is uniquely determined from a continuum of arbitrage-free European call prices by Dupire's formula involving the first time-derivative and second strike-derivative of the call price surface.",
+  "purpose": "It provides an arbitrage-free model consistent with the entire implied-volatility surface for pricing path-dependent exotics such as barriers.",
+  "howItWorks": "Build a smooth, arbitrage-free implied-volatility surface from market quotes; compute σ_loc via Dupire's formula (better expressed in implied-volatility terms for numerical stability); then price exotics by solving the corresponding PDE on a finite-difference grid or by Monte Carlo. Stochastic-local-volatility models multiply a stochastic factor by a leverage function calibrated with a particle or PDE method so that vanillas still match.",
+  "whyItMatters": "It guarantees that hedging instruments are repriced exactly, which desks require before pricing anything more exotic on top of them.",
+  "example": "A desk pricing a down-and-out call on an equity index uses a local volatility surface so that the vanilla puts used as hedges are priced exactly at market.",
+  "industryIds": [
+    "industry-banking",
+    "industry-investment-management"
+  ],
+  "relatedConceptIds": [
+    "concept-implied-volatility",
+    "concept-volatility-smile",
+    "concept-stochastic-volatility-model",
+    "concept-black-scholes-equation"
+  ],
+  "methodIds": [
+    "method-inverse-problems",
+    "method-differential-equations",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Dupire formula",
+    "latex": "\\sigma_{loc}^2(K,T) = \\frac{\\partial_T C + (r-q)K\\,\\partial_K C + qC}{\\tfrac12 K^2\\,\\partial_{KK} C}",
+    "description": "Local variance recovered from derivatives of the call-price surface with respect to maturity and strike.",
+    "variables": [
+      {
+        "symbol": "C(K,T)",
+        "meaning": "call price surface"
+      },
+      {
+        "symbol": "r",
+        "meaning": "risk-free rate"
+      },
+      {
+        "symbol": "q",
+        "meaning": "dividend yield"
+      }
+    ]
+  },
+  "limitations": "Dupire's formula amplifies noise in quotes, so it requires heavy smoothing; and local volatility predicts unrealistic forward-smile dynamics (smiles flatten in the future), mispricing forward-start and cliquet options.",
+  "references": [
+    {
+      "title": "Pricing with a Smile",
+      "authors": [
+        "Bruno Dupire"
+      ],
+      "type": "article",
+      "year": 1994,
+      "venue": "Risk",
+      "peerReviewed": false
+    },
+    {
+      "title": "The Volatility Surface: A Practitioner's Guide",
+      "authors": [
+        "Jim Gatheral"
+      ],
+      "type": "book",
+      "year": 2006,
+      "publisher": "Wiley"
+    }
+  ],
+  "difficulty": "expert",
+  "keywords": [
+    "Dupire",
+    "exotic options",
+    "volatility surface",
+    "calibration"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,269 @@
+{
+  "id": "discipline-computational-quantum-mechanics",
+  "slug": "computational-quantum-mechanics",
+  "name": "Computational quantum mechanics",
+  "aliases": [
+    "Numerical quantum mechanics",
+    "Computational quantum physics"
+  ],
+  "primaryCategoryId": "category-05",
+  "categoryIds": [
+    "category-05"
+  ],
+  "summary": "Computational quantum mechanics solves the Schrödinger equation numerically to obtain energy levels, wavefunctions and time evolution of quantum systems from single particles to small molecules and devices.",
+  "beginnerExplanation": "Electrons in atoms do not travel on neat orbits; they are described by wavefunctions that tell where they are likely to be found. The Schrödinger equation determines those wavefunctions, but only a handful of textbook cases can be solved by hand. Computational quantum mechanics replaces the continuous wavefunction with values on a grid or a combination of simple building-block functions, turning the equation into a large matrix problem. Solving it gives the allowed energies — which set the colors of light an atom absorbs — and movies of wave packets tunneling through barriers, which is how transistors and quantum devices are designed.",
+  "technicalExplanation": "The core task is solving the time-independent eigenproblem Hψ = Eψ or propagating the time-dependent Schrödinger equation iħ∂ψ/∂t = Hψ. Wavefunctions are represented on real-space grids with finite-difference or discrete-variable representations, in spectral (Fourier) bases, or as expansions in localized basis sets such as Gaussians. The resulting Hamiltonian matrices are Hermitian and often sparse, so iterative eigensolvers (Lanczos, Davidson, LOBPCG) target the lowest states, and shooting or Numerov methods handle 1D radial problems. Time propagation uses unitary schemes: Crank–Nicolson, split-operator Fourier methods, Chebyshev and short-iterative Lanczos propagators, with complex absorbing potentials for scattering. For several interacting electrons, mean-field Hartree–Fock and the variational principle provide approximate solutions and the starting point for correlated methods. Practical concerns include basis-set convergence, the exponential growth of the many-particle Hilbert space, preserving norm and unitarity, and handling singular Coulomb potentials.",
+  "studies": "Stationary states, spectra and dynamics of quantum systems: particles in potentials, atoms, small molecules, quantum wells and dots, tunneling and scattering processes, and quantum control.",
+  "uses": [
+    "Computing bound-state energies and wavefunctions for arbitrary potentials",
+    "Simulating wave-packet tunneling, scattering and interference",
+    "Modeling quantum wells, dots and heterostructure devices",
+    "Designing laser pulses that steer quantum systems (quantum optimal control)",
+    "Providing benchmark solutions for approximate electronic-structure methods"
+  ],
+  "problemsSolved": [
+    "Finding energy spectra of potentials with no analytic solution",
+    "Predicting transmission probabilities through barriers in nanoscale devices",
+    "Following time-dependent quantum dynamics driven by external fields",
+    "Approximating multi-electron atoms and molecules with mean-field methods"
+  ],
+  "buildIdeas": [
+    "A finite-difference solver for the 1D Schrödinger equation that reproduces harmonic-oscillator and particle-in-a-box spectra",
+    "A split-operator wave-packet simulator for tunneling through a double barrier",
+    "A Hartree–Fock code for the helium atom in a small Gaussian basis",
+    "An interactive visualization of a 2D quantum billiard eigenstate"
+  ],
+  "inputs": [
+    "Potential energy function or external fields",
+    "Particle masses and charges",
+    "Boundary conditions and spatial domain",
+    "Initial wavefunction for dynamics",
+    "Basis set or grid specification"
+  ],
+  "outputs": [
+    "Energy eigenvalues and eigenfunctions",
+    "Time-dependent wavefunctions and probability densities",
+    "Transmission and reflection coefficients",
+    "Expectation values of observables"
+  ],
+  "howItWorks": {
+    "inputs": "A potential, particle properties and boundary conditions specify the quantum system; dynamics also needs an initial state.",
+    "model": "The Schrödinger equation with a chosen Hamiltonian, approximated by a mean-field or variational ansatz when several particles interact.",
+    "processing": "The wavefunction is discretized on a grid or expanded in a basis, producing a matrix that is diagonalized iteratively or exponentiated with a unitary propagator.",
+    "outputs": "Eigenvalues, wavefunctions, probability densities and transmission or expectation values are extracted and compared with spectroscopy."
+  },
+  "conceptIds": [
+    "concept-schrodinger-equation",
+    "concept-split-operator-method",
+    "concept-basis-set",
+    "concept-hartree-fock-method",
+    "concept-exact-diagonalization",
+    "concept-density-functional-theory"
+  ],
+  "mathematicalFoundationIds": [
+    "math-quantum-mechanics",
+    "math-linear-algebra",
+    "math-partial-differential-equations",
+    "math-functional-analysis",
+    "math-fourier-analysis",
+    "math-numerical-analysis"
+  ],
+  "algorithms": [
+    "Numerov and shooting methods",
+    "Lanczos and Davidson eigensolvers",
+    "Crank–Nicolson propagation",
+    "Split-operator Fourier propagation",
+    "Chebyshev polynomial propagator",
+    "Self-consistent field iteration"
+  ],
+  "models": [
+    "Single-particle Schrödinger Hamiltonians",
+    "Hartree–Fock mean-field model",
+    "Effective-mass envelope-function models for heterostructures",
+    "Few-level models for driven quantum systems"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations",
+    "method-linear-algebra",
+    "method-mathematical-optimization"
+  ],
+  "industries": [
+    {
+      "id": "industry-semiconductor-manufacturing",
+      "explanation": "Quantum-well lasers, tunnel diodes and nanoscale transistors are designed by solving Schrödinger or effective-mass equations for confined carriers."
+    },
+    {
+      "id": "industry-quantum-technology",
+      "explanation": "Qubit designers simulate energy levels and driven dynamics of superconducting circuits, ions and spins to optimize gate pulses and reduce leakage."
+    },
+    {
+      "id": "industry-chemicals",
+      "explanation": "Spectroscopic signatures and reaction energetics of small molecules are predicted by quantum solvers before or alongside experiments."
+    },
+    {
+      "id": "industry-electronics",
+      "explanation": "Tunneling currents and leakage in thin dielectric layers set limits for memory and transistor scaling and are estimated with quantum transport calculations."
+    }
+  ],
+  "applications": [
+    "Quantum-dot and quantum-well device modeling",
+    "Quantum optimal control of qubits and molecules",
+    "Atomic and molecular spectroscopy predictions",
+    "Teaching visualizations of wave mechanics"
+  ],
+  "toolIds": [
+    "tool-numpy",
+    "tool-scipy",
+    "tool-pyscf",
+    "tool-psi4",
+    "tool-qiskit",
+    "tool-julia",
+    "tool-matplotlib"
+  ],
+  "datasets": [
+    "NIST Atomic Spectra Database for validating computed energy levels",
+    "NIST Computational Chemistry Comparison and Benchmark Database (CCCBDB)"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-many-body-physics",
+      "explanation": "Many-body physics tackles the strongly interacting regime that single-particle and mean-field quantum solvers cannot capture."
+    },
+    {
+      "id": "discipline-computational-condensed-matter-physics",
+      "explanation": "Band-structure and DFT calculations extend quantum-mechanical solvers to periodic solids."
+    },
+    {
+      "id": "discipline-computational-chemistry",
+      "explanation": "Quantum chemistry applies these solvers to molecules, adding correlated wavefunction methods and chemical accuracy targets."
+    },
+    {
+      "id": "discipline-quantum-computing",
+      "explanation": "Quantum computers are themselves simulated with these methods, and they may one day solve quantum-mechanics problems that classical computers cannot."
+    },
+    {
+      "id": "discipline-computational-optics",
+      "explanation": "Wave optics and quantum mechanics share the same paraxial wave and split-step propagation algorithms."
+    }
+  ],
+  "prerequisites": [
+    "Undergraduate quantum mechanics",
+    "Linear algebra including eigenvalue problems",
+    "Programming with numerical libraries"
+  ],
+  "prerequisiteIds": [
+    "math-quantum-mechanics",
+    "math-linear-algebra",
+    "discipline-numerical-linear-algebra"
+  ],
+  "limitations": [
+    "The cost of exact solutions grows exponentially with the number of interacting particles.",
+    "Mean-field approaches such as Hartree–Fock miss electron correlation, giving systematic errors in binding and reaction energies.",
+    "Results depend on basis-set or grid completeness, which must be checked by convergence studies.",
+    "Coupling to environments (decoherence, dissipation) requires open-system models beyond the pure Schrödinger equation."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Quantum device engineer",
+    "Computational physicist",
+    "Quantum control scientist",
+    "Scientific software developer"
+  ],
+  "computationalRequirements": "1D and 2D problems run on a laptop; 3D grids, time-dependent problems and few-electron systems need large memory, FFT libraries and parallel eigensolvers.",
+  "learningResources": [
+    {
+      "title": "Computational Physics",
+      "type": "book",
+      "authors": [
+        "J. M. Thijssen"
+      ]
+    },
+    {
+      "title": "Quantum Mechanics: Concepts and Applications",
+      "type": "book",
+      "authors": [
+        "Nouredine Zettili"
+      ]
+    },
+    {
+      "title": "Introduction to Quantum Mechanics: A Time-Dependent Perspective",
+      "type": "book",
+      "authors": [
+        "David J. Tannor"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Computational Physics",
+      "authors": [
+        "J. M. Thijssen"
+      ],
+      "year": 2007,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "Introduction to Quantum Mechanics: A Time-Dependent Perspective",
+      "authors": [
+        "David J. Tannor"
+      ],
+      "year": 2007,
+      "type": "book",
+      "publisher": "University Science Books"
+    },
+    {
+      "title": "Modern Quantum Chemistry: Introduction to Advanced Electronic Structure Theory",
+      "authors": [
+        "Attila Szabo",
+        "Neil S. Ostlund"
+      ],
+      "year": 1996,
+      "type": "book",
+      "publisher": "Dover Publications"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Time-dependent Schrödinger equation",
+      "latex": "i\\hbar\\frac{\\partial \\psi(\\mathbf{r},t)}{\\partial t} = \\left[-\\frac{\\hbar^2}{2m}\\nabla^2 + V(\\mathbf{r},t)\\right]\\psi(\\mathbf{r},t)",
+      "description": "Evolution equation for the wavefunction of a particle of mass m in a potential V; its stationary solutions give the energy spectrum.",
+      "variables": [
+        {
+          "symbol": "\\psi",
+          "meaning": "wavefunction"
+        },
+        {
+          "symbol": "\\hbar",
+          "meaning": "reduced Planck constant"
+        },
+        {
+          "symbol": "m",
+          "meaning": "particle mass"
+        },
+        {
+          "symbol": "V",
+          "meaning": "potential energy"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-numerical",
+    "engine-simulation",
+    "engine-mathematical"
+  ],
+  "keywords": [
+    "Schrödinger equation",
+    "wavefunction",
+    "eigenvalue problem",
+    "tunneling",
+    "Hartree–Fock",
+    "quantum dynamics",
+    "basis set"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

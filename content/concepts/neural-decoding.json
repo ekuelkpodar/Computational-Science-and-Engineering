@@ -1,0 +1,82 @@
+{
+  "id": "concept-neural-decoding",
+  "slug": "neural-decoding",
+  "name": "Neural decoding",
+  "aliases": [
+    "Neural decoder",
+    "Intention decoding"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-neural-engineering",
+    "discipline-computational-rehabilitation-engineering"
+  ],
+  "plainDefinition": "Translating patterns of brain or nerve activity into what a person intends to do, such as moving a cursor or a robotic hand.",
+  "scientificDefinition": "Neural decoding estimates behavioral or cognitive variables (e.g. hand velocity, intended speech) from neural activity by learning a mapping p(x | z) or an estimator x̂ = f(z), using population-vector, Wiener filter, Kalman filter, point-process or deep-learning models.",
+  "purpose": "It is the core algorithm of brain–computer interfaces and neuroprostheses that restore communication and movement.",
+  "howItWorks": "During calibration, the user attempts or observes movements while neural features (binned spike counts, high-gamma power) are recorded. A model relating features to kinematics is fitted. In the Kalman approach, kinematics evolve by a linear dynamical model and neural features are linear observations; the filter recursively predicts and corrects the state at each time step. Closed-loop recalibration adapts the decoder while the user controls the device.",
+  "whyItMatters": "Decoder accuracy and stability directly determine how quickly and reliably paralyzed users can type, reach or speak through a BCI.",
+  "example": "A participant with an intracortical array controls a computer cursor using a Kalman-filter decoder that maps firing rates of about a hundred channels to cursor velocity.",
+  "industryIds": [
+    "industry-medical-devices",
+    "industry-robotics",
+    "industry-artificial-intelligence"
+  ],
+  "relatedConceptIds": [
+    "concept-spike-sorting",
+    "concept-surface-electromyography"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-machine-learning",
+    "method-time-series-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Kalman-filter decoder state-space model",
+    "latex": "\\mathbf{x}_t = A\\mathbf{x}_{t-1} + \\mathbf{w}_t, \\qquad \\mathbf{z}_t = H\\mathbf{x}_t + \\mathbf{q}_t",
+    "description": "Kinematic state evolves linearly with process noise; observed neural features are noisy linear functions of the state.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{x}_t",
+        "meaning": "kinematic state (position, velocity)"
+      },
+      {
+        "symbol": "\\mathbf{z}_t",
+        "meaning": "neural feature vector"
+      },
+      {
+        "symbol": "A, H",
+        "meaning": "state transition and observation matrices"
+      },
+      {
+        "symbol": "\\mathbf{w}_t, \\mathbf{q}_t",
+        "meaning": "Gaussian noise terms"
+      }
+    ]
+  },
+  "limitations": "Neural signals are nonstationary, so decoders drift; mappings learned in open loop differ from those during closed-loop control; and decoding complex, high-dimensional behavior such as dexterous grasp or speech needs large training data.",
+  "references": [
+    {
+      "title": "Neuronal population coding of movement direction",
+      "authors": [
+        "Apostolos P. Georgopoulos",
+        "Andrew B. Schwartz",
+        "Ronald E. Kettner"
+      ],
+      "year": 1986,
+      "type": "article",
+      "venue": "Science",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "brain–computer interface",
+    "Kalman filter",
+    "population vector",
+    "neuroprosthesis"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

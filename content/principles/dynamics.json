@@ -1,0 +1,134 @@
+{
+  "id": "principle-dynamics",
+  "slug": "dynamics",
+  "name": "Dynamics",
+  "icon": "Activity",
+  "summary": "Dynamics is the study of how system states change over time according to rules, from planetary orbits to gene expression, markets and learning algorithms.",
+  "explanation": "Dynamics asks how and why things change. A dynamical system consists of a state space and a rule that maps the current state to future states, either continuously (differential equations) or in discrete steps (maps, Markov chains, update rules). Qualitative dynamics classifies long-term behavior into fixed points, limit cycles, quasi-periodic motion and chaotic attractors, and studies how these change under parameter variation (bifurcations). Quantitative dynamics computes trajectories numerically, with attention to stiffness, stability of integrators and preservation of invariants. Stochastic dynamics adds noise and describes evolving probability distributions. The same toolkit — linearization, eigenvalue analysis, phase portraits, Lyapunov exponents — is applied to mechanical oscillators, chemical reactions, predator-prey systems, neural circuits, business cycles and the training of machine-learning models, making dynamics one of the most transferable ideas in computational science.",
+  "applications": [
+    {
+      "domain": "Physics",
+      "title": "Celestial mechanics and orbital dynamics",
+      "disciplineId": "discipline-computational-celestial-mechanics",
+      "modeled": "Motion of planets, moons, asteroids and spacecraft under mutual gravitation.",
+      "systemRepresentation": "Position and velocity vectors of N bodies evolving under Newtonian (or relativistic) gravity, integrated with symplectic schemes.",
+      "changesOverTime": "Orbits precess, resonate and occasionally become chaotic over long times.",
+      "assumptions": "Point masses or known mass distributions, conservative forces, deterministic evolution, accurate initial conditions.",
+      "sharedProperties": "Fixed points, periodic orbits, resonances and sensitive dependence on initial conditions are concepts reused in every dynamical field.",
+      "analogyBreaksDown": "Gravitational laws are known with extreme precision, so model error is tiny; in biology or economics the rules themselves are uncertain and may change, making long-term prediction a different kind of problem."
+    },
+    {
+      "domain": "Chemistry",
+      "title": "Chemical reaction kinetics",
+      "disciplineId": "discipline-computational-reaction-kinetics",
+      "modeled": "How concentrations of reactants, intermediates and products evolve in a reactor or the atmosphere.",
+      "systemRepresentation": "A system of ordinary differential equations derived from mass-action rate laws for a reaction network.",
+      "changesOverTime": "Concentrations relax toward equilibrium or, in open driven systems, oscillate (as in the Belousov-Zhabotinsky reaction).",
+      "assumptions": "Well-mixed reactor, mass-action kinetics, known rate constants with Arrhenius temperature dependence, large molecule numbers.",
+      "sharedProperties": "Nonlinear ODEs with fixed points, oscillations and bifurcations identical in form to population and neural models.",
+      "analogyBreaksDown": "Reaction dynamics are constrained by thermodynamics and atom conservation; closed chemical systems must reach equilibrium, a constraint that social or economic dynamics do not obey."
+    },
+    {
+      "domain": "Ecology",
+      "title": "Predator-prey population cycles",
+      "disciplineId": "discipline-computational-population-ecology",
+      "modeled": "Oscillations in abundance of interacting species such as lynx and hare or plankton and fish.",
+      "systemRepresentation": "Lotka-Volterra or Rosenzweig-MacArthur equations for population densities with functional responses.",
+      "changesOverTime": "Populations cycle, settle to equilibrium or collapse depending on parameters such as carrying capacity.",
+      "assumptions": "Well-mixed populations, deterministic rates, functional responses of assumed form, no evolution during the modeled period.",
+      "sharedProperties": "Limit cycles and Hopf bifurcations shared with chemical oscillators and neural rhythms.",
+      "analogyBreaksDown": "Populations consist of discrete, evolving individuals subject to weather, disease and demographic noise, and the governing equations are phenomenological rather than derived from first principles."
+    },
+    {
+      "domain": "Economics",
+      "title": "Business cycles and macroeconomic dynamics",
+      "disciplineId": "discipline-computational-macroeconomics",
+      "modeled": "Fluctuations in output, employment, inflation and interest rates over time.",
+      "systemRepresentation": "Dynamic stochastic general equilibrium models or vector autoregressions describing aggregate variables driven by shocks.",
+      "changesOverTime": "Aggregate variables fluctuate around trends in response to shocks and policy.",
+      "assumptions": "Representative agents or aggregated behavior, rational or adaptive expectations, linearization around a steady state, stationary shock processes.",
+      "sharedProperties": "Linearized dynamics, impulse responses and stability analysis use the same eigenvalue tools as mechanics.",
+      "analogyBreaksDown": "Economic agents anticipate the future and react to forecasts and policies, so the 'laws of motion' change when policy changes (the Lucas critique), unlike planetary orbits."
+    },
+    {
+      "domain": "Computer science",
+      "title": "Training dynamics of machine-learning models",
+      "disciplineId": "discipline-machine-learning",
+      "modeled": "How model parameters evolve during gradient-based optimization.",
+      "systemRepresentation": "A parameter vector updated by stochastic gradient descent, approximated as a discrete-time stochastic dynamical system or gradient flow.",
+      "changesOverTime": "Parameters move through a high-dimensional loss landscape, settling into minima or wandering along flat valleys.",
+      "assumptions": "Small learning rates for gradient-flow approximations, mini-batch noise treated as approximately Gaussian, fixed data distribution.",
+      "sharedProperties": "Fixed points, stability, noise-driven escape and convergence rates borrow directly from physical and stochastic dynamics.",
+      "analogyBreaksDown": "The dynamics are fully designed and observable, with an explicit objective; there is no physical energy or conservation law, and the 'landscape' changes if the data or architecture is changed."
+    }
+  ],
+  "mathematicalForms": [
+    {
+      "name": "Continuous-time dynamical system",
+      "latex": "\\frac{d\\mathbf{x}}{dt} = \\mathbf{f}(\\mathbf{x}, \\boldsymbol{\\theta})",
+      "description": "General ordinary differential equation for a state evolving under parameterized rules.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{x}",
+          "meaning": "state vector"
+        },
+        {
+          "symbol": "\\boldsymbol{\\theta}",
+          "meaning": "parameters"
+        }
+      ]
+    },
+    {
+      "name": "Discrete-time map",
+      "latex": "\\mathbf{x}_{n+1} = \\mathbf{F}(\\mathbf{x}_n)",
+      "description": "Iterated rule used for populations with non-overlapping generations, numerical integrators and learning algorithms.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{x}_n",
+          "meaning": "state at step n"
+        },
+        {
+          "symbol": "\\mathbf{F}",
+          "meaning": "update map"
+        }
+      ]
+    },
+    {
+      "name": "Largest Lyapunov exponent",
+      "latex": "\\lambda = \\lim_{t\\to\\infty} \\frac{1}{t}\\ln\\frac{\\|\\delta\\mathbf{x}(t)\\|}{\\|\\delta\\mathbf{x}(0)\\|}",
+      "description": "Average exponential rate of divergence of nearby trajectories; positive values indicate chaos.",
+      "variables": [
+        {
+          "symbol": "\\delta\\mathbf{x}",
+          "meaning": "small perturbation between trajectories"
+        }
+      ]
+    }
+  ],
+  "caution": "The same differential equation can describe a chemical oscillator, a predator-prey cycle and a business cycle, but the equations have different status: derived from physical law in mechanics, phenomenological in ecology, and subject to agents' expectations in economics. Similar dynamics do not mean similar mechanisms, and fitted dynamics in one field should not be assumed to extrapolate as reliably as in another.",
+  "relatedPrincipleIds": [
+    "principle-state",
+    "principle-stability",
+    "principle-nonlinearity",
+    "principle-feedback",
+    "principle-prediction"
+  ],
+  "methodIds": [
+    "method-dynamical-systems",
+    "method-differential-equations",
+    "method-numerical-methods",
+    "method-time-series-modeling",
+    "method-system-dynamics"
+  ],
+  "keywords": [
+    "dynamical system",
+    "bifurcation",
+    "attractor",
+    "limit cycle",
+    "chaos",
+    "trajectory"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,295 @@
+{
+  "id": "discipline-computational-classical-mechanics",
+  "slug": "computational-classical-mechanics",
+  "name": "Computational classical mechanics",
+  "aliases": [
+    "Numerical classical mechanics",
+    "Computational dynamics of particles and rigid bodies"
+  ],
+  "primaryCategoryId": "category-05",
+  "categoryIds": [
+    "category-05"
+  ],
+  "summary": "Computational classical mechanics solves Newton's, Lagrange's and Hamilton's equations numerically to predict the motion of particles, rigid bodies and coupled mechanical systems over time.",
+  "beginnerExplanation": "A pendulum, a spinning top or a billiard break all obey Newton's laws, but once friction, many bodies or odd shapes are involved, nobody can write down the answer with a formula. Computational classical mechanics lets the computer take tiny time steps: at each step it works out the forces, nudges every object's speed and position, and repeats millions of times. Done carefully, the simulation keeps energy from slowly leaking in or out, so a virtual planet stays on its orbit and a virtual double pendulum swings chaotically just as a real one would.",
+  "technicalExplanation": "The field integrates ordinary differential equations of motion written in Newtonian, Lagrangian or Hamiltonian form, often with holonomic or nonholonomic constraints. For conservative Hamiltonian systems, symplectic integrators such as leapfrog/velocity Verlet, symplectic Euler or higher-order Yoshida compositions preserve phase-space volume and give bounded long-time energy error, whereas generic Runge–Kutta schemes show secular drift. Constrained multibody systems are handled with Lagrange multipliers, SHAKE/RATTLE projections or index reduction of differential-algebraic equations; rigid-body rotation uses quaternions or rotation-matrix Lie-group integrators to avoid gimbal lock. Collision and contact problems need event detection or complementarity formulations. Chaotic systems require Lyapunov-exponent and Poincaré-section analysis because pointwise trajectories are only meaningful up to the predictability horizon, while shadowing arguments justify statistical conclusions. Variable-step adaptive integrators (Dormand–Prince, Bulirsch–Stoer) are used for non-Hamiltonian or highly eccentric problems, and geometric numerical integration theory explains which invariants a scheme preserves.",
+  "studies": "The time evolution of mechanical systems governed by Newtonian dynamics — point masses, rigid and articulated bodies, oscillators, central-force and constrained systems — and the long-term behavior of their trajectories in phase space.",
+  "uses": [
+    "Simulating double pendulums, coupled oscillators and other textbook systems beyond analytic reach",
+    "Predicting the motion of linkages, gyroscopes and spinning tops",
+    "Integrating gravitational and charged-particle trajectories with long-term accuracy",
+    "Providing the time-stepping core of molecular dynamics, game physics and robotics simulators",
+    "Exploring the transition from regular to chaotic motion in Hamiltonian systems"
+  ],
+  "problemsSolved": [
+    "Energy drift that makes long simulations of conservative systems physically meaningless",
+    "Solving equations of motion with constraints, contacts and collisions",
+    "Predicting motion in non-integrable systems where closed-form solutions do not exist",
+    "Quantifying how quickly prediction is lost in chaotic mechanical systems"
+  ],
+  "buildIdeas": [
+    "A double-pendulum simulator that compares RK4 and velocity Verlet energy errors over 10,000 periods",
+    "A rigid-body solver using quaternions that reproduces the tennis-racket (Dzhanibekov) instability",
+    "A Poincaré-section explorer for the Hénon–Heiles potential",
+    "A 2D billiards simulator with exact event-driven collision detection"
+  ],
+  "inputs": [
+    "Masses, inertia tensors and geometry",
+    "Force laws or potential energy functions",
+    "Initial positions and velocities",
+    "Constraints, joints and contact rules",
+    "Time step and integration horizon"
+  ],
+  "outputs": [
+    "Trajectories in configuration and phase space",
+    "Energy, momentum and angular momentum histories",
+    "Poincaré sections and Lyapunov exponents",
+    "Contact forces and constraint reactions"
+  ],
+  "howItWorks": {
+    "inputs": "Initial conditions, mass properties and force or potential functions define the mechanical state and its interactions.",
+    "model": "Newton's second law or Hamilton's equations, possibly with constraints expressed through Lagrange multipliers.",
+    "processing": "A time integrator advances positions and momenta step by step; geometric schemes preserve symplectic structure, and constraint or contact solvers correct each step.",
+    "outputs": "Trajectories are analyzed for conserved quantities, periodicity, chaos and forces acting on the system."
+  },
+  "conceptIds": [
+    "concept-symplectic-integrator",
+    "concept-velocity-verlet-algorithm",
+    "concept-hamiltonian",
+    "concept-rigid-body-equations-of-motion",
+    "concept-lyapunov-exponent",
+    "concept-poincare-section",
+    "concept-gravitational-n-body-problem"
+  ],
+  "mathematicalFoundationIds": [
+    "math-classical-mechanics",
+    "math-ordinary-differential-equations",
+    "math-numerical-analysis",
+    "math-differential-geometry",
+    "math-dynamical-systems-theory",
+    "math-calculus-of-variations"
+  ],
+  "algorithms": [
+    "Leapfrog / velocity Verlet",
+    "Yoshida higher-order symplectic composition",
+    "Runge–Kutta 4 and Dormand–Prince adaptive integration",
+    "SHAKE and RATTLE constraint algorithms",
+    "Quaternion-based rigid-body integration",
+    "Event-driven collision detection"
+  ],
+  "models": [
+    "Point-mass Newtonian dynamics",
+    "Rigid-body Euler equations",
+    "Multibody systems with holonomic constraints",
+    "Hamiltonian model systems (Hénon–Heiles, Fermi–Pasta–Ulam–Tsingou chain)"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations",
+    "method-dynamical-systems",
+    "method-scientific-visualization"
+  ],
+  "industries": [
+    {
+      "id": "industry-robotics",
+      "explanation": "Robot controllers and simulators integrate articulated multibody equations of motion to plan trajectories and estimate joint torques before hardware is built."
+    },
+    {
+      "id": "industry-automotive",
+      "explanation": "Vehicle dynamics and suspension models are multibody mechanical systems whose numerical integration predicts handling, ride comfort and crash kinematics."
+    },
+    {
+      "id": "industry-media-and-entertainment",
+      "explanation": "Game engines and visual-effects tools rely on stable rigid-body and constraint integrators so stacked objects, ragdolls and cloth behave plausibly at interactive frame rates."
+    },
+    {
+      "id": "industry-space-exploration",
+      "explanation": "Spacecraft attitude dynamics and deployable-structure mechanics are rigid and flexible multibody problems that must be integrated accurately for mission design."
+    }
+  ],
+  "applications": [
+    "Long-term integration of conservative mechanical and gravitational systems",
+    "Multibody dynamics of mechanisms, vehicles and robots",
+    "Physics engines for games and animation",
+    "Teaching laboratories for chaos and nonlinear oscillations"
+  ],
+  "toolIds": [
+    "tool-numpy",
+    "tool-scipy",
+    "tool-sympy",
+    "tool-julia",
+    "tool-mujoco",
+    "tool-pybullet",
+    "tool-matplotlib"
+  ],
+  "datasets": [
+    "Published benchmark problems for constrained multibody dynamics (e.g. IFToMM multibody benchmark library)",
+    "Hamiltonian test systems with known invariants such as the Kepler problem and Hénon–Heiles potential"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-nonlinear-physics",
+      "explanation": "Chaos, bifurcations and Lyapunov analysis originate in classical mechanical systems and are studied with the same integrators."
+    },
+    {
+      "id": "discipline-computational-celestial-mechanics",
+      "explanation": "Celestial mechanics is classical mechanics applied to gravitating bodies, where symplectic integration over millions of orbits is essential."
+    },
+    {
+      "id": "discipline-computational-statistical-mechanics",
+      "explanation": "Molecular dynamics sampling in statistical mechanics is built on the Newtonian integrators developed here."
+    },
+    {
+      "id": "discipline-computational-mechanics",
+      "explanation": "Continuum computational mechanics extends particle and rigid-body dynamics to deformable solids and fluids."
+    },
+    {
+      "id": "discipline-numerical-differential-equations",
+      "explanation": "The stability and accuracy theory of ODE solvers determines which integrators are suitable for mechanical systems."
+    }
+  ],
+  "prerequisites": [
+    "Newtonian, Lagrangian and Hamiltonian mechanics",
+    "Ordinary differential equations",
+    "Basic numerical methods and programming"
+  ],
+  "prerequisiteIds": [
+    "math-classical-mechanics",
+    "math-ordinary-differential-equations",
+    "discipline-numerical-differential-equations"
+  ],
+  "limitations": [
+    "Chaotic sensitivity limits trajectory prediction to a finite horizon regardless of integrator accuracy.",
+    "Symplectic schemes lose their favorable properties with variable time steps, dissipation or non-smooth contact unless specially constructed.",
+    "Contact, friction and impact models are idealized and can produce non-unique or stiff solutions.",
+    "Classical models break down at atomic scales (quantum effects) and near light speed (relativity)."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Multibody dynamics engineer",
+    "Physics engine developer",
+    "Robotics simulation engineer",
+    "Computational physicist"
+  ],
+  "computationalRequirements": "Most problems run on a laptop; large multibody systems or long-term integrations of millions of particles need optimized compiled code or GPUs.",
+  "learningResources": [
+    {
+      "title": "Classical Mechanics",
+      "type": "book",
+      "authors": [
+        "John R. Taylor"
+      ]
+    },
+    {
+      "title": "Geometric Numerical Integration",
+      "type": "book",
+      "authors": [
+        "Ernst Hairer",
+        "Christian Lubich",
+        "Gerhard Wanner"
+      ]
+    },
+    {
+      "title": "Computational Physics",
+      "type": "book",
+      "authors": [
+        "Mark Newman"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Geometric Numerical Integration: Structure-Preserving Algorithms for Ordinary Differential Equations",
+      "authors": [
+        "Ernst Hairer",
+        "Christian Lubich",
+        "Gerhard Wanner"
+      ],
+      "year": 2006,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Simulating Hamiltonian Dynamics",
+      "authors": [
+        "Benedict Leimkuhler",
+        "Sebastian Reich"
+      ],
+      "year": 2004,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "Classical Mechanics",
+      "authors": [
+        "Herbert Goldstein",
+        "Charles Poole",
+        "John Safko"
+      ],
+      "year": 2002,
+      "type": "book",
+      "publisher": "Addison-Wesley"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Hamilton's equations",
+      "latex": "\\dot{q}_i = \\frac{\\partial H}{\\partial p_i}, \\qquad \\dot{p}_i = -\\frac{\\partial H}{\\partial q_i}",
+      "description": "First-order equations of motion for generalized coordinates and momenta; their flow preserves phase-space volume, which symplectic integrators mimic.",
+      "variables": [
+        {
+          "symbol": "q_i",
+          "meaning": "generalized coordinates"
+        },
+        {
+          "symbol": "p_i",
+          "meaning": "conjugate momenta"
+        },
+        {
+          "symbol": "H",
+          "meaning": "Hamiltonian (total energy for conservative systems)"
+        }
+      ]
+    },
+    {
+      "name": "Velocity Verlet update",
+      "latex": "\\mathbf{x}_{n+1} = \\mathbf{x}_n + \\mathbf{v}_n\\Delta t + \\tfrac{1}{2}\\mathbf{a}_n\\Delta t^2, \\quad \\mathbf{v}_{n+1} = \\mathbf{v}_n + \\tfrac{1}{2}(\\mathbf{a}_n + \\mathbf{a}_{n+1})\\Delta t",
+      "description": "Second-order, time-reversible and symplectic update used for most particle simulations.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{x}_n",
+          "meaning": "position at step n"
+        },
+        {
+          "symbol": "\\mathbf{v}_n",
+          "meaning": "velocity at step n"
+        },
+        {
+          "symbol": "\\mathbf{a}_n",
+          "meaning": "acceleration F/m at step n"
+        },
+        {
+          "symbol": "\\Delta t",
+          "meaning": "time step"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-numerical",
+    "engine-simulation",
+    "engine-dynamical-systems"
+  ],
+  "keywords": [
+    "equations of motion",
+    "symplectic integration",
+    "multibody dynamics",
+    "chaos",
+    "pendulum",
+    "rigid body",
+    "Verlet"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,78 @@
+{
+  "id": "concept-proximal-policy-optimization",
+  "slug": "proximal-policy-optimization",
+  "name": "Proximal policy optimization",
+  "aliases": [
+    "PPO"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-reinforcement-learning",
+    "discipline-generative-artificial-intelligence"
+  ],
+  "plainDefinition": "A popular, stable reinforcement learning algorithm that improves a policy in small, careful steps so that a single update cannot change the agent's behavior too drastically.",
+  "scientificDefinition": "Proximal policy optimization (PPO) maximizes a clipped surrogate objective L^CLIP(θ) = E_t[min(ρ_t Â_t, clip(ρ_t, 1−ε, 1+ε) Â_t)] with probability ratio ρ_t = π_θ(a_t|s_t)/π_{θ_old}(a_t|s_t) and advantage estimates Â_t (typically generalized advantage estimation), approximating a trust-region update with first-order optimization over several epochs of minibatches.",
+  "purpose": "It offers a robust, easy-to-implement default for on-policy deep RL and is widely used for RLHF of language models.",
+  "howItWorks": "Trajectories are collected with the current policy and advantages are estimated with a learned value function. The policy is then optimized for several epochs on this batch; whenever the probability ratio for an action moves outside [1−ε, 1+ε] in the direction that would increase the objective, the clipping removes the incentive to move further. A value loss and an entropy bonus are added to the objective.",
+  "whyItMatters": "Its stability and simplicity made it a standard choice in robotics, game AI and language-model alignment.",
+  "example": "OpenAI and others trained simulated humanoids to run and robotic hands to manipulate objects using PPO with thousands of parallel simulated environments.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-artificial-intelligence",
+    "industry-media-and-entertainment"
+  ],
+  "relatedConceptIds": [
+    "concept-policy-gradient",
+    "concept-actor-critic-method",
+    "concept-reinforcement-learning-from-human-feedback"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "PPO clipped objective",
+    "latex": "L^{\\mathrm{CLIP}}(\\theta)=\\mathbb E_t\\Big[\\min\\big(\\rho_t(\\theta)\\hat A_t,\\ \\mathrm{clip}(\\rho_t(\\theta),1-\\epsilon,1+\\epsilon)\\hat A_t\\big)\\Big]",
+    "description": "Pessimistic surrogate that removes incentives for large policy changes.",
+    "variables": [
+      {
+        "symbol": "\\rho_t",
+        "meaning": "probability ratio of new to old policy"
+      },
+      {
+        "symbol": "\\hat A_t",
+        "meaning": "advantage estimate"
+      },
+      {
+        "symbol": "\\epsilon",
+        "meaning": "clip range, e.g. 0.2"
+      }
+    ]
+  },
+  "limitations": "PPO is on-policy and therefore sample-hungry, and its performance depends on many implementation details (advantage normalization, learning-rate annealing) that are often undocumented.",
+  "references": [
+    {
+      "title": "Proximal policy optimization algorithms",
+      "authors": [
+        "John Schulman",
+        "Filip Wolski",
+        "Prafulla Dhariwal",
+        "Alec Radford",
+        "Oleg Klimov"
+      ],
+      "year": 2017,
+      "type": "preprint",
+      "venue": "arXiv"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "PPO",
+    "trust region",
+    "clipped objective",
+    "GAE"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,74 @@
+{
+  "id": "concept-spike-sorting",
+  "slug": "spike-sorting",
+  "name": "Spike sorting",
+  "aliases": [
+    "Spike classification",
+    "Unit isolation"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-neural-engineering"
+  ],
+  "plainDefinition": "Figuring out which of the many nearby nerve cells produced each electrical 'spike' picked up by a recording electrode.",
+  "scientificDefinition": "Spike sorting is the process of detecting extracellular action potentials in band-pass filtered recordings and assigning them to putative single neurons based on waveform shape and spatial footprint across channels, using feature extraction and clustering or template matching.",
+  "purpose": "It converts raw voltage recordings into single-unit spike trains needed for neuroscience analysis and for high-performance neural decoders.",
+  "howItWorks": "Signals are filtered (for example 300–6000 Hz), and spikes are detected when the voltage crosses a threshold set from a robust noise estimate. Waveform snippets are reduced to features with PCA or wavelets and clustered (k-means, Gaussian mixtures, density-based methods). Modern high-density probes use template-matching algorithms that learn waveform templates across channels and resolve overlapping spikes, with drift correction for electrode movement.",
+  "whyItMatters": "Misassigned spikes corrupt firing-rate estimates and correlations; reliable automated sorting is essential as probes record hundreds to thousands of channels.",
+  "example": "On a Neuropixels probe, a template-matching sorter separates two neurons with similar waveforms by their different amplitude profiles across neighboring recording sites.",
+  "industryIds": [
+    "industry-medical-devices",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-neural-decoding"
+  ],
+  "methodIds": [
+    "method-signal-processing",
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Robust threshold for spike detection",
+    "latex": "\\text{Thr} = k\\,\\sigma_n, \\qquad \\sigma_n = \\operatorname{median}\\!\\left(\\frac{|x|}{0.6745}\\right)",
+    "description": "Detection threshold as a multiple of a noise estimate based on the median absolute signal, which is less influenced by spikes than the standard deviation.",
+    "variables": [
+      {
+        "symbol": "x",
+        "meaning": "band-pass filtered signal"
+      },
+      {
+        "symbol": "\\sigma_n",
+        "meaning": "estimated noise standard deviation"
+      },
+      {
+        "symbol": "k",
+        "meaning": "multiplier, typically 4–5"
+      }
+    ]
+  },
+  "limitations": "There is rarely ground truth; bursting neurons change waveform shape, electrode drift moves units between channels, and overlapping spikes or low signal-to-noise units lead to false merges and splits.",
+  "references": [
+    {
+      "title": "Unsupervised spike detection and sorting with wavelets and superparamagnetic clustering",
+      "authors": [
+        "R. Quian Quiroga",
+        "Z. Nadasdy",
+        "Y. Ben-Shaul"
+      ],
+      "year": 2004,
+      "type": "article",
+      "venue": "Neural Computation",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "extracellular recording",
+    "clustering",
+    "single unit",
+    "template matching"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

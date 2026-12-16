@@ -1,0 +1,84 @@
+{
+  "id": "concept-chain-ladder-method",
+  "slug": "chain-ladder-method",
+  "name": "Chain-ladder method",
+  "aliases": [
+    "loss development method",
+    "chain ladder"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-actuarial-science"
+  ],
+  "plainDefinition": "A standard way for insurers to estimate how much more they will eventually pay on claims that have already happened but are not yet fully settled, by projecting patterns from past years.",
+  "scientificDefinition": "The chain-ladder method arranges cumulative claims C_{i,j} in a run-off triangle by accident year i and development year j, estimates age-to-age development factors f̂_j = Σ_i C_{i,j+1}/Σ_i C_{i,j}, and projects ultimate claims Ĉ_{i,J} = C_{i,I−i}Π_{j≥I−i} f̂_j; reserves are projected ultimates minus paid or incurred to date. Mack's distribution-free model gives its standard error, and over-dispersed Poisson GLMs reproduce the same point estimates.",
+  "purpose": "It estimates outstanding-claims reserves (including incurred-but-not-reported claims), the largest liability on a non-life insurer's balance sheet.",
+  "howItWorks": "Build the triangle from paid or incurred data, compute volume-weighted development factors, inspect them for trends, select or smooth factors, apply tail factors beyond the observed development, and square the triangle. Uncertainty comes from Mack's formulas, bootstrapping residuals of the ODP model, or Bayesian MCMC models; machine-learning and individual-claims models are emerging alternatives.",
+  "whyItMatters": "Reserve adequacy determines reported profits, solvency and pricing; chain-ladder is the industry's baseline method and the reference for regulators and auditors.",
+  "example": "If claims from past accident years have consistently grown by a factor of 1.5 between their first and second development years, the latest year's first-year claims are multiplied by 1.5 (and later factors) to project its ultimate cost.",
+  "industryIds": [
+    "industry-insurance"
+  ],
+  "relatedConceptIds": [
+    "concept-collective-risk-model",
+    "concept-credibility-theory",
+    "concept-solvency-capital-requirement"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-time-series-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Development factors and projection",
+    "latex": "\\hat f_j = \\frac{\\sum_{i=1}^{I-j-1} C_{i,j+1}}{\\sum_{i=1}^{I-j-1} C_{i,j}},\\qquad \\hat C_{i,J} = C_{i,I-i}\\prod_{j=I-i}^{J-1}\\hat f_j",
+    "description": "Volume-weighted age-to-age factors and projected ultimate claims for accident year i.",
+    "variables": [
+      {
+        "symbol": "C_{i,j}",
+        "meaning": "cumulative claims for accident year i at development year j"
+      },
+      {
+        "symbol": "\\hat f_j",
+        "meaning": "development factor from j to j+1"
+      },
+      {
+        "symbol": "I",
+        "meaning": "latest accident year"
+      }
+    ]
+  },
+  "limitations": "Assumes stable development patterns; breaks down with changes in claims handling, inflation shocks, legal changes or mix shifts; is unstable for the most recent years where little data exists (Bornhuetter–Ferguson blends in prior expectations); and cannot capture large individual claims well.",
+  "references": [
+    {
+      "title": "Distribution-Free Calculation of the Standard Error of Chain Ladder Reserve Estimates",
+      "authors": [
+        "Thomas Mack"
+      ],
+      "type": "article",
+      "year": 1993,
+      "venue": "ASTIN Bulletin",
+      "doi": "10.2143/AST.23.2.2005092",
+      "peerReviewed": true
+    },
+    {
+      "title": "Stochastic Claims Reserving Methods in Insurance",
+      "authors": [
+        "Mario V. Wüthrich",
+        "Michael Merz"
+      ],
+      "type": "book",
+      "year": 2008,
+      "publisher": "Wiley"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "loss reserving",
+    "IBNR",
+    "run-off triangle",
+    "development factor"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

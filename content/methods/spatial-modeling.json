@@ -1,0 +1,241 @@
+{
+  "id": "method-spatial-modeling",
+  "number": 23,
+  "slug": "spatial-modeling",
+  "name": "Spatial modeling",
+  "icon": "Map",
+  "definition": "Spatial modeling analyzes and predicts phenomena that vary over geographic or physical space, explicitly accounting for location, distance, neighborhood and spatial dependence through geostatistics, spatial econometrics, point-process models and GIS-based analysis.",
+  "whatItDoes": "Spatial methods build on the observation that nearby things tend to be more alike than distant things. Geostatistics models spatial covariance with variograms and predicts unobserved locations by kriging; areal models use neighborhood weights (Moran's I, conditional autoregressive models) for regional data; point-process models describe locations of events; and spatial regression corrects for spatial autocorrelation that would otherwise bias inference. GIS operations—overlay, buffering, network analysis and raster algebra—prepare and combine layers, while Bayesian hierarchical spatial models (INLA, MCMC) map risks with uncertainty.",
+  "whenToUse": [
+    "Data are geo-referenced and spatial autocorrelation must be accounted for",
+    "Values at unsampled locations must be interpolated with uncertainty (pollution, ore grade, rainfall)",
+    "Disease, crime or species occurrence must be mapped and clusters detected",
+    "Accessibility, siting and service-area decisions depend on spatial relationships"
+  ],
+  "whenNotToUse": [
+    "Location is irrelevant to the process, or the data lack reliable coordinates",
+    "Spatial units are arbitrary and results would change drastically with aggregation (modifiable areal unit problem) without sensitivity analysis",
+    "Too few spatial samples exist to estimate covariance structure"
+  ],
+  "requiredData": [
+    "Geo-referenced observations (points, polygons or rasters) with coordinate reference systems",
+    "Covariate layers (elevation, land cover, census data)",
+    "Neighborhood or distance definitions",
+    "Boundaries and networks (roads, rivers)"
+  ],
+  "assumptions": [
+    "Spatial dependence decays with distance and can be described by a covariance or neighborhood model",
+    "Stationarity or isotropy of the spatial process, unless explicitly modeled as varying",
+    "Coordinate systems and projections are consistent across layers"
+  ],
+  "mathematicalFoundationIds": [
+    "math-statistics",
+    "math-probability-theory",
+    "math-linear-algebra",
+    "math-stochastic-processes",
+    "math-differential-geometry",
+    "math-bayesian-statistics"
+  ],
+  "costConsiderations": "Kriging with n points needs an O(n^3) covariance solve, impractical beyond tens of thousands of points without approximations such as nearest-neighbor Gaussian processes, stochastic PDE (INLA) representations or tapering. Raster operations scale with pixel count and are often I/O-bound; continental-scale analyses use cloud platforms like Google Earth Engine and tiled, parallel processing.",
+  "outputs": [
+    "Interpolated surfaces with prediction uncertainty",
+    "Spatial autocorrelation statistics and hotspot maps",
+    "Risk and suitability maps",
+    "Spatial regression coefficients",
+    "Accessibility and service-area layers"
+  ],
+  "applications": [
+    "Air pollution exposure mapping for epidemiological studies",
+    "Mineral resource estimation by kriging in mining",
+    "Disease mapping and cluster detection in public health",
+    "Urban accessibility analysis and facility location",
+    "Species distribution modeling for conservation planning",
+    "Precision agriculture yield and soil property mapping"
+  ],
+  "industryIds": [
+    "industry-public-health",
+    "industry-mining",
+    "industry-urban-development",
+    "industry-agriculture",
+    "industry-environmental-services",
+    "industry-government",
+    "industry-commercial-real-estate"
+  ],
+  "toolIds": [
+    "tool-geopandas",
+    "tool-rasterio",
+    "tool-shapely",
+    "tool-qgis",
+    "tool-gdal",
+    "tool-postgis",
+    "tool-pysal",
+    "tool-grass-gis",
+    "tool-google-earth-engine",
+    "tool-arcgis-pro",
+    "tool-r"
+  ],
+  "educationalExamples": [
+    "Compute Moran's I for county unemployment rates and map local hot spots",
+    "Interpolate rainfall station data with inverse distance weighting and ordinary kriging and compare cross-validation errors",
+    "Compute 15-minute walking catchments around schools using a street network"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-ordinary-kriging",
+      "name": "Kriging",
+      "description": "Best linear unbiased prediction at unsampled locations using a fitted variogram or covariance function; variants include ordinary, universal and co-kriging.",
+      "useCase": "Interpolating geological, environmental and climate variables with uncertainty",
+      "complexity": "O(n^3) for n observations"
+    },
+    {
+      "id": "algorithm-variogram-modeling",
+      "name": "Variogram estimation",
+      "description": "Estimates how dissimilarity grows with separation distance and fits parametric models (spherical, exponential, Matérn) describing range, sill and nugget.",
+      "useCase": "Characterizing spatial dependence before kriging"
+    },
+    {
+      "id": "algorithm-spatial-autocorrelation-statistics",
+      "name": "Spatial autocorrelation statistics",
+      "description": "Global Moran's I and Geary's C test for clustering; local indicators (LISA, Getis–Ord Gi*) locate hot and cold spots.",
+      "useCase": "Detecting clustering of disease, crime or economic activity"
+    },
+    {
+      "id": "algorithm-spatial-autoregressive-models",
+      "name": "Spatial econometric models",
+      "description": "Spatial lag and spatial error regressions include neighbor-weighted terms to model spillovers and correct biased inference.",
+      "useCase": "Housing prices, regional economics, policy spillovers"
+    },
+    {
+      "id": "algorithm-conditional-autoregressive-models",
+      "name": "CAR/BYM disease mapping models",
+      "description": "Bayesian hierarchical models with conditional autoregressive random effects smooth area-level rates by borrowing strength from neighbors.",
+      "useCase": "Small-area disease and mortality mapping"
+    },
+    {
+      "id": "algorithm-spatial-point-process-models",
+      "name": "Spatial point process analysis",
+      "description": "Models event locations with Poisson, Cox (log-Gaussian) or cluster processes and summarizes them with Ripley's K function.",
+      "useCase": "Tree locations, earthquake epicenters, crime events"
+    },
+    {
+      "id": "algorithm-inla-spde",
+      "name": "INLA with SPDE representation",
+      "description": "Represents Matérn Gaussian fields as solutions of a stochastic PDE on a mesh, giving sparse precision matrices and fast approximate Bayesian inference.",
+      "useCase": "Large geostatistical data sets with Bayesian uncertainty"
+    },
+    {
+      "id": "algorithm-geographically-weighted-regression",
+      "name": "Geographically weighted regression",
+      "description": "Fits local regressions weighted by distance, letting coefficients vary across space.",
+      "useCase": "Exploring spatially varying relationships"
+    },
+    {
+      "id": "algorithm-gis-overlay-and-network-analysis",
+      "name": "GIS overlay, raster algebra and network analysis",
+      "description": "Combines vector and raster layers through intersection, buffering and map algebra, and computes routes and service areas on networks.",
+      "useCase": "Site suitability, accessibility and land-use planning"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-statistical-inference",
+    "method-computational-geometry",
+    "method-network-modeling",
+    "method-data-assimilation",
+    "method-scientific-visualization",
+    "method-machine-learning"
+  ],
+  "equations": [
+    {
+      "name": "Ordinary kriging predictor",
+      "latex": "\\hat{Z}(s_0) = \\sum_{i=1}^{n} \\lambda_i Z(s_i), \\qquad \\sum_{i=1}^{n} \\lambda_i = 1",
+      "description": "The prediction at an unsampled location is a weighted sum of observations, with weights chosen to minimize prediction variance given the variogram.",
+      "variables": [
+        {
+          "symbol": "Z(s_i)",
+          "meaning": "observation at location s_i"
+        },
+        {
+          "symbol": "\\lambda_i",
+          "meaning": "kriging weights"
+        }
+      ]
+    },
+    {
+      "name": "Global Moran's I",
+      "latex": "I = \\frac{n}{W} \\frac{\\sum_{i}\\sum_{j} w_{ij}(x_i - \\bar{x})(x_j - \\bar{x})}{\\sum_{i} (x_i - \\bar{x})^2}",
+      "description": "Measures whether similar values cluster among neighbors; positive values indicate spatial clustering.",
+      "variables": [
+        {
+          "symbol": "w_{ij}",
+          "meaning": "spatial weights"
+        },
+        {
+          "symbol": "W",
+          "meaning": "sum of all weights"
+        },
+        {
+          "symbol": "n",
+          "meaning": "number of units"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Statistics for Spatial Data",
+      "authors": [
+        "Noel A. C. Cressie"
+      ],
+      "year": 1993,
+      "type": "book",
+      "publisher": "Wiley"
+    },
+    {
+      "title": "Hierarchical Modeling and Analysis for Spatial Data",
+      "authors": [
+        "Sudipto Banerjee",
+        "Bradley P. Carlin",
+        "Alan E. Gelfand"
+      ],
+      "year": 2014,
+      "type": "book",
+      "publisher": "CRC Press"
+    },
+    {
+      "title": "Notes on continuous stochastic phenomena",
+      "authors": [
+        "P. A. P. Moran"
+      ],
+      "year": 1950,
+      "type": "article",
+      "venue": "Biometrika",
+      "peerReviewed": true,
+      "doi": "10.1093/biomet/37.1-2.17"
+    },
+    {
+      "title": "Approximate Bayesian inference for latent Gaussian models by using integrated nested Laplace approximations",
+      "authors": [
+        "Håvard Rue",
+        "Sara Martino",
+        "Nicolas Chopin"
+      ],
+      "year": 2009,
+      "type": "article",
+      "venue": "Journal of the Royal Statistical Society: Series B",
+      "peerReviewed": true,
+      "doi": "10.1111/j.1467-9868.2008.00700.x"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "geostatistics",
+    "kriging",
+    "spatial autocorrelation",
+    "GIS",
+    "spatial econometrics",
+    "disease mapping"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,279 @@
+{
+  "id": "discipline-computational-clinical-trial-modeling",
+  "slug": "computational-clinical-trial-modeling",
+  "name": "Computational clinical trial modeling",
+  "aliases": [
+    "Clinical trial simulation",
+    "In silico clinical trials",
+    "Trial design modeling"
+  ],
+  "primaryCategoryId": "category-16",
+  "categoryIds": [
+    "category-16"
+  ],
+  "summary": "Computational clinical trial modeling simulates and optimizes clinical trial designs, using statistical, pharmacological and enrollment models to estimate power, risk and efficiency before trials start.",
+  "beginnerExplanation": "A clinical trial is a carefully planned experiment in people that tests whether a treatment works and is safe. Running one takes years and involves many volunteers, so it pays to plan it well. Computational trial modeling runs thousands of imaginary versions of the trial on a computer, each with simulated patients who respond differently, drop out or enroll slowly. By counting how often each design gives the right answer, planners can choose how many participants to enroll, which doses to test and when to stop early.",
+  "technicalExplanation": "Clinical trial modeling combines drug–disease models, patient-population models and trial-execution models in Monte Carlo simulation. Drug–disease components come from pharmacometric or QSP models; covariate distributions are resampled from prior trials or registries; execution models represent enrollment rates (e.g. Poisson–gamma recruitment), dropout, adherence and measurement schedules. Each simulated trial is analyzed with the planned statistical method — mixed models for repeated measures, logistic regression, Cox proportional hazards with Kaplan–Meier summaries — and operating characteristics (power, type I error, bias, expected sample size, probability of correct dose selection) are estimated across scenarios. Adaptive designs are a major focus: group-sequential designs with alpha-spending functions, sample-size re-estimation, response-adaptive randomization, Bayesian dose-finding such as the continual reassessment method, seamless phase 2/3 and platform or basket trials with shared controls and hierarchical borrowing. Because adaptive rules make analytic error control difficult, simulation is often the only way to verify type I error. Bayesian decision frameworks use probability of success and assurance to inform portfolio decisions. In silico trials of medical devices extend the approach with physics-based virtual patients.",
+  "studies": "How trial design choices — sample size, doses, randomization, endpoints, interim analyses and adaptation rules — interact with drug effects and patient heterogeneity to determine the reliability and efficiency of clinical evidence.",
+  "uses": [
+    "Calculating sample size and power for complex endpoints",
+    "Verifying type I error control of adaptive and Bayesian designs",
+    "Choosing dose levels and escalation rules for first-in-human studies",
+    "Planning platform trials that test several treatments against a shared control",
+    "Estimating probability of trial success for portfolio decisions"
+  ],
+  "problemsSolved": [
+    "Underpowered trials that fail to detect real effects",
+    "Exposing too many participants to ineffective or toxic doses",
+    "Design rules whose statistical properties cannot be derived analytically",
+    "Delays caused by unrealistic enrollment assumptions"
+  ],
+  "buildIdeas": [
+    "A simulation comparing the 3+3 design with the continual reassessment method for dose finding",
+    "A power calculator for a two-arm trial with a time-to-event endpoint and dropout",
+    "A group-sequential design simulator with O'Brien–Fleming stopping boundaries"
+  ],
+  "inputs": [
+    "Drug–disease or exposure–response models",
+    "Assumed effect sizes and variability",
+    "Patient covariate distributions",
+    "Enrollment and dropout rates",
+    "Decision rules and analysis plans"
+  ],
+  "outputs": [
+    "Power and type I error estimates",
+    "Expected sample size and duration",
+    "Probability of correct dose selection",
+    "Comparison of candidate designs across scenarios"
+  ],
+  "howItWorks": {
+    "inputs": "Assumptions about treatment effects, patient heterogeneity, recruitment and dropout, plus the candidate design rules.",
+    "model": "Drug–disease models combined with statistical analysis models and stochastic trial-execution models.",
+    "processing": "Thousands of virtual trials are simulated per scenario and analyzed exactly as the real trial would be.",
+    "outputs": "Operating characteristics that allow designs to be compared and tuned before enrollment."
+  },
+  "conceptIds": [
+    "concept-clinical-trial-simulation",
+    "concept-adaptive-trial-design",
+    "concept-statistical-power",
+    "concept-continual-reassessment-method",
+    "concept-kaplan-meier-estimator",
+    "concept-virtual-patient-population",
+    "concept-exposure-response-analysis"
+  ],
+  "mathematicalFoundationIds": [
+    "math-statistics",
+    "math-bayesian-statistics",
+    "math-probability-theory",
+    "math-decision-theory",
+    "math-stochastic-processes"
+  ],
+  "algorithms": [
+    "Monte Carlo trial simulation",
+    "Alpha-spending (Lan–DeMets) boundaries",
+    "Continual reassessment method dose updating",
+    "Bayesian hierarchical borrowing",
+    "Cox proportional hazards estimation"
+  ],
+  "models": [
+    "Exposure–response and disease progression models",
+    "Time-to-event models",
+    "Poisson–gamma recruitment models",
+    "Bayesian logistic regression for dose toxicity"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-statistical-inference",
+    "method-stochastic-modeling",
+    "method-uncertainty-quantification",
+    "method-mathematical-optimization"
+  ],
+  "industries": [
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Sponsors simulate designs to avoid failed or oversized trials and to justify adaptive designs to regulators."
+    },
+    {
+      "id": "industry-medical-devices",
+      "explanation": "Device makers use in silico trials and virtual patients to augment or reduce clinical evidence requirements."
+    },
+    {
+      "id": "industry-government",
+      "explanation": "Regulators and public funders evaluate simulated operating characteristics when reviewing complex designs."
+    },
+    {
+      "id": "industry-public-health",
+      "explanation": "Vaccine and outbreak trials use simulation to plan under uncertain incidence and enrollment."
+    },
+    {
+      "id": "industry-hospitals",
+      "explanation": "Academic medical centers design investigator-initiated adaptive trials with simulation support."
+    }
+  ],
+  "applications": [
+    "Phase 1 dose-escalation design",
+    "Adaptive phase 2/3 seamless trials",
+    "Platform trials in oncology and infectious disease",
+    "Probability-of-success assessment"
+  ],
+  "toolIds": [
+    "tool-r",
+    "tool-stan",
+    "tool-pymc",
+    "tool-numpy",
+    "tool-statsmodels",
+    "tool-nonmem"
+  ],
+  "datasets": [
+    "ClinicalTrials.gov registry",
+    "Project Data Sphere oncology trial data",
+    "Published trial results for effect-size priors"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-pharmacometrics",
+      "explanation": "Pharmacometric models supply the drug–disease component of trial simulations."
+    },
+    {
+      "id": "discipline-computational-experimental-design",
+      "explanation": "Optimal experimental design theory underlies sample allocation and sampling schedules."
+    },
+    {
+      "id": "discipline-bayesian-computation",
+      "explanation": "Bayesian adaptive designs require efficient posterior computation inside each simulated trial."
+    },
+    {
+      "id": "discipline-computational-epidemiology",
+      "explanation": "Outbreak dynamics determine event rates and timing in vaccine and infectious-disease trials."
+    },
+    {
+      "id": "discipline-computational-health-economics",
+      "explanation": "Trial outcomes feed cost-effectiveness and value-of-information analyses."
+    }
+  ],
+  "prerequisites": [
+    "Biostatistics and hypothesis testing",
+    "Survival analysis",
+    "Bayesian statistics",
+    "Programming in R or Python"
+  ],
+  "prerequisiteIds": [
+    "math-statistics",
+    "math-bayesian-statistics",
+    "method-monte-carlo-simulation"
+  ],
+  "limitations": [
+    "Results are only as good as the assumed effect sizes and variability, which are often optimistic.",
+    "Simulations rarely capture operational complexity such as protocol deviations and site heterogeneity.",
+    "Complex adaptive designs can be harder to explain to ethics committees and to interpret.",
+    "In silico trials cannot replace real evidence of safety and efficacy in people."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Biostatistician",
+    "Clinical trial simulation scientist",
+    "Pharmacometrician",
+    "Adaptive design consultant"
+  ],
+  "computationalRequirements": "Simulating tens of thousands of trials per scenario is embarrassingly parallel; designs with Bayesian analyses inside each trial benefit from multicore servers or clusters.",
+  "learningResources": [
+    {
+      "title": "Bayesian Adaptive Methods for Clinical Trials",
+      "type": "book",
+      "authors": [
+        "Scott M. Berry",
+        "Bradley P. Carlin",
+        "J. Jack Lee",
+        "Peter Müller"
+      ]
+    },
+    {
+      "title": "Group Sequential Methods with Applications to Clinical Trials",
+      "type": "book",
+      "authors": [
+        "Christopher Jennison",
+        "Bruce W. Turnbull"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Simulation of clinical trials",
+      "authors": [
+        "Nicholas H. G. Holford",
+        "Hui C. Kimko",
+        "Jean P. R. Monteleone",
+        "Carl C. Peck"
+      ],
+      "type": "review",
+      "year": 2000,
+      "venue": "Annual Review of Pharmacology and Toxicology",
+      "doi": "10.1146/annurev.pharmtox.40.1.209",
+      "peerReviewed": true
+    },
+    {
+      "title": "Continual reassessment method: a practical design for phase 1 clinical trials in cancer",
+      "authors": [
+        "John O'Quigley",
+        "Margaret Pepe",
+        "Lloyd Fisher"
+      ],
+      "type": "article",
+      "year": 1990,
+      "venue": "Biometrics",
+      "doi": "10.2307/2531628",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Sample size for comparing two means",
+      "latex": "n = \\frac{2\\,(z_{1-\\alpha/2} + z_{1-\\beta})^2\\,\\sigma^2}{\\Delta^2}",
+      "description": "Participants per arm needed to detect a mean difference Δ with two-sided significance level α and power 1−β, assuming equal variance σ².",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "participants per arm"
+        },
+        {
+          "symbol": "z_{q}",
+          "meaning": "standard normal quantile"
+        },
+        {
+          "symbol": "\\alpha",
+          "meaning": "type I error rate"
+        },
+        {
+          "symbol": "\\beta",
+          "meaning": "type II error rate"
+        },
+        {
+          "symbol": "\\sigma",
+          "meaning": "outcome standard deviation"
+        },
+        {
+          "symbol": "\\Delta",
+          "meaning": "clinically relevant difference"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-simulation",
+    "engine-statistical",
+    "engine-decision-intelligence",
+    "engine-probability"
+  ],
+  "keywords": [
+    "clinical trial simulation",
+    "adaptive design",
+    "power",
+    "sample size",
+    "dose finding",
+    "platform trial",
+    "Bayesian trials"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

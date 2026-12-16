@@ -1,0 +1,76 @@
+{
+  "id": "concept-gelman-rubin-diagnostic",
+  "slug": "gelman-rubin-diagnostic",
+  "name": "Gelman–Rubin diagnostic",
+  "aliases": [
+    "R-hat",
+    "Potential scale reduction factor"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-bayesian-computation"
+  ],
+  "plainDefinition": "A check for whether several independent runs of a random sampler have all settled into the same distribution, by comparing the variation within each run to the variation between runs.",
+  "scientificDefinition": "The Gelman–Rubin potential scale reduction factor R̂ compares between-chain variance B and within-chain variance W of m parallel MCMC chains: R̂ = √(V̂/W) with V̂ = ((n − 1)/n)W + B/n; values near 1 indicate that chains have mixed. Modern rank-normalized split-R̂ (Vehtari et al.) is robust to heavy tails and detects non-stationarity within chains.",
+  "purpose": "It is the most widely used convergence diagnostic for MCMC, flagging chains that have not explored the posterior adequately.",
+  "howItWorks": "Run at least four chains from dispersed initial values, split each into halves, rank-normalize draws, and compute within- and between-chain variances for each quantity of interest. Report R̂ alongside effective sample sizes; recommendations require R̂ < 1.01 before trusting results.",
+  "whyItMatters": "A single chain can appear stable while stuck in one mode; comparing chains is a simple safeguard that catches many failures.",
+  "example": "Four chains for a hierarchical model's group-level variance give R̂ = 1.15; reparameterizing to a non-centered form and rerunning brings R̂ below 1.01.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-scientific-research",
+    "industry-public-health"
+  ],
+  "relatedConceptIds": [
+    "concept-effective-sample-size",
+    "concept-markov-chain-monte-carlo",
+    "concept-hamiltonian-monte-carlo"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Potential scale reduction factor",
+    "latex": "\\hat R = \\sqrt{\\frac{\\frac{n-1}{n} W + \\frac{1}{n} B}{W}}",
+    "description": "Ratio of a pooled variance estimate to the within-chain variance; it approaches 1 as chains converge.",
+    "variables": [
+      {
+        "symbol": "W",
+        "meaning": "mean within-chain variance"
+      },
+      {
+        "symbol": "B",
+        "meaning": "between-chain variance (n times variance of chain means)"
+      },
+      {
+        "symbol": "n",
+        "meaning": "draws per chain"
+      }
+    ]
+  },
+  "limitations": "R̂ near 1 is necessary but not sufficient for convergence: all chains can miss the same mode, and the diagnostic applies quantity by quantity rather than to the full joint distribution.",
+  "references": [
+    {
+      "title": "Inference from iterative simulation using multiple sequences",
+      "authors": [
+        "Andrew Gelman",
+        "Donald B. Rubin"
+      ],
+      "year": 1992,
+      "type": "article",
+      "venue": "Statistical Science",
+      "peerReviewed": true,
+      "doi": "10.1214/ss/1177011136"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "MCMC convergence",
+    "multiple chains",
+    "diagnostics"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

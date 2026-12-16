@@ -1,0 +1,141 @@
+{
+  "id": "principle-nonlinearity",
+  "slug": "nonlinearity",
+  "name": "Nonlinearity",
+  "icon": "Spline",
+  "summary": "Nonlinearity means that outputs are not proportional to inputs and effects do not simply add, giving rise to thresholds, multiple equilibria, oscillations and chaos.",
+  "explanation": "In a linear system, doubling the cause doubles the effect and responses to separate causes add (superposition). Most real systems are nonlinear: drag grows with the square of velocity, reaction rates depend exponentially on temperature, populations saturate, neurons fire only above thresholds, and markets respond disproportionately to sentiment. Nonlinearity enables rich behavior: multiple stable states and hysteresis, bifurcations where small parameter changes cause qualitative transitions, limit-cycle oscillations, solitons, turbulence and deterministic chaos. It also complicates analysis and computation: superposition fails, Fourier methods lose power, solutions may be non-unique, and numerical solvers require iteration (Newton's method), continuation methods and careful handling of stiffness. Linearization remains a powerful local tool, but global behavior requires nonlinear dynamics, numerical simulation, perturbation theory or data-driven modeling.",
+  "applications": [
+    {
+      "domain": "Physics",
+      "title": "Turbulence in fluids",
+      "disciplineId": "discipline-computational-fluid-dynamics",
+      "modeled": "Chaotic, multiscale motion of fluids at high Reynolds number.",
+      "systemRepresentation": "Navier-Stokes equations with a nonlinear advection term, solved by direct numerical simulation or with turbulence models.",
+      "changesOverTime": "Eddies form, interact and cascade energy to smaller scales where it is dissipated.",
+      "assumptions": "Continuum Newtonian fluid; sufficient resolution or adequate closure model.",
+      "sharedProperties": "Nonlinear coupling of scales, sensitive dependence and loss of superposition, as in weather and ecology.",
+      "analogyBreaksDown": "Turbulence follows known equations with no free parameters for simple fluids, whereas nonlinearity in biology and economics usually enters through fitted phenomenological terms."
+    },
+    {
+      "domain": "Biology",
+      "title": "Threshold responses in neurons and gene circuits",
+      "disciplineId": "discipline-computational-neurobiology",
+      "modeled": "All-or-none action potentials and switch-like gene activation.",
+      "systemRepresentation": "Hodgkin-Huxley or FitzHugh-Nagumo equations; Hill functions for cooperative binding.",
+      "changesOverTime": "Membrane voltage or gene expression jumps once a threshold is crossed.",
+      "assumptions": "Deterministic kinetics with sigmoidal nonlinearities; well-mixed compartments.",
+      "sharedProperties": "Sigmoidal thresholds create bistability and excitability, like trigger circuits in electronics.",
+      "analogyBreaksDown": "Biological nonlinearities are tuned by evolution and modulated by context and noise; the same sigmoidal fit may hide very different molecular mechanisms."
+    },
+    {
+      "domain": "Ecology",
+      "title": "Density dependence and chaotic population dynamics",
+      "disciplineId": "discipline-computational-population-ecology",
+      "modeled": "Population fluctuations arising from nonlinear density-dependent growth.",
+      "systemRepresentation": "Discrete-time maps such as the logistic or Ricker map; nonlinear time-series analysis of population data.",
+      "changesOverTime": "Populations can converge, oscillate or fluctuate chaotically depending on growth rate.",
+      "assumptions": "Non-overlapping generations, deterministic density dependence, closed population.",
+      "sharedProperties": "Period-doubling route to chaos shared with physical and electronic systems.",
+      "analogyBreaksDown": "Ecological time series are short and noisy, environmental forcing is strong, and distinguishing deterministic chaos from noise in field data is rarely conclusive."
+    },
+    {
+      "domain": "Engineering",
+      "title": "Nonlinear structural response",
+      "disciplineId": "discipline-computational-solid-mechanics",
+      "modeled": "Large deformations, plasticity, contact and post-buckling behavior of structures.",
+      "systemRepresentation": "Nonlinear finite-element models solved with Newton-Raphson iteration and arc-length continuation.",
+      "changesOverTime": "Load-displacement paths show softening, snap-through and permanent deformation.",
+      "assumptions": "Constitutive models valid for the strain range; accurate contact and friction models.",
+      "sharedProperties": "Multiple equilibria, hysteresis and path following parallel nonlinear dynamics in other fields.",
+      "analogyBreaksDown": "Structural nonlinearity arises from geometry and material physics characterized experimentally, whereas nonlinear social responses stem from human perception and decision rules."
+    },
+    {
+      "domain": "Finance",
+      "title": "Nonlinear price dynamics and volatility",
+      "disciplineId": "discipline-computational-financial-economics",
+      "modeled": "Volatility clustering, crashes and nonlinear dependence in asset returns.",
+      "systemRepresentation": "GARCH-type volatility models, regime-switching models and nonlinear agent-based markets.",
+      "changesOverTime": "Volatility rises and falls in clusters; regimes switch abruptly.",
+      "assumptions": "Return dynamics follow a specified nonlinear stochastic process with stable parameters.",
+      "sharedProperties": "Nonlinear feedback and regime shifts analogous to bistable physical systems.",
+      "analogyBreaksDown": "Nonlinearities in markets come from strategic, reflexive behavior and institutions, which can change when exploited; parameter estimates are unstable across periods."
+    }
+  ],
+  "mathematicalForms": [
+    {
+      "name": "Logistic map",
+      "latex": "x_{n+1} = r\\,x_n\\,(1 - x_n)",
+      "description": "A one-line nonlinear map showing fixed points, period doubling and chaos as r increases.",
+      "variables": [
+        {
+          "symbol": "x_n",
+          "meaning": "normalized population at generation n"
+        },
+        {
+          "symbol": "r",
+          "meaning": "growth parameter"
+        }
+      ]
+    },
+    {
+      "name": "Hill function",
+      "latex": "f(x) = \\frac{x^{n}}{K^{n} + x^{n}}",
+      "description": "Sigmoidal nonlinearity modeling cooperative binding and threshold responses.",
+      "variables": [
+        {
+          "symbol": "K",
+          "meaning": "half-maximal concentration"
+        },
+        {
+          "symbol": "n",
+          "meaning": "Hill coefficient (steepness)"
+        }
+      ]
+    },
+    {
+      "name": "Navier-Stokes advection nonlinearity",
+      "latex": "\\rho\\left(\\frac{\\partial \\mathbf{u}}{\\partial t} + (\\mathbf{u}\\cdot\\nabla)\\mathbf{u}\\right) = -\\nabla p + \\mu\\nabla^{2}\\mathbf{u}",
+      "description": "The quadratic advection term couples scales and drives turbulence.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{u}",
+          "meaning": "velocity"
+        },
+        {
+          "symbol": "p",
+          "meaning": "pressure"
+        },
+        {
+          "symbol": "\\mu",
+          "meaning": "viscosity"
+        }
+      ]
+    }
+  ],
+  "caution": "The logistic map, a Hill function or a quadratic term can describe fluids, neurons, populations, structures and markets, but nonlinearities arise from different sources: known physical laws, evolved molecular cooperativity, ecological density dependence, material behavior or strategic human feedback. Shared bifurcation diagrams or chaos indicators do not mean shared mechanisms, and empirical nonlinear fits rarely identify cause.",
+  "relatedPrincipleIds": [
+    "principle-dynamics",
+    "principle-criticality",
+    "principle-feedback",
+    "principle-complexity",
+    "principle-phase-transitions"
+  ],
+  "methodIds": [
+    "method-dynamical-systems",
+    "method-differential-equations",
+    "method-numerical-methods",
+    "method-time-series-modeling"
+  ],
+  "keywords": [
+    "nonlinear dynamics",
+    "chaos",
+    "bifurcation",
+    "threshold",
+    "superposition",
+    "turbulence"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

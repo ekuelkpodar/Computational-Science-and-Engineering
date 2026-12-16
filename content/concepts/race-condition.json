@@ -1,0 +1,56 @@
+{
+  "id": "concept-race-condition",
+  "slug": "race-condition",
+  "name": "Race condition",
+  "aliases": [],
+  "conceptType": "phenomenon",
+  "parentDisciplineIds": [
+    "discipline-parallel-computing",
+    "discipline-formal-verification"
+  ],
+  "plainDefinition": "A bug that occurs when two parts of a program run at the same time and the result depends on which one happens to finish first.",
+  "scientificDefinition": "A race condition is a defect in which program behavior depends on the relative timing or interleaving of concurrent operations; a data race, specifically, occurs when two threads access the same memory location concurrently, at least one access is a write, and no synchronization orders them — which is undefined behavior in the C, C++ and other memory models.",
+  "purpose": "Recognizing and preventing races is essential for correct parallel and concurrent programs, from multithreaded solvers to operating systems and databases.",
+  "howItWorks": "When two threads execute x = x + 1, each reads x, adds one and writes back; if their reads happen before either write, one increment is lost. Races are prevented with mutual exclusion (locks), atomic operations, transactional memory, message passing or designs that avoid shared mutable state; tools such as ThreadSanitizer and model checkers detect them.",
+  "whyItMatters": "Races cause intermittent, hard-to-reproduce failures — wrong scientific results, corrupted data or security vulnerabilities — that may appear only on particular hardware or under heavy load.",
+  "example": "An OpenMP loop that accumulates a sum into a shared variable without a reduction clause produces slightly different, wrong totals on each run; adding reduction(+:sum) gives each thread a private partial sum and fixes the race.",
+  "industryIds": [
+    "industry-software-engineering",
+    "industry-cybersecurity"
+  ],
+  "relatedConceptIds": [
+    "concept-load-balancing",
+    "concept-model-checking",
+    "concept-amdahls-law"
+  ],
+  "methodIds": [
+    "method-verification-and-validation"
+  ],
+  "limitations": "Detection is inherently incomplete: dynamic tools see only the interleavings that occur during testing, while static analyses can produce false alarms; not every race is a data race, and higher-level atomicity violations can occur even in race-free code.",
+  "references": [
+    {
+      "title": "Eraser: A dynamic data race detector for multithreaded programs",
+      "authors": [
+        "Stefan Savage",
+        "Michael Burrows",
+        "Greg Nelson",
+        "Patrick Sobalvarro",
+        "Thomas Anderson"
+      ],
+      "year": 1997,
+      "type": "article",
+      "venue": "ACM Transactions on Computer Systems",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "data race",
+    "concurrency bug",
+    "synchronization",
+    "thread safety"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

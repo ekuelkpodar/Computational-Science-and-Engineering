@@ -1,0 +1,75 @@
+{
+  "id": "concept-method-of-manufactured-solutions",
+  "slug": "method-of-manufactured-solutions",
+  "name": "Method of manufactured solutions",
+  "aliases": [
+    "MMS"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-scientific-computing",
+    "discipline-numerical-differential-equations"
+  ],
+  "plainDefinition": "A testing trick for simulation codes: invent an answer first, work out what problem it solves, then check that the code recovers the invented answer with the expected accuracy.",
+  "scientificDefinition": "The method of manufactured solutions (MMS) verifies PDE solver implementations by choosing a smooth analytic function u*, substituting it into the governing operator to compute a source term f = L(u*) and matching boundary data, running the code on this manufactured problem, and confirming that errors converge at the theoretical order under mesh refinement.",
+  "purpose": "It provides rigorous code verification — detecting bugs in discretizations and boundary conditions — even for nonlinear, coupled equations without known exact solutions.",
+  "howItWorks": "Pick u* rich enough to exercise every term (nonzero derivatives, nonlinear couplings), compute f symbolically (often with a computer algebra system), add f to the code's source term, run on a sequence of refined meshes, and compute the observed order of accuracy from error norms. A mismatch between observed and formal order indicates a coding or discretization error.",
+  "whyItMatters": "It is the accepted standard for code verification in engineering simulation and separates programming errors from modeling errors.",
+  "example": "Choosing u*(x, y) = sin(πx)cos(πy) for a Poisson solver gives f = 2π² sin(πx)cos(πy); a second-order finite element code should show the L² error dropping by four each time the mesh size halves.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-energy",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-order-of-convergence",
+    "concept-truncation-error",
+    "concept-finite-element-method"
+  ],
+  "methodIds": [
+    "method-verification-and-validation",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Manufactured source term",
+    "latex": "f := \\mathcal{L}(u^{*}) \\quad\\Rightarrow\\quad \\mathcal{L}_h(u_h) = f_h,\\ \\ \\lVert u_h - u^{*} \\rVert = O(h^{p})",
+    "description": "The exact solution of the modified problem is known by construction, so discretization error and its order can be measured.",
+    "variables": [
+      {
+        "symbol": "\\mathcal{L}",
+        "meaning": "differential operator"
+      },
+      {
+        "symbol": "u^*",
+        "meaning": "manufactured solution"
+      },
+      {
+        "symbol": "p",
+        "meaning": "formal order of accuracy"
+      }
+    ]
+  },
+  "limitations": "MMS verifies code, not models — it says nothing about whether the equations represent reality — and manufactured solutions may not exercise features such as shocks, singularities or adaptive algorithms.",
+  "references": [
+    {
+      "title": "Code verification by the method of manufactured solutions",
+      "authors": [
+        "Patrick J. Roache"
+      ],
+      "year": 2002,
+      "type": "article",
+      "venue": "Journal of Fluids Engineering",
+      "peerReviewed": true,
+      "doi": "10.1115/1.1436090"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "code verification",
+    "convergence test",
+    "order of accuracy"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

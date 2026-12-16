@@ -1,0 +1,97 @@
+{
+  "id": "concept-copula",
+  "slug": "copula",
+  "name": "Copula",
+  "aliases": [],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-risk-management",
+    "discipline-computational-actuarial-science",
+    "discipline-computational-financial-engineering"
+  ],
+  "plainDefinition": "A mathematical tool that separates how each risk behaves on its own from how risks move together, so the two can be modeled independently and then joined.",
+  "scientificDefinition": "A d-dimensional copula is a joint distribution function on [0, 1]^d with uniform margins; by Sklar's theorem any joint distribution F with margins F_i can be written F(x₁, …, x_d) = C(F₁(x₁), …, F_d(x_d)), with C unique for continuous margins. Common families include Gaussian, Student-t, and Archimedean (Clayton, Gumbel, Frank) copulas, which differ in tail dependence.",
+  "purpose": "It builds multivariate loss models for portfolio credit risk, insurance aggregation and market-risk simulation with flexible margins and dependence.",
+  "howItWorks": "Fit each marginal distribution (possibly heavy-tailed or empirical), transform data to uniforms by the probability integral transform, and fit a copula by maximum likelihood or rank-correlation matching (Kendall's τ). To simulate, draw from the copula and apply inverse marginal CDFs. Tail-dependence coefficients λ_U, λ_L measure the probability of joint extremes; the Gaussian copula has λ = 0, the t copula λ > 0.",
+  "whyItMatters": "Dependence in the tails determines how many risks fail together; copulas make that explicit rather than hiding it in a single correlation number.",
+  "example": "A one-factor Gaussian copula linking default times was the market standard for pricing collateralized debt obligation tranches before 2008.",
+  "industryIds": [
+    "industry-banking",
+    "industry-insurance",
+    "industry-investment-management"
+  ],
+  "relatedConceptIds": [
+    "concept-correlation-matrix",
+    "concept-value-at-risk",
+    "concept-extreme-value-theory",
+    "concept-heavy-tailed-distribution"
+  ],
+  "methodIds": [
+    "method-stochastic-modeling",
+    "method-statistical-inference",
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Sklar's theorem",
+    "latex": "F(x_1,\\dots,x_d) = C\\big(F_1(x_1),\\dots,F_d(x_d)\\big)",
+    "description": "A joint distribution decomposes into marginal distributions and a copula describing their dependence.",
+    "variables": [
+      {
+        "symbol": "F",
+        "meaning": "joint distribution"
+      },
+      {
+        "symbol": "F_i",
+        "meaning": "marginal distribution of variable i"
+      },
+      {
+        "symbol": "C",
+        "meaning": "copula on the unit hypercube"
+      }
+    ]
+  },
+  "limitations": "Copula choice is a strong modeling assumption that data rarely pins down in the tails; the Gaussian copula's lack of tail dependence led to underestimating joint defaults of mortgage pools, and static copulas ignore dependence that changes in crises.",
+  "references": [
+    {
+      "title": "An Introduction to Copulas",
+      "authors": [
+        "Roger B. Nelsen"
+      ],
+      "type": "book",
+      "year": 2006,
+      "publisher": "Springer"
+    },
+    {
+      "title": "On Default Correlation: A Copula Function Approach",
+      "authors": [
+        "David X. Li"
+      ],
+      "type": "article",
+      "year": 2000,
+      "venue": "Journal of Fixed Income",
+      "peerReviewed": true
+    },
+    {
+      "title": "Quantitative Risk Management: Concepts, Techniques and Tools",
+      "authors": [
+        "Alexander J. McNeil",
+        "Rüdiger Frey",
+        "Paul Embrechts"
+      ],
+      "type": "book",
+      "year": 2015,
+      "publisher": "Princeton University Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "dependence modeling",
+    "tail dependence",
+    "Sklar",
+    "Gaussian copula",
+    "CDO"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

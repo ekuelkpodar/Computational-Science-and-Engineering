@@ -1,0 +1,172 @@
+{
+  "id": "industry-agriculture",
+  "number": 1,
+  "slug": "agriculture",
+  "name": "Agriculture",
+  "icon": "Wheat",
+  "overview": "Agriculture turns soil, water, sunlight, genetics and labor into food, fiber and feed under highly variable weather and markets. Computation lets growers and agronomists see fields at sub-meter resolution from satellites and drones, simulate crop growth under alternative management and climate scenarios, apply water, fertilizer and pesticide only where needed, and breed varieties faster by linking genomes to field performance. Because every season is a single, unrepeatable experiment, models that combine biophysics with sensor data are central to reducing risk and environmental impact.",
+  "problems": [
+    "Forecasting yield weeks or months before harvest when weather is still uncertain",
+    "Deciding variable-rate nitrogen, irrigation and seeding rates within heterogeneous fields",
+    "Detecting crop disease, pest outbreaks and nutrient stress early enough to intervene",
+    "Reducing nitrate leaching, soil erosion and greenhouse-gas emissions while maintaining productivity",
+    "Selecting breeding candidates for drought and heat tolerance from large genotype-by-environment trials",
+    "Scheduling planting, harvest and machinery logistics around weather windows"
+  ],
+  "datasets": [
+    "Multispectral and SAR satellite imagery (e.g. Sentinel-2, Sentinel-1, Landsat) and vegetation indices such as NDVI",
+    "Combine yield-monitor maps and as-applied machinery logs",
+    "Soil surveys, soil-sample lab analyses and electrical-conductivity scans",
+    "Gridded weather reanalysis, station records and seasonal forecasts",
+    "Multi-environment breeding trial phenotypes linked to SNP genotypes",
+    "In-field IoT sensors: soil moisture probes, weather stations, trap counts"
+  ],
+  "models": [
+    "Process-based crop growth models (e.g. DSSAT, APSIM-style daily simulations of phenology, biomass and water balance)",
+    "Soil water balance and Richards-equation infiltration models",
+    "Genomic prediction models (GBLUP, Bayesian ridge/BayesB) for breeding values",
+    "Convolutional and transformer networks for plant disease and weed detection in imagery",
+    "Spatial geostatistical models (kriging) for soil property mapping",
+    "Hydrologic catchment models such as SWAT for nutrient runoff"
+  ],
+  "methodIds": [
+    "method-spatial-modeling",
+    "method-machine-learning",
+    "method-differential-equations",
+    "method-statistical-inference",
+    "method-mathematical-optimization",
+    "method-data-assimilation",
+    "method-time-series-modeling"
+  ],
+  "toolIds": [
+    "tool-google-earth-engine",
+    "tool-rasterio",
+    "tool-geopandas",
+    "tool-qgis",
+    "tool-swat",
+    "tool-scikit-learn",
+    "tool-pytorch",
+    "tool-xarray",
+    "tool-r"
+  ],
+  "implementationIdeas": [
+    "Build a field-level yield forecaster that assimilates weekly Sentinel-2 leaf area index estimates into a crop model with an ensemble Kalman filter",
+    "Create a variable-rate nitrogen prescription tool that optimizes expected profit from yield-response curves fitted per management zone",
+    "Train a lightweight image classifier for leaf disease that runs on a smartphone in areas without connectivity",
+    "Develop an irrigation scheduler that combines soil-moisture probe readings with evapotranspiration forecasts"
+  ],
+  "researchOpportunities": [
+    "Hybrid models that embed machine-learned components inside process-based crop models to correct systematic errors under extreme heat and drought",
+    "Transferable remote-sensing models that work across regions and smallholder fields with little labeled ground truth",
+    "Quantifying uncertainty in soil carbon sequestration estimates used for carbon credit verification",
+    "Genotype-by-environment-by-management prediction that couples genomic models with crop simulation"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-food-and-beverage",
+      "explanation": "Harvest volume and quality forecasts feed directly into food processors' procurement, production planning and ingredient specifications."
+    },
+    {
+      "id": "industry-weather-forecasting",
+      "explanation": "Seasonal and short-range forecasts drive planting, spraying and irrigation decisions, and agriculture is one of the largest consumers of tailored weather products."
+    },
+    {
+      "id": "industry-biotechnology",
+      "explanation": "Seed companies use genomic selection and gene editing pipelines that share bioinformatics methods with biotechnology."
+    },
+    {
+      "id": "industry-water-and-wastewater",
+      "explanation": "Irrigation is a dominant water use and agricultural runoff is a major source of nutrient loads that water utilities must manage."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-agriculture-yield-forecasting",
+      "title": "In-season yield forecasting with crop models and remote sensing",
+      "disciplineId": "discipline-agricultural-systems-modeling",
+      "explanation": "Agricultural systems modeling captures how weather, soil water and management interact through the season, so it can project final yield from partial-season observations rather than relying on historical averages.",
+      "description": "Runs a daily crop growth model for each field, updates its leaf area and biomass states with satellite observations, and propagates an ensemble of weather scenarios to the end of the season to produce a yield distribution.",
+      "method": "Process-based crop simulation with ensemble Kalman filter data assimilation",
+      "methodIds": ["method-data-assimilation", "method-differential-equations", "method-uncertainty-quantification"],
+      "inputs": ["Daily weather and seasonal forecast ensembles", "Soil profile properties", "Planting date and cultivar", "Satellite-derived leaf area index"],
+      "outputs": ["Probabilistic yield forecast per field", "Expected harvest date", "Water-stress indicators"],
+      "toolIds": ["tool-google-earth-engine", "tool-xarray", "tool-numpy", "tool-dapper"]
+    },
+    {
+      "id": "application-agriculture-variable-rate-nitrogen",
+      "title": "Variable-rate nitrogen prescriptions",
+      "disciplineId": "discipline-precision-agriculture-modeling",
+      "explanation": "Fields vary in soil organic matter, water holding capacity and yield potential, so a uniform fertilizer rate over-applies in some zones and under-applies in others; precision agriculture modeling quantifies that variation.",
+      "description": "Delineates management zones from yield history and soil scans, fits a nitrogen response curve in each zone from on-farm strip trials, and selects the rate that maximizes expected economic return subject to environmental limits.",
+      "method": "Spatial clustering, mixed-effects response-curve regression and per-zone economic optimization",
+      "methodIds": ["method-spatial-modeling", "method-statistical-inference", "method-mathematical-optimization"],
+      "inputs": ["Multi-year yield-monitor maps", "Soil electrical-conductivity scans", "On-farm trial strips", "Fertilizer and grain prices"],
+      "outputs": ["Management-zone map", "Variable-rate prescription file for the applicator", "Expected profit and nitrogen-surplus estimates"],
+      "toolIds": ["tool-geopandas", "tool-statsmodels", "tool-scikit-learn", "tool-qgis"]
+    },
+    {
+      "id": "application-agriculture-disease-detection",
+      "title": "Image-based crop disease and weed detection",
+      "disciplineId": "discipline-deep-learning",
+      "explanation": "Symptoms of disease and weed species are visual patterns that are hard to describe with rules but learnable from labeled images, which is exactly what convolutional and transformer vision models excel at.",
+      "description": "Classifies leaf photos or segments drone and sprayer-camera imagery to locate diseased plants and weeds, enabling targeted scouting and spot spraying instead of blanket treatment.",
+      "method": "Convolutional neural networks and semantic segmentation with transfer learning",
+      "methodIds": ["method-machine-learning"],
+      "inputs": ["Labeled leaf and canopy images", "Drone RGB or multispectral orthomosaics", "GPS positions of images"],
+      "outputs": ["Disease class probabilities", "Weed location maps", "Spot-spray actuation maps"],
+      "toolIds": ["tool-pytorch", "tool-opencv", "tool-scikit-image"]
+    },
+    {
+      "id": "application-agriculture-genomic-selection",
+      "title": "Genomic selection for crop breeding",
+      "disciplineId": "discipline-computational-genetics",
+      "explanation": "Most agronomic traits are controlled by many small-effect loci; computational genetics estimates breeding values from genome-wide markers so lines can be selected before costly multi-location field trials.",
+      "description": "Fits whole-genome regression models on a training population with phenotypes and genotypes, then predicts the merit of untested lines to choose parents and shorten the breeding cycle.",
+      "method": "Genomic best linear unbiased prediction (GBLUP) and Bayesian shrinkage regression",
+      "methodIds": ["method-statistical-inference", "method-machine-learning"],
+      "inputs": ["SNP genotype matrices", "Multi-environment trial phenotypes", "Pedigree records"],
+      "outputs": ["Genomic estimated breeding values", "Prediction accuracy from cross-validation", "Ranked crossing candidates"],
+      "toolIds": ["tool-r", "tool-pymc", "tool-numpy"]
+    },
+    {
+      "id": "application-agriculture-irrigation-scheduling",
+      "title": "Soil-water-based irrigation scheduling",
+      "disciplineId": "discipline-computational-soil-science",
+      "explanation": "Crop water stress depends on how water moves and is stored in the root zone, which soil physics models describe through retention curves and unsaturated hydraulic conductivity.",
+      "description": "Simulates root-zone soil moisture from rainfall, irrigation and evapotranspiration, corrects it with probe readings and recommends irrigation timing and depth to keep moisture within target bounds.",
+      "method": "Richards-equation or bucket water-balance modeling with Penman–Monteith evapotranspiration",
+      "methodIds": ["method-differential-equations", "method-data-assimilation"],
+      "inputs": ["Soil texture and water retention parameters", "Weather station data", "Soil-moisture probe readings", "Crop coefficients"],
+      "outputs": ["Root-zone moisture trajectory", "Irrigation timing and depth recommendations", "Estimated deep percolation"],
+      "toolIds": ["tool-scipy", "tool-pandas", "tool-fenicsx"]
+    },
+    {
+      "id": "application-agriculture-nutrient-runoff",
+      "title": "Watershed nutrient-runoff assessment",
+      "disciplineId": "discipline-computational-hydrology",
+      "explanation": "Fertilizer that leaves fields travels through hydrologic pathways; catchment hydrology models link farm practices to downstream nitrate and phosphorus loads that regulators track.",
+      "description": "Configures a watershed model with land use, soils and management to estimate nutrient and sediment export and compare conservation practices such as cover crops and buffer strips.",
+      "method": "Semi-distributed hydrologic and water-quality modeling with sensitivity analysis",
+      "methodIds": ["method-differential-equations", "method-uncertainty-quantification", "method-spatial-modeling"],
+      "inputs": ["Digital elevation model", "Land-use and soil maps", "Fertilizer and tillage schedules", "Stream gauge and water-quality samples"],
+      "outputs": ["Sub-basin nutrient and sediment loads", "Scenario comparison of conservation practices", "Calibration diagnostics"],
+      "toolIds": ["tool-swat", "tool-qgis", "tool-salib"]
+    },
+    {
+      "id": "application-agriculture-harvest-logistics",
+      "title": "Harvest and machinery logistics planning",
+      "disciplineId": "discipline-computational-operations-research",
+      "explanation": "Harvest is a short, weather-constrained window in which combines, grain carts, trucks and storage must be coordinated; operations research formulates this as a scheduling problem with hard capacity constraints.",
+      "description": "Assigns machines and crews to fields and sequences harvest operations to minimize crop losses from delay and transport cost, re-optimizing as the weather forecast changes.",
+      "method": "Mixed-integer scheduling and vehicle routing optimization",
+      "methodIds": ["method-mathematical-optimization", "method-discrete-event-simulation"],
+      "inputs": ["Field locations and areas", "Crop maturity estimates", "Machine and truck capacities", "Weather forecast windows", "Storage and elevator capacities"],
+      "outputs": ["Daily harvest schedule", "Truck routing plan", "Projected harvest completion dates"],
+      "toolIds": ["tool-or-tools", "tool-pyomo", "tool-simpy"]
+    }
+  ],
+  "keywords": ["precision agriculture", "crop modeling", "remote sensing", "genomic selection", "irrigation", "agronomy"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

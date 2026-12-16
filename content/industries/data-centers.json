@@ -1,0 +1,159 @@
+{
+  "id": "industry-data-centers",
+  "number": 16,
+  "slug": "data-centers",
+  "name": "Data centers",
+  "icon": "Server",
+  "overview": "Data centers are industrial facilities that convert electricity into computation and heat. Designing and operating them is a coupled engineering problem: racks of servers must stay within temperature limits while cooling, power distribution and backup systems are sized for reliability and cost, and the whole facility must fit a grid connection that may constrain growth more than land does. Computation appears as airflow and thermal simulation of halls and liquid-cooled racks, power-system reliability analysis, control of cooling plant, siting models that balance power price and latency, and workload-aware scheduling that shifts load in time and space.",
+  "problems": [
+    "Removing heat from increasingly dense racks without hot spots or excess fan and chiller energy",
+    "Sizing and verifying power distribution and backup for required availability",
+    "Reducing power usage effectiveness and water consumption",
+    "Siting facilities against power availability, price, climate and network latency",
+    "Forecasting IT load growth and staging capacity accordingly",
+    "Shifting flexible workloads to times and places with cleaner or cheaper electricity"
+  ],
+  "datasets": [
+    "Rack-level power draw and inlet/outlet temperature telemetry",
+    "Chiller, pump and fan energy and performance curves",
+    "Facility one-line electrical diagrams and equipment ratings",
+    "Local weather histories for free-cooling potential",
+    "Grid price, interconnection and carbon-intensity time series",
+    "Equipment failure and maintenance histories"
+  ],
+  "models": [
+    "Computational fluid dynamics models of hall and rack airflow",
+    "Compact thermal and heat-exchanger models of liquid cooling loops",
+    "Reliability block diagrams and Markov availability models of power trains",
+    "Model-predictive controllers for cooling plant setpoints",
+    "Load forecasting and capacity staging models",
+    "Mixed-integer siting and workload-shifting optimization models"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-multiphysics-modeling",
+    "method-control-theory",
+    "method-mathematical-optimization",
+    "method-stochastic-modeling",
+    "method-digital-twins",
+    "method-time-series-modeling"
+  ],
+  "toolIds": [
+    "tool-openfoam",
+    "tool-energyplus",
+    "tool-modelica",
+    "tool-pyomo",
+    "tool-paraview",
+    "tool-simpy",
+    "tool-pandas",
+    "tool-casadi"
+  ],
+  "implementationIdeas": [
+    "Simulate a cold-aisle containment layout in OpenFOAM and evaluate inlet temperature uniformity",
+    "Build a Modelica model of a chilled-water loop and test economizer changeover strategies",
+    "Compute availability of an N+1 versus 2N power topology with a Markov model",
+    "Optimize daily scheduling of flexible batch workloads against grid carbon intensity forecasts"
+  ],
+  "researchOpportunities": [
+    "Fast surrogate thermal models that allow real-time thermally aware workload placement",
+    "Co-design of liquid cooling and chip-level thermal management for very high-density accelerators",
+    "Carbon-aware scheduling that accounts for marginal grid emissions rather than average intensity",
+    "Water-energy trade-off optimization for cooling in water-stressed regions"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-cloud-computing",
+      "explanation": "Cloud services are the workload that data centers host, so placement and capacity decisions are made jointly with facility constraints."
+    },
+    {
+      "id": "industry-electricity",
+      "explanation": "Large data centers are major grid loads whose interconnection, demand response and backup generation interact with power system planning."
+    },
+    {
+      "id": "industry-artificial-intelligence",
+      "explanation": "Accelerator-dense AI training clusters drive the rack power densities and cooling designs that define modern facilities."
+    },
+    {
+      "id": "industry-renewable-energy",
+      "explanation": "Power purchase agreements and on-site generation link data center operations to renewable generation profiles and storage."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-data-centers-thermal-cfd",
+      "title": "Airflow and thermal design of server halls",
+      "disciplineId": "discipline-computational-heat-transfer",
+      "explanation": "Server reliability depends on inlet air temperature, which is set by mixing and recirculation patterns that only resolved heat-transfer and flow simulation can predict for a given layout.",
+      "description": "Simulates airflow and temperature fields in a hall or containment system under design and failure conditions to size air handlers, avoid recirculation and set safe supply temperatures.",
+      "method": "Steady and transient CFD with conjugate heat transfer and porous-media rack models",
+      "methodIds": ["method-numerical-methods", "method-multiphysics-modeling"],
+      "inputs": ["Hall geometry and rack layout", "Rack power dissipation", "Air handler flow rates and supply temperatures", "Containment configuration"],
+      "outputs": ["Inlet temperature maps", "Recirculation and hot-spot identification", "Cooling capacity requirements"],
+      "toolIds": ["tool-openfoam", "tool-paraview", "tool-gmsh"]
+    },
+    {
+      "id": "application-data-centers-cooling-control",
+      "title": "Cooling plant optimization and control",
+      "disciplineId": "discipline-computational-control-engineering",
+      "explanation": "Chillers, pumps and fans interact nonlinearly with weather and load, so controller design rather than fixed setpoints is what captures free-cooling and part-load efficiency.",
+      "description": "Builds a dynamic model of the cooling plant, designs a model-predictive controller that chooses setpoints and economizer modes, and verifies energy savings against baseline operation.",
+      "method": "Model predictive control over dynamic thermal-hydraulic plant models",
+      "methodIds": ["method-control-theory", "method-mathematical-optimization", "method-differential-equations"],
+      "inputs": ["Plant equipment performance curves", "IT load and weather forecasts", "Temperature and humidity limits", "Energy prices"],
+      "outputs": ["Setpoint schedules", "Predicted energy use and PUE", "Control performance diagnostics"],
+      "toolIds": ["tool-modelica", "tool-casadi", "tool-energyplus"]
+    },
+    {
+      "id": "application-data-centers-power-reliability",
+      "title": "Electrical topology and availability analysis",
+      "disciplineId": "discipline-computational-systems-reliability",
+      "explanation": "Availability targets are met by redundancy topology rather than component quality alone, and reliability models quantify what each redundancy choice actually buys.",
+      "description": "Represents the power train from utility feed through switchgear, UPS and generators as a reliability model, and computes availability and failure modes for candidate topologies and maintenance policies.",
+      "method": "Reliability block diagram and Markov availability modeling with maintenance policy analysis",
+      "methodIds": ["method-stochastic-modeling", "method-monte-carlo-simulation", "method-network-modeling"],
+      "inputs": ["One-line diagram and equipment ratings", "Component failure and repair rates", "Maintenance schedules", "Availability targets"],
+      "outputs": ["Predicted availability per topology", "Critical single points of failure", "Maintenance policy recommendations"],
+      "toolIds": ["tool-networkx", "tool-numpy", "tool-simpy"]
+    },
+    {
+      "id": "application-data-centers-siting",
+      "title": "Facility siting and capacity staging",
+      "disciplineId": "discipline-computational-energy-systems-optimization",
+      "explanation": "Where and when to build is dominated by power availability, price and climate, which energy systems optimization evaluates jointly with latency and land constraints.",
+      "description": "Scores candidate sites on grid interconnection capacity, energy cost and carbon intensity, free-cooling hours and network latency, then optimizes build timing and size against demand forecasts.",
+      "method": "Multi-criteria site scoring with mixed-integer capacity expansion planning",
+      "methodIds": ["method-mathematical-optimization", "method-spatial-modeling", "method-time-series-modeling"],
+      "inputs": ["Candidate site attributes", "Grid interconnection and price data", "Climate records", "Demand growth forecasts"],
+      "outputs": ["Ranked sites", "Build and expansion schedule", "Projected energy cost and emissions"],
+      "toolIds": ["tool-pyomo", "tool-geopandas", "tool-highs"]
+    },
+    {
+      "id": "application-data-centers-carbon-aware-scheduling",
+      "title": "Carbon- and price-aware workload shifting",
+      "disciplineId": "discipline-computational-energy-economics",
+      "explanation": "Flexible batch work can run when electricity is cheaper or cleaner, and energy economics supplies the price and emissions signals that make such shifting worthwhile.",
+      "description": "Forecasts grid prices and carbon intensity, then schedules deferrable workloads across time and regions subject to deadlines, capacity and data-residency constraints.",
+      "method": "Forecast-driven mixed-integer scheduling with deadline and capacity constraints",
+      "methodIds": ["method-mathematical-optimization", "method-time-series-modeling", "method-stochastic-modeling"],
+      "inputs": ["Deferrable job list with deadlines", "Regional capacity availability", "Grid price and carbon-intensity forecasts", "Data residency rules"],
+      "outputs": ["Job start times and regions", "Projected cost and emissions savings", "Deadline risk reports"],
+      "toolIds": ["tool-pyomo", "tool-prophet", "tool-pandas"]
+    },
+    {
+      "id": "application-data-centers-digital-twin",
+      "title": "Facility digital twin for operations",
+      "disciplineId": "discipline-digital-twin-engineering",
+      "explanation": "Operators need to test what-if changes such as a failed cooling unit or a new high-density row without risking live equipment, which a calibrated digital twin makes possible.",
+      "description": "Maintains a continuously calibrated model of thermal and power behavior fed by live telemetry, and uses it to simulate failures, planned maintenance and layout changes before they happen.",
+      "method": "Reduced-order thermal and power modeling with live data assimilation",
+      "methodIds": ["method-digital-twins", "method-model-reduction", "method-data-assimilation"],
+      "inputs": ["Live telemetry streams", "As-built facility model", "Equipment performance curves", "Planned change descriptions"],
+      "outputs": ["Calibrated facility state estimate", "What-if scenario results", "Capacity headroom by row and rack"],
+      "toolIds": ["tool-pymor", "tool-modelica", "tool-pyvista"]
+    }
+  ],
+  "keywords": ["cooling", "power usage effectiveness", "reliability", "thermal simulation", "capacity planning", "carbon-aware computing"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

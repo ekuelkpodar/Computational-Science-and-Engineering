@@ -1,0 +1,260 @@
+{
+  "id": "discipline-computational-respiratory-medicine",
+  "slug": "computational-respiratory-medicine",
+  "name": "Computational respiratory medicine",
+  "aliases": [
+    "Computational pulmonology",
+    "Lung modeling"
+  ],
+  "primaryCategoryId": "category-15",
+  "categoryIds": [
+    "category-15"
+  ],
+  "summary": "Computational respiratory medicine models lung mechanics, airflow and gas exchange and analyzes lung imaging and breathing signals to study respiratory disease and ventilation.",
+  "beginnerExplanation": "Each breath moves air through a branching tree of airways into millions of tiny air sacs where oxygen enters the blood. Diseases like asthma, COPD and fibrosis change how easily air flows and how stiff the lungs are. Computational respiratory medicine builds models of this system — from simple “balloon and straw” equations used in ventilators to 3D simulations of airflow in a patient’s airways built from CT scans. It also analyzes lung CT images and breathing tests automatically. This helps researchers understand disease, study how inhaled medicines reach the lungs and set up mechanical ventilation more safely.",
+  "technicalExplanation": "Respiratory mechanics are summarized by the single-compartment equation of motion, pressure = elastance × volume + resistance × flow + PEEP, whose parameters are estimated breath by breath from ventilator waveforms; multicompartment and constant-phase models describe heterogeneity and tissue viscoelasticity, as measured by forced oscillation technique. Gas exchange is modeled with ventilation–perfusion compartment models and oxygen–hemoglobin dissociation curves. Image-based analysis segments lungs, lobes, airways and vessels in CT (U-Nets, region growing), quantifies emphysema by low-attenuation area percentages, measures airway wall thickness and uses inspiratory–expiratory registration to map air trapping and regional ventilation. CFD on patient airway geometries (often with LES or RANS) coupled to Lagrangian particle tracking predicts aerosol deposition for inhaled drugs. Spirometry interpretation uses reference equations (e.g. GLI) to compute z-scores, and machine learning detects patterns in flow–volume curves. Ventilator management research uses model-based optimization of PEEP and closed-loop control. Patient variability, limited validation of regional predictions and the computational cost of full-lung models are key limitations.",
+  "studies": "Airflow, lung tissue mechanics, gas exchange and particle deposition in the respiratory system, and the computational analysis of lung images, pulmonary function tests and ventilator waveforms.",
+  "uses": [
+    "Estimating lung compliance and resistance from ventilator waveforms",
+    "Quantifying emphysema and airway disease on CT",
+    "Predicting aerosol deposition of inhaled drugs in patient airways",
+    "Interpreting spirometry against population reference equations",
+    "Research on model-based ventilator settings"
+  ],
+  "problemsSolved": [
+    "Ventilator-induced lung injury from poorly matched settings",
+    "Subjective visual assessment of lung CT",
+    "Uncertainty about where inhaled drugs actually deposit",
+    "Heterogeneous diseases that look similar on basic breathing tests"
+  ],
+  "buildIdeas": [
+    "A least-squares estimator of resistance and elastance from simulated ventilator pressure and flow",
+    "An emphysema index calculator on public chest CT data using lung segmentation and a −950 HU threshold",
+    "A spirometry z-score calculator using published reference equations"
+  ],
+  "inputs": [
+    "Chest CT scans (inspiratory and expiratory)",
+    "Spirometry and flow–volume curves",
+    "Ventilator pressure, flow and volume waveforms",
+    "Blood gas measurements"
+  ],
+  "outputs": [
+    "Respiratory system resistance and elastance",
+    "Lung, lobe and airway segmentations and emphysema indices",
+    "Airflow fields and deposition fractions",
+    "Lung-function z-scores and pattern classifications"
+  ],
+  "howItWorks": {
+    "inputs": "Imaging, pulmonary function tests and ventilator signals describe lung structure and function.",
+    "model": "Lumped mechanical models, gas-exchange compartments, CFD airway models and image-analysis networks represent the respiratory system.",
+    "processing": "Parameters are fitted to waveforms, images are segmented and registered, and flow simulations run on image-derived geometries with validation against measurements.",
+    "outputs": "Outputs quantify mechanics, regional disease and deposition to support research and decision-making."
+  },
+  "conceptIds": [
+    "concept-respiratory-system-equation-of-motion",
+    "concept-spirometry",
+    "concept-airway-tree-segmentation",
+    "concept-aerosol-deposition-model",
+    "concept-hounsfield-unit",
+    "concept-navier-stokes-equations",
+    "concept-early-warning-score"
+  ],
+  "mathematicalFoundationIds": [
+    "math-ordinary-differential-equations",
+    "math-partial-differential-equations",
+    "math-continuum-mechanics",
+    "math-statistics",
+    "math-linear-algebra"
+  ],
+  "algorithms": [
+    "Least-squares parameter estimation from waveforms",
+    "Region growing and U-Net airway segmentation",
+    "Deformable registration of inspiratory and expiratory CT",
+    "Lagrangian particle tracking",
+    "Reference-equation z-score computation (LMS method)"
+  ],
+  "models": [
+    "Single-compartment linear lung model",
+    "Constant-phase tissue model",
+    "Ventilation–perfusion compartment models",
+    "Patient-specific airway CFD models"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-machine-learning",
+    "method-multiphysics-modeling",
+    "method-inverse-problems",
+    "method-signal-processing"
+  ],
+  "industries": [
+    {
+      "id": "industry-medical-devices",
+      "explanation": "Ventilator and inhaler manufacturers use lung mechanics and deposition models in design and testing."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Inhaled-drug developers predict regional deposition to choose particle sizes and devices."
+    },
+    {
+      "id": "industry-hospitals",
+      "explanation": "Intensive-care units use waveform-derived mechanics to monitor ventilated patients."
+    },
+    {
+      "id": "industry-healthcare",
+      "explanation": "Quantitative CT and spirometry analytics support large COPD and screening research programs."
+    }
+  ],
+  "applications": [
+    "Ventilator waveform analysis",
+    "Quantitative CT in COPD research",
+    "Inhaled-drug deposition prediction",
+    "Automated spirometry interpretation"
+  ],
+  "toolIds": [
+    "tool-openfoam",
+    "tool-monai",
+    "tool-simpleitk",
+    "tool-scipy",
+    "tool-3d-slicer",
+    "tool-pytorch"
+  ],
+  "datasets": [
+    "COPDGene CT and clinical data (application required)",
+    "LIDC-IDRI chest CT",
+    "NHANES spirometry data"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-fluid-dynamics",
+      "explanation": "Airflow and particle transport in airways are CFD problems."
+    },
+    {
+      "id": "discipline-computational-physiology",
+      "explanation": "Respiratory mechanics and gas exchange are core quantitative physiology topics."
+    },
+    {
+      "id": "discipline-computational-radiology",
+      "explanation": "Lung CT segmentation and quantification use radiology image-analysis methods."
+    },
+    {
+      "id": "discipline-computational-pharmaceutics",
+      "explanation": "Inhaled formulation design depends on predicted deposition patterns."
+    },
+    {
+      "id": "discipline-computational-biomechanics",
+      "explanation": "Lung tissue is a nonlinear viscoelastic material whose mechanics are modeled with biomechanics tools."
+    }
+  ],
+  "prerequisites": [
+    "Respiratory physiology",
+    "Ordinary differential equations",
+    "Fluid mechanics basics",
+    "Image processing"
+  ],
+  "prerequisiteIds": [
+    "math-ordinary-differential-equations",
+    "discipline-computational-fluid-dynamics"
+  ],
+  "limitations": [
+    "Single-compartment models hide large regional heterogeneity in diseased lungs.",
+    "CFD airway models usually include only the larger airways and rely on assumed boundary conditions.",
+    "Quantitative CT metrics depend on scanner, dose, reconstruction kernel and inspiration level.",
+    "Reference equations may not represent all populations equally well."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Respiratory physiology modeler",
+    "Pulmonary imaging scientist",
+    "Ventilator algorithm engineer",
+    "Inhalation drug-delivery scientist"
+  ],
+  "computationalRequirements": "Lumped models run instantly; airway CFD with particle tracking needs multi-core clusters; CT segmentation training needs GPUs.",
+  "learningResources": [
+    {
+      "title": "Lung Mechanics: An Inverse Modeling Approach",
+      "type": "book",
+      "authors": [
+        "Jason H. T. Bates"
+      ]
+    },
+    {
+      "title": "West’s Respiratory Physiology: The Essentials",
+      "type": "book",
+      "authors": [
+        "John B. West",
+        "Andrew M. Luks"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Lung Mechanics: An Inverse Modeling Approach",
+      "authors": [
+        "Jason H. T. Bates"
+      ],
+      "year": 2009,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "Multi-ethnic reference values for spirometry for the 3–95-yr age range: the global lung function 2012 equations",
+      "authors": [
+        "Philip H. Quanjer",
+        "Sanja Stanojevic",
+        "Tim J. Cole",
+        "Janet Stocks"
+      ],
+      "year": 2012,
+      "type": "article",
+      "venue": "European Respiratory Journal",
+      "doi": "10.1183/09031936.00080312",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Equation of motion of the respiratory system",
+      "latex": "P_{\\text{aw}}(t) = E_{rs}\\,V(t) + R_{rs}\\,\\dot{V}(t) + P_0",
+      "description": "Airway pressure balances elastic recoil proportional to volume, resistive losses proportional to flow and end-expiratory pressure.",
+      "variables": [
+        {
+          "symbol": "P_{\\text{aw}}",
+          "meaning": "airway opening pressure"
+        },
+        {
+          "symbol": "E_{rs}",
+          "meaning": "respiratory system elastance"
+        },
+        {
+          "symbol": "R_{rs}",
+          "meaning": "respiratory system resistance"
+        },
+        {
+          "symbol": "V, \\dot{V}",
+          "meaning": "volume above end-expiratory level and flow"
+        },
+        {
+          "symbol": "P_0",
+          "meaning": "end-expiratory pressure"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-numerical",
+    "engine-simulation",
+    "engine-machine-learning",
+    "engine-dynamical-systems"
+  ],
+  "keywords": [
+    "lung mechanics",
+    "ventilation",
+    "COPD",
+    "spirometry",
+    "aerosol deposition",
+    "chest CT"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

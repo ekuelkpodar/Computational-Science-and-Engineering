@@ -1,0 +1,85 @@
+{
+  "id": "concept-score-matching",
+  "slug": "score-matching",
+  "name": "Score matching",
+  "aliases": [
+    "Denoising score matching"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-generative-artificial-intelligence",
+    "discipline-probabilistic-artificial-intelligence"
+  ],
+  "plainDefinition": "A way of learning a probability distribution by teaching a model which direction makes data more likely at each point, without ever computing the hard-to-get normalizing constant.",
+  "scientificDefinition": "Score matching fits a model s_θ(x) to the score ∇_x log p(x) of the data density by minimizing the Fisher divergence E_p‖s_θ(x) − ∇_x log p(x)‖²; Hyvärinen showed this equals, up to a constant, a tractable objective using only s_θ and its divergence, and denoising score matching estimates the score of noise-perturbed data via E‖s_θ(x̃) − ∇ log q(x̃|x)‖².",
+  "purpose": "It enables training of unnormalized (energy-based) models and is the statistical foundation of score-based diffusion models.",
+  "howItWorks": "Since the score of a density does not depend on its normalizing constant, the model only needs to predict gradients of log-density. Denoising score matching adds Gaussian noise to data points; the score of the noise kernel points back toward the clean point, providing a simple regression target. Training over many noise levels gives scores along an annealing path that a sampler (Langevin dynamics or a reverse SDE) follows from noise to data.",
+  "whyItMatters": "It turned density estimation for high-dimensional data into a well-posed regression problem and underlies modern generative modeling.",
+  "example": "For 2D points sampled on a ring, a small network trained by denoising score matching learns a vector field pointing toward the ring; Langevin dynamics following this field turns random points into new samples on the ring.",
+  "industryIds": [
+    "industry-artificial-intelligence",
+    "industry-media-and-entertainment"
+  ],
+  "relatedConceptIds": [
+    "concept-diffusion-model",
+    "concept-variational-inference",
+    "concept-normalizing-flow"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Denoising score-matching objective",
+    "latex": "\\mathcal J(\\theta)=\\mathbb E_{\\mathbf x\\sim p,\\ \\tilde{\\mathbf x}\\sim\\mathcal N(\\mathbf x,\\sigma^2 I)}\\Big\\|\\mathbf s_\\theta(\\tilde{\\mathbf x}) + \\frac{\\tilde{\\mathbf x}-\\mathbf x}{\\sigma^2}\\Big\\|^2",
+    "description": "Regress the model score onto the score of the Gaussian perturbation kernel.",
+    "variables": [
+      {
+        "symbol": "\\mathbf s_\\theta",
+        "meaning": "learned score function"
+      },
+      {
+        "symbol": "\\sigma",
+        "meaning": "noise level"
+      },
+      {
+        "symbol": "\\tilde{\\mathbf x}",
+        "meaning": "noise-perturbed data point"
+      }
+    ]
+  },
+  "limitations": "Score estimates are inaccurate in low-density regions far from data, the method requires choosing a noise schedule, and exact (non-denoising) score matching needs expensive Jacobian traces in high dimensions.",
+  "references": [
+    {
+      "title": "Estimation of non-normalized statistical models by score matching",
+      "authors": [
+        "Aapo Hyvärinen"
+      ],
+      "year": 2005,
+      "type": "article",
+      "venue": "Journal of Machine Learning Research",
+      "peerReviewed": true
+    },
+    {
+      "title": "A connection between score matching and denoising autoencoders",
+      "authors": [
+        "Pascal Vincent"
+      ],
+      "year": 2011,
+      "type": "article",
+      "venue": "Neural Computation",
+      "doi": "10.1162/NECO_a_00142",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "score function",
+    "Fisher divergence",
+    "energy-based model",
+    "Langevin dynamics"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

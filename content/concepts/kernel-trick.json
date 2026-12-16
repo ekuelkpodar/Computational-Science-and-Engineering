@@ -1,0 +1,77 @@
+{
+  "id": "concept-kernel-trick",
+  "slug": "kernel-trick",
+  "name": "Kernel trick",
+  "aliases": [
+    "Kernel methods",
+    "Mercer kernel"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-statistical-learning",
+    "discipline-spatial-statistics",
+    "discipline-uncertainty-quantification"
+  ],
+  "plainDefinition": "A mathematical shortcut that lets simple linear methods learn curved, complex patterns by computing similarities between data points instead of building complicated features explicitly.",
+  "scientificDefinition": "The kernel trick replaces inner products ⟨φ(x), φ(x′)⟩ in a feature space by a positive-definite kernel k(x, x′); by Mercer's theorem and the representer theorem, solutions of regularized problems in the reproducing kernel Hilbert space have the form f(x) = Σ αᵢ k(xᵢ, x), computable from the n × n Gram matrix.",
+  "purpose": "It turns linear algorithms (SVMs, ridge regression, PCA) into nonlinear ones and underlies Gaussian processes and kriging.",
+  "howItWorks": "Choose a kernel such as the Gaussian RBF k(x, x′) = exp(−‖x − x′‖²/2ℓ²) or a polynomial kernel, compute the Gram matrix K, and solve the algorithm in terms of K — for kernel ridge regression α = (K + λI)⁻¹y. Kernel hyperparameters are tuned by cross-validation or marginal likelihood; Nyström and random Fourier features approximate K for large n.",
+  "whyItMatters": "It provides flexible nonlinear modeling with convex optimization and a rich theory linking learning, approximation and spatial statistics.",
+  "example": "Points inside and outside a circle cannot be separated by a line in two dimensions, but a quadratic kernel implicitly maps them to a space where a linear separator — corresponding to a circle — exists.",
+  "industryIds": [
+    "industry-artificial-intelligence",
+    "industry-biotechnology",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-support-vector-machine",
+    "concept-gaussian-process",
+    "concept-radial-basis-function",
+    "concept-kriging"
+  ],
+  "methodIds": [
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Representer theorem solution",
+    "latex": "f(x) = \\sum_{i=1}^{n} \\alpha_i\\, k(x_i, x), \\qquad \\boldsymbol{\\alpha} = (K + \\lambda I)^{-1} \\mathbf{y}",
+    "description": "Kernel ridge regression solution expressed through kernel evaluations at the training points.",
+    "variables": [
+      {
+        "symbol": "k",
+        "meaning": "positive-definite kernel"
+      },
+      {
+        "symbol": "K",
+        "meaning": "Gram matrix K_ij = k(x_i, x_j)"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "regularization parameter"
+      }
+    ]
+  },
+  "limitations": "Gram matrices scale as O(n²) memory and O(n³) time, kernel choice strongly affects results, and standard kernels struggle in very high dimensions or with structured data unless specially designed.",
+  "references": [
+    {
+      "title": "Learning with Kernels",
+      "authors": [
+        "Bernhard Schölkopf",
+        "Alexander J. Smola"
+      ],
+      "year": 2002,
+      "type": "book",
+      "publisher": "MIT Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "RKHS",
+    "Gram matrix",
+    "SVM",
+    "nonlinear features"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

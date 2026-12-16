@@ -1,0 +1,76 @@
+{
+  "id": "concept-multilevel-regression-and-poststratification",
+  "slug": "multilevel-regression-and-poststratification",
+  "name": "Multilevel regression and poststratification",
+  "aliases": [
+    "MRP",
+    "Mister P"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-political-science",
+    "discipline-computational-demography"
+  ],
+  "plainDefinition": "A survey technique that estimates opinion in small areas, like each state or district, by modeling how opinions vary by person type and then reweighting to each area's actual population.",
+  "scientificDefinition": "MRP fits a multilevel (hierarchical) regression of survey responses on individual demographics and geographic predictors with partial pooling across groups, predicts the outcome for every poststratification cell defined by cross-classified demographics and geography, and aggregates cell predictions weighted by census counts to obtain small-area or adjusted population estimates.",
+  "purpose": "It produces reliable subnational estimates from national surveys and corrects for unrepresentative samples.",
+  "howItWorks": "Fit a model y ~ demographics + (1|state) + (1|age:education) + state-level covariates, typically with Bayesian estimation; build a census table of counts N_c for each cell c; predict θ_c for each cell; compute each area's estimate as Σ N_c θ_c / Σ N_c over cells in that area.",
+  "whyItMatters": "It allows opinion estimation where direct samples are tiny and has corrected biased samples such as online polls.",
+  "example": "From a national survey of 10,000 respondents, MRP estimates support for a policy in each of 50 states, including small states with fewer than 30 respondents.",
+  "industryIds": [
+    "industry-government",
+    "industry-media-and-entertainment",
+    "industry-public-health",
+    "industry-business-consulting"
+  ],
+  "relatedConceptIds": [
+    "concept-ideal-point-estimation",
+    "concept-spatial-voting-model"
+  ],
+  "methodIds": [
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Poststratified estimate",
+    "latex": "\\hat{\\theta}_{s} = \\frac{\\sum_{c \\in s} N_c\\, \\hat{\\theta}_c}{\\sum_{c \\in s} N_c}",
+    "description": "Area estimate as the population-weighted average of model predictions over poststratification cells in area s.",
+    "variables": [
+      {
+        "symbol": "N_c",
+        "meaning": "population count in cell c"
+      },
+      {
+        "symbol": "\\hat{\\theta}_c",
+        "meaning": "predicted outcome in cell c"
+      },
+      {
+        "symbol": "s",
+        "meaning": "small area"
+      }
+    ]
+  },
+  "limitations": "Requires accurate population tables for all poststratification variables and a well-specified model; can be biased if non-response depends on variables not in the model.",
+  "references": [
+    {
+      "title": "Poststratification into many categories using hierarchical logistic regression",
+      "authors": [
+        "Andrew Gelman",
+        "Thomas C. Little"
+      ],
+      "year": 1997,
+      "type": "article",
+      "venue": "Survey Methodology",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "small-area estimation",
+    "survey weighting",
+    "hierarchical model",
+    "public opinion"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,172 @@
+{
+  "id": "industry-automotive",
+  "number": 5,
+  "slug": "automotive",
+  "name": "Automotive",
+  "icon": "Car",
+  "overview": "The automotive industry designs and mass-produces cars, trucks and their powertrains, now shifting rapidly toward electrification, software-defined vehicles and driver assistance. Virtual development is the norm: crash, aerodynamics, durability and noise are simulated long before prototypes exist, battery packs are designed with electrochemical-thermal models, and automated driving functions are validated across millions of simulated scenarios. On the factory side, scheduling, quality analytics and supply-chain models keep high-volume production lines running.",
+  "problems": [
+    "Meeting crash-safety ratings with lightweight body structures",
+    "Reducing aerodynamic drag and cabin noise to extend range and improve comfort",
+    "Designing battery packs for energy density, fast charging, lifetime and thermal safety",
+    "Validating perception and planning software for automated driving across rare scenarios",
+    "Calibrating powertrain and battery management controllers",
+    "Detecting quality defects and supply disruptions in high-volume production"
+  ],
+  "datasets": [
+    "Crash test sensor and high-speed video data",
+    "Fleet telematics and battery cycling data",
+    "Camera, lidar and radar driving logs with annotations",
+    "Battery cell test data (capacity fade, impedance, thermal runaway tests)",
+    "Manufacturing execution system logs and end-of-line inspection data",
+    "Warranty claims and field failure reports"
+  ],
+  "models": [
+    "Explicit finite-element crash models",
+    "External aerodynamics CFD and aeroacoustic models",
+    "Pseudo-two-dimensional (Doyle–Fuller–Newman) and equivalent-circuit battery models",
+    "Vehicle dynamics multibody models",
+    "Deep neural networks for object detection and trajectory prediction",
+    "Reliability and Weibull life models for components"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-multiphysics-modeling",
+    "method-machine-learning",
+    "method-control-theory",
+    "method-mathematical-optimization",
+    "method-digital-twins",
+    "method-monte-carlo-simulation",
+    "method-verification-and-validation"
+  ],
+  "toolIds": [
+    "tool-ansys",
+    "tool-openfoam",
+    "tool-pybamm",
+    "tool-carla",
+    "tool-pytorch",
+    "tool-modelica",
+    "tool-mujoco",
+    "tool-ros-2"
+  ],
+  "implementationIdeas": [
+    "Simulate a battery cell under a drive cycle with PyBaMM and estimate capacity fade over years of use",
+    "Build a scenario-based test harness in CARLA that searches for failure cases of a lane-keeping controller",
+    "Train a drag surrogate from a set of parametric car-body CFD runs",
+    "Create a Weibull analysis tool that estimates component reliability from warranty claims"
+  ],
+  "researchOpportunities": [
+    "Safety assurance arguments for machine-learned perception that combine simulation coverage with real-world statistics",
+    "Physics-informed battery degradation models that transfer across cell chemistries",
+    "Reduced-order crash models for rapid design iteration",
+    "Co-optimization of vehicle, charging infrastructure and grid impacts for electric fleets"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-electronics",
+      "explanation": "Modern vehicles contain many electronic control units, power electronics and sensors, tying automotive development to electronics design and supply."
+    },
+    {
+      "id": "industry-renewable-energy",
+      "explanation": "Electric vehicle batteries and charging interact with renewable generation and storage, sharing battery modeling and grid-integration methods."
+    },
+    {
+      "id": "industry-robotics",
+      "explanation": "Automated driving uses the same perception, localization and motion-planning methods as mobile robotics."
+    },
+    {
+      "id": "industry-industrial-manufacturing",
+      "explanation": "Vehicle assembly is a benchmark for high-volume manufacturing, and many production scheduling and quality methods originated there."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-automotive-crashworthiness",
+      "title": "Virtual crash testing of body structures",
+      "disciplineId": "discipline-computational-solid-mechanics",
+      "explanation": "Crash involves large deformation, plasticity, contact and fracture over milliseconds; solid mechanics simulation lets engineers tune load paths before building costly prototypes.",
+      "description": "Simulates frontal, side and pole impacts with explicit finite elements to evaluate intrusion, deceleration pulses and occupant loads, and optimizes gauges and materials for mass.",
+      "method": "Explicit dynamic finite-element analysis with elastoplastic and failure material models",
+      "methodIds": ["method-numerical-methods", "method-mathematical-optimization"],
+      "inputs": ["Body-in-white geometry and mesh", "Sheet-metal and joining material models", "Crash load cases", "Barrier models"],
+      "outputs": ["Deformation and intrusion results", "Acceleration pulses", "Mass-optimized gauge choices"],
+      "toolIds": ["tool-ansys", "tool-abaqus", "tool-paraview"]
+    },
+    {
+      "id": "application-automotive-battery-pack-design",
+      "title": "Battery cell and pack electrochemical-thermal design",
+      "disciplineId": "discipline-computational-battery-science",
+      "explanation": "Range, charging speed and lifetime are governed by lithium transport, side reactions and heat generation inside cells, which battery models resolve from physics.",
+      "description": "Simulates cells with porous-electrode models coupled to pack thermal models to choose cell format, cooling design and fast-charge limits that avoid lithium plating.",
+      "method": "Doyle–Fuller–Newman porous-electrode model coupled with lumped and 3D thermal models",
+      "methodIds": ["method-differential-equations", "method-multiphysics-modeling", "method-inverse-problems"],
+      "inputs": ["Cell chemistry parameters", "Drive and charge cycles", "Cooling system geometry", "Cell test data for parameter fitting"],
+      "outputs": ["Voltage and temperature predictions", "Plating risk maps", "Degradation projections"],
+      "toolIds": ["tool-pybamm", "tool-comsol-multiphysics", "tool-scipy"]
+    },
+    {
+      "id": "application-automotive-av-scenario-testing",
+      "title": "Simulation-based validation of automated driving",
+      "disciplineId": "discipline-computational-autonomous-systems",
+      "explanation": "Rare dangerous situations cannot be encountered often enough on public roads; autonomous systems simulation generates and searches scenarios to expose failures.",
+      "description": "Runs driving software in a simulator against parameterized scenarios, uses search and importance sampling to find critical cases, and estimates failure rates.",
+      "method": "Scenario-based simulation with adaptive importance sampling and falsification search",
+      "methodIds": ["method-monte-carlo-simulation", "method-verification-and-validation", "method-evolutionary-computation"],
+      "inputs": ["Scenario descriptions and parameter ranges", "Sensor and vehicle models", "Driving stack under test", "Safety metrics"],
+      "outputs": ["Critical scenarios", "Estimated failure probabilities", "Coverage reports"],
+      "toolIds": ["tool-carla", "tool-ros-2", "tool-optuna"]
+    },
+    {
+      "id": "application-automotive-perception",
+      "title": "Camera and lidar perception",
+      "disciplineId": "discipline-computational-vision",
+      "explanation": "A vehicle must detect and track pedestrians, vehicles and lanes from raw sensor data; computational vision provides the detection and tracking models that make driver assistance possible.",
+      "description": "Trains detection and segmentation networks on annotated sensor logs and fuses detections over time with tracking filters to produce a consistent model of surrounding objects.",
+      "method": "Deep convolutional and transformer detectors with Kalman-filter multi-object tracking",
+      "methodIds": ["method-machine-learning", "method-signal-processing"],
+      "inputs": ["Annotated camera images", "Lidar point clouds", "Sensor calibration", "Vehicle odometry"],
+      "outputs": ["3D bounding boxes", "Object tracks with velocities", "Drivable-area segmentation"],
+      "toolIds": ["tool-pytorch", "tool-opencv", "tool-ros-2"]
+    },
+    {
+      "id": "application-automotive-aerodynamics",
+      "title": "External aerodynamics for range",
+      "disciplineId": "discipline-computational-fluid-dynamics",
+      "explanation": "At highway speed aerodynamic drag is a major energy loss for electric vehicles; CFD resolves the wake and underbody flow that determine drag.",
+      "description": "Simulates flow around the full vehicle with rotating wheels to compare body shapes, wheel designs and underbody panels, and maps contributions to drag.",
+      "method": "Hybrid RANS–LES CFD with adjoint sensitivity maps",
+      "methodIds": ["method-numerical-methods", "method-mathematical-optimization"],
+      "inputs": ["Vehicle surface geometry", "Wheel and ground motion", "Inlet speed and yaw angles"],
+      "outputs": ["Drag coefficient", "Surface pressure and wake visualizations", "Shape sensitivity maps"],
+      "toolIds": ["tool-openfoam", "tool-paraview", "tool-gmsh"]
+    },
+    {
+      "id": "application-automotive-vehicle-dynamics-control",
+      "title": "Vehicle dynamics and stability control",
+      "disciplineId": "discipline-computational-control-engineering",
+      "explanation": "Electronic stability, torque vectoring and regenerative braking must react within milliseconds to tire slip; control engineering designs and verifies these controllers on vehicle models.",
+      "description": "Builds a multibody vehicle model with nonlinear tire forces, designs model-predictive or sliding-mode controllers and tests them in hardware-in-the-loop simulation.",
+      "method": "Model predictive control on nonlinear vehicle dynamics models",
+      "methodIds": ["method-control-theory", "method-mathematical-optimization", "method-dynamical-systems"],
+      "inputs": ["Vehicle mass and inertia", "Tire models", "Actuator limits", "Maneuver specifications"],
+      "outputs": ["Controller parameters", "Simulated yaw and slip responses", "Stability margins"],
+      "toolIds": ["tool-casadi", "tool-modelica", "tool-matlab"]
+    },
+    {
+      "id": "application-automotive-warranty-reliability",
+      "title": "Field reliability and warranty analytics",
+      "disciplineId": "discipline-computational-reliability-engineering",
+      "explanation": "Early detection of a failing component across a fleet limits recall cost and safety risk; reliability engineering fits life models to censored field data.",
+      "description": "Fits Weibull and competing-risk models to warranty claims and mileage data, detects emerging failure modes and forecasts future claims.",
+      "method": "Survival analysis with right-censored data and Bayesian change detection",
+      "methodIds": ["method-statistical-inference", "method-time-series-modeling"],
+      "inputs": ["Warranty claim records", "Vehicle production and sales dates", "Mileage distributions", "Component part numbers"],
+      "outputs": ["Failure-rate curves", "Projected claim volumes", "Early-warning alerts"],
+      "toolIds": ["tool-statsmodels", "tool-pymc", "tool-r"]
+    }
+  ],
+  "keywords": ["electric vehicles", "crash simulation", "battery modeling", "autonomous driving", "vehicle dynamics"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

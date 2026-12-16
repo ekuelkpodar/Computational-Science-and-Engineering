@@ -1,0 +1,73 @@
+{
+  "id": "concept-smith-waterman-algorithm",
+  "slug": "smith-waterman-algorithm",
+  "name": "Smith–Waterman algorithm",
+  "aliases": [
+    "Local alignment"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-bioinformatics"
+  ],
+  "plainDefinition": "A method for finding the best-matching stretch shared by two sequences, even when the rest of the sequences are unrelated.",
+  "scientificDefinition": "The Smith–Waterman algorithm computes the optimal local alignment of two sequences by dynamic programming in which cell scores are floored at zero, so alignments can begin and end anywhere; the traceback starts at the matrix maximum and stops at a zero cell.",
+  "purpose": "It detects shared domains or motifs between sequences that are only partly related and is the exact reference for heuristic search tools such as BLAST.",
+  "howItWorks": "The matrix is filled with the maximum of zero, a diagonal match/mismatch move and gap moves. The highest-scoring cell marks the end of the best local alignment, and tracing back until a zero gives its start. Affine gaps, SIMD vectorization and GPU implementations make it practical for database search.",
+  "whyItMatters": "It guarantees optimal local alignments, providing the sensitivity benchmark against which faster heuristics are judged.",
+  "example": "Comparing a multidomain signaling protein with a kinase finds a high-scoring local alignment covering only the kinase domain.",
+  "industryIds": [
+    "industry-biotechnology",
+    "industry-pharmaceuticals"
+  ],
+  "relatedConceptIds": [
+    "concept-needleman-wunsch-algorithm",
+    "concept-substitution-matrix"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Local alignment with affine gaps (score matrix)",
+    "latex": "H_{i,j} = \\max\\{0,\\ H_{i-1,j-1}+s(a_i,b_j),\\ E_{i,j},\\ F_{i,j}\\}",
+    "description": "Local alignment score with separate matrices E and F tracking gaps opened and extended in each sequence.",
+    "variables": [
+      {
+        "symbol": "H_{i,j}",
+        "meaning": "best local score ending at i,j"
+      },
+      {
+        "symbol": "E,F",
+        "meaning": "gap-state matrices"
+      },
+      {
+        "symbol": "s",
+        "meaning": "substitution score"
+      }
+    ]
+  },
+  "limitations": "Exact search against large databases is slow without hardware acceleration, and statistical significance requires extreme-value score distributions.",
+  "references": [
+    {
+      "title": "Identification of common molecular subsequences",
+      "authors": [
+        "T. F. Smith",
+        "M. S. Waterman"
+      ],
+      "year": 1981,
+      "type": "article",
+      "venue": "Journal of Molecular Biology",
+      "peerReviewed": true,
+      "doi": "10.1016/0022-2836(81)90087-5"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "local alignment",
+    "dynamic programming",
+    "database search",
+    "affine gaps"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

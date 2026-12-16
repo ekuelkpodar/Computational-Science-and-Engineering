@@ -1,0 +1,79 @@
+{
+  "id": "concept-spike-timing-dependent-plasticity",
+  "slug": "spike-timing-dependent-plasticity",
+  "name": "Spike-timing-dependent plasticity",
+  "aliases": [],
+  "conceptType": "law",
+  "parentDisciplineIds": [
+    "discipline-neuromorphic-computing"
+  ],
+  "plainDefinition": "A learning rule in which a connection between two neurons gets stronger if the sending neuron fires just before the receiving one, and weaker if it fires just after.",
+  "scientificDefinition": "Spike-timing-dependent plasticity (STDP) is a Hebbian synaptic learning rule in which the weight change depends on the relative timing Δt = t_post − t_pre of pre- and postsynaptic spikes, typically Δw = A₊ exp(−Δt/τ₊) for Δt > 0 (potentiation) and Δw = −A₋ exp(Δt/τ₋) for Δt < 0 (depression), as observed experimentally in cortical and hippocampal synapses.",
+  "purpose": "It provides a local, unsupervised learning mechanism that neuromorphic chips can implement on-chip without global error signals.",
+  "howItWorks": "Each synapse keeps decaying traces of recent pre- and postsynaptic spikes. When a postsynaptic spike occurs, the synapse is potentiated in proportion to the presynaptic trace; when a presynaptic spike occurs, it is depressed in proportion to the postsynaptic trace. Repeated causal pairings strengthen pathways that predict postsynaptic firing.",
+  "whyItMatters": "It links biological learning to hardware learning rules and can extract repeating spike patterns and features from unlabeled input streams.",
+  "example": "If an input neuron consistently fires 5 ms before an output neuron in response to a visual feature, STDP strengthens that synapse, so the output neuron becomes selective to that feature after repeated exposure.",
+  "industryIds": [],
+  "relatedConceptIds": [
+    "concept-spiking-neural-network",
+    "concept-leaky-integrate-and-fire-model",
+    "concept-memristor"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-dynamical-systems"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Pair-based STDP window",
+    "latex": "\\Delta w = \\begin{cases} A_{+}\\, e^{-\\Delta t/\\tau_{+}}, & \\Delta t > 0 \\\\ -A_{-}\\, e^{\\Delta t/\\tau_{-}}, & \\Delta t < 0 \\end{cases}, \\qquad \\Delta t = t_{\\mathrm{post}} - t_{\\mathrm{pre}}",
+    "description": "Weight change as a function of spike-time difference.",
+    "variables": [
+      {
+        "symbol": "A_{+}, A_{-}",
+        "meaning": "maximum potentiation and depression amplitudes"
+      },
+      {
+        "symbol": "\\tau_{+}, \\tau_{-}",
+        "meaning": "time constants of the learning window"
+      },
+      {
+        "symbol": "\\Delta t",
+        "meaning": "postsynaptic minus presynaptic spike time"
+      }
+    ]
+  },
+  "limitations": "Pure pair-based STDP is unstable without weight bounds or homeostasis, struggles with supervised tasks, and biological plasticity depends on firing rates, dendritic location and neuromodulators that simple rules omit.",
+  "references": [
+    {
+      "title": "Synaptic modifications in cultured hippocampal neurons: dependence on spike timing, synaptic strength, and postsynaptic cell type",
+      "authors": [
+        "Guo-qiang Bi",
+        "Mu-ming Poo"
+      ],
+      "year": 1998,
+      "type": "article",
+      "venue": "Journal of Neuroscience",
+      "peerReviewed": true
+    },
+    {
+      "title": "Spiking Neuron Models: Single Neurons, Populations, Plasticity",
+      "authors": [
+        "Wulfram Gerstner",
+        "Werner M. Kistler"
+      ],
+      "year": 2002,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "STDP",
+    "Hebbian learning",
+    "synaptic plasticity",
+    "on-chip learning"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

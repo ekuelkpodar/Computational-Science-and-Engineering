@@ -1,0 +1,78 @@
+{
+  "id": "concept-photo-response-non-uniformity",
+  "slug": "photo-response-non-uniformity",
+  "name": "Photo-response non-uniformity",
+  "aliases": [
+    "PRNU",
+    "Sensor pattern noise",
+    "Camera fingerprint"
+  ],
+  "conceptType": "phenomenon",
+  "parentDisciplineIds": [
+    "discipline-computational-digital-forensics"
+  ],
+  "plainDefinition": "A faint, unique noise pattern that every digital camera sensor leaves in its photos, which acts like a fingerprint linking an image to the camera that took it.",
+  "scientificDefinition": "Photo-response non-uniformity is a multiplicative pattern noise caused by pixel-to-pixel sensitivity variations from manufacturing imperfections; a camera fingerprint K is estimated from noise residuals of several images, and the presence of K in a query image's residual is tested by normalized correlation or peak-to-correlation energy.",
+  "purpose": "It supports source-camera identification and detection of local image forgeries.",
+  "howItWorks": "Each image is denoised (e.g. with a wavelet filter) and the residual W = I − F(I) is computed. A maximum-likelihood estimate of K is formed from residuals of flat-field images. For a query image, the correlation between its residual and I·K is computed; high peak-to-correlation energy indicates the same sensor. Local correlation maps reveal regions lacking the fingerprint, indicating splicing.",
+  "whyItMatters": "Courts and investigators need objective methods to link images to devices and to authenticate visual evidence.",
+  "example": "Investigators match a set of images to a specific seized camera by showing strong PRNU correlation compared with many other cameras of the same model.",
+  "industryIds": [
+    "industry-legal-services",
+    "industry-media-and-entertainment",
+    "industry-government"
+  ],
+  "relatedConceptIds": [
+    "concept-forensic-timeline-analysis",
+    "concept-cryptographic-hash-function"
+  ],
+  "methodIds": [
+    "method-signal-processing",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Sensor output model",
+    "latex": "I = I^{(0)} + I^{(0)} K + \\Theta, \\qquad \\hat{K} = \\frac{\\sum_{i} W_i I_i}{\\sum_i I_i^2}",
+    "description": "Image I contains the ideal scene I^(0) modulated by fingerprint K plus noise Θ; K is estimated from residuals W_i of multiple images.",
+    "variables": [
+      {
+        "symbol": "K",
+        "meaning": "PRNU fingerprint"
+      },
+      {
+        "symbol": "W_i",
+        "meaning": "noise residual of image i"
+      },
+      {
+        "symbol": "\\Theta",
+        "meaning": "other noise sources"
+      }
+    ]
+  },
+  "limitations": "Heavy compression, resizing, cropping and computational photography pipelines weaken or desynchronize the fingerprint; fingerprints from cameras sharing components can correlate.",
+  "references": [
+    {
+      "title": "Digital camera identification from sensor pattern noise",
+      "authors": [
+        "Jan Lukáš",
+        "Jessica Fridrich",
+        "Miroslav Goljan"
+      ],
+      "year": 2006,
+      "type": "article",
+      "venue": "IEEE Transactions on Information Forensics and Security",
+      "doi": "10.1109/TIFS.2006.873602",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "camera identification",
+    "image forensics",
+    "forgery detection",
+    "sensor noise"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

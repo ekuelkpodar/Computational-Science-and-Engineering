@@ -1,0 +1,62 @@
+{
+  "id": "concept-networked-control-system",
+  "slug": "networked-control-system",
+  "name": "Networked control system",
+  "aliases": [
+    "NCS",
+    "Event-triggered control"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-cyber-physical-systems"
+  ],
+  "plainDefinition": "A control system whose sensors, controllers and actuators talk over a shared communication network, which can delay or lose messages.",
+  "scientificDefinition": "A networked control system (NCS) closes feedback loops over communication networks, introducing sampling, time-varying delays, packet dropouts, quantization and scheduling constraints; stability and performance are analyzed with sampled-data, switched and stochastic system models (e.g. Lyapunov–Krasovskii functionals, maximum allowable transfer intervals), and communication is reduced by event-triggered control.",
+  "purpose": "It enables distributed control of large systems such as power grids, vehicles and factories while accounting for network imperfections.",
+  "howItWorks": "Model the plant with delayed and possibly lost measurements; derive conditions on delay and drop rates under which the loop remains stable; design controllers, estimators (e.g. with intermittent Kalman updates) and network schedules jointly.",
+  "whyItMatters": "As control moves onto shared networks and wireless links, ignoring network effects can destabilize physical processes.",
+  "example": "A remote drone controller tolerates up to 40 ms of delay before the pitch loop oscillates; event-triggered updates cut traffic while staying within that bound.",
+  "industryIds": [
+    "industry-electricity",
+    "industry-industrial-manufacturing",
+    "industry-automotive",
+    "industry-telecommunications"
+  ],
+  "relatedConceptIds": [
+    "concept-zero-order-hold",
+    "concept-hybrid-automaton",
+    "concept-lyapunov-stability",
+    "concept-kalman-filter"
+  ],
+  "methodIds": [
+    "method-control-theory",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Event-triggering rule",
+    "latex": "\\lVert x(t) - x(t_k)\\rVert \\ge \\sigma \\lVert x(t)\\rVert \\ \\Rightarrow\\ t_{k+1} = t",
+    "description": "Transmit a new measurement only when the error since the last transmission exceeds a fraction σ of the state norm.",
+    "variables": [
+      {
+        "symbol": "x(t_k)",
+        "meaning": "last transmitted state"
+      },
+      {
+        "symbol": "\\sigma",
+        "meaning": "triggering threshold"
+      }
+    ]
+  },
+  "limitations": "Guarantees often rely on conservative bounds; real networks have complex, correlated delay and loss patterns; security threats add further challenges.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "time delay",
+    "packet loss",
+    "event-triggered",
+    "distributed control"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

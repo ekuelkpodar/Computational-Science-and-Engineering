@@ -1,0 +1,134 @@
+{
+  "id": "principle-constraints",
+  "slug": "constraints",
+  "name": "Constraints",
+  "icon": "Lock",
+  "summary": "Constraints are limits on what states, behaviors or designs a system can take, imposed by physical laws, resources, rules or structure, and they shape outcomes as much as driving forces do.",
+  "explanation": "Constraints define the space of possibilities. Holonomic constraints in mechanics restrict motion to surfaces; conservation laws and thermodynamic limits bound what processes can occur; resource constraints limit growth of organisms, firms and economies; budget, capacity and regulatory constraints shape engineering designs and schedules; stoichiometric constraints restrict metabolic fluxes; and logical constraints define feasible solutions in scheduling and configuration problems. Computationally, constraints appear as equality and inequality conditions in optimization (handled with Lagrange multipliers, penalty methods, interior-point methods), as projection steps in constrained dynamics (SHAKE and RATTLE algorithms), and as the core of constraint programming and satisfiability solvers. A recurring insight is that knowing the binding constraint — the limiting factor — often explains a system's behavior better than detailed knowledge of its other components, as captured by Liebig's law of the minimum and by shadow prices in economics.",
+  "applications": [
+    {
+      "domain": "Biology",
+      "title": "Flux balance analysis of metabolism",
+      "disciplineId": "discipline-computational-systems-biology",
+      "modeled": "Feasible metabolic fluxes and maximal growth of microbes given reaction stoichiometry and nutrient uptake limits.",
+      "systemRepresentation": "A stoichiometric matrix S with steady-state constraint S v = 0, flux bounds, and a linear objective such as biomass production.",
+      "changesOverTime": "Predicted fluxes shift when nutrients, gene knockouts or environments change the constraints.",
+      "assumptions": "Metabolic steady state, known reaction network, cells approximately optimize a chosen objective.",
+      "sharedProperties": "Feasible region defined by linear constraints, solved by linear programming as in logistics and economics.",
+      "analogyBreaksDown": "Cells regulate enzymes and are not guaranteed to optimize the assumed objective; constraints identify the possible, not what the cell actually does."
+    },
+    {
+      "domain": "Physics",
+      "title": "Constrained mechanical systems",
+      "disciplineId": "discipline-computational-multibody-dynamics",
+      "modeled": "Motion of linked bodies such as vehicle suspensions, robot arms and molecular bond lengths.",
+      "systemRepresentation": "Equations of motion with algebraic constraint equations, solved with Lagrange multipliers or projection algorithms.",
+      "changesOverTime": "Bodies move while constraint forces keep joints connected and lengths fixed.",
+      "assumptions": "Ideal (workless) constraints, rigid bodies or fixed bond lengths.",
+      "sharedProperties": "Constraint forces as Lagrange multipliers, analogous to shadow prices in economics.",
+      "analogyBreaksDown": "Mechanical constraints are idealizations of very stiff physical forces; economic or social constraints are institutional and can be renegotiated or violated."
+    },
+    {
+      "domain": "Ecology",
+      "title": "Limiting factors and resource constraints",
+      "disciplineId": "discipline-computational-ecosystem-science",
+      "modeled": "Which resource (light, nitrogen, phosphorus, water) limits plant or phytoplankton growth.",
+      "systemRepresentation": "Liebig's law of the minimum or multiple-limitation growth models within ecosystem models.",
+      "changesOverTime": "The limiting factor shifts seasonally as resources are depleted or replenished.",
+      "assumptions": "Growth determined by the scarcest resource; resources do not substitute.",
+      "sharedProperties": "A binding constraint dominates outcomes, as in linear programs and engineering capacity limits.",
+      "analogyBreaksDown": "Organisms can co-limit and adapt their uptake and allocation, blurring the sharp single-constraint picture."
+    },
+    {
+      "domain": "Operations research",
+      "title": "Scheduling with constraint programming",
+      "disciplineId": "discipline-computational-scheduling",
+      "modeled": "Feasible timetables for staff, machines or classes satisfying many rules.",
+      "systemRepresentation": "Variables with discrete domains and logical, resource and precedence constraints solved by constraint propagation and search.",
+      "changesOverTime": "Schedules are recomputed when demands or availabilities change.",
+      "assumptions": "All rules can be stated explicitly; feasible solutions exist or relaxation priorities are defined.",
+      "sharedProperties": "Feasible sets defined by constraints and identification of bottleneck resources.",
+      "analogyBreaksDown": "Constraints are human-written and can be relaxed by negotiation; in physical systems constraints cannot be waived."
+    },
+    {
+      "domain": "Economics",
+      "title": "Budget and resource constraints in consumer choice",
+      "disciplineId": "discipline-computational-microeconomics",
+      "modeled": "Choices of households subject to income and prices.",
+      "systemRepresentation": "Utility maximization subject to a budget constraint, with Lagrange multipliers interpreted as marginal utility of income.",
+      "changesOverTime": "Choices adjust as prices and income change.",
+      "assumptions": "Rational choice, known prices, convex preferences, binding budget constraint.",
+      "sharedProperties": "Lagrange multipliers measure the value of relaxing a constraint, as in mechanics and engineering design.",
+      "analogyBreaksDown": "Credit, social obligations and behavioral biases make human budget constraints soft and intertemporal, unlike hard physical limits."
+    }
+  ],
+  "mathematicalForms": [
+    {
+      "name": "Flux balance analysis",
+      "latex": "\\max_{\\mathbf{v}} \\ \\mathbf{c}^{\\top}\\mathbf{v} \\quad \\text{s.t.} \\quad S\\mathbf{v} = 0,\\; \\mathbf{v}_{\\min} \\le \\mathbf{v} \\le \\mathbf{v}_{\\max}",
+      "description": "Linear program for metabolic fluxes under steady-state mass balance and capacity constraints.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{v}",
+          "meaning": "reaction fluxes"
+        },
+        {
+          "symbol": "S",
+          "meaning": "stoichiometric matrix"
+        },
+        {
+          "symbol": "\\mathbf{c}",
+          "meaning": "objective weights"
+        }
+      ]
+    },
+    {
+      "name": "Constrained equations of motion",
+      "latex": "M\\ddot{\\mathbf{q}} = \\mathbf{F} + G^{\\top}\\boldsymbol{\\lambda}, \\qquad \\mathbf{g}(\\mathbf{q}) = 0",
+      "description": "Lagrange multipliers supply the constraint forces that keep motion on the constraint manifold.",
+      "variables": [
+        {
+          "symbol": "M",
+          "meaning": "mass matrix"
+        },
+        {
+          "symbol": "\\mathbf{g}",
+          "meaning": "constraint equations"
+        },
+        {
+          "symbol": "G",
+          "meaning": "constraint Jacobian"
+        },
+        {
+          "symbol": "\\boldsymbol{\\lambda}",
+          "meaning": "Lagrange multipliers"
+        }
+      ]
+    }
+  ],
+  "caution": "Constraint equations and Lagrange multipliers look the same for metabolism, mechanics, ecology, scheduling and economics, but physical constraints are idealized laws of nature, biological constraints are partly regulated by the organism, and institutional constraints can be renegotiated. Identifying a feasible region does not reveal which point a real system occupies or why.",
+  "relatedPrincipleIds": [
+    "principle-optimization",
+    "principle-conservation",
+    "principle-structure",
+    "principle-path-dependence",
+    "principle-control"
+  ],
+  "methodIds": [
+    "method-constraint-programming",
+    "method-mathematical-optimization",
+    "method-differential-equations",
+    "method-linear-algebra"
+  ],
+  "keywords": [
+    "constraint",
+    "limiting factor",
+    "feasible region",
+    "Lagrange multiplier",
+    "flux balance analysis",
+    "constraint programming"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,221 @@
+{
+  "id": "method-numerical-methods",
+  "number": 1,
+  "slug": "numerical-methods",
+  "name": "Numerical methods",
+  "icon": "Calculator",
+  "definition": "Numerical methods are algorithms that compute approximate numerical answers to mathematical problems—roots, integrals, derivatives, interpolants and solutions of equations—that have no closed-form solution or are too large to solve by hand, together with analysis of their error and stability.",
+  "whatItDoes": "Numerical methods replace continuous mathematics with finite, floating-point computations: an integral becomes a weighted sum (quadrature), a derivative becomes a difference quotient, a nonlinear equation becomes a sequence of linearized corrections (Newton iteration). Numerical analysis quantifies how truncation error, round-off error and conditioning combine, so a practitioner can choose a step size, tolerance or algorithm and trust the digits that come out.",
+  "whenToUse": [
+    "A quantity is defined by an equation or integral that cannot be evaluated analytically, such as the root of a transcendental equation",
+    "You need a reliable building block (quadrature, interpolation, root finding) inside a larger simulation or optimization code",
+    "Error bounds or convergence rates must be documented for verification of a scientific code",
+    "Tabulated or measured data must be interpolated, differentiated or integrated"
+  ],
+  "whenNotToUse": [
+    "An exact closed-form or symbolic answer exists and is cheap to evaluate; symbolic computation avoids round-off entirely",
+    "The problem is ill-conditioned and no reformulation is available—numerical answers will amplify input noise and may be meaningless",
+    "The task is fundamentally statistical (noisy, sampled data) and needs inference rather than deterministic approximation"
+  ],
+  "requiredData": [
+    "A mathematical formulation of the problem (function, equation or integral)",
+    "Tolerances or target accuracy",
+    "Initial guesses or brackets for iterative solvers",
+    "Smoothness information about the functions involved"
+  ],
+  "assumptions": [
+    "The functions involved are sufficiently smooth for the method's error estimates to hold",
+    "Floating-point arithmetic (IEEE 754) round-off is small compared with truncation error at the chosen step size",
+    "The problem is well-posed: small changes in input produce small changes in output"
+  ],
+  "mathematicalFoundationIds": [
+    "math-numerical-analysis",
+    "math-calculus",
+    "math-approximation-theory",
+    "math-real-analysis",
+    "math-linear-algebra"
+  ],
+  "costConsiderations": "Cost is governed by the number of function evaluations and the convergence order: Newton's method converges quadratically but needs derivatives, Gaussian quadrature reaches high accuracy with few nodes for smooth integrands, while adaptive schemes spend effort only where error estimates are large. In high dimensions, tensor-product quadrature suffers the curse of dimensionality and Monte Carlo or sparse grids become preferable.",
+  "outputs": [
+    "Approximate roots, integrals, derivatives or interpolants",
+    "Error estimates and convergence diagnostics",
+    "Condition numbers and stability information"
+  ],
+  "applications": [
+    "Computing equilibrium states by solving nonlinear algebraic equations in chemical thermodynamics",
+    "Evaluating integrals of radiative transfer or orbital mechanics that lack closed forms",
+    "Interpolating tabulated material properties and steam tables in engineering codes",
+    "Pricing financial instruments by numerical integration of payoff densities",
+    "Spline representation of curves and surfaces in computer-aided design"
+  ],
+  "industryIds": [
+    "industry-aerospace",
+    "industry-scientific-research",
+    "industry-financial-services",
+    "industry-industrial-manufacturing",
+    "industry-energy",
+    "industry-software-engineering"
+  ],
+  "toolIds": [
+    "tool-numpy",
+    "tool-scipy",
+    "tool-julia",
+    "tool-matlab",
+    "tool-gnu-octave",
+    "tool-fortran"
+  ],
+  "educationalExamples": [
+    "Use bisection and Newton's method to find the square root of 2 and compare how fast the digits converge",
+    "Approximate the integral of exp(-x^2) on [0,1] with trapezoid, Simpson and Gauss–Legendre rules and plot error versus number of points",
+    "Show Runge's phenomenon by interpolating 1/(1+25x^2) with equally spaced polynomial nodes, then fix it with Chebyshev nodes"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-bisection-method",
+      "name": "Bisection method",
+      "description": "Repeatedly halves an interval on which a continuous function changes sign, guaranteeing convergence to a root with the bracket width halving each step.",
+      "useCase": "Robust root finding when only a sign-change bracket is known",
+      "complexity": "Linear convergence; about log2((b-a)/tol) function evaluations"
+    },
+    {
+      "id": "algorithm-newton-raphson-method",
+      "name": "Newton–Raphson method",
+      "description": "Linearizes the function at the current iterate using its derivative (or Jacobian) and jumps to the root of the tangent model; the standard nonlinear solver in scientific codes.",
+      "useCase": "Fast solution of smooth nonlinear equations and systems with a good initial guess",
+      "complexity": "Quadratic local convergence; one Jacobian solve per iteration"
+    },
+    {
+      "id": "algorithm-gaussian-quadrature",
+      "name": "Gaussian quadrature",
+      "description": "Chooses quadrature nodes as roots of orthogonal polynomials so that an n-point rule integrates polynomials of degree 2n-1 exactly.",
+      "useCase": "High-accuracy integration of smooth functions, e.g. element integrals in finite element codes",
+      "complexity": "O(n) evaluations; exponential convergence for analytic integrands"
+    },
+    {
+      "id": "algorithm-adaptive-quadrature",
+      "name": "Adaptive quadrature",
+      "description": "Recursively subdivides the integration interval where a local error estimate (e.g. Gauss–Kronrod pairs) exceeds tolerance.",
+      "useCase": "Integrands with localized peaks or singularities",
+      "complexity": "Problem-dependent; effort concentrated where error is large"
+    },
+    {
+      "id": "algorithm-spline-interpolation",
+      "name": "Cubic spline interpolation",
+      "description": "Fits piecewise cubic polynomials with continuous first and second derivatives through data points by solving a tridiagonal system.",
+      "useCase": "Smooth interpolation of tabulated data without high-degree polynomial oscillation",
+      "complexity": "O(n) setup via tridiagonal solve"
+    },
+    {
+      "id": "algorithm-chebyshev-approximation",
+      "name": "Chebyshev approximation",
+      "description": "Represents functions by truncated Chebyshev series sampled at Chebyshev points, giving near-minimax polynomial approximations evaluated stably.",
+      "useCase": "Building fast, accurate surrogates of special functions and smooth models",
+      "complexity": "O(n log n) via the discrete cosine transform"
+    },
+    {
+      "id": "algorithm-finite-difference-differentiation",
+      "name": "Finite-difference differentiation",
+      "description": "Approximates derivatives by difference quotients of function values; step size balances truncation error against round-off amplification.",
+      "useCase": "Estimating gradients of black-box functions or discretizing derivatives in PDE solvers",
+      "complexity": "O(n) evaluations for an n-dimensional gradient (forward differences)"
+    },
+    {
+      "id": "algorithm-richardson-extrapolation",
+      "name": "Richardson extrapolation",
+      "description": "Combines results computed at several step sizes to cancel the leading error term and obtain a higher-order estimate; the basis of Romberg integration.",
+      "useCase": "Accelerating convergence and estimating discretization error in verification studies"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-differential-equations",
+    "method-linear-algebra",
+    "method-mathematical-optimization",
+    "method-symbolic-computation",
+    "method-verification-and-validation"
+  ],
+  "equations": [
+    {
+      "name": "Newton iteration",
+      "latex": "x_{k+1} = x_k - \\frac{f(x_k)}{f'(x_k)}",
+      "description": "Each Newton step moves to the zero of the tangent line at the current iterate; near a simple root the error is roughly squared at every step.",
+      "variables": [
+        {
+          "symbol": "x_k",
+          "meaning": "current approximation of the root"
+        },
+        {
+          "symbol": "f",
+          "meaning": "function whose root is sought"
+        },
+        {
+          "symbol": "f'",
+          "meaning": "derivative of f"
+        }
+      ]
+    },
+    {
+      "name": "Composite trapezoidal rule error",
+      "latex": "\\int_a^b f(x)\\,dx - T_h = -\\frac{(b-a)h^2}{12} f''(\\xi)",
+      "description": "The trapezoidal rule with step h has error proportional to h squared, so halving the step reduces the error about four-fold for smooth integrands.",
+      "variables": [
+        {
+          "symbol": "h",
+          "meaning": "step size"
+        },
+        {
+          "symbol": "T_h",
+          "meaning": "trapezoidal approximation"
+        },
+        {
+          "symbol": "\\xi",
+          "meaning": "some point in [a,b]"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Numerical Recipes: The Art of Scientific Computing",
+      "authors": [
+        "William H. Press",
+        "Saul A. Teukolsky",
+        "William T. Vetterling",
+        "Brian P. Flannery"
+      ],
+      "year": 2007,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "Numerical Analysis",
+      "authors": [
+        "Richard L. Burden",
+        "J. Douglas Faires"
+      ],
+      "year": 2010,
+      "type": "book",
+      "publisher": "Brooks/Cole, Cengage Learning"
+    },
+    {
+      "title": "Approximation Theory and Approximation Practice",
+      "authors": [
+        "Lloyd N. Trefethen"
+      ],
+      "year": 2013,
+      "type": "book",
+      "publisher": "SIAM"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "root finding",
+    "quadrature",
+    "interpolation",
+    "floating point",
+    "truncation error",
+    "convergence order"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

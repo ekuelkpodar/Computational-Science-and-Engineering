@@ -1,0 +1,71 @@
+{
+  "id": "concept-load-balancing",
+  "slug": "load-balancing",
+  "name": "Load balancing",
+  "aliases": [],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-parallel-computing",
+    "discipline-high-performance-computing",
+    "discipline-distributed-computing"
+  ],
+  "plainDefinition": "Spreading work evenly across processors or servers so that none sits idle while others are overloaded.",
+  "scientificDefinition": "Load balancing assigns tasks or data to processing elements to minimize the makespan, i.e. the maximum load, subject to communication costs; static strategies partition work before execution (e.g. graph or space-filling-curve partitioning), while dynamic strategies such as work stealing, task queues and diffusion-based migration redistribute work at run time. Imbalance is often quantified as max load divided by mean load.",
+  "purpose": "Parallel run time is set by the slowest processor, so imbalance wastes resources and destroys scaling; balanced servers also improve latency and reliability of web services.",
+  "howItWorks": "For simulations, the mesh or particle set is partitioned so each process has similar work and few boundary connections, then periodically repartitioned as adaptivity or particle motion changes the workload. In task-based runtimes, idle workers steal tasks from busy workers' queues. In web services, load balancers route requests by round-robin, least connections or consistent hashing.",
+  "whyItMatters": "Good load balancing can be the difference between a code that scales to thousands of cores and one that stalls at a few dozen, particularly for adaptive meshes, N-body codes and irregular graph analytics.",
+  "example": "In an astrophysical N-body simulation, particles cluster into galaxies over time; repartitioning along a space-filling curve every few steps keeps each MPI rank's particle-interaction work roughly equal.",
+  "industryIds": [
+    "industry-cloud-computing",
+    "industry-data-centers",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-amdahls-law",
+    "concept-strong-and-weak-scaling",
+    "concept-mapreduce"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Load imbalance factor",
+    "latex": "\\lambda = \\frac{\\max_i L_i}{\\frac{1}{P}\\sum_{i=1}^{P} L_i}",
+    "description": "Ratio of the maximum to the mean processor load; λ = 1 is perfect balance and parallel efficiency is at most 1/λ.",
+    "variables": [
+      {
+        "symbol": "L_i",
+        "meaning": "work assigned to processor i"
+      },
+      {
+        "symbol": "P",
+        "meaning": "number of processors"
+      }
+    ]
+  },
+  "limitations": "Optimal partitioning is NP-hard, rebalancing costs time and communication, and workload estimates can be inaccurate; balancing computation can increase communication or harm data locality.",
+  "references": [
+    {
+      "title": "Scheduling multithreaded computations by work stealing",
+      "authors": [
+        "Robert D. Blumofe",
+        "Charles E. Leiserson"
+      ],
+      "year": 1999,
+      "type": "article",
+      "venue": "Journal of the ACM",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "work stealing",
+    "partitioning",
+    "makespan",
+    "dynamic scheduling"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

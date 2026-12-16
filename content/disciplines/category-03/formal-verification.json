@@ -1,0 +1,315 @@
+{
+  "id": "discipline-formal-verification",
+  "slug": "formal-verification",
+  "name": "Formal verification",
+  "aliases": [
+    "Formal methods",
+    "Mathematical program verification"
+  ],
+  "primaryCategoryId": "category-03",
+  "categoryIds": [
+    "category-03"
+  ],
+  "summary": "Formal verification uses mathematical logic and automated tools to prove that hardware, software and protocols satisfy precise specifications for all possible inputs and executions.",
+  "beginnerExplanation": "Testing a program tries some inputs and checks the outputs, but it can never try them all. Formal verification instead proves, with mathematical rigor, that a design behaves correctly in every possible situation. Engineers write down exactly what the system must do — for example 'the two traffic lights are never green at the same time' — and tools either prove it or produce a concrete scenario that breaks it. Chip makers, aircraft companies and cloud providers use it where bugs would be catastrophic.",
+  "technicalExplanation": "Formal verification establishes that a system model M satisfies a specification φ (M ⊨ φ). Model checking exhaustively explores finite-state or symbolically represented state spaces against temporal-logic properties (LTL, CTL), using BDDs, SAT-based bounded model checking, IC3/PDR and counterexample-guided abstraction refinement to combat state-space explosion. Deductive verification proves functional correctness with Hoare logic, weakest preconditions and separation logic, generating verification conditions discharged by SMT solvers (Dafny, Why3, Frama-C) or interactive proof assistants (Isabelle/HOL, Rocq, Lean) for large developments such as verified compilers and kernels. Abstract interpretation provides sound, automatic static analyses that prove the absence of run-time errors. Specification languages such as TLA+ and Alloy model concurrent and distributed designs; equivalence checking validates hardware transformations; and probabilistic and hybrid model checking extend the approach to randomized and cyber-physical systems. Key challenges are writing correct specifications, scalability, finding invariants, keeping proofs synchronized with evolving code and connecting models to deployed implementations.",
+  "studies": "Mathematical specification of system requirements and the algorithms, logics and tools for proving or refuting that hardware, software, protocols and cyber-physical systems meet them.",
+  "uses": [
+    "Proving equivalence and safety properties of processor and chip designs",
+    "Verifying flight-control, railway and automotive software for certification",
+    "Model-checking distributed protocols and cloud services before deployment",
+    "Proving functional correctness of compilers, OS kernels and cryptographic libraries",
+    "Proving absence of run-time errors with sound static analysis"
+  ],
+  "problemsSolved": [
+    "Rare concurrency and corner-case bugs that testing misses",
+    "Costly hardware respins caused by logic errors found after fabrication",
+    "Certification requirements for safety-critical software",
+    "Security vulnerabilities from memory-safety and protocol errors"
+  ],
+  "buildIdeas": [
+    "A TLA+ model of a two-phase commit protocol checked with TLC",
+    "A Dafny-verified binary search with loop invariants",
+    "An SPIN model of a mutual-exclusion algorithm that finds a counterexample for a flawed variant",
+    "A small Lean proof that a list-reversal function is involutive"
+  ],
+  "inputs": [
+    "System models, source code or hardware descriptions",
+    "Formal specifications in temporal logic, contracts or theorems",
+    "Environment assumptions and fault models",
+    "Invariants, lemmas and proof hints"
+  ],
+  "outputs": [
+    "Proofs or certificates that properties hold",
+    "Counterexample traces exposing violations",
+    "Verified artifacts such as certified compilers or kernels",
+    "Alarms from sound static analyzers"
+  ],
+  "howItWorks": {
+    "inputs": "Requirements are written as formal specifications and the system is modeled or taken from source code.",
+    "model": "Transition systems, program logics (Hoare, separation logic) and temporal logics capture semantics and properties.",
+    "processing": "Model checkers, SMT-backed verifiers, abstract interpreters or proof assistants explore states or construct proofs.",
+    "outputs": "The result is a proof, a counterexample to fix, or an inconclusive outcome that prompts refinement of models or invariants."
+  },
+  "conceptIds": [
+    "concept-model-checking",
+    "concept-linear-temporal-logic",
+    "concept-hoare-logic",
+    "concept-loop-invariant",
+    "concept-abstract-interpretation",
+    "concept-satisfiability-modulo-theories",
+    "concept-race-condition"
+  ],
+  "mathematicalFoundationIds": [
+    "math-mathematical-logic",
+    "math-formal-languages-and-automata",
+    "math-set-theory",
+    "math-discrete-mathematics",
+    "math-computability-theory",
+    "math-category-theory"
+  ],
+  "algorithms": [
+    "Explicit-state and symbolic (BDD) model checking",
+    "SAT-based bounded model checking",
+    "IC3/property-directed reachability",
+    "Counterexample-guided abstraction refinement (CEGAR)",
+    "Verification-condition generation"
+  ],
+  "models": [
+    "Kripke structures and labeled transition systems",
+    "Büchi automata",
+    "Separation-logic heap models",
+    "Timed and hybrid automata"
+  ],
+  "methodIds": [
+    "method-verification-and-validation",
+    "method-symbolic-computation",
+    "method-constraint-programming",
+    "method-knowledge-representation"
+  ],
+  "industries": [
+    {
+      "id": "industry-semiconductor-manufacturing",
+      "explanation": "Formal equivalence and property checking catch design bugs before tape-out, where respins are extremely costly."
+    },
+    {
+      "id": "industry-aerospace",
+      "explanation": "Certification standards for avionics software accept formal methods as evidence, and analyzers prove absence of run-time errors in flight code."
+    },
+    {
+      "id": "industry-rail-transportation",
+      "explanation": "Interlocking and train-control software has been developed with formal methods such as the B method to guarantee safety."
+    },
+    {
+      "id": "industry-cloud-computing",
+      "explanation": "Cloud providers model-check distributed protocols with TLA+ and verify access policies automatically to prevent outages and breaches."
+    },
+    {
+      "id": "industry-cybersecurity",
+      "explanation": "Verified cryptographic code and protocol proofs eliminate classes of vulnerabilities such as memory corruption and logical flaws."
+    },
+    {
+      "id": "industry-automotive",
+      "explanation": "Safety-critical automotive controllers are analyzed with model checking and static analysis to meet functional-safety requirements."
+    }
+  ],
+  "applications": [
+    "Verified C compiler (CompCert) and seL4 microkernel",
+    "Hardware property checking and equivalence checking",
+    "TLA+ verification of cloud storage protocols",
+    "Static analysis of flight-control software",
+    "Smart-contract verification"
+  ],
+  "toolIds": [
+    "tool-tla-plus",
+    "tool-spin",
+    "tool-z3",
+    "tool-lean",
+    "tool-isabelle",
+    "tool-rocq"
+  ],
+  "datasets": [
+    "Hardware Model Checking Competition benchmarks",
+    "SV-COMP software verification benchmarks",
+    "SMT-LIB benchmarks"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-automated-reasoning",
+      "explanation": "SAT/SMT solvers and theorem provers from automated reasoning are the engines of formal verification."
+    },
+    {
+      "id": "discipline-computational-logic",
+      "explanation": "Temporal, modal and program logics give formal verification its specification and proof languages."
+    },
+    {
+      "id": "discipline-distributed-computing",
+      "explanation": "Distributed protocols are a prime target of model checking because their bugs arise from rare interleavings."
+    },
+    {
+      "id": "discipline-computational-systems-safety",
+      "explanation": "Formal verification supplies strong evidence for safety cases of critical systems."
+    },
+    {
+      "id": "discipline-computational-cybersecurity",
+      "explanation": "Verification proves security properties of protocols, cryptographic code and access-control policies."
+    },
+    {
+      "id": "discipline-electronic-design-automation",
+      "explanation": "EDA flows integrate formal equivalence and property checking into chip design."
+    }
+  ],
+  "prerequisites": [
+    "Discrete mathematics and logic",
+    "Programming and data structures",
+    "Automata theory",
+    "Basic concurrency concepts"
+  ],
+  "prerequisiteIds": [
+    "math-mathematical-logic",
+    "math-formal-languages-and-automata",
+    "discipline-automated-reasoning"
+  ],
+  "limitations": [
+    "State-space explosion limits model checking of large systems without abstraction.",
+    "A proof is only as good as its specification and model; mismatches with the real implementation or environment leave gaps.",
+    "Deductive verification requires substantial expert effort for annotations, invariants and proofs.",
+    "Undecidability means many properties cannot be checked fully automatically."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Formal verification engineer",
+    "Proof engineer",
+    "Hardware verification engineer",
+    "Safety-critical software engineer"
+  ],
+  "computationalRequirements": "Model checking can need large memory and long runs on servers; proof assistants run on workstations, with large proof developments checked in continuous-integration builds.",
+  "learningResources": [
+    {
+      "title": "Principles of Model Checking",
+      "type": "book",
+      "authors": [
+        "Christel Baier",
+        "Joost-Pieter Katoen"
+      ]
+    },
+    {
+      "title": "Software Foundations",
+      "type": "book",
+      "authors": [
+        "Benjamin C. Pierce"
+      ]
+    },
+    {
+      "title": "Specifying Systems: The TLA+ Language and Tools",
+      "type": "book",
+      "authors": [
+        "Leslie Lamport"
+      ]
+    },
+    {
+      "title": "Dafny documentation",
+      "type": "documentation",
+      "provider": "Dafny project"
+    }
+  ],
+  "references": [
+    {
+      "title": "Principles of Model Checking",
+      "authors": [
+        "Christel Baier",
+        "Joost-Pieter Katoen"
+      ],
+      "year": 2008,
+      "type": "book",
+      "publisher": "MIT Press"
+    },
+    {
+      "title": "An axiomatic basis for computer programming",
+      "authors": [
+        "C. A. R. Hoare"
+      ],
+      "year": 1969,
+      "type": "article",
+      "venue": "Communications of the ACM",
+      "peerReviewed": true
+    },
+    {
+      "title": "Model Checking",
+      "authors": [
+        "Edmund M. Clarke",
+        "Orna Grumberg",
+        "Doron A. Peled"
+      ],
+      "year": 1999,
+      "type": "book",
+      "publisher": "MIT Press"
+    },
+    {
+      "title": "Formal verification of a realistic compiler",
+      "authors": [
+        "Xavier Leroy"
+      ],
+      "year": 2009,
+      "type": "article",
+      "venue": "Communications of the ACM",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Model-checking problem",
+      "latex": "M \\models \\varphi \\quad\\Longleftrightarrow\\quad \\forall \\pi \\in \\mathrm{Paths}(M):\\ \\pi \\models \\varphi",
+      "description": "A system model satisfies a linear-time property if every execution path satisfies it.",
+      "variables": [
+        {
+          "symbol": "M",
+          "meaning": "system model (transition system)"
+        },
+        {
+          "symbol": "\\varphi",
+          "meaning": "temporal-logic specification"
+        },
+        {
+          "symbol": "\\pi",
+          "meaning": "execution path"
+        }
+      ]
+    },
+    {
+      "name": "Hoare triple",
+      "latex": "\\{P\\}\\ C\\ \\{Q\\}",
+      "description": "If precondition P holds and program C terminates, postcondition Q holds.",
+      "variables": [
+        {
+          "symbol": "P",
+          "meaning": "precondition"
+        },
+        {
+          "symbol": "C",
+          "meaning": "program"
+        },
+        {
+          "symbol": "Q",
+          "meaning": "postcondition"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-mathematical",
+    "engine-model-validation",
+    "engine-knowledge-representation"
+  ],
+  "keywords": [
+    "model checking",
+    "theorem proving",
+    "formal methods",
+    "TLA+",
+    "static analysis",
+    "temporal logic"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

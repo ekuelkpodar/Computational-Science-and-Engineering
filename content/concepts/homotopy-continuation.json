@@ -1,0 +1,76 @@
+{
+  "id": "concept-homotopy-continuation",
+  "slug": "homotopy-continuation",
+  "name": "Homotopy continuation",
+  "aliases": [
+    "Numerical continuation for polynomial systems",
+    "Homotopy method"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-algebraic-geometry",
+    "discipline-computational-dynamical-systems"
+  ],
+  "plainDefinition": "A way to solve a hard set of equations by starting from an easy set whose answers are known and slowly morphing it into the hard one while following each answer along the way.",
+  "scientificDefinition": "Homotopy continuation constructs H(x, t) with H(x, 0) = G(x) (a start system with known solutions) and H(x, 1) = F(x) (the target system) and numerically tracks solution paths x(t) satisfying H(x(t), t) = 0 with predictor–corrector integration of the Davidenko ODE, H_x ẋ + H_t = 0.",
+  "purpose": "For polynomial systems it computes all isolated complex solutions with probability one, unlike local Newton iteration which finds one root near an initial guess.",
+  "howItWorks": "Choose a start system — total degree (xᵢ^{dᵢ} = 1), multihomogeneous or polyhedral — whose root count bounds the target's. For each start solution, predict along the path tangent (Euler or Runge–Kutta step), correct with Newton's method at the new t, adapt the step size, and use endgames near t = 1 to handle singular or diverging paths. Paths are independent and run in parallel.",
+  "whyItMatters": "It made previously intractable engineering systems — such as the 40 assembly configurations of a general Stewart–Gough platform — routinely solvable, and also underlies parameter continuation in dynamical systems.",
+  "example": "The forward kinematics of a general Stewart–Gough platform has 40 complex solutions; tracking paths from a suitable start system finds all 40, among which the real ones are the physically achievable poses.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-chemicals",
+    "industry-automotive"
+  ],
+  "relatedConceptIds": [
+    "concept-groebner-basis",
+    "concept-bezout-theorem",
+    "concept-newton-raphson-method",
+    "concept-numerical-continuation"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Path-tracking ODE (Davidenko equation)",
+    "latex": "\\frac{\\partial H}{\\partial x}\\,\\frac{dx}{dt} + \\frac{\\partial H}{\\partial t} = 0",
+    "description": "Differentiating H(x(t), t) = 0 gives the ODE along which solution paths are followed.",
+    "variables": [
+      {
+        "symbol": "H",
+        "meaning": "homotopy"
+      },
+      {
+        "symbol": "x(t)",
+        "meaning": "solution path"
+      },
+      {
+        "symbol": "t",
+        "meaning": "homotopy parameter"
+      }
+    ]
+  },
+  "limitations": "Path jumping and ill-conditioning near singular endpoints can miss or duplicate solutions without certification; the number of paths equals the start-system root count, which can greatly exceed the true number of solutions.",
+  "references": [
+    {
+      "title": "The Numerical Solution of Systems of Polynomials Arising in Engineering and Science",
+      "authors": [
+        "Andrew J. Sommese",
+        "Charles W. Wampler"
+      ],
+      "year": 2005,
+      "type": "book",
+      "publisher": "World Scientific"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "path tracking",
+    "polynomial systems",
+    "predictor–corrector",
+    "numerical algebraic geometry"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

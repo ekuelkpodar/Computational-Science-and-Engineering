@@ -1,0 +1,63 @@
+{
+  "id": "concept-machine-epsilon",
+  "slug": "machine-epsilon",
+  "name": "Machine epsilon",
+  "aliases": [
+    "Unit roundoff",
+    "Machine precision"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-arithmetic",
+    "discipline-numerical-analysis"
+  ],
+  "plainDefinition": "The smallest relative gap between 1 and the next number a computer can represent, which sets how precisely real numbers can be stored.",
+  "scientificDefinition": "Machine epsilon ε_mach = 2^{1−p} is the distance from 1 to the next larger floating-point number in a binary format with p-bit precision; the unit roundoff u = ε_mach/2 bounds the relative error of rounding to nearest. For IEEE double precision, ε_mach = 2^{−52} ≈ 2.22 × 10^{−16}.",
+  "purpose": "It quantifies the attainable precision of a floating-point format and appears in every rounding-error bound and stopping tolerance.",
+  "howItWorks": "Because floating-point numbers have p significant bits, numbers between 1 and 2 are spaced 2^{1−p} apart. Any real number in range is within half that relative spacing of a representable number. Error bounds for algorithms are expressed as multiples of u times condition numbers and problem size.",
+  "whyItMatters": "Choosing tolerances smaller than machine epsilon times the problem's scale is futile, and comparing algorithms requires knowing how many multiples of u they lose.",
+  "example": "In single precision (p = 24) ε_mach ≈ 1.19 × 10⁻⁷, so a float32 accumulator can no longer increase when adding 1 to a value of 2²⁴ = 16,777,216 — a common bug in counters and sums.",
+  "industryIds": [
+    "industry-artificial-intelligence",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-floating-point-arithmetic",
+    "concept-condition-number",
+    "concept-catastrophic-cancellation"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Machine epsilon and unit roundoff",
+    "latex": "\\varepsilon_{\\text{mach}} = 2^{1-p}, \\qquad u = \\tfrac12 \\varepsilon_{\\text{mach}} = 2^{-p}",
+    "description": "Spacing of floating-point numbers just above 1 and the maximum relative rounding error under round-to-nearest.",
+    "variables": [
+      {
+        "symbol": "p",
+        "meaning": "precision in bits"
+      },
+      {
+        "symbol": "\\varepsilon_{\\text{mach}}",
+        "meaning": "machine epsilon"
+      },
+      {
+        "symbol": "u",
+        "meaning": "unit roundoff"
+      }
+    ]
+  },
+  "limitations": "Terminology varies — some texts call u the machine epsilon — and the bound applies only to normalized numbers; subnormal numbers near underflow have larger relative errors.",
+  "references": [],
+  "difficulty": "beginner",
+  "keywords": [
+    "precision",
+    "rounding error",
+    "double precision",
+    "tolerance"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

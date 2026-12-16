@@ -1,0 +1,86 @@
+{
+  "id": "concept-regularization",
+  "slug": "regularization",
+  "name": "Regularization",
+  "aliases": [
+    "Penalization"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-machine-learning",
+    "discipline-deep-learning",
+    "discipline-physics-informed-machine-learning"
+  ],
+  "plainDefinition": "Any trick that discourages a model from becoming needlessly complicated, usually by adding a penalty for large or numerous parameters, so that it generalizes better.",
+  "scientificDefinition": "Regularization modifies the learning objective or procedure to constrain the hypothesis class, e.g. minimizing L(θ) + λΩ(θ) with Ω = ‖θ‖²₂ (ridge/weight decay) or ‖θ‖₁ (lasso), or implicitly via early stopping, dropout, data augmentation or architectural priors; in a Bayesian view a penalty corresponds to a prior over parameters.",
+  "purpose": "It controls overfitting and makes ill-posed estimation problems well-posed, trading a little bias for a large reduction in variance.",
+  "howItWorks": "A penalty term weighted by λ is added to the training loss. An L2 penalty shrinks all weights smoothly toward zero; an L1 penalty drives many weights exactly to zero, producing sparse models. λ is chosen by cross-validation. Implicit regularizers act through the training process rather than the objective — stopping before convergence, injecting noise, or restricting the architecture.",
+  "whyItMatters": "Almost every successful high-dimensional model, from genomic risk scores to deep networks, depends on some form of regularization to avoid fitting noise.",
+  "example": "Predicting a disease from 20,000 gene expression values measured in 200 patients is hopeless with ordinary least squares, but lasso regression selects a few dozen informative genes and yields a usable, interpretable model.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-biotechnology",
+    "industry-financial-services"
+  ],
+  "relatedConceptIds": [
+    "concept-overfitting",
+    "concept-bias-variance-tradeoff",
+    "concept-dropout",
+    "concept-loss-function"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-inverse-problems"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Penalized empirical risk",
+    "latex": "\\hat\\theta = \\arg\\min_{\\theta}\\ \\frac{1}{n}\\sum_{i=1}^{n}\\ell\\big(f_\\theta(x_i),y_i\\big) + \\lambda\\,\\Omega(\\theta)",
+    "description": "Training loss plus a complexity penalty weighted by λ.",
+    "variables": [
+      {
+        "symbol": "\\lambda",
+        "meaning": "regularization strength"
+      },
+      {
+        "symbol": "\\Omega(\\theta)",
+        "meaning": "penalty, e.g. squared L2 or L1 norm of the parameters"
+      }
+    ]
+  },
+  "limitations": "The right form and strength of regularization is problem-dependent; too much causes underfitting, and penalties such as L1 can be unstable when features are highly correlated.",
+  "references": [
+    {
+      "title": "Regression shrinkage and selection via the lasso",
+      "authors": [
+        "Robert Tibshirani"
+      ],
+      "year": 1996,
+      "type": "article",
+      "venue": "Journal of the Royal Statistical Society: Series B",
+      "peerReviewed": true
+    },
+    {
+      "title": "The Elements of Statistical Learning: Data Mining, Inference, and Prediction",
+      "authors": [
+        "Trevor Hastie",
+        "Robert Tibshirani",
+        "Jerome Friedman"
+      ],
+      "year": 2009,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "weight decay",
+    "ridge",
+    "lasso",
+    "L1",
+    "L2",
+    "early stopping"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

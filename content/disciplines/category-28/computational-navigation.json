@@ -1,0 +1,284 @@
+{
+  "id": "discipline-computational-navigation",
+  "slug": "computational-navigation",
+  "name": "Computational navigation",
+  "aliases": [
+    "Robot navigation",
+    "Autonomous navigation",
+    "Positioning and navigation computation"
+  ],
+  "primaryCategoryId": "category-28",
+  "categoryIds": [
+    "category-28"
+  ],
+  "summary": "Computational navigation determines where a vehicle or robot is, builds or uses maps of its surroundings, and guides it along routes using inertial, satellite, visual and range sensing.",
+  "beginnerExplanation": "Sailors once navigated by measuring speed and heading and plotting their position on a chart, correcting with stars when they could. Modern navigation does the same with electronics: motion sensors count every turn and acceleration, satellites give occasional position fixes, and cameras or laser scanners recognize landmarks. Computational navigation is the software that blends all of this into a reliable answer to 'where am I and which way should I go?' — for robot vacuums, delivery drones, submarines, planes and self-driving cars, even when signals are lost underground or indoors.",
+  "technicalExplanation": "Navigation combines positioning, mapping and guidance. Strapdown inertial navigation integrates gyroscope and accelerometer outputs through attitude, velocity and position mechanization equations on a rotating Earth, with errors growing in time due to bias and noise; aiding sensors bound this drift. GNSS positioning solves pseudorange equations by nonlinear least squares for receiver position and clock bias, with RTK and PPP using carrier phase for centimeter accuracy; loosely and tightly coupled GNSS/INS integrate them via error-state Kalman filters. Dead reckoning from wheel odometry and visual or lidar odometry (feature-based, direct photometric, ICP and NDT scan matching) estimates incremental motion. Map-based localization uses Monte Carlo localization against occupancy grids or point-cloud maps, and SLAM jointly estimates trajectory and map with pose-graph optimization and loop closure. Terrain-relative, magnetic-anomaly and celestial navigation serve GNSS-denied settings. Guidance layers plan global routes on graphs or costmaps (Dijkstra, A*, hybrid A*) and local motions with dynamic window or model predictive approaches. Integrity monitoring (RAIM), observability analysis and protection levels quantify trust in navigation solutions for safety-critical use.",
+  "studies": "Estimation of position, velocity and attitude of moving platforms, the maps they navigate in and the guidance that steers them to goals.",
+  "uses": [
+    "GNSS/INS navigation for aircraft, ships and drones",
+    "Indoor localization and navigation of mobile robots",
+    "Lane-level localization for automated vehicles",
+    "Underwater and underground navigation without GNSS",
+    "Route planning and local obstacle avoidance"
+  ],
+  "problemsSolved": [
+    "Drift of inertial navigation without aiding",
+    "Loss of GNSS in tunnels, urban canyons and indoors",
+    "Robots getting lost or unable to reach goals in cluttered spaces",
+    "Unknown integrity of position solutions in safety-critical systems"
+  ],
+  "buildIdeas": [
+    "A Monte Carlo localization demo for a robot in a 2D occupancy-grid map",
+    "A loosely coupled GNSS/INS Kalman filter on a public driving data set",
+    "A ROS 2 Nav2 configuration for a simulated differential-drive robot in Gazebo"
+  ],
+  "inputs": [
+    "IMU, GNSS, wheel-odometry, camera and lidar data",
+    "Maps (occupancy grids, HD maps, point clouds)",
+    "Sensor calibration and noise models",
+    "Goals and route constraints"
+  ],
+  "outputs": [
+    "Position, velocity and attitude estimates with uncertainty",
+    "Maps and loop-closure corrected trajectories",
+    "Global routes and local velocity commands",
+    "Integrity and protection-level metrics"
+  ],
+  "howItWorks": {
+    "inputs": "Inertial, satellite, odometry and perception measurements together with maps and goals.",
+    "model": "Inertial mechanization, GNSS observation equations, odometry and map-matching models within a probabilistic estimator.",
+    "processing": "Filters and pose-graph optimizers fuse data and correct drift; planners compute routes and local motions.",
+    "outputs": "A navigation solution with uncertainty and steering commands toward the goal."
+  },
+  "conceptIds": [
+    "concept-strapdown-inertial-navigation",
+    "concept-dead-reckoning",
+    "concept-visual-odometry",
+    "concept-occupancy-grid-map",
+    "concept-gnss-positioning",
+    "concept-simultaneous-localization-and-mapping",
+    "concept-particle-filter"
+  ],
+  "mathematicalFoundationIds": [
+    "math-probability-theory",
+    "math-linear-algebra",
+    "math-differential-geometry",
+    "math-ordinary-differential-equations",
+    "math-optimization-theory"
+  ],
+  "algorithms": [
+    "Strapdown mechanization",
+    "Error-state Kalman filtering",
+    "Monte Carlo localization",
+    "ICP and NDT scan matching",
+    "Pose-graph optimization with loop closure"
+  ],
+  "models": [
+    "INS error-propagation model",
+    "GNSS pseudorange and carrier-phase model",
+    "Occupancy-grid map model",
+    "Differential-drive and bicycle vehicle models"
+  ],
+  "methodIds": [
+    "method-data-assimilation",
+    "method-signal-processing",
+    "method-spatial-modeling",
+    "method-computational-geometry",
+    "method-statistical-inference"
+  ],
+  "industries": [
+    {
+      "id": "industry-aerospace",
+      "explanation": "Aircraft rely on certified GNSS/INS navigation with integrity monitoring for approaches and en-route flight."
+    },
+    {
+      "id": "industry-automotive",
+      "explanation": "Automated driving needs lane-level localization in HD maps that remains reliable when GNSS degrades."
+    },
+    {
+      "id": "industry-maritime-transportation",
+      "explanation": "Ships and autonomous underwater vehicles navigate with INS, Doppler velocity logs and acoustic positioning."
+    },
+    {
+      "id": "industry-agriculture",
+      "explanation": "RTK-guided tractors and field robots follow rows with centimeter accuracy."
+    },
+    {
+      "id": "industry-space-exploration",
+      "explanation": "Rovers and landers navigate with visual odometry and terrain-relative navigation where no GNSS exists."
+    }
+  ],
+  "applications": [
+    "Autonomous vehicle localization",
+    "Warehouse robot navigation",
+    "Precision-agriculture guidance",
+    "Planetary rover visual odometry"
+  ],
+  "toolIds": [
+    "tool-ros-2",
+    "tool-gazebo",
+    "tool-opencv",
+    "tool-numpy",
+    "tool-scipy",
+    "tool-carla"
+  ],
+  "datasets": [
+    "KITTI odometry benchmark",
+    "Oxford RobotCar data set",
+    "EuRoC MAV data set"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-sensor-fusion",
+      "explanation": "Sensor fusion supplies the estimation machinery that combines navigation sensors."
+    },
+    {
+      "id": "discipline-computational-motion-planning",
+      "explanation": "Planning generates the routes and trajectories navigation follows."
+    },
+    {
+      "id": "discipline-computational-geodesy",
+      "explanation": "Geodesy defines the reference frames and Earth models used in GNSS and inertial navigation."
+    },
+    {
+      "id": "discipline-computational-remote-sensing",
+      "explanation": "Remote sensing provides maps and terrain models used for map-based navigation."
+    },
+    {
+      "id": "discipline-computational-autonomous-systems",
+      "explanation": "Navigation is a core capability of every autonomous mobile system."
+    }
+  ],
+  "prerequisites": [
+    "Probability and estimation",
+    "Linear algebra and rotations",
+    "Kinematics of vehicles",
+    "Programming and ROS basics"
+  ],
+  "prerequisiteIds": [
+    "math-probability-theory",
+    "math-linear-algebra",
+    "discipline-computational-sensor-fusion"
+  ],
+  "limitations": [
+    "Low-cost inertial sensors drift quickly without aiding.",
+    "GNSS is vulnerable to multipath, blockage, jamming and spoofing.",
+    "Visual and lidar methods degrade in fog, darkness, featureless or dynamic scenes.",
+    "Maps become outdated as environments change."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Navigation engineer",
+    "Localization and mapping engineer",
+    "GNSS engineer",
+    "Autonomous vehicle engineer"
+  ],
+  "computationalRequirements": "INS and filter updates run on embedded processors; lidar SLAM and visual odometry need multi-core CPUs or GPUs for real-time performance.",
+  "learningResources": [
+    {
+      "title": "Principles of GNSS, Inertial, and Multisensor Integrated Navigation Systems",
+      "type": "book",
+      "authors": [
+        "Paul D. Groves"
+      ]
+    },
+    {
+      "title": "Probabilistic Robotics",
+      "type": "book",
+      "authors": [
+        "Sebastian Thrun",
+        "Wolfram Burgard",
+        "Dieter Fox"
+      ]
+    },
+    {
+      "title": "Nav2 documentation",
+      "type": "documentation",
+      "provider": "Open Navigation"
+    }
+  ],
+  "references": [
+    {
+      "title": "Principles of GNSS, Inertial, and Multisensor Integrated Navigation Systems",
+      "authors": [
+        "Paul D. Groves"
+      ],
+      "year": 2013,
+      "type": "book",
+      "publisher": "Artech House"
+    },
+    {
+      "title": "Probabilistic Robotics",
+      "authors": [
+        "Sebastian Thrun",
+        "Wolfram Burgard",
+        "Dieter Fox"
+      ],
+      "year": 2005,
+      "type": "book",
+      "publisher": "MIT Press"
+    },
+    {
+      "title": "Strapdown Inertial Navigation Technology",
+      "authors": [
+        "David Titterton",
+        "John Weston"
+      ],
+      "year": 2004,
+      "type": "book",
+      "publisher": "Institution of Engineering and Technology"
+    }
+  ],
+  "equations": [
+    {
+      "name": "GNSS pseudorange equation",
+      "latex": "\\rho_i = \\lVert \\mathbf{s}_i - \\mathbf{r} \\rVert + c\\,\\delta t_r + \\varepsilon_i",
+      "description": "Measured range to satellite i equals geometric distance plus receiver clock bias and errors; four or more satellites determine position and clock.",
+      "variables": [
+        {
+          "symbol": "\\rho_i",
+          "meaning": "pseudorange to satellite i"
+        },
+        {
+          "symbol": "\\mathbf{s}_i",
+          "meaning": "satellite position"
+        },
+        {
+          "symbol": "\\mathbf{r}",
+          "meaning": "receiver position"
+        },
+        {
+          "symbol": "c",
+          "meaning": "speed of light"
+        },
+        {
+          "symbol": "\\delta t_r",
+          "meaning": "receiver clock bias"
+        },
+        {
+          "symbol": "\\varepsilon_i",
+          "meaning": "atmospheric, multipath and noise errors"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-statistical",
+    "engine-dynamical-systems",
+    "engine-graph"
+  ],
+  "keywords": [
+    "localization",
+    "INS",
+    "GNSS",
+    "odometry",
+    "SLAM",
+    "map",
+    "Nav2",
+    "dead reckoning"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

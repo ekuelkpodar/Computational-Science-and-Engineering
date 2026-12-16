@@ -1,0 +1,265 @@
+{
+  "id": "industry-space-exploration",
+  "number": 49,
+  "slug": "space-exploration",
+  "name": "Space exploration",
+  "icon": "Rocket",
+  "overview": "Space exploration encompasses launch vehicles, satellites, crewed spacecraft, planetary probes and the ground systems that operate them, run by government agencies and a growing commercial sector. Every mission depends on computation: trajectory design through gravitational fields, simulation of launch loads and atmospheric reentry, guidance and control, autonomous operations far from Earth, and analysis of returned scientific data. The growing population of satellites also makes conjunction assessment and space-traffic management important computational tasks.",
+  "problems": [
+    "Designing fuel-efficient trajectories to planets, moons and asteroids",
+    "Predicting aerodynamic heating during atmospheric entry",
+    "Avoiding collisions with debris and other satellites",
+    "Landing precisely and autonomously on other worlds",
+    "Operating spacecraft with long communication delays",
+    "Processing and interpreting scientific data from instruments"
+  ],
+  "datasets": [
+    "Ephemerides of planets and moons",
+    "Tracking data and orbit determination solutions",
+    "Space-object catalogs",
+    "Telemetry from spacecraft subsystems",
+    "Planetary imagery and spectra",
+    "Wind-tunnel and arc-jet test data"
+  ],
+  "models": [
+    "N-body and patched-conic orbital models",
+    "Lambert problem and low-thrust trajectory optimization",
+    "Hypersonic flow and ablation models",
+    "Attitude dynamics and control models",
+    "Orbit determination filters",
+    "Conjunction probability models"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-mathematical-optimization",
+    "method-control-theory",
+    "method-multiphysics-modeling",
+    "method-monte-carlo-simulation",
+    "method-data-assimilation",
+    "method-machine-learning"
+  ],
+  "toolIds": [
+    "tool-astropy",
+    "tool-rebound",
+    "tool-casadi",
+    "tool-su2",
+    "tool-openfoam",
+    "tool-numpy",
+    "tool-scipy",
+    "tool-matlab",
+    "tool-pytorch",
+    "tool-sysml"
+  ],
+  "implementationIdeas": [
+    "Solve Lambert's problem for Earth–Mars transfers across launch dates and plot a porkchop chart",
+    "Integrate a small N-body system with REBOUND and examine orbit stability",
+    "Simulate a CubeSat attitude controller with reaction wheels in Python",
+    "Estimate collision probability between two satellites from covariance ellipsoids using Monte Carlo sampling"
+  ],
+  "researchOpportunities": [
+    "Autonomous navigation and hazard avoidance using onboard machine learning",
+    "Low-thrust and multi-body trajectory design in cislunar space",
+    "High-fidelity entry simulations with coupled ablation and radiation",
+    "Scalable space-traffic management and debris-environment modeling"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-aerospace",
+      "explanation": "Launch vehicles and spacecraft are built by the aerospace industry with shared aerodynamics and structures methods."
+    },
+    {
+      "id": "industry-scientific-research",
+      "explanation": "Planetary and astronomical missions generate data that drive research across the sciences."
+    },
+    {
+      "id": "industry-telecommunications",
+      "explanation": "Satellite constellations provide communications, and deep-space networks relay mission data."
+    },
+    {
+      "id": "industry-weather-forecasting",
+      "explanation": "Earth-observation satellites supply the observations assimilated into weather prediction."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-space-exploration-trajectory-design",
+      "title": "Interplanetary trajectory design",
+      "disciplineId": "discipline-computational-orbital-mechanics",
+      "explanation": "Propellant is the scarcest resource on a mission, and trajectories that exploit gravity assists and launch windows can only be found by solving orbital mechanics problems numerically.",
+      "description": "Searches launch dates, flyby sequences and maneuvers to find trajectories that reach the target with minimum propellant and acceptable flight time.",
+      "method": "Lambert solvers, patched conics and direct-collocation trajectory optimization",
+      "methodIds": [
+        "method-differential-equations",
+        "method-mathematical-optimization",
+        "method-evolutionary-computation"
+      ],
+      "inputs": [
+        "Planetary ephemerides",
+        "Spacecraft mass and propulsion data",
+        "Mission constraints"
+      ],
+      "outputs": [
+        "Launch windows",
+        "Maneuver plans and delta-v budgets",
+        "Trajectory files"
+      ],
+      "toolIds": [
+        "tool-astropy",
+        "tool-casadi",
+        "tool-pymoo",
+        "tool-scipy"
+      ]
+    },
+    {
+      "id": "application-space-exploration-entry-heating",
+      "title": "Atmospheric entry heating analysis",
+      "disciplineId": "discipline-computational-aerothermodynamics",
+      "explanation": "Entering an atmosphere at several kilometers per second creates extreme heating, and heat-shield design depends on simulating hypersonic, chemically reacting flow.",
+      "description": "Predicts heat flux and pressure on entry vehicles along their trajectory to size thermal protection systems.",
+      "method": "Hypersonic CFD with thermochemical nonequilibrium and material response coupling",
+      "methodIds": [
+        "method-multiphysics-modeling",
+        "method-differential-equations",
+        "method-uncertainty-quantification"
+      ],
+      "inputs": [
+        "Vehicle geometry",
+        "Entry trajectory",
+        "Atmospheric composition"
+      ],
+      "outputs": [
+        "Surface heat flux and pressure",
+        "Thermal protection thickness",
+        "Uncertainty margins"
+      ],
+      "toolIds": [
+        "tool-su2",
+        "tool-openfoam",
+        "tool-paraview"
+      ]
+    },
+    {
+      "id": "application-space-exploration-attitude-control",
+      "title": "Spacecraft attitude determination and control",
+      "disciplineId": "discipline-computational-spacecraft-dynamics",
+      "explanation": "Instruments, antennas and solar arrays must point precisely, and attitude dynamics with flexible structures and disturbances require careful control design.",
+      "description": "Designs and simulates controllers that point spacecraft using reaction wheels and thrusters while rejecting disturbances.",
+      "method": "Rigid and flexible body dynamics with quaternion-based feedback control and Kalman filtering",
+      "methodIds": [
+        "method-control-theory",
+        "method-differential-equations",
+        "method-stochastic-modeling"
+      ],
+      "inputs": [
+        "Spacecraft inertia and actuator models",
+        "Sensor models",
+        "Pointing requirements"
+      ],
+      "outputs": [
+        "Controller gains",
+        "Simulated pointing performance",
+        "Actuator usage"
+      ],
+      "toolIds": [
+        "tool-scipy",
+        "tool-numpy",
+        "tool-matlab"
+      ]
+    },
+    {
+      "id": "application-space-exploration-conjunction-assessment",
+      "title": "Collision risk assessment and space-traffic management",
+      "disciplineId": "discipline-computational-astronautics",
+      "explanation": "Thousands of active satellites and debris objects share crowded orbits, and estimating collision probability from uncertain orbits is needed to decide when to maneuver.",
+      "description": "Propagates orbits with uncertainty, screens for close approaches and computes collision probabilities to support avoidance maneuvers.",
+      "method": "Orbit propagation with covariance analysis and Monte Carlo collision probability",
+      "methodIds": [
+        "method-monte-carlo-simulation",
+        "method-differential-equations",
+        "method-stochastic-modeling"
+      ],
+      "inputs": [
+        "Orbital elements and covariances",
+        "Object sizes",
+        "Maneuver capabilities"
+      ],
+      "outputs": [
+        "Close-approach list",
+        "Collision probabilities",
+        "Avoidance maneuver options"
+      ],
+      "toolIds": [
+        "tool-astropy",
+        "tool-numpy",
+        "tool-scipy"
+      ]
+    },
+    {
+      "id": "application-space-exploration-autonomous-landing",
+      "title": "Autonomous precision landing",
+      "disciplineId": "discipline-computational-autonomous-systems",
+      "explanation": "Communication delays prevent ground control during descent, so landers must navigate, detect hazards and guide themselves to safe sites autonomously.",
+      "description": "Matches descent images to orbital maps for navigation, detects hazards and computes fuel-optimal guidance to a safe landing site.",
+      "method": "Terrain-relative navigation with convex-optimization powered-descent guidance",
+      "methodIds": [
+        "method-mathematical-optimization",
+        "method-control-theory",
+        "method-machine-learning"
+      ],
+      "inputs": [
+        "Descent camera and altimeter data",
+        "Orbital reference maps",
+        "Vehicle dynamics"
+      ],
+      "outputs": [
+        "Position estimates",
+        "Safe landing site",
+        "Guidance commands"
+      ],
+      "toolIds": [
+        "tool-cvxpy",
+        "tool-opencv",
+        "tool-pytorch"
+      ]
+    },
+    {
+      "id": "application-space-exploration-mission-systems",
+      "title": "Model-based mission systems engineering",
+      "disciplineId": "discipline-model-based-systems-engineering",
+      "explanation": "Missions involve thousands of interacting requirements and subsystems, and model-based systems engineering keeps them consistent and traceable as designs change.",
+      "description": "Captures mission requirements, architecture and interfaces in system models and uses them for trade studies and verification planning.",
+      "method": "SysML system modeling with linked analyses for mass, power and link budgets",
+      "methodIds": [
+        "method-knowledge-representation",
+        "method-verification-and-validation",
+        "method-mathematical-optimization"
+      ],
+      "inputs": [
+        "Mission requirements",
+        "Subsystem designs",
+        "Operational scenarios"
+      ],
+      "outputs": [
+        "System architecture models",
+        "Budget analyses",
+        "Requirement traceability"
+      ],
+      "toolIds": [
+        "tool-sysml",
+        "tool-cameo-systems-modeler",
+        "tool-eclipse-capella"
+      ]
+    }
+  ],
+  "keywords": [
+    "astrodynamics",
+    "trajectory design",
+    "spacecraft",
+    "reentry",
+    "space debris",
+    "mission operations"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,295 @@
+{
+  "id": "discipline-computational-single-cell-biology",
+  "slug": "computational-single-cell-biology",
+  "name": "Computational single-cell biology",
+  "aliases": [
+    "Single-cell genomics analysis",
+    "Single-cell data science"
+  ],
+  "primaryCategoryId": "category-12",
+  "categoryIds": [
+    "category-12"
+  ],
+  "summary": "Computational single-cell biology analyzes molecular profiles of thousands to millions of individual cells to discover cell types, states, lineages and transitions hidden in bulk averages.",
+  "beginnerExplanation": "A blood sample or a piece of tissue contains many different kinds of cells, and averaging them together hides the rare ones. Single-cell technologies measure the genes active in each cell separately. The result is a huge table — one row per cell — that is noisy and full of zeros. Computational single-cell biology cleans this table, groups cells with similar activity into types, draws maps of how cells relate, and even orders cells along a path to show how a stem cell becomes a mature cell.",
+  "technicalExplanation": "Droplet- and plate-based single-cell RNA-seq produce sparse UMI count matrices. Standard workflows filter empty droplets and damaged cells, remove ambient RNA (SoupX, CellBender) and detect doublets (Scrublet, scDblFinder), normalize with log-transformed size factors or Pearson residuals of a regularized negative-binomial model (sctransform), select highly variable genes and reduce dimensionality by PCA. A k-nearest-neighbor graph underlies Leiden or Louvain clustering and UMAP or t-SNE visualizations; clusters are annotated with marker genes or reference mapping. Batch integration uses mutual nearest neighbors, Harmony or deep generative models (scVI) that model counts with zero-inflated or negative-binomial likelihoods in a variational autoencoder. Dynamic processes are inferred by trajectory and pseudotime methods (diffusion pseudotime, Slingshot, PAGA) and RNA velocity, which uses spliced/unspliced ratios to estimate transcriptional direction. Multimodal assays (CITE-seq, scATAC, multiome) are jointly embedded with weighted nearest neighbors or totalVI. Differential expression should use pseudobulk aggregation across biological replicates to avoid pseudoreplication. Scaling to atlas size requires sparse matrices, approximate neighbors and out-of-core data formats.",
+  "studies": "The molecular states of individual cells — gene expression, chromatin accessibility and surface proteins — and how these define cell types, transitions, lineages and responses across tissues and conditions.",
+  "uses": [
+    "Building cell atlases of organs and organisms",
+    "Identifying rare cell populations such as tumor-initiating cells",
+    "Reconstructing differentiation trajectories",
+    "Characterizing immune responses to infection or vaccination",
+    "Measuring cell-type-specific effects of drugs or genetic perturbations"
+  ],
+  "problemsSolved": [
+    "Separating cell types in heterogeneous tissues",
+    "Correcting technical noise, dropouts and batch effects",
+    "Ordering cells along continuous developmental processes",
+    "Integrating datasets from different donors, labs and technologies"
+  ],
+  "buildIdeas": [
+    "A Scanpy analysis of the PBMC 3k dataset from QC to annotated clusters",
+    "A trajectory inference comparison on a hematopoiesis dataset",
+    "A doublet simulation benchmark for a small scRNA-seq dataset",
+    "A pseudobulk differential expression analysis across donors"
+  ],
+  "inputs": [
+    "Single-cell count matrices (UMI counts)",
+    "Cell barcodes and sample metadata",
+    "Reference atlases and marker gene lists",
+    "Multimodal measurements (surface proteins, chromatin accessibility)",
+    "Spliced and unspliced read counts"
+  ],
+  "outputs": [
+    "Quality-controlled, normalized expression matrices",
+    "Cell clusters with annotated identities",
+    "Low-dimensional embeddings (UMAP, latent spaces)",
+    "Pseudotime trajectories and lineage maps",
+    "Cell-type-specific differential expression results"
+  ],
+  "howItWorks": {
+    "inputs": "Sparse count matrices for many cells with sample, donor and batch information.",
+    "model": "Negative-binomial count models, nearest-neighbor graphs, latent-variable models and dynamical models of transcription.",
+    "processing": "QC and normalization, feature selection, dimensionality reduction, graph clustering, integration, annotation and trajectory inference.",
+    "outputs": "Cell-type compositions, state maps and dynamic trajectories that reveal tissue organization and responses."
+  },
+  "conceptIds": [
+    "concept-cell-clustering",
+    "concept-dimensionality-reduction",
+    "concept-trajectory-inference",
+    "concept-rna-velocity",
+    "concept-doublet-detection",
+    "concept-batch-effect-correction",
+    "concept-principal-component-analysis",
+    "concept-community-detection"
+  ],
+  "mathematicalFoundationIds": [
+    "math-linear-algebra",
+    "math-statistics",
+    "math-graph-theory",
+    "math-probability-theory",
+    "math-ordinary-differential-equations"
+  ],
+  "algorithms": [
+    "Leiden graph clustering",
+    "UMAP and t-SNE embedding",
+    "Harmony and mutual-nearest-neighbor integration",
+    "Diffusion pseudotime",
+    "Variational autoencoders (scVI)"
+  ],
+  "models": [
+    "Regularized negative-binomial count model",
+    "Zero-inflated negative-binomial latent-variable model",
+    "RNA velocity transcription–splicing–degradation model"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-statistical-inference",
+    "method-network-modeling",
+    "method-dynamical-systems"
+  ],
+  "industries": [
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Single-cell profiling reveals which cell types express a drug target and how individual cell populations respond to treatment."
+    },
+    {
+      "id": "industry-healthcare",
+      "explanation": "Clinical research uses single-cell immune profiling to understand cancer immunotherapy response and autoimmune disease."
+    },
+    {
+      "id": "industry-biotechnology",
+      "explanation": "Cell-therapy developers characterize CAR-T and stem-cell-derived products at single-cell resolution for quality and potency."
+    },
+    {
+      "id": "industry-scientific-research",
+      "explanation": "Atlas efforts such as the Human Cell Atlas depend on scalable integration and annotation pipelines."
+    }
+  ],
+  "applications": [
+    "Human Cell Atlas organ references",
+    "Tumor heterogeneity and immune infiltration analysis",
+    "Stem-cell differentiation trajectory mapping",
+    "Perturb-seq CRISPR screens analyzed at single-cell resolution"
+  ],
+  "toolIds": [
+    "tool-scanpy",
+    "tool-seurat",
+    "tool-python",
+    "tool-r",
+    "tool-pytorch",
+    "tool-scikit-learn"
+  ],
+  "datasets": [
+    "Human Cell Atlas data portal",
+    "Tabula Sapiens",
+    "10x Genomics PBMC datasets",
+    "CELLxGENE Census"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-transcriptomics",
+      "explanation": "Single-cell analysis adapts bulk transcriptomic normalization and testing to sparse per-cell counts."
+    },
+    {
+      "id": "discipline-computational-spatial-omics",
+      "explanation": "Spatial omics places single-cell-defined types back into tissue context."
+    },
+    {
+      "id": "discipline-computational-developmental-biology",
+      "explanation": "Trajectory inference reconstructs developmental lineages studied in developmental biology."
+    },
+    {
+      "id": "discipline-computational-immunology",
+      "explanation": "Immune cell diversity is one of the main application areas of single-cell profiling."
+    },
+    {
+      "id": "discipline-computational-multi-omics-integration",
+      "explanation": "Single-cell multiome data require integration methods across modalities."
+    },
+    {
+      "id": "discipline-machine-learning",
+      "explanation": "Deep generative models and graph methods are central to modern single-cell analysis."
+    }
+  ],
+  "prerequisites": [
+    "Cell biology and gene expression",
+    "Linear algebra and dimensionality reduction",
+    "Statistics for count data",
+    "Programming in Python or R"
+  ],
+  "prerequisiteIds": [
+    "math-linear-algebra",
+    "discipline-computational-transcriptomics"
+  ],
+  "limitations": [
+    "Clusters and cell-type labels depend on resolution parameters and may not correspond to discrete biological types.",
+    "Dissociation and capture biases distort cell-type proportions and induce stress-response artifacts.",
+    "UMAP and t-SNE distances are not reliable measures of global similarity between groups.",
+    "Treating cells rather than donors as replicates inflates significance in differential expression."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Single-cell bioinformatician",
+    "Computational immunologist",
+    "Cell atlas data scientist"
+  ],
+  "computationalRequirements": "Tens of thousands of cells run on a laptop; atlases with millions of cells need high-memory servers, GPUs for deep generative models and out-of-core data formats.",
+  "learningResources": [
+    {
+      "title": "Single-cell best practices",
+      "type": "website",
+      "provider": "Theis Lab / scverse"
+    },
+    {
+      "title": "Orchestrating Single-Cell Analysis with Bioconductor",
+      "type": "book",
+      "provider": "Bioconductor"
+    },
+    {
+      "title": "Scanpy tutorials",
+      "type": "documentation",
+      "provider": "scverse"
+    }
+  ],
+  "references": [
+    {
+      "title": "SCANPY: large-scale single-cell gene expression data analysis",
+      "authors": [
+        "F. Alexander Wolf",
+        "Philipp Angerer",
+        "Fabian J. Theis"
+      ],
+      "year": 2018,
+      "type": "article",
+      "venue": "Genome Biology",
+      "doi": "10.1186/s13059-017-1382-0",
+      "peerReviewed": true
+    },
+    {
+      "title": "Current best practices in single-cell RNA-seq analysis: a tutorial",
+      "authors": [
+        "Malte D. Luecken",
+        "Fabian J. Theis"
+      ],
+      "year": 2019,
+      "type": "article",
+      "venue": "Molecular Systems Biology",
+      "doi": "10.15252/msb.20188746",
+      "peerReviewed": true
+    },
+    {
+      "title": "RNA velocity of single cells",
+      "authors": [
+        "Gioele La Manno",
+        "Ruslan Soldatov",
+        "Peter V. Kharchenko"
+      ],
+      "year": 2018,
+      "type": "article",
+      "venue": "Nature",
+      "doi": "10.1038/s41586-018-0414-6",
+      "peerReviewed": true
+    },
+    {
+      "title": "From Louvain to Leiden: guaranteeing well-connected communities",
+      "authors": [
+        "V. A. Traag",
+        "L. Waltman",
+        "N. J. van Eck"
+      ],
+      "year": 2019,
+      "type": "article",
+      "venue": "Scientific Reports",
+      "doi": "10.1038/s41598-019-41695-z",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "RNA velocity kinetics",
+      "latex": "\\frac{du}{dt} = \\alpha - \\beta u,\\qquad \\frac{ds}{dt} = \\beta u - \\gamma s",
+      "description": "Transcription–splicing–degradation model: unspliced RNA u is produced at rate α and spliced at rate β, and spliced RNA s degrades at rate γ; velocity is the estimated ds/dt for each gene in each cell.",
+      "variables": [
+        {
+          "symbol": "u",
+          "meaning": "unspliced (pre-mRNA) abundance"
+        },
+        {
+          "symbol": "s",
+          "meaning": "spliced mRNA abundance"
+        },
+        {
+          "symbol": "\\alpha",
+          "meaning": "transcription rate"
+        },
+        {
+          "symbol": "\\beta",
+          "meaning": "splicing rate"
+        },
+        {
+          "symbol": "\\gamma",
+          "meaning": "degradation rate"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-machine-learning",
+    "engine-statistical",
+    "engine-dynamical-systems",
+    "engine-visualization"
+  ],
+  "keywords": [
+    "single-cell RNA-seq",
+    "clustering",
+    "UMAP",
+    "trajectory inference",
+    "RNA velocity",
+    "cell atlas",
+    "Scanpy"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

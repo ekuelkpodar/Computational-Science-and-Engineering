@@ -1,0 +1,277 @@
+{
+  "id": "discipline-computational-pharmacokinetics",
+  "slug": "computational-pharmacokinetics",
+  "name": "Computational pharmacokinetics",
+  "acronym": "PK modeling",
+  "aliases": [
+    "Pharmacokinetic modeling",
+    "In silico pharmacokinetics",
+    "ADME modeling"
+  ],
+  "primaryCategoryId": "category-16",
+  "categoryIds": [
+    "category-16"
+  ],
+  "summary": "Computational pharmacokinetics models how a drug is absorbed, distributed, metabolized and excreted, predicting its concentration in blood and tissues over time for different doses and patients.",
+  "beginnerExplanation": "After you take a tablet, the amount of medicine in your blood rises, peaks and then slowly falls as the liver and kidneys remove it. Pharmacokinetics describes that rise and fall. Computational pharmacokinetics writes it as equations — like water flowing between connected tanks with leaks — and fits them to blood measurements. With a fitted model, scientists can predict what happens with a different dose, a twice-daily schedule, a child's smaller body or a patient whose kidneys work less well, before anyone takes the drug that way.",
+  "technicalExplanation": "Pharmacokinetic (PK) models describe the time course of drug amount in the body as systems of ordinary differential equations. Empirical compartmental models (one-, two- or three-compartment, with first-order or zero-order absorption and lag times) are fitted to concentration–time data, and non-compartmental analysis (NCA) computes AUC, Cmax, tmax, clearance and terminal half-life by trapezoidal integration and log-linear regression. Physiologically based pharmacokinetic (PBPK) models instead represent organs as perfusion- or permeability-limited compartments connected by blood flow, parameterized with tissue volumes, blood flows, tissue:plasma partition coefficients (e.g. Rodgers–Rowland) and in vitro metabolic clearance scaled by in vitro–in vivo extrapolation (IVIVE). Nonlinearities arise from saturable Michaelis–Menten metabolism, transporter kinetics, target-mediated disposition and enzyme induction or inhibition, the latter underlying drug–drug interaction prediction. Absorption models (e.g. compartmental absorption and transit) link dissolution and permeability to oral bioavailability. Stiff ODE solvers, parameter identifiability analysis and sensitivity analysis are routine, and predictions are qualified against observed clinical PK before regulatory use.",
+  "studies": "The absorption, distribution, metabolism and excretion (ADME) of drugs and the resulting concentration–time profiles in plasma and tissues, including how physiology, disease, age, genetics and co-medications alter them.",
+  "uses": [
+    "Choosing dose amounts and intervals that keep concentrations within a target range",
+    "Predicting drug–drug interactions caused by enzyme inhibition or induction",
+    "Extrapolating adult exposure to children, older adults or organ-impaired patients",
+    "Projecting first-in-human doses from animal and in vitro data",
+    "Estimating bioavailability and food effects for new formulations"
+  ],
+  "problemsSolved": [
+    "Too few blood samples per patient to characterize exposure directly",
+    "Ethical and practical limits on testing drugs in children and pregnant women",
+    "Unexpected accumulation or subtherapeutic exposure with repeated dosing",
+    "Clinical interaction studies that would be impractical for every co-medication pair"
+  ],
+  "buildIdeas": [
+    "A one-compartment oral-dosing simulator with sliders for absorption rate, clearance and dosing interval",
+    "A non-compartmental analysis script that computes AUC, Cmax and half-life from a CSV of concentrations",
+    "A minimal PBPK model with liver, kidney and lumped tissue compartments written in Tellurium or SciPy"
+  ],
+  "inputs": [
+    "Plasma or tissue concentration–time measurements",
+    "Dose amounts, routes and timing",
+    "Physicochemical properties (logP, pKa, solubility)",
+    "In vitro metabolism and permeability data",
+    "Physiological parameters (organ volumes, blood flows, body weight, renal function)"
+  ],
+  "outputs": [
+    "Concentration–time predictions",
+    "Clearance, volume of distribution and half-life",
+    "AUC and Cmax for dosing scenarios",
+    "Predicted drug–drug interaction ratios",
+    "Recommended dosing regimens for further evaluation"
+  ],
+  "howItWorks": {
+    "inputs": "Dosing records and measured concentrations, plus drug properties and physiological parameters for mechanistic models.",
+    "model": "Compartmental or physiologically based ODE systems describing mass balance of drug across absorption sites, blood and tissues with linear or saturable elimination.",
+    "processing": "Parameters are estimated by nonlinear regression or scaled from in vitro data; ODEs are integrated for new regimens and populations.",
+    "outputs": "Predicted concentration profiles and exposure metrics used to compare doses, populations and interaction scenarios."
+  },
+  "conceptIds": [
+    "concept-compartmental-pharmacokinetic-model",
+    "concept-drug-clearance",
+    "concept-volume-of-distribution",
+    "concept-elimination-half-life",
+    "concept-area-under-the-curve",
+    "concept-bioavailability",
+    "concept-physiologically-based-pharmacokinetic-model",
+    "concept-michaelis-menten-kinetics",
+    "concept-drug-drug-interaction"
+  ],
+  "mathematicalFoundationIds": [
+    "math-ordinary-differential-equations",
+    "math-linear-algebra",
+    "math-statistics",
+    "math-numerical-analysis"
+  ],
+  "algorithms": [
+    "Trapezoidal (linear-up/log-down) AUC integration",
+    "Log-linear regression of the terminal phase",
+    "Levenberg–Marquardt nonlinear least squares",
+    "Stiff ODE solvers (BDF, LSODA)",
+    "In vitro–in vivo extrapolation of clearance (well-stirred liver model)"
+  ],
+  "models": [
+    "One-, two- and three-compartment models",
+    "Whole-body PBPK models",
+    "Compartmental absorption and transit models",
+    "Well-stirred and parallel-tube hepatic clearance models"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-statistical-inference",
+    "method-inverse-problems",
+    "method-multiscale-modeling",
+    "method-uncertainty-quantification"
+  ],
+  "industries": [
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "PK models set dose levels for trials, predict interaction liabilities and support label claims, reducing the number of dedicated clinical pharmacology studies."
+    },
+    {
+      "id": "industry-hospitals",
+      "explanation": "Therapeutic drug monitoring of narrow-margin drugs such as aminoglycosides and vancomycin relies on PK models to individualize dosing from a few measured levels."
+    },
+    {
+      "id": "industry-biotechnology",
+      "explanation": "Antibody and peptide developers need PK models of target-mediated and FcRn-dependent disposition to choose dosing frequency."
+    },
+    {
+      "id": "industry-government",
+      "explanation": "Regulatory agencies review PBPK submissions to decide whether interaction or pediatric studies can be waived or labeled from simulations."
+    }
+  ],
+  "applications": [
+    "Therapeutic drug monitoring and model-informed precision dosing",
+    "PBPK drug–drug interaction assessment",
+    "Pediatric and organ-impairment dose extrapolation",
+    "First-in-human dose projection"
+  ],
+  "toolIds": [
+    "tool-pk-sim",
+    "tool-nonmem",
+    "tool-r",
+    "tool-scipy",
+    "tool-tellurium",
+    "tool-matlab"
+  ],
+  "datasets": [
+    "Open Systems Pharmacology PBPK model library",
+    "Published clinical PK study data in FDA drug approval packages",
+    "ChEMBL ADME assay data"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-pharmacodynamics",
+      "explanation": "PK predicts concentrations that PD models convert into effects; the two are usually fitted together."
+    },
+    {
+      "id": "discipline-computational-pharmacometrics",
+      "explanation": "Pharmacometrics embeds PK models in population statistics to quantify variability between patients."
+    },
+    {
+      "id": "discipline-computational-pharmaceutics",
+      "explanation": "Formulation dissolution and release behavior determine the absorption input to PK models."
+    },
+    {
+      "id": "discipline-computational-physiology",
+      "explanation": "PBPK models borrow organ volumes, blood flows and physiological scaling from physiology."
+    },
+    {
+      "id": "discipline-computational-pharmacogenomics",
+      "explanation": "Genetic polymorphisms in metabolizing enzymes are major covariates on clearance."
+    }
+  ],
+  "prerequisites": [
+    "Calculus and first-order linear ODEs",
+    "Basic physiology of liver and kidney",
+    "Nonlinear regression",
+    "Programming in R, Python or MATLAB"
+  ],
+  "prerequisiteIds": [
+    "math-ordinary-differential-equations",
+    "math-calculus",
+    "math-statistics"
+  ],
+  "limitations": [
+    "PBPK predictions depend on in vitro–in vivo extrapolation factors that are uncertain for transporters and non-CYP enzymes.",
+    "Sparse sampling can leave distribution phases unresolved, making multi-compartment parameters unidentifiable.",
+    "Physiological parameters for special populations (neonates, pregnancy, critical illness) are incompletely characterized.",
+    "Plasma concentrations may not reflect concentrations at the site of action, such as the brain or a tumor."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Pharmacokineticist",
+    "PBPK modeler",
+    "Clinical pharmacology scientist",
+    "Clinical pharmacist specializing in therapeutic drug monitoring"
+  ],
+  "computationalRequirements": "Compartmental fits run in seconds on a laptop; whole-body PBPK population simulations with thousands of virtual subjects take minutes to hours on a workstation.",
+  "learningResources": [
+    {
+      "title": "Clinical Pharmacokinetics and Pharmacodynamics: Concepts and Applications",
+      "type": "book",
+      "authors": [
+        "Malcolm Rowland",
+        "Thomas N. Tozer"
+      ]
+    },
+    {
+      "title": "Pharmacokinetic and Pharmacodynamic Data Analysis: Concepts and Applications",
+      "type": "book",
+      "authors": [
+        "Johan Gabrielsson",
+        "Daniel Weiner"
+      ]
+    },
+    {
+      "title": "Open Systems Pharmacology Suite documentation (PK-Sim and MoBi)",
+      "type": "documentation",
+      "provider": "Open Systems Pharmacology"
+    }
+  ],
+  "references": [
+    {
+      "title": "Clinical Pharmacokinetics and Pharmacodynamics: Concepts and Applications",
+      "authors": [
+        "Malcolm Rowland",
+        "Thomas N. Tozer"
+      ],
+      "type": "book",
+      "publisher": "Wolters Kluwer"
+    },
+    {
+      "title": "Pharmacokinetic and Pharmacodynamic Data Analysis: Concepts and Applications",
+      "authors": [
+        "Johan Gabrielsson",
+        "Daniel Weiner"
+      ],
+      "type": "book",
+      "publisher": "Swedish Pharmaceutical Press"
+    }
+  ],
+  "equations": [
+    {
+      "name": "One-compartment model with first-order absorption",
+      "latex": "C(t) = \\frac{F\\,D\\,k_a}{V\\,(k_a - k)}\\left(e^{-k t} - e^{-k_a t}\\right), \\qquad k = \\frac{CL}{V}",
+      "description": "Plasma concentration after a single oral dose when the body behaves as one well-mixed compartment with first-order absorption and elimination.",
+      "variables": [
+        {
+          "symbol": "C(t)",
+          "meaning": "plasma concentration at time t"
+        },
+        {
+          "symbol": "F",
+          "meaning": "oral bioavailability"
+        },
+        {
+          "symbol": "D",
+          "meaning": "dose"
+        },
+        {
+          "symbol": "k_a",
+          "meaning": "absorption rate constant"
+        },
+        {
+          "symbol": "k",
+          "meaning": "elimination rate constant"
+        },
+        {
+          "symbol": "CL",
+          "meaning": "clearance"
+        },
+        {
+          "symbol": "V",
+          "meaning": "volume of distribution"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-dynamical-systems",
+    "engine-numerical",
+    "engine-statistical",
+    "engine-simulation"
+  ],
+  "keywords": [
+    "ADME",
+    "PBPK",
+    "clearance",
+    "half-life",
+    "AUC",
+    "compartment model",
+    "drug-drug interaction",
+    "dosing regimen"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

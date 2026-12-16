@@ -1,0 +1,80 @@
+{
+  "id": "concept-simulated-method-of-moments",
+  "slug": "simulated-method-of-moments",
+  "name": "Simulated method of moments",
+  "aliases": [
+    "SMM",
+    "method of simulated moments"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-econometrics",
+    "discipline-agent-based-computational-economics",
+    "discipline-computational-microeconomics"
+  ],
+  "plainDefinition": "A way of fitting a model you can only simulate: run it with candidate parameters, compute summary statistics of the simulated data, and adjust the parameters until those statistics match the real data.",
+  "scientificDefinition": "The simulated method of moments (McFadden 1989; Pakes–Pollard 1989; Duffie–Singleton 1993) replaces analytic model moments in GMM with averages over S simulated datasets: θ̂ = argmin (m̂_data − m̄_sim(θ))^T W (m̂_data − m̄_sim(θ)). Indirect inference generalizes this by matching parameters of an auxiliary model. Variance is inflated by a factor (1 + 1/S) relative to GMM.",
+  "purpose": "It estimates structural models — dynamic discrete choice, agent-based markets, DSGE with nonlinearities — whose likelihoods are intractable.",
+  "howItWorks": "Choose informative moments (means, variances, autocorrelations, regression coefficients, stylized facts); simulate with common random numbers fixed across parameter values to keep the objective smooth; minimize with derivative-free or global optimizers (Nelder–Mead, simulated annealing, Bayesian optimization); compute standard errors from the Jacobian of simulated moments. Surrogate models reduce cost for expensive simulators.",
+  "whyItMatters": "It extends rigorous estimation to the large class of economic models that can be simulated but not solved in closed form, including agent-based models.",
+  "example": "An agent-based asset-market model is calibrated by matching the simulated kurtosis of returns and autocorrelation of absolute returns to those of a stock index.",
+  "industryIds": [
+    "industry-government",
+    "industry-investment-management",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-generalized-method-of-moments",
+    "concept-artificial-stock-market",
+    "concept-dynamic-discrete-choice-model",
+    "concept-stylized-facts-of-asset-returns"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-monte-carlo-simulation",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "SMM estimator",
+    "latex": "\\hat\\theta = \\arg\\min_\\theta\\big(\\hat m - \\bar m_S(\\theta)\\big)^{\\top}W\\big(\\hat m - \\bar m_S(\\theta)\\big),\\qquad \\bar m_S(\\theta) = \\frac1S\\sum_{s=1}^{S}m\\big(\\tilde y^{(s)}(\\theta)\\big)",
+    "description": "Match data moments to averages of moments from S simulated datasets.",
+    "variables": [
+      {
+        "symbol": "\\hat m",
+        "meaning": "data moments"
+      },
+      {
+        "symbol": "\\tilde y^{(s)}(\\theta)",
+        "meaning": "simulated dataset s"
+      },
+      {
+        "symbol": "W",
+        "meaning": "weighting matrix"
+      }
+    ]
+  },
+  "limitations": "Results depend on moment selection; objective functions are noisy and multimodal; identification can be weak; and computational cost can be extreme for slow simulators.",
+  "references": [
+    {
+      "title": "A Method of Simulated Moments for Estimation of Discrete Response Models without Numerical Integration",
+      "authors": [
+        "Daniel McFadden"
+      ],
+      "type": "article",
+      "year": 1989,
+      "venue": "Econometrica",
+      "doi": "10.2307/1913621",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "SMM",
+    "indirect inference",
+    "calibration",
+    "simulation-based estimation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

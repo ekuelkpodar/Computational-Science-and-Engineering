@@ -1,0 +1,244 @@
+{
+  "id": "method-model-reduction",
+  "number": 35,
+  "slug": "model-reduction",
+  "name": "Model reduction",
+  "icon": "Minimize2",
+  "definition": "Model order reduction builds low-dimensional surrogate models that reproduce the input–output behavior of large-scale simulations—millions of degrees of freedom—with a handful of variables, enabling real-time, many-query and control applications.",
+  "whatItDoes": "High-fidelity discretizations of PDEs often evolve on low-dimensional manifolds. Projection-based reduction extracts a reduced basis from snapshots (proper orthogonal decomposition) or system theory (balanced truncation, Krylov moment matching) and projects the governing equations onto it; hyper-reduction (DEIM, empirical quadrature) makes nonlinear terms cheap; reduced basis methods provide certified a posteriori error bounds for parametrized problems; and data-driven variants such as dynamic mode decomposition and operator inference identify reduced dynamics directly from data. The resulting models run orders of magnitude faster while retaining physical structure.",
+  "whenToUse": [
+    "The same model must be evaluated many times for optimization, UQ, inverse problems or design exploration",
+    "Real-time prediction or control requires sub-second evaluation of a PDE model (digital twins, MPC)",
+    "Dominant coherent structures (modes) of a flow or structure should be identified",
+    "Large linear dynamical systems (circuits, structures) need compact transfer-function approximations"
+  ],
+  "whenNotToUse": [
+    "The solution manifold is not low-dimensional (e.g. advection-dominated transport with moving shocks) and linear subspaces need too many modes",
+    "Only a few full-model evaluations are needed, so offline training cost is not amortized",
+    "Parameters or operating conditions will move far outside the training range"
+  ],
+  "requiredData": [
+    "A high-fidelity model (discretized operators) or solution snapshots",
+    "Parameter ranges and inputs of interest",
+    "Outputs of interest",
+    "Error tolerance for the reduced model"
+  ],
+  "assumptions": [
+    "Solutions lie near a low-dimensional linear (or nonlinear) manifold across the parameter range",
+    "Training snapshots cover the dynamics and parameters to be predicted",
+    "Projection preserves stability, or structure-preserving methods are used"
+  ],
+  "mathematicalFoundationIds": [
+    "math-linear-algebra",
+    "math-functional-analysis",
+    "math-partial-differential-equations",
+    "math-control-theory",
+    "math-approximation-theory",
+    "math-dynamical-systems-theory"
+  ],
+  "costConsiderations": "Cost splits into an expensive offline phase—running the full model to collect snapshots, computing SVDs (O(N m^2) for N unknowns and m snapshots) or solving Lyapunov equations—and a cheap online phase whose cost depends only on the reduced dimension r (O(r^3) or less), provided nonlinear terms are hyper-reduced. Without hyper-reduction, nonlinear reduced models still scale with the full dimension.",
+  "outputs": [
+    "Reduced bases and modes",
+    "Reduced-order dynamical models",
+    "Error bounds or estimates",
+    "Transfer-function approximations",
+    "Real-time surrogate predictions"
+  ],
+  "applications": [
+    "Real-time digital twins of structures and thermal systems",
+    "Flow control and coherent structure analysis in fluid dynamics",
+    "Interconnect and circuit model reduction in chip design",
+    "Many-query parametric studies in cardiovascular modeling",
+    "Fast UQ and design optimization of aerospace components",
+    "Reservoir simulation acceleration"
+  ],
+  "industryIds": [
+    "industry-aerospace",
+    "industry-automotive",
+    "industry-semiconductor-manufacturing",
+    "industry-energy",
+    "industry-oil-and-gas",
+    "industry-medical-devices",
+    "industry-industrial-manufacturing"
+  ],
+  "toolIds": [
+    "tool-pymor",
+    "tool-scipy",
+    "tool-numpy",
+    "tool-pysindy",
+    "tool-fenicsx",
+    "tool-matlab",
+    "tool-julia"
+  ],
+  "educationalExamples": [
+    "Compute POD modes of snapshots of flow past a cylinder and plot the energy captured versus number of modes",
+    "Apply dynamic mode decomposition to a video of a periodic signal and recover its frequencies",
+    "Reduce a 1,000-node heat-conduction model with balanced truncation and compare step responses"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-proper-orthogonal-decomposition",
+      "name": "Proper orthogonal decomposition",
+      "description": "Computes an optimal energy-ranked basis from solution snapshots via SVD; Galerkin projection onto the leading modes yields a reduced model.",
+      "useCase": "Fluid flows, structural dynamics, heat transfer",
+      "complexity": "SVD of an N×m snapshot matrix, O(N m^2)"
+    },
+    {
+      "id": "algorithm-balanced-truncation",
+      "name": "Balanced truncation",
+      "description": "Balances controllability and observability Gramians and truncates states with small Hankel singular values, with a priori error bounds.",
+      "useCase": "Linear time-invariant systems in control and circuits",
+      "complexity": "O(N^3) dense; low-rank solvers for large sparse systems"
+    },
+    {
+      "id": "algorithm-krylov-moment-matching",
+      "name": "Krylov moment matching",
+      "description": "Matches transfer-function moments at selected frequencies using Arnoldi or Lanczos projections (e.g. IRKA for H2-optimal points).",
+      "useCase": "Large-scale interconnect and MEMS models"
+    },
+    {
+      "id": "algorithm-reduced-basis-method",
+      "name": "Reduced basis method",
+      "description": "Builds a basis greedily from solutions at parameter values with largest a posteriori error estimate, giving certified reduced models for parametrized PDEs.",
+      "useCase": "Many-query parametric problems with error certification"
+    },
+    {
+      "id": "algorithm-deim-hyper-reduction",
+      "name": "Discrete empirical interpolation (DEIM)",
+      "description": "Approximates nonlinear terms by interpolating at a few selected spatial points, removing dependence on full dimension.",
+      "useCase": "Efficient nonlinear reduced-order models"
+    },
+    {
+      "id": "algorithm-dynamic-mode-decomposition",
+      "name": "Dynamic mode decomposition",
+      "description": "Fits a best linear operator mapping successive snapshots and extracts spatiotemporal modes with associated frequencies and growth rates.",
+      "useCase": "Identifying coherent structures and forecasting from data"
+    },
+    {
+      "id": "algorithm-operator-inference",
+      "name": "Operator inference",
+      "description": "Learns reduced linear and polynomial operators by least squares from projected snapshot data, without access to full-model code.",
+      "useCase": "Non-intrusive reduction of legacy simulation codes"
+    },
+    {
+      "id": "algorithm-autoencoder-nonlinear-rom",
+      "name": "Autoencoder-based nonlinear manifold reduction",
+      "description": "Uses neural network autoencoders to learn nonlinear low-dimensional manifolds, overcoming slow Kolmogorov n-width decay of advection-dominated problems.",
+      "useCase": "Transport-dominated flows with moving features"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-linear-algebra",
+    "method-scientific-machine-learning",
+    "method-uncertainty-quantification",
+    "method-digital-twins",
+    "method-control-theory",
+    "method-multiscale-modeling"
+  ],
+  "equations": [
+    {
+      "name": "Galerkin projection",
+      "latex": "\\mathbf{x}(t) \\approx V \\mathbf{x}_r(t), \\qquad \\dot{\\mathbf{x}}_r = V^{\\top} \\mathbf{f}(V\\mathbf{x}_r), \\quad V \\in \\mathbb{R}^{N \\times r},\\; r \\ll N",
+      "description": "The full state is approximated in a low-dimensional basis and the governing equations are projected onto it.",
+      "variables": [
+        {
+          "symbol": "V",
+          "meaning": "orthonormal reduced basis"
+        },
+        {
+          "symbol": "\\mathbf{x}_r",
+          "meaning": "reduced coordinates"
+        },
+        {
+          "symbol": "N, r",
+          "meaning": "full and reduced dimensions"
+        }
+      ]
+    },
+    {
+      "name": "POD optimality",
+      "latex": "\\min_{V^{\\top}V = I} \\sum_{j=1}^{m} \\|\\mathbf{x}_j - V V^{\\top} \\mathbf{x}_j\\|^2 = \\sum_{i=r+1}^{m} \\sigma_i^2",
+      "description": "The POD basis minimizes snapshot projection error, and the error equals the sum of discarded squared singular values.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{x}_j",
+          "meaning": "snapshots"
+        },
+        {
+          "symbol": "\\sigma_i",
+          "meaning": "singular values of the snapshot matrix"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "A survey of projection-based model reduction methods for parametric dynamical systems",
+      "authors": [
+        "Peter Benner",
+        "Serkan Gugercin",
+        "Karen Willcox"
+      ],
+      "year": 2015,
+      "type": "review",
+      "venue": "SIAM Review",
+      "peerReviewed": true,
+      "doi": "10.1137/130932715"
+    },
+    {
+      "title": "Approximation of Large-Scale Dynamical Systems",
+      "authors": [
+        "Athanasios C. Antoulas"
+      ],
+      "year": 2005,
+      "type": "book",
+      "publisher": "SIAM"
+    },
+    {
+      "title": "Certified Reduced Basis Methods for Parametrized Partial Differential Equations",
+      "authors": [
+        "Jan S. Hesthaven",
+        "Gianluigi Rozza",
+        "Benjamin Stamm"
+      ],
+      "year": 2016,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Dynamic mode decomposition of numerical and experimental data",
+      "authors": [
+        "Peter J. Schmid"
+      ],
+      "year": 2010,
+      "type": "article",
+      "venue": "Journal of Fluid Mechanics",
+      "peerReviewed": true,
+      "doi": "10.1017/S0022112010001217"
+    },
+    {
+      "title": "Nonlinear model reduction via discrete empirical interpolation",
+      "authors": [
+        "Saifon Chaturantabut",
+        "Danny C. Sorensen"
+      ],
+      "year": 2010,
+      "type": "article",
+      "venue": "SIAM Journal on Scientific Computing",
+      "peerReviewed": true,
+      "doi": "10.1137/090766498"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "reduced-order model",
+    "POD",
+    "balanced truncation",
+    "DMD",
+    "surrogate",
+    "hyper-reduction"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

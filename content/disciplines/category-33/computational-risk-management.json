@@ -1,0 +1,309 @@
+{
+  "id": "discipline-computational-risk-management",
+  "slug": "computational-risk-management",
+  "name": "Computational risk management",
+  "aliases": [
+    "Quantitative risk management",
+    "Financial risk modeling"
+  ],
+  "primaryCategoryId": "category-33",
+  "categoryIds": [
+    "category-33"
+  ],
+  "summary": "Computational risk management measures, aggregates and stress-tests the potential losses of financial and insurance institutions using simulation, statistical tail modeling and scenario analysis.",
+  "beginnerExplanation": "Every bank, insurer and investment fund needs to know how much money it could lose if markets turn against it, borrowers default or disasters strike — and whether it has enough capital to survive. Computational risk management answers this with computer models: it simulates thousands of possible bad days, estimates how often very large losses occur, and replays past crises against today's positions. Numbers like value at risk and expected shortfall come from these calculations. Because the worst events are rare, the hardest part is understanding where the models' assumptions break down.",
+  "technicalExplanation": "Risk is modeled as a loss distribution L over a horizon, mapped from risk-factor changes through full revaluation or sensitivity (delta–gamma) approximations. Market risk uses historical, filtered-historical or Monte Carlo simulation with GARCH volatilities, heavy-tailed innovations and copula dependence; risk measures include VaR and coherent measures such as expected shortfall, whose Rockafellar–Uryasev representation enables optimization. Extreme-value theory (peaks over threshold with generalized Pareto tails) extrapolates beyond observed data. Credit risk models default via structural (Merton/KMV), reduced-form intensity and factor-copula (Vasicek one-factor underlying Basel IRB) models, computing portfolio loss distributions by Monte Carlo with importance sampling or by Fourier/saddlepoint methods. Counterparty risk requires exposure simulation and CVA. Operational and insurance risks use loss-distribution approaches. Aggregation across risk types relies on correlation matrices or copulas, whose tail dependence is poorly identified. Backtesting (Kupiec, Christoffersen tests) and stress testing — historical, hypothetical and reverse — check models. Model risk arises from fat tails, volatility clustering, correlation breakdown, liquidity effects and procyclicality.",
+  "studies": "Loss distributions of portfolios and institutions across market, credit, liquidity, operational and insurance risks; their tail behavior, dependence and aggregation; and the validity of risk models under stress.",
+  "uses": [
+    "Computing daily VaR and expected shortfall for trading books",
+    "Estimating credit-portfolio loss distributions and economic capital",
+    "Designing and running supervisory and internal stress tests",
+    "Setting risk limits and allocating capital across business lines",
+    "Backtesting and validating risk models"
+  ],
+  "problemsSolved": [
+    "Quantifying rare but severe losses that drive solvency",
+    "Aggregating heterogeneous risks into firm-wide capital needs",
+    "Detecting when risk models systematically under-predict losses",
+    "Evaluating resilience to crisis scenarios absent from historical data"
+  ],
+  "buildIdeas": [
+    "Compare historical, parametric and GARCH-filtered VaR on an equity portfolio and backtest each with Kupiec and Christoffersen tests",
+    "Fit a generalized Pareto tail to daily losses and estimate 99.9% expected shortfall with bootstrap confidence intervals",
+    "Simulate a credit portfolio with a one-factor Gaussian copula and compare with a t-copula",
+    "Build a reverse stress test that finds the most plausible scenario causing a given capital loss"
+  ],
+  "inputs": [
+    "Portfolio positions and trade details",
+    "Historical risk-factor time series",
+    "Credit ratings, default probabilities and recoveries",
+    "Correlation or copula parameters",
+    "Stress scenarios"
+  ],
+  "outputs": [
+    "Loss distributions",
+    "VaR, expected shortfall and economic capital",
+    "Risk contributions by desk or factor",
+    "Stress-test losses and capital ratios",
+    "Backtesting statistics"
+  ],
+  "howItWorks": {
+    "inputs": "Positions are mapped to risk factors and historical or scenario data are assembled.",
+    "model": "Statistical models (GARCH, heavy-tailed distributions, copulas, credit factor models) describe joint factor behavior.",
+    "processing": "Portfolios are revalued across thousands of simulated or historical scenarios to build a loss distribution.",
+    "outputs": "Tail risk measures, contributions and stress losses are computed, backtested and reported to management and regulators."
+  },
+  "conceptIds": [
+    "concept-value-at-risk",
+    "concept-expected-shortfall",
+    "concept-coherent-risk-measure",
+    "concept-extreme-value-theory",
+    "concept-var-backtesting",
+    "concept-stress-test",
+    "concept-copula",
+    "concept-merton-structural-credit-model",
+    "concept-correlation-matrix",
+    "concept-heavy-tailed-distribution"
+  ],
+  "mathematicalFoundationIds": [
+    "math-probability-theory",
+    "math-statistics",
+    "math-stochastic-processes",
+    "math-optimization-theory",
+    "math-linear-algebra"
+  ],
+  "algorithms": [
+    "Historical and filtered historical simulation",
+    "Monte Carlo with importance sampling for tail losses",
+    "Peaks-over-threshold GPD fitting",
+    "Copula fitting by pseudo-maximum likelihood",
+    "Kupiec and Christoffersen backtests",
+    "Euler allocation of risk contributions"
+  ],
+  "models": [
+    "GARCH and DCC volatility–correlation models",
+    "Gaussian and t copulas",
+    "Merton/KMV and Vasicek one-factor credit models",
+    "CreditRisk+ actuarial credit model",
+    "Loss distribution approach for operational risk"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-statistical-inference",
+    "method-stochastic-modeling",
+    "method-uncertainty-quantification",
+    "method-time-series-modeling"
+  ],
+  "industries": [
+    {
+      "id": "industry-banking",
+      "explanation": "Banks must compute market, credit and counterparty risk capital and stress-test their balance sheets for regulators."
+    },
+    {
+      "id": "industry-insurance",
+      "explanation": "Insurers model catastrophe, reserve and investment risk to meet solvency capital requirements."
+    },
+    {
+      "id": "industry-investment-management",
+      "explanation": "Fund managers set risk budgets and monitor tail exposures to protect client portfolios."
+    },
+    {
+      "id": "industry-government",
+      "explanation": "Supervisors design system-wide stress tests and validate banks' internal risk models."
+    }
+  ],
+  "applications": [
+    "Trading-book VaR and FRTB expected shortfall",
+    "Credit economic capital and IFRS 9 expected-loss provisioning",
+    "Supervisory stress testing",
+    "Liquidity risk and funding stress scenarios",
+    "Enterprise-wide risk aggregation"
+  ],
+  "toolIds": [
+    "tool-numpy",
+    "tool-pandas",
+    "tool-scipy",
+    "tool-arch",
+    "tool-statsmodels",
+    "tool-r",
+    "tool-quantlib",
+    "tool-apache-spark"
+  ],
+  "datasets": [
+    "Historical market data for equities, rates, FX and credit spreads",
+    "Rating-agency default and transition studies",
+    "Supervisory stress-test scenario publications",
+    "Internal loss-event databases"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-finance",
+      "explanation": "Supplies revaluation and simulation engines used to build loss distributions."
+    },
+    {
+      "id": "discipline-computational-actuarial-science",
+      "explanation": "Shares loss-distribution, extreme-value and capital-modeling techniques with insurance risk."
+    },
+    {
+      "id": "discipline-computational-financial-stability",
+      "explanation": "Extends institution-level risk to system-wide contagion and macroprudential analysis."
+    },
+    {
+      "id": "discipline-computational-economic-networks",
+      "explanation": "Network models capture interconnectedness and contagion that standalone risk models miss."
+    },
+    {
+      "id": "discipline-computational-statistics",
+      "explanation": "Tail estimation, bootstrap and copula fitting are computational statistics problems."
+    },
+    {
+      "id": "discipline-computational-portfolio-optimization",
+      "explanation": "Risk measures such as expected shortfall serve as objectives and constraints in portfolio construction."
+    }
+  ],
+  "prerequisites": [
+    "Probability and statistics",
+    "Financial instruments and markets",
+    "Time-series analysis",
+    "Programming and data handling"
+  ],
+  "prerequisiteIds": [
+    "math-probability-theory",
+    "math-statistics",
+    "discipline-computational-statistics"
+  ],
+  "limitations": [
+    "Tail estimates rest on few extreme observations and are highly uncertain.",
+    "Correlations and volatilities estimated in calm periods rise sharply in crises, so diversification assumed by models disappears when needed.",
+    "VaR ignores loss severity beyond the quantile and can discourage diversification because it is not subadditive.",
+    "Models are largely backward-looking and cannot anticipate novel crisis mechanisms, liquidity spirals or feedback from many firms using similar models."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Market risk analyst",
+    "Credit risk modeler",
+    "Model validation specialist",
+    "Stress-testing economist",
+    "Chief risk officer"
+  ],
+  "computationalRequirements": "Desk-level VaR runs in minutes; firm-wide full-revaluation risk and stress tests require distributed computing over millions of trade-scenario evaluations.",
+  "learningResources": [
+    {
+      "title": "Quantitative Risk Management: Concepts, Techniques and Tools",
+      "type": "book",
+      "authors": [
+        "Alexander J. McNeil",
+        "Rüdiger Frey",
+        "Paul Embrechts"
+      ]
+    },
+    {
+      "title": "Value at Risk: The New Benchmark for Managing Financial Risk",
+      "type": "book",
+      "authors": [
+        "Philippe Jorion"
+      ]
+    },
+    {
+      "title": "arch package documentation",
+      "type": "documentation",
+      "provider": "arch project"
+    }
+  ],
+  "references": [
+    {
+      "title": "Quantitative Risk Management: Concepts, Techniques and Tools",
+      "authors": [
+        "Alexander J. McNeil",
+        "Rüdiger Frey",
+        "Paul Embrechts"
+      ],
+      "type": "book",
+      "year": 2015,
+      "publisher": "Princeton University Press"
+    },
+    {
+      "title": "Coherent Measures of Risk",
+      "authors": [
+        "Philippe Artzner",
+        "Freddy Delbaen",
+        "Jean-Marc Eber",
+        "David Heath"
+      ],
+      "type": "article",
+      "year": 1999,
+      "venue": "Mathematical Finance",
+      "doi": "10.1111/1467-9965.00068",
+      "peerReviewed": true
+    },
+    {
+      "title": "Modelling Extremal Events for Insurance and Finance",
+      "authors": [
+        "Paul Embrechts",
+        "Claudia Klüppelberg",
+        "Thomas Mikosch"
+      ],
+      "type": "book",
+      "year": 1997,
+      "publisher": "Springer"
+    },
+    {
+      "title": "Minimum Capital Requirements for Market Risk",
+      "authors": [
+        "Basel Committee on Banking Supervision"
+      ],
+      "type": "standard",
+      "year": 2019,
+      "publisher": "Bank for International Settlements"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Value-at-risk",
+      "latex": "\\mathrm{VaR}_\\alpha(L) = \\inf\\{\\ell : \\mathbb P(L>\\ell)\\le 1-\\alpha\\}",
+      "description": "α-quantile of the loss distribution.",
+      "variables": [
+        {
+          "symbol": "L",
+          "meaning": "loss"
+        },
+        {
+          "symbol": "\\alpha",
+          "meaning": "confidence level"
+        }
+      ]
+    },
+    {
+      "name": "Expected shortfall",
+      "latex": "\\mathrm{ES}_\\alpha(L) = \\frac{1}{1-\\alpha}\\int_\\alpha^1\\mathrm{VaR}_u(L)\\,du",
+      "description": "Average of VaR over all levels beyond α; a coherent tail measure.",
+      "variables": [
+        {
+          "symbol": "L",
+          "meaning": "loss"
+        },
+        {
+          "symbol": "\\alpha",
+          "meaning": "confidence level"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-probability",
+    "engine-statistical",
+    "engine-uncertainty-quantification",
+    "engine-simulation"
+  ],
+  "keywords": [
+    "value at risk",
+    "expected shortfall",
+    "stress testing",
+    "credit risk",
+    "tail risk",
+    "Basel"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,122 @@
+{
+  "id": "principle-stability",
+  "slug": "stability",
+  "name": "Stability",
+  "icon": "Anchor",
+  "summary": "Stability is the tendency of a system to return to, or remain near, a state or trajectory after being disturbed.",
+  "explanation": "A state is stable if small perturbations decay and unstable if they grow. Linear stability analysis linearizes the dynamics around an equilibrium and examines the eigenvalues of the Jacobian: negative real parts mean decay, positive real parts mean growth, and complex eigenvalues signal oscillation. Lyapunov functions provide a more general, nonlinear test by showing that some energy-like quantity always decreases. Stability concepts extend to periodic orbits (Floquet theory), to structural stability (whether qualitative behavior survives changes to the model), to stochastic stability and to numerical stability of algorithms. The same mathematics is used for buckling of columns, stability of chemical reactors, ecosystem coexistence, macroeconomic equilibria, aircraft flight, and convergence of iterative solvers and training algorithms. Loss of stability at bifurcations is where qualitatively new behavior — oscillations, pattern formation, collapse — appears.",
+  "applications": [
+    {
+      "domain": "Engineering",
+      "title": "Structural buckling",
+      "disciplineId": "discipline-computational-structural-mechanics",
+      "modeled": "Sudden lateral collapse of slender columns, shells and plates under compressive load.",
+      "systemRepresentation": "Finite-element models with geometric stiffness; eigenvalue buckling analysis or nonlinear path-following.",
+      "changesOverTime": "As load increases, the equilibrium loses stability at a critical load and the structure deflects sideways.",
+      "assumptions": "Linear elasticity before buckling, small imperfections, conservative loading.",
+      "sharedProperties": "Eigenvalue crossing marks loss of stability, the same criterion used in ecology and economics.",
+      "analogyBreaksDown": "Buckling is governed by well-known mechanics and imperfection sensitivity can be computed; ecosystems and economies lack such precise governing equations."
+    },
+    {
+      "domain": "Ecology",
+      "title": "Stability of ecological communities",
+      "disciplineId": "discipline-computational-community-ecology",
+      "modeled": "Whether interacting species can coexist and recover from disturbance.",
+      "systemRepresentation": "Jacobian (community) matrix of population dynamics evaluated at equilibrium; random matrix analysis following May.",
+      "changesOverTime": "Populations return to equilibrium, oscillate or collapse after perturbation.",
+      "assumptions": "Community near equilibrium; interactions described by a fixed matrix; small perturbations.",
+      "sharedProperties": "Eigenvalue-based stability criteria, identical to mechanical and control analyses.",
+      "analogyBreaksDown": "Real communities are rarely at equilibrium, interactions change, and species can be replaced, so local linear stability captures only one aspect of ecological persistence."
+    },
+    {
+      "domain": "Chemistry",
+      "title": "Stability of chemical reactors",
+      "disciplineId": "discipline-computational-reaction-engineering",
+      "modeled": "Whether an exothermic continuous stirred-tank reactor operates steadily or runs away.",
+      "systemRepresentation": "Coupled mass and energy balance ODEs with Arrhenius kinetics; steady states and their eigenvalues.",
+      "changesOverTime": "Temperature and conversion settle, oscillate, or jump between multiple steady states.",
+      "assumptions": "Perfect mixing, known kinetics and heat-transfer coefficients.",
+      "sharedProperties": "Multiple equilibria, bistability and Hopf bifurcations shared with gene circuits and ecosystems.",
+      "analogyBreaksDown": "Thermal runaway is driven by exponential Arrhenius temperature sensitivity, a physical mechanism with no direct social or ecological analogue."
+    },
+    {
+      "domain": "Economics",
+      "title": "Stability of macroeconomic equilibria",
+      "disciplineId": "discipline-computational-macroeconomics",
+      "modeled": "Whether an economy returns to steady growth after shocks.",
+      "systemRepresentation": "Linearized dynamic models with eigenvalue (Blanchard-Kahn) conditions for determinacy and stability.",
+      "changesOverTime": "Output, inflation and capital adjust after shocks along saddle paths or diverge.",
+      "assumptions": "Rational expectations, linearization around steady state, stationary shocks.",
+      "sharedProperties": "Eigenvalue analysis of a Jacobian, as in mechanics and ecology.",
+      "analogyBreaksDown": "Economic stability conditions involve expectations of the future (forward-looking variables), so unstable roots can be 'chosen away' by agents' beliefs, unlike physical systems."
+    },
+    {
+      "domain": "Computer science",
+      "title": "Numerical stability of algorithms",
+      "disciplineId": "discipline-numerical-analysis",
+      "modeled": "Whether errors in floating-point arithmetic or time-stepping grow and destroy a computed solution.",
+      "systemRepresentation": "Amplification matrices of discretized schemes (von Neumann analysis), condition numbers, backward error analysis.",
+      "changesOverTime": "Round-off and truncation errors propagate through iterations or time steps.",
+      "assumptions": "Linearized error propagation, periodic boundary conditions for von Neumann analysis.",
+      "sharedProperties": "Growth or decay of perturbations judged by eigenvalues or spectral radius, the same as dynamical stability.",
+      "analogyBreaksDown": "Numerical instability is an artifact of the algorithm, not of the system being modeled; a stable physical system can be simulated unstably and vice versa."
+    }
+  ],
+  "mathematicalForms": [
+    {
+      "name": "Linear stability criterion",
+      "latex": "\\dot{\\delta\\mathbf{x}} = J\\,\\delta\\mathbf{x}, \\qquad \\text{stable if } \\operatorname{Re}\\lambda_k(J) < 0 \\ \\forall k",
+      "description": "Small perturbations around an equilibrium decay if all eigenvalues of the Jacobian have negative real parts.",
+      "variables": [
+        {
+          "symbol": "J",
+          "meaning": "Jacobian matrix at equilibrium"
+        },
+        {
+          "symbol": "\\lambda_k",
+          "meaning": "eigenvalues of J"
+        }
+      ]
+    },
+    {
+      "name": "Lyapunov condition",
+      "latex": "V(\\mathbf{x}) > 0, \\qquad \\dot{V}(\\mathbf{x}) < 0 \\ \\text{for } \\mathbf{x} \\neq \\mathbf{x}^{*}",
+      "description": "Existence of a positive function that always decreases along trajectories proves stability of the equilibrium.",
+      "variables": [
+        {
+          "symbol": "V",
+          "meaning": "Lyapunov function"
+        },
+        {
+          "symbol": "\\mathbf{x}^{*}",
+          "meaning": "equilibrium"
+        }
+      ]
+    }
+  ],
+  "caution": "Eigenvalue tests for stability are identical for a column, a reactor, an ecosystem, an economy and a numerical scheme, but what is being stabilized and why differs: elastic restoring forces, heat removal, species interactions, agents' expectations, or algorithm design. A stable linearization says nothing about large disturbances, and similar spectra do not imply that systems recover by the same mechanisms.",
+  "relatedPrincipleIds": [
+    "principle-resilience",
+    "principle-robustness",
+    "principle-dynamics",
+    "principle-feedback",
+    "principle-criticality"
+  ],
+  "methodIds": [
+    "method-dynamical-systems",
+    "method-control-theory",
+    "method-linear-algebra",
+    "method-numerical-methods"
+  ],
+  "keywords": [
+    "linear stability",
+    "Jacobian",
+    "eigenvalues",
+    "Lyapunov function",
+    "bifurcation",
+    "numerical stability"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

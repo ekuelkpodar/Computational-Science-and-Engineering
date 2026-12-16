@@ -1,0 +1,159 @@
+{
+  "id": "industry-healthcare",
+  "number": 25,
+  "slug": "healthcare",
+  "name": "Healthcare",
+  "icon": "HeartPulse",
+  "overview": "Healthcare delivers diagnosis, treatment and ongoing care to individuals through clinicians, payers and care organizations. Its computational work centers on turning clinical data into decisions: diagnostic models that read images and signals, risk models that identify patients likely to deteriorate or be readmitted, treatment-effect estimation from observational records where randomized evidence is missing, physiological and pharmacological models that individualize dosing, and health-economic models that decide what is worth funding. Errors harm patients, so calibration, external validation, subgroup performance and clinical workflow fit matter as much as headline accuracy.",
+  "problems": [
+    "Detecting disease earlier and more consistently from images, signals and records",
+    "Predicting which patients will deteriorate, be readmitted or miss follow-up",
+    "Estimating treatment effects from observational data with confounding",
+    "Individualizing drug dosing for patients with atypical physiology",
+    "Deciding which interventions to fund given limited budgets",
+    "Validating models across sites and populations without introducing bias"
+  ],
+  "datasets": [
+    "Electronic health record structured data and clinical notes",
+    "Medical imaging archives (CT, MRI, X-ray, pathology slides)",
+    "Physiological waveforms from monitors and wearables",
+    "Claims and administrative billing data",
+    "Registries and longitudinal cohort studies",
+    "Pharmacokinetic sampling and therapeutic drug monitoring results"
+  ],
+  "models": [
+    "Convolutional and transformer models for image classification and segmentation",
+    "Survival and competing-risk models for clinical outcomes",
+    "Propensity-score and target-trial emulation models for treatment effects",
+    "Population pharmacokinetic/pharmacodynamic mixed-effects models",
+    "Markov and discrete-event cost-effectiveness models",
+    "Physiological models of circulation, respiration and glucose regulation"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-statistical-inference",
+    "method-causal-inference",
+    "method-differential-equations",
+    "method-monte-carlo-simulation",
+    "method-uncertainty-quantification",
+    "method-signal-processing"
+  ],
+  "toolIds": [
+    "tool-monai",
+    "tool-pytorch",
+    "tool-scikit-learn",
+    "tool-statsmodels",
+    "tool-pk-sim",
+    "tool-simpleitk",
+    "tool-r",
+    "tool-mne-python"
+  ],
+  "implementationIdeas": [
+    "Train and externally validate a segmentation model on a public medical imaging dataset with MONAI",
+    "Emulate a target trial from observational records and compare the estimate with published trial results",
+    "Fit a population pharmacokinetic model and simulate dosing regimens for renal impairment",
+    "Build a Markov cost-effectiveness model and compute incremental cost-effectiveness ratios with probabilistic sensitivity analysis"
+  ],
+  "researchOpportunities": [
+    "Models that remain calibrated when deployed at new sites and as practice patterns shift",
+    "Causal methods for treatment sequencing and dynamic treatment regimes from routine records",
+    "Multimodal models that combine imaging, text and time-series without overfitting small cohorts",
+    "Fair and transparent clinical risk models with documented subgroup performance"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-hospitals",
+      "explanation": "Hospitals operationalize clinical models in workflows, and their scheduling and capacity constraints determine what care is deliverable."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Drug efficacy and safety evidence, dosing models and real-world evidence studies connect care delivery to pharmaceutical development."
+    },
+    {
+      "id": "industry-medical-devices",
+      "explanation": "Diagnostic and therapeutic devices embed algorithms that must be validated as clinical software."
+    },
+    {
+      "id": "industry-public-health",
+      "explanation": "Population-level surveillance and prevention programs rely on the same clinical data aggregated across patients."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-healthcare-medical-imaging-diagnosis",
+      "title": "Medical image analysis for diagnosis",
+      "disciplineId": "discipline-computational-radiology",
+      "explanation": "Radiological findings are spatial patterns in three-dimensional volumes, and computational radiology provides the segmentation and detection models that quantify them reproducibly.",
+      "description": "Trains and validates models that detect lesions, segment organs and quantify disease burden on imaging studies, reporting performance with uncertainty and across subgroups.",
+      "method": "Deep convolutional and transformer segmentation with external validation and calibration analysis",
+      "methodIds": ["method-machine-learning", "method-statistical-inference"],
+      "inputs": ["Annotated imaging studies", "Acquisition protocol metadata", "Reference standard diagnoses", "External validation cohorts"],
+      "outputs": ["Lesion detections and segmentations", "Quantitative disease measures", "Performance and calibration reports"],
+      "toolIds": ["tool-monai", "tool-simpleitk", "tool-pytorch", "tool-3d-slicer"]
+    },
+    {
+      "id": "application-healthcare-deterioration-risk",
+      "title": "Clinical deterioration and readmission risk prediction",
+      "disciplineId": "discipline-biomedical-informatics",
+      "explanation": "Electronic records contain trajectories of vital signs, labs and medications whose patterns precede deterioration, and biomedical informatics extracts them into usable risk estimates.",
+      "description": "Builds time-aware risk models from record data that flag patients likely to deteriorate or be readmitted, with calibration and lead-time analysis suited to clinical escalation workflows.",
+      "method": "Time-series feature extraction with calibrated gradient-boosted and recurrent risk models",
+      "methodIds": ["method-machine-learning", "method-time-series-modeling", "method-statistical-inference"],
+      "inputs": ["Vital signs and laboratory time series", "Medication and procedure records", "Demographics and comorbidities", "Outcome labels"],
+      "outputs": ["Risk scores with lead times", "Calibration curves and alert thresholds", "Subgroup performance analysis"],
+      "toolIds": ["tool-lightgbm", "tool-pytorch", "tool-pandas"]
+    },
+    {
+      "id": "application-healthcare-real-world-evidence",
+      "title": "Comparative effectiveness from real-world data",
+      "disciplineId": "discipline-computational-clinical-medicine",
+      "explanation": "Many treatment questions never reach a randomized trial, so clinical research emulates trials in routine data while explicitly handling confounding by indication and immortal time bias.",
+      "description": "Specifies an emulated target trial with eligibility, treatment strategies and outcomes, adjusts for measured confounding with propensity or g-methods, and quantifies sensitivity to unmeasured confounding.",
+      "method": "Target trial emulation with propensity-score and g-method adjustment",
+      "methodIds": ["method-causal-inference", "method-statistical-inference", "method-uncertainty-quantification"],
+      "inputs": ["Longitudinal records or claims", "Treatment exposure and timing", "Covariate history", "Outcome definitions"],
+      "outputs": ["Comparative effect estimates", "Balance and overlap diagnostics", "Sensitivity analyses"],
+      "toolIds": ["tool-econml", "tool-dowhy", "tool-r"]
+    },
+    {
+      "id": "application-healthcare-dosing-individualization",
+      "title": "Model-informed dose individualization",
+      "disciplineId": "discipline-computational-pharmacokinetics",
+      "explanation": "Drug exposure varies widely with weight, renal function and genetics, and pharmacokinetic models convert measured concentrations into patient-specific dosing recommendations.",
+      "description": "Fits population pharmacokinetic models and uses Bayesian forecasting with individual concentration measurements to recommend doses that reach target exposure safely.",
+      "method": "Nonlinear mixed-effects pharmacokinetic modeling with Bayesian individual forecasting",
+      "methodIds": ["method-differential-equations", "method-statistical-inference", "method-monte-carlo-simulation"],
+      "inputs": ["Drug concentration measurements", "Dosing history", "Patient covariates such as weight and renal function", "Target exposure windows"],
+      "outputs": ["Individual pharmacokinetic parameter estimates", "Predicted concentration profiles", "Recommended dose and interval"],
+      "toolIds": ["tool-pk-sim", "tool-nonmem", "tool-pymc"]
+    },
+    {
+      "id": "application-healthcare-physiological-signals",
+      "title": "Physiological signal analysis and monitoring",
+      "disciplineId": "discipline-computational-physiology",
+      "explanation": "Cardiac, respiratory and neural signals contain clinically meaningful features that physiological modeling and signal processing extract reliably from noisy continuous recordings.",
+      "description": "Processes continuous waveforms to detect arrhythmias, apnea or seizures, separating artifact from physiology and producing summaries clinicians can act on.",
+      "method": "Filtering, spectral and time-frequency analysis with supervised event detection",
+      "methodIds": ["method-signal-processing", "method-machine-learning", "method-time-series-modeling"],
+      "inputs": ["ECG, EEG or respiratory waveforms", "Sampling and device metadata", "Expert-annotated event labels"],
+      "outputs": ["Detected events with timestamps", "Signal quality indices", "Trend summaries for clinicians"],
+      "toolIds": ["tool-mne-python", "tool-scipy", "tool-librosa"]
+    },
+    {
+      "id": "application-healthcare-cost-effectiveness",
+      "title": "Health technology assessment and cost-effectiveness modeling",
+      "disciplineId": "discipline-computational-health-economics",
+      "explanation": "Funding decisions require comparing lifetime costs and health benefits of alternatives, which health economics does with decision-analytic models that extrapolate beyond trial horizons.",
+      "description": "Builds Markov or discrete-event models of disease progression under competing interventions, computes incremental cost-effectiveness ratios, and runs probabilistic sensitivity analysis to show decision uncertainty.",
+      "method": "Decision-analytic Markov and discrete-event modeling with probabilistic sensitivity analysis",
+      "methodIds": ["method-stochastic-modeling", "method-monte-carlo-simulation", "method-uncertainty-quantification"],
+      "inputs": ["Clinical effectiveness estimates", "Utility weights and quality-of-life data", "Unit costs and resource use", "Discount rates"],
+      "outputs": ["Incremental cost-effectiveness ratios", "Cost-effectiveness acceptability curves", "Value of information estimates"],
+      "toolIds": ["tool-r", "tool-numpy", "tool-simpy"]
+    }
+  ],
+  "keywords": ["clinical prediction", "medical imaging", "real-world evidence", "pharmacokinetics", "health economics"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

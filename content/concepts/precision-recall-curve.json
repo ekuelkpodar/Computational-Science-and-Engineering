@@ -1,0 +1,76 @@
+{
+  "id": "concept-precision-recall-curve",
+  "slug": "precision-recall-curve",
+  "name": "Precision–recall curve",
+  "aliases": [
+    "PR curve",
+    "Average precision",
+    "PR-AUC"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-fraud-detection",
+    "discipline-computational-anomaly-detection"
+  ],
+  "plainDefinition": "A plot showing, as you make a detector more or less strict, how many of its alarms are real (precision) versus how many of the real cases it catches (recall).",
+  "scientificDefinition": "The precision–recall curve traces precision TP/(TP+FP) against recall TP/(TP+FN) over decision thresholds; unlike ROC curves it depends on class prevalence, making it more informative for rare-positive problems, and is summarized by average precision or area under the PR curve.",
+  "purpose": "It evaluates and compares detectors where positives are rare and false alarms are costly.",
+  "howItWorks": "Scores are sorted in decreasing order. At each threshold, true and false positives above it are counted to compute precision and recall. Plotting all thresholds yields the curve; the no-skill baseline is a horizontal line at the positive rate. Operating points are chosen from the curve according to review capacity or required recall.",
+  "whyItMatters": "ROC curves can look excellent for imbalanced problems even when most alerts are false; PR curves expose that operational reality.",
+  "example": "Two intrusion detectors with similar ROC AUC differ greatly in precision at 80% recall — 40% versus 5% — which determines analyst workload.",
+  "industryIds": [
+    "industry-cybersecurity",
+    "industry-banking",
+    "industry-healthcare"
+  ],
+  "relatedConceptIds": [
+    "concept-receiver-operating-characteristic-curve",
+    "concept-class-imbalance",
+    "concept-sensitivity-and-specificity"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Precision, recall and average precision",
+    "latex": "P = \\frac{TP}{TP+FP}, \\quad R = \\frac{TP}{TP+FN}, \\quad \\mathrm{AP} = \\sum_{k} (R_k - R_{k-1}) P_k",
+    "description": "Average precision summarizes the curve as a recall-weighted mean of precision at each threshold.",
+    "variables": [
+      {
+        "symbol": "TP, FP, FN",
+        "meaning": "true positives, false positives, false negatives"
+      },
+      {
+        "symbol": "P_k, R_k",
+        "meaning": "precision and recall at the k-th threshold"
+      }
+    ]
+  },
+  "limitations": "Values depend on prevalence, so curves from datasets with different base rates are not directly comparable; linear interpolation between points overestimates area.",
+  "references": [
+    {
+      "title": "The relationship between Precision-Recall and ROC curves",
+      "authors": [
+        "Jesse Davis",
+        "Mark Goadrich"
+      ],
+      "year": 2006,
+      "type": "article",
+      "venue": "Proceedings of the 23rd International Conference on Machine Learning",
+      "doi": "10.1145/1143844.1143874",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "precision",
+    "recall",
+    "average precision",
+    "evaluation",
+    "imbalanced classification"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

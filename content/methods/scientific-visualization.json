@@ -1,0 +1,247 @@
+{
+  "id": "method-scientific-visualization",
+  "number": 40,
+  "slug": "scientific-visualization",
+  "name": "Scientific visualization",
+  "icon": "Eye",
+  "definition": "Scientific visualization transforms numerical data from simulations, experiments and observations into visual representations—plots, isosurfaces, volume renderings, flow visualizations and interactive views—that reveal structure, support analysis and communicate results accurately.",
+  "whatItDoes": "Visualization maps data attributes to visual channels (position, color, size, opacity) through a pipeline of filtering, mapping and rendering. Scientific visualization handles scalar, vector and tensor fields on meshes: contouring and isosurfaces, slicing, direct volume rendering with transfer functions, streamlines and line integral convolution for flows, and glyphs for tensors. Information visualization techniques show high-dimensional and relational data. Perceptually uniform colormaps, honest scales and interactivity matter, and at extreme scale in situ visualization processes data while simulations run because writing everything to disk is impossible.",
+  "whenToUse": [
+    "Large simulation or measurement data sets need to be explored to find features, errors or patterns",
+    "Results must be communicated to colleagues, decision makers or the public",
+    "Debugging simulations by inspecting fields, meshes and convergence behavior",
+    "Spatial or temporal structure (vortices, shocks, anatomical structures) must be identified"
+  ],
+  "whenNotToUse": [
+    "A precise numerical answer is required; visual impressions are not a substitute for quantitative analysis",
+    "Data have not been checked for quality; visualization can lend false authority to flawed data",
+    "Encodings that distort perception (rainbow colormaps, truncated axes, 3D bar charts) would mislead the audience"
+  ],
+  "requiredData": [
+    "Data arrays with mesh or coordinate information",
+    "Metadata: units, variables, time steps",
+    "Analysis questions guiding encodings",
+    "Rendering resources (GPU, display)"
+  ],
+  "assumptions": [
+    "Chosen visual encodings are perceptually appropriate (e.g. perceptually uniform colormaps, aligned scales)",
+    "Interpolation and filtering do not introduce artifacts mistaken for features",
+    "Viewers can interpret the encodings, supported by legends and annotations"
+  ],
+  "mathematicalFoundationIds": [
+    "math-linear-algebra",
+    "math-differential-geometry",
+    "math-vector-calculus",
+    "math-topology",
+    "math-statistics"
+  ],
+  "costConsiderations": "Interactive rendering of billions of cells requires parallel rendering (distributed ParaView/VisIt servers), level-of-detail and GPU ray casting. I/O is often the bottleneck, motivating in situ and in transit visualization (Catalyst, Ascent) that render during the simulation. Animations multiply rendering cost by frame count; web-based interactive charts must limit data volumes or aggregate on the server.",
+  "outputs": [
+    "Plots and charts",
+    "Isosurfaces, slices and contour maps",
+    "Volume renderings and animations",
+    "Flow visualizations (streamlines, pathlines, LIC)",
+    "Interactive dashboards and 3D scenes"
+  ],
+  "applications": [
+    "Visualizing CFD results such as vortices and pressure fields around vehicles",
+    "Medical imaging 3D reconstruction for surgical planning",
+    "Climate and weather data maps and animations",
+    "Astrophysical simulation volume rendering",
+    "Molecular structure and dynamics visualization",
+    "Exploratory analysis of high-dimensional experimental data"
+  ],
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-aerospace",
+    "industry-healthcare",
+    "industry-weather-forecasting",
+    "industry-media-and-entertainment",
+    "industry-oil-and-gas",
+    "industry-education"
+  ],
+  "toolIds": [
+    "tool-paraview",
+    "tool-vtk",
+    "tool-pyvista",
+    "tool-matplotlib",
+    "tool-plotly",
+    "tool-d3",
+    "tool-yt",
+    "tool-3d-slicer",
+    "tool-cartopy",
+    "tool-pymol"
+  ],
+  "educationalExamples": [
+    "Plot the same temperature field with a rainbow and a perceptually uniform colormap and discuss which features appear or disappear",
+    "Load a CFD result in ParaView, extract a pressure isosurface and trace streamlines from a seed line",
+    "Volume-render a CT scan in 3D Slicer and tune the transfer function to reveal bone and soft tissue"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-isosurface-extraction",
+      "name": "Isosurface extraction",
+      "description": "Extracts surfaces of constant value from 3D scalar fields with marching cubes or dual contouring.",
+      "useCase": "Showing boundaries of organs, flames or density structures",
+      "complexity": "O(cells)"
+    },
+    {
+      "id": "algorithm-direct-volume-rendering",
+      "name": "Direct volume rendering",
+      "description": "Casts rays through a volume, mapping values to color and opacity with transfer functions and compositing along each ray, without extracting surfaces.",
+      "useCase": "Medical imaging and astrophysical density fields"
+    },
+    {
+      "id": "algorithm-streamline-integration",
+      "name": "Streamlines, pathlines and streaklines",
+      "description": "Integrate particle paths through steady or unsteady vector fields with Runge–Kutta methods to depict flow structure.",
+      "useCase": "Aerodynamics, ocean currents, blood flow"
+    },
+    {
+      "id": "algorithm-line-integral-convolution",
+      "name": "Line integral convolution",
+      "description": "Convolves a noise texture along streamlines to produce dense texture images of 2D vector fields.",
+      "useCase": "Dense depiction of flow direction"
+    },
+    {
+      "id": "algorithm-tensor-glyphs",
+      "name": "Tensor glyphs and hyperstreamlines",
+      "description": "Represent symmetric tensors with ellipsoids or superquadric glyphs, or trace along eigenvectors.",
+      "useCase": "Stress fields and diffusion tensor MRI"
+    },
+    {
+      "id": "algorithm-perceptual-colormap-design",
+      "name": "Perceptually uniform colormap design",
+      "description": "Designs colormaps (e.g. viridis, cividis, diverging maps) with uniform perceptual steps in CIELAB-like spaces and colorblind safety.",
+      "useCase": "Avoiding misleading color encodings"
+    },
+    {
+      "id": "algorithm-dimensionality-reduction-visualization",
+      "name": "High-dimensional data visualization",
+      "description": "Parallel coordinates, scatterplot matrices and embeddings such as t-SNE or UMAP show structure in many-variable data.",
+      "useCase": "Exploring parameter studies and omics data"
+    },
+    {
+      "id": "algorithm-in-situ-visualization",
+      "name": "In situ visualization",
+      "description": "Renders or extracts features while the simulation runs, avoiding expensive full-data output.",
+      "useCase": "Exascale simulations where I/O is the bottleneck"
+    },
+    {
+      "id": "algorithm-topological-feature-extraction",
+      "name": "Topology-based feature extraction",
+      "description": "Uses critical points, contour trees and Morse–Smale complexes to segment and simplify scalar fields.",
+      "useCase": "Identifying and tracking features in large data"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-computational-geometry",
+    "method-topological-data-analysis",
+    "method-spatial-modeling",
+    "method-signal-processing",
+    "method-machine-learning"
+  ],
+  "equations": [
+    {
+      "name": "Volume rendering integral (emission–absorption)",
+      "latex": "I = \\int_{0}^{D} c(s)\\, \\tau(s)\\, \\exp\\!\\Big( -\\int_{0}^{s} \\tau(t)\\, dt \\Big)\\, ds",
+      "description": "Pixel intensity accumulates emitted color along a ray, attenuated by absorption between the sample and the eye; discretized as front-to-back alpha compositing.",
+      "variables": [
+        {
+          "symbol": "c(s)",
+          "meaning": "emitted color at distance s"
+        },
+        {
+          "symbol": "\\tau(s)",
+          "meaning": "extinction coefficient from the transfer function"
+        },
+        {
+          "symbol": "D",
+          "meaning": "ray length"
+        }
+      ]
+    },
+    {
+      "name": "Streamline definition",
+      "latex": "\\frac{d\\mathbf{x}(s)}{ds} = \\mathbf{v}(\\mathbf{x}(s))",
+      "description": "A streamline is everywhere tangent to the velocity field at a fixed instant and is computed by numerical integration from seed points.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{v}",
+          "meaning": "vector field"
+        },
+        {
+          "symbol": "\\mathbf{x}(s)",
+          "meaning": "position along the streamline"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "The Visualization Toolkit: An Object-Oriented Approach to 3D Graphics",
+      "authors": [
+        "Will Schroeder",
+        "Ken Martin",
+        "Bill Lorensen"
+      ],
+      "year": 2006,
+      "type": "book",
+      "publisher": "Kitware"
+    },
+    {
+      "title": "The Visualization Handbook",
+      "authors": [
+        "Charles D. Hansen",
+        "Chris R. Johnson"
+      ],
+      "year": 2005,
+      "type": "book",
+      "publisher": "Elsevier Butterworth-Heinemann"
+    },
+    {
+      "title": "Visualization Analysis and Design",
+      "authors": [
+        "Tamara Munzner"
+      ],
+      "year": 2014,
+      "type": "book",
+      "publisher": "CRC Press"
+    },
+    {
+      "title": "Display of surfaces from volume data",
+      "authors": [
+        "Marc Levoy"
+      ],
+      "year": 1988,
+      "type": "article",
+      "venue": "IEEE Computer Graphics and Applications",
+      "peerReviewed": true,
+      "doi": "10.1109/38.511"
+    },
+    {
+      "title": "Imaging vector fields using line integral convolution",
+      "authors": [
+        "Brian Cabral",
+        "Leith Casey Leedom"
+      ],
+      "year": 1993,
+      "type": "article",
+      "venue": "Proceedings of SIGGRAPH '93",
+      "peerReviewed": true,
+      "doi": "10.1145/166117.166151"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "visualization",
+    "volume rendering",
+    "isosurface",
+    "flow visualization",
+    "colormaps",
+    "ParaView"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

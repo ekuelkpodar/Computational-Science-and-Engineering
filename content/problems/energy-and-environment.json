@@ -1,0 +1,1736 @@
+[
+  {
+    "id": "problem-reduce-energy-consumption",
+    "slug": "reduce-energy-consumption",
+    "title": "Reduce energy consumption",
+    "theme": "energy-and-environment",
+    "description": "Find where and how a building, campus, factory or fleet uses energy, establish a reliable baseline, and identify and verify the measures—insulation, HVAC upgrades, controls, scheduling, equipment replacement—that cut consumption and cost the most. Combines physics-based energy simulation with data-driven analysis of meter data.",
+    "synonyms": [
+      "energy efficiency analysis",
+      "How can I cut my building's energy use?",
+      "reduce electricity bills",
+      "energy audit modeling",
+      "building energy retrofit analysis",
+      "energy savings measurement",
+      "lower energy consumption in a factory"
+    ],
+    "keywords": [
+      "energy efficiency",
+      "baseline",
+      "retrofit",
+      "HVAC",
+      "measurement and verification",
+      "building simulation"
+    ],
+    "disciplineIds": [
+      "discipline-computational-building-performance",
+      "discipline-computational-building-science",
+      "discipline-computational-energy-systems",
+      "discipline-computational-sustainability",
+      "discipline-computational-energy-systems-optimization"
+    ],
+    "methodIds": [
+      "method-numerical-methods",
+      "method-machine-learning",
+      "method-mathematical-optimization"
+    ],
+    "approaches": [
+      "Build a whole-building energy simulation, calibrate it to meter data, and evaluate retrofit measures.",
+      "Fit data-driven baseline models (temperature-dependent regression) to metered data to quantify savings after interventions.",
+      "Disaggregate consumption by end use and benchmark against similar facilities to find waste."
+    ],
+    "algorithms": [
+      "Whole-building heat-balance simulation (EnergyPlus)",
+      "Change-point regression baselines (ASHRAE Guideline 14 style)",
+      "Gradient-boosting baseline models on interval meter data",
+      "Multi-objective retrofit optimization with genetic algorithms"
+    ],
+    "inputs": [
+      "Interval meter data (electricity, gas, heat)",
+      "Building geometry, construction and systems",
+      "Weather data",
+      "Occupancy schedules and equipment inventories"
+    ],
+    "outputs": [
+      "Energy baseline and end-use breakdown",
+      "Ranked retrofit measures with savings and payback",
+      "Verified savings after implementation"
+    ],
+    "dataRequirements": "At least a year of hourly or 15-minute meter data with matching weather; building documentation for physics-based models; post-retrofit data for verification.",
+    "toolIds": [
+      "tool-energyplus",
+      "tool-ladybug-tools",
+      "tool-scikit-learn",
+      "tool-pandas",
+      "tool-pymoo"
+    ],
+    "metrics": [
+      "Energy use intensity (kWh/m2/yr)",
+      "CV(RMSE) and NMBE of calibrated models",
+      "Verified savings and payback period",
+      "CO2 emissions reduction"
+    ],
+    "limitations": [
+      "Occupant behavior strongly affects actual savings and is hard to predict.",
+      "Uncalibrated simulation models commonly over- or under-predict savings.",
+      "Rebound effects can erode savings."
+    ],
+    "exampleProject": "A university estates team calibrates EnergyPlus models of five campus buildings to hourly meter data, evaluates LED lighting, heat-pump and envelope retrofits with a genetic algorithm for cost-optimal packages, and verifies savings with regression baselines after installation.",
+    "alternatives": [
+      "Walk-through energy audits with rule-of-thumb savings",
+      "Behavior-change campaigns without modeling"
+    ],
+    "industryIds": [
+      "industry-commercial-real-estate",
+      "industry-industrial-manufacturing",
+      "industry-energy",
+      "industry-architecture"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-forecast-solar-and-wind-power-output",
+    "slug": "forecast-solar-and-wind-power-output",
+    "title": "Forecast solar and wind power output",
+    "theme": "energy-and-environment",
+    "description": "Predict how much electricity solar panels or wind turbines will produce from minutes to days ahead, so that grid operators and plant owners can schedule reserves, trade in markets and manage storage. Forecasts combine numerical weather prediction, physical plant models, satellite or sky imagery and statistical learning.",
+    "synonyms": [
+      "renewable energy forecasting",
+      "solar power forecasting",
+      "How much power will my wind farm produce tomorrow?",
+      "PV output prediction",
+      "wind power prediction",
+      "variable generation forecasting"
+    ],
+    "keywords": [
+      "solar forecasting",
+      "wind forecasting",
+      "numerical weather prediction",
+      "power curve",
+      "probabilistic forecast"
+    ],
+    "disciplineIds": [
+      "discipline-computational-renewable-energy",
+      "discipline-computational-solar-engineering",
+      "discipline-computational-wind-energy",
+      "discipline-numerical-weather-prediction"
+    ],
+    "methodIds": [
+      "method-time-series-modeling",
+      "method-machine-learning",
+      "method-data-assimilation"
+    ],
+    "approaches": [
+      "Convert numerical weather prediction outputs to power through physical models (irradiance transposition, power curves).",
+      "Post-process weather forecasts with machine learning trained on historical plant output.",
+      "Use satellite or sky-camera cloud motion for minutes-to-hours-ahead solar nowcasting."
+    ],
+    "algorithms": [
+      "Clear-sky models and irradiance transposition (e.g. Perez)",
+      "Turbine power curve modeling",
+      "Gradient boosting / neural network post-processing of NWP",
+      "Analog ensemble forecasting",
+      "Quantile regression for probabilistic forecasts"
+    ],
+    "inputs": [
+      "Numerical weather prediction outputs",
+      "Historical plant production and availability",
+      "Plant configuration (tilt, turbines, inverters)",
+      "Satellite or sky-camera imagery"
+    ],
+    "outputs": [
+      "Point and probabilistic power forecasts",
+      "Ramp event warnings",
+      "Aggregated regional forecasts"
+    ],
+    "dataRequirements": "Clean historical production data with curtailment and outages flagged, aligned with archived NWP forecasts covering at least a year.",
+    "toolIds": [
+      "tool-pvlib",
+      "tool-lightgbm",
+      "tool-xarray",
+      "tool-metpy"
+    ],
+    "metrics": [
+      "Normalized RMSE and MAE",
+      "Skill score versus persistence",
+      "Pinball loss / CRPS",
+      "Ramp detection accuracy"
+    ],
+    "limitations": [
+      "Forecast skill is limited by weather forecast accuracy, especially for convective clouds.",
+      "Curtailment and outages contaminate training data.",
+      "New plants lack history."
+    ],
+    "exampleProject": "A solar developer forecasts day-ahead hourly output for a 50 MW plant by running NWP irradiance through pvlib and correcting with a LightGBM model trained on two years of plant data, providing quantile forecasts to its trading desk.",
+    "alternatives": [
+      "Persistence and climatology baselines",
+      "Purchasing forecasts from specialised vendors"
+    ],
+    "industryIds": [
+      "industry-renewable-energy",
+      "industry-electricity",
+      "industry-weather-forecasting"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-schedule-power-plants-to-meet-demand-at-least-cost",
+    "slug": "schedule-power-plants-to-meet-demand-at-least-cost",
+    "title": "Schedule power plants to meet demand at least cost",
+    "theme": "energy-and-environment",
+    "description": "Decide which generating units to switch on and how much each should produce hour by hour so that electricity demand and reserve requirements are met at minimum cost, respecting ramp rates, minimum up/down times and transmission limits. Unit commitment and economic dispatch are the daily core of power system operations and market clearing.",
+    "synonyms": [
+      "unit commitment",
+      "economic dispatch",
+      "How do grid operators decide which power plants to run?",
+      "power generation scheduling",
+      "optimal dispatch",
+      "day-ahead market clearing"
+    ],
+    "keywords": [
+      "unit commitment",
+      "economic dispatch",
+      "mixed-integer programming",
+      "reserves",
+      "optimal power flow"
+    ],
+    "disciplineIds": [
+      "discipline-computational-power-systems",
+      "discipline-computational-energy-systems-optimization",
+      "discipline-computational-electrical-grid-modeling",
+      "discipline-computational-operations-research"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-stochastic-modeling"
+    ],
+    "approaches": [
+      "Formulate unit commitment as a mixed-integer linear program with network constraints.",
+      "Use stochastic or robust unit commitment with renewable output scenarios.",
+      "Solve economic dispatch as a linear or quadratic program, or DC optimal power flow for network-constrained dispatch."
+    ],
+    "algorithms": [
+      "Mixed-integer linear programming unit commitment",
+      "DC optimal power flow",
+      "Lagrangian relaxation",
+      "Stochastic unit commitment with scenarios",
+      "Benders decomposition"
+    ],
+    "inputs": [
+      "Load and renewable forecasts",
+      "Generator costs and technical constraints",
+      "Transmission network data",
+      "Reserve requirements"
+    ],
+    "outputs": [
+      "Commitment and dispatch schedules",
+      "System cost and marginal prices",
+      "Reserve allocation"
+    ],
+    "dataRequirements": "Accurate generator technical and cost parameters, network data and forecasts; uncertainty data for stochastic formulations.",
+    "toolIds": [
+      "tool-pypsa",
+      "tool-pyomo",
+      "tool-gurobi",
+      "tool-highs",
+      "tool-matpower"
+    ],
+    "metrics": [
+      "Total operating cost",
+      "Load shedding and reserve shortfalls",
+      "Solve time",
+      "Renewable curtailment"
+    ],
+    "limitations": [
+      "Large networks with many units are computationally demanding.",
+      "Deterministic schedules handle forecast errors poorly.",
+      "AC power-flow physics is approximated."
+    ],
+    "exampleProject": "A national grid study uses PyPSA to solve hourly unit commitment with DC network constraints for a year with high wind penetration, comparing curtailment and costs with and without additional flexible gas units.",
+    "alternatives": [
+      "Merit-order stacking without network or intertemporal constraints",
+      "Rule-based dispatch by operators"
+    ],
+    "industryIds": [
+      "industry-electricity",
+      "industry-energy",
+      "industry-renewable-energy"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-plan-leastcost-decarbonization-of-an-energy-system",
+    "slug": "plan-leastcost-decarbonization-of-an-energy-system",
+    "title": "Plan least-cost decarbonization of an energy system",
+    "theme": "energy-and-environment",
+    "description": "Determine which generation, storage, transmission and demand-side technologies to build over coming decades to meet emissions targets and reliability at minimum total cost. Capacity expansion models co-optimise investment and operation across many hours to capture renewable variability and sector coupling.",
+    "synonyms": [
+      "capacity expansion planning",
+      "energy system optimization",
+      "What is the cheapest path to net zero for our grid?",
+      "energy transition modeling",
+      "generation expansion planning",
+      "decarbonization pathway modeling"
+    ],
+    "keywords": [
+      "capacity expansion",
+      "decarbonization",
+      "net zero",
+      "sector coupling",
+      "energy system model"
+    ],
+    "disciplineIds": [
+      "discipline-computational-energy-systems",
+      "discipline-computational-energy-systems-optimization",
+      "discipline-computational-energy-economics",
+      "discipline-computational-power-engineering"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-uncertainty-quantification",
+      "method-system-dynamics"
+    ],
+    "approaches": [
+      "Build linear capacity expansion models with representative hourly time slices across years.",
+      "Couple power, heat, transport and hydrogen sectors in one optimization.",
+      "Explore near-optimal alternatives and parametric uncertainty instead of a single least-cost plan."
+    ],
+    "algorithms": [
+      "Linear programming capacity expansion",
+      "Time-series aggregation (representative days, clustering)",
+      "Modeling to generate alternatives (MGA)",
+      "Myopic versus perfect-foresight multi-period optimization"
+    ],
+    "inputs": [
+      "Demand projections",
+      "Technology costs and performance",
+      "Renewable resource time series",
+      "Policy constraints and emission targets",
+      "Existing assets and network"
+    ],
+    "outputs": [
+      "Optimal capacity mix over time",
+      "Total system cost and emissions",
+      "Storage, transmission and flexibility needs"
+    ],
+    "dataRequirements": "Hourly demand and renewable profiles for multiple weather years, technology cost projections with ranges, and network data at suitable spatial aggregation.",
+    "toolIds": [
+      "tool-pypsa",
+      "tool-pyomo",
+      "tool-highs",
+      "tool-gurobi"
+    ],
+    "metrics": [
+      "Total system cost",
+      "Emissions trajectory",
+      "Reliability metrics (unserved energy)",
+      "Sensitivity of results to cost assumptions"
+    ],
+    "limitations": [
+      "Results depend heavily on technology cost assumptions.",
+      "Perfect foresight overstates coordination.",
+      "Temporal and spatial aggregation can hide flexibility needs."
+    ],
+    "exampleProject": "A national energy agency uses PyPSA to compare pathways to a 2050 net-zero power sector across five weather years, finding the storage and interconnector capacity required under different nuclear and hydrogen cost assumptions.",
+    "alternatives": [
+      "Simulation of hand-designed scenarios",
+      "Integrated assessment models with coarse energy detail"
+    ],
+    "industryIds": [
+      "industry-energy",
+      "industry-electricity",
+      "industry-government",
+      "industry-climate-technology"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-size-and-operate-battery-energy-storage",
+    "slug": "size-and-operate-battery-energy-storage",
+    "title": "Size and operate battery energy storage",
+    "theme": "energy-and-environment",
+    "description": "Decide how large a battery should be (power and energy) and when to charge and discharge it to maximise value from price arbitrage, peak shaving, renewable firming or ancillary services, while accounting for efficiency losses and degradation. Sizing and operation must be optimised together because value depends on dispatch.",
+    "synonyms": [
+      "battery storage optimization",
+      "energy storage sizing",
+      "How big should my battery be?",
+      "battery dispatch scheduling",
+      "peak shaving with batteries",
+      "storage arbitrage optimization"
+    ],
+    "keywords": [
+      "energy storage",
+      "battery dispatch",
+      "arbitrage",
+      "peak shaving",
+      "degradation"
+    ],
+    "disciplineIds": [
+      "discipline-computational-energy-storage",
+      "discipline-computational-energy-systems-optimization",
+      "discipline-computational-battery-science",
+      "discipline-computational-power-systems"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-stochastic-modeling",
+      "method-control-theory"
+    ],
+    "approaches": [
+      "Optimise dispatch with linear programming over price or load profiles and evaluate sizes by repeated optimization.",
+      "Use stochastic dynamic programming or model predictive control for real-time operation under uncertain prices.",
+      "Include degradation costs via cycle counting or simplified ageing models."
+    ],
+    "algorithms": [
+      "Linear and mixed-integer dispatch optimization",
+      "Model predictive control",
+      "Stochastic dual dynamic programming",
+      "Rainflow cycle counting for degradation",
+      "Reinforcement learning dispatch policies"
+    ],
+    "inputs": [
+      "Price, load and generation time series",
+      "Battery technical parameters",
+      "Tariffs and market rules",
+      "Degradation characteristics"
+    ],
+    "outputs": [
+      "Optimal battery size",
+      "Charge-discharge schedules",
+      "Revenue or savings and lifetime estimates"
+    ],
+    "dataRequirements": "At least a year of interval load, generation and price data at the market's time resolution, plus battery cost and degradation parameters.",
+    "toolIds": [
+      "tool-pyomo",
+      "tool-cvxpy",
+      "tool-pybamm",
+      "tool-system-advisor-model"
+    ],
+    "metrics": [
+      "Net present value",
+      "Peak demand reduction",
+      "Revenue per MWh of capacity",
+      "Equivalent full cycles"
+    ],
+    "limitations": [
+      "Perfect-foresight optimization overstates achievable revenue.",
+      "Degradation models are simplified.",
+      "Market rules and price patterns change over the asset life."
+    ],
+    "exampleProject": "A commercial site with rooftop solar evaluates battery sizes from 100 to 1,000 kWh using a year of 15-minute load and tariff data, optimising dispatch for demand-charge reduction in Pyomo and comparing net present values.",
+    "alternatives": [
+      "Rule-based charging (charge from surplus solar, discharge at peak)",
+      "Vendor sizing tools with simplified assumptions"
+    ],
+    "industryIds": [
+      "industry-electricity",
+      "industry-renewable-energy",
+      "industry-commercial-real-estate",
+      "industry-industrial-manufacturing"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-analyze-power-flow-and-voltage-in-an-electric-grid",
+    "slug": "analyze-power-flow-and-voltage-in-an-electric-grid",
+    "title": "Analyze power flow and voltage in an electric grid",
+    "theme": "energy-and-environment",
+    "description": "Compute how power flows through transmission and distribution lines, the resulting voltages and losses, and whether limits are violated under different load, generation and contingency conditions—especially as rooftop solar, heat pumps and EV chargers change distribution grids. Power flow is the core calculation of grid planning and operation.",
+    "synonyms": [
+      "power flow analysis",
+      "load flow study",
+      "Can my distribution grid handle more solar panels?",
+      "hosting capacity analysis",
+      "voltage analysis",
+      "grid contingency analysis"
+    ],
+    "keywords": [
+      "power flow",
+      "Newton-Raphson",
+      "hosting capacity",
+      "voltage limits",
+      "contingency"
+    ],
+    "disciplineIds": [
+      "discipline-computational-power-systems",
+      "discipline-computational-electrical-grid-modeling",
+      "discipline-computational-power-engineering",
+      "discipline-numerical-linear-algebra"
+    ],
+    "methodIds": [
+      "method-numerical-methods",
+      "method-linear-algebra",
+      "method-monte-carlo-simulation"
+    ],
+    "approaches": [
+      "Solve AC power flow with Newton-Raphson for given operating points.",
+      "Run time-series power flow over a year to assess voltage and thermal violations.",
+      "Estimate hosting capacity by Monte Carlo placement of distributed generation."
+    ],
+    "algorithms": [
+      "Newton-Raphson AC power flow",
+      "Fast decoupled load flow",
+      "Backward-forward sweep for radial distribution feeders",
+      "DC power flow approximation",
+      "N-1 contingency screening"
+    ],
+    "inputs": [
+      "Network topology and line parameters",
+      "Loads and generation profiles",
+      "Transformer and voltage control settings"
+    ],
+    "outputs": [
+      "Bus voltages and line loadings",
+      "Losses",
+      "Limit violations and hosting capacity"
+    ],
+    "dataRequirements": "Accurate network models (impedances, phases, transformer taps), which are often incomplete for low-voltage grids; load profiles per customer or class.",
+    "toolIds": [
+      "tool-pandapower",
+      "tool-opendss",
+      "tool-matpower",
+      "tool-gridlab-d"
+    ],
+    "metrics": [
+      "Voltage deviation",
+      "Line loading percentage",
+      "Losses",
+      "Hosting capacity (kW)"
+    ],
+    "limitations": [
+      "Distribution network data are often inaccurate.",
+      "Unbalanced three-phase networks need specialised solvers.",
+      "Steady-state analysis does not capture dynamic stability."
+    ],
+    "exampleProject": "A distribution utility uses pandapower time-series simulations on 200 low-voltage feeders to estimate how many rooftop PV systems each can host before voltage limits are exceeded, guiding reinforcement investment.",
+    "alternatives": [
+      "Rule-of-thumb hosting limits per transformer",
+      "Field measurements and monitoring"
+    ],
+    "industryIds": [
+      "industry-electricity",
+      "industry-renewable-energy",
+      "industry-smart-cities"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-model-air-pollution-dispersion",
+    "slug": "model-air-pollution-dispersion",
+    "title": "Model air pollution dispersion",
+    "theme": "energy-and-environment",
+    "description": "Predict how pollutants emitted by chimneys, traffic, wildfires or accidental releases are transported and diluted by wind and turbulence, and chemically transformed, to estimate concentrations where people live. Dispersion modeling supports permitting, health impact studies and emergency response.",
+    "synonyms": [
+      "air quality modeling",
+      "pollutant dispersion",
+      "Where will the smoke from this chimney go?",
+      "plume dispersion modeling",
+      "urban air pollution simulation",
+      "chemical release modeling"
+    ],
+    "keywords": [
+      "dispersion",
+      "Gaussian plume",
+      "chemical transport model",
+      "air quality",
+      "emissions"
+    ],
+    "disciplineIds": [
+      "discipline-computational-pollution-modeling",
+      "discipline-computational-atmospheric-chemistry",
+      "discipline-computational-environmental-modeling",
+      "discipline-computational-environmental-health"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-numerical-methods",
+      "method-data-assimilation"
+    ],
+    "approaches": [
+      "Use Gaussian plume or puff models for single sources and regulatory screening.",
+      "Run Eulerian chemical transport models for regional air quality with photochemistry.",
+      "Use CFD for complex urban geometries and street canyons."
+    ],
+    "algorithms": [
+      "Gaussian plume and puff models",
+      "Lagrangian particle dispersion",
+      "Eulerian advection-diffusion-reaction solvers",
+      "Large-eddy simulation for urban flow",
+      "Data assimilation of monitoring data"
+    ],
+    "inputs": [
+      "Emission inventories or source parameters",
+      "Meteorological fields",
+      "Terrain and building geometry",
+      "Monitoring station data"
+    ],
+    "outputs": [
+      "Concentration maps over time",
+      "Exposure estimates",
+      "Source contributions"
+    ],
+    "dataRequirements": "Emission inventories with spatial and temporal detail and meteorological data (often from WRF); monitoring data for evaluation.",
+    "toolIds": [
+      "tool-wrf",
+      "tool-openfoam",
+      "tool-xarray",
+      "tool-geopandas"
+    ],
+    "metrics": [
+      "Fractional bias",
+      "Normalized mean square error",
+      "Fraction within factor of two of observations"
+    ],
+    "limitations": [
+      "Emission inventories are uncertain.",
+      "Simple plume models fail in complex terrain and low wind.",
+      "Chemistry models are computationally heavy."
+    ],
+    "exampleProject": "A city environmental agency couples WRF meteorology with a street-scale dispersion model to map NO2 concentrations and evaluate a proposed low-emission zone against monitoring stations.",
+    "alternatives": [
+      "Land-use regression from monitoring data",
+      "Low-cost sensor networks with spatial interpolation"
+    ],
+    "industryIds": [
+      "industry-environmental-services",
+      "industry-government",
+      "industry-public-health",
+      "industry-smart-cities"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-predict-flood-extent-and-depth",
+    "slug": "predict-flood-extent-and-depth",
+    "title": "Predict flood extent and depth",
+    "theme": "energy-and-environment",
+    "description": "Simulate how rainfall, river flows or storm surge translate into flooding—where water goes, how deep and how fast—to map flood hazard, design defences and issue warnings. Flood modeling couples hydrology (runoff generation) with hydraulics (flow over channels and floodplains).",
+    "synonyms": [
+      "flood modeling",
+      "flood inundation mapping",
+      "Will my neighborhood flood in a big storm?",
+      "river flood simulation",
+      "flood risk mapping",
+      "hydraulic flood modeling"
+    ],
+    "keywords": [
+      "flood",
+      "inundation",
+      "hydraulic model",
+      "shallow water equations",
+      "hydrology"
+    ],
+    "disciplineIds": [
+      "discipline-computational-hydrology",
+      "discipline-computational-hydraulic-engineering",
+      "discipline-computational-disaster-science",
+      "discipline-climate-risk-modeling"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-numerical-methods",
+      "method-spatial-modeling"
+    ],
+    "approaches": [
+      "Run rainfall-runoff hydrological models to produce inflow hydrographs.",
+      "Solve 1D/2D shallow water equations over channels and floodplains on a digital elevation model.",
+      "Use ensembles of rainfall forecasts or design storms to produce probabilistic flood maps."
+    ],
+    "algorithms": [
+      "Shallow water equation finite volume solvers",
+      "Diffusion-wave approximations",
+      "Rainfall-runoff models (e.g. unit hydrograph, conceptual models)",
+      "Ensemble flood forecasting"
+    ],
+    "inputs": [
+      "Digital elevation model and channel geometry",
+      "Rainfall or river flow inputs",
+      "Land cover and roughness",
+      "Defence and drainage infrastructure"
+    ],
+    "outputs": [
+      "Flood extent, depth and velocity maps",
+      "Flood hydrographs at key points",
+      "Hazard maps for return periods"
+    ],
+    "dataRequirements": "High-resolution terrain (lidar), channel surveys, gauged flows for calibration and records of past flood extents for validation.",
+    "toolIds": [
+      "tool-hec-ras",
+      "tool-swat",
+      "tool-qgis",
+      "tool-rasterio"
+    ],
+    "metrics": [
+      "Critical success index of flood extent",
+      "Peak water level error",
+      "Nash-Sutcliffe efficiency for flows"
+    ],
+    "limitations": [
+      "Terrain errors and missing structures strongly affect results.",
+      "2D models at city scale are computationally expensive.",
+      "Uncertainty in extreme rainfall estimates dominates design flood maps."
+    ],
+    "exampleProject": "A county engineering team builds a 2D HEC-RAS model of a river town using lidar terrain, calibrates it to a recent flood's high-water marks, and maps 1-in-100-year inundation with and without a proposed levee.",
+    "alternatives": [
+      "Simple bathtub or height-above-nearest-drainage mapping",
+      "Historical flood records"
+    ],
+    "industryIds": [
+      "industry-civil-engineering",
+      "industry-insurance",
+      "industry-government",
+      "industry-water-and-wastewater"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-model-groundwater-flow-and-contamination",
+    "slug": "model-groundwater-flow-and-contamination",
+    "title": "Model groundwater flow and contamination",
+    "theme": "energy-and-environment",
+    "description": "Simulate how groundwater moves through aquifers and how contaminants from spills, landfills or agriculture travel with it, to assess water supply sustainability, delineate wellhead protection zones and design remediation. Subsurface models must handle heterogeneous, sparsely sampled geology.",
+    "synonyms": [
+      "groundwater modeling",
+      "contaminant transport",
+      "Will this spill reach the drinking water wells?",
+      "aquifer simulation",
+      "plume migration modeling",
+      "wellhead protection analysis"
+    ],
+    "keywords": [
+      "groundwater",
+      "aquifer",
+      "contaminant transport",
+      "MODFLOW",
+      "hydraulic conductivity"
+    ],
+    "disciplineIds": [
+      "discipline-computational-hydrology",
+      "discipline-computational-subsurface-science",
+      "discipline-computational-environmental-modeling",
+      "discipline-computational-geoscience"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-inverse-problems",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Build a numerical groundwater flow model and calibrate hydraulic conductivity to observed heads.",
+      "Simulate advection-dispersion-reaction transport of contaminants.",
+      "Quantify uncertainty with stochastic realisations of geology and ensemble-based calibration."
+    ],
+    "algorithms": [
+      "Finite-difference groundwater flow (MODFLOW)",
+      "Particle tracking for travel times",
+      "Advection-dispersion transport solvers",
+      "Pilot-point calibration with regularisation",
+      "Ensemble smoother data assimilation"
+    ],
+    "inputs": [
+      "Geological model and aquifer properties",
+      "Head and concentration observations",
+      "Pumping, recharge and boundary conditions",
+      "Source locations"
+    ],
+    "outputs": [
+      "Hydraulic head and flow fields",
+      "Contaminant plume predictions",
+      "Capture zones and travel times"
+    ],
+    "dataRequirements": "Borehole logs, pumping test results, head time series and concentration samples; data are typically sparse relative to heterogeneity.",
+    "toolIds": [
+      "tool-modflow",
+      "tool-flopy",
+      "tool-pymc",
+      "tool-qgis"
+    ],
+    "metrics": [
+      "Head residual RMSE",
+      "Concentration fit",
+      "Prediction uncertainty bands"
+    ],
+    "limitations": [
+      "Subsurface heterogeneity is poorly known.",
+      "Non-unique calibration fits.",
+      "Reactive processes add many uncertain parameters."
+    ],
+    "exampleProject": "An environmental consultancy uses FloPy to build a MODFLOW model of an industrial site, calibrates conductivity to well heads, and predicts with uncertainty whether a solvent plume will reach a municipal well field.",
+    "alternatives": [
+      "Analytical solutions for simple aquifers",
+      "Monitoring-only approaches"
+    ],
+    "industryIds": [
+      "industry-water-and-wastewater",
+      "industry-environmental-services",
+      "industry-mining",
+      "industry-oil-and-gas"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-measure-the-environmental-footprint-of-a-product",
+    "slug": "measure-the-environmental-footprint-of-a-product",
+    "title": "Measure the environmental footprint of a product",
+    "theme": "energy-and-environment",
+    "description": "Quantify the greenhouse gas emissions, water use, and other environmental impacts of a product or service across its life cycle—from raw material extraction through manufacturing, use and end-of-life—to identify hotspots and compare design alternatives. Life cycle assessment (LCA) is standardised in ISO 14040/14044.",
+    "synonyms": [
+      "life cycle assessment",
+      "carbon footprint calculation",
+      "What is the carbon footprint of our product?",
+      "LCA modeling",
+      "environmental impact assessment of products",
+      "cradle-to-grave analysis"
+    ],
+    "keywords": [
+      "life cycle assessment",
+      "carbon footprint",
+      "inventory",
+      "impact assessment",
+      "hotspots"
+    ],
+    "disciplineIds": [
+      "discipline-computational-sustainability",
+      "discipline-computational-environmental-modeling",
+      "discipline-computational-industrial-engineering",
+      "discipline-computational-environmental-economics"
+    ],
+    "methodIds": [
+      "method-linear-algebra",
+      "method-uncertainty-quantification",
+      "method-network-modeling"
+    ],
+    "approaches": [
+      "Build process-based life cycle inventories linking product flows to background databases.",
+      "Combine with environmentally extended input-output analysis for hybrid LCA that covers truncated supply chains.",
+      "Propagate data uncertainty with Monte Carlo sampling."
+    ],
+    "algorithms": [
+      "Matrix-based life cycle inventory calculation",
+      "Characterisation with impact assessment methods",
+      "Environmentally extended input-output analysis",
+      "Monte Carlo uncertainty propagation",
+      "Contribution and sensitivity analysis"
+    ],
+    "inputs": [
+      "Bill of materials and process data",
+      "Energy and transport data",
+      "Background inventory databases",
+      "End-of-life scenarios"
+    ],
+    "outputs": [
+      "Impact scores per functional unit",
+      "Hotspot analysis by life cycle stage",
+      "Comparison of design alternatives"
+    ],
+    "dataRequirements": "Primary data for the foreground system (materials, energy) and licensed or open background databases; clearly defined functional unit and system boundaries.",
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-pandas",
+      "tool-salib"
+    ],
+    "metrics": [
+      "kg CO2-equivalent per functional unit",
+      "Uncertainty ranges",
+      "Contribution by stage"
+    ],
+    "limitations": [
+      "Results depend on system boundaries and allocation choices.",
+      "Background data may be outdated or regionally mismatched.",
+      "Comparisons require identical functional units."
+    ],
+    "exampleProject": "A furniture manufacturer performs a cradle-to-grave LCA of an office chair, finds that aluminium base production dominates emissions, and compares recycled-aluminium and steel alternatives with Monte Carlo uncertainty.",
+    "alternatives": [
+      "Spend-based carbon accounting with emission factors",
+      "Simplified streamlined LCA tools"
+    ],
+    "industryIds": [
+      "industry-consumer-goods",
+      "industry-industrial-manufacturing",
+      "industry-climate-technology",
+      "industry-construction"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-optimize-the-layout-of-a-wind-farm",
+    "slug": "optimize-the-layout-of-a-wind-farm",
+    "title": "Optimize the layout of a wind farm",
+    "theme": "energy-and-environment",
+    "description": "Place wind turbines within a site to maximise annual energy production or minimise cost of energy, accounting for wake losses where upstream turbines reduce wind speed for downstream ones, as well as terrain, setbacks, cabling and noise constraints. Layout optimization couples wake models with combinatorial or continuous optimization.",
+    "synonyms": [
+      "wind farm layout optimization",
+      "turbine micrositing",
+      "Where should I place wind turbines?",
+      "wake loss minimization",
+      "wind farm design",
+      "annual energy production optimization"
+    ],
+    "keywords": [
+      "wind farm",
+      "wake effects",
+      "micrositing",
+      "annual energy production",
+      "layout"
+    ],
+    "disciplineIds": [
+      "discipline-computational-wind-energy",
+      "discipline-computational-optimization",
+      "discipline-computational-renewable-energy",
+      "discipline-computational-aerodynamics"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-evolutionary-computation",
+      "method-numerical-methods"
+    ],
+    "approaches": [
+      "Evaluate layouts with engineering wake models over the site's wind rose and optimise positions with gradient-based or evolutionary methods.",
+      "Use CFD or large-eddy simulation to refine wake effects in complex terrain.",
+      "Co-optimise layout with cable routing and turbine selection."
+    ],
+    "algorithms": [
+      "Jensen/Park and Gaussian wake models",
+      "Gradient-based layout optimization",
+      "Genetic algorithms and particle swarm optimization",
+      "Large-eddy simulation of wakes",
+      "Minimum spanning tree cable routing"
+    ],
+    "inputs": [
+      "Wind resource data (wind rose, Weibull parameters)",
+      "Site boundaries and constraints",
+      "Turbine power and thrust curves",
+      "Terrain and roughness"
+    ],
+    "outputs": [
+      "Turbine coordinates",
+      "Annual energy production and wake losses",
+      "Levelised cost of energy"
+    ],
+    "dataRequirements": "At least one year of on-site wind measurements correlated with long-term reference data, plus accurate terrain data for complex sites.",
+    "toolIds": [
+      "tool-pymoo",
+      "tool-openfoam",
+      "tool-scipy",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "Annual energy production",
+      "Wake loss percentage",
+      "Levelised cost of energy"
+    ],
+    "limitations": [
+      "Engineering wake models simplify complex wake physics.",
+      "Wind resource uncertainty can exceed layout gains.",
+      "Many local constraints (environmental, noise) must be encoded."
+    ],
+    "exampleProject": "An offshore wind developer optimises positions of 60 turbines with a Gaussian wake model and gradient-based optimization over a long-term wind rose, then checks the chosen layout with large-eddy simulations.",
+    "alternatives": [
+      "Regular grid layouts with spacing rules",
+      "Manual layout by experienced engineers"
+    ],
+    "industryIds": [
+      "industry-renewable-energy",
+      "industry-energy",
+      "industry-electricity"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-estimate-rooftop-solar-potential",
+    "slug": "estimate-rooftop-solar-potential",
+    "title": "Estimate rooftop solar potential",
+    "theme": "energy-and-environment",
+    "description": "Estimate how much solar energy can be generated on building rooftops across a city or region by modeling roof geometry, orientation, shading from neighboring buildings and trees, and local solar resource. Results guide incentive programs, grid planning and individual investment decisions.",
+    "synonyms": [
+      "rooftop solar potential mapping",
+      "solar cadastre",
+      "How much solar could my roof produce?",
+      "urban solar potential",
+      "PV suitability analysis",
+      "solar irradiance mapping on buildings"
+    ],
+    "keywords": [
+      "solar potential",
+      "lidar",
+      "shading",
+      "irradiance",
+      "solar cadastre"
+    ],
+    "disciplineIds": [
+      "discipline-computational-solar-engineering",
+      "discipline-computational-remote-sensing",
+      "discipline-computational-urban-science",
+      "discipline-computational-geographic-information-science"
+    ],
+    "methodIds": [
+      "method-spatial-modeling",
+      "method-computational-geometry",
+      "method-numerical-methods"
+    ],
+    "approaches": [
+      "Derive roof planes from lidar point clouds or 3D city models and compute irradiance with shading.",
+      "Simulate PV output for each suitable roof with plant performance models.",
+      "Scale results with machine learning trained on detailed analysis for areas lacking lidar."
+    ],
+    "algorithms": [
+      "Roof plane segmentation (RANSAC)",
+      "Ray-tracing and sky-view-factor shading",
+      "Hourly irradiance and PV performance modeling",
+      "Deep learning roof segmentation from aerial imagery"
+    ],
+    "inputs": [
+      "Lidar or 3D building models",
+      "Aerial or satellite imagery",
+      "Solar resource data",
+      "Building footprints"
+    ],
+    "outputs": [
+      "Annual irradiance per roof surface",
+      "Potential PV capacity and generation per building",
+      "City-wide potential maps"
+    ],
+    "dataRequirements": "High-resolution lidar or 3D city models and multi-year irradiance data; building attributes help exclude unsuitable roofs.",
+    "toolIds": [
+      "tool-pvlib",
+      "tool-ladybug-tools",
+      "tool-rasterio",
+      "tool-geopandas"
+    ],
+    "metrics": [
+      "Agreement with measured PV output",
+      "Roof segmentation accuracy",
+      "Total technical potential"
+    ],
+    "limitations": [
+      "Structural capacity and ownership constraints are not captured.",
+      "Lidar may be outdated.",
+      "Tree growth changes shading."
+    ],
+    "exampleProject": "A city energy office uses municipal lidar and pvlib to map annual PV yield for every rooftop, publishes an online solar cadastre, and identifies feeders where high potential may require grid upgrades.",
+    "alternatives": [
+      "Simple ratio of roof area times average yield",
+      "Individual site surveys by installers"
+    ],
+    "industryIds": [
+      "industry-renewable-energy",
+      "industry-smart-cities",
+      "industry-government",
+      "industry-electricity"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-downscale-climate-projections-to-local-scales",
+    "slug": "downscale-climate-projections-to-local-scales",
+    "title": "Downscale climate projections to local scales",
+    "theme": "energy-and-environment",
+    "description": "Translate coarse global climate model projections into the local, high-resolution information—temperature extremes, rainfall intensity, snowpack—needed for city planning, agriculture and infrastructure design, while correcting systematic model biases. Downscaling can be dynamical (regional models) or statistical.",
+    "synonyms": [
+      "climate downscaling",
+      "bias correction",
+      "What will the climate be like in my city in 2050?",
+      "regional climate projections",
+      "local climate change impacts",
+      "statistical downscaling"
+    ],
+    "keywords": [
+      "downscaling",
+      "bias correction",
+      "regional climate model",
+      "climate projections",
+      "quantile mapping"
+    ],
+    "disciplineIds": [
+      "discipline-regional-climate-modeling",
+      "discipline-computational-climatology",
+      "discipline-climate-risk-modeling",
+      "discipline-earth-system-modeling"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-statistical-inference",
+      "method-machine-learning"
+    ],
+    "approaches": [
+      "Run regional climate models nested within global model boundaries (dynamical downscaling).",
+      "Apply statistical relationships between large-scale predictors and local observations.",
+      "Correct biases with quantile mapping while preserving projected trends."
+    ],
+    "algorithms": [
+      "Regional climate modeling (e.g. WRF)",
+      "Quantile delta mapping",
+      "Bias correction and spatial disaggregation (BCSD)",
+      "Deep learning super-resolution downscaling"
+    ],
+    "inputs": [
+      "Global climate model outputs for scenarios",
+      "Local observations or reanalysis",
+      "High-resolution terrain"
+    ],
+    "outputs": [
+      "Local projections of climate variables",
+      "Changes in extremes and indices",
+      "Ensemble uncertainty ranges"
+    ],
+    "dataRequirements": "Long observational records for training and bias correction, and multiple global models and scenarios to represent uncertainty.",
+    "toolIds": [
+      "tool-wrf",
+      "tool-xarray",
+      "tool-cesm",
+      "tool-scikit-learn"
+    ],
+    "metrics": [
+      "Bias in historical period",
+      "Reproduction of observed extremes",
+      "Ensemble spread"
+    ],
+    "limitations": [
+      "Cannot fix errors in large-scale circulation of driving models.",
+      "Statistical relationships may not hold in future climates.",
+      "Dynamical downscaling is computationally expensive."
+    ],
+    "exampleProject": "A municipal water utility bias-corrects an ensemble of global climate model rainfall projections with quantile delta mapping to estimate changes in design storm intensity for sewer upgrades.",
+    "alternatives": [
+      "Use global model output directly",
+      "Analog methods matching future patterns to historical weather"
+    ],
+    "industryIds": [
+      "industry-water-and-wastewater",
+      "industry-agriculture",
+      "industry-government",
+      "industry-climate-technology"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-predict-battery-aging-and-lifetime",
+    "slug": "predict-battery-aging-and-lifetime",
+    "title": "Predict battery aging and lifetime",
+    "theme": "energy-and-environment",
+    "description": "Model how lithium-ion batteries lose capacity and gain resistance over time and cycles under different temperatures, charge rates and depths of discharge, so that designs, warranties and operating strategies can maximise lifetime. Combines electrochemical models with empirical and data-driven ageing models.",
+    "synonyms": [
+      "battery degradation modeling",
+      "state of health estimation",
+      "How long will this battery last?",
+      "battery lifetime prediction",
+      "capacity fade modeling",
+      "lithium-ion aging simulation"
+    ],
+    "keywords": [
+      "battery degradation",
+      "state of health",
+      "capacity fade",
+      "SEI growth",
+      "cycle life"
+    ],
+    "disciplineIds": [
+      "discipline-computational-battery-science",
+      "discipline-computational-electrochemistry",
+      "discipline-computational-energy-storage",
+      "discipline-computational-reliability-engineering"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-machine-learning",
+      "method-data-assimilation"
+    ],
+    "approaches": [
+      "Simulate physics-based electrochemical models with degradation mechanisms such as SEI growth and lithium plating.",
+      "Fit semi-empirical ageing models (calendar and cycle) to test data.",
+      "Estimate state of health online with Kalman filters or machine learning on charge curves."
+    ],
+    "algorithms": [
+      "Doyle-Fuller-Newman (DFN) and single-particle models",
+      "SEI growth and lithium plating sub-models",
+      "Semi-empirical calendar and cycle ageing laws",
+      "Extended Kalman filter state-of-health estimation",
+      "Gaussian process and gradient-boosting lifetime prediction from early cycles"
+    ],
+    "inputs": [
+      "Cell cycling and calendar ageing test data",
+      "Operating profiles (temperature, current)",
+      "Cell chemistry and design parameters"
+    ],
+    "outputs": [
+      "Predicted capacity and resistance trajectories",
+      "End-of-life estimates",
+      "Operating recommendations to extend life"
+    ],
+    "dataRequirements": "Ageing test data across stress factors (temperature, C-rate, depth of discharge, state of charge), which is time consuming to collect.",
+    "toolIds": [
+      "tool-pybamm",
+      "tool-scikit-learn",
+      "tool-scipy",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "Capacity prediction RMSE",
+      "Cycle life prediction error",
+      "State-of-health estimation error"
+    ],
+    "limitations": [
+      "Ageing tests take months to years.",
+      "Mechanisms interact and are chemistry-specific.",
+      "Lab conditions differ from field usage."
+    ],
+    "exampleProject": "An EV fleet operator uses PyBaMM with SEI growth to simulate capacity fade under its fast-charging schedule, compares with a semi-empirical model fitted to fleet data, and adjusts charging limits to extend pack life.",
+    "alternatives": [
+      "Manufacturer warranty curves",
+      "Periodic capacity testing"
+    ],
+    "industryIds": [
+      "industry-automotive",
+      "industry-renewable-energy",
+      "industry-electronics",
+      "industry-electricity"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-simulate-wildfire-spread",
+    "slug": "simulate-wildfire-spread",
+    "title": "Simulate wildfire spread",
+    "theme": "energy-and-environment",
+    "description": "Predict how a wildfire will spread across a landscape given fuels, terrain and weather, in order to plan evacuations, deploy firefighting resources and assess long-term fire risk to communities. Models range from fast semi-empirical spread models to coupled fire-atmosphere simulations.",
+    "synonyms": [
+      "wildfire spread modeling",
+      "fire behavior prediction",
+      "Where will this wildfire spread next?",
+      "fire risk mapping",
+      "bushfire simulation",
+      "wildland fire modeling"
+    ],
+    "keywords": [
+      "wildfire",
+      "rate of spread",
+      "fuels",
+      "fire-atmosphere coupling",
+      "burn probability"
+    ],
+    "disciplineIds": [
+      "discipline-computational-disaster-science",
+      "discipline-computational-environmental-modeling",
+      "discipline-computational-forestry",
+      "discipline-climate-risk-modeling"
+    ],
+    "methodIds": [
+      "method-cellular-automata",
+      "method-differential-equations",
+      "method-monte-carlo-simulation"
+    ],
+    "approaches": [
+      "Use semi-empirical surface spread equations with fire-front propagation on fuel and terrain maps.",
+      "Run many stochastic ignition and weather scenarios to estimate burn probability maps.",
+      "Couple fire models with atmospheric models for large fires that create their own weather."
+    ],
+    "algorithms": [
+      "Rothermel surface fire spread model",
+      "Huygens wavelet / level-set fire-front propagation",
+      "Cellular automata spread models",
+      "Coupled fire-atmosphere modeling (e.g. WRF-Fire)",
+      "Monte Carlo burn probability simulation"
+    ],
+    "inputs": [
+      "Fuel maps and moisture",
+      "Terrain",
+      "Weather forecasts (wind, humidity, temperature)",
+      "Ignition locations"
+    ],
+    "outputs": [
+      "Fire perimeter forecasts",
+      "Arrival times and intensity",
+      "Burn probability maps"
+    ],
+    "dataRequirements": "Up-to-date fuel type and moisture maps, high-resolution wind forecasts and historical fire perimeters for validation.",
+    "toolIds": [
+      "tool-wrf",
+      "tool-rasterio",
+      "tool-numpy",
+      "tool-qgis"
+    ],
+    "metrics": [
+      "Perimeter overlap (Sørensen index)",
+      "Arrival time error",
+      "Reliability of burn probability"
+    ],
+    "limitations": [
+      "Spotting and extreme fire behavior are poorly represented.",
+      "Fuel maps are uncertain and change.",
+      "Wind forecast errors dominate."
+    ],
+    "exampleProject": "A fire agency runs thousands of simulated ignitions under historical fire-weather days across a region to produce burn probability maps that prioritise fuel-reduction treatments near communities.",
+    "alternatives": [
+      "Statistical fire-occurrence models",
+      "Expert fire behavior analysts with field observations"
+    ],
+    "industryIds": [
+      "industry-environmental-services",
+      "industry-government",
+      "industry-insurance",
+      "industry-electricity"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-detect-and-locate-leaks-in-water-distribution-networks",
+    "slug": "detect-and-locate-leaks-in-water-distribution-networks",
+    "title": "Detect and locate leaks in water distribution networks",
+    "theme": "energy-and-environment",
+    "description": "Find leaks and bursts in pressurised water pipe networks from flow and pressure measurements, so that utilities can reduce water losses (non-revenue water) and repair failures quickly. Leak localization compares measured behavior with hydraulic model predictions or learned normal patterns.",
+    "synonyms": [
+      "leak detection",
+      "water loss reduction",
+      "How do I find leaks in my water network?",
+      "burst detection",
+      "non-revenue water analysis",
+      "pipe leak localization"
+    ],
+    "keywords": [
+      "leak detection",
+      "hydraulic model",
+      "pressure sensors",
+      "district metered areas",
+      "non-revenue water"
+    ],
+    "disciplineIds": [
+      "discipline-computational-hydraulic-engineering",
+      "discipline-computational-infrastructure-engineering",
+      "discipline-computational-anomaly-detection",
+      "discipline-computational-infrastructure-networks"
+    ],
+    "methodIds": [
+      "method-inverse-problems",
+      "method-machine-learning",
+      "method-data-assimilation"
+    ],
+    "approaches": [
+      "Analyse minimum night flow in district metered areas to estimate leakage volumes.",
+      "Compare pressure sensor data with hydraulic model simulations to localise leaks (model-based inversion).",
+      "Use data-driven anomaly detection on flow and pressure time series for burst alarms."
+    ],
+    "algorithms": [
+      "Minimum night flow analysis",
+      "Hydraulic sensitivity matrix leak localization",
+      "Extended-period hydraulic simulation",
+      "Anomaly detection on residuals (CUSUM, autoencoders)",
+      "Optimal sensor placement"
+    ],
+    "inputs": [
+      "Flow and pressure sensor time series",
+      "Hydraulic network model",
+      "Customer consumption data"
+    ],
+    "outputs": [
+      "Leak alarms",
+      "Likely leak locations",
+      "Estimated leakage volumes"
+    ],
+    "dataRequirements": "A calibrated hydraulic model, well-placed pressure sensors with time synchronisation, and records of confirmed leaks for validation.",
+    "toolIds": [
+      "tool-scikit-learn",
+      "tool-networkx",
+      "tool-scipy",
+      "tool-pandas"
+    ],
+    "metrics": [
+      "Detection rate and time",
+      "Localization distance error",
+      "Reduction in non-revenue water"
+    ],
+    "limitations": [
+      "Small background leaks are hard to detect.",
+      "Hydraulic model errors mimic leaks.",
+      "Sensor density limits localization precision."
+    ],
+    "exampleProject": "A water utility analyses minimum night flows in its district metered areas to prioritise zones, then uses pressure residuals from a calibrated hydraulic model to narrow down leak locations before acoustic surveys.",
+    "alternatives": [
+      "Periodic acoustic surveys",
+      "Step testing by closing valves"
+    ],
+    "industryIds": [
+      "industry-water-and-wastewater",
+      "industry-smart-cities",
+      "industry-government"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-shift-flexible-electricity-demand",
+    "slug": "shift-flexible-electricity-demand",
+    "title": "Shift flexible electricity demand",
+    "theme": "energy-and-environment",
+    "description": "Schedule flexible loads—heat pumps, EV charging, industrial processes, water heaters—to times when electricity is cheap, clean or grid capacity is available, without compromising service. Demand response and flexibility management turn consumers into a resource that balances variable renewables.",
+    "synonyms": [
+      "demand response",
+      "load flexibility",
+      "How can I shift energy use to cheaper hours?",
+      "flexible load scheduling",
+      "smart charging optimization",
+      "demand-side management"
+    ],
+    "keywords": [
+      "demand response",
+      "flexibility",
+      "load shifting",
+      "model predictive control",
+      "aggregation"
+    ],
+    "disciplineIds": [
+      "discipline-computational-energy-systems-optimization",
+      "discipline-computational-control-engineering",
+      "discipline-computational-power-systems",
+      "discipline-computational-building-performance"
+    ],
+    "methodIds": [
+      "method-control-theory",
+      "method-mathematical-optimization",
+      "method-machine-learning"
+    ],
+    "approaches": [
+      "Use model predictive control with thermal building models to pre-heat or pre-cool ahead of price peaks.",
+      "Aggregate many devices and optimise their schedules to bid flexibility into markets.",
+      "Learn control policies with reinforcement learning where models are unavailable."
+    ],
+    "algorithms": [
+      "Model predictive control",
+      "Mixed-integer scheduling of interruptible loads",
+      "Aggregate flexibility (virtual battery) models",
+      "Reinforcement learning control"
+    ],
+    "inputs": [
+      "Price or carbon intensity signals",
+      "Device and building models",
+      "Comfort or process constraints",
+      "Load forecasts"
+    ],
+    "outputs": [
+      "Optimised load schedules",
+      "Flexibility capacity estimates",
+      "Cost and emission savings"
+    ],
+    "dataRequirements": "Device-level or building-level metering and controllability, thermal or process models, and price signals at control resolution.",
+    "toolIds": [
+      "tool-casadi",
+      "tool-pyomo",
+      "tool-gymnasium",
+      "tool-energyplus"
+    ],
+    "metrics": [
+      "Cost savings",
+      "Peak demand reduction",
+      "Comfort violations",
+      "Emissions reduction"
+    ],
+    "limitations": [
+      "Consumer acceptance and comfort limit flexibility.",
+      "Model mismatch reduces controller performance.",
+      "Rebound peaks can occur when many devices respond at once."
+    ],
+    "exampleProject": "An aggregator controls 2,000 residential heat pumps with model predictive control using thermal models identified from smart thermostat data, shifting consumption out of evening peaks while keeping indoor temperature within agreed bands.",
+    "alternatives": [
+      "Time-of-use tariffs relying on manual behavior change",
+      "Direct load control switching"
+    ],
+    "industryIds": [
+      "industry-electricity",
+      "industry-commercial-real-estate",
+      "industry-industrial-manufacturing",
+      "industry-renewable-energy"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-map-land-cover-change-from-satellite-imagery",
+    "slug": "map-land-cover-change-from-satellite-imagery",
+    "title": "Map land cover change from satellite imagery",
+    "theme": "energy-and-environment",
+    "description": "Classify satellite and aerial imagery into land cover types—forest, cropland, urban, water—and detect changes over time such as deforestation, urban expansion or wetland loss. Consistent, large-area mapping supports environmental monitoring, carbon accounting and planning.",
+    "synonyms": [
+      "land cover classification",
+      "deforestation monitoring",
+      "How do I detect deforestation from satellite data?",
+      "change detection in remote sensing",
+      "land use mapping",
+      "satellite image classification"
+    ],
+    "keywords": [
+      "remote sensing",
+      "land cover",
+      "change detection",
+      "Landsat",
+      "Sentinel-2"
+    ],
+    "disciplineIds": [
+      "discipline-computational-remote-sensing",
+      "discipline-computational-land-use-modeling",
+      "discipline-computational-conservation-science",
+      "discipline-geoinformatics"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-spatial-modeling",
+      "method-signal-processing"
+    ],
+    "approaches": [
+      "Classify multispectral image composites with random forests trained on reference samples.",
+      "Detect change with time-series algorithms on dense satellite image stacks.",
+      "Use deep convolutional networks for high-resolution segmentation."
+    ],
+    "algorithms": [
+      "Random forest classification",
+      "LandTrendr and CCDC time-series change detection",
+      "U-Net semantic segmentation",
+      "Spectral indices (NDVI, NBR) thresholding"
+    ],
+    "inputs": [
+      "Multispectral satellite time series",
+      "Reference training and validation samples",
+      "Cloud masks"
+    ],
+    "outputs": [
+      "Land cover maps",
+      "Change maps with dates",
+      "Area estimates with uncertainty"
+    ],
+    "dataRequirements": "Cloud-free or cloud-masked image time series and independent, statistically sampled reference data for accuracy assessment.",
+    "toolIds": [
+      "tool-google-earth-engine",
+      "tool-rasterio",
+      "tool-scikit-learn",
+      "tool-pytorch"
+    ],
+    "metrics": [
+      "Overall accuracy and per-class F1",
+      "Area estimates with confidence intervals",
+      "Change detection omission and commission errors"
+    ],
+    "limitations": [
+      "Clouds and seasonality confound change detection.",
+      "Class definitions vary across products.",
+      "Pixel counts are biased area estimators without sample-based correction."
+    ],
+    "exampleProject": "A conservation NGO uses Google Earth Engine to run CCDC change detection on Landsat time series for a tropical region and estimates annual deforestation areas with stratified sampling-based accuracy assessment.",
+    "alternatives": [
+      "Manual photo interpretation",
+      "Using existing global land cover products"
+    ],
+    "industryIds": [
+      "industry-environmental-services",
+      "industry-agriculture",
+      "industry-government",
+      "industry-climate-technology"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-estimate-greenhouse-gas-emissions-from-atmospheric-measurements",
+    "slug": "estimate-greenhouse-gas-emissions-from-atmospheric-measurements",
+    "title": "Estimate greenhouse gas emissions from atmospheric measurements",
+    "theme": "energy-and-environment",
+    "description": "Infer where and how much greenhouse gases such as methane and CO2 are emitted by combining atmospheric concentration measurements from towers, aircraft or satellites with transport models in an inverse framework. Top-down estimates verify bottom-up inventories and locate super-emitters.",
+    "synonyms": [
+      "emissions inversion",
+      "top-down emission estimation",
+      "How much methane is this region really emitting?",
+      "atmospheric inverse modeling",
+      "verify emission inventories",
+      "detect methane leaks from satellites"
+    ],
+    "keywords": [
+      "inverse modeling",
+      "methane",
+      "emission inventory",
+      "atmospheric transport",
+      "satellites"
+    ],
+    "disciplineIds": [
+      "discipline-computational-atmospheric-chemistry",
+      "discipline-carbon-cycle-modeling",
+      "discipline-computational-environmental-modeling",
+      "discipline-computational-inference"
+    ],
+    "methodIds": [
+      "method-inverse-problems",
+      "method-data-assimilation",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Run atmospheric transport models to compute sensitivities (footprints) of measurements to emissions.",
+      "Solve Bayesian inverse problems combining prior inventories with observations.",
+      "Use plume detection and mass-balance methods for point sources in high-resolution satellite imagery."
+    ],
+    "algorithms": [
+      "Lagrangian particle dispersion footprints",
+      "Bayesian analytical inversion",
+      "4D-Var and ensemble Kalman filter inversions",
+      "Integrated mass enhancement plume quantification"
+    ],
+    "inputs": [
+      "Concentration observations",
+      "Meteorological fields",
+      "Prior emission inventories",
+      "Transport model"
+    ],
+    "outputs": [
+      "Posterior emission estimates by region and sector",
+      "Uncertainty reduction",
+      "Detected point sources"
+    ],
+    "dataRequirements": "Well-calibrated concentration measurements with dense coverage and accurate meteorology; prior error statistics are critical.",
+    "toolIds": [
+      "tool-wrf",
+      "tool-xarray",
+      "tool-numpy",
+      "tool-scipy"
+    ],
+    "metrics": [
+      "Posterior uncertainty reduction",
+      "Fit to independent observations",
+      "Agreement with controlled release tests"
+    ],
+    "limitations": [
+      "Transport model errors propagate into emission estimates.",
+      "Sparse observations limit spatial resolution.",
+      "Results depend on prior and error covariance assumptions."
+    ],
+    "exampleProject": "A research consortium inverts tower methane measurements around an oil and gas basin with a Lagrangian transport model and finds emissions exceeding the national inventory, pinpointing sub-regions for leak surveys.",
+    "alternatives": [
+      "Bottom-up inventories from activity data and emission factors",
+      "Ground-based leak detection surveys"
+    ],
+    "industryIds": [
+      "industry-environmental-services",
+      "industry-oil-and-gas",
+      "industry-climate-technology",
+      "industry-government"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-operate-reservoirs-for-water-supply-and-hydropower",
+    "slug": "operate-reservoirs-for-water-supply-and-hydropower",
+    "title": "Operate reservoirs for water supply and hydropower",
+    "theme": "energy-and-environment",
+    "description": "Decide how much water to release from dams over time to balance hydropower generation, water supply, flood control, irrigation and environmental flows, given uncertain future inflows. Reservoir operation is a sequential decision problem under uncertainty with long planning horizons.",
+    "synonyms": [
+      "reservoir operation optimization",
+      "hydropower scheduling",
+      "How much water should the dam release?",
+      "water resource management optimization",
+      "multi-purpose reservoir operation",
+      "release policy design"
+    ],
+    "keywords": [
+      "reservoir",
+      "hydropower",
+      "release policy",
+      "inflow uncertainty",
+      "dynamic programming"
+    ],
+    "disciplineIds": [
+      "discipline-computational-hydrology",
+      "discipline-computational-natural-resource-management",
+      "discipline-computational-energy-systems-optimization",
+      "discipline-computational-hydraulic-engineering"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-stochastic-modeling",
+      "method-time-series-modeling"
+    ],
+    "approaches": [
+      "Optimize release policies with stochastic dynamic programming over inflow scenarios.",
+      "Use stochastic dual dynamic programming for multi-reservoir hydro systems.",
+      "Search parameterised operating rules with multi-objective evolutionary algorithms."
+    ],
+    "algorithms": [
+      "Stochastic dynamic programming",
+      "Stochastic dual dynamic programming (SDDP)",
+      "Evolutionary multi-objective direct policy search",
+      "Linear programming with forecast inflows"
+    ],
+    "inputs": [
+      "Inflow records and forecasts",
+      "Reservoir storage, release and turbine characteristics",
+      "Demands and environmental flow requirements",
+      "Electricity prices"
+    ],
+    "outputs": [
+      "Release policies or schedules",
+      "Trade-offs between objectives",
+      "Reliability of water supply"
+    ],
+    "dataRequirements": "Long inflow records or synthetic streamflow ensembles; accurate reservoir and turbine data; demand and price projections.",
+    "toolIds": [
+      "tool-pyomo",
+      "tool-pymoo",
+      "tool-statsmodels",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "Hydropower revenue",
+      "Supply reliability",
+      "Flood damage avoided",
+      "Environmental flow compliance"
+    ],
+    "limitations": [
+      "Curse of dimensionality limits DP for many reservoirs.",
+      "Climate change undermines stationarity of inflow statistics.",
+      "Conflicting stakeholder objectives need negotiation."
+    ],
+    "exampleProject": "A river basin authority uses evolutionary multi-objective direct policy search to design release rules for a multi-purpose dam, presenting trade-offs between hydropower and downstream ecological flows to stakeholders.",
+    "alternatives": [
+      "Fixed rule curves from historical practice",
+      "Deterministic optimization on forecast inflows"
+    ],
+    "industryIds": [
+      "industry-energy",
+      "industry-water-and-wastewater",
+      "industry-agriculture",
+      "industry-government"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  }
+]

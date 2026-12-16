@@ -1,0 +1,238 @@
+{
+  "id": "method-game-theory",
+  "number": 19,
+  "slug": "game-theory",
+  "name": "Game theory",
+  "icon": "Swords",
+  "definition": "Computational game theory models strategic interaction among rational or adaptive decision makers—players whose payoffs depend on each other's choices—and computes equilibria, optimal mechanisms and learning dynamics.",
+  "whatItDoes": "Game-theoretic methods represent interactions as normal-form, extensive-form, repeated, Bayesian or evolutionary games and compute solution concepts such as Nash equilibria, subgame-perfect equilibria and evolutionarily stable strategies. Algorithms include linear programming for zero-sum games, Lemke–Howson pivoting for two-player games, counterfactual regret minimization for large imperfect-information games, and replicator dynamics for evolving populations. Mechanism design reverses the problem, engineering rules such as auctions so that self-interested behavior produces desirable outcomes.",
+  "whenToUse": [
+    "Outcomes depend on the interdependent choices of several self-interested decision makers",
+    "Designing markets, auctions, pricing or incentive schemes",
+    "Security settings where a defender allocates resources against an adaptive attacker",
+    "Studying the evolution of cooperation, behaviors or strategies in populations"
+  ],
+  "whenNotToUse": [
+    "Agents are not strategic, or their behavior is better described empirically than by rational choice",
+    "Payoffs and information structures cannot be specified credibly; equilibrium predictions become arbitrary",
+    "The game is so large that equilibria cannot be computed or approximated and many equilibria exist with no selection principle"
+  ],
+  "requiredData": [
+    "Set of players and their available strategies or actions",
+    "Payoff functions or utility estimates",
+    "Information structure (who knows what, when)",
+    "Timing and order of moves"
+  ],
+  "assumptions": [
+    "Players are rational, or follow specified learning or evolutionary rules",
+    "Payoffs and game structure are common knowledge, or beliefs about them are modeled (Bayesian games)",
+    "The chosen equilibrium concept predicts behavior in the real setting"
+  ],
+  "mathematicalFoundationIds": [
+    "math-game-theory",
+    "math-optimization-theory",
+    "math-probability-theory",
+    "math-linear-algebra",
+    "math-decision-theory",
+    "math-dynamical-systems-theory"
+  ],
+  "costConsiderations": "Two-player zero-sum games reduce to linear programs solvable in polynomial time, but computing a Nash equilibrium of general games is PPAD-complete and practical methods are exponential in the worst case. Extensive-form games with imperfect information (poker) require abstraction and iterative regret minimization over billions of information sets. Evolutionary and learning dynamics are cheap per step but may need many simulations to map basins of attraction.",
+  "outputs": [
+    "Equilibrium strategies (pure or mixed)",
+    "Expected payoffs and welfare measures",
+    "Auction or mechanism rules with incentive properties",
+    "Evolutionary trajectories and stable strategy mixes",
+    "Value of information and commitment"
+  ],
+  "applications": [
+    "Spectrum auctions and online advertising auctions",
+    "Security resource allocation at airports and ports (Stackelberg security games)",
+    "Electricity market bidding and market power analysis",
+    "Evolution of cooperation and microbial strategy competition",
+    "Superhuman poker agents via counterfactual regret minimization",
+    "Kidney exchange and school-choice matching markets"
+  ],
+  "industryIds": [
+    "industry-telecommunications",
+    "industry-digital-commerce",
+    "industry-electricity",
+    "industry-government",
+    "industry-cybersecurity",
+    "industry-financial-services",
+    "industry-business-consulting"
+  ],
+  "toolIds": [
+    "tool-quantecon",
+    "tool-scipy",
+    "tool-or-tools",
+    "tool-python",
+    "tool-r",
+    "tool-mesa"
+  ],
+  "educationalExamples": [
+    "Find the mixed Nash equilibrium of rock–paper–scissors by solving a linear program",
+    "Simulate the iterated prisoner's dilemma tournament and compare tit-for-tat with always-defect",
+    "Simulate replicator dynamics for the hawk–dove game and locate the evolutionarily stable mix"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-zero-sum-linear-programming",
+      "name": "Linear programming for zero-sum games",
+      "description": "A two-player zero-sum game's minimax strategies are obtained as the primal and dual solutions of a linear program (von Neumann's minimax theorem).",
+      "useCase": "Adversarial settings such as security and robust decision making",
+      "complexity": "Polynomial time"
+    },
+    {
+      "id": "algorithm-lemke-howson-algorithm",
+      "name": "Lemke–Howson algorithm",
+      "description": "A complementary pivoting method that finds a Nash equilibrium of a two-player bimatrix game by following a path of almost-complementary solutions.",
+      "useCase": "Computing equilibria of moderate two-player games",
+      "complexity": "Exponential worst case"
+    },
+    {
+      "id": "algorithm-support-enumeration",
+      "name": "Support enumeration",
+      "description": "Enumerates candidate supports of mixed strategies and solves indifference conditions for each to find all equilibria of small games.",
+      "useCase": "Exhaustive equilibrium analysis of small games"
+    },
+    {
+      "id": "algorithm-backward-induction",
+      "name": "Backward induction",
+      "description": "Solves finite perfect-information extensive-form games from the leaves upward to find subgame-perfect equilibria.",
+      "useCase": "Sequential bargaining, entry deterrence, chess-like games"
+    },
+    {
+      "id": "algorithm-counterfactual-regret-minimization",
+      "name": "Counterfactual regret minimization",
+      "description": "Iteratively minimizes regret at each information set; average strategies converge to a Nash equilibrium in two-player zero-sum imperfect-information games.",
+      "useCase": "Poker and other large imperfect-information games"
+    },
+    {
+      "id": "algorithm-replicator-dynamics",
+      "name": "Replicator dynamics",
+      "description": "Strategy frequencies grow in proportion to how much their payoff exceeds the population average; rest points relate to Nash equilibria and stable ones to evolutionarily stable strategies.",
+      "useCase": "Evolutionary biology, cultural evolution and learning in games"
+    },
+    {
+      "id": "algorithm-fictitious-play-and-no-regret-learning",
+      "name": "Fictitious play and no-regret learning",
+      "description": "Players best-respond to empirical frequencies of opponents' past play or use multiplicative-weights updates, converging to equilibria in certain game classes.",
+      "useCase": "Modeling learning agents and computing approximate equilibria"
+    },
+    {
+      "id": "algorithm-auction-mechanism-design",
+      "name": "Auction and mechanism design",
+      "description": "Designs allocation and payment rules (Vickrey–Clarke–Groves, second-price, combinatorial auctions) so truthful reporting is incentive compatible.",
+      "useCase": "Spectrum, advertising and procurement auctions"
+    },
+    {
+      "id": "algorithm-stackelberg-security-games",
+      "name": "Stackelberg security games",
+      "description": "A leader commits to a randomized defense allocation anticipating an attacker's best response; solved by mixed-integer or multiple linear programs.",
+      "useCase": "Patrol scheduling for airports, coast guard and wildlife protection"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-mathematical-optimization",
+    "method-agent-based-modeling",
+    "method-machine-learning",
+    "method-control-theory",
+    "method-network-modeling"
+  ],
+  "equations": [
+    {
+      "name": "Nash equilibrium condition",
+      "latex": "u_i(s_i^*, s_{-i}^*) \\ge u_i(s_i, s_{-i}^*) \\quad \\forall s_i \\in S_i,\\; \\forall i",
+      "description": "No player can improve their payoff by unilaterally changing strategy when others keep their equilibrium strategies.",
+      "variables": [
+        {
+          "symbol": "u_i",
+          "meaning": "payoff of player i"
+        },
+        {
+          "symbol": "s_i^*",
+          "meaning": "equilibrium strategy of player i"
+        },
+        {
+          "symbol": "s_{-i}^*",
+          "meaning": "equilibrium strategies of all other players"
+        }
+      ]
+    },
+    {
+      "name": "Replicator equation",
+      "latex": "\\dot{x}_i = x_i \\big( f_i(\\mathbf{x}) - \\bar{f}(\\mathbf{x}) \\big)",
+      "description": "The share of strategy i grows when its fitness exceeds the population-average fitness.",
+      "variables": [
+        {
+          "symbol": "x_i",
+          "meaning": "frequency of strategy i"
+        },
+        {
+          "symbol": "f_i",
+          "meaning": "fitness of strategy i"
+        },
+        {
+          "symbol": "\\bar{f}",
+          "meaning": "average fitness"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Theory of Games and Economic Behavior",
+      "authors": [
+        "John von Neumann",
+        "Oskar Morgenstern"
+      ],
+      "year": 1944,
+      "type": "book",
+      "publisher": "Princeton University Press"
+    },
+    {
+      "title": "Equilibrium points in n-person games",
+      "authors": [
+        "John F. Nash"
+      ],
+      "year": 1950,
+      "type": "article",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "peerReviewed": true,
+      "doi": "10.1073/pnas.36.1.48"
+    },
+    {
+      "title": "Algorithmic Game Theory",
+      "authors": [
+        "Noam Nisan",
+        "Tim Roughgarden",
+        "Éva Tardos",
+        "Vijay V. Vazirani"
+      ],
+      "year": 2007,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "Evolution and the Theory of Games",
+      "authors": [
+        "John Maynard Smith"
+      ],
+      "year": 1982,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "Nash equilibrium",
+    "mechanism design",
+    "auctions",
+    "evolutionary game theory",
+    "strategic interaction",
+    "regret minimization"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,80 @@
+{
+  "id": "concept-occupancy-model",
+  "slug": "occupancy-model",
+  "name": "Occupancy model",
+  "aliases": [
+    "Site occupancy model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-biodiversity-science"
+  ],
+  "plainDefinition": "A statistical model that estimates the share of sites where a species truly lives, correcting for the fact that surveyors often miss species that are present.",
+  "scientificDefinition": "Site-occupancy models are hierarchical models in which each site's latent occupancy state z_i ~ Bernoulli(ψ) and repeated detection data y_ij ~ Bernoulli(z_i p) allow separate estimation of occupancy probability ψ and detection probability p, with covariates on both; extensions include dynamic, multi-species, multi-state and false-positive models.",
+  "purpose": "They provide unbiased estimates of species distribution and its drivers from surveys with imperfect detection, including camera traps, acoustic sensors and eDNA.",
+  "howItWorks": "Sites are surveyed multiple times within a period when occupancy is assumed constant. Detection histories (e.g., 0-1-0) inform p, and the proportion of sites with any detection, corrected for p, informs ψ. Fitting uses maximum likelihood or Bayesian MCMC.",
+  "whyItMatters": "Ignoring imperfect detection underestimates distributions and confounds factors affecting detection with those affecting occurrence.",
+  "example": "Camera traps deployed at 60 sites with five survey weeks estimate a carnivore's occupancy at 0.45 despite naive detections at only 30% of sites.",
+  "industryIds": [
+    "industry-environmental-services",
+    "industry-government"
+  ],
+  "relatedConceptIds": [
+    "concept-mark-recapture",
+    "concept-species-distribution-model",
+    "concept-hill-numbers"
+  ],
+  "methodIds": [
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Single-season occupancy likelihood for site i",
+    "latex": "L_i = \\psi\\prod_{j=1}^{J}p^{y_{ij}}(1-p)^{1-y_{ij}} + (1-\\psi)\\,\\mathbb{1}\\!\\left[\\sum_j y_{ij}=0\\right]",
+    "description": "A site with detections must be occupied; a site with none is either occupied but missed or unoccupied.",
+    "variables": [
+      {
+        "symbol": "\\psi",
+        "meaning": "occupancy probability"
+      },
+      {
+        "symbol": "p",
+        "meaning": "detection probability per survey"
+      },
+      {
+        "symbol": "y_{ij}",
+        "meaning": "detection at site i in survey j"
+      },
+      {
+        "symbol": "J",
+        "meaning": "number of surveys"
+      }
+    ]
+  },
+  "limitations": "Assumes closure during surveys, independence of detections and no false positives; violations bias estimates and designs require repeat visits.",
+  "references": [
+    {
+      "title": "Occupancy Estimation and Modeling",
+      "authors": [
+        "Darryl I. MacKenzie",
+        "James D. Nichols",
+        "J. Andrew Royle",
+        "Kenneth H. Pollock",
+        "Larissa L. Bailey",
+        "James E. Hines"
+      ],
+      "type": "book",
+      "year": 2006,
+      "publisher": "Academic Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "imperfect detection",
+    "camera traps",
+    "hierarchical model",
+    "eDNA"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

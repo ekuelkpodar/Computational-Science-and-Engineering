@@ -1,0 +1,75 @@
+{
+  "id": "concept-risk-parity",
+  "slug": "risk-parity",
+  "name": "Risk parity",
+  "aliases": [
+    "equal risk contribution",
+    "ERC portfolio"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-portfolio-optimization",
+    "discipline-computational-risk-management"
+  ],
+  "plainDefinition": "A way of building portfolios so that each asset or asset class contributes an equal share of the total risk, rather than an equal share of the money.",
+  "scientificDefinition": "A risk-parity (equal-risk-contribution) portfolio chooses weights w such that each asset's risk contribution RC_i = w_i(Σw)_i/√(w^TΣw) equals σ_p/n; the long-only solution exists, is unique, and can be found by minimizing a convex function such as ½w^TΣw − c Σ ln w_i followed by normalization.",
+  "purpose": "It produces allocations that do not depend on expected-return forecasts and avoid concentration of risk in the most volatile asset class.",
+  "howItWorks": "Estimate Σ, solve the convex log-barrier problem or a fixed-point/Newton iteration for equal contributions, and often apply leverage so the low-volatility (bond-heavy) portfolio reaches a target volatility. Hierarchical risk parity instead clusters assets by correlation and allocates recursively, avoiding matrix inversion.",
+  "whyItMatters": "Traditional 60/40 portfolios get most of their risk from equities; risk parity balances risk sources and has become a major institutional strategy.",
+  "example": "With stocks at 15% volatility and bonds at 5% (uncorrelated), equal risk contribution puts roughly 25% in stocks and 75% in bonds before leverage.",
+  "industryIds": [
+    "industry-investment-management"
+  ],
+  "relatedConceptIds": [
+    "concept-mean-variance-optimization",
+    "concept-correlation-matrix",
+    "concept-covariance-shrinkage"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Equal risk contribution",
+    "latex": "w_i\\,\\frac{(\\Sigma\\mathbf w)_i}{\\sqrt{\\mathbf w^{\\top}\\Sigma\\mathbf w}} = \\frac{1}{n}\\sqrt{\\mathbf w^{\\top}\\Sigma\\mathbf w}\\quad\\forall i",
+    "description": "Each asset's marginal contribution times its weight equals an equal share of portfolio volatility.",
+    "variables": [
+      {
+        "symbol": "w_i",
+        "meaning": "weight of asset i"
+      },
+      {
+        "symbol": "\\Sigma",
+        "meaning": "covariance matrix"
+      },
+      {
+        "symbol": "n",
+        "meaning": "number of assets"
+      }
+    ]
+  },
+  "limitations": "Relies on covariance estimates and implicitly assumes similar Sharpe ratios across assets; levered bond-heavy portfolios suffer when stock–bond correlations turn positive or rates rise sharply; and volatility-based rebalancing can amplify selling in stress.",
+  "references": [
+    {
+      "title": "The Properties of Equally Weighted Risk Contribution Portfolios",
+      "authors": [
+        "Sébastien Maillard",
+        "Thierry Roncalli",
+        "Jérôme Teïletche"
+      ],
+      "type": "article",
+      "year": 2010,
+      "venue": "Journal of Portfolio Management",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "equal risk contribution",
+    "hierarchical risk parity",
+    "volatility targeting",
+    "all-weather"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,130 @@
+{
+  "id": "principle-causality",
+  "slug": "causality",
+  "name": "Causality",
+  "icon": "ArrowRightLeft",
+  "summary": "Causality is the relation by which changes in one variable produce changes in another, distinguishing mechanisms that can be intervened on from mere statistical association.",
+  "explanation": "Causal reasoning asks what would happen if we intervened: if a drug were given, a policy enacted, a gene knocked out or a parameter changed. Correlation alone cannot answer this, because associations may result from confounders, reverse causation or selection. Science establishes causality through controlled experiments and randomization, through mechanistic models built from established laws, and through causal inference frameworks for observational data: structural causal models and directed acyclic graphs (Pearl), potential outcomes (Neyman-Rubin), instrumental variables, regression discontinuity, difference-in-differences and Granger-style temporal precedence tests. In dynamical systems, causality is also probed with transfer entropy and convergent cross mapping. Computational models embody causal assumptions explicitly, which makes them useful for counterfactual 'what-if' experiments, but their conclusions are only as valid as those assumptions.",
+  "applications": [
+    {
+      "domain": "Medicine",
+      "title": "Treatment effects from observational health data",
+      "disciplineId": "discipline-computational-causal-inference",
+      "modeled": "Whether a drug or procedure improves outcomes when randomized trials are unavailable or limited.",
+      "systemRepresentation": "A causal graph of treatment, outcome and confounders; estimation via propensity scores, inverse probability weighting or target trial emulation.",
+      "changesOverTime": "Patient outcomes over follow-up time under actual and counterfactual treatment assignments.",
+      "assumptions": "No unmeasured confounding, positivity (every patient could receive either treatment), consistency, correct model specification.",
+      "sharedProperties": "The do-operator and counterfactual reasoning are the same in medicine, economics and engineering.",
+      "analogyBreaksDown": "Human biology varies between individuals and clinicians choose treatments for reasons that are hard to record, so hidden confounding is more pervasive than in controlled engineering systems."
+    },
+    {
+      "domain": "Economics",
+      "title": "Policy evaluation with natural experiments",
+      "disciplineId": "discipline-computational-econometrics",
+      "modeled": "The effect of a minimum-wage change, tax or program on employment or income.",
+      "systemRepresentation": "Panel data of regions or individuals; difference-in-differences, instrumental variables or synthetic control models.",
+      "changesOverTime": "Outcomes in treated and comparison units over time, before and after the policy.",
+      "assumptions": "Parallel trends absent treatment, valid instruments affecting outcomes only through treatment, no spillovers between units.",
+      "sharedProperties": "Interventional reasoning and counterfactual comparison identical in form to clinical and engineering causal analyses.",
+      "analogyBreaksDown": "Economic agents anticipate policies and adjust behavior, and general-equilibrium effects spill over to control units, violating the isolation assumed in experiments on physical systems."
+    },
+    {
+      "domain": "Earth science",
+      "title": "Climate attribution",
+      "disciplineId": "discipline-computational-climatology",
+      "modeled": "How much a heatwave or long-term warming trend is caused by greenhouse gas emissions.",
+      "systemRepresentation": "Ensembles of climate model simulations with and without anthropogenic forcing, compared with observations.",
+      "changesOverTime": "Climate variables over decades, and probabilities of extreme events under different forcing scenarios.",
+      "assumptions": "Climate models capture relevant physics and internal variability; forcing estimates are accurate.",
+      "sharedProperties": "Counterfactual comparison of a 'factual' and 'counterfactual' world parallels potential-outcome reasoning in medicine.",
+      "analogyBreaksDown": "There is only one Earth, so the counterfactual is computed from physics-based models rather than an observed control group, making causal claims dependent on model fidelity rather than randomization."
+    },
+    {
+      "domain": "Neuroscience",
+      "title": "Effective connectivity between brain regions",
+      "disciplineId": "discipline-computational-cognitive-neuroscience",
+      "modeled": "Which brain regions causally influence others during a task.",
+      "systemRepresentation": "Dynamic causal models, Granger causality or transfer entropy applied to neural time series.",
+      "changesOverTime": "Neural activity in each region over the course of stimuli and responses.",
+      "assumptions": "Measured signals reflect underlying neural activity; temporal precedence and model structure capture causal influence; no unobserved common drivers.",
+      "sharedProperties": "Time-series causal methods are shared with economics and climate science.",
+      "analogyBreaksDown": "Granger causality measures predictive improvement, not intervention, and slow hemodynamic signals blur timing; perturbation experiments (stimulation, lesions) are needed for mechanistic causal claims."
+    },
+    {
+      "domain": "Engineering",
+      "title": "Root-cause analysis in industrial systems",
+      "disciplineId": "discipline-computational-reliability-engineering",
+      "modeled": "Identifying which component fault caused an observed failure or alarm cascade.",
+      "systemRepresentation": "Fault trees, Bayesian networks or causal graphs derived from system design and sensor data.",
+      "changesOverTime": "Sensor readings and alarm sequences as a fault propagates through connected components.",
+      "assumptions": "Known system architecture and failure modes; dependencies encoded in design documents are accurate.",
+      "sharedProperties": "Directed causal graphs and intervention reasoning match those used in medicine and economics.",
+      "analogyBreaksDown": "Engineered systems have documented causal structure by design, so causal graphs can be largely known in advance rather than inferred from observational data as in biology or society."
+    }
+  ],
+  "mathematicalForms": [
+    {
+      "name": "Structural causal model",
+      "latex": "X_i := f_i\\left(\\mathrm{pa}(X_i), U_i\\right)",
+      "description": "Each variable is generated by a function of its direct causes and an independent noise term; interventions replace these assignments.",
+      "variables": [
+        {
+          "symbol": "X_i",
+          "meaning": "variable"
+        },
+        {
+          "symbol": "\\mathrm{pa}(X_i)",
+          "meaning": "direct causes (parents) of X_i"
+        },
+        {
+          "symbol": "U_i",
+          "meaning": "exogenous noise"
+        }
+      ]
+    },
+    {
+      "name": "Average treatment effect",
+      "latex": "\\mathrm{ATE} = \\mathbb{E}[Y \\mid do(T=1)] - \\mathbb{E}[Y \\mid do(T=0)]",
+      "description": "Expected difference in outcome under intervention versus control, defined via the do-operator.",
+      "variables": [
+        {
+          "symbol": "Y",
+          "meaning": "outcome"
+        },
+        {
+          "symbol": "T",
+          "meaning": "treatment"
+        },
+        {
+          "symbol": "do(\\cdot)",
+          "meaning": "intervention operator"
+        }
+      ]
+    }
+  ],
+  "caution": "Causal graphs and counterfactual formulas are shared across medicine, economics, climate and engineering, but how causal claims are justified differs: randomization, physical law, institutional design or untestable assumptions. Identical causal diagrams can rest on very different evidence, and predictive or Granger 'causality' in time series is not the same as mechanistic causation.",
+  "relatedPrincipleIds": [
+    "principle-relationships",
+    "principle-feedback",
+    "principle-prediction",
+    "principle-uncertainty",
+    "principle-path-dependence"
+  ],
+  "methodIds": [
+    "method-causal-inference",
+    "method-statistical-inference",
+    "method-time-series-modeling",
+    "method-machine-learning"
+  ],
+  "keywords": [
+    "causal inference",
+    "counterfactual",
+    "confounding",
+    "do-calculus",
+    "Granger causality",
+    "intervention"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

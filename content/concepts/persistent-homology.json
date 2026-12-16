@@ -1,0 +1,88 @@
+{
+  "id": "concept-persistent-homology",
+  "slug": "persistent-homology",
+  "name": "Persistent homology",
+  "aliases": [
+    "Persistence",
+    "Barcodes"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-topology"
+  ],
+  "plainDefinition": "A method for finding holes and loops in data across many scales at once, keeping track of how long each feature survives so that real structure can be told apart from noise.",
+  "scientificDefinition": "Persistent homology computes the homology of every complex in a filtration K₀ ⊆ K₁ ⊆ … ⊆ K_m and the maps induced by inclusions; by the structure theorem for persistence modules, the result decomposes into intervals [b, d) recording the birth and death parameters of each homology class.",
+  "purpose": "It provides multiscale, coordinate-free and noise-robust summaries of the shape of point clouds, images, networks and functions.",
+  "howItWorks": "Build a filtration, for example a Vietoris–Rips complex at growing radius. Order all simplices by appearance and form the boundary matrix. Reduce columns left to right by adding earlier columns until each column's lowest nonzero entry is unique; a column with low entry i pairs the birth of a class at simplex i with its death at the column's simplex. Unpaired positive simplices give essential classes that never die.",
+  "whyItMatters": "Stability theorems guarantee that small perturbations of the input change the persistence diagram only slightly in bottleneck distance, making it reliable for noisy experimental data.",
+  "example": "Points sampled with noise from a circle produce one long bar in dimension 1 — the circle's loop — and many short bars from noise; the long bar's length reflects the circle's radius.",
+  "industryIds": [
+    "industry-materials-science",
+    "industry-pharmaceuticals",
+    "industry-healthcare",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-simplicial-complex",
+    "concept-betti-number",
+    "concept-vietoris-rips-complex",
+    "concept-mapper-algorithm"
+  ],
+  "methodIds": [
+    "method-topological-data-analysis"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Bottleneck stability",
+    "latex": "d_B\\big(\\mathrm{Dgm}(f), \\mathrm{Dgm}(g)\\big) \\le \\lVert f - g \\rVert_\\infty",
+    "description": "The bottleneck distance between persistence diagrams of two functions is bounded by their sup-norm difference.",
+    "variables": [
+      {
+        "symbol": "d_B",
+        "meaning": "bottleneck distance between diagrams"
+      },
+      {
+        "symbol": "\\mathrm{Dgm}(f)",
+        "meaning": "persistence diagram of the sublevel-set filtration of f"
+      }
+    ]
+  },
+  "limitations": "Computation scales poorly for Rips filtrations of large or high-dimensional data, multiparameter persistence has no complete discrete invariant, and diagrams require vectorization (landscapes, images, kernels) before standard statistics.",
+  "references": [
+    {
+      "title": "Topological persistence and simplification",
+      "authors": [
+        "Herbert Edelsbrunner",
+        "David Letscher",
+        "Afra Zomorodian"
+      ],
+      "year": 2002,
+      "type": "article",
+      "venue": "Discrete & Computational Geometry",
+      "peerReviewed": true,
+      "doi": "10.1007/s00454-002-2885-2"
+    },
+    {
+      "title": "Stability of persistence diagrams",
+      "authors": [
+        "David Cohen-Steiner",
+        "Herbert Edelsbrunner",
+        "John Harer"
+      ],
+      "year": 2007,
+      "type": "article",
+      "venue": "Discrete & Computational Geometry",
+      "peerReviewed": true,
+      "doi": "10.1007/s00454-006-1276-5"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "persistence diagram",
+    "barcode",
+    "filtration",
+    "TDA"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,77 @@
+{
+  "id": "concept-deep-sets",
+  "slug": "deep-sets",
+  "name": "Deep Sets",
+  "aliases": [
+    "Permutation-invariant network"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-geometric-deep-learning"
+  ],
+  "plainDefinition": "A neural network design for inputs that are unordered collections, such as a bag of particles or points, which gives the same answer no matter what order the items are listed in.",
+  "scientificDefinition": "Deep Sets represents permutation-invariant functions on sets as f(X) = ρ(Σ_{x∈X} φ(x)), where φ embeds each element and ρ processes the pooled sum; Zaheer et al. showed that every permutation-invariant function on countable sets admits this decomposition, and permutation-equivariant layers take the form λx + γ Σ_{x'} x'.",
+  "purpose": "It provides a principled and efficient architecture for set-structured data in physics, chemistry and point-cloud processing.",
+  "howItWorks": "Each element of the set is passed independently through the same network φ. The resulting vectors are summed (or averaged or max-pooled), which discards order, and the pooled vector is fed to another network ρ for the final prediction. Because summation is symmetric, any reordering of inputs yields the same output. Set transformers replace the sum with attention to model interactions among elements.",
+  "whyItMatters": "Many scientific inputs — particle jets, galaxy catalogs, atom sets, sensor arrays — are naturally unordered and vary in size.",
+  "example": "In particle physics, 'energy flow networks' based on Deep Sets classify jets of particles from a collider by summing per-particle embeddings weighted by energy, independent of the particle listing order.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-space-exploration"
+  ],
+  "relatedConceptIds": [
+    "concept-equivariant-neural-network",
+    "concept-graph-neural-network",
+    "concept-attention-mechanism"
+  ],
+  "methodIds": [
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Deep Sets decomposition",
+    "latex": "f(X) = \\rho\\Big(\\sum_{\\mathbf x\\in X}\\phi(\\mathbf x)\\Big)",
+    "description": "A permutation-invariant function as a post-processed sum of element embeddings.",
+    "variables": [
+      {
+        "symbol": "X",
+        "meaning": "input set"
+      },
+      {
+        "symbol": "\\phi",
+        "meaning": "element-wise encoder network"
+      },
+      {
+        "symbol": "\\rho",
+        "meaning": "decoder network applied to the pooled representation"
+      }
+    ]
+  },
+  "limitations": "Sum pooling with finite latent dimension can be insufficient to represent complex interactions between elements, and plain Deep Sets ignore pairwise relations that graph or attention models capture.",
+  "references": [
+    {
+      "title": "Deep sets",
+      "authors": [
+        "Manzil Zaheer",
+        "Satwik Kottur",
+        "Siamak Ravanbakhsh",
+        "Barnabás Póczos",
+        "Ruslan Salakhutdinov",
+        "Alexander Smola"
+      ],
+      "year": 2017,
+      "type": "article",
+      "venue": "Advances in Neural Information Processing Systems 30",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "permutation invariance",
+    "set functions",
+    "pooling",
+    "point clouds"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

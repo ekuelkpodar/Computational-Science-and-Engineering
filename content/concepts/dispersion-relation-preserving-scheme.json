@@ -1,0 +1,81 @@
+{
+  "id": "concept-dispersion-relation-preserving-scheme",
+  "slug": "dispersion-relation-preserving-scheme",
+  "name": "Dispersion-relation-preserving scheme",
+  "aliases": [
+    "DRP scheme"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-aeroacoustics",
+    "discipline-computational-acoustics"
+  ],
+  "plainDefinition": "A specially tuned numerical recipe that lets simulated sound waves travel across a grid at the right speed without getting distorted or fading away.",
+  "scientificDefinition": "Dispersion-relation-preserving (DRP) schemes, introduced by Tam and Webb, are finite-difference stencils whose coefficients are optimized to minimize the error between the numerical and exact wavenumber (and frequency) over a broad range of resolved scales, rather than maximizing formal order of accuracy; they are a class of low-dispersion, low-dissipation schemes used in computational aeroacoustics.",
+  "purpose": "Acoustic waves are tiny and must travel long distances, so standard CFD schemes that smear or slow them down are unsuitable; DRP schemes preserve wave fidelity with fewer points per wavelength.",
+  "howItWorks": "The effective wavenumber of a stencil is computed by Fourier analysis and its error integrated over a wavenumber band is minimized subject to a lower-order accuracy constraint, giving, for example, a seven-point optimized stencil. Time integration uses optimized low-dispersion Runge–Kutta schemes. Selective artificial damping removes spurious short waves, and non-reflecting or PML boundaries avoid reflections.",
+  "whyItMatters": "With far fewer grid points per wavelength than standard schemes, DRP and compact schemes make direct noise computation of jets and airfoil tones feasible.",
+  "example": "Benchmark problems from the NASA/ICASE computational aeroacoustics workshops, such as propagation of an acoustic pulse, are used to show DRP schemes preserving waveforms over long distances.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-automotive"
+  ],
+  "relatedConceptIds": [
+    "concept-acoustic-wave-equation",
+    "concept-cfl-condition",
+    "concept-numerical-stability",
+    "concept-perfectly-matched-layer"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Modified wavenumber of a central stencil",
+    "latex": "\\bar{k}\\Delta x=2\\sum_{j=1}^{N}a_j\\sin(jk\\Delta x)",
+    "description": "Numerical wavenumber of an antisymmetric finite-difference stencil; coefficients are optimized so that k̄ ≈ k over a band.",
+    "variables": [
+      {
+        "symbol": "\\bar{k}",
+        "meaning": "numerical (effective) wavenumber"
+      },
+      {
+        "symbol": "k",
+        "meaning": "exact wavenumber"
+      },
+      {
+        "symbol": "a_j",
+        "meaning": "stencil coefficients"
+      },
+      {
+        "symbol": "\\Delta x",
+        "meaning": "grid spacing"
+      }
+    ]
+  },
+  "limitations": "High-order wide stencils are hard to apply near boundaries and on unstructured or stretched meshes, and low dissipation makes them prone to spurious oscillations near shocks.",
+  "references": [
+    {
+      "title": "Dispersion-relation-preserving finite difference schemes for computational acoustics",
+      "authors": [
+        "Christopher K. W. Tam",
+        "Jay C. Webb"
+      ],
+      "year": 1993,
+      "type": "article",
+      "venue": "Journal of Computational Physics",
+      "doi": "10.1006/jcph.1993.1142",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "expert",
+  "keywords": [
+    "DRP",
+    "low-dispersion schemes",
+    "computational aeroacoustics",
+    "optimized stencil"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

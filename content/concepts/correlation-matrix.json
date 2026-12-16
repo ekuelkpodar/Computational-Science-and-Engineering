@@ -1,0 +1,85 @@
+{
+  "id": "concept-correlation-matrix",
+  "slug": "correlation-matrix",
+  "name": "Correlation matrix",
+  "aliases": [
+    "covariance matrix",
+    "asset correlation"
+  ],
+  "conceptType": "data-structure",
+  "parentDisciplineIds": [
+    "discipline-computational-risk-management",
+    "discipline-computational-portfolio-optimization",
+    "discipline-econophysics",
+    "discipline-computational-finance"
+  ],
+  "plainDefinition": "A table listing, for every pair of assets, how strongly their returns tend to move together, from −1 (opposite) through 0 (unrelated) to +1 (in lockstep).",
+  "scientificDefinition": "The correlation matrix R of an n-dimensional return vector has entries ρ_ij = Cov(r_i, r_j)/(σ_i σ_j); it is symmetric positive semidefinite with unit diagonal, and together with volatilities defines the covariance matrix Σ = DRD used in portfolio variance w^T Σ w, Cholesky-based simulation and parametric VaR.",
+  "purpose": "It quantifies diversification, drives portfolio optimization and risk aggregation, and is used to generate correlated scenarios.",
+  "howItWorks": "Estimate pairwise sample correlations from synchronized return histories (often exponentially weighted to emphasize recent data, or from a factor model or DCC-GARCH for time variation). Repair non-positive-definite estimates with nearest-correlation-matrix algorithms. With many assets and limited data, denoise using shrinkage or random-matrix-theory eigenvalue clipping. Simulate correlated normals via x = Lz with Σ = LL^T.",
+  "whyItMatters": "Diversification benefits, hedge ratios and portfolio risk numbers all depend on correlations, and errors propagate directly into capital and allocation decisions.",
+  "example": "Two equity indices with volatilities of 20% and correlation 0.5 combined 50/50 give portfolio volatility √(0.25·0.04 + 0.25·0.04 + 2·0.25·0.5·0.04) ≈ 17.3%, less than either alone.",
+  "industryIds": [
+    "industry-investment-management",
+    "industry-banking",
+    "industry-insurance"
+  ],
+  "relatedConceptIds": [
+    "concept-covariance-shrinkage",
+    "concept-random-matrix-theory-correlation-filtering",
+    "concept-copula",
+    "concept-mean-variance-optimization",
+    "concept-value-at-risk"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Pearson correlation and portfolio variance",
+    "latex": "\\rho_{ij} = \\frac{\\operatorname{Cov}(r_i,r_j)}{\\sigma_i\\sigma_j},\\qquad \\sigma_p^2 = \\mathbf w^{\\top}\\Sigma\\,\\mathbf w,\\quad \\Sigma = D R D",
+    "description": "Pairwise correlation and its role in portfolio variance through the covariance matrix.",
+    "variables": [
+      {
+        "symbol": "\\rho_{ij}",
+        "meaning": "correlation of assets i and j"
+      },
+      {
+        "symbol": "\\Sigma",
+        "meaning": "covariance matrix"
+      },
+      {
+        "symbol": "D",
+        "meaning": "diagonal matrix of volatilities"
+      },
+      {
+        "symbol": "\\mathbf w",
+        "meaning": "portfolio weights"
+      }
+    ]
+  },
+  "limitations": "Linear correlation captures only linear dependence, is not invariant under nonlinear transformations, and is unstable: correlations among risky assets tend to rise sharply in crises ('correlation breakdown'), exactly when diversification is needed. Sample matrices with n close to the number of observations are dominated by noise.",
+  "references": [
+    {
+      "title": "Quantitative Risk Management: Concepts, Techniques and Tools",
+      "authors": [
+        "Alexander J. McNeil",
+        "Rüdiger Frey",
+        "Paul Embrechts"
+      ],
+      "type": "book",
+      "year": 2015,
+      "publisher": "Princeton University Press"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "diversification",
+    "covariance",
+    "correlation breakdown",
+    "dependence"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,88 @@
+{
+  "id": "concept-correlated-equilibrium",
+  "slug": "correlated-equilibrium",
+  "name": "Correlated equilibrium",
+  "aliases": [
+    "Aumann correlated equilibrium"
+  ],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-computational-game-theory",
+    "discipline-computational-mechanism-design"
+  ],
+  "plainDefinition": "An equilibrium in which a trusted signal — like a traffic light — tells each player what to do, and nobody wants to disobey given what their own instruction tells them about others' instructions.",
+  "scientificDefinition": "A correlated equilibrium (Aumann, 1974) is a probability distribution μ over action profiles such that for every player i and actions a_i, a_i', Σ_{a_{−i}} μ(a_i, a_{−i})[u_i(a_i, a_{−i}) − u_i(a_i', a_{−i})] ≥ 0. The set of correlated equilibria is a convex polytope containing all Nash equilibria (and their convex hull), and a welfare-maximizing correlated equilibrium can be found by linear programming in time polynomial in the size of the normal form.",
+  "purpose": "It is computationally tractable where Nash is not, and is the natural limit of decentralized no-regret learning dynamics.",
+  "howItWorks": "Write the incentive constraints as linear inequalities in μ, add probability constraints, and solve an LP for any linear objective (e.g. social welfare). For succinct games the ellipsoid-against-hope method computes one in polynomial time. When all players use no-internal-regret algorithms (Hart–Mas-Colell regret matching), empirical play converges to the set of correlated equilibria.",
+  "whyItMatters": "It gives an efficiently computable, often welfare-improving solution concept for traffic, scheduling and security problems, and a target for learning agents.",
+  "example": "In the game of Chicken, a public randomizer telling one driver 'swerve' and the other 'go' (or both 'swerve') with suitable probabilities yields higher expected payoffs than the mixed Nash equilibrium.",
+  "industryIds": [
+    "industry-transportation",
+    "industry-cybersecurity",
+    "industry-telecommunications"
+  ],
+  "relatedConceptIds": [
+    "concept-nash-equilibrium",
+    "concept-counterfactual-regret-minimization",
+    "concept-lemke-howson-algorithm",
+    "concept-regret-bound"
+  ],
+  "methodIds": [
+    "method-game-theory",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Correlated-equilibrium constraints",
+    "latex": "\\sum_{a_{-i}}\\mu(a_i,a_{-i})\\big[u_i(a_i,a_{-i}) - u_i(a_i',a_{-i})\\big] \\ge 0\\quad\\forall i,\\,a_i,\\,a_i'",
+    "description": "Following the recommendation a_i is optimal given the conditional distribution of others' recommendations.",
+    "variables": [
+      {
+        "symbol": "\\mu",
+        "meaning": "distribution over action profiles"
+      },
+      {
+        "symbol": "u_i",
+        "meaning": "payoff of player i"
+      },
+      {
+        "symbol": "a_i'",
+        "meaning": "deviation"
+      }
+    ]
+  },
+  "limitations": "Requires a correlation device or learning process; the polytope can be large, so prediction is weak; and in extensive-form games appropriate notions (EFCE) are more complex.",
+  "references": [
+    {
+      "title": "A Simple Adaptive Procedure Leading to Correlated Equilibrium",
+      "authors": [
+        "Sergiu Hart",
+        "Andreu Mas-Colell"
+      ],
+      "type": "article",
+      "year": 2000,
+      "venue": "Econometrica",
+      "doi": "10.1111/1468-0262.00153",
+      "peerReviewed": true
+    },
+    {
+      "title": "Multiagent Systems: Algorithmic, Game-Theoretic, and Logical Foundations",
+      "authors": [
+        "Yoav Shoham",
+        "Kevin Leyton-Brown"
+      ],
+      "type": "book",
+      "year": 2009,
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "Aumann",
+    "linear programming",
+    "no-regret learning",
+    "coordination"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

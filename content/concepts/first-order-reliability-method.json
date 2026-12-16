@@ -1,0 +1,80 @@
+{
+  "id": "concept-first-order-reliability-method",
+  "slug": "first-order-reliability-method",
+  "name": "First-order reliability method",
+  "aliases": [
+    "FORM",
+    "Hasofer–Lind–Rackwitz–Fiessler method"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-structural-reliability"
+  ],
+  "plainDefinition": "A fast way to estimate a structure's chance of failing by finding the single most likely combination of bad loads and weak materials that would just cause failure, and approximating the failure boundary near that point by a straight line.",
+  "scientificDefinition": "The first-order reliability method (FORM) transforms the random variables to independent standard normal space, locates the design point u* — the point on the limit-state surface G(u) = 0 closest to the origin — by constrained minimization of ‖u‖, and approximates the failure probability as Φ(−β) with β = ‖u*‖, linearizing the limit state at u*; the direction cosines α = −u*/β give importance (sensitivity) factors.",
+  "purpose": "It estimates small failure probabilities with few limit-state evaluations and also yields design points and sensitivities used to derive partial safety factors.",
+  "howItWorks": "Non-normal and correlated variables are mapped with the Nataf or Rosenblatt transformation. The HL-RF iteration updates u_{k+1} = [(∇G·u_k − G(u_k))/‖∇G‖²] ∇G, with gradients from analytical derivatives, finite differences or adjoint sensitivities of a finite element model; improved variants (iHL-RF, SQP) add step-size control for robustness. SORM corrects the estimate with principal curvatures (Breitung's formula), and multiple design points indicate the need for system or sampling approaches.",
+  "whyItMatters": "FORM is the backbone of code calibration and is implemented in reliability tools such as OpenTURNS, FERUM and UQLab.",
+  "example": "For a beam with lognormal strength and Gumbel live load, FORM finds a design point at 1.1 times the mean live load and 0.85 times mean strength, with β = 3.4, and shows that live-load uncertainty contributes most of the variance (α² ≈ 0.7).",
+  "industryIds": [
+    "industry-civil-engineering",
+    "industry-aerospace",
+    "industry-oil-and-gas",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-reliability-index",
+    "concept-limit-state-function",
+    "concept-importance-sampling"
+  ],
+  "methodIds": [
+    "method-uncertainty-quantification",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "HL-RF design-point iteration",
+    "latex": "\\mathbf{u}_{k+1} = \\frac{\\nabla G(\\mathbf{u}_k)^{\\mathsf T}\\mathbf{u}_k - G(\\mathbf{u}_k)}{\\lVert \\nabla G(\\mathbf{u}_k) \\rVert^2}\\, \\nabla G(\\mathbf{u}_k), \\qquad P_f \\approx \\Phi(-\\lVert \\mathbf{u}^* \\rVert)",
+    "description": "Iterative projection onto the linearized limit-state surface converges to the design point, whose distance from the origin gives the reliability index.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{u}",
+        "meaning": "standard normal variables"
+      },
+      {
+        "symbol": "G(\\mathbf{u})",
+        "meaning": "limit-state function in standard normal space"
+      },
+      {
+        "symbol": "\\mathbf{u}^*",
+        "meaning": "design point"
+      },
+      {
+        "symbol": "\\Phi",
+        "meaning": "standard normal CDF"
+      }
+    ]
+  },
+  "limitations": "Accuracy degrades for highly nonlinear limit states, multiple design points or many random variables, and the HL-RF iteration may fail to converge without step-size control.",
+  "references": [
+    {
+      "title": "Structural Reliability Methods",
+      "authors": [
+        "Ove Ditlevsen",
+        "Henrik O. Madsen"
+      ],
+      "type": "book",
+      "year": 1996,
+      "publisher": "Wiley"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "design point",
+    "reliability index",
+    "Nataf transformation",
+    "sensitivity factors"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,80 @@
+{
+  "id": "concept-full-waveform-inversion",
+  "slug": "full-waveform-inversion",
+  "name": "Full-waveform inversion",
+  "aliases": [
+    "FWI",
+    "Waveform tomography"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-geophysics",
+    "discipline-computational-seismology"
+  ],
+  "plainDefinition": "A technique that sharpens images of the underground by repeatedly adjusting a computer model of rock properties until simulated seismic recordings match the real ones wiggle for wiggle.",
+  "scientificDefinition": "Full-waveform inversion (FWI) is a PDE-constrained optimization that estimates subsurface parameters (P- and S-wave velocity, density, attenuation) by minimizing a misfit between observed and synthetic seismograms computed with the full wave equation, using adjoint-state gradients and local optimization.",
+  "purpose": "It produces high-resolution velocity models for seismic imaging, crustal and mantle tomography, and monitoring of CO₂ or reservoir changes.",
+  "howItWorks": "Starting from a smooth initial model, synthetic data are computed by solving the acoustic or elastic wave equation for every source. Residuals are back-propagated with the adjoint wave equation, and the cross-correlation of forward and adjoint wavefields gives the misfit gradient. A quasi-Newton update (L-BFGS) refines the model, usually proceeding from low to high frequencies to avoid local minima.",
+  "whyItMatters": "Using the complete waveform rather than only travel times gives resolution down to about half a wavelength, revealing gas pockets, salt flanks and fault zones.",
+  "example": "An offshore survey applies FWI to ocean-bottom-node data to resolve a shallow gas cloud whose low velocities had blurred the image of an underlying reservoir.",
+  "industryIds": [
+    "industry-oil-and-gas",
+    "industry-energy",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-adjoint-state-method",
+    "concept-tikhonov-regularization",
+    "concept-elastic-wave-equation",
+    "concept-seismic-tomography"
+  ],
+  "methodIds": [
+    "method-inverse-problems",
+    "method-mathematical-optimization",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Least-squares waveform misfit",
+    "latex": "\\chi(\\mathbf{m}) = \\frac{1}{2} \\sum_{s,r} \\int_0^T \\left\\| \\mathbf{d}^{\\mathrm{syn}}_{s,r}(t;\\mathbf{m}) - \\mathbf{d}^{\\mathrm{obs}}_{s,r}(t) \\right\\|^2 dt",
+    "description": "Sum over sources and receivers of the squared difference between synthetic and observed seismograms.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{m}",
+        "meaning": "model parameters"
+      },
+      {
+        "symbol": "\\mathbf{d}^{\\mathrm{syn}}",
+        "meaning": "synthetic seismogram"
+      },
+      {
+        "symbol": "\\mathbf{d}^{\\mathrm{obs}}",
+        "meaning": "observed seismogram"
+      }
+    ]
+  },
+  "limitations": "FWI is highly non-convex (cycle skipping), needs low frequencies and a good starting model, is very expensive in 3D elastic form, and gives limited uncertainty information.",
+  "references": [
+    {
+      "title": "An overview of full-waveform inversion in exploration geophysics",
+      "authors": [
+        "Jean Virieux",
+        "Stéphane Operto"
+      ],
+      "year": 2009,
+      "type": "review",
+      "venue": "Geophysics",
+      "doi": "10.1190/1.3238367",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "expert",
+  "keywords": [
+    "seismic imaging",
+    "adjoint",
+    "velocity model",
+    "cycle skipping"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

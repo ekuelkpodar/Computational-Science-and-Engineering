@@ -1,0 +1,74 @@
+{
+  "id": "concept-consistent-tangent-modulus",
+  "slug": "consistent-tangent-modulus",
+  "name": "Consistent tangent modulus",
+  "aliases": [
+    "Algorithmic tangent"
+  ],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-computational-plasticity",
+    "discipline-computational-mechanics"
+  ],
+  "plainDefinition": "A carefully computed 'stiffness' of a material that matches exactly how the plasticity calculation responds to small changes, which lets nonlinear solvers converge quickly.",
+  "scientificDefinition": "The consistent (algorithmic) tangent modulus is the exact linearization dσ_{n+1}/dε_{n+1} of the discrete stress-update (return mapping) algorithm, as opposed to the continuum elastoplastic tangent; using it in the global Newton–Raphson iteration preserves quadratic convergence.",
+  "purpose": "It makes implicit finite element plasticity, damage and viscoplasticity solves fast and robust, especially with large load increments.",
+  "howItWorks": "Differentiating the converged local return-mapping equations with respect to the total strain gives a fourth-order tensor that accounts for the finite step size. For radial return in J₂ plasticity it includes a factor reducing the deviatoric stiffness by the ratio of updated to trial stress magnitudes. In user material subroutines (such as Abaqus UMAT) it must be supplied alongside the stress update.",
+  "whyItMatters": "Using the continuum tangent instead can turn three-iteration convergence into dozens of iterations or outright divergence, increasing run time dramatically.",
+  "example": "Simo and Taylor showed that the consistent tangent for radial return restores quadratic convergence of Newton iterations in elastoplastic finite element analysis.",
+  "industryIds": [
+    "industry-automotive",
+    "industry-industrial-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-return-mapping-algorithm",
+    "concept-newton-raphson-method",
+    "concept-stiffness-matrix"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Algorithmic tangent",
+    "latex": "\\mathbf{C}^{alg}_{n+1}=\\frac{\\partial\\boldsymbol{\\sigma}_{n+1}}{\\partial\\boldsymbol{\\varepsilon}_{n+1}}",
+    "description": "Derivative of the discrete updated stress with respect to the updated strain.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{C}^{alg}",
+        "meaning": "consistent (algorithmic) tangent"
+      },
+      {
+        "symbol": "\\boldsymbol{\\sigma}_{n+1}",
+        "meaning": "updated stress"
+      },
+      {
+        "symbol": "\\boldsymbol{\\varepsilon}_{n+1}",
+        "meaning": "updated strain"
+      }
+    ]
+  },
+  "limitations": "Deriving it analytically is laborious and error-prone for complex models; numerical differentiation or automatic differentiation is often used, and it may be non-symmetric, requiring unsymmetric solvers.",
+  "references": [
+    {
+      "title": "Consistent tangent operators for rate-independent elastoplasticity",
+      "authors": [
+        "J. C. Simo",
+        "R. L. Taylor"
+      ],
+      "year": 1985,
+      "type": "article",
+      "venue": "Computer Methods in Applied Mechanics and Engineering",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "expert",
+  "keywords": [
+    "algorithmic tangent",
+    "linearization",
+    "UMAT",
+    "quadratic convergence"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

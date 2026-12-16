@@ -1,0 +1,97 @@
+{
+  "id": "concept-monte-carlo-tree-search",
+  "slug": "monte-carlo-tree-search",
+  "name": "Monte Carlo tree search",
+  "aliases": [
+    "MCTS"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-machine-reasoning",
+    "discipline-reinforcement-learning",
+    "discipline-computational-world-modeling",
+    "discipline-multi-agent-artificial-intelligence"
+  ],
+  "plainDefinition": "A decision-making method that looks ahead by simulating many possible futures, gradually focusing its simulations on the moves that seem most promising.",
+  "scientificDefinition": "Monte Carlo tree search (MCTS) incrementally builds a search tree by repeating four phases — selection using a tree policy such as UCT (upper confidence bounds applied to trees), expansion, simulation (rollout or value-network evaluation) and backpropagation of returns — and chooses the action with the most visits; with UCT it converges to the minimax/optimal action as the number of iterations grows.",
+  "purpose": "It enables strong planning in huge search spaces without hand-crafted evaluation functions and combines naturally with learned policies and value networks.",
+  "howItWorks": "From the current state, the algorithm descends the tree choosing children that maximize mean value plus an exploration bonus, adds a new node, estimates its value by a random rollout or a neural network, and propagates the result back up, updating visit counts and values. Over thousands of iterations, effort concentrates on promising lines while still exploring. In AlphaZero, a policy network supplies priors that guide selection.",
+  "whyItMatters": "MCTS was key to superhuman Go play and is used for planning in robotics, chemistry retrosynthesis and theorem proving.",
+  "example": "In computer-aided retrosynthesis, MCTS guided by a neural network explores possible disconnections of a target drug molecule and finds a route back to purchasable starting materials.",
+  "industryIds": [
+    "industry-media-and-entertainment",
+    "industry-pharmaceuticals",
+    "industry-robotics"
+  ],
+  "relatedConceptIds": [
+    "concept-exploration-exploitation-tradeoff",
+    "concept-multi-armed-bandit",
+    "concept-self-play",
+    "concept-model-based-reinforcement-learning"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-game-theory",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "UCT selection rule",
+    "latex": "a^{*}=\\arg\\max_{a}\\left(\\bar Q(s,a) + c\\sqrt{\\frac{\\ln N(s)}{N(s,a)}}\\right)",
+    "description": "Choose the child maximizing mean value plus an exploration bonus.",
+    "variables": [
+      {
+        "symbol": "\\bar Q(s,a)",
+        "meaning": "mean return of action a from state s"
+      },
+      {
+        "symbol": "N(s),N(s,a)",
+        "meaning": "visit counts of state and state–action pair"
+      },
+      {
+        "symbol": "c",
+        "meaning": "exploration constant"
+      }
+    ]
+  },
+  "limitations": "MCTS needs a fast, accurate simulator or model, performance degrades with very large branching factors or long horizons without good priors, and it is computationally intensive at decision time.",
+  "references": [
+    {
+      "title": "Bandit based Monte-Carlo planning",
+      "authors": [
+        "Levente Kocsis",
+        "Csaba Szepesvári"
+      ],
+      "year": 2006,
+      "type": "article",
+      "venue": "Machine Learning: ECML 2006, Lecture Notes in Computer Science",
+      "doi": "10.1007/11871842_29",
+      "peerReviewed": true
+    },
+    {
+      "title": "A survey of Monte Carlo tree search methods",
+      "authors": [
+        "Cameron B. Browne",
+        "Edward Powley",
+        "Daniel Whitehouse",
+        "Simon M. Lucas",
+        "Peter I. Cowling"
+      ],
+      "year": 2012,
+      "type": "review",
+      "venue": "IEEE Transactions on Computational Intelligence and AI in Games",
+      "doi": "10.1109/TCIAIG.2012.2186810",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "MCTS",
+    "UCT",
+    "tree search",
+    "rollout",
+    "AlphaZero"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

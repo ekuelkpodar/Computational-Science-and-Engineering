@@ -1,0 +1,75 @@
+{
+  "id": "concept-jensen-wake-model",
+  "slug": "jensen-wake-model",
+  "name": "Jensen wake model",
+  "aliases": [
+    "Park wake model",
+    "Top-hat wake model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-wind-energy"
+  ],
+  "plainDefinition": "A simple formula for how much slower the wind is behind a wind turbine, assuming the slowed-down zone spreads out like a cone and gradually recovers.",
+  "scientificDefinition": "The Jensen (Park) model represents a turbine wake as a top-hat velocity deficit that expands linearly with downstream distance at a wake decay constant k; the deficit follows from momentum conservation and the turbine thrust coefficient, and multiple wakes are combined by superposition rules such as root-sum-square.",
+  "purpose": "It enables rapid estimation of wake losses for annual energy production and layout optimization of wind farms with many turbines.",
+  "howItWorks": "For each turbine, compute the deficit at downstream turbines that lie within the expanding wake cone, scaled by the fraction of rotor area overlapped. Combine deficits from several upstream turbines, compute effective wind speeds, and look up power from the power curve. Repeating over all wind directions and speeds weighted by the wind rose gives farm energy and wake losses.",
+  "whyItMatters": "Its speed allows optimizers to evaluate thousands of layouts; it remains a reference in industry tools even as Gaussian and curled-wake models improve accuracy.",
+  "example": "Two turbines spaced 5 rotor diameters apart directly downwind with k = 0.05 and C_T = 0.8 give a velocity deficit of roughly 18 percent at the second rotor, reducing its power by roughly 45 percent.",
+  "industryIds": [
+    "industry-renewable-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-wind-turbine-power-curve",
+    "concept-betz-limit"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Jensen velocity deficit",
+    "latex": "\\frac{\\Delta U}{U_\\infty} = \\frac{1 - \\sqrt{1 - C_T}}{\\left(1 + \\frac{2kx}{D}\\right)^2}",
+    "description": "Fractional velocity deficit at distance x downstream inside a linearly expanding top-hat wake.",
+    "variables": [
+      {
+        "symbol": "C_T",
+        "meaning": "thrust coefficient"
+      },
+      {
+        "symbol": "k",
+        "meaning": "wake decay constant"
+      },
+      {
+        "symbol": "x",
+        "meaning": "downstream distance"
+      },
+      {
+        "symbol": "D",
+        "meaning": "rotor diameter"
+      }
+    ]
+  },
+  "limitations": "The top-hat shape is unrealistic, the decay constant is tuned empirically and depends on turbulence and stability, and the model misses wake meandering, deflection under yaw and farm blockage effects.",
+  "references": [
+    {
+      "title": "A note on wind generator interaction",
+      "authors": [
+        "N. O. Jensen"
+      ],
+      "year": 1983,
+      "type": "report",
+      "publisher": "Risø National Laboratory"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "wake loss",
+    "wind farm layout",
+    "velocity deficit",
+    "engineering model"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

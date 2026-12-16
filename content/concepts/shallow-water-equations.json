@@ -1,0 +1,80 @@
+{
+  "id": "concept-shallow-water-equations",
+  "slug": "shallow-water-equations",
+  "name": "Shallow water equations",
+  "aliases": [
+    "SWE",
+    "Depth-averaged equations",
+    "Saint-Venant system (2D)"
+  ],
+  "conceptType": "equation",
+  "parentDisciplineIds": [
+    "discipline-computational-hydraulic-engineering"
+  ],
+  "plainDefinition": "Equations that describe the flow of a thin layer of water spreading over land or sea — like a flood over a floodplain or a tsunami crossing the ocean — by tracking only its depth and its sideways speed.",
+  "scientificDefinition": "The two-dimensional shallow water equations are depth-integrated forms of the Navier–Stokes equations valid when horizontal length scales greatly exceed depth, so pressure is hydrostatic; they form a hyperbolic system for depth h and depth-averaged velocities (u, v), with source terms for bed slope, bottom friction, Coriolis force and wind stress.",
+  "purpose": "They provide a computationally affordable model of floods, dam breaks, storm surges, tides and tsunamis over large areas while capturing wave propagation and shocks.",
+  "howItWorks": "Modern solvers use Godunov-type finite volume schemes on structured, unstructured or adaptive grids, with approximate Riemann solvers (Roe, HLLC) computing fluxes between cells. Well-balanced reconstruction preserves still water over uneven beds, and positivity-preserving wetting–drying algorithms track moving shorelines. Implicit or semi-implicit schemes are used for tidal and coastal models with long simulations; GPU acceleration makes city-scale flood modeling at meter resolution practical.",
+  "whyItMatters": "Flood inundation maps, tsunami warnings and storm-surge forecasts rely on shallow water models.",
+  "example": "A 2D shallow water simulation of a dam break predicts the flood front reaching a village 3 km downstream in about 12 minutes with depths over 2 m, informing evacuation plans.",
+  "industryIds": [
+    "industry-water-and-wastewater",
+    "industry-insurance",
+    "industry-government",
+    "industry-maritime-transportation"
+  ],
+  "relatedConceptIds": [
+    "concept-saint-venant-equations",
+    "concept-riemann-solver",
+    "concept-finite-volume-method",
+    "concept-navier-stokes-equations"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "2D shallow water equations (conservative form)",
+    "latex": "\\frac{\\partial h}{\\partial t} + \\nabla\\cdot(h\\mathbf{u}) = 0, \\qquad \\frac{\\partial (h\\mathbf{u})}{\\partial t} + \\nabla\\cdot\\left(h\\mathbf{u}\\otimes\\mathbf{u} + \\tfrac{1}{2} g h^2 \\mathbf{I}\\right) = -g h \\nabla z_b - \\frac{\\boldsymbol{\\tau}_b}{\\rho}",
+    "description": "Conservation of water volume and depth-integrated momentum with bed-slope and bed-friction source terms.",
+    "variables": [
+      {
+        "symbol": "h",
+        "meaning": "water depth"
+      },
+      {
+        "symbol": "\\mathbf{u}",
+        "meaning": "depth-averaged velocity"
+      },
+      {
+        "symbol": "g",
+        "meaning": "gravitational acceleration"
+      },
+      {
+        "symbol": "z_b",
+        "meaning": "bed elevation"
+      },
+      {
+        "symbol": "\\boldsymbol{\\tau}_b",
+        "meaning": "bed shear stress"
+      },
+      {
+        "symbol": "\\rho",
+        "meaning": "water density"
+      }
+    ]
+  },
+  "limitations": "Vertical accelerations and dispersion are neglected, so short waves, flow over steep structures and three-dimensional recirculation are poorly represented without Boussinesq or non-hydrostatic extensions.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "flood modeling",
+    "dam break",
+    "tsunami",
+    "storm surge",
+    "finite volume"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

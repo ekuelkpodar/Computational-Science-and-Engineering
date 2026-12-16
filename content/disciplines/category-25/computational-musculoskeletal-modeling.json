@@ -1,0 +1,262 @@
+{
+  "id": "discipline-computational-musculoskeletal-modeling",
+  "slug": "computational-musculoskeletal-modeling",
+  "name": "Computational musculoskeletal modeling",
+  "aliases": [
+    "Neuromusculoskeletal modeling",
+    "Musculoskeletal simulation"
+  ],
+  "primaryCategoryId": "category-25",
+  "categoryIds": [
+    "category-25"
+  ],
+  "summary": "Computational musculoskeletal modeling simulates bones, joints, muscles and tendons as a coordinated mechanical system to estimate muscle forces and joint loads during movement.",
+  "beginnerExplanation": "When you climb stairs, dozens of muscles pull on your bones at once, and there are many combinations of muscle effort that could produce the same step. Musculoskeletal models are digital skeletons with virtual muscles attached. By feeding in recordings of how a person moves, the computer estimates which muscles worked, how hard, and how much force passed through the knee or hip. Surgeons, physiotherapists and prosthesis designers use these estimates to plan treatments and design devices.",
+  "technicalExplanation": "A musculoskeletal model is a multibody system of rigid segments connected by joints (often with coupled or custom kinematics, e.g. knee translations as functions of flexion) actuated by musculotendon units following Hill-type dynamics with geometric paths defined by via-points and wrapping surfaces. The standard pipeline scales a generic model to a subject, solves inverse kinematics against marker data, computes joint moments with inverse dynamics and then resolves muscle redundancy by static optimization (minimizing a sum of activations raised to a power), computed muscle control or EMG-informed methods. Forward dynamic and predictive simulations use direct collocation optimal control to generate new motions, for example to predict gait after a tendon transfer. Joint contact forces follow from equilibrium including muscle forces, and can drive finite element models of cartilage or implants. Validation uses instrumented implants that telemeter in vivo knee or hip loads, EMG timing and sensitivity analysis on uncertain parameters such as tendon slack length.",
+  "studies": "How the nervous system, muscles, tendons and skeleton interact mechanically to produce movement, and the resulting internal forces in muscles and joints.",
+  "uses": [
+    "Estimating knee and hip contact forces for implant design and testing",
+    "Planning orthopedic surgery such as tendon transfers in cerebral palsy",
+    "Designing and tuning prostheses, orthoses and exoskeletons",
+    "Analyzing athletic technique and injury mechanisms",
+    "Predicting how weakness or pain alters gait"
+  ],
+  "problemsSolved": [
+    "Inability to measure individual muscle forces non-invasively",
+    "Uncertain surgical outcomes when altering muscle attachments or bone alignment",
+    "Exoskeleton assistance profiles chosen without understanding user biomechanics",
+    "Implant test standards based on loads that may not match real activities"
+  ],
+  "buildIdeas": [
+    "A static optimization script that resolves elbow flexor forces from a measured elbow moment",
+    "An OpenSim-based gait analysis of a public dataset comparing joint contact forces at two walking speeds",
+    "A direct collocation predictive simulation of a simple planar jump"
+  ],
+  "inputs": [
+    "Marker-based or markerless motion capture",
+    "Ground reaction forces",
+    "Electromyography",
+    "Medical images for subject-specific geometry",
+    "Muscle architecture parameters"
+  ],
+  "outputs": [
+    "Joint angles and moments",
+    "Individual muscle forces and activations",
+    "Joint contact forces",
+    "Metabolic cost estimates",
+    "Predicted motions under altered conditions"
+  ],
+  "howItWorks": {
+    "inputs": "Movement recordings, force data, EMG and a generic or image-based skeletal model scaled to the subject.",
+    "model": "Multibody skeletal dynamics with Hill-type musculotendon actuators and wrapping muscle paths.",
+    "processing": "Inverse kinematics and dynamics yield joint moments; optimization distributes moments among muscles or optimal control predicts new motions.",
+    "outputs": "Muscle forces, joint loads and predicted movements for clinical, ergonomic or design decisions."
+  },
+  "conceptIds": [
+    "concept-hill-type-muscle-model",
+    "concept-static-optimization",
+    "concept-muscle-moment-arm",
+    "concept-inverse-dynamics",
+    "concept-gait-cycle",
+    "concept-surface-electromyography"
+  ],
+  "mathematicalFoundationIds": [
+    "math-classical-mechanics",
+    "math-optimization-theory",
+    "math-ordinary-differential-equations",
+    "math-control-theory"
+  ],
+  "algorithms": [
+    "Weighted least-squares inverse kinematics",
+    "Static optimization with quadratic programming or SQP",
+    "Computed muscle control",
+    "Direct collocation optimal control",
+    "EMG-driven model calibration"
+  ],
+  "models": [
+    "Hill-type musculotendon actuators",
+    "Generic full-body gait models scaled to subjects",
+    "Knee models with coupled tibiofemoral kinematics",
+    "Muscle metabolic energy models"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-differential-equations",
+    "method-control-theory",
+    "method-inverse-problems",
+    "method-signal-processing"
+  ],
+  "industries": [
+    {
+      "id": "industry-medical-devices",
+      "explanation": "Implant and prosthesis designers use estimated joint loads during daily activities to set test conditions and assess durability."
+    },
+    {
+      "id": "industry-hospitals",
+      "explanation": "Gait laboratories combine models with clinical gait analysis to plan surgeries for children with cerebral palsy and adults after stroke."
+    },
+    {
+      "id": "industry-robotics",
+      "explanation": "Exoskeleton developers simulate human–device interaction to choose assistance torques that reduce muscle effort."
+    },
+    {
+      "id": "industry-industrial-manufacturing",
+      "explanation": "Ergonomists estimate spinal and shoulder loads in lifting and assembly tasks to redesign workstations and reduce injury."
+    }
+  ],
+  "applications": [
+    "Clinical gait analysis and surgical planning",
+    "Joint replacement load estimation",
+    "Exoskeleton and prosthesis design",
+    "Workplace ergonomics",
+    "Sports performance and injury prevention"
+  ],
+  "toolIds": [
+    "tool-mujoco",
+    "tool-casadi",
+    "tool-scipy",
+    "tool-matlab",
+    "tool-numpy"
+  ],
+  "datasets": [
+    "OrthoLoad instrumented implant data",
+    "Grand Challenge Competition to Predict In Vivo Knee Loads",
+    "Public gait datasets on SimTK"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-biomechanics",
+      "explanation": "Musculoskeletal models supply loads to tissue-level biomechanics simulations of bone, cartilage and implants."
+    },
+    {
+      "id": "discipline-computational-motor-control",
+      "explanation": "Motor control theories inform the optimization criteria used to resolve muscle redundancy and predict movement."
+    },
+    {
+      "id": "discipline-computational-rehabilitation-engineering",
+      "explanation": "Rehabilitation engineering uses musculoskeletal simulations to design assistive devices and therapy strategies."
+    },
+    {
+      "id": "discipline-computational-multibody-dynamics",
+      "explanation": "Skeletal models are multibody systems solved with the same formulations used for mechanisms and vehicles."
+    },
+    {
+      "id": "discipline-computational-ergonomics",
+      "explanation": "Ergonomics applies musculoskeletal load estimates to evaluate and redesign human work tasks."
+    }
+  ],
+  "prerequisites": [
+    "Rigid-body dynamics",
+    "Human musculoskeletal anatomy",
+    "Numerical optimization",
+    "Signal processing for motion and force data"
+  ],
+  "prerequisiteIds": [
+    "math-classical-mechanics",
+    "math-optimization-theory",
+    "discipline-computational-multibody-dynamics"
+  ],
+  "limitations": [
+    "Muscle redundancy means the chosen optimization criterion strongly influences predicted forces, and no criterion is universally valid.",
+    "Subject-specific muscle parameters are rarely measured, so generic scaled values introduce error, especially in pathological populations.",
+    "Rigid-body joints and simplified muscle paths poorly represent complex joints such as the shoulder and spine.",
+    "Direct validation is limited to the few people with instrumented implants."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Biomechanist",
+    "Gait laboratory engineer",
+    "Exoskeleton and prosthetics engineer",
+    "Ergonomics specialist"
+  ],
+  "computationalRequirements": "Inverse analyses of a gait trial run in minutes on a laptop; predictive optimal-control simulations of full-body motion can take hours on a workstation.",
+  "learningResources": [
+    {
+      "title": "Biomechanics and Motor Control of Human Movement",
+      "type": "book",
+      "authors": [
+        "David A. Winter"
+      ]
+    },
+    {
+      "title": "OpenSim documentation",
+      "type": "documentation",
+      "provider": "Stanford National Center for Simulation in Rehabilitation Research"
+    }
+  ],
+  "references": [
+    {
+      "title": "OpenSim: open-source software to create and analyze dynamic simulations of movement",
+      "authors": [
+        "Scott L. Delp",
+        "Frank C. Anderson",
+        "Allison S. Arnold",
+        "Peter Loan",
+        "Ayman Habib",
+        "Chand T. John",
+        "Eran Guendelman",
+        "Darryl G. Thelen"
+      ],
+      "year": 2007,
+      "type": "article",
+      "venue": "IEEE Transactions on Biomedical Engineering",
+      "doi": "10.1109/TBME.2007.901024",
+      "peerReviewed": true
+    },
+    {
+      "title": "Muscle and tendon: properties, models, scaling, and application to biomechanics and motor control",
+      "authors": [
+        "Felix E. Zajac"
+      ],
+      "year": 1989,
+      "type": "article",
+      "venue": "Critical Reviews in Biomedical Engineering",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Static optimization for muscle force sharing",
+      "latex": "\\min_{a_1,\\dots,a_m} \\sum_{i=1}^{m} a_i^{p} \\quad \\text{s.t.} \\quad \\sum_{i=1}^{m} r_{ij}(\\mathbf{q})\\, F_i(a_i) = \\tau_j \\ \\ \\forall j, \\quad 0 \\le a_i \\le 1",
+      "description": "At each time frame, find muscle activations that reproduce the inverse-dynamics joint moments while minimizing a measure of effort.",
+      "variables": [
+        {
+          "symbol": "a_i",
+          "meaning": "activation of muscle i"
+        },
+        {
+          "symbol": "r_{ij}",
+          "meaning": "moment arm of muscle i about joint j"
+        },
+        {
+          "symbol": "F_i",
+          "meaning": "muscle force as a function of activation"
+        },
+        {
+          "symbol": "\\tau_j",
+          "meaning": "net joint moment"
+        },
+        {
+          "symbol": "p",
+          "meaning": "effort exponent (often 2)"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-simulation",
+    "engine-optimization",
+    "engine-dynamical-systems"
+  ],
+  "keywords": [
+    "muscle forces",
+    "gait",
+    "OpenSim",
+    "joint contact force",
+    "optimal control",
+    "movement simulation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

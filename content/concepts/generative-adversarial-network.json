@@ -1,0 +1,84 @@
+{
+  "id": "concept-generative-adversarial-network",
+  "slug": "generative-adversarial-network",
+  "name": "Generative adversarial network",
+  "aliases": [
+    "GAN"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-generative-artificial-intelligence",
+    "discipline-deep-learning",
+    "discipline-multi-agent-artificial-intelligence"
+  ],
+  "plainDefinition": "A pair of neural networks that compete: one (the generator) tries to create fake data that look real, while the other (the discriminator) tries to tell fakes from real examples, and both improve through the contest.",
+  "scientificDefinition": "A generative adversarial network (GAN) trains a generator G_θ: z ↦ x and a discriminator D_φ: x ↦ [0,1] in a two-player minimax game, min_G max_D E_{x∼p_data}[log D(x)] + E_{z∼p(z)}[log(1 − D(G(z)))]; at the game's equilibrium the generator's distribution matches the data distribution, minimizing the Jensen–Shannon divergence.",
+  "purpose": "GANs generate sharp, realistic samples in a single forward pass and are used for image synthesis, super-resolution, data augmentation and domain translation.",
+  "howItWorks": "The generator maps random noise to a candidate sample; the discriminator receives real and generated samples and outputs the probability each is real. The discriminator is updated to classify better, then the generator is updated to fool it, using gradients passed back through the discriminator. Training alternates these steps. Variants such as Wasserstein GANs, spectral normalization and progressive growing stabilize the delicate dynamics.",
+  "whyItMatters": "They introduced adversarial training as a general idea, now also used for domain adaptation, robust learning and simulator calibration.",
+  "example": "A GAN trained on high-resolution turbulence snapshots upsamples coarse LES fields to plausible fine-scale structure, used to augment simulation data.",
+  "industryIds": [
+    "industry-media-and-entertainment",
+    "industry-healthcare",
+    "industry-artificial-intelligence"
+  ],
+  "relatedConceptIds": [
+    "concept-variational-autoencoder",
+    "concept-diffusion-model",
+    "concept-latent-space"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-game-theory"
+  ],
+  "mathematicalRepresentation": {
+    "name": "GAN minimax objective",
+    "latex": "\\min_{G}\\max_{D}\\ \\mathbb E_{\\mathbf x\\sim p_{\\text{data}}}\\big[\\log D(\\mathbf x)\\big] + \\mathbb E_{\\mathbf z\\sim p(\\mathbf z)}\\big[\\log\\big(1-D(G(\\mathbf z))\\big)\\big]",
+    "description": "Discriminator maximizes classification accuracy; generator minimizes it.",
+    "variables": [
+      {
+        "symbol": "G",
+        "meaning": "generator network"
+      },
+      {
+        "symbol": "D",
+        "meaning": "discriminator network"
+      },
+      {
+        "symbol": "p(\\mathbf z)",
+        "meaning": "noise prior"
+      }
+    ]
+  },
+  "limitations": "Training is unstable and sensitive to hyperparameters, GANs suffer from mode collapse (covering only part of the data distribution), they provide no likelihood, and evaluating sample quality objectively is difficult.",
+  "references": [
+    {
+      "title": "Generative adversarial nets",
+      "authors": [
+        "Ian J. Goodfellow",
+        "Jean Pouget-Abadie",
+        "Mehdi Mirza",
+        "Bing Xu",
+        "David Warde-Farley",
+        "Sherjil Ozair",
+        "Aaron Courville",
+        "Yoshua Bengio"
+      ],
+      "year": 2014,
+      "type": "article",
+      "venue": "Advances in Neural Information Processing Systems 27",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "GAN",
+    "generator",
+    "discriminator",
+    "adversarial training",
+    "mode collapse"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

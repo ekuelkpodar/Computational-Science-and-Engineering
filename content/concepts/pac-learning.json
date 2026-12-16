@@ -1,0 +1,83 @@
+{
+  "id": "concept-pac-learning",
+  "slug": "pac-learning",
+  "name": "Probably approximately correct learning",
+  "aliases": [],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-learning-theory"
+  ],
+  "plainDefinition": "A mathematical definition of what it means to learn from examples: with enough data, a learner should, with high probability, find a rule that is nearly always right.",
+  "scientificDefinition": "In Valiant's PAC model a concept class C is learnable if there is an algorithm that, for every target c ∈ C, every distribution D and all ε, δ ∈ (0, 1), given m(ε, δ) i.i.d. labeled examples outputs a hypothesis with error at most ε with probability at least 1 − δ; efficient PAC learning additionally requires running time polynomial in 1/ε, 1/δ and problem size. The agnostic variant drops the assumption that the target lies in C.",
+  "purpose": "It turns the informal question 'how much data is enough?' into provable sample-complexity bounds and separates statistical from computational obstacles to learning.",
+  "howItWorks": "The learner draws random labeled examples and chooses a hypothesis consistent with them (or minimizing empirical error). Uniform convergence arguments — union bounds for finite classes, VC dimension or Rademacher complexity for infinite ones — show that empirical error is close to true error for all hypotheses once m is large enough, so a good fit on the sample implies a good fit on new data.",
+  "whyItMatters": "PAC bounds justify empirical risk minimization, explain why simpler hypothesis classes generalize with less data, and provide a framework in which boosting, Occam's razor results and computational hardness of learning were first proved.",
+  "example": "For a finite class of |H| = 10⁶ hypotheses in the realizable case, m ≥ (1/ε)(ln|H| + ln(1/δ)) examples suffice; with ε = 0.05 and δ = 0.01 this is about 369 examples.",
+  "industryIds": [],
+  "relatedConceptIds": [
+    "concept-vc-dimension",
+    "concept-rademacher-complexity",
+    "concept-bias-variance-tradeoff",
+    "concept-no-free-lunch-theorem"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Sample complexity for a finite hypothesis class (realizable case)",
+    "latex": "m \\;\\ge\\; \\frac{1}{\\varepsilon}\\left(\\ln|\\mathcal{H}| + \\ln\\frac{1}{\\delta}\\right)",
+    "description": "Number of i.i.d. examples that guarantees, with probability at least 1 − δ, that every hypothesis consistent with the sample has true error at most ε.",
+    "variables": [
+      {
+        "symbol": "m",
+        "meaning": "number of training examples"
+      },
+      {
+        "symbol": "\\mathcal{H}",
+        "meaning": "hypothesis class"
+      },
+      {
+        "symbol": "\\varepsilon",
+        "meaning": "accuracy parameter"
+      },
+      {
+        "symbol": "\\delta",
+        "meaning": "confidence parameter"
+      }
+    ]
+  },
+  "limitations": "PAC bounds are worst case over all distributions and are typically far too loose to predict the generalization of modern overparameterized models; the i.i.d. assumption fails under distribution shift and in sequential or adversarial settings.",
+  "references": [
+    {
+      "title": "A theory of the learnable",
+      "authors": [
+        "Leslie G. Valiant"
+      ],
+      "year": 1984,
+      "type": "article",
+      "venue": "Communications of the ACM",
+      "peerReviewed": true
+    },
+    {
+      "title": "Understanding Machine Learning: From Theory to Algorithms",
+      "authors": [
+        "Shai Shalev-Shwartz",
+        "Shai Ben-David"
+      ],
+      "year": 2014,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "PAC",
+    "sample complexity",
+    "generalization",
+    "empirical risk minimization"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,77 @@
+{
+  "id": "concept-nyquist-shannon-sampling-theorem",
+  "slug": "nyquist-shannon-sampling-theorem",
+  "name": "Nyquist–Shannon sampling theorem",
+  "aliases": [
+    "Sampling theorem",
+    "Nyquist criterion"
+  ],
+  "conceptType": "theorem",
+  "parentDisciplineIds": [
+    "discipline-computational-harmonic-analysis",
+    "discipline-computational-time-series-analysis"
+  ],
+  "plainDefinition": "The rule that a signal can be captured perfectly by sampling it at more than twice its highest frequency; sample too slowly and high frequencies masquerade as low ones.",
+  "scientificDefinition": "If a function x(t) contains no frequencies above B hertz, it is completely determined by samples taken at rate fₛ > 2B and can be reconstructed by Whittaker–Shannon sinc interpolation; components above fₛ/2 (the Nyquist frequency) alias onto lower frequencies.",
+  "purpose": "It sets sampling rates for audio, communications, imaging and data acquisition and explains aliasing artifacts.",
+  "howItWorks": "Sampling multiplies the signal by an impulse train, which in frequency replicates the spectrum at multiples of fₛ. If fₛ > 2B the replicas do not overlap and an ideal low-pass filter recovers the original; otherwise overlapping replicas cause aliasing. Practical systems apply analog anti-aliasing filters before sampling and oversample to relax filter requirements.",
+  "whyItMatters": "Every digital measurement system must respect it, and it marks the baseline that compressed sensing and other structured-sampling methods aim to beat.",
+  "example": "CD audio samples at 44.1 kHz, allowing reconstruction of frequencies up to 22.05 kHz, just above the roughly 20 kHz upper limit of human hearing.",
+  "industryIds": [
+    "industry-telecommunications",
+    "industry-media-and-entertainment",
+    "industry-healthcare",
+    "industry-electronics"
+  ],
+  "relatedConceptIds": [
+    "concept-fast-fourier-transform",
+    "concept-compressed-sensing",
+    "concept-short-time-fourier-transform"
+  ],
+  "methodIds": [
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Whittaker–Shannon interpolation",
+    "latex": "x(t) = \\sum_{n=-\\infty}^{\\infty} x(nT)\\, \\operatorname{sinc}\\!\\left(\\frac{t - nT}{T}\\right), \\qquad T = \\frac{1}{f_s} < \\frac{1}{2B}",
+    "description": "A bandlimited signal is reconstructed exactly from its samples by sinc interpolation.",
+    "variables": [
+      {
+        "symbol": "T",
+        "meaning": "sampling interval"
+      },
+      {
+        "symbol": "f_s",
+        "meaning": "sampling rate"
+      },
+      {
+        "symbol": "B",
+        "meaning": "bandwidth (highest frequency)"
+      }
+    ]
+  },
+  "limitations": "Real signals are never perfectly bandlimited and reconstruction with ideal sinc filters is not realizable, so practical systems accept small aliasing and filter errors; structured signals can be recovered below the Nyquist rate under additional assumptions.",
+  "references": [
+    {
+      "title": "Communication in the presence of noise",
+      "authors": [
+        "Claude E. Shannon"
+      ],
+      "year": 1949,
+      "type": "article",
+      "venue": "Proceedings of the IRE",
+      "peerReviewed": true,
+      "doi": "10.1109/JRPROC.1949.232969"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "aliasing",
+    "sampling rate",
+    "bandlimited",
+    "Nyquist frequency"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

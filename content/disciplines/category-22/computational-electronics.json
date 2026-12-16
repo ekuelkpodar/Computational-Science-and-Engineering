@@ -1,0 +1,116 @@
+{
+  "id": "discipline-computational-electronics",
+  "slug": "computational-electronics",
+  "name": "Computational electronics",
+  "aliases": ["Semiconductor device simulation", "Device TCAD", "Carrier transport simulation"],
+  "primaryCategoryId": "category-22",
+  "categoryIds": ["category-22"],
+  "summary": "Computational electronics simulates how electrons and holes move through semiconductor devices such as transistors, diodes, solar cells and sensors to predict their currents, speed and efficiency.",
+  "beginnerExplanation": "Inside every chip are tiny switches called transistors, made from silicon in which electrons and their positive partners, holes, drift and spread under electric fields. How fast and how efficiently a transistor or solar cell works depends on exactly how those charge carriers move. Computational electronics builds a virtual device on a computer — its shape, its materials and where impurities are added — and calculates the flow of carriers inside it. Engineers use these virtual devices to invent better transistors, LEDs and solar cells without making every idea in a cleanroom.",
+  "technicalExplanation": "Device simulation solves Poisson's equation for the electrostatic potential self-consistently with carrier transport equations. The workhorse drift–diffusion model expresses electron and hole current densities as drift in the field plus diffusion down concentration gradients, closed by mobility models (doping-, field- and surface-dependent), generation–recombination models (Shockley–Read–Hall, Auger, band-to-band tunneling, impact ionization) and Fermi–Dirac statistics. The coupled nonlinear equations are discretized with the Scharfetter–Gummel exponential-fitting scheme on box-method (finite volume) meshes and solved by Newton's method (fully coupled) or Gummel's decoupled iteration, with continuation in bias. Hydrodynamic and energy-balance models add carrier temperatures for hot-carrier effects; the semiclassical Boltzmann transport equation is solved stochastically by ensemble Monte Carlo with full-band structures and scattering rates, or deterministically with spherical-harmonic expansions. Quantum corrections (density-gradient, Schrödinger–Poisson) handle confinement in thin channels. Outputs include I–V and C–V characteristics, small-signal parameters, breakdown voltages and optical generation for photodetectors and solar cells; these feed compact-model extraction for circuit design. Mesh quality near junctions, exponential variations of carrier densities and convergence at high bias are the main numerical challenges.",
+  "studies": "Charge-carrier transport, electrostatics, recombination and generation in semiconductor devices — transistors, diodes, solar cells, LEDs, photodetectors and power devices — and the resulting electrical and optical characteristics.",
+  "uses": [
+    "Designing and optimizing transistor architectures (FinFET, gate-all-around, power MOSFET)",
+    "Predicting I–V, C–V and breakdown characteristics before fabrication",
+    "Optimizing solar-cell and photodetector structures for efficiency",
+    "Investigating reliability mechanisms such as hot-carrier degradation",
+    "Generating data for compact-model extraction"
+  ],
+  "problemsSolved": [
+    "Expensive trial-and-error fabrication of new device concepts",
+    "Leakage currents and short-channel effects in scaled transistors",
+    "Premature breakdown in high-voltage power devices",
+    "Recombination losses limiting solar-cell efficiency",
+    "Poor understanding of degradation mechanisms affecting device lifetime"
+  ],
+  "buildIdeas": [
+    "A 1D drift–diffusion p–n diode simulator using Scharfetter–Gummel discretization and Newton's method",
+    "A Poisson–Schrödinger solver for a MOS capacitor showing quantum confinement",
+    "A simple ensemble Monte Carlo simulation of electron velocity versus field in bulk silicon",
+    "A solar-cell model computing efficiency versus emitter doping"
+  ],
+  "inputs": ["Device geometry and mesh", "Doping profiles (from process simulation or design)", "Material parameters (band gap, mobility, lifetimes, permittivity)", "Physical model selections", "Bias conditions and illumination"],
+  "outputs": ["Current–voltage and capacitance–voltage curves", "Potential, field and carrier-density maps", "Threshold voltage, subthreshold swing and on/off current", "Breakdown voltage and leakage", "Quantum efficiency and power conversion efficiency"],
+  "howItWorks": {
+    "inputs": "A device structure with doping profiles, materials and contacts is defined, often imported from process simulation.",
+    "model": "Poisson's equation coupled with drift–diffusion, hydrodynamic or Boltzmann transport, plus mobility, recombination and quantum-correction models.",
+    "processing": "Equations are discretized with Scharfetter–Gummel finite volumes and solved by coupled Newton iteration while bias is ramped; Monte Carlo methods sample carrier trajectories when semiclassical detail is needed.",
+    "outputs": "Terminal characteristics and internal distributions are compared with measurements and used to optimize device design or extract compact models."
+  },
+  "conceptIds": [
+    "concept-drift-diffusion-model",
+    "concept-boltzmann-transport-equation",
+    "concept-ensemble-monte-carlo-device-simulation",
+    "concept-scharfetter-gummel-scheme",
+    "concept-shockley-read-hall-recombination",
+    "concept-newton-raphson-method",
+    "concept-finite-volume-method"
+  ],
+  "mathematicalFoundationIds": ["math-partial-differential-equations", "math-statistical-mechanics", "math-quantum-mechanics", "math-numerical-analysis", "math-electromagnetic-theory"],
+  "algorithms": ["Scharfetter–Gummel exponential fitting", "Fully coupled Newton and Gummel iterations", "Ensemble Monte Carlo with self-scattering", "Bias-ramping continuation", "Schrödinger–Poisson self-consistent iteration"],
+  "models": ["Drift–diffusion model", "Hydrodynamic and energy-balance transport models", "Shockley–Read–Hall and Auger recombination", "Lombardi and Caughey–Thomas mobility models", "Density-gradient quantum correction"],
+  "methodIds": ["method-differential-equations", "method-numerical-methods", "method-monte-carlo-simulation", "method-multiscale-modeling", "method-inverse-problems"],
+  "industries": [
+    { "id": "industry-semiconductor-manufacturing", "explanation": "Foundries and device makers use device simulation to choose transistor architectures and to reduce costly experimental wafer runs." },
+    { "id": "industry-electronics", "explanation": "Power-device and sensor manufacturers optimize breakdown, switching and sensitivity with device simulation." },
+    { "id": "industry-renewable-energy", "explanation": "Solar-cell developers simulate carrier generation and recombination to improve conversion efficiency." },
+    { "id": "industry-automotive", "explanation": "Silicon-carbide and gallium-nitride power devices for electric vehicles are designed and qualified with device-level simulation." }
+  ],
+  "applications": [
+    "Advanced CMOS transistor design",
+    "SiC and GaN power-device optimization",
+    "Silicon and perovskite solar-cell design",
+    "Image-sensor and photodiode design",
+    "Hot-carrier and bias-temperature reliability studies"
+  ],
+  "toolIds": ["tool-python", "tool-numpy", "tool-scipy", "tool-petsc", "tool-fenicsx", "tool-julia", "tool-matlab"],
+  "datasets": ["Published material parameter compilations (e.g. Ioffe Institute semiconductor database)", "Measured I–V characteristics from foundry test structures", "Benchmark device structures from academic TCAD comparisons"],
+  "relatedDisciplines": [
+    { "id": "discipline-computational-semiconductor-engineering", "explanation": "Semiconductor engineering simulates fabrication processes that produce the doping profiles and geometries used as inputs to device simulation." },
+    { "id": "discipline-computational-nanoelectronics", "explanation": "Nanoelectronics replaces semiclassical transport with quantum transport when devices shrink to a few nanometers." },
+    { "id": "discipline-computational-microelectronics", "explanation": "Microelectronics uses compact models extracted from device simulation to design and verify integrated circuits." },
+    { "id": "discipline-computational-condensed-matter-physics", "explanation": "Band structures, effective masses and scattering rates come from condensed-matter theory and calculation." },
+    { "id": "discipline-computational-electronic-materials", "explanation": "Electronic-materials computation supplies properties of new semiconductors and dielectrics for device models." }
+  ],
+  "prerequisites": ["Semiconductor device physics", "Partial differential equations", "Numerical methods for nonlinear systems", "Basic statistical mechanics"],
+  "prerequisiteIds": ["math-partial-differential-equations", "math-statistical-mechanics", "discipline-numerical-differential-equations"],
+  "limitations": [
+    "Drift–diffusion becomes inaccurate for ballistic and hot-carrier transport in very short channels.",
+    "Many model parameters (mobility, lifetimes, interface traps) must be calibrated to measurements and do not transfer easily between technologies.",
+    "Monte Carlo transport is statistically noisy and computationally expensive for steady-state device characteristics.",
+    "Process variability and atomistic effects are not captured by continuum doping profiles."
+  ],
+  "difficulty": "advanced",
+  "careers": ["Device engineer", "TCAD engineer", "Power-device designer", "Photovoltaic device scientist", "Reliability engineer"],
+  "computationalRequirements": "2D drift–diffusion simulations take seconds to minutes; 3D FinFET or Monte Carlo simulations require hours on multicore workstations or clusters.",
+  "learningResources": [
+    { "title": "Analysis and Simulation of Semiconductor Devices", "type": "book", "authors": ["Siegfried Selberherr"] },
+    { "title": "Fundamentals of Carrier Transport", "type": "book", "authors": ["Mark Lundstrom"] },
+    { "title": "nanoHUB courses on semiconductor device physics and simulation", "type": "course", "provider": "nanoHUB / Purdue University" }
+  ],
+  "references": [
+    { "title": "Analysis and Simulation of Semiconductor Devices", "authors": ["Siegfried Selberherr"], "year": 1984, "type": "book", "publisher": "Springer" },
+    { "title": "Fundamentals of Carrier Transport", "authors": ["Mark Lundstrom"], "year": 2000, "type": "book", "publisher": "Cambridge University Press" },
+    { "title": "Large-signal analysis of a silicon Read diode oscillator", "authors": ["D. L. Scharfetter", "H. K. Gummel"], "year": 1969, "type": "article", "venue": "IEEE Transactions on Electron Devices", "peerReviewed": true }
+  ],
+  "equations": [
+    {
+      "name": "Drift–diffusion system",
+      "latex": "\\nabla\\cdot(\\varepsilon\\nabla\\psi) = -q(p - n + N_D^+ - N_A^-), \\qquad \\mathbf{J}_n = q\\mu_n n \\mathbf{E} + qD_n\\nabla n, \\qquad \\frac{\\partial n}{\\partial t} = \\frac{1}{q}\\nabla\\cdot\\mathbf{J}_n - R",
+      "description": "Poisson's equation couples potential to charge; electron current is drift plus diffusion, and electron continuity balances current divergence with recombination (analogous equations hold for holes).",
+      "variables": [
+        { "symbol": "\\psi", "meaning": "electrostatic potential" },
+        { "symbol": "n, p", "meaning": "electron and hole concentrations" },
+        { "symbol": "N_D^+, N_A^-", "meaning": "ionized donor and acceptor concentrations" },
+        { "symbol": "\\mu_n, D_n", "meaning": "electron mobility and diffusivity" },
+        { "symbol": "\\mathbf{E}", "meaning": "electric field, −∇ψ" },
+        { "symbol": "R", "meaning": "net recombination rate" }
+      ]
+    }
+  ],
+  "engineIds": ["engine-numerical", "engine-simulation", "engine-scientific-machine-learning"],
+  "keywords": ["device simulation", "TCAD", "drift-diffusion", "transistors", "solar cells", "Monte Carlo transport", "semiconductors"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

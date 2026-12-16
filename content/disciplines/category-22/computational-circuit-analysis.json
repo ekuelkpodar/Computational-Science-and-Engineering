@@ -1,0 +1,115 @@
+{
+  "id": "discipline-computational-circuit-analysis",
+  "slug": "computational-circuit-analysis",
+  "name": "Computational circuit analysis",
+  "aliases": ["Circuit simulation", "SPICE simulation", "Numerical circuit analysis"],
+  "primaryCategoryId": "category-22",
+  "categoryIds": ["category-22"],
+  "summary": "Computational circuit analysis formulates and numerically solves the equations of electrical circuits to predict voltages, currents, frequency responses and noise before a circuit is built.",
+  "beginnerExplanation": "A circuit diagram shows parts such as resistors, capacitors, transistors and wires, but it does not directly tell you what voltage appears at each point or how the circuit responds when a signal changes. Circuit simulators like SPICE work this out automatically. They turn the diagram into a set of equations based on simple rules — current flowing into a junction must flow out, voltages around a loop add up — and solve them with a computer. Designers use simulation to test amplifiers, filters and digital gates before anything is soldered or manufactured.",
+  "technicalExplanation": "Circuit simulators assemble network equations from a netlist using modified nodal analysis (MNA), which combines Kirchhoff's current law at nodes with branch equations for voltage sources, inductors and other elements whose currents are unknowns, giving a system of differential–algebraic equations (DAEs) F(x, ẋ, t) = 0. DC operating points are found by Newton–Raphson iteration with damping, source stepping or Gmin stepping to handle the strong exponential nonlinearities of diodes and transistors. Transient analysis discretizes the DAEs with stiffly stable implicit integrators — backward Euler, trapezoidal rule and Gear (BDF) methods — implemented through companion models, with local-truncation-error-based time-step control. Small-signal AC analysis linearizes around the operating point and solves complex sparse systems over frequency; noise analysis propagates device noise sources through adjoint networks. RF circuits in periodic steady state use harmonic balance (frequency-domain Newton with FFTs) or shooting methods, and large interconnect networks are reduced by Krylov-based model order reduction (PRIMA). Sparse LU factorization with Markowitz pivoting, matrix reuse across Newton iterations and fast device-model evaluation dominate performance; fast-SPICE tools trade accuracy for speed through partitioning and table models.",
+  "studies": "The mathematical formulation and numerical solution of electrical network equations — DC, transient, small-signal, noise, periodic steady-state and sensitivity analyses — for analog, digital, mixed-signal and RF circuits.",
+  "uses": [
+    "Verifying analog and mixed-signal circuit designs before fabrication",
+    "Computing frequency responses, stability margins and noise of amplifiers and filters",
+    "Simulating switching waveforms of power converters and digital gates",
+    "Analyzing RF mixers, oscillators and power amplifiers in periodic steady state",
+    "Running Monte Carlo and corner analyses to check robustness to process variation"
+  ],
+  "problemsSolved": [
+    "Costly re-spins of chips and boards caused by design errors",
+    "Unstable or oscillating amplifiers and feedback loops",
+    "Signal-integrity problems such as ringing and crosstalk",
+    "Excessive noise or distortion in sensitive analog and RF circuits",
+    "Designs that fail at temperature or process extremes"
+  ],
+  "buildIdeas": [
+    "A Python MNA simulator for linear resistive–capacitive circuits with backward-Euler transient analysis",
+    "A Newton–Raphson DC solver for a diode–resistor network with damping",
+    "An ngspice-based Monte Carlo study of a differential amplifier's offset",
+    "A harmonic-balance solver for a nonlinear diode mixer using NumPy FFTs"
+  ],
+  "inputs": ["Netlist or schematic of components and connections", "Device models and parameters (e.g. BSIM transistor models)", "Independent sources and stimulus waveforms", "Analysis settings (time step, frequency range, tolerances)", "Process corners and statistical variation data"],
+  "outputs": ["Node voltages and branch currents", "Transient waveforms", "Bode plots of gain and phase", "Noise spectra and figures", "Sensitivities and statistical distributions of performance"],
+  "howItWorks": {
+    "inputs": "A netlist lists components, their connections, device models and stimuli, together with the analyses to perform.",
+    "model": "Modified nodal analysis produces nonlinear differential–algebraic equations from Kirchhoff's laws and element constitutive relations.",
+    "processing": "Newton–Raphson solves the nonlinear equations at each time point; implicit integration with adaptive time steps advances transient analysis; linearization supports AC and noise analyses.",
+    "outputs": "Waveforms, frequency responses and performance metrics are reported and checked against specifications."
+  },
+  "conceptIds": [
+    "concept-modified-nodal-analysis",
+    "concept-kirchhoffs-circuit-laws",
+    "concept-companion-model",
+    "concept-harmonic-balance-method",
+    "concept-newton-raphson-method",
+    "concept-differential-algebraic-equations",
+    "concept-compact-transistor-model"
+  ],
+  "mathematicalFoundationIds": ["math-linear-algebra", "math-ordinary-differential-equations", "math-graph-theory", "math-numerical-analysis", "math-fourier-analysis", "math-complex-analysis"],
+  "algorithms": ["Sparse LU factorization with Markowitz pivoting", "Damped Newton–Raphson with Gmin and source stepping", "Trapezoidal and Gear (BDF) integration with LTE control", "Harmonic balance and shooting methods", "PRIMA Krylov model order reduction"],
+  "models": ["Modified nodal analysis DAE formulation", "BSIM and PSP compact MOSFET models", "Ebers–Moll and Gummel–Poon bipolar models", "Companion models for reactive elements", "Reduced-order interconnect models"],
+  "methodIds": ["method-numerical-methods", "method-differential-equations", "method-linear-algebra", "method-model-reduction", "method-monte-carlo-simulation"],
+  "industries": [
+    { "id": "industry-electronics", "explanation": "Board and product designers simulate analog front ends, power supplies and interfaces to avoid failures in mass-produced devices." },
+    { "id": "industry-semiconductor-manufacturing", "explanation": "Chip designers sign off analog, mixed-signal and standard-cell designs with SPICE-level simulation because silicon re-spins are extremely expensive." },
+    { "id": "industry-telecommunications", "explanation": "RF transceivers require harmonic-balance and noise simulation to meet linearity and sensitivity specifications." },
+    { "id": "industry-automotive", "explanation": "Automotive electronics must be verified across wide temperature and supply ranges, which is done with corner and Monte Carlo circuit simulation." }
+  ],
+  "applications": [
+    "Operational amplifier and data-converter design",
+    "Switch-mode power-supply simulation",
+    "Standard-cell characterization for digital libraries",
+    "RF front-end and oscillator design",
+    "Printed-circuit-board signal-integrity analysis"
+  ],
+  "toolIds": ["tool-ngspice", "tool-kicad", "tool-python", "tool-scipy", "tool-numpy", "tool-matlab", "tool-modelica"],
+  "datasets": ["Published BSIM model cards and predictive technology models (PTM)", "ISCAS benchmark circuits", "Manufacturer SPICE models of discrete components"],
+  "relatedDisciplines": [
+    { "id": "discipline-electronic-design-automation", "explanation": "Circuit simulation is a core EDA engine used for analog design and digital cell characterization." },
+    { "id": "discipline-computational-microelectronics", "explanation": "Integrated-circuit design depends on circuit simulation with compact transistor models and extracted parasitics." },
+    { "id": "discipline-computational-electronics", "explanation": "Device simulation provides the physics from which compact models used in circuit simulators are derived." },
+    { "id": "discipline-numerical-differential-equations", "explanation": "Stiff DAE integration methods developed in numerical analysis are central to transient circuit simulation." },
+    { "id": "discipline-computational-microwave-engineering", "explanation": "RF and microwave circuits combine circuit simulation with distributed transmission-line and S-parameter models." }
+  ],
+  "prerequisites": ["Circuit theory", "Linear algebra", "Ordinary differential equations", "Basic electronics"],
+  "prerequisiteIds": ["math-linear-algebra", "math-ordinary-differential-equations", "discipline-numerical-linear-algebra"],
+  "limitations": [
+    "Simulation accuracy is bounded by compact-model accuracy, especially outside the calibrated range or for new devices.",
+    "Convergence failures in DC and transient analysis are common for strongly nonlinear or poorly modeled circuits.",
+    "Full transistor-level simulation of large digital or mixed-signal chips is too slow, requiring abstraction or fast-SPICE approximations.",
+    "Parasitic and electromagnetic coupling effects are missed unless layout extraction or field solvers are included."
+  ],
+  "difficulty": "intermediate",
+  "careers": ["Analog/mixed-signal design engineer", "RF circuit designer", "Circuit simulator developer", "Power electronics designer", "Hardware engineer"],
+  "computationalRequirements": "Small circuits simulate in milliseconds to seconds; post-layout simulations of large analog blocks or statistical runs may require hours on compute farms.",
+  "learningResources": [
+    { "title": "Computer Methods for Circuit Analysis and Design", "type": "book", "authors": ["Jiri Vlach", "Kishore Singhal"] },
+    { "title": "ngspice user manual", "type": "documentation", "provider": "ngspice project" },
+    { "title": "The SPICE Book", "type": "book", "authors": ["Andrei Vladimirescu"] }
+  ],
+  "references": [
+    { "title": "The modified nodal approach to network analysis", "authors": ["Chung-Wen Ho", "Albert E. Ruehli", "Pierce A. Brennan"], "year": 1975, "type": "article", "venue": "IEEE Transactions on Circuits and Systems", "doi": "10.1109/TCS.1975.1084079", "peerReviewed": true },
+    { "title": "SPICE2: A computer program to simulate semiconductor circuits", "authors": ["Laurence W. Nagel"], "year": 1975, "type": "report", "publisher": "University of California, Berkeley, Electronics Research Laboratory" },
+    { "title": "Computer Methods for Circuit Analysis and Design", "authors": ["Jiri Vlach", "Kishore Singhal"], "year": 1994, "type": "book", "publisher": "Van Nostrand Reinhold" }
+  ],
+  "equations": [
+    {
+      "name": "Modified nodal analysis DAE",
+      "latex": "\\mathbf{C}\\,\\dot{\\mathbf{x}}(t) + \\mathbf{G}\\,\\mathbf{x}(t) + \\mathbf{f}_{nl}(\\mathbf{x}) = \\mathbf{b}(t), \\qquad \\mathbf{x} = \\begin{bmatrix} \\mathbf{v} \\\\ \\mathbf{i}_{L,V} \\end{bmatrix}",
+      "description": "Node voltages and selected branch currents evolve according to linear conductance and capacitance/inductance matrices, nonlinear device currents and source excitations.",
+      "variables": [
+        { "symbol": "\\mathbf{x}", "meaning": "unknowns: node voltages and currents of inductors and voltage sources" },
+        { "symbol": "\\mathbf{G}", "meaning": "conductance and incidence matrix" },
+        { "symbol": "\\mathbf{C}", "meaning": "capacitance and inductance matrix" },
+        { "symbol": "\\mathbf{f}_{nl}", "meaning": "nonlinear device currents" },
+        { "symbol": "\\mathbf{b}(t)", "meaning": "independent source vector" }
+      ]
+    }
+  ],
+  "engineIds": ["engine-numerical", "engine-simulation", "engine-dynamical-systems"],
+  "keywords": ["SPICE", "modified nodal analysis", "transient analysis", "AC analysis", "harmonic balance", "circuit simulation", "DAE"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

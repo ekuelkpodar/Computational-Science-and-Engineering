@@ -1,0 +1,54 @@
+{
+  "id": "concept-cap-theorem",
+  "slug": "cap-theorem",
+  "name": "CAP theorem",
+  "aliases": [],
+  "conceptType": "theorem",
+  "parentDisciplineIds": [
+    "discipline-distributed-computing"
+  ],
+  "plainDefinition": "A rule of thumb turned theorem: when the network between servers breaks, a shared database must choose between always answering and always giving the latest, consistent answer.",
+  "scientificDefinition": "The CAP theorem (Brewer's conjecture, proved by Gilbert and Lynch in 2002) states that an asynchronous distributed read/write register cannot simultaneously guarantee linearizable consistency (C), availability of every non-failed node (A) and tolerance of arbitrary network partitions (P); during a partition a system must sacrifice C or A.",
+  "purpose": "It frames the design space of replicated databases and cloud services, explaining why some systems favor strong consistency and others favor availability with eventual consistency.",
+  "howItWorks": "Suppose replicas on two sides of a network partition both receive requests. To remain available, each side must answer without hearing from the other, so a write on one side may be invisible to a read on the other, violating consistency. To remain consistent, at least one side must refuse or delay requests until the partition heals. The PACELC extension adds that even without partitions systems trade latency against consistency.",
+  "whyItMatters": "Designers of databases, caches and microservices use CAP reasoning to choose replication protocols — consensus-based strongly consistent stores versus eventually consistent, conflict-resolving stores — and to communicate guarantees to application developers.",
+  "example": "A shopping-cart service may choose availability, accepting writes on both sides of a partition and merging carts afterwards, while a bank ledger chooses consistency and rejects transfers on the minority side until connectivity returns.",
+  "industryIds": [
+    "industry-cloud-computing",
+    "industry-digital-commerce",
+    "industry-financial-services"
+  ],
+  "relatedConceptIds": [
+    "concept-distributed-consensus",
+    "concept-lamport-clock",
+    "concept-byzantine-fault-tolerance"
+  ],
+  "methodIds": [
+    "method-network-modeling"
+  ],
+  "limitations": "CAP is often oversimplified: it concerns only linearizability and total availability during partitions, says nothing about latency or partial availability, and real systems make finer-grained trade-offs per operation.",
+  "references": [
+    {
+      "title": "Brewer's conjecture and the feasibility of consistent, available, partition-tolerant web services",
+      "authors": [
+        "Seth Gilbert",
+        "Nancy Lynch"
+      ],
+      "year": 2002,
+      "type": "article",
+      "venue": "ACM SIGACT News",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "consistency",
+    "availability",
+    "partition tolerance",
+    "replication",
+    "PACELC"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,116 @@
+{
+  "id": "discipline-computational-nanoelectronics",
+  "slug": "computational-nanoelectronics",
+  "name": "Computational nanoelectronics",
+  "aliases": ["Quantum transport simulation", "Atomistic device simulation", "Computational molecular electronics"],
+  "primaryCategoryId": "category-22",
+  "categoryIds": ["category-22"],
+  "summary": "Computational nanoelectronics uses quantum-mechanical transport simulations to predict how electrons flow through devices only a few nanometers or atoms wide, such as ultrascaled transistors, nanowires and 2D-material devices.",
+  "beginnerExplanation": "When a transistor shrinks to a few dozen atoms across, electrons stop behaving like tiny marbles rolling through a material and start behaving like waves. They can tunnel through barriers, bounce off individual atoms and interfere with themselves. Ordinary device simulators cannot capture these effects. Computational nanoelectronics uses quantum physics, applied atom by atom, to calculate how current flows through such tiny structures — for example graphene ribbons, carbon nanotubes or single molecules — helping researchers decide which materials and shapes could power future computers.",
+  "technicalExplanation": "Device behavior at the nanoscale is governed by quantum confinement, tunneling, discrete atomic structure and mostly ballistic transport, so semiclassical drift–diffusion is replaced by quantum transport. The non-equilibrium Green's function (NEGF) formalism computes the retarded Green's function G(E) = [EI − H − Σ_L − Σ_R − Σ_s]⁻¹ of an open device described by a Hamiltonian H coupled to semi-infinite contacts through self-energies, with scattering self-energies Σ_s for phonons or roughness treated in the self-consistent Born approximation. Hamiltonians range from effective-mass and k·p models to empirical tight-binding (sp³d⁵s*) and DFT-derived localized-orbital or maximally localized Wannier representations. Transmission and the Landauer formula give current in the ballistic limit; NEGF is solved self-consistently with Poisson's equation for electrostatics. Efficient implementations exploit block-tridiagonal structure with the recursive Green's function algorithm, contour integration and mode-space reduction, and run on GPUs and supercomputers. Applications include tunneling FETs, gate-all-around nanosheets, 2D transition-metal dichalcogenide transistors, molecular junctions, spintronic devices and quantum dots for qubits. Wave-function (quantum transmitting boundary) methods and Wigner-function or quantum Monte Carlo approaches are alternatives.",
+  "studies": "Quantum-mechanical electron and phonon transport, electrostatics and atomistic structure effects in nanoscale electronic devices — nanowires, nanotubes, 2D materials, molecular junctions, tunneling and spintronic devices.",
+  "uses": [
+    "Predicting performance limits of ultrascaled transistors",
+    "Screening 2D materials and nanowires for future logic devices",
+    "Designing tunneling field-effect transistors and resonant tunneling diodes",
+    "Computing conductance of molecular and atomic-scale junctions",
+    "Modeling spin transport in magnetic tunnel junctions"
+  ],
+  "problemsSolved": [
+    "Inability of classical device models to describe tunneling and confinement",
+    "Uncertainty about which novel channel materials can outperform silicon",
+    "Source-to-drain tunneling leakage in sub-10 nm transistors",
+    "Contact resistance limits at metal–2D-material interfaces",
+    "Interpretation of single-molecule conductance experiments"
+  ],
+  "buildIdeas": [
+    "A 1D NEGF simulation of a double-barrier resonant tunneling diode with an effective-mass Hamiltonian",
+    "A Kwant tight-binding model of a graphene nanoribbon computing transmission versus energy",
+    "A self-consistent NEGF–Poisson simulation of a ballistic nanowire transistor",
+    "A Landauer conductance calculator for a linear atomic chain with a defect"
+  ],
+  "inputs": ["Atomic structure of the device and contacts", "Tight-binding, k·p or DFT-derived Hamiltonian parameters", "Phonon and scattering parameters", "Gate and contact geometry with dielectric properties", "Applied bias and temperature"],
+  "outputs": ["Transmission spectra and conductance", "Current–voltage characteristics", "Local density of states and charge density", "Subthreshold swing and on/off ratio", "Spin polarization and tunneling magnetoresistance"],
+  "howItWorks": {
+    "inputs": "An atomistic or effective-mass description of the channel, contacts and gate electrostatics defines the open quantum system under bias.",
+    "model": "Non-equilibrium Green's functions or wave-function methods with tight-binding or first-principles Hamiltonians, coupled self-consistently to Poisson's equation.",
+    "processing": "Green's functions are computed over an energy grid with recursive algorithms, charge is integrated and fed to Poisson until self-consistency, and scattering is added iteratively.",
+    "outputs": "Currents, transmission and spatially resolved charge and density of states reveal device performance and physical mechanisms."
+  },
+  "conceptIds": [
+    "concept-non-equilibrium-greens-function",
+    "concept-landauer-formula",
+    "concept-tight-binding-model",
+    "concept-quantum-tunneling",
+    "concept-density-functional-theory",
+    "concept-quantum-capacitance"
+  ],
+  "mathematicalFoundationIds": ["math-quantum-mechanics", "math-linear-algebra", "math-complex-analysis", "math-partial-differential-equations", "math-statistical-mechanics"],
+  "algorithms": ["Recursive Green's function algorithm", "Sancho–Rubio iteration for contact self-energies", "Self-consistent Born approximation for scattering", "Mode-space and Wannier basis reduction", "NEGF–Poisson self-consistency with Newton or Anderson mixing"],
+  "models": ["Non-equilibrium Green's function formalism", "Empirical tight-binding (sp³d⁵s*) models", "Effective-mass and k·p Hamiltonians", "DFT-derived maximally localized Wannier Hamiltonians", "Landauer–Büttiker transport model"],
+  "methodIds": ["method-numerical-methods", "method-linear-algebra", "method-multiscale-modeling", "method-differential-equations", "method-molecular-simulation"],
+  "industries": [
+    { "id": "industry-semiconductor-manufacturing", "explanation": "Chipmakers use quantum transport studies to evaluate transistor architectures and channel materials several technology generations ahead." },
+    { "id": "industry-quantum-technology", "explanation": "Quantum-dot qubits and superconducting–semiconductor devices are designed with atomistic electronic-structure and transport models." },
+    { "id": "industry-electronics", "explanation": "Magnetic memory (MRAM) and sensor developers model spin-dependent tunneling to optimize device stacks." },
+    { "id": "industry-scientific-research", "explanation": "Research labs use quantum transport simulation to interpret nanoscale experiments and guide new device concepts." }
+  ],
+  "applications": [
+    "Gate-all-around nanosheet and nanowire transistor modeling",
+    "2D-material (MoS₂, graphene) transistor evaluation",
+    "Tunneling FETs for low-power logic",
+    "Magnetic tunnel junctions for MRAM",
+    "Molecular electronics and single-molecule junctions"
+  ],
+  "toolIds": ["tool-python", "tool-numpy", "tool-scipy", "tool-quantum-espresso", "tool-ase", "tool-cuda", "tool-mpi"],
+  "datasets": ["Materials Project electronic-structure data", "Computational 2D Materials Database (C2DB)", "Published tight-binding parameter sets for semiconductors"],
+  "relatedDisciplines": [
+    { "id": "discipline-computational-electronics", "explanation": "Nanoelectronics extends semiclassical device simulation into the quantum regime when devices approach atomic dimensions." },
+    { "id": "discipline-computational-quantum-mechanics", "explanation": "Green's function and scattering theory from quantum mechanics are the mathematical core of quantum transport." },
+    { "id": "discipline-computational-condensed-matter-physics", "explanation": "Band structures, phonons and electron–phonon coupling of nanomaterials come from condensed-matter computation." },
+    { "id": "discipline-computational-nanoscience", "explanation": "Nanoscience studies the properties of nanostructures broadly; nanoelectronics focuses on their use as electronic devices." },
+    { "id": "discipline-computational-nanotechnology", "explanation": "Nanotechnology covers fabrication and application of nanoscale systems, including the devices whose transport is modeled here." },
+    { "id": "discipline-computational-quantum-chemistry", "explanation": "Molecular electronics uses quantum-chemistry methods to describe molecules bridging electrodes." }
+  ],
+  "prerequisites": ["Quantum mechanics", "Solid-state physics", "Semiconductor devices", "Numerical linear algebra"],
+  "prerequisiteIds": ["math-quantum-mechanics", "math-linear-algebra", "discipline-computational-electronics"],
+  "limitations": [
+    "Atomistic NEGF with scattering is extremely expensive, limiting simulations to small device sections or simplified Hamiltonians.",
+    "Tight-binding parameters and DFT band gaps carry errors that propagate into predicted currents.",
+    "Contact, interface and defect structures in real devices are often unknown, making comparisons with experiment difficult.",
+    "Many-body effects beyond mean-field approximations, such as strong correlation or Coulomb blockade, need specialized methods."
+  ],
+  "difficulty": "expert",
+  "careers": ["Device physicist", "Quantum transport researcher", "Advanced technology pathfinding engineer", "Quantum device engineer"],
+  "computationalRequirements": "Effective-mass NEGF runs on a workstation; full-band atomistic NEGF with electron–phonon scattering requires GPU-accelerated supercomputers.",
+  "learningResources": [
+    { "title": "Quantum Transport: Atom to Transistor", "type": "book", "authors": ["Supriyo Datta"] },
+    { "title": "Electronic Transport in Mesoscopic Systems", "type": "book", "authors": ["Supriyo Datta"] },
+    { "title": "Kwant documentation and tutorials", "type": "documentation", "provider": "Kwant project" }
+  ],
+  "references": [
+    { "title": "Quantum Transport: Atom to Transistor", "authors": ["Supriyo Datta"], "year": 2005, "type": "book", "publisher": "Cambridge University Press" },
+    { "title": "Kwant: a software package for quantum transport", "authors": ["Christoph W. Groth", "Michael Wimmer", "Anton R. Akhmerov", "Xavier Waintal"], "year": 2014, "type": "article", "venue": "New Journal of Physics", "doi": "10.1088/1367-2630/16/6/063065", "peerReviewed": true },
+    { "title": "Electronic Transport in Mesoscopic Systems", "authors": ["Supriyo Datta"], "year": 1995, "type": "book", "publisher": "Cambridge University Press" }
+  ],
+  "equations": [
+    {
+      "name": "Retarded Green's function and Landauer current",
+      "latex": "G(E) = \\left[E\\mathbf{I} - \\mathbf{H} - \\Sigma_L(E) - \\Sigma_R(E)\\right]^{-1}, \\quad T(E) = \\mathrm{Tr}\\left[\\Gamma_L G \\Gamma_R G^{\\dagger}\\right], \\quad I = \\frac{2q}{h}\\int T(E)\\left[f_L(E) - f_R(E)\\right] dE",
+      "description": "The device Green's function includes contact self-energies; transmission follows from the broadening matrices, and current integrates transmission weighted by the difference of contact Fermi functions.",
+      "variables": [
+        { "symbol": "\\mathbf{H}", "meaning": "device Hamiltonian" },
+        { "symbol": "\\Sigma_{L,R}", "meaning": "self-energies of left and right contacts" },
+        { "symbol": "\\Gamma_{L,R}", "meaning": "broadening matrices i(Σ − Σ†)" },
+        { "symbol": "T(E)", "meaning": "transmission function" },
+        { "symbol": "f_{L,R}", "meaning": "Fermi–Dirac distributions of the contacts" },
+        { "symbol": "h", "meaning": "Planck constant" }
+      ]
+    }
+  ],
+  "engineIds": ["engine-numerical", "engine-simulation", "engine-mathematical"],
+  "keywords": ["quantum transport", "NEGF", "tight-binding", "2D materials", "nanowires", "tunneling", "molecular electronics"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

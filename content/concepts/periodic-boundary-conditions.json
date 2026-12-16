@@ -1,0 +1,74 @@
+{
+  "id": "concept-periodic-boundary-conditions",
+  "slug": "periodic-boundary-conditions",
+  "name": "Periodic boundary conditions",
+  "aliases": [
+    "PBC"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-molecular-dynamics",
+    "discipline-computational-polymer-chemistry"
+  ],
+  "plainDefinition": "A trick for simulating a small box of molecules as if it were part of an endless material: anything leaving one side of the box re-enters from the opposite side.",
+  "scientificDefinition": "Periodic boundary conditions (PBC) replicate the simulation cell infinitely in space through lattice translations, so that particles interact with periodic images and no free surfaces exist; the minimum-image convention selects the nearest image for short-range interactions, and long-range electrostatics are computed with Ewald-type lattice sums.",
+  "purpose": "PBC let simulations of thousands to millions of atoms approximate bulk liquids, solids and solutions without artificial wall effects.",
+  "howItWorks": "The cell is defined by three lattice vectors (cubic, orthorhombic, triclinic, rhombic dodecahedron). When a particle crosses a face it is wrapped back in; distances are computed with the minimum-image convention, and cutoffs must be less than half the shortest box dimension. Plane-wave DFT codes use the same periodicity for crystals, with k-point sampling of the Brillouin zone.",
+  "whyItMatters": "Without PBC, a large fraction of atoms in a small simulation would sit at surfaces, distorting density, diffusion and thermodynamics.",
+  "example": "A cubic box of about 4 nm containing about 2,200 water molecules with PBC reproduces bulk water density and structure.",
+  "industryIds": [
+    "industry-materials-science",
+    "industry-pharmaceuticals",
+    "industry-chemicals"
+  ],
+  "relatedConceptIds": [
+    "concept-particle-mesh-ewald",
+    "concept-velocity-verlet-algorithm",
+    "concept-radial-distribution-function"
+  ],
+  "methodIds": [
+    "method-molecular-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Minimum-image distance",
+    "latex": "\\mathbf{r}_{ij}^{\\text{MI}} = \\mathbf{r}_{ij} - \\mathbf{L}\\,\\mathrm{round}(\\mathbf{L}^{-1}\\mathbf{r}_{ij})",
+    "description": "The separation vector is shifted by an integer combination of box vectors to the nearest periodic image.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{r}_{ij}",
+        "meaning": "raw separation vector"
+      },
+      {
+        "symbol": "\\mathbf{L}",
+        "meaning": "matrix of box vectors"
+      },
+      {
+        "symbol": "\\mathrm{round}",
+        "meaning": "componentwise nearest integer"
+      }
+    ]
+  },
+  "limitations": "Periodicity imposes artificial correlations and finite-size effects on long-wavelength fluctuations, diffusion coefficients and charged systems; macromolecules must not interact with their own images, requiring large boxes.",
+  "references": [
+    {
+      "title": "Computer Simulation of Liquids",
+      "authors": [
+        "Michael P. Allen",
+        "Dominic J. Tildesley"
+      ],
+      "year": 2017,
+      "type": "book",
+      "publisher": "Oxford University Press"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "PBC",
+    "minimum image",
+    "simulation box",
+    "finite-size effects"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

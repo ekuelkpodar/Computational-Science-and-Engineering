@@ -1,0 +1,78 @@
+{
+  "id": "concept-fast-fourier-transform",
+  "slug": "fast-fourier-transform",
+  "name": "Fast Fourier transform",
+  "aliases": [
+    "FFT",
+    "Cooley–Tukey algorithm"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-harmonic-analysis",
+    "discipline-numerical-differential-equations",
+    "discipline-computational-time-series-analysis"
+  ],
+  "plainDefinition": "A lightning-fast method for breaking a signal into its component frequencies, turning a job that would take a trillion steps into a few million.",
+  "scientificDefinition": "The fast Fourier transform is any algorithm computing the N-point discrete Fourier transform X_k = Σ xₙe^{−2πikn/N} in O(N log N) operations; the Cooley–Tukey radix-2 algorithm recursively splits the sum into even- and odd-indexed halves combined with twiddle factors, while mixed-radix, split-radix and Bluestein algorithms handle general N.",
+  "purpose": "It enables real-time spectral analysis, fast convolution and correlation, spectral PDE solvers, fast polynomial and integer multiplication, and modern communications.",
+  "howItWorks": "For N = 2ᵐ, X_k = E_k + e^{−2πik/N} O_k, where E and O are DFTs of the even and odd samples; the same pair also yields X_{k+N/2} = E_k − e^{−2πik/N} O_k (the 'butterfly'). Applying this recursively gives log₂N stages of N/2 butterflies. Libraries such as FFTW choose algorithms adaptively for the hardware.",
+  "whyItMatters": "Often listed among the most important algorithms of the 20th century, the FFT made digital signal processing, MRI, and OFDM wireless practical.",
+  "example": "Computing the spectrum of one second of CD audio (44,100 samples) directly needs about 2 × 10⁹ complex multiply-adds, whereas an FFT needs on the order of 10⁶ — fast enough for real-time audio analyzers.",
+  "industryIds": [
+    "industry-telecommunications",
+    "industry-healthcare",
+    "industry-media-and-entertainment",
+    "industry-oil-and-gas"
+  ],
+  "relatedConceptIds": [
+    "concept-short-time-fourier-transform",
+    "concept-spectral-method",
+    "concept-nyquist-shannon-sampling-theorem",
+    "concept-karatsuba-multiplication",
+    "concept-wavelet-transform"
+  ],
+  "methodIds": [
+    "method-signal-processing",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Radix-2 butterfly",
+    "latex": "X_k = E_k + \\omega_N^{k} O_k, \\qquad X_{k+N/2} = E_k - \\omega_N^{k} O_k, \\qquad \\omega_N = e^{-2\\pi i/N}",
+    "description": "Combining half-length DFTs of even (E) and odd (O) samples gives the full DFT in O(N log N).",
+    "variables": [
+      {
+        "symbol": "E_k, O_k",
+        "meaning": "DFTs of even- and odd-indexed samples"
+      },
+      {
+        "symbol": "\\omega_N",
+        "meaning": "twiddle factor"
+      }
+    ]
+  },
+  "limitations": "The DFT assumes periodic, uniformly sampled data, so windowing is needed to limit spectral leakage; nonuniform samples require NUFFT variants, and very large distributed FFTs are communication-bound.",
+  "references": [
+    {
+      "title": "An algorithm for the machine calculation of complex Fourier series",
+      "authors": [
+        "James W. Cooley",
+        "John W. Tukey"
+      ],
+      "year": 1965,
+      "type": "article",
+      "venue": "Mathematics of Computation",
+      "peerReviewed": true,
+      "doi": "10.1090/S0025-5718-1965-0178586-1"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "DFT",
+    "spectrum",
+    "convolution",
+    "signal processing"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

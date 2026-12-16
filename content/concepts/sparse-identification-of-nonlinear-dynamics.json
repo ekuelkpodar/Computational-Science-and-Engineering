@@ -1,0 +1,81 @@
+{
+  "id": "concept-sparse-identification-of-nonlinear-dynamics",
+  "slug": "sparse-identification-of-nonlinear-dynamics",
+  "name": "Sparse identification of nonlinear dynamics",
+  "aliases": [
+    "SINDy"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-automated-scientific-discovery",
+    "discipline-physics-informed-machine-learning"
+  ],
+  "plainDefinition": "A method that discovers the equations governing a changing system from measurements by trying many possible terms and keeping only the few that are really needed.",
+  "scientificDefinition": "Sparse identification of nonlinear dynamics (SINDy) assumes dynamics ẋ = f(x) are sparse in a library of candidate functions Θ(X) = [1, X, X², …, sin X, …] and solves Ẋ ≈ Θ(X)Ξ for a sparse coefficient matrix Ξ by sequentially thresholded least squares or other sparse regression; extensions handle PDEs (PDE-FIND), control inputs, implicit dynamics and latent coordinates from autoencoders.",
+  "purpose": "It discovers interpretable, parsimonious differential equations from time-series data quickly and with little data.",
+  "howItWorks": "Measure the state over time and estimate derivatives (with smoothing for noisy data). Evaluate a library of candidate terms on the data. Solve a regression in which most coefficients are pushed to zero, iterating least squares and thresholding small coefficients. The surviving terms form the discovered model, which is validated by simulating it and comparing with held-out data.",
+  "whyItMatters": "It bridges data and first-principles modeling and has been used in fluid dynamics, chemistry, biology and plasma physics.",
+  "example": "From a simulated trajectory of the Lorenz system, SINDy with polynomials up to degree two recovers the three Lorenz equations, including coefficients 10, 28 and 8/3, from among 30 candidate terms.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-aerospace",
+    "industry-chemicals",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-symbolic-regression",
+    "concept-universal-differential-equation",
+    "concept-regularization"
+  ],
+  "methodIds": [
+    "method-scientific-machine-learning",
+    "method-dynamical-systems",
+    "method-model-reduction"
+  ],
+  "mathematicalRepresentation": {
+    "name": "SINDy sparse regression",
+    "latex": "\\dot{\\mathbf X}\\approx\\Theta(\\mathbf X)\\,\\Xi,\\qquad \\boldsymbol\\xi_k=\\arg\\min_{\\boldsymbol\\xi}\\big\\|\\dot{\\mathbf X}_k-\\Theta(\\mathbf X)\\boldsymbol\\xi\\big\\|_2^2+\\lambda\\|\\boldsymbol\\xi\\|_1",
+    "description": "Each state derivative is represented as a sparse combination of library functions.",
+    "variables": [
+      {
+        "symbol": "\\Theta(\\mathbf X)",
+        "meaning": "library of candidate functions evaluated on data"
+      },
+      {
+        "symbol": "\\Xi",
+        "meaning": "sparse coefficient matrix"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "sparsity-promoting parameter"
+      }
+    ]
+  },
+  "limitations": "Success requires that the right terms are in the library and the coordinates are appropriate, derivative estimation amplifies noise, and correlated library terms can produce non-unique models.",
+  "references": [
+    {
+      "title": "Discovering governing equations from data by sparse identification of nonlinear dynamical systems",
+      "authors": [
+        "Steven L. Brunton",
+        "Joshua L. Proctor",
+        "J. Nathan Kutz"
+      ],
+      "year": 2016,
+      "type": "article",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "doi": "10.1073/pnas.1517384113",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "SINDy",
+    "equation discovery",
+    "sparse regression",
+    "system identification",
+    "PySINDy"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

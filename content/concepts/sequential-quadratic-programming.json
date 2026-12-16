@@ -1,0 +1,69 @@
+{
+  "id": "concept-sequential-quadratic-programming",
+  "slug": "sequential-quadratic-programming",
+  "name": "Sequential quadratic programming",
+  "aliases": [
+    "SQP"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-systems-optimization",
+    "discipline-computational-control-theory"
+  ],
+  "plainDefinition": "A method for solving optimization problems with constraints by repeatedly replacing the hard problem with a simpler quadratic one near the current guess, solving that, and stepping forward.",
+  "scientificDefinition": "Sequential quadratic programming (SQP) solves smooth nonlinear constrained problems by iteratively solving quadratic-programming subproblems formed from a quadratic model of the Lagrangian (often with a quasi-Newton BFGS Hessian approximation) and linearized constraints, combined with a line search or trust region on a merit function or filter to ensure global convergence.",
+  "purpose": "SQP is a workhorse for engineering design optimization and nonlinear model predictive control because it converges quickly when gradients are available.",
+  "howItWorks": "At each iterate, compute gradients of the objective and constraints. Build a QP that minimizes a quadratic approximation of the Lagrangian subject to linearized constraints and solve it for a search direction. Take a step that sufficiently decreases a merit function, update Lagrange multipliers and the Hessian approximation, and repeat until the Karush–Kuhn–Tucker conditions are met.",
+  "whyItMatters": "It typically converges in far fewer function evaluations than gradient-free methods, which matters when each evaluation is a costly simulation.",
+  "example": "SciPy's SLSQP solver sizes the cross-sections of a ten-bar truss to minimize mass subject to stress and displacement constraints in a few dozen iterations.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-chemicals",
+    "industry-automotive",
+    "industry-robotics"
+  ],
+  "relatedConceptIds": [
+    "concept-multidisciplinary-design-optimization",
+    "concept-newton-raphson-method",
+    "concept-model-predictive-control"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "QP subproblem",
+    "latex": "\\min_{d}\\; \\nabla f(x_k)^{\\top} d + \\tfrac{1}{2} d^{\\top} B_k d\\;\\; \\text{s.t.}\\;\\; g(x_k) + \\nabla g(x_k)^{\\top} d \\le 0,\\;\\; h(x_k) + \\nabla h(x_k)^{\\top} d = 0",
+    "description": "Search direction d from a quadratic model of the Lagrangian with linearized inequality and equality constraints.",
+    "variables": [
+      {
+        "symbol": "x_k",
+        "meaning": "current iterate"
+      },
+      {
+        "symbol": "d",
+        "meaning": "search direction"
+      },
+      {
+        "symbol": "B_k",
+        "meaning": "Hessian approximation of the Lagrangian"
+      },
+      {
+        "symbol": "g, h",
+        "meaning": "inequality and equality constraints"
+      }
+    ]
+  },
+  "limitations": "SQP finds local optima only, needs accurate gradients, and struggles with noisy or discontinuous objectives and very large problems unless sparse solvers are used.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "SQP",
+    "SLSQP",
+    "nonlinear programming",
+    "KKT conditions"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

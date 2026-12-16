@@ -1,0 +1,44 @@
+{
+  "id": "concept-warm-up-period",
+  "slug": "warm-up-period",
+  "name": "Warm-up period",
+  "aliases": [
+    "Initial transient",
+    "Initialization bias deletion"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-factory-simulation"
+  ],
+  "plainDefinition": "The early part of a simulation run that is thrown away because the model starts empty and has not yet reached normal operating conditions.",
+  "scientificDefinition": "The warm-up period is the initial transient of a steady-state simulation whose outputs are biased by artificial initial conditions; it is identified by graphical (Welch's moving-average) or statistical (MSER, marginal standard error rule) procedures and deleted before computing performance estimates.",
+  "purpose": "Removing initialization bias makes steady-state estimates of throughput, WIP and waiting time accurate.",
+  "howItWorks": "Several replications are run, outputs are averaged across replications at each time index and smoothed with a moving window; the point after which the curve stabilizes is chosen as the truncation point. MSER chooses the truncation that minimizes the marginal standard error of the remaining data.",
+  "whyItMatters": "Without warm-up deletion, a model of a busy factory that starts empty underestimates queue lengths and cycle times.",
+  "example": "A wafer-fab model needs about 60 simulated days before WIP stabilizes, so statistics are collected only after day 60.",
+  "industryIds": [
+    "industry-industrial-manufacturing",
+    "industry-semiconductor-manufacturing",
+    "industry-hospitals"
+  ],
+  "relatedConceptIds": [
+    "concept-independent-replications",
+    "concept-future-event-list"
+  ],
+  "methodIds": [
+    "method-discrete-event-simulation",
+    "method-statistical-inference"
+  ],
+  "limitations": "Truncation-point heuristics can fail for slowly drifting or highly autocorrelated outputs, and too long a warm-up wastes computation; terminating simulations of finite-horizon systems should not delete data.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "steady state",
+    "Welch method",
+    "MSER",
+    "output analysis"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

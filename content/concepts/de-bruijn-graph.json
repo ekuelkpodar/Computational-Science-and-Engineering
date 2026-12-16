@@ -1,0 +1,57 @@
+{
+  "id": "concept-de-bruijn-graph",
+  "slug": "de-bruijn-graph",
+  "name": "De Bruijn graph",
+  "aliases": [
+    "de Bruijn assembly graph"
+  ],
+  "conceptType": "data-structure",
+  "parentDisciplineIds": [
+    "discipline-computational-genomics",
+    "discipline-computational-metagenomics"
+  ],
+  "plainDefinition": "A network built from all short words of fixed length found in sequencing reads, where words that overlap by all but one letter are connected; walking through it spells out the genome.",
+  "scientificDefinition": "In genome assembly a de Bruijn graph has (k−1)-mers as nodes and each observed k-mer as a directed edge from its prefix to its suffix (or, in the node-centric variant, k-mers as nodes); an Eulerian path visiting every edge once corresponds to a sequence consistent with all k-mers.",
+  "purpose": "It turns the computationally hard overlap problem for billions of short reads into a graph problem solvable in near-linear time.",
+  "howItWorks": "Reads are decomposed into k-mers and counted; rare k-mers caused by sequencing errors are discarded. The remaining k-mers form the graph, and linear chains are compacted into unitigs. Errors create tips and bubbles, which are removed, while repeats create nodes with multiple in- and out-edges that require read-pair or long-read information to resolve.",
+  "whyItMatters": "De Bruijn graphs are the basis of most short-read and metagenome assemblers and of many k-mer–based analyses such as variant detection and pangenome indexing.",
+  "example": "With k = 3, the reads ATGGC and GGCGT produce k-mers ATG, TGG, GGC, GCG and CGT, which chain through nodes AT→TG→GG→GC→CG→GT to spell ATGGCGT.",
+  "industryIds": [
+    "industry-biotechnology",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-genome-assembly",
+    "concept-pangenome-graph",
+    "concept-k-mer-taxonomic-classification"
+  ],
+  "methodIds": [
+    "method-network-modeling"
+  ],
+  "limitations": "Choosing k trades off repeat resolution (large k) against connectivity at low coverage (small k); breaking reads into k-mers discards long-range information, so repeats longer than k remain unresolved without extra data.",
+  "references": [
+    {
+      "title": "An Eulerian path approach to DNA fragment assembly",
+      "authors": [
+        "Pavel A. Pevzner",
+        "Haixu Tang",
+        "Michael S. Waterman"
+      ],
+      "year": 2001,
+      "type": "article",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "doi": "10.1073/pnas.171285098",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "k-mer",
+    "Eulerian path",
+    "unitig",
+    "assembly graph"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

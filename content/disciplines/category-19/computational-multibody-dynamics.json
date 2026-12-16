@@ -1,0 +1,277 @@
+{
+  "id": "discipline-computational-multibody-dynamics",
+  "slug": "computational-multibody-dynamics",
+  "name": "Computational multibody dynamics",
+  "aliases": [
+    "Multibody system dynamics",
+    "MBD"
+  ],
+  "primaryCategoryId": "category-19",
+  "categoryIds": [
+    "category-19"
+  ],
+  "summary": "Computational multibody dynamics simulates the large motions of interconnected rigid and flexible bodies linked by joints, springs and contacts, such as vehicles, robots and mechanisms.",
+  "beginnerExplanation": "A car suspension, a robot arm and a washing machine all contain many parts connected by hinges, sliders and springs. When one part moves, the others are pulled along in complicated ways. Computational multibody dynamics builds computer models of these linked parts and calculates how the whole system moves over time and what forces act in each joint. Engineers use it to tune ride comfort, plan robot movements, check that mechanisms do not jam and size bearings and links for the forces they must carry.",
+  "technicalExplanation": "Computational multibody dynamics formulates and integrates the equations of motion of systems of bodies undergoing large rigid-body motions coupled by kinematic constraints and force elements. Formulations use absolute (Cartesian) coordinates with Lagrange multipliers, leading to index-3 differential–algebraic equations M(q)q̈ + Φ_qᵀλ = Q, Φ(q,t) = 0, or minimal (joint) coordinates obtained by recursive O(n) algorithms such as the articulated-body method for tree topologies. Orientation is parameterized by Euler parameters (quaternions) or rotation vectors on SO(3). Numerical solution employs index reduction with Baumgarte or projection stabilization, implicit BDF and generalized-α integrators, and Lie-group time integrators. Flexible bodies are represented by floating-frame-of-reference models with modal reduction (Craig–Bampton), absolute nodal coordinate formulation or geometrically exact beams. Contact and friction are handled by penalty (regularized) or non-smooth complementarity methods (LCP/NCP, Moreau time-stepping). Applications require co-simulation with control, hydraulics and tire models, and sensitivity analysis for design optimization.",
+  "studies": "Motion, constraint forces and dynamic loads of interconnected rigid and flexible bodies — mechanisms, vehicles, robots and machinery — undergoing large displacements and rotations.",
+  "uses": [
+    "Vehicle suspension, steering and ride-comfort simulation",
+    "Robot motion planning, control design and digital twins",
+    "Mechanism design and joint load prediction",
+    "Real-time simulation for driving simulators and games",
+    "Wind-turbine and machinery drivetrain dynamics"
+  ],
+  "problemsSolved": [
+    "Predicting joint reaction forces for sizing bearings and links",
+    "Detecting interference, lock-up and singular configurations in mechanisms",
+    "Evaluating vibration and comfort of vehicles over rough roads",
+    "Testing control algorithms safely before hardware exists"
+  ],
+  "buildIdeas": [
+    "A planar slider–crank simulator with constraint stabilization comparing joint forces with analytic results",
+    "A double pendulum integrator showing energy drift with different time-stepping schemes",
+    "A quarter-car suspension model tuned for ride comfort",
+    "A MuJoCo model of a two-link robot arm tracking a trajectory with a PD controller"
+  ],
+  "inputs": [
+    "Body geometry, masses and inertia tensors",
+    "Joint types and topology",
+    "Springs, dampers, actuators and control laws",
+    "Contact, friction and tire models",
+    "Initial conditions and driving inputs"
+  ],
+  "outputs": [
+    "Body positions, velocities and accelerations over time",
+    "Joint reaction forces and actuator efforts",
+    "Energy and power flows",
+    "Animations and kinematic envelopes"
+  ],
+  "howItWorks": {
+    "inputs": "Bodies, joints, force elements and inputs define the mechanical system topology.",
+    "model": "Constrained Newton–Euler or Lagrange equations forming a DAE, with flexible-body and contact models as needed.",
+    "processing": "Implicit or recursive integrators advance the system in time while stabilizing constraints and resolving contacts.",
+    "outputs": "Time histories of motions and forces feed design, control tuning and durability analysis."
+  },
+  "conceptIds": [
+    "concept-differential-algebraic-equations",
+    "concept-holonomic-constraint",
+    "concept-baumgarte-stabilization",
+    "concept-rigid-body-equations-of-motion",
+    "concept-eulers-rotational-equations",
+    "concept-quaternion",
+    "concept-coulomb-friction",
+    "concept-numerical-stability"
+  ],
+  "mathematicalFoundationIds": [
+    "math-classical-mechanics",
+    "math-ordinary-differential-equations",
+    "math-linear-algebra",
+    "math-differential-geometry",
+    "math-numerical-analysis"
+  ],
+  "algorithms": [
+    "Articulated-body (Featherstone) recursive algorithm",
+    "BDF and generalized-α DAE integration",
+    "Baumgarte and coordinate-projection stabilization",
+    "Moreau–Jean time-stepping for non-smooth contact",
+    "Craig–Bampton reduction for flexible bodies"
+  ],
+  "models": [
+    "Rigid multibody models with ideal joints",
+    "Floating-frame-of-reference flexible bodies",
+    "Pacejka magic-formula tire models",
+    "Complementarity contact models"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods",
+    "method-control-theory",
+    "method-model-reduction",
+    "method-digital-twins"
+  ],
+  "industries": [
+    {
+      "id": "industry-automotive",
+      "explanation": "Vehicle dynamics, suspension kinematics and durability load prediction rely on multibody models of the chassis and drivetrain."
+    },
+    {
+      "id": "industry-robotics",
+      "explanation": "Robot design, motion planning and reinforcement-learning training use multibody simulators to predict motion and contact."
+    },
+    {
+      "id": "industry-aerospace",
+      "explanation": "Landing gear, deployable space structures and helicopter rotors are analyzed as multibody systems."
+    },
+    {
+      "id": "industry-renewable-energy",
+      "explanation": "Wind-turbine drivetrains and blade–tower interaction are simulated with flexible multibody models to predict loads."
+    },
+    {
+      "id": "industry-media-and-entertainment",
+      "explanation": "Physics engines in games and animation use simplified multibody dynamics for realistic real-time motion."
+    }
+  ],
+  "applications": [
+    "Vehicle handling and ride simulation",
+    "Robot arm dynamics and control",
+    "Landing gear drop-test simulation",
+    "Wind-turbine drivetrain load analysis",
+    "Physics engines for interactive simulation"
+  ],
+  "toolIds": [
+    "tool-mujoco",
+    "tool-pybullet",
+    "tool-drake",
+    "tool-modelica",
+    "tool-openmodelica",
+    "tool-gazebo",
+    "tool-matlab",
+    "tool-python"
+  ],
+  "datasets": [
+    "IFToMM multibody benchmark problems",
+    "Published vehicle dynamics test-track datasets"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-robot-dynamics",
+      "explanation": "Robot dynamics applies multibody formulations to manipulators and legged robots with control."
+    },
+    {
+      "id": "discipline-computational-vibration-analysis",
+      "explanation": "Linearized multibody models yield vibration modes of mechanisms and machines."
+    },
+    {
+      "id": "discipline-computational-contact-mechanics",
+      "explanation": "Contact and friction between bodies are essential for impacts, gears and grasping."
+    },
+    {
+      "id": "discipline-computational-flight-dynamics",
+      "explanation": "Flight dynamics uses the same rigid-body Newton–Euler equations for aircraft."
+    },
+    {
+      "id": "discipline-computational-spacecraft-dynamics",
+      "explanation": "Spacecraft with appendages and mechanisms are modeled as multibody systems in orbit."
+    }
+  ],
+  "prerequisites": [
+    "Classical mechanics (Newton–Euler and Lagrangian dynamics)",
+    "Linear algebra",
+    "Ordinary differential equations",
+    "Programming and numerical integration"
+  ],
+  "prerequisiteIds": [
+    "math-classical-mechanics",
+    "math-ordinary-differential-equations",
+    "math-linear-algebra"
+  ],
+  "limitations": [
+    "Ideal joints ignore clearance, compliance and friction that affect real mechanisms.",
+    "Contact and impact introduce non-smooth events that challenge time integration.",
+    "Parameters such as tire models and bushing stiffnesses are uncertain and nonlinear.",
+    "Real-time requirements force simplifications that reduce accuracy."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Vehicle dynamics engineer",
+    "Robotics simulation engineer",
+    "Mechanism design engineer",
+    "Physics engine developer"
+  ],
+  "computationalRequirements": "Rigid systems simulate faster than real time on a laptop; flexible multibody models with contact and co-simulation may require workstation-class resources.",
+  "learningResources": [
+    {
+      "title": "Computer-Aided Analysis of Mechanical Systems",
+      "type": "book",
+      "authors": [
+        "Parviz E. Nikravesh"
+      ]
+    },
+    {
+      "title": "Rigid Body Dynamics Algorithms",
+      "type": "book",
+      "authors": [
+        "Roy Featherstone"
+      ]
+    },
+    {
+      "title": "MuJoCo documentation",
+      "type": "documentation",
+      "provider": "Google DeepMind"
+    }
+  ],
+  "references": [
+    {
+      "title": "Computer-Aided Analysis of Mechanical Systems",
+      "authors": [
+        "Parviz E. Nikravesh"
+      ],
+      "year": 1988,
+      "type": "book",
+      "publisher": "Prentice Hall"
+    },
+    {
+      "title": "Rigid Body Dynamics Algorithms",
+      "authors": [
+        "Roy Featherstone"
+      ],
+      "year": 2008,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Dynamics of Multibody Systems",
+      "authors": [
+        "Ahmed A. Shabana"
+      ],
+      "year": 2013,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Constrained multibody equations",
+      "latex": "\\begin{pmatrix}\\mathbf{M}&\\boldsymbol{\\Phi}_{\\mathbf{q}}^{T}\\\\ \\boldsymbol{\\Phi}_{\\mathbf{q}}&\\mathbf{0}\\end{pmatrix}\\begin{pmatrix}\\ddot{\\mathbf{q}}\\\\ \\boldsymbol{\\lambda}\\end{pmatrix}=\\begin{pmatrix}\\mathbf{Q}\\\\ \\boldsymbol{\\gamma}\\end{pmatrix}",
+      "description": "Augmented (index-1) form solving simultaneously for accelerations and constraint forces.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{M}",
+          "meaning": "mass matrix"
+        },
+        {
+          "symbol": "\\boldsymbol{\\Phi}_{\\mathbf{q}}",
+          "meaning": "constraint Jacobian"
+        },
+        {
+          "symbol": "\\boldsymbol{\\lambda}",
+          "meaning": "Lagrange multipliers"
+        },
+        {
+          "symbol": "\\mathbf{Q}",
+          "meaning": "applied and velocity-dependent forces"
+        },
+        {
+          "symbol": "\\boldsymbol{\\gamma}",
+          "meaning": "acceleration right-hand side"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-simulation",
+    "engine-dynamical-systems",
+    "engine-numerical"
+  ],
+  "keywords": [
+    "mechanisms",
+    "joints",
+    "vehicle dynamics",
+    "DAE",
+    "rigid bodies",
+    "flexible multibody"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

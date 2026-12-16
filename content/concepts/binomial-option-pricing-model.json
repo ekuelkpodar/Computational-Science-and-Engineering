@@ -1,0 +1,91 @@
+{
+  "id": "concept-binomial-option-pricing-model",
+  "slug": "binomial-option-pricing-model",
+  "name": "Binomial option pricing model",
+  "aliases": [
+    "Cox–Ross–Rubinstein model",
+    "binomial tree"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-financial-engineering",
+    "discipline-computational-finance"
+  ],
+  "plainDefinition": "A simple model in which the stock price can only go up or down by fixed factors at each step, producing a tree of possible prices on which an option is valued backward from expiry.",
+  "scientificDefinition": "The Cox–Ross–Rubinstein binomial model discretizes time into n steps of length Δt with up factor u = e^{σ√Δt}, down factor d = 1/u and risk-neutral probability q = (e^{rΔt} − d)/(u − d); option values are computed by backward induction V = e^{−rΔt}[qV_u + (1 − q)V_d], with early exercise handled by taking the maximum with the intrinsic value at each node, and the price converges to Black–Scholes as n → ∞.",
+  "purpose": "It prices American options and teaches replication and risk-neutral pricing in a transparent discrete setting.",
+  "howItWorks": "Build a recombining tree of n + 1 terminal prices; set terminal values to the payoff; step backward computing discounted risk-neutral expectations; for American options replace each value by max(continuation, exercise). Trinomial trees and implicit finite differences generalize the idea; convergence is first order and oscillatory, improved by Richardson extrapolation or smoothing the last step.",
+  "whyItMatters": "It is fast, robust and intuitive, and remains a standard tool for American equity options and convertible-bond features.",
+  "example": "With S = 100, u = 1.1, d = 0.9 and zero rates, q = 0.5, so a one-step call struck at 100 is worth 0.5 × 10 = 5 — the cost of the replicating portfolio of half a share minus 45 in borrowing.",
+  "industryIds": [
+    "industry-banking",
+    "industry-investment-management"
+  ],
+  "relatedConceptIds": [
+    "concept-risk-neutral-valuation",
+    "concept-black-scholes-equation",
+    "concept-longstaff-schwartz-algorithm"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Backward induction step",
+    "latex": "V_{i,j} = \\max\\!\\Big(h(S_{i,j}),\\; e^{-r\\Delta t}\\big[q\\,V_{i+1,j+1} + (1-q)\\,V_{i+1,j}\\big]\\Big),\\qquad q = \\frac{e^{r\\Delta t}-d}{u-d}",
+    "description": "American option value at node (i, j) is the larger of immediate exercise and discounted risk-neutral continuation.",
+    "variables": [
+      {
+        "symbol": "V_{i,j}",
+        "meaning": "option value at time step i, node j"
+      },
+      {
+        "symbol": "h",
+        "meaning": "exercise payoff"
+      },
+      {
+        "symbol": "u,d",
+        "meaning": "up and down factors"
+      },
+      {
+        "symbol": "q",
+        "meaning": "risk-neutral up probability"
+      }
+    ]
+  },
+  "limitations": "Trees grow poorly with the number of underlying assets (curse of dimensionality), handle path dependence awkwardly, and inherit the constant-volatility assumption unless adapted into implied trees.",
+  "references": [
+    {
+      "title": "Option Pricing: A Simplified Approach",
+      "authors": [
+        "John C. Cox",
+        "Stephen A. Ross",
+        "Mark Rubinstein"
+      ],
+      "type": "article",
+      "year": 1979,
+      "venue": "Journal of Financial Economics",
+      "doi": "10.1016/0304-405X(79)90015-1",
+      "peerReviewed": true
+    },
+    {
+      "title": "Options, Futures, and Other Derivatives",
+      "authors": [
+        "John C. Hull"
+      ],
+      "type": "book",
+      "year": 2018,
+      "publisher": "Pearson"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "binomial tree",
+    "American option",
+    "backward induction",
+    "lattice"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

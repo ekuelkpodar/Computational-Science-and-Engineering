@@ -1,0 +1,255 @@
+{
+  "id": "method-dynamical-systems",
+  "number": 10,
+  "slug": "dynamical-systems",
+  "name": "Dynamical systems",
+  "icon": "Orbit",
+  "definition": "Dynamical systems analysis studies how the state of a deterministic system evolves under a rule—a differential equation or iterated map—focusing on the geometry of trajectories in state space: fixed points, cycles, attractors, stability, bifurcations and chaos.",
+  "whatItDoes": "Rather than computing one trajectory, the dynamical systems approach characterizes all possible long-term behaviors and how they change with parameters. Linearization and Lyapunov functions establish stability, numerical continuation traces equilibria and periodic orbits as parameters vary, bifurcation analysis locates tipping points, Lyapunov exponents and fractal dimensions quantify chaos, and phase-reduction methods explain synchronization of coupled oscillators. The results tell engineers and scientists which regimes are robust and where small changes trigger qualitative transitions.",
+  "whenToUse": [
+    "You need to know whether an equilibrium or operating point is stable and how it responds to perturbations",
+    "A system shows oscillations, multistability, sudden transitions or irregular behavior that must be explained",
+    "Parameter regions of safe operation or tipping points must be mapped (bifurcation diagrams)",
+    "Coupled oscillators (neurons, power generators, lasers, fireflies) may synchronize or desynchronize"
+  ],
+  "whenNotToUse": [
+    "The system is dominated by noise or high-dimensional data with no reliable mechanistic model; statistical or stochastic approaches fit better",
+    "Only short-term numerical predictions are needed and qualitative structure is irrelevant",
+    "The state space is extremely high-dimensional without a low-dimensional reduction, making geometric analysis impractical"
+  ],
+  "requiredData": [
+    "A mechanistic model (ODEs, maps, delay equations) or time-series data for reconstruction",
+    "Parameter values and ranges of interest",
+    "Initial conditions or ensembles of them",
+    "Jacobians or the ability to compute them (automatic differentiation helps)"
+  ],
+  "assumptions": [
+    "The model is deterministic, or noise is weak enough not to change the attractor structure",
+    "The vector field is smooth enough for linearization and continuation methods",
+    "For data-based analysis, the time series is long and clean enough for delay embedding (Takens' theorem)"
+  ],
+  "mathematicalFoundationIds": [
+    "math-dynamical-systems-theory",
+    "math-ordinary-differential-equations",
+    "math-linear-algebra",
+    "math-differential-geometry",
+    "math-topology",
+    "math-statistical-mechanics"
+  ],
+  "costConsiderations": "Equilibrium and stability analysis is cheap (Jacobian eigenvalues), but numerical continuation of periodic orbits requires solving boundary value problems with collocation, and Lyapunov spectra need long integrations with repeated QR reorthonormalization. Chaotic systems lose predictability exponentially, so ensembles and careful error control are needed; bifurcation sweeps multiply cost by the number of parameter values.",
+  "outputs": [
+    "Fixed points and their stability (eigenvalues)",
+    "Phase portraits and attractors",
+    "Bifurcation diagrams with tipping points",
+    "Lyapunov exponents and dimensions",
+    "Synchronization order parameters and phase diagrams"
+  ],
+  "applications": [
+    "Stability of power grids and synchronization of generators",
+    "Cardiac arrhythmias and neuron firing patterns (Hodgkin–Huxley, FitzHugh–Nagumo)",
+    "Climate tipping points such as Atlantic overturning collapse",
+    "Population cycles in ecology (predator–prey, harvesting)",
+    "Flutter and limit-cycle oscillations in aircraft structures",
+    "Chemical oscillators and pattern formation"
+  ],
+  "industryIds": [
+    "industry-aerospace",
+    "industry-electricity",
+    "industry-scientific-research",
+    "industry-healthcare",
+    "industry-climate-technology",
+    "industry-chemicals",
+    "industry-robotics"
+  ],
+  "toolIds": [
+    "tool-scipy",
+    "tool-julia",
+    "tool-sciml",
+    "tool-pysindy",
+    "tool-matlab",
+    "tool-wolfram-mathematica",
+    "tool-diffrax"
+  ],
+  "educationalExamples": [
+    "Iterate the logistic map and draw its bifurcation diagram showing the period-doubling route to chaos",
+    "Integrate the Lorenz equations from two nearby initial conditions and measure how fast they diverge",
+    "Simulate the Kuramoto model and watch the order parameter jump as coupling exceeds the critical value",
+    "Classify the fixed points of a damped pendulum from Jacobian eigenvalues and draw the phase portrait"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-fixed-point-analysis",
+      "name": "Fixed points and equilibrium computation",
+      "description": "Finds states where the vector field vanishes (or a map returns the same point) using Newton's method, then classifies them as nodes, saddles, foci or centers from Jacobian eigenvalues.",
+      "useCase": "Operating points of reactors, steady states of ecosystems and biochemical networks",
+      "complexity": "O(n^3) per Newton step for dense Jacobians"
+    },
+    {
+      "id": "algorithm-attractor-characterization",
+      "name": "Attractors and limit sets",
+      "description": "Identifies the sets that trajectories approach—stable equilibria, limit cycles, tori and strange attractors—via long-time integration, Poincaré sections and basin-of-attraction mapping.",
+      "useCase": "Understanding long-run behavior and multistability"
+    },
+    {
+      "id": "algorithm-linear-stability-analysis",
+      "name": "Stability analysis",
+      "description": "Determines local stability from eigenvalues of the Jacobian (Hartman–Grobman), global stability from Lyapunov functions, and periodic-orbit stability from Floquet multipliers.",
+      "useCase": "Control design, reactor safety, ecological resilience"
+    },
+    {
+      "id": "algorithm-bifurcation-analysis",
+      "name": "Bifurcations and numerical continuation",
+      "description": "Tracks equilibria and periodic orbits as parameters vary using pseudo-arclength continuation, detecting saddle-node, Hopf, period-doubling and pitchfork bifurcations (AUTO, MatCont, BifurcationKit).",
+      "useCase": "Mapping tipping points and design margins",
+      "complexity": "One linear solve per continuation step; collocation for periodic orbits"
+    },
+    {
+      "id": "algorithm-chaos-detection",
+      "name": "Chaos analysis",
+      "description": "Detects deterministic chaos through sensitive dependence, broadband spectra, Poincaré maps, recurrence plots and fractal dimensions of attractors.",
+      "useCase": "Explaining irregular behavior in fluids, lasers, circuits and populations"
+    },
+    {
+      "id": "algorithm-lyapunov-exponents",
+      "name": "Lyapunov exponents",
+      "description": "Measures average exponential rates of divergence of nearby trajectories by evolving tangent vectors with periodic QR (Gram–Schmidt) reorthonormalization; a positive largest exponent signals chaos and sets the predictability horizon.",
+      "useCase": "Quantifying predictability limits in weather and engineering systems"
+    },
+    {
+      "id": "algorithm-synchronization-analysis",
+      "name": "Synchronization",
+      "description": "Analyzes coupled oscillators with phase reduction, the Kuramoto model and master stability functions to determine when networks of oscillators lock in phase or frequency.",
+      "useCase": "Power-grid frequency stability, neural rhythms, laser arrays, circadian clocks"
+    },
+    {
+      "id": "algorithm-phase-transition-analysis",
+      "name": "Phase transitions and critical phenomena",
+      "description": "Studies abrupt qualitative changes of collective behavior at critical parameter values using order parameters, finite-size scaling and early-warning signals such as critical slowing down.",
+      "useCase": "Detecting regime shifts in ecosystems, climate and synchronization transitions"
+    },
+    {
+      "id": "algorithm-delay-embedding-reconstruction",
+      "name": "Delay-coordinate embedding",
+      "description": "Reconstructs an attractor from a single measured time series using lagged copies (Takens' theorem), choosing delay by mutual information and dimension by false nearest neighbors.",
+      "useCase": "Analyzing experimental data when only one variable is observed"
+    },
+    {
+      "id": "algorithm-sparse-identification-of-dynamics",
+      "name": "Sparse identification of nonlinear dynamics (SINDy)",
+      "description": "Discovers governing equations from data by sparse regression over a library of candidate functions.",
+      "useCase": "Data-driven model discovery for fluids, biology and control"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-differential-equations",
+    "method-control-theory",
+    "method-network-modeling",
+    "method-stochastic-modeling",
+    "method-scientific-machine-learning",
+    "method-time-series-modeling"
+  ],
+  "equations": [
+    {
+      "name": "Largest Lyapunov exponent",
+      "latex": "\\lambda_{1} = \\lim_{t \\to \\infty} \\frac{1}{t} \\ln \\frac{\\|\\delta \\mathbf{x}(t)\\|}{\\|\\delta \\mathbf{x}(0)\\|}",
+      "description": "The average exponential growth rate of an infinitesimal perturbation; a positive value means nearby trajectories diverge, the hallmark of chaos.",
+      "variables": [
+        {
+          "symbol": "\\delta \\mathbf{x}",
+          "meaning": "perturbation between nearby trajectories"
+        },
+        {
+          "symbol": "\\lambda_1",
+          "meaning": "largest Lyapunov exponent"
+        }
+      ]
+    },
+    {
+      "name": "Kuramoto model",
+      "latex": "\\dot{\\theta}_i = \\omega_i + \\frac{K}{N} \\sum_{j=1}^{N} \\sin(\\theta_j - \\theta_i)",
+      "description": "Each phase oscillator is pulled toward the others; above a critical coupling K a macroscopic fraction synchronizes.",
+      "variables": [
+        {
+          "symbol": "\\theta_i",
+          "meaning": "phase of oscillator i"
+        },
+        {
+          "symbol": "\\omega_i",
+          "meaning": "natural frequency"
+        },
+        {
+          "symbol": "K",
+          "meaning": "coupling strength"
+        },
+        {
+          "symbol": "N",
+          "meaning": "number of oscillators"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Nonlinear Dynamics and Chaos: With Applications to Physics, Biology, Chemistry, and Engineering",
+      "authors": [
+        "Steven H. Strogatz"
+      ],
+      "year": 2015,
+      "type": "book",
+      "publisher": "Westview Press"
+    },
+    {
+      "title": "Nonlinear Oscillations, Dynamical Systems, and Bifurcations of Vector Fields",
+      "authors": [
+        "John Guckenheimer",
+        "Philip Holmes"
+      ],
+      "year": 1983,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Elements of Applied Bifurcation Theory",
+      "authors": [
+        "Yuri A. Kuznetsov"
+      ],
+      "year": 2004,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Deterministic nonperiodic flow",
+      "authors": [
+        "Edward N. Lorenz"
+      ],
+      "year": 1963,
+      "type": "article",
+      "venue": "Journal of the Atmospheric Sciences",
+      "peerReviewed": true
+    },
+    {
+      "title": "Synchronization: A Universal Concept in Nonlinear Sciences",
+      "authors": [
+        "Arkady Pikovsky",
+        "Michael Rosenblum",
+        "Jürgen Kurths"
+      ],
+      "year": 2001,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "chaos",
+    "bifurcation",
+    "attractor",
+    "stability",
+    "Lyapunov exponent",
+    "synchronization",
+    "phase space"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

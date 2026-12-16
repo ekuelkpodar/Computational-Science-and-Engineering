@@ -1,0 +1,79 @@
+{
+  "id": "concept-pan-tompkins-algorithm",
+  "slug": "pan-tompkins-algorithm",
+  "name": "Pan–Tompkins algorithm",
+  "aliases": [
+    "Pan-Tompkins QRS detector"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-biomedical-instrumentation"
+  ],
+  "plainDefinition": "A classic recipe that lets a computer find each heartbeat in an ECG recording in real time, even when the signal is noisy.",
+  "scientificDefinition": "The Pan–Tompkins algorithm detects QRS complexes in ECG by band-pass filtering (about 5–15 Hz), differentiation, squaring, moving-window integration and adaptive dual thresholds on both the filtered and integrated signals, with search-back and refractory-period logic.",
+  "purpose": "It provides a computationally light, robust heartbeat detector for monitors, Holter recorders and as a baseline in ECG research.",
+  "howItWorks": "The band-pass filter emphasizes QRS energy while suppressing baseline wander, muscle noise and T waves. The derivative highlights steep slopes, squaring makes all values positive and accentuates large slopes, and the moving-window integrator (about 150 ms) yields a waveform with one hump per QRS. Signal and noise peak levels are tracked adaptively, thresholds are set between them, and a search-back with a lower threshold recovers missed beats when an RR interval is unusually long.",
+  "whyItMatters": "Accurate beat detection underlies heart-rate, heart-rate variability and arrhythmia analysis; the algorithm remains a widely used reference implementation decades after publication.",
+  "example": "Applied to the MIT-BIH Arrhythmia Database, the detector locates R-peaks so that RR intervals can be computed and premature beats flagged.",
+  "industryIds": [
+    "industry-medical-devices",
+    "industry-hospitals",
+    "industry-consumer-goods"
+  ],
+  "relatedConceptIds": [
+    "concept-motion-artifact",
+    "concept-common-mode-rejection-ratio"
+  ],
+  "methodIds": [
+    "method-signal-processing",
+    "method-time-series-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Squaring and moving-window integration stages",
+    "latex": "y_s[n] = \\left(y_d[n]\\right)^2, \\qquad y_i[n] = \\frac{1}{N}\\sum_{k=0}^{N-1} y_s[n-k]",
+    "description": "The differentiated signal is squared and then averaged over a window comparable to QRS duration to produce a detection feature.",
+    "variables": [
+      {
+        "symbol": "y_d",
+        "meaning": "differentiated band-passed ECG"
+      },
+      {
+        "symbol": "y_s",
+        "meaning": "squared signal"
+      },
+      {
+        "symbol": "y_i",
+        "meaning": "integrated feature signal"
+      },
+      {
+        "symbol": "N",
+        "meaning": "integration window length"
+      }
+    ]
+  },
+  "limitations": "Fixed filter bands and heuristics were tuned for adult ECG at specific sampling rates; performance drops for wide or low-amplitude QRS complexes, pediatric ECGs, paced rhythms and heavy motion artifact in wearables.",
+  "references": [
+    {
+      "title": "A Real-Time QRS Detection Algorithm",
+      "authors": [
+        "Jiapu Pan",
+        "Willis J. Tompkins"
+      ],
+      "year": 1985,
+      "type": "article",
+      "venue": "IEEE Transactions on Biomedical Engineering",
+      "doi": "10.1109/TBME.1985.325532",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "ECG",
+    "QRS detection",
+    "heartbeat",
+    "R-peak"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,78 @@
+{
+  "id": "concept-occupancy-grid-map",
+  "slug": "occupancy-grid-map",
+  "name": "Occupancy grid map",
+  "aliases": [
+    "Occupancy grid",
+    "Costmap",
+    "OctoMap"
+  ],
+  "conceptType": "data-structure",
+  "parentDisciplineIds": [
+    "discipline-computational-navigation",
+    "discipline-computational-robotics"
+  ],
+  "plainDefinition": "A map made of small squares or cubes, each storing the probability that something solid is there.",
+  "scientificDefinition": "An occupancy grid discretizes space into cells, each holding the posterior probability of being occupied given sensor data, updated independently with an inverse sensor model in log-odds form; 3D variants use octrees (OctoMap) for memory efficiency.",
+  "purpose": "It provides a simple probabilistic environment model for localization, planning and obstacle avoidance.",
+  "howItWorks": "For each range measurement, cells along the beam are updated as more likely free and the end cell as more likely occupied by adding log-odds increments; probabilities are recovered with the logistic function. Planners treat cells above a threshold as obstacles and inflate them by robot radius in costmaps.",
+  "whyItMatters": "Most mobile robots and navigation stacks (e.g. ROS Nav2 costmaps) use occupancy grids.",
+  "example": "A vacuum robot's 5 cm grid gradually shows walls and furniture as dark cells and open floor as light cells after a few passes.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-logistics",
+    "industry-automotive"
+  ],
+  "relatedConceptIds": [
+    "concept-simultaneous-localization-and-mapping",
+    "concept-particle-filter",
+    "concept-a-star-search"
+  ],
+  "methodIds": [
+    "method-spatial-modeling",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Log-odds update",
+    "latex": "l_{t}(m_i) = l_{t-1}(m_i) + \\log\\frac{p(m_i \\mid z_t, x_t)}{1 - p(m_i \\mid z_t, x_t)} - l_0",
+    "description": "Each cell's log-odds of occupancy accumulates evidence from successive measurements.",
+    "variables": [
+      {
+        "symbol": "l_t(m_i)",
+        "meaning": "log-odds of cell i at time t"
+      },
+      {
+        "symbol": "p(m_i|z_t,x_t)",
+        "meaning": "inverse sensor model"
+      },
+      {
+        "symbol": "l_0",
+        "meaning": "prior log-odds"
+      }
+    ]
+  },
+  "limitations": "Cell independence ignores spatial correlation; resolution trades accuracy against memory; dynamic objects leave artifacts.",
+  "references": [
+    {
+      "title": "Using occupancy grids for mobile robot perception and navigation",
+      "authors": [
+        "Alberto Elfes"
+      ],
+      "year": 1989,
+      "type": "article",
+      "venue": "Computer",
+      "doi": "10.1109/2.30720",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "mapping",
+    "log-odds",
+    "costmap",
+    "inverse sensor model"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

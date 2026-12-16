@@ -1,0 +1,72 @@
+{
+  "id": "concept-cache-oblivious-algorithm",
+  "slug": "cache-oblivious-algorithm",
+  "name": "Cache-oblivious algorithm",
+  "aliases": [],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-algorithm-engineering",
+    "discipline-high-performance-computing"
+  ],
+  "plainDefinition": "An algorithm designed to use computer memory caches efficiently without being told how big the caches are, so it runs well on any machine.",
+  "scientificDefinition": "A cache-oblivious algorithm is analyzed in the ideal-cache model with unknown cache size M and block size B; it achieves asymptotically optimal numbers of block transfers simultaneously at every level of a multilevel memory hierarchy, typically through recursive divide-and-conquer layouts.",
+  "purpose": "It removes the need to hand-tune block sizes for each processor, giving portable code that exploits L1, L2, L3 caches, main memory and disk at once.",
+  "howItWorks": "The problem is split recursively until subproblems are small enough to fit in some cache level, whatever that level's size. Because recursion eventually produces pieces of every size, each cache level sees subproblems that fit, and data is laid out (for example in van Emde Boas or Z-order layout) so that each piece occupies few contiguous blocks.",
+  "whyItMatters": "Memory bandwidth, not arithmetic, limits many scientific and data-processing codes; cache-oblivious matrix transposition, matrix multiplication, sorting (funnelsort) and search trees give near-optimal memory traffic without platform-specific tuning.",
+  "example": "Recursive matrix multiplication that splits each matrix into four quadrants incurs Θ(n³/(B√M)) cache misses on any machine, matching a carefully blocked implementation without ever being told M or B.",
+  "industryIds": [],
+  "relatedConceptIds": [
+    "concept-external-memory-model",
+    "concept-memory-hierarchy",
+    "concept-amortized-analysis"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Cache complexity of recursive matrix multiplication",
+    "latex": "Q(n) = \\Theta\\!\\left(\\frac{n^3}{B\\sqrt{M}} + \\frac{n^2}{B} + 1\\right)",
+    "description": "Number of cache-line transfers for multiplying two n×n matrices with the recursive cache-oblivious algorithm in the ideal-cache model.",
+    "variables": [
+      {
+        "symbol": "n",
+        "meaning": "matrix dimension"
+      },
+      {
+        "symbol": "M",
+        "meaning": "cache size in words"
+      },
+      {
+        "symbol": "B",
+        "meaning": "cache-line (block) size in words"
+      }
+    ]
+  },
+  "limitations": "Constant factors and recursion overhead often make cache-oblivious codes slower than well-tuned cache-aware libraries such as vendor BLAS; the ideal-cache model assumes full associativity and optimal replacement, and the approach does not address parallel contention or NUMA effects by itself.",
+  "references": [
+    {
+      "title": "Cache-oblivious algorithms",
+      "authors": [
+        "Matteo Frigo",
+        "Charles E. Leiserson",
+        "Harald Prokop",
+        "Sridhar Ramachandran"
+      ],
+      "year": 1999,
+      "type": "article",
+      "venue": "40th Annual Symposium on Foundations of Computer Science (FOCS)",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "ideal-cache model",
+    "memory hierarchy",
+    "divide and conquer",
+    "funnelsort"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,98 @@
+{
+  "id": "concept-world-model",
+  "slug": "world-model",
+  "name": "World model",
+  "aliases": [
+    "Learned environment model",
+    "Dynamics model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-world-modeling",
+    "discipline-reinforcement-learning",
+    "discipline-artificial-general-intelligence-research"
+  ],
+  "plainDefinition": "An AI's internal simulator of its environment that predicts what will happen next if it takes certain actions, letting it 'imagine' and plan before acting.",
+  "scientificDefinition": "A world model is a learned, usually latent, predictive model of environment dynamics p_θ(s_{t+1}, r_t | s_t, a_t) — often comprising an encoder from observations to latent state, a stochastic transition model, and reward and observation decoders — used for planning, policy learning in imagination, representation learning and video or physical simulation.",
+  "purpose": "World models make agents more sample-efficient, enable planning and counterfactual 'what-if' rollouts, and are a proposed foundation for general-purpose AI.",
+  "howItWorks": "Observations such as images are compressed into a latent state. A recurrent or transformer dynamics model is trained to predict the next latent state and reward given the action, using reconstruction, contrastive or value-equivalence losses. The agent then plans with tree search or model-predictive control in latent space, or trains a policy entirely on imagined rollouts. Large video-generation models conditioned on actions are being explored as general world simulators.",
+  "whyItMatters": "They connect AI with the tradition of simulation in science, offering learned simulators where first-principles models are unavailable.",
+  "example": "Dreamer agents learn a latent world model from pixels and train their behavior on thousands of imagined trajectories, reaching strong performance on continuous-control tasks with far fewer real interactions than model-free methods.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-automotive",
+    "industry-media-and-entertainment"
+  ],
+  "relatedConceptIds": [
+    "concept-model-based-reinforcement-learning",
+    "concept-latent-space",
+    "concept-recurrent-neural-network",
+    "concept-markov-decision-process"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-dynamical-systems",
+    "method-digital-twins"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Latent world-model components",
+    "latex": "\\mathbf z_t\\sim q_\\phi(\\mathbf z_t\\mid\\mathbf z_{t-1},a_{t-1},o_t),\\quad \\hat{\\mathbf z}_{t}\\sim p_\\theta(\\mathbf z_{t}\\mid\\mathbf z_{t-1},a_{t-1}),\\quad \\hat r_t\\sim p_\\theta(r_t\\mid\\mathbf z_t)",
+    "description": "Representation (posterior), transition (prior) and reward models of a latent world model.",
+    "variables": [
+      {
+        "symbol": "\\mathbf z_t",
+        "meaning": "latent state"
+      },
+      {
+        "symbol": "o_t",
+        "meaning": "observation"
+      },
+      {
+        "symbol": "a_t",
+        "meaning": "action"
+      },
+      {
+        "symbol": "r_t",
+        "meaning": "reward"
+      }
+    ]
+  },
+  "limitations": "Model errors compound over long imagined rollouts and can be exploited by planners, models may capture visual appearance without physically consistent dynamics, and coverage of rare events is poor.",
+  "references": [
+    {
+      "title": "Recurrent world models facilitate policy evolution",
+      "authors": [
+        "David Ha",
+        "Jürgen Schmidhuber"
+      ],
+      "year": 2018,
+      "type": "article",
+      "venue": "Advances in Neural Information Processing Systems 31",
+      "peerReviewed": true
+    },
+    {
+      "title": "Dream to control: learning behaviors by latent imagination",
+      "authors": [
+        "Danijar Hafner",
+        "Timothy Lillicrap",
+        "Jimmy Ba",
+        "Mohammad Norouzi"
+      ],
+      "year": 2020,
+      "type": "article",
+      "venue": "International Conference on Learning Representations (ICLR)",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "learned simulator",
+    "latent dynamics",
+    "imagination",
+    "Dreamer",
+    "predictive model"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

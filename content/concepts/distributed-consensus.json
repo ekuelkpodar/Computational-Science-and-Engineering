@@ -1,0 +1,96 @@
+{
+  "id": "concept-distributed-consensus",
+  "slug": "distributed-consensus",
+  "name": "Distributed consensus",
+  "aliases": [],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-distributed-computing"
+  ],
+  "plainDefinition": "The problem of getting a group of computers, some of which may crash or lose messages, to agree on a single value or sequence of commands.",
+  "scientificDefinition": "Consensus requires that non-faulty processes eventually decide (termination), all decide the same value (agreement) and the value was proposed by some process (validity). The FLP result shows deterministic consensus is impossible in a fully asynchronous system with even one crash failure, so practical protocols such as Paxos, Multi-Paxos, Raft and Viewstamped Replication assume partial synchrony and require a majority quorum (2f + 1 replicas to tolerate f crashes).",
+  "purpose": "Consensus underlies state-machine replication: replicated databases, configuration services, lock managers and metadata stores use it to remain correct when machines fail.",
+  "howItWorks": "In Raft, servers elect a leader using randomized timeouts and terms; the leader appends client commands to its log and replicates them to followers, committing an entry once a majority has stored it. If the leader fails, a new election chooses a server whose log is at least as up to date as a majority's, preserving committed entries.",
+  "whyItMatters": "Without consensus, replicas can diverge after failures, causing lost updates or split-brain behavior; consensus protocols are the backbone of systems such as etcd, ZooKeeper-style coordination services and globally distributed databases.",
+  "example": "A five-node Raft cluster storing the configuration of a container orchestration system continues to accept updates with two nodes down, because three nodes still form a majority.",
+  "industryIds": [
+    "industry-cloud-computing",
+    "industry-financial-services",
+    "industry-data-centers"
+  ],
+  "relatedConceptIds": [
+    "concept-cap-theorem",
+    "concept-byzantine-fault-tolerance",
+    "concept-lamport-clock"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-verification-and-validation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Crash-fault quorum condition",
+    "latex": "n \\ge 2f + 1, \\qquad |Q_1 \\cap Q_2| \\ge 1 \\text{ for any two quorums of size } \\lfloor n/2 \\rfloor + 1",
+    "description": "Majority quorums intersect, so any two decisions share at least one replica that remembers the earlier choice.",
+    "variables": [
+      {
+        "symbol": "n",
+        "meaning": "number of replicas"
+      },
+      {
+        "symbol": "f",
+        "meaning": "maximum number of crashed replicas tolerated"
+      },
+      {
+        "symbol": "Q_1, Q_2",
+        "meaning": "quorums (sets of replicas)"
+      }
+    ]
+  },
+  "limitations": "Consensus requires a majority to be reachable, so minority partitions stall; protocols are notoriously subtle, and implementations have contained bugs found only by formal methods or extensive testing. Throughput is limited by the leader and by wide-area round trips.",
+  "references": [
+    {
+      "title": "The part-time parliament",
+      "authors": [
+        "Leslie Lamport"
+      ],
+      "year": 1998,
+      "type": "article",
+      "venue": "ACM Transactions on Computer Systems",
+      "peerReviewed": true
+    },
+    {
+      "title": "In search of an understandable consensus algorithm",
+      "authors": [
+        "Diego Ongaro",
+        "John Ousterhout"
+      ],
+      "year": 2014,
+      "type": "article",
+      "venue": "USENIX Annual Technical Conference",
+      "peerReviewed": true
+    },
+    {
+      "title": "Impossibility of distributed consensus with one faulty process",
+      "authors": [
+        "Michael J. Fischer",
+        "Nancy A. Lynch",
+        "Michael S. Paterson"
+      ],
+      "year": 1985,
+      "type": "article",
+      "venue": "Journal of the ACM",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "Paxos",
+    "Raft",
+    "state machine replication",
+    "FLP impossibility",
+    "quorum"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

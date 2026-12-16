@@ -1,0 +1,75 @@
+{
+  "id": "concept-dimensionality-reduction",
+  "slug": "dimensionality-reduction",
+  "name": "Dimensionality reduction",
+  "aliases": [
+    "Embedding",
+    "UMAP",
+    "t-SNE"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-single-cell-biology",
+    "discipline-computational-multi-omics-integration"
+  ],
+  "plainDefinition": "Compressing data with thousands of measurements per sample into a handful of numbers that keep the most important structure, often so it can be plotted.",
+  "scientificDefinition": "Dimensionality reduction maps high-dimensional observations to a low-dimensional representation, linearly (PCA, factor analysis, NMF) or nonlinearly (t-SNE, UMAP, diffusion maps, autoencoders), preserving variance, neighborhood relations or a generative structure, for visualization, denoising and downstream computation.",
+  "purpose": "It makes analyses of 20,000-gene profiles tractable and interpretable and reduces noise before clustering or trajectory inference.",
+  "howItWorks": "Linear methods find projections via eigendecomposition or matrix factorization. t-SNE matches neighbor probability distributions between high- and low-dimensional spaces with a heavy-tailed kernel; UMAP optimizes a fuzzy graph cross-entropy; autoencoders learn encoder–decoder networks. Typical single-cell pipelines apply PCA first, then UMAP for display.",
+  "whyItMatters": "Almost every omics visualization and many models depend on a reduced representation, so its distortions shape interpretation.",
+  "example": "UMAP of 50 principal components of a bone marrow dataset displays a continuum from stem cells branching into erythroid, myeloid and lymphoid arms.",
+  "industryIds": [
+    "industry-biotechnology",
+    "industry-pharmaceuticals",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-principal-component-analysis",
+    "concept-variational-autoencoder",
+    "concept-curse-of-dimensionality",
+    "concept-multi-omics-factor-analysis"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "t-SNE objective",
+    "latex": "C=\\mathrm{KL}(P\\,\\|\\,Q)=\\sum_{i\\ne j}p_{ij}\\log\\frac{p_{ij}}{q_{ij}},\\quad q_{ij}\\propto\\big(1+\\|\\mathbf{y}_i-\\mathbf{y}_j\\|^2\\big)^{-1}",
+    "description": "Embedding y minimizes the divergence between high-dimensional neighbor probabilities P and Student-t low-dimensional similarities Q.",
+    "variables": [
+      {
+        "symbol": "p_{ij}",
+        "meaning": "similarity of points i, j in the original space"
+      },
+      {
+        "symbol": "\\mathbf{y}_i",
+        "meaning": "low-dimensional coordinates"
+      }
+    ]
+  },
+  "limitations": "Nonlinear embeddings distort global distances and densities and depend on hyperparameters and random seeds, so cluster separation in 2D plots should not be over-interpreted.",
+  "references": [
+    {
+      "title": "Visualizing data using t-SNE",
+      "authors": [
+        "Laurens van der Maaten",
+        "Geoffrey Hinton"
+      ],
+      "year": 2008,
+      "type": "article",
+      "venue": "Journal of Machine Learning Research",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "UMAP",
+    "t-SNE",
+    "PCA",
+    "embedding"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

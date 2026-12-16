@@ -1,0 +1,852 @@
+[
+  {
+    "id": "project-handwritten-digit-cnn",
+    "slug": "handwritten-digit-cnn",
+    "title": "Handwritten Digit Recognition with a Convolutional Neural Network",
+    "description": "Train a logistic-regression baseline and a small convolutional neural network on the MNIST digits, inspect learned filters and misclassified examples, and learn the full supervised-learning workflow from data split to evaluation.",
+    "problemStatement": "How can a computer learn to read handwritten digits from examples rather than hand-written rules, and why do convolutional networks outperform simpler models on images?",
+    "learningOutcomes": [
+      "Split data into training, validation and test sets and avoid test-set leakage",
+      "Train and evaluate a linear baseline and a CNN",
+      "Understand convolution, pooling, ReLU and softmax layers",
+      "Read learning curves to diagnose overfitting",
+      "Analyze errors with a confusion matrix"
+    ],
+    "difficulty": "beginner",
+    "disciplineIds": [
+      "discipline-deep-learning",
+      "discipline-machine-learning",
+      "discipline-computational-vision"
+    ],
+    "methodIds": [
+      "method-machine-learning"
+    ],
+    "mathPrerequisiteIds": [
+      "math-linear-algebra",
+      "math-calculus",
+      "math-probability-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-pytorch",
+      "tool-scikit-learn",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "MNIST handwritten digits (60,000 training and 10,000 test images), available through torchvision"
+    ],
+    "steps": [
+      "Load MNIST with torchvision and visualize sample digits",
+      "Train a scikit-learn logistic-regression baseline on flattened pixels",
+      "Build a two-convolution-layer CNN in PyTorch and train with Adam",
+      "Plot training and validation loss and accuracy per epoch",
+      "Evaluate on the held-out test set and draw a confusion matrix",
+      "Visualize first-layer filters and the most confidently misclassified digits",
+      "Test robustness by rotating and adding noise to test images"
+    ],
+    "expectedResults": "The linear baseline reaches roughly low-90s percent accuracy while a small CNN exceeds 98–99% on the test set; most remaining errors involve genuinely ambiguous digits; accuracy degrades on rotated inputs.",
+    "metrics": [
+      "Test accuracy",
+      "Per-class precision and recall",
+      "Validation loss",
+      "Accuracy under perturbation"
+    ],
+    "extensions": [
+      "Add data augmentation and compare robustness",
+      "Try Fashion-MNIST, which is harder",
+      "Export the model and build a drawing-pad demo"
+    ],
+    "industryRelevance": "Image classification underlies document processing, postal sorting, quality inspection and medical imaging pipelines.",
+    "industryIds": [
+      "industry-artificial-intelligence",
+      "industry-education",
+      "industry-financial-services"
+    ],
+    "effort": "6–10 hours",
+    "keywords": [
+      "MNIST",
+      "convolutional neural network",
+      "image classification",
+      "PyTorch",
+      "deep learning"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-predictive-maintenance-remaining-useful-life",
+    "slug": "predictive-maintenance-remaining-useful-life",
+    "title": "Predictive Maintenance: Remaining Useful Life of Turbofan Engines",
+    "description": "Predict how many cycles a simulated turbofan engine has left before failure from multivariate sensor histories, comparing feature-engineered gradient boosting with sequence models and translating predictions into maintenance decisions.",
+    "problemStatement": "Replacing parts too early wastes money; too late risks failure. Can sensor trends predict remaining useful life accurately enough to schedule maintenance just in time?",
+    "learningOutcomes": [
+      "Prepare run-to-failure time series and define RUL targets with piecewise-linear capping",
+      "Engineer rolling-window features and normalize by operating condition",
+      "Train gradient-boosting and LSTM/1D-CNN models",
+      "Use engine-wise cross-validation to avoid leakage",
+      "Evaluate with asymmetric scoring that penalizes late predictions"
+    ],
+    "difficulty": "advanced",
+    "disciplineIds": [
+      "discipline-machine-learning",
+      "discipline-computational-maintenance-engineering",
+      "discipline-computational-reliability-engineering"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-time-series-modeling"
+    ],
+    "mathPrerequisiteIds": [
+      "math-statistics",
+      "math-linear-algebra",
+      "math-probability-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-pandas",
+      "tool-lightgbm",
+      "tool-pytorch",
+      "tool-scikit-learn"
+    ],
+    "datasets": [
+      "NASA C-MAPSS turbofan engine degradation simulation data set (FD001–FD004) from the NASA Prognostics Data Repository"
+    ],
+    "steps": [
+      "Load FD001, compute RUL labels and cap them (e.g., at 125 cycles) to reflect an initial healthy period",
+      "Drop constant sensors, normalize and visualize degradation trends",
+      "Create rolling mean, slope and variance features over multiple window lengths",
+      "Train LightGBM with GroupKFold by engine and tune hyperparameters",
+      "Train an LSTM or 1D-CNN on fixed-length windows",
+      "Evaluate RMSE and the asymmetric C-MAPSS score on the test engines",
+      "Move to FD002/FD004 with multiple operating conditions and add condition-wise normalization"
+    ],
+    "expectedResults": "Both model families learn clear degradation signals; sequence models and well-engineered boosting reach comparable RMSE on FD001, and multi-condition subsets are harder unless condition normalization is applied.",
+    "metrics": [
+      "RMSE of RUL",
+      "C-MAPSS asymmetric score",
+      "Fraction of late predictions",
+      "Expected maintenance cost under a decision rule"
+    ],
+    "extensions": [
+      "Add prediction intervals with quantile regression or MC dropout",
+      "Use the predictions in a maintenance-scheduling optimization",
+      "Apply transfer learning from FD001 to FD003"
+    ],
+    "industryRelevance": "Prognostics reduces unplanned downtime for aircraft engines, wind turbines, trains and factory equipment and is a core feature of industrial digital twins.",
+    "industryIds": [
+      "industry-aerospace",
+      "industry-airlines",
+      "industry-industrial-manufacturing",
+      "industry-renewable-energy"
+    ],
+    "effort": "20–30 hours",
+    "keywords": [
+      "predictive maintenance",
+      "remaining useful life",
+      "C-MAPSS",
+      "LSTM",
+      "prognostics"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-sensor-anomaly-detection",
+    "slug": "sensor-anomaly-detection",
+    "title": "Unsupervised Anomaly Detection in Sensor Streams",
+    "description": "Detect unusual behavior in multivariate sensor time series by comparing statistical control charts, isolation forests and autoencoder reconstruction error on synthetic data with injected anomalies of known type and timing.",
+    "problemStatement": "Labels for faults are rare, so detectors must learn what 'normal' looks like. Which unsupervised methods catch spikes, drifts and correlation breaks without flooding operators with false alarms?",
+    "learningOutcomes": [
+      "Generate realistic synthetic multivariate time series with seasonality and correlations",
+      "Inject point, contextual and collective anomalies with ground truth",
+      "Apply control charts, isolation forest and autoencoders",
+      "Evaluate detectors with precision–recall and event-level metrics",
+      "Set alert thresholds to manage false-alarm rates"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-anomaly-detection",
+      "discipline-machine-learning",
+      "discipline-computational-time-series-analysis"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-time-series-modeling",
+      "method-statistical-inference"
+    ],
+    "mathPrerequisiteIds": [
+      "math-statistics",
+      "math-linear-algebra",
+      "math-probability-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-pandas",
+      "tool-scikit-learn",
+      "tool-pyod",
+      "tool-pytorch"
+    ],
+    "datasets": [
+      "Synthetic multivariate sensor data with daily cycles, cross-sensor correlation and injected anomalies",
+      "Optional: Numenta Anomaly Benchmark (NAB) labeled time series"
+    ],
+    "steps": [
+      "Generate ten correlated sensor channels with seasonality, trends and noise",
+      "Inject spikes, level shifts, slow drifts and correlation breaks at recorded times",
+      "Implement EWMA and Hotelling T² control charts on a training window",
+      "Fit isolation forest and other PyOD detectors on windowed features",
+      "Train a small LSTM or dense autoencoder on normal data and score by reconstruction error",
+      "Compare detectors by anomaly type with precision–recall curves and detection delay"
+    ],
+    "expectedResults": "Control charts catch spikes and shifts well, isolation forest handles multivariate point anomalies, and autoencoders are better at correlation breaks; slow drifts are hardest for all methods.",
+    "metrics": [
+      "Precision, recall and F1 at chosen threshold",
+      "Area under precision–recall curve",
+      "Detection delay",
+      "False alarms per day"
+    ],
+    "extensions": [
+      "Add online/streaming updates to handle concept drift",
+      "Explain alerts by per-sensor contribution scores",
+      "Evaluate on NAB and compare with its scoring scheme"
+    ],
+    "industryRelevance": "Anomaly detection monitors industrial equipment, data-center infrastructure, network traffic and financial transactions.",
+    "industryIds": [
+      "industry-industrial-manufacturing",
+      "industry-data-centers",
+      "industry-cybersecurity",
+      "industry-financial-services"
+    ],
+    "effort": "12–18 hours",
+    "keywords": [
+      "anomaly detection",
+      "isolation forest",
+      "autoencoder",
+      "control chart",
+      "time series"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-gaussian-process-regression-uncertainty",
+    "slug": "gaussian-process-regression-uncertainty",
+    "title": "Gaussian Process Regression with Calibrated Uncertainty",
+    "description": "Fit Gaussian process regression models to noisy one- and multi-dimensional data, explore kernel choices, and check whether predictive uncertainty is well calibrated compared with ensembles of neural networks.",
+    "problemStatement": "A prediction without an error bar is hard to trust. How can a model provide honest uncertainty estimates, and how can we check whether those estimates are calibrated?",
+    "learningOutcomes": [
+      "Understand GPs as distributions over functions defined by kernels",
+      "Fit kernel hyperparameters by maximizing the marginal likelihood",
+      "Interpret predictive mean and variance, and distinguish noise from model uncertainty",
+      "Evaluate calibration with coverage and proper scoring rules",
+      "Recognize computational limits (O(n³)) and sparse approximations"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-statistical-learning",
+      "discipline-uncertainty-quantification",
+      "discipline-probabilistic-artificial-intelligence"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-uncertainty-quantification",
+      "method-statistical-inference"
+    ],
+    "mathPrerequisiteIds": [
+      "math-linear-algebra",
+      "math-probability-theory",
+      "math-bayesian-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-scikit-learn",
+      "tool-numpy",
+      "tool-pytorch",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic 1D functions with heteroscedastic noise and gaps in the input domain",
+      "Mauna Loa atmospheric CO₂ monthly record (NOAA Global Monitoring Laboratory), a classic GP kernel-design example"
+    ],
+    "steps": [
+      "Implement GP regression from scratch with an RBF kernel and Cholesky solves",
+      "Compare with scikit-learn GaussianProcessRegressor and optimize hyperparameters",
+      "Show how uncertainty widens in data gaps and extrapolation regions",
+      "Design a composite kernel (trend + seasonal + noise) for the Mauna Loa CO₂ series and forecast forward",
+      "Train a deep ensemble of small neural networks on the same data",
+      "Compare coverage of 95% intervals and negative log predictive density on held-out data"
+    ],
+    "expectedResults": "GP intervals widen sensibly away from data and achieve near-nominal coverage on held-out points; the composite kernel captures CO₂ trend and seasonal cycle; deep ensembles give competitive accuracy but can be overconfident far from data.",
+    "metrics": [
+      "RMSE",
+      "95% interval coverage",
+      "Negative log predictive density",
+      "Calibration curve"
+    ],
+    "extensions": [
+      "Use sparse variational GPs for larger datasets",
+      "Use GP surrogates for Bayesian optimization",
+      "Add input-dependent noise models"
+    ],
+    "industryRelevance": "Uncertainty-aware regression is used for surrogate modeling of simulations, sensor calibration, geostatistics and decision-making under risk.",
+    "industryIds": [
+      "industry-scientific-research",
+      "industry-oil-and-gas",
+      "industry-aerospace"
+    ],
+    "effort": "10–15 hours",
+    "keywords": [
+      "Gaussian process",
+      "uncertainty quantification",
+      "kernel",
+      "calibration",
+      "Bayesian regression"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-movie-recommender-system",
+    "slug": "movie-recommender-system",
+    "title": "Movie Recommender System with Matrix Factorization",
+    "description": "Build and evaluate recommenders on public movie ratings, progressing from popularity baselines to user/item collaborative filtering and matrix factorization, and assess accuracy, ranking quality and catalog coverage.",
+    "problemStatement": "Each user has rated only a tiny fraction of available movies. How can we predict which unseen movies a user will like, and how should a recommender be evaluated beyond rating error?",
+    "learningOutcomes": [
+      "Represent ratings as a sparse user–item matrix",
+      "Implement baselines, neighborhood methods and matrix factorization with regularization",
+      "Use temporal or leave-last-out splits for realistic evaluation",
+      "Evaluate with RMSE and ranking metrics such as precision@k and NDCG",
+      "Discuss popularity bias, cold start and diversity"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-machine-learning",
+      "discipline-information-retrieval",
+      "discipline-computational-consumer-behavior"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-linear-algebra"
+    ],
+    "mathPrerequisiteIds": [
+      "math-linear-algebra",
+      "math-optimization-theory",
+      "math-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-pandas",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-pytorch"
+    ],
+    "datasets": [
+      "MovieLens 100K or 1M ratings datasets published by GroupLens Research"
+    ],
+    "steps": [
+      "Load MovieLens ratings and explore rating and popularity distributions",
+      "Create a per-user temporal split for evaluation",
+      "Implement global-mean, user/item-bias and popularity baselines",
+      "Implement item-based k-nearest-neighbor collaborative filtering with cosine similarity",
+      "Implement matrix factorization trained by SGD or ALS, then in PyTorch with implicit-feedback loss",
+      "Evaluate RMSE, precision@10, NDCG@10 and catalog coverage for all methods",
+      "Inspect learned item embeddings for genre structure"
+    ],
+    "expectedResults": "Matrix factorization beats baselines on RMSE and ranking metrics; popularity baselines are surprisingly strong on precision@k but poor on coverage; embeddings cluster by genre.",
+    "metrics": [
+      "RMSE",
+      "Precision@10 and recall@10",
+      "NDCG@10",
+      "Catalog coverage"
+    ],
+    "extensions": [
+      "Add content features to handle cold-start movies",
+      "Re-rank for diversity and measure the accuracy trade-off",
+      "Try a graph-neural-network recommender"
+    ],
+    "industryRelevance": "Recommendation engines drive content discovery in streaming, e-commerce, news and music platforms.",
+    "industryIds": [
+      "industry-media-and-entertainment",
+      "industry-digital-commerce",
+      "industry-retail"
+    ],
+    "effort": "12–18 hours",
+    "keywords": [
+      "recommender system",
+      "collaborative filtering",
+      "matrix factorization",
+      "MovieLens",
+      "NDCG"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-arxiv-topic-modeling",
+    "slug": "arxiv-topic-modeling",
+    "title": "Topic Modeling of Scientific Abstracts",
+    "description": "Discover the main research themes in a corpus of scientific abstracts with LDA and with embedding-based clustering, track how topics rise and fall over time, and evaluate topic quality quantitatively and qualitatively.",
+    "problemStatement": "No one can read every paper in a fast-moving field. Can unsupervised text models reveal the field's main themes and how they evolve, and how do we know whether the topics are meaningful?",
+    "learningOutcomes": [
+      "Preprocess text: tokenization, lemmatization, stop-word and phrase handling",
+      "Fit LDA and choose the number of topics with coherence scores",
+      "Embed documents with transformer sentence encoders and cluster them",
+      "Track topic prevalence over time",
+      "Evaluate topics with coherence and human inspection"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-linguistics",
+      "discipline-computational-scientometrics",
+      "discipline-machine-learning"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-statistical-inference"
+    ],
+    "mathPrerequisiteIds": [
+      "math-probability-theory",
+      "math-linear-algebra",
+      "math-bayesian-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-gensim",
+      "tool-spacy",
+      "tool-hugging-face-transformers",
+      "tool-scikit-learn",
+      "tool-pandas"
+    ],
+    "datasets": [
+      "arXiv metadata snapshot (titles, abstracts, categories, dates) published by Cornell University on Kaggle, or abstracts retrieved via the arXiv API"
+    ],
+    "steps": [
+      "Select abstracts from a few arXiv categories over a span of years",
+      "Clean and lemmatize text with spaCy and build bigram phrases",
+      "Fit LDA in gensim for a range of topic counts and select by coherence",
+      "Compute sentence embeddings with a pretrained transformer and cluster with k-means or HDBSCAN",
+      "Label topics from top words and representative abstracts",
+      "Plot topic prevalence per year and identify rising themes",
+      "Compare topics against arXiv category labels using NMI"
+    ],
+    "expectedResults": "Interpretable topics aligned partly with arXiv categories, visible growth of some themes over time, and embedding clusters that are more semantically coherent than LDA topics for short texts.",
+    "metrics": [
+      "Topic coherence (C_v)",
+      "NMI with category labels",
+      "Topic diversity",
+      "Human rating of topic interpretability"
+    ],
+    "extensions": [
+      "Use dynamic topic models",
+      "Link topics to citation impact",
+      "Build a semantic search tool over abstracts"
+    ],
+    "industryRelevance": "Topic modeling is used for research-trend monitoring, patent landscaping, customer-feedback analysis and content organization.",
+    "industryIds": [
+      "industry-scientific-research",
+      "industry-business-consulting",
+      "industry-media-and-entertainment"
+    ],
+    "effort": "12–20 hours",
+    "keywords": [
+      "topic modeling",
+      "LDA",
+      "sentence embeddings",
+      "arXiv",
+      "natural language processing"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-graph-neural-network-node-classification",
+    "slug": "graph-neural-network-node-classification",
+    "title": "Graph Neural Networks for Node Classification",
+    "description": "Classify papers in a citation graph by topic using graph convolutional and graph attention networks, compare them with feature-only and label-propagation baselines, and study over-smoothing as depth increases.",
+    "problemStatement": "A paper's topic depends on its words and on what it cites. How much does message passing over the graph improve classification compared with using text features alone?",
+    "learningOutcomes": [
+      "Represent graphs with sparse adjacency and node features for deep learning",
+      "Implement and train GCN and GAT models",
+      "Use semi-supervised transductive splits correctly",
+      "Diagnose over-smoothing with depth",
+      "Visualize learned node embeddings"
+    ],
+    "difficulty": "advanced",
+    "disciplineIds": [
+      "discipline-graph-machine-learning",
+      "discipline-geometric-deep-learning",
+      "discipline-deep-learning"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-network-modeling"
+    ],
+    "mathPrerequisiteIds": [
+      "math-linear-algebra",
+      "math-graph-theory",
+      "math-probability-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-pytorch",
+      "tool-pytorch-geometric",
+      "tool-scikit-learn",
+      "tool-networkx"
+    ],
+    "datasets": [
+      "Cora, CiteSeer and PubMed citation graphs (Planetoid splits) available in PyTorch Geometric"
+    ],
+    "steps": [
+      "Load Cora with PyTorch Geometric and inspect features, labels and degree distribution",
+      "Train an MLP on node features only and a label-propagation baseline",
+      "Implement a two-layer GCN and train on the standard split",
+      "Implement a GAT and compare accuracy and attention patterns",
+      "Vary depth from 2 to 16 layers and measure accuracy and embedding similarity (over-smoothing)",
+      "Visualize embeddings with t-SNE colored by class",
+      "Repeat on CiteSeer and PubMed and summarize"
+    ],
+    "expectedResults": "GCN and GAT clearly beat the feature-only MLP, label propagation is a strong cheap baseline, and accuracy declines for deep models as node embeddings become indistinguishable.",
+    "metrics": [
+      "Test accuracy",
+      "Macro F1",
+      "Mean pairwise cosine similarity of embeddings vs. depth",
+      "Training time"
+    ],
+    "extensions": [
+      "Add residual connections or jumping knowledge to fight over-smoothing",
+      "Try link prediction on the same graphs",
+      "Evaluate on a heterophilous graph where neighbors tend to differ"
+    ],
+    "industryRelevance": "Graph neural networks are used for fraud detection, recommendation, molecule property prediction and knowledge-graph completion.",
+    "industryIds": [
+      "industry-artificial-intelligence",
+      "industry-financial-services",
+      "industry-pharmaceuticals"
+    ],
+    "effort": "15–25 hours",
+    "keywords": [
+      "graph neural network",
+      "GCN",
+      "GAT",
+      "node classification",
+      "Cora"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-ml-fairness-calibration-audit",
+    "slug": "ml-fairness-calibration-audit",
+    "title": "Auditing a Classifier for Fairness and Calibration",
+    "description": "Train an income-prediction classifier on public census data and audit it for calibration and group fairness, measuring disparities across demographic groups and testing mitigation methods while discussing their trade-offs.",
+    "problemStatement": "A model can be accurate overall yet systematically err more for some groups. How do we measure such disparities, and what are the costs and limits of mitigation?",
+    "learningOutcomes": [
+      "Train and evaluate a tabular classifier with proper splits",
+      "Compute calibration curves and Brier scores per group",
+      "Compute fairness metrics: demographic parity difference, equalized-odds gaps",
+      "Apply threshold adjustment and reweighting mitigations",
+      "Communicate trade-offs and the impossibility of satisfying all fairness criteria at once"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-machine-learning",
+      "discipline-computational-ethics",
+      "discipline-statistical-learning"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-statistical-inference"
+    ],
+    "mathPrerequisiteIds": [
+      "math-probability-theory",
+      "math-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-pandas",
+      "tool-scikit-learn",
+      "tool-xgboost",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "UCI Adult (Census Income) dataset; optionally the newer American Community Survey–based Folktables tasks"
+    ],
+    "steps": [
+      "Load the Adult data, clean missing values and encode categorical features",
+      "Train logistic regression and gradient boosting and report overall accuracy and AUC",
+      "Draw calibration curves overall and per group",
+      "Compute selection rates, true- and false-positive rates per group and the resulting gaps",
+      "Apply reweighting and group-specific thresholds and re-measure accuracy and fairness",
+      "Write an audit report discussing data limitations, label bias and which metric fits which context"
+    ],
+    "expectedResults": "Good overall performance with measurable gaps in selection and error rates across groups; mitigation narrows chosen gaps at some cost in accuracy or other fairness metrics.",
+    "metrics": [
+      "AUC and accuracy",
+      "Brier score per group",
+      "Demographic parity difference",
+      "Equalized odds difference"
+    ],
+    "extensions": [
+      "Add intersectional subgroup analysis",
+      "Generate counterfactual explanations for individual predictions",
+      "Repeat the audit on Folktables data from different states"
+    ],
+    "industryRelevance": "Fairness and calibration audits are increasingly expected for models used in lending, hiring, insurance and public services.",
+    "industryIds": [
+      "industry-banking",
+      "industry-insurance",
+      "industry-government",
+      "industry-artificial-intelligence"
+    ],
+    "effort": "10–15 hours",
+    "keywords": [
+      "algorithmic fairness",
+      "calibration",
+      "model audit",
+      "UCI Adult",
+      "responsible AI"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-satellite-land-cover-classification",
+    "slug": "satellite-land-cover-classification",
+    "title": "Satellite Image Land-Cover Classification",
+    "description": "Classify Sentinel-2 image patches into land-cover classes such as forest, river and residential using a pretrained convolutional network fine-tuned on a public benchmark, and analyze which spectral bands matter.",
+    "problemStatement": "Mapping land use by hand is slow. Can a model trained on labeled satellite patches recognize land-cover types reliably, and does using bands beyond visible light help?",
+    "learningOutcomes": [
+      "Work with multispectral imagery and band normalization",
+      "Fine-tune a pretrained CNN with transfer learning",
+      "Compare RGB-only and all-band models",
+      "Use spatially aware train/test splits",
+      "Interpret confusion between similar classes"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-remote-sensing",
+      "discipline-deep-learning",
+      "discipline-computational-land-use-modeling"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-spatial-modeling"
+    ],
+    "mathPrerequisiteIds": [
+      "math-linear-algebra",
+      "math-statistics",
+      "math-calculus"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-pytorch",
+      "tool-rasterio",
+      "tool-numpy",
+      "tool-scikit-learn"
+    ],
+    "datasets": [
+      "EuroSAT (Sentinel-2 patches in 10 land-cover classes, RGB and 13-band versions)"
+    ],
+    "steps": [
+      "Download EuroSAT RGB and multispectral versions and inspect class balance",
+      "Compute per-band statistics and normalize",
+      "Fine-tune a pretrained ResNet on RGB patches",
+      "Adapt the first layer for 13 bands and train the multispectral model",
+      "Compare accuracy and confusion matrices; inspect river/highway and crop/pasture confusions",
+      "Compute an NDVI baseline classifier with a random forest on band statistics",
+      "Apply the model to a sliding window over a full Sentinel-2 scene (optional)"
+    ],
+    "expectedResults": "Fine-tuned CNNs achieve high accuracy on EuroSAT, multispectral input gives a modest improvement over RGB, and residual confusions concentrate in spectrally similar classes.",
+    "metrics": [
+      "Overall accuracy",
+      "Per-class F1",
+      "Cohen's kappa"
+    ],
+    "extensions": [
+      "Do pixel-level segmentation with a U-Net",
+      "Detect land-cover change between two dates",
+      "Test domain shift on imagery from a different continent"
+    ],
+    "industryRelevance": "Automated land-cover mapping supports agriculture monitoring, deforestation tracking, urban planning and insurance risk assessment.",
+    "industryIds": [
+      "industry-agriculture",
+      "industry-environmental-services",
+      "industry-urban-development",
+      "industry-insurance"
+    ],
+    "effort": "12–20 hours",
+    "keywords": [
+      "remote sensing",
+      "EuroSAT",
+      "Sentinel-2",
+      "transfer learning",
+      "land cover"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-bayesian-ab-testing",
+    "slug": "bayesian-ab-testing",
+    "title": "Bayesian A/B Testing and Sequential Decisions",
+    "description": "Analyze simulated website experiments with both frequentist hypothesis tests and Bayesian beta–binomial models, and use simulation to show how 'peeking' at results inflates false positives and how Bayesian decision rules behave.",
+    "problemStatement": "Did the new button really increase sign-ups, or was it luck? How should experiment results be analyzed and when is it safe to stop a test?",
+    "learningOutcomes": [
+      "Run a two-proportion z-test and compute confidence intervals",
+      "Build a beta–binomial Bayesian model and compute P(B > A)",
+      "Compute expected loss for decision-making",
+      "Simulate the effect of optional stopping on error rates",
+      "Plan sample sizes with power analysis"
+    ],
+    "difficulty": "beginner",
+    "disciplineIds": [
+      "discipline-bayesian-computation",
+      "discipline-computational-statistics",
+      "discipline-computational-experimental-design"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-monte-carlo-simulation"
+    ],
+    "mathPrerequisiteIds": [
+      "math-probability-theory",
+      "math-statistics",
+      "math-bayesian-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-statsmodels",
+      "tool-pymc",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic conversion data simulated with known true rates, including A/A tests where no real difference exists"
+    ],
+    "steps": [
+      "Simulate visitors and conversions for variants A and B with known rates",
+      "Run a two-proportion z-test and a power analysis with statsmodels",
+      "Compute the analytic beta posterior and Monte Carlo estimates of P(B > A) and expected loss",
+      "Verify the analytic posterior against a PyMC model",
+      "Simulate thousands of A/A tests with daily peeking and count false 'wins'",
+      "Compare stopping rules: fixed horizon, naive peeking and expected-loss thresholds"
+    ],
+    "expectedResults": "Frequentist and Bayesian analyses agree on clear effects; naive peeking substantially inflates false-positive rates in A/A tests, while pre-registered horizons keep them near the nominal level.",
+    "metrics": [
+      "False-positive rate in A/A tests",
+      "Statistical power",
+      "Expected loss at decision",
+      "Average sample size at stopping"
+    ],
+    "extensions": [
+      "Use Thompson sampling to allocate traffic adaptively",
+      "Model revenue per visitor with heavy-tailed distributions",
+      "Add hierarchical pooling across many experiments"
+    ],
+    "industryRelevance": "Online experimentation guides product and marketing decisions at digital companies, and the same reasoning applies to clinical and agricultural trials.",
+    "industryIds": [
+      "industry-digital-commerce",
+      "industry-software-engineering",
+      "industry-media-and-entertainment"
+    ],
+    "effort": "6–10 hours",
+    "keywords": [
+      "A/B testing",
+      "Bayesian inference",
+      "beta-binomial",
+      "optional stopping",
+      "power analysis"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-reinforcement-learning-control-benchmark",
+    "slug": "reinforcement-learning-control-benchmark",
+    "title": "Reinforcement Learning on Classic Control Tasks",
+    "description": "Implement tabular Q-learning and a deep Q-network, then compare with PPO from Stable-Baselines3 on Gymnasium classic-control tasks such as CartPole and MountainCar, analyzing learning curves and sensitivity to hyperparameters.",
+    "problemStatement": "How can an agent learn to balance a pole or climb a hill only from trial-and-error rewards, and why is reinforcement learning so sensitive to random seeds and hyperparameters?",
+    "learningOutcomes": [
+      "Formalize tasks as Markov decision processes",
+      "Implement Q-learning with state discretization and epsilon-greedy exploration",
+      "Implement a DQN with replay buffer and target network",
+      "Use library implementations (PPO) and compare fairly",
+      "Report results over multiple seeds with confidence bands"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-reinforcement-learning",
+      "discipline-computational-control-engineering",
+      "discipline-machine-learning"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-control-theory"
+    ],
+    "mathPrerequisiteIds": [
+      "math-probability-theory",
+      "math-decision-theory",
+      "math-linear-algebra"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-gymnasium",
+      "tool-stable-baselines3",
+      "tool-pytorch",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic experience generated by interacting with Gymnasium CartPole-v1 and MountainCar-v0 environments"
+    ],
+    "steps": [
+      "Explore the CartPole environment, its state and reward",
+      "Implement tabular Q-learning with binned states and tune learning rate and exploration",
+      "Implement a DQN in PyTorch with experience replay and target network",
+      "Train PPO with Stable-Baselines3 on the same tasks",
+      "Plot mean return over five or more seeds with confidence bands",
+      "Study MountainCar's sparse reward and test reward shaping or exploration bonuses",
+      "Compare learned policies with a hand-tuned LQR or PD controller on CartPole"
+    ],
+    "expectedResults": "DQN and PPO solve CartPole reliably while tabular Q-learning is slower and less stable; MountainCar is difficult without exploration help; a classical controller balances the pole with no training at all.",
+    "metrics": [
+      "Mean episodic return",
+      "Episodes to solve",
+      "Variance across seeds",
+      "Sample efficiency"
+    ],
+    "extensions": [
+      "Try continuous-action tasks with SAC",
+      "Add observation noise and test robustness",
+      "Transfer a policy to a MuJoCo or PyBullet model"
+    ],
+    "industryRelevance": "Reinforcement learning is applied to robotics control, data-center cooling, recommendation and resource allocation, while classical control remains the safety-critical baseline.",
+    "industryIds": [
+      "industry-robotics",
+      "industry-artificial-intelligence",
+      "industry-data-centers"
+    ],
+    "effort": "12–20 hours",
+    "keywords": [
+      "reinforcement learning",
+      "Q-learning",
+      "DQN",
+      "PPO",
+      "CartPole"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  }
+]

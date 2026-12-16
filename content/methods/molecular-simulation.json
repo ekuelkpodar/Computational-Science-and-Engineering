@@ -1,0 +1,266 @@
+{
+  "id": "method-molecular-simulation",
+  "number": 28,
+  "slug": "molecular-simulation",
+  "name": "Molecular simulation",
+  "icon": "FlaskConical",
+  "definition": "Molecular simulation computes the structure, dynamics and thermodynamic properties of molecules and materials from their interatomic interactions, using molecular dynamics, Monte Carlo sampling and electronic structure methods such as density functional theory.",
+  "whatItDoes": "Molecular simulation connects atomic-scale physics to measurable properties through statistical mechanics. Electronic structure methods (Hartree–Fock, DFT, coupled cluster) compute energies and forces from quantum mechanics; empirical or machine-learned force fields approximate these interactions cheaply. Molecular dynamics integrates Newton's equations for millions of atoms with thermostats and barostats, while Monte Carlo samples configurations in various ensembles. Enhanced sampling (umbrella sampling, metadynamics, replica exchange) and free-energy methods access rare events such as ligand binding, protein folding and phase transitions.",
+  "whenToUse": [
+    "Properties depend on atomic-scale structure and interactions (binding affinities, diffusion, phase behavior, defect energies)",
+    "Experiments are expensive, hazardous or cannot resolve the mechanism at atomic resolution",
+    "Screening many candidate molecules or materials before synthesis",
+    "Interpreting spectroscopic, scattering or crystallographic data with atomistic models"
+  ],
+  "whenNotToUse": [
+    "Phenomena span length and time scales far beyond accessible simulation (seconds-long processes in large assemblies) without coarse-graining or enhanced sampling",
+    "Force fields are not parameterized or validated for the chemistry of interest (bond breaking with classical force fields)",
+    "Continuum models already capture the property adequately at far lower cost"
+  ],
+  "requiredData": [
+    "Initial atomic coordinates (crystal structures, PDB files, built molecules)",
+    "Force field parameters or electronic structure settings (functional, basis set, pseudopotentials)",
+    "Thermodynamic conditions (temperature, pressure, composition)",
+    "Collective variables for enhanced sampling"
+  ],
+  "assumptions": [
+    "The potential energy surface model (force field or DFT functional) is accurate for the system",
+    "Simulations are long enough to sample relevant configurations (ergodicity)",
+    "Classical nuclei are adequate, or nuclear quantum effects are included where light atoms matter"
+  ],
+  "mathematicalFoundationIds": [
+    "math-statistical-mechanics",
+    "math-quantum-mechanics",
+    "math-classical-mechanics",
+    "math-ordinary-differential-equations",
+    "math-probability-theory",
+    "math-linear-algebra"
+  ],
+  "costConsiderations": "Classical MD with cutoffs and particle-mesh Ewald scales as O(N log N) per step with femtosecond steps, so microseconds require around 10^9 steps; GPUs and specialized hardware make this feasible for 10^5–10^6 atoms. Kohn–Sham DFT scales roughly as O(N^3), limiting it to hundreds to a few thousand atoms, while coupled-cluster CCSD(T) scales as O(N^7). Machine-learned interatomic potentials offer near-DFT accuracy at a cost closer to classical force fields.",
+  "outputs": [
+    "Trajectories of atomic positions and velocities",
+    "Thermodynamic averages (energies, pressures, heat capacities)",
+    "Free-energy differences and profiles",
+    "Transport coefficients (diffusion, viscosity, conductivity)",
+    "Electronic properties (band structures, charges, spectra)"
+  ],
+  "applications": [
+    "Protein–ligand binding free energy prediction in drug discovery",
+    "Screening battery electrolytes and electrode materials",
+    "Catalyst design via DFT reaction energetics",
+    "Polymer and membrane property prediction",
+    "Protein folding and conformational change studies",
+    "Semiconductor defect and dopant energetics"
+  ],
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-biotechnology",
+    "industry-chemicals",
+    "industry-materials-science",
+    "industry-energy",
+    "industry-semiconductor-manufacturing"
+  ],
+  "toolIds": [
+    "tool-lammps",
+    "tool-gromacs",
+    "tool-openmm",
+    "tool-quantum-espresso",
+    "tool-vasp",
+    "tool-gaussian",
+    "tool-orca",
+    "tool-psi4",
+    "tool-pyscf",
+    "tool-ase",
+    "tool-rdkit",
+    "tool-autodock-vina"
+  ],
+  "educationalExamples": [
+    "Simulate a Lennard-Jones fluid with velocity Verlet and compute its radial distribution function",
+    "Run a short GROMACS simulation of a small protein in water and measure RMSD over time",
+    "Compute the H2 binding curve with Hartree–Fock and DFT in PySCF and compare with the experimental bond length"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-molecular-dynamics",
+      "name": "Classical molecular dynamics",
+      "description": "Integrates Newton's equations for atoms under a force field with velocity Verlet, using thermostats (Nosé–Hoover, Langevin) and barostats to sample ensembles.",
+      "useCase": "Dynamics and thermodynamics of biomolecules, liquids and materials",
+      "complexity": "O(N) to O(N log N) per time step"
+    },
+    {
+      "id": "algorithm-metropolis-monte-carlo-molecular",
+      "name": "Metropolis Monte Carlo for molecular systems",
+      "description": "Samples configurations with trial moves (displacements, rotations, insertions) accepted by the Metropolis criterion in canonical or grand canonical ensembles.",
+      "useCase": "Adsorption isotherms in porous materials, phase equilibria"
+    },
+    {
+      "id": "algorithm-density-functional-theory",
+      "name": "Density functional theory",
+      "description": "Computes ground-state electronic structure from the electron density by solving the Kohn–Sham equations self-consistently with approximate exchange–correlation functionals.",
+      "useCase": "Materials properties, reaction energetics, catalysis",
+      "complexity": "Roughly O(N^3) in system size"
+    },
+    {
+      "id": "algorithm-hartree-fock-and-post-hf",
+      "name": "Hartree–Fock and correlated wavefunction methods",
+      "description": "Hartree–Fock gives a mean-field wavefunction; MP2, coupled cluster (CCSD(T)) and configuration interaction add electron correlation systematically.",
+      "useCase": "High-accuracy thermochemistry of small molecules",
+      "complexity": "HF O(N^4) formally; CCSD(T) O(N^7)"
+    },
+    {
+      "id": "algorithm-particle-mesh-ewald",
+      "name": "Particle-mesh Ewald electrostatics",
+      "description": "Splits long-range Coulomb sums into real-space and reciprocal-space parts computed with FFTs on a mesh.",
+      "useCase": "Accurate electrostatics in periodic biomolecular and ionic simulations",
+      "complexity": "O(N log N)"
+    },
+    {
+      "id": "algorithm-free-energy-perturbation",
+      "name": "Free-energy perturbation and thermodynamic integration",
+      "description": "Compute free-energy differences by gradually transforming one state into another (alchemical changes) and averaging energy differences or derivatives.",
+      "useCase": "Relative binding affinities, solvation free energies"
+    },
+    {
+      "id": "algorithm-enhanced-sampling-metadynamics",
+      "name": "Enhanced sampling (umbrella sampling, metadynamics, replica exchange)",
+      "description": "Bias or parallel-temper the simulation to overcome energy barriers and reconstruct free-energy surfaces along collective variables.",
+      "useCase": "Rare events: folding, binding, nucleation, chemical reactions"
+    },
+    {
+      "id": "algorithm-ab-initio-molecular-dynamics",
+      "name": "Ab initio molecular dynamics",
+      "description": "Computes forces on the fly from electronic structure (Born–Oppenheimer or Car–Parrinello MD).",
+      "useCase": "Reactive chemistry, liquids and interfaces where force fields fail"
+    },
+    {
+      "id": "algorithm-machine-learned-interatomic-potentials",
+      "name": "Machine-learned interatomic potentials",
+      "description": "Fit neural network or kernel models (e.g. Behler–Parrinello, Gaussian approximation potentials, equivariant message-passing networks) to quantum energies and forces.",
+      "useCase": "Large-scale simulations at near-DFT accuracy"
+    },
+    {
+      "id": "algorithm-molecular-docking",
+      "name": "Molecular docking",
+      "description": "Searches ligand poses in a protein binding site and ranks them with a scoring function.",
+      "useCase": "Virtual screening of compound libraries"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-multiscale-modeling",
+    "method-monte-carlo-simulation",
+    "method-differential-equations",
+    "method-scientific-machine-learning",
+    "method-stochastic-modeling"
+  ],
+  "equations": [
+    {
+      "name": "Lennard-Jones potential",
+      "latex": "V(r) = 4\\varepsilon \\left[ \\left(\\frac{\\sigma}{r}\\right)^{12} - \\left(\\frac{\\sigma}{r}\\right)^{6} \\right]",
+      "description": "Pairwise model combining short-range Pauli repulsion and long-range van der Waals attraction, a staple of simple force fields.",
+      "variables": [
+        {
+          "symbol": "r",
+          "meaning": "interatomic distance"
+        },
+        {
+          "symbol": "\\varepsilon",
+          "meaning": "well depth"
+        },
+        {
+          "symbol": "\\sigma",
+          "meaning": "distance where the potential is zero"
+        }
+      ]
+    },
+    {
+      "name": "Kohn–Sham equations",
+      "latex": "\\left[ -\\frac{\\hbar^2}{2m}\\nabla^2 + v_{\\mathrm{eff}}[n](\\mathbf{r}) \\right] \\psi_i(\\mathbf{r}) = \\varepsilon_i \\psi_i(\\mathbf{r}), \\qquad n(\\mathbf{r}) = \\sum_i |\\psi_i(\\mathbf{r})|^2",
+      "description": "Non-interacting orbitals in an effective potential reproduce the true ground-state density; solved self-consistently because the potential depends on the density.",
+      "variables": [
+        {
+          "symbol": "\\psi_i",
+          "meaning": "Kohn–Sham orbitals"
+        },
+        {
+          "symbol": "v_{\\mathrm{eff}}",
+          "meaning": "effective potential including exchange–correlation"
+        },
+        {
+          "symbol": "n",
+          "meaning": "electron density"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Understanding Molecular Simulation: From Algorithms to Applications",
+      "authors": [
+        "Daan Frenkel",
+        "Berend Smit"
+      ],
+      "year": 2002,
+      "type": "book",
+      "publisher": "Academic Press"
+    },
+    {
+      "title": "Computer Simulation of Liquids",
+      "authors": [
+        "M. P. Allen",
+        "D. J. Tildesley"
+      ],
+      "year": 2017,
+      "type": "book",
+      "publisher": "Oxford University Press"
+    },
+    {
+      "title": "Self-Consistent Equations Including Exchange and Correlation Effects",
+      "authors": [
+        "W. Kohn",
+        "L. J. Sham"
+      ],
+      "year": 1965,
+      "type": "article",
+      "venue": "Physical Review",
+      "peerReviewed": true,
+      "doi": "10.1103/PhysRev.140.A1133"
+    },
+    {
+      "title": "Unified Approach for Molecular Dynamics and Density-Functional Theory",
+      "authors": [
+        "R. Car",
+        "M. Parrinello"
+      ],
+      "year": 1985,
+      "type": "article",
+      "venue": "Physical Review Letters",
+      "peerReviewed": true,
+      "doi": "10.1103/PhysRevLett.55.2471"
+    },
+    {
+      "title": "Particle mesh Ewald: An N·log(N) method for Ewald sums in large systems",
+      "authors": [
+        "Tom Darden",
+        "Darrin York",
+        "Lee Pedersen"
+      ],
+      "year": 1993,
+      "type": "article",
+      "venue": "The Journal of Chemical Physics",
+      "peerReviewed": true,
+      "doi": "10.1063/1.464397"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "molecular dynamics",
+    "DFT",
+    "force fields",
+    "free energy",
+    "enhanced sampling",
+    "statistical mechanics"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,82 @@
+{
+  "id": "concept-windkessel-model",
+  "slug": "windkessel-model",
+  "name": "Windkessel model",
+  "aliases": [
+    "Windkessel",
+    "RCR model",
+    "Lumped arterial model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-cardiovascular-engineering",
+    "discipline-computational-physiological-systems-engineering"
+  ],
+  "plainDefinition": "A simple electrical-circuit-like model of the arteries that treats them as an elastic storage tank feeding a resistance, explaining why blood pressure stays up between heartbeats.",
+  "scientificDefinition": "The Windkessel is a lumped-parameter model of the arterial system: the two-element form combines arterial compliance C and peripheral resistance R; the three-element (RCR) form adds a characteristic impedance R_c; it relates pressure and flow via first-order ODEs and is widely used as an outflow boundary condition in 3D hemodynamics.",
+  "purpose": "It represents the downstream circulation compactly so that local flow models receive physiological pressure waveforms, and it lets clinicians estimate compliance and resistance from pressure–flow data.",
+  "howItWorks": "During systole the heart ejects blood, part of which stretches the elastic arteries (charging the capacitor) and part flows through the resistance. During diastole the stored volume drains through R, producing an exponential pressure decay with time constant RC. The proximal resistance in the three-element model accounts for wave effects at high frequencies. Parameters are fitted so that the model reproduces measured pressures for measured flows.",
+  "whyItMatters": "Without realistic outflow conditions, 3D CFD gives unphysiological pressures; Windkessel boundaries are the standard fix, and RC estimates track arterial stiffening with age and hypertension.",
+  "example": "Attaching RCR elements tuned to a patient's cuff pressure at each outlet of an aortic CFD model produces a realistic 120/80 mmHg waveform and correct flow split to the branches.",
+  "industryIds": [
+    "industry-medical-devices",
+    "industry-healthcare"
+  ],
+  "relatedConceptIds": [
+    "concept-womersley-number",
+    "concept-fractional-flow-reserve",
+    "concept-guyton-venous-return-curve"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-model-reduction"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Two-element Windkessel",
+    "latex": "C\\,\\frac{dP}{dt} + \\frac{P}{R} = Q(t)",
+    "description": "Inflow is split between filling the arterial compliance and draining through peripheral resistance.",
+    "variables": [
+      {
+        "symbol": "P",
+        "meaning": "arterial pressure"
+      },
+      {
+        "symbol": "Q",
+        "meaning": "inflow from the heart"
+      },
+      {
+        "symbol": "C",
+        "meaning": "total arterial compliance"
+      },
+      {
+        "symbol": "R",
+        "meaning": "total peripheral resistance"
+      }
+    ]
+  },
+  "limitations": "It has no spatial extent, so it cannot represent pulse-wave travel and reflections explicitly; parameters lump many vessels and may not be identifiable from limited clinical data.",
+  "references": [
+    {
+      "title": "The arterial Windkessel",
+      "authors": [
+        "Nico Westerhof",
+        "Jan-Willem Lankhaar",
+        "Berend E. Westerhof"
+      ],
+      "year": 2009,
+      "type": "article",
+      "venue": "Medical & Biological Engineering & Computing",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "lumped model",
+    "arterial compliance",
+    "peripheral resistance",
+    "boundary condition"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

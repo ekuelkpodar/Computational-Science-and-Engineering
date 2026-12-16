@@ -1,0 +1,74 @@
+{
+  "id": "concept-eeg-source-localization",
+  "slug": "eeg-source-localization",
+  "name": "EEG source localization",
+  "aliases": [
+    "EEG/MEG inverse problem",
+    "Electrical source imaging",
+    "Source imaging"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-neuroimaging"
+  ],
+  "plainDefinition": "Working backward from the voltages measured on the scalp to estimate where inside the brain the electrical activity came from.",
+  "scientificDefinition": "EEG (and MEG) source localization solves the inverse problem of estimating intracranial current sources from extracranial measurements, using a forward model (lead field) computed from a volume-conductor head model and a regularized inverse method such as equivalent dipole fitting, minimum-norm estimation and its normalized variants, beamforming or Bayesian approaches.",
+  "purpose": "It converts sensor-level signals into estimates of cortical activity, enabling localization of epileptic foci and source-level connectivity analysis.",
+  "howItWorks": "First, a head model with scalp, skull and brain compartments is built from MRI, and the lead field matrix linking each candidate source to each sensor is computed by boundary or finite element methods. Because there are far more sources than sensors, infinitely many solutions fit the data; priors such as minimum energy, sparsity or spatial smoothness select one. The noise covariance from baseline data weights the solution.",
+  "whyItMatters": "Source imaging adds spatial information to EEG's millisecond temporal resolution and is used clinically in presurgical epilepsy evaluation.",
+  "example": "Applying a minimum-norm estimate to averaged interictal spikes in a patient's EEG can localize their likely generator to a lobe, which is then compared with MRI and intracranial recordings.",
+  "industryIds": [
+    "industry-hospitals",
+    "industry-medical-devices",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-electroencephalography",
+    "concept-functional-connectivity",
+    "concept-dynamic-causal-modeling"
+  ],
+  "methodIds": [
+    "method-inverse-problems",
+    "method-signal-processing",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Minimum-norm estimate",
+    "latex": "\\hat{\\mathbf{j}} = L^{\\top}\\left(L L^{\\top} + \\lambda^2 C\\right)^{-1}\\mathbf{m}",
+    "description": "Regularized estimate of source currents from sensor measurements m given lead field L and noise covariance C.",
+    "variables": [
+      {
+        "symbol": "\\hat{\\mathbf{j}}",
+        "meaning": "estimated source currents"
+      },
+      {
+        "symbol": "L",
+        "meaning": "lead field matrix"
+      },
+      {
+        "symbol": "\\mathbf{m}",
+        "meaning": "sensor measurements"
+      },
+      {
+        "symbol": "C",
+        "meaning": "noise covariance"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "regularization parameter"
+      }
+    ]
+  },
+  "limitations": "Solutions are non-unique and depend on priors, head-model accuracy (especially skull conductivity) and electrode positions; deep sources are localized poorly.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "inverse problem",
+    "lead field",
+    "minimum norm",
+    "beamforming"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

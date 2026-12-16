@@ -1,0 +1,70 @@
+{
+  "id": "concept-shape-function",
+  "slug": "shape-function",
+  "name": "Shape function",
+  "aliases": [
+    "Basis function",
+    "Interpolation function"
+  ],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-computational-mechanics",
+    "discipline-computational-elasticity",
+    "discipline-computational-solid-mechanics",
+    "discipline-computational-structural-mechanics"
+  ],
+  "plainDefinition": "Simple formulas used inside each element of a mesh to fill in values between the corner points, so the computer can estimate displacement or temperature anywhere inside the element.",
+  "scientificDefinition": "Shape (basis) functions N_i(ξ) are piecewise polynomials defined on a reference element with the Kronecker-delta property N_i(ξ_j) = δ_ij and partition of unity, used to interpolate both the field u ≈ Σ N_i u_i and, in isoparametric elements, the geometry.",
+  "purpose": "They define the finite element approximation space and determine an element's accuracy, continuity and ability to represent rigid-body motion and constant strain.",
+  "howItWorks": "Linear triangles use barycentric coordinates; quadrilaterals and hexahedra use tensor products of Lagrange polynomials in natural coordinates (ξ, η, ζ) ∈ [−1, 1]. Derivatives with respect to physical coordinates are obtained through the Jacobian of the isoparametric map. Higher-order (quadratic, p-version) and spline-based (isogeometric) functions increase accuracy per degree of freedom.",
+  "whyItMatters": "Choosing shape functions governs convergence rate, locking behavior and cost; quadratic tetrahedra, for example, are much more accurate for bending than linear ones.",
+  "example": "In a four-node quadrilateral, the shape function of the node at (ξ, η) = (1, 1) is N = (1 + ξ)(1 + η)/4, which equals one at that node and zero at the other three.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-automotive"
+  ],
+  "relatedConceptIds": [
+    "concept-finite-element-method",
+    "concept-stiffness-matrix",
+    "concept-weak-form",
+    "concept-volumetric-locking"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Isoparametric interpolation",
+    "latex": "u(\\boldsymbol{\\xi})=\\sum_{i=1}^{n}N_i(\\boldsymbol{\\xi})\\,u_i,\\qquad \\mathbf{x}(\\boldsymbol{\\xi})=\\sum_{i=1}^{n}N_i(\\boldsymbol{\\xi})\\,\\mathbf{x}_i",
+    "description": "The same shape functions interpolate field values and element geometry from nodal values.",
+    "variables": [
+      {
+        "symbol": "N_i",
+        "meaning": "shape function of node i"
+      },
+      {
+        "symbol": "\\boldsymbol{\\xi}",
+        "meaning": "natural (reference) coordinates"
+      },
+      {
+        "symbol": "u_i",
+        "meaning": "nodal value"
+      },
+      {
+        "symbol": "\\mathbf{x}_i",
+        "meaning": "nodal coordinates"
+      }
+    ]
+  },
+  "limitations": "Standard Lagrange shape functions are only C⁰ continuous, which is insufficient for thin-plate formulations needing C¹ continuity, and badly distorted elements give inaccurate or negative Jacobians.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "basis function",
+    "isoparametric element",
+    "interpolation",
+    "Lagrange polynomial"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

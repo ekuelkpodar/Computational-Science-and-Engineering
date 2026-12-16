@@ -1,0 +1,79 @@
+{
+  "id": "concept-amortized-analysis",
+  "slug": "amortized-analysis",
+  "name": "Amortized analysis",
+  "aliases": [],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-algorithm-engineering",
+    "discipline-computational-complexity-theory"
+  ],
+  "plainDefinition": "A way of measuring the cost of an operation by averaging it over a long sequence of operations, so that an occasional expensive step is paid for by many cheap ones.",
+  "scientificDefinition": "Amortized analysis bounds the worst-case total cost of any sequence of n operations on a data structure and divides by n; it is carried out with the aggregate method, the accounting (banker's) method or the potential method, and gives guarantees that hold deterministically, unlike average-case analysis.",
+  "purpose": "It explains why data structures such as dynamic arrays, splay trees, union–find and Fibonacci heaps are fast in practice even though individual operations can occasionally be slow.",
+  "howItWorks": "In the potential method one defines a potential function Φ on data-structure states that is never below its initial value. The amortized cost of an operation is its actual cost plus the change in potential. Expensive operations release stored potential and cheap operations build it up, so the sum of amortized costs upper-bounds the sum of actual costs for every sequence.",
+  "whyItMatters": "Many core library containers rely on it: append to a Python list or C++ std::vector is O(1) amortized, and union–find with path compression runs in nearly constant amortized time, which makes Kruskal's algorithm and connected-component labeling practical.",
+  "example": "A dynamic array that doubles its capacity when full copies all n elements only after n cheap appends; summing over a run of n appends gives at most about 3n element writes, so each append costs O(1) amortized even though a single resize costs O(n).",
+  "industryIds": [],
+  "relatedConceptIds": [
+    "concept-big-o-notation",
+    "concept-cache-oblivious-algorithm"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Potential-method amortized cost",
+    "latex": "\\hat c_i = c_i + \\Phi(D_i) - \\Phi(D_{i-1}), \\qquad \\sum_{i=1}^{n} c_i \\le \\sum_{i=1}^{n} \\hat c_i \\;\\text{ if } \\Phi(D_n) \\ge \\Phi(D_0)",
+    "description": "The amortized cost of the i-th operation equals its actual cost plus the change in a potential function over data-structure states.",
+    "variables": [
+      {
+        "symbol": "c_i",
+        "meaning": "actual cost of operation i"
+      },
+      {
+        "symbol": "\\hat c_i",
+        "meaning": "amortized cost of operation i"
+      },
+      {
+        "symbol": "\\Phi(D_i)",
+        "meaning": "potential of the data structure after operation i"
+      }
+    ]
+  },
+  "limitations": "Amortized bounds say nothing about the latency of an individual operation, so they are unsuitable for hard real-time systems where every step must be fast; they also do not directly survive persistence or backtracking, where an expensive state can be revisited repeatedly.",
+  "references": [
+    {
+      "title": "Introduction to Algorithms",
+      "authors": [
+        "Thomas H. Cormen",
+        "Charles E. Leiserson",
+        "Ronald L. Rivest",
+        "Clifford Stein"
+      ],
+      "year": 2009,
+      "type": "book",
+      "publisher": "MIT Press"
+    },
+    {
+      "title": "Amortized computational complexity",
+      "authors": [
+        "Robert Endre Tarjan"
+      ],
+      "year": 1985,
+      "type": "article",
+      "venue": "SIAM Journal on Algebraic and Discrete Methods",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "potential method",
+    "dynamic array",
+    "data structures",
+    "union-find"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

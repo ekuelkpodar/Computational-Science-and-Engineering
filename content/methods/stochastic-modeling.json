@@ -1,0 +1,223 @@
+{
+  "id": "method-stochastic-modeling",
+  "number": 4,
+  "slug": "stochastic-modeling",
+  "name": "Stochastic modeling",
+  "icon": "Shuffle",
+  "definition": "Stochastic modeling represents systems whose evolution includes randomness—through random variables, Markov chains, point processes or stochastic differential equations—so that predictions are probability distributions rather than single trajectories.",
+  "whatItDoes": "Stochastic models encode uncertainty and intrinsic noise directly in the dynamics: molecules react at random times, customers arrive as a Poisson process, asset prices follow geometric Brownian motion. The models are analyzed through master equations, Fokker–Planck equations and generator theory, or simulated path by path with exact or approximate schemes, yielding distributions, moments, first-passage times and extinction probabilities that deterministic models cannot provide.",
+  "whenToUse": [
+    "Small numbers of interacting entities make fluctuations important (gene expression, rare species, early epidemics)",
+    "Risk metrics depend on the tails of a distribution, not just the mean",
+    "Arrivals, failures or service times are inherently random, as in queues and reliability",
+    "Noise can qualitatively change behavior, such as noise-induced transitions or extinction"
+  ],
+  "whenNotToUse": [
+    "Large populations where the law of large numbers makes deterministic mean-field equations accurate and much cheaper",
+    "Variability is due to unknown parameters rather than intrinsic randomness; parameter uncertainty quantification is more appropriate",
+    "Insufficient data exist to characterize noise distributions or correlations"
+  ],
+  "requiredData": [
+    "State space and transition mechanisms",
+    "Rate constants or transition probabilities",
+    "Noise amplitudes and correlation structure",
+    "Observed event or time-series data for calibration"
+  ],
+  "assumptions": [
+    "The Markov property holds or memory can be captured by augmenting the state",
+    "Noise distributions (Gaussian, Poisson, heavy-tailed) are correctly specified",
+    "Parameters are stationary over the modeled horizon unless explicitly time-varying"
+  ],
+  "mathematicalFoundationIds": [
+    "math-probability-theory",
+    "math-stochastic-processes",
+    "math-stochastic-calculus",
+    "math-measure-theory",
+    "math-queueing-theory"
+  ],
+  "costConsiderations": "Analytical solutions exist only for simple models; simulation cost scales with the number of sample paths needed for statistical accuracy (error ~ 1/sqrt(N)) and with event rates. Stiff reaction networks make exact stochastic simulation slow, motivating tau-leaping and hybrid methods; SDE integration requires small steps for strong convergence.",
+  "outputs": [
+    "Probability distributions of states and outcomes",
+    "Sample trajectories",
+    "Moments, autocorrelations and power spectra",
+    "First-passage and extinction times",
+    "Stationary distributions"
+  ],
+  "applications": [
+    "Stochastic gene expression and noise in synthetic biology circuits",
+    "Queueing models of call centers, hospitals and network routers",
+    "Credit and market risk models with stochastic interest rates and default intensities",
+    "Reliability and failure-time models for engineered systems",
+    "Population viability analysis in conservation ecology"
+  ],
+  "industryIds": [
+    "industry-financial-services",
+    "industry-insurance",
+    "industry-biotechnology",
+    "industry-telecommunications",
+    "industry-public-health",
+    "industry-logistics"
+  ],
+  "toolIds": [
+    "tool-scipy",
+    "tool-numpy",
+    "tool-simpy",
+    "tool-copasi",
+    "tool-tellurium",
+    "tool-quantlib",
+    "tool-julia",
+    "tool-r"
+  ],
+  "educationalExamples": [
+    "Simulate a random walk and verify that mean squared displacement grows linearly in time",
+    "Use the Gillespie algorithm for a birth–death process and compare the stationary histogram with the Poisson distribution",
+    "Simulate geometric Brownian motion stock paths and estimate the probability of a 20 percent drawdown"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-gillespie-algorithm",
+      "name": "Gillespie stochastic simulation algorithm",
+      "description": "Exact simulation of the chemical master equation: draws the waiting time to the next reaction from an exponential distribution and selects which reaction fires in proportion to its propensity.",
+      "useCase": "Biochemical networks with low copy numbers",
+      "complexity": "O(M) per event for M reactions; O(log M) with the next-reaction method"
+    },
+    {
+      "id": "algorithm-tau-leaping",
+      "name": "Tau-leaping",
+      "description": "Approximates the SSA by firing a Poisson-distributed number of each reaction in a fixed interval tau, trading exactness for speed.",
+      "useCase": "Reaction networks where many events occur but propensities change slowly"
+    },
+    {
+      "id": "algorithm-euler-maruyama-method",
+      "name": "Euler–Maruyama method",
+      "description": "The simplest SDE integrator: adds a drift step and a Gaussian increment scaled by sqrt(dt).",
+      "useCase": "Simulating Langevin dynamics, Ornstein–Uhlenbeck processes and asset prices",
+      "complexity": "Strong order 1/2, weak order 1"
+    },
+    {
+      "id": "algorithm-milstein-method",
+      "name": "Milstein method",
+      "description": "Adds an Itô correction term involving the derivative of the diffusion coefficient to achieve strong order 1 convergence.",
+      "useCase": "SDEs with state-dependent noise where pathwise accuracy matters"
+    },
+    {
+      "id": "algorithm-discrete-time-markov-chains",
+      "name": "Discrete-time Markov chain analysis",
+      "description": "Models transitions between finite states with a stochastic matrix; stationary distributions, absorption probabilities and hitting times follow from linear algebra.",
+      "useCase": "Credit-rating migration, weather states, board games and reliability"
+    },
+    {
+      "id": "algorithm-continuous-time-markov-chains",
+      "name": "Continuous-time Markov chains",
+      "description": "States change after exponentially distributed holding times governed by a generator matrix Q; the forward Kolmogorov equation gives state probabilities.",
+      "useCase": "Queueing networks, epidemic compartment models, molecular kinetics"
+    },
+    {
+      "id": "algorithm-fokker-planck-solution",
+      "name": "Fokker–Planck equation solution",
+      "description": "Evolves the probability density of an SDE as a deterministic PDE, solved numerically on a grid in low dimensions.",
+      "useCase": "Computing full densities of low-dimensional diffusions without sampling noise"
+    },
+    {
+      "id": "algorithm-poisson-point-processes",
+      "name": "Poisson and point process modeling",
+      "description": "Models random events in time or space with homogeneous, inhomogeneous or self-exciting (Hawkes) intensity functions.",
+      "useCase": "Earthquake aftershocks, insurance claims, neuron spike trains, order-book events"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-monte-carlo-simulation",
+    "method-dynamical-systems",
+    "method-time-series-modeling",
+    "method-statistical-inference",
+    "method-uncertainty-quantification"
+  ],
+  "equations": [
+    {
+      "name": "Itô stochastic differential equation",
+      "latex": "dX_t = \\mu(X_t, t)\\,dt + \\sigma(X_t, t)\\,dW_t",
+      "description": "The state changes by a deterministic drift plus a random diffusion driven by Brownian motion increments.",
+      "variables": [
+        {
+          "symbol": "X_t",
+          "meaning": "state at time t"
+        },
+        {
+          "symbol": "\\mu",
+          "meaning": "drift"
+        },
+        {
+          "symbol": "\\sigma",
+          "meaning": "diffusion coefficient"
+        },
+        {
+          "symbol": "W_t",
+          "meaning": "Wiener process"
+        }
+      ]
+    },
+    {
+      "name": "Chemical master equation",
+      "latex": "\\frac{\\partial P(\\mathbf{x},t)}{\\partial t} = \\sum_{j} \\left[ a_j(\\mathbf{x}-\\boldsymbol{\\nu}_j) P(\\mathbf{x}-\\boldsymbol{\\nu}_j,t) - a_j(\\mathbf{x}) P(\\mathbf{x},t) \\right]",
+      "description": "Probability flows into state x from states one reaction away and out of x at the total propensity rate.",
+      "variables": [
+        {
+          "symbol": "P",
+          "meaning": "probability of molecular counts x"
+        },
+        {
+          "symbol": "a_j",
+          "meaning": "propensity of reaction j"
+        },
+        {
+          "symbol": "\\boldsymbol{\\nu}_j",
+          "meaning": "stoichiometric change of reaction j"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Exact stochastic simulation of coupled chemical reactions",
+      "authors": [
+        "Daniel T. Gillespie"
+      ],
+      "year": 1977,
+      "type": "article",
+      "venue": "The Journal of Physical Chemistry",
+      "peerReviewed": true,
+      "doi": "10.1021/j100540a008"
+    },
+    {
+      "title": "Numerical Solution of Stochastic Differential Equations",
+      "authors": [
+        "Peter E. Kloeden",
+        "Eckhard Platen"
+      ],
+      "year": 1992,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Introduction to Probability Models",
+      "authors": [
+        "Sheldon M. Ross"
+      ],
+      "year": 2014,
+      "type": "book",
+      "publisher": "Academic Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "stochastic process",
+    "Markov chain",
+    "SDE",
+    "master equation",
+    "noise",
+    "Gillespie"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,306 @@
+{
+  "id": "discipline-stochastic-simulation",
+  "slug": "stochastic-simulation",
+  "name": "Stochastic simulation",
+  "aliases": [
+    "Monte Carlo simulation (stochastic models)",
+    "Random-process simulation",
+    "Simulation of stochastic systems"
+  ],
+  "primaryCategoryId": "category-02",
+  "categoryIds": [
+    "category-02"
+  ],
+  "summary": "Stochastic simulation generates random samples and sample paths of probabilistic models — from random variates to stochastic differential equations and reaction networks — to estimate quantities that cannot be computed analytically.",
+  "beginnerExplanation": "Some systems are driven by chance: customers arriving at a store, molecules colliding in a cell, stock prices jiggling, particles scattering in a reactor. Stochastic simulation imitates such systems on a computer by rolling virtual dice many times, then averaging the outcomes to estimate things like average waiting time or failure probability. The field studies how to generate the right kind of randomness, how to simulate random processes faithfully, and how to get accurate answers with as few simulation runs as possible.",
+  "technicalExplanation": "Stochastic simulation designs algorithms that produce samples from specified probability models and estimators with controlled error. Random variate generation transforms uniform pseudorandom numbers into target distributions via inverse transform, acceptance–rejection, composition, ratio-of-uniforms and alias methods, and multivariate dependence via copulas or Cholesky factors. Path simulation covers Poisson and renewal processes, discrete-event systems, continuous-time Markov chains, the Gillespie stochastic simulation algorithm and tau-leaping for chemical kinetics, and stochastic differential equations discretized by Euler–Maruyama and Milstein schemes with strong and weak convergence orders. Output analysis estimates means and quantiles with confidence intervals, accounting for initialization bias and autocorrelation (batch means, regenerative methods). Efficiency improvements include variance reduction (antithetic variates, control variates, stratification, conditional Monte Carlo, common random numbers), importance sampling and splitting for rare events, quasi-Monte Carlo with low-discrepancy sequences, and multilevel Monte Carlo, which combines coarse and fine discretizations to reduce cost from O(ε⁻³) to near O(ε⁻²) for SDE expectations. Sensitivity estimation uses pathwise derivatives and likelihood-ratio methods. Parallel simulation requires independent random streams and reproducible seeding.",
+  "studies": "Algorithms for generating random variates and sample paths of stochastic models, and statistical methods for analyzing and improving the efficiency of the resulting estimates.",
+  "uses": [
+    "Estimating waiting times and throughput in service, manufacturing and logistics systems",
+    "Simulating noisy biochemical reaction networks in cells",
+    "Pricing path-dependent financial derivatives",
+    "Estimating rare failure probabilities in engineered systems",
+    "Propagating random inputs through physical models"
+  ],
+  "problemsSolved": [
+    "Computing expectations of complex random systems without closed forms",
+    "Simulating discrete molecular noise that deterministic rate equations miss",
+    "Reducing the number of simulation runs needed for a given accuracy",
+    "Estimating probabilities of events too rare to observe by naive simulation"
+  ],
+  "buildIdeas": [
+    "A Gillespie simulator of a gene-expression model showing bursty protein production",
+    "A geometric Brownian motion option pricer with antithetic and control-variate variance reduction",
+    "An Euler–Maruyama versus Milstein convergence study on an SDE with known solution",
+    "An importance-sampling estimator for the probability that a sum of random loads exceeds capacity"
+  ],
+  "inputs": [
+    "Probability distributions and process definitions",
+    "Model parameters and initial states",
+    "Random number generator and seeds",
+    "Simulation horizon, step size and number of replications"
+  ],
+  "outputs": [
+    "Sample paths and realizations",
+    "Estimates of means, quantiles and probabilities",
+    "Confidence intervals and Monte Carlo errors",
+    "Sensitivity estimates"
+  ],
+  "howItWorks": {
+    "inputs": "A stochastic model of the system is specified by distributions, rates or SDEs.",
+    "model": "Probability theory defines the target quantities and guarantees convergence of estimators.",
+    "processing": "Random variates and paths are generated with exact or discretized algorithms, often with variance reduction or importance sampling.",
+    "outputs": "Outputs are averaged across replications with confidence intervals and checked for bias and convergence."
+  },
+  "conceptIds": [
+    "concept-inverse-transform-sampling",
+    "concept-rejection-sampling",
+    "concept-importance-sampling",
+    "concept-gillespie-algorithm",
+    "concept-euler-maruyama-method",
+    "concept-stochastic-differential-equation",
+    "concept-variance-reduction",
+    "concept-multilevel-monte-carlo-method",
+    "concept-quasi-monte-carlo-method"
+  ],
+  "mathematicalFoundationIds": [
+    "math-probability-theory",
+    "math-stochastic-processes",
+    "math-stochastic-calculus",
+    "math-statistics",
+    "math-numerical-analysis"
+  ],
+  "algorithms": [
+    "Inverse transform and acceptance–rejection sampling",
+    "Alias method",
+    "Gillespie SSA and tau-leaping",
+    "Euler–Maruyama and Milstein schemes",
+    "Antithetic, control-variate and stratified sampling",
+    "Multilevel Monte Carlo",
+    "Splitting for rare events"
+  ],
+  "models": [
+    "Poisson and renewal processes",
+    "Continuous-time Markov chains",
+    "Stochastic differential equations",
+    "Discrete-event system models"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-stochastic-modeling",
+    "method-discrete-event-simulation",
+    "method-uncertainty-quantification"
+  ],
+  "industries": [
+    {
+      "id": "industry-financial-services",
+      "explanation": "Banks price path-dependent derivatives and compute risk measures by simulating thousands to millions of market scenarios."
+    },
+    {
+      "id": "industry-biotechnology",
+      "explanation": "Stochastic simulation of gene circuits and signaling captures molecular noise that drives cell-to-cell variability."
+    },
+    {
+      "id": "industry-logistics",
+      "explanation": "Simulating random demand, travel times and service times lets planners size fleets and warehouses."
+    },
+    {
+      "id": "industry-energy",
+      "explanation": "Reliability and adequacy studies simulate random outages and renewable output to estimate loss-of-load probabilities."
+    },
+    {
+      "id": "industry-hospitals",
+      "explanation": "Patient-flow simulations with random arrivals and lengths of stay guide staffing and bed capacity."
+    }
+  ],
+  "applications": [
+    "Derivative pricing and risk measurement",
+    "Stochastic chemical kinetics in systems biology",
+    "Supply-chain and service-system design",
+    "Power-system reliability assessment",
+    "Rare-event estimation in safety analysis"
+  ],
+  "toolIds": [
+    "tool-numpy",
+    "tool-scipy",
+    "tool-simpy",
+    "tool-julia",
+    "tool-quantlib",
+    "tool-tellurium"
+  ],
+  "datasets": [
+    "Standard SDE test problems with known solutions",
+    "Benchmark stochastic reaction networks (e.g. SBML models)"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-probability",
+      "explanation": "Probability theory provides the convergence and correctness guarantees for simulation algorithms."
+    },
+    {
+      "id": "discipline-uncertainty-quantification",
+      "explanation": "Monte Carlo propagation of input uncertainty is a core UQ technique."
+    },
+    {
+      "id": "discipline-bayesian-computation",
+      "explanation": "MCMC and sequential Monte Carlo are stochastic simulation methods targeted at posterior distributions."
+    },
+    {
+      "id": "discipline-computational-statistics",
+      "explanation": "Output analysis and confidence intervals for simulation estimates use statistical methods."
+    },
+    {
+      "id": "discipline-extreme-value-modeling",
+      "explanation": "Rare-event simulation and extreme-value models both target tail probabilities."
+    }
+  ],
+  "prerequisites": [
+    "Probability and random variables",
+    "Statistics (confidence intervals)",
+    "Calculus and basic stochastic processes",
+    "Programming in Python, R, Julia or C++"
+  ],
+  "prerequisiteIds": [
+    "math-probability-theory",
+    "math-stochastic-processes"
+  ],
+  "limitations": [
+    "Monte Carlo error decreases only as 1/√N, so high accuracy is expensive.",
+    "Discretization of SDEs introduces bias that must be balanced against sampling error.",
+    "Rare-event probabilities need importance sampling or splitting, which can perform badly if poorly designed.",
+    "Results inherit any errors in the assumed distributions and dependence structure."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Simulation analyst",
+    "Quantitative developer",
+    "Systems biology modeler",
+    "Reliability engineer"
+  ],
+  "computationalRequirements": "Many studies run on a laptop; large scenario sets, SDE ensembles and rare-event studies use parallel CPUs or GPUs with independent random streams.",
+  "learningResources": [
+    {
+      "title": "Monte Carlo Statistical Methods",
+      "type": "book",
+      "authors": [
+        "Christian P. Robert",
+        "George Casella"
+      ]
+    },
+    {
+      "title": "Stochastic Simulation: Algorithms and Analysis",
+      "type": "book",
+      "authors": [
+        "Søren Asmussen",
+        "Peter W. Glynn"
+      ]
+    },
+    {
+      "title": "Monte Carlo Methods in Financial Engineering",
+      "type": "book",
+      "authors": [
+        "Paul Glasserman"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Stochastic Simulation: Algorithms and Analysis",
+      "authors": [
+        "Søren Asmussen",
+        "Peter W. Glynn"
+      ],
+      "year": 2007,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Numerical Solution of Stochastic Differential Equations",
+      "authors": [
+        "Peter E. Kloeden",
+        "Eckhard Platen"
+      ],
+      "year": 1992,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Exact stochastic simulation of coupled chemical reactions",
+      "authors": [
+        "Daniel T. Gillespie"
+      ],
+      "year": 1977,
+      "type": "article",
+      "venue": "The Journal of Physical Chemistry",
+      "peerReviewed": true,
+      "doi": "10.1021/j100540a008"
+    },
+    {
+      "title": "Multilevel Monte Carlo path simulation",
+      "authors": [
+        "Michael B. Giles"
+      ],
+      "year": 2008,
+      "type": "article",
+      "venue": "Operations Research",
+      "peerReviewed": true,
+      "doi": "10.1287/opre.1070.0496"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Monte Carlo estimator and error",
+      "latex": "\\hat\\mu_N = \\frac{1}{N}\\sum_{i=1}^{N} f(X_i), \\qquad \\mathrm{SE}(\\hat\\mu_N) = \\frac{\\sigma_f}{\\sqrt{N}}",
+      "description": "Expectations are estimated by sample averages whose standard error decreases as one over the square root of the number of samples.",
+      "variables": [
+        {
+          "symbol": "X_i",
+          "meaning": "independent samples"
+        },
+        {
+          "symbol": "\\sigma_f",
+          "meaning": "standard deviation of f(X)"
+        },
+        {
+          "symbol": "N",
+          "meaning": "number of samples"
+        }
+      ]
+    },
+    {
+      "name": "Euler–Maruyama scheme",
+      "latex": "X_{n+1} = X_n + a(X_n)\\,\\Delta t + b(X_n)\\,\\Delta W_n, \\qquad \\Delta W_n \\sim \\mathcal{N}(0, \\Delta t)",
+      "description": "Basic time discretization of the SDE dX = a(X)dt + b(X)dW.",
+      "variables": [
+        {
+          "symbol": "a",
+          "meaning": "drift"
+        },
+        {
+          "symbol": "b",
+          "meaning": "diffusion coefficient"
+        },
+        {
+          "symbol": "\\Delta W_n",
+          "meaning": "Brownian increment"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-simulation",
+    "engine-probability",
+    "engine-uncertainty-quantification"
+  ],
+  "keywords": [
+    "Monte Carlo",
+    "random variates",
+    "SDE simulation",
+    "Gillespie",
+    "variance reduction",
+    "rare events"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

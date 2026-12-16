@@ -1,0 +1,54 @@
+{
+  "id": "concept-memory-hierarchy",
+  "slug": "memory-hierarchy",
+  "name": "Memory hierarchy",
+  "aliases": [],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-high-performance-computing",
+    "discipline-algorithm-engineering",
+    "discipline-neuromorphic-computing"
+  ],
+  "plainDefinition": "The layered arrangement of storage in a computer, from tiny, very fast registers and caches to large, slow main memory and disks, which strongly affects how fast programs run.",
+  "scientificDefinition": "The memory hierarchy organizes storage levels (registers, L1/L2/L3 caches, DRAM or high-bandwidth memory, non-volatile storage, remote memory) with increasing capacity and latency and decreasing bandwidth per level; performance depends on temporal and spatial locality, cache-line size, associativity, prefetching and, on multi-socket systems, non-uniform memory access (NUMA).",
+  "purpose": "Because processors compute far faster than memory can supply data (the 'memory wall'), designing algorithms and data layouts that exploit the hierarchy is often the main route to performance in scientific computing.",
+  "howItWorks": "Data moves between levels in fixed-size blocks (cache lines, pages). Accessing data already in a fast level is a hit; otherwise it is fetched, evicting something else. Programs that reuse data soon (temporal locality) and access neighbors (spatial locality) achieve high hit rates; techniques include loop tiling, structure-of-arrays layouts, blocking and cache-oblivious recursion.",
+  "whyItMatters": "It explains why the same algorithm can run many times faster after reordering loops, and it motivates in-memory computing, high-bandwidth memory on GPUs and communication-avoiding algorithms.",
+  "example": "Traversing a 2D C array row by row reads consecutive addresses and uses every byte of each 64-byte cache line, while traversing column by column touches a new cache line for every element and can run several times slower for large arrays.",
+  "industryIds": [
+    "industry-semiconductor-manufacturing",
+    "industry-data-centers"
+  ],
+  "relatedConceptIds": [
+    "concept-cache-oblivious-algorithm",
+    "concept-external-memory-model",
+    "concept-roofline-model"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "limitations": "Hardware details (cache sizes, replacement policies, prefetchers, coherence protocols) vary across processors and are partly undocumented, so tuning is not portable; simple models omit contention between cores and NUMA effects.",
+  "references": [
+    {
+      "title": "Computer Architecture: A Quantitative Approach",
+      "authors": [
+        "John L. Hennessy",
+        "David A. Patterson"
+      ],
+      "year": 2017,
+      "type": "book",
+      "publisher": "Morgan Kaufmann"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "cache",
+    "locality",
+    "memory wall",
+    "NUMA",
+    "bandwidth"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,91 @@
+{
+  "id": "concept-quantile-mapping",
+  "slug": "quantile-mapping",
+  "name": "Quantile mapping",
+  "aliases": [
+    "QM",
+    "Quantile delta mapping",
+    "Bias correction"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-regional-climate-modeling",
+    "discipline-climate-risk-modeling",
+    "discipline-computational-hydrology"
+  ],
+  "plainDefinition": "A correction method that adjusts climate-model output so that its full range of values—from typical days to extremes—matches the statistics of observations.",
+  "scientificDefinition": "Quantile mapping is a distribution-based bias adjustment that transforms modeled values through the composition of the model's cumulative distribution function and the inverse observed CDF over a calibration period; trend-preserving variants (quantile delta mapping) retain the model's projected changes in each quantile.",
+  "purpose": "It removes systematic biases in mean, variance and distribution shape before climate output drives hydrological, agricultural or risk models.",
+  "howItWorks": "Empirical or parametric CDFs are fitted to model and observed data for each season and location; each model value is converted to its quantile in the model CDF and mapped to the same quantile of the observed CDF. For future periods, QDM adds the modeled relative or absolute change for that quantile to the observed value.",
+  "whyItMatters": "Impact models are highly sensitive to biased inputs such as drizzle frequency or too-cold temperatures, so bias adjustment is a routine step.",
+  "example": "A regional model that overestimates wet days is adjusted with quantile mapping so that dry-day frequency and heavy-rain quantiles match station observations.",
+  "industryIds": [
+    "industry-agriculture",
+    "industry-water-and-wastewater",
+    "industry-insurance",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-statistical-downscaling",
+    "concept-dynamical-downscaling",
+    "concept-extreme-value-theory"
+  ],
+  "methodIds": [
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Quantile mapping transfer function",
+    "latex": "\\hat{x}_{\\mathrm{adj}} = F_{\\mathrm{obs}}^{-1}\\left( F_{\\mathrm{mod}}(x_{\\mathrm{mod}}) \\right)",
+    "description": "Maps a model value to the observed value at the same cumulative probability.",
+    "variables": [
+      {
+        "symbol": "F_{\\mathrm{mod}}",
+        "meaning": "model CDF in calibration period"
+      },
+      {
+        "symbol": "F_{\\mathrm{obs}}^{-1}",
+        "meaning": "inverse observed CDF"
+      },
+      {
+        "symbol": "x_{\\mathrm{mod}}",
+        "meaning": "raw model value"
+      }
+    ]
+  },
+  "limitations": "It can distort projected trends and inter-variable relationships, cannot fix spatial or temporal pattern errors, and extrapolating beyond calibrated quantiles is unreliable.",
+  "references": [
+    {
+      "title": "Bias correction of GCM precipitation by quantile mapping: How well do methods preserve changes in quantiles and extremes?",
+      "authors": [
+        "Alex J. Cannon",
+        "Stephen R. Sobie",
+        "Trevor Q. Murdock"
+      ],
+      "year": 2015,
+      "type": "article",
+      "venue": "Journal of Climate",
+      "doi": "10.1175/JCLI-D-14-00754.1",
+      "peerReviewed": true
+    },
+    {
+      "title": "Statistical Downscaling and Bias Correction for Climate Research",
+      "authors": [
+        "Douglas Maraun",
+        "Martin Widmann"
+      ],
+      "year": 2018,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "bias adjustment",
+    "CDF",
+    "climate projections",
+    "extremes"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

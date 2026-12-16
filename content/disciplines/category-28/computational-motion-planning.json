@@ -1,0 +1,292 @@
+{
+  "id": "discipline-computational-motion-planning",
+  "slug": "computational-motion-planning",
+  "name": "Computational motion planning",
+  "aliases": [
+    "Robot motion planning",
+    "Path planning",
+    "Trajectory planning"
+  ],
+  "primaryCategoryId": "category-28",
+  "categoryIds": [
+    "category-28"
+  ],
+  "summary": "Computational motion planning computes collision-free, feasible paths and trajectories that take robots and vehicles from start to goal while respecting dynamics, constraints and objectives.",
+  "beginnerExplanation": "Getting from your sofa to the fridge without tripping over toys seems easy for you, but a robot must calculate it. Motion planning is the problem of finding a safe route through a cluttered space and then a smooth way to follow it. For a robot arm with seven joints, the 'space' to search has seven dimensions, so clever shortcuts are needed. Some methods lay a grid and search it like a map app; others scatter random sample points and connect them into a network; others gradually bend a path until it is short, smooth and clear of obstacles.",
+  "technicalExplanation": "Planning is posed in the configuration space C, where obstacles map to C-obstacles whose explicit construction is intractable in high dimensions. Combinatorial methods (cell decomposition, visibility graphs) are complete in low dimensions. Grid and lattice planners use A*, D* Lite and anytime variants with admissible heuristics, and state lattices encode kinematic feasibility for vehicles. Sampling-based planners — probabilistic roadmaps (PRM) and rapidly-exploring random trees (RRT, RRT-Connect) — rely only on a collision-checking oracle and are probabilistically complete; RRT*, PRM* and FMT* are asymptotically optimal, and BIT* combines heuristics with sampling. Kinodynamic planning handles differential constraints via steering functions or control sampling. Trajectory optimization formulates motion as nonlinear programs — CHOMP and TrajOpt with signed-distance penalties, direct collocation and multiple shooting, iLQR/DDP — solved locally and often seeded by sampling-based paths. Time-parameterization (TOPP) computes time-optimal velocity profiles along geometric paths under torque bounds. Collision detection uses bounding-volume hierarchies and GJK/EPA distance queries. For uncertain or dynamic environments, planners incorporate belief spaces, chance constraints, velocity obstacles and receding-horizon replanning; task-and-motion planning combines symbolic task planners with geometric feasibility checks.",
+  "studies": "Algorithms that search or optimize over configuration and state spaces to find feasible, collision-free and efficient motions for robots and vehicles.",
+  "uses": [
+    "Planning collision-free arm motions for pick-and-place",
+    "Path and trajectory planning for autonomous vehicles and drones",
+    "Coverage planning for cleaning, agricultural and inspection robots",
+    "Time-optimal trajectory generation under actuator limits",
+    "Combined task and motion planning for multi-step manipulation"
+  ],
+  "problemsSolved": [
+    "Collisions with the environment or the robot itself",
+    "Jerky or dynamically infeasible motions",
+    "Slow manual teaching of robot paths",
+    "Getting stuck in local minima in cluttered spaces"
+  ],
+  "buildIdeas": [
+    "An RRT and RRT* planner for a 2D point robot with polygonal obstacles, visualized step by step",
+    "An A* grid planner with diagonal moves compared against Dijkstra's algorithm on random maps",
+    "A direct-collocation trajectory optimizer for a cart-pole swing-up using CasADi"
+  ],
+  "inputs": [
+    "Robot model and configuration-space bounds",
+    "Environment geometry (meshes, occupancy grids, point clouds)",
+    "Start and goal states or task specification",
+    "Dynamic and actuator constraints and cost functions"
+  ],
+  "outputs": [
+    "Collision-free paths",
+    "Time-parameterized trajectories",
+    "Cost, clearance and feasibility metrics",
+    "Roadmaps or search trees for reuse"
+  ],
+  "howItWorks": {
+    "inputs": "Robot model, environment geometry, start/goal and constraints are specified.",
+    "model": "Configuration or state space with collision checking, dynamics and cost functions.",
+    "processing": "Graph search, random sampling or numerical optimization explores the space, with smoothing and time-parameterization afterwards.",
+    "outputs": "Feasible trajectories are sent to controllers, with replanning as the environment changes."
+  },
+  "conceptIds": [
+    "concept-configuration-space",
+    "concept-rapidly-exploring-random-tree",
+    "concept-probabilistic-roadmap",
+    "concept-a-star-search",
+    "concept-trajectory-optimization",
+    "concept-artificial-potential-field",
+    "concept-collision-detection"
+  ],
+  "mathematicalFoundationIds": [
+    "math-graph-theory",
+    "math-topology",
+    "math-optimization-theory",
+    "math-probability-theory",
+    "math-differential-geometry"
+  ],
+  "algorithms": [
+    "A*, D* Lite and anytime search",
+    "PRM, RRT, RRT-Connect, RRT*",
+    "CHOMP and TrajOpt",
+    "Direct collocation and iLQR",
+    "GJK/EPA collision and distance queries"
+  ],
+  "models": [
+    "Configuration-space model",
+    "State-lattice vehicle model",
+    "Signed-distance-field environment model",
+    "Time-optimal path parameterization model"
+  ],
+  "methodIds": [
+    "method-computational-geometry",
+    "method-mathematical-optimization",
+    "method-control-theory",
+    "method-monte-carlo-simulation",
+    "method-network-modeling"
+  ],
+  "industries": [
+    {
+      "id": "industry-robotics",
+      "explanation": "Manipulators and mobile robots plan motions online so they can work without hand-taught paths."
+    },
+    {
+      "id": "industry-automotive",
+      "explanation": "Automated driving stacks plan lane changes and maneuvers that are safe, comfortable and legal."
+    },
+    {
+      "id": "industry-logistics",
+      "explanation": "Warehouse robots and drones plan routes and grasps in dynamic shared spaces."
+    },
+    {
+      "id": "industry-aerospace",
+      "explanation": "Drones and spacecraft plan trajectories under dynamic and fuel constraints."
+    },
+    {
+      "id": "industry-media-and-entertainment",
+      "explanation": "Game and animation engines use path planning for characters and crowds."
+    }
+  ],
+  "applications": [
+    "Bin-picking arm motion planning",
+    "Autonomous-vehicle trajectory planning",
+    "Drone trajectory generation",
+    "Coverage path planning for field robots"
+  ],
+  "toolIds": [
+    "tool-moveit",
+    "tool-drake",
+    "tool-casadi",
+    "tool-ros-2",
+    "tool-pybullet",
+    "tool-carla"
+  ],
+  "datasets": [
+    "Moving AI Lab grid-pathfinding benchmarks",
+    "MotionBenchMaker / OMPL benchmark problems",
+    "nuPlan autonomous-driving planning benchmark"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-kinematics",
+      "explanation": "Kinematics defines the configuration space and forward maps used for collision checking."
+    },
+    {
+      "id": "discipline-computational-robot-dynamics",
+      "explanation": "Dynamics constrains which trajectories are executable and enters trajectory optimization."
+    },
+    {
+      "id": "discipline-computational-navigation",
+      "explanation": "Navigation combines localization with path planning for mobile robots."
+    },
+    {
+      "id": "discipline-computational-geometry",
+      "explanation": "Computational geometry supplies collision detection and geometric search structures."
+    },
+    {
+      "id": "discipline-computational-optimization",
+      "explanation": "Trajectory optimization uses nonlinear programming algorithms."
+    },
+    {
+      "id": "discipline-computational-autonomous-systems",
+      "explanation": "Autonomous systems embed motion planning within higher-level decision-making."
+    }
+  ],
+  "prerequisites": [
+    "Graph search algorithms",
+    "Linear algebra and geometry",
+    "Nonlinear optimization",
+    "Robot kinematics"
+  ],
+  "prerequisiteIds": [
+    "math-graph-theory",
+    "math-optimization-theory",
+    "discipline-computational-kinematics"
+  ],
+  "limitations": [
+    "Complete planning is PSPACE-hard in general, so practical planners trade completeness for speed.",
+    "Sampling-based planners struggle with narrow passages and produce jerky paths needing smoothing.",
+    "Trajectory optimization finds only local optima and depends on initialization.",
+    "Planning with uncertain perception and moving agents remains difficult to make both safe and efficient."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Motion planning engineer",
+    "Autonomous-vehicle planning engineer",
+    "Robotics researcher",
+    "Game AI developer"
+  ],
+  "computationalRequirements": "Planning queries take milliseconds to seconds on CPUs; collision checking dominates cost; GPU-parallel sampling and optimization accelerate high-dimensional problems.",
+  "learningResources": [
+    {
+      "title": "Planning Algorithms",
+      "type": "book",
+      "authors": [
+        "Steven M. LaValle"
+      ]
+    },
+    {
+      "title": "Principles of Robot Motion: Theory, Algorithms, and Implementations",
+      "type": "book",
+      "authors": [
+        "Howie Choset",
+        "Kevin M. Lynch",
+        "Seth Hutchinson",
+        "George Kantor",
+        "Wolfram Burgard",
+        "Lydia E. Kavraki",
+        "Sebastian Thrun"
+      ]
+    },
+    {
+      "title": "MoveIt documentation",
+      "type": "documentation",
+      "provider": "PickNik Robotics"
+    }
+  ],
+  "references": [
+    {
+      "title": "Planning Algorithms",
+      "authors": [
+        "Steven M. LaValle"
+      ],
+      "year": 2006,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "Probabilistic roadmaps for path planning in high-dimensional configuration spaces",
+      "authors": [
+        "L. E. Kavraki",
+        "P. Svestka",
+        "J.-C. Latombe",
+        "M. H. Overmars"
+      ],
+      "year": 1996,
+      "type": "article",
+      "venue": "IEEE Transactions on Robotics and Automation",
+      "doi": "10.1109/70.508439",
+      "peerReviewed": true
+    },
+    {
+      "title": "Sampling-based algorithms for optimal motion planning",
+      "authors": [
+        "Sertac Karaman",
+        "Emilio Frazzoli"
+      ],
+      "year": 2011,
+      "type": "article",
+      "venue": "The International Journal of Robotics Research",
+      "doi": "10.1177/0278364911406761",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Trajectory optimization problem",
+      "latex": "\\min_{x(\\cdot),u(\\cdot)} \\int_0^{T} \\ell(x,u)\\,dt \\ \\ \\text{s.t.}\\ \\dot{x}=f(x,u),\\ x(t)\\in\\mathcal{X}_{\\text{free}},\\ u(t)\\in\\mathcal{U}",
+      "description": "Find state and control trajectories minimizing cost subject to dynamics, collision-free states and input limits.",
+      "variables": [
+        {
+          "symbol": "x",
+          "meaning": "state"
+        },
+        {
+          "symbol": "u",
+          "meaning": "control input"
+        },
+        {
+          "symbol": "\\ell",
+          "meaning": "running cost"
+        },
+        {
+          "symbol": "\\mathcal{X}_{\\text{free}}",
+          "meaning": "collision-free state set"
+        },
+        {
+          "symbol": "\\mathcal{U}",
+          "meaning": "admissible inputs"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-optimization",
+    "engine-graph",
+    "engine-simulation"
+  ],
+  "keywords": [
+    "path planning",
+    "RRT",
+    "PRM",
+    "A*",
+    "trajectory optimization",
+    "collision detection",
+    "configuration space"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

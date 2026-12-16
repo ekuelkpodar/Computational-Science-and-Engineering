@@ -1,0 +1,104 @@
+{
+  "id": "discipline-computational-syntax",
+  "slug": "computational-syntax",
+  "name": "Computational syntax",
+  "aliases": ["Syntactic parsing", "Computational grammar", "Grammar engineering"],
+  "primaryCategoryId": "category-35",
+  "categoryIds": ["category-35"],
+  "summary": "Computational syntax formalizes the rules by which words combine into phrases and sentences, and develops parsing algorithms that recover sentence structure automatically.",
+  "beginnerExplanation": "'The old man the boats' sounds wrong until you realize 'man' is a verb here: old people crew the boats. Working out who did what to whom requires knowing a sentence's structure, not just its words. Computational syntax writes the rules of sentence structure precisely enough for a computer, and builds programs called parsers that draw a tree for each sentence showing which words group together. These trees help translation, question answering and grammar checking, and they let linguists test whether a proposed grammar really covers a language.",
+  "technicalExplanation": "Computational syntax studies grammar formalisms and their parsing complexity. Context-free grammars are parsed in cubic time by CKY or Earley chart algorithms; probabilistic CFGs, estimated from treebanks such as the Penn Treebank, select the most likely parse, with lexicalization and latent annotation improving accuracy. Because natural language exhibits cross-serial dependencies beyond context-free power, mildly context-sensitive formalisms — tree-adjoining grammar, combinatory categorial grammar, minimalist grammars — and constraint-based frameworks such as HPSG and LFG are used in grammar engineering. Dependency grammar represents structure as head–dependent arcs; dependency parsers are transition-based (shift–reduce with a classifier, linear time) or graph-based (maximum spanning tree with Chu–Liu–Edmonds or Eisner's algorithm), and neural biaffine scorers over contextual embeddings now achieve high accuracy across Universal Dependencies treebanks. Evaluation uses labeled attachment score and bracketing F1. Research questions include structural ambiguity, long-distance dependencies, cross-linguistic variation, unsupervised grammar induction, and probing whether neural language models implicitly learn syntactic structure.",
+  "studies": "The hierarchical structure of sentences, the formal grammars that describe it, and algorithms for assigning structures to sentences automatically.",
+  "uses": [
+    "Parsing sentences as a step in information extraction and translation",
+    "Building treebanks and grammars for linguistic research",
+    "Checking grammar in writing tools",
+    "Probing syntactic knowledge in neural language models",
+    "Analyzing word-order typology across languages"
+  ],
+  "problemsSolved": [
+    "Misinterpreting who did what to whom in ambiguous sentences",
+    "Inability to verify whether a grammar actually covers a language's data",
+    "Slow manual syntactic annotation of corpora",
+    "Opaque neural models whose grammatical competence is unknown"
+  ],
+  "buildIdeas": [
+    "A CKY parser for a small probabilistic context-free grammar",
+    "A transition-based arc-standard dependency parser trained on a Universal Dependencies treebank",
+    "A targeted syntactic evaluation suite testing subject–verb agreement in a language model",
+    "A treebank query tool that counts constructions across languages"
+  ],
+  "inputs": ["Treebanks with constituency or dependency annotations", "Grammar formalisms and lexicons", "Raw text for parsing", "Minimal-pair test sentences"],
+  "outputs": ["Constituency or dependency trees", "Parsing accuracy scores", "Induced or engineered grammars", "Syntactic statistics across corpora and languages"],
+  "howItWorks": {
+    "inputs": "Sentences are tokenized and tagged; treebanks provide gold structures for training and evaluation.",
+    "model": "Grammar formalisms (CFG, CCG, TAG, dependency grammar) define the space of structures; probabilistic or neural scorers rank them.",
+    "processing": "Chart, transition-based or graph-based algorithms search for the highest-scoring structure.",
+    "outputs": "Parse trees are scored against gold annotations and passed to downstream applications or linguistic analysis."
+  },
+  "conceptIds": ["concept-context-free-grammar", "concept-cky-algorithm", "concept-dependency-parsing", "concept-treebank", "concept-part-of-speech-tagging", "concept-garden-path-sentence"],
+  "mathematicalFoundationIds": ["math-formal-languages-and-automata", "math-probability-theory", "math-graph-theory", "math-computability-theory", "math-mathematical-logic"],
+  "algorithms": ["CKY chart parsing", "Earley parsing", "Arc-standard and arc-eager transition parsing", "Chu–Liu–Edmonds maximum spanning arborescence", "Inside–outside algorithm for PCFG estimation"],
+  "models": ["Probabilistic context-free grammars", "Combinatory categorial grammar", "Tree-adjoining grammar", "Neural biaffine dependency parsers"],
+  "methodIds": ["method-machine-learning", "method-knowledge-representation", "method-symbolic-computation", "method-statistical-inference"],
+  "industries": [
+    { "id": "industry-artificial-intelligence", "explanation": "Syntactic analysis supports controllable generation, evaluation and interpretation of language models." },
+    { "id": "industry-education", "explanation": "Grammar checkers and language-learning tools use parsers to detect and explain grammatical errors." },
+    { "id": "industry-legal-services", "explanation": "Parsing helps extract obligations and parties from complex legal sentences in contract analysis." },
+    { "id": "industry-healthcare", "explanation": "Clinical information extraction uses syntactic structure to attach negation and qualifiers to the right findings." }
+  ],
+  "applications": [
+    "Grammar checking",
+    "Relation extraction",
+    "Syntax-aware machine translation",
+    "Language-model evaluation",
+    "Linguistic typology"
+  ],
+  "toolIds": ["tool-spacy", "tool-nltk", "tool-pytorch", "tool-hugging-face-transformers", "tool-python"],
+  "datasets": ["Penn Treebank", "Universal Dependencies", "CCGbank", "BLiMP minimal-pair benchmark"],
+  "relatedDisciplines": [
+    { "id": "discipline-computational-linguistics", "explanation": "Computational syntax is a core subfield of computational linguistics." },
+    { "id": "discipline-computational-semantics", "explanation": "Syntactic structure guides compositional interpretation of meaning." },
+    { "id": "discipline-computational-psycholinguistics", "explanation": "Parsing models are tested as theories of how humans process sentences in real time." },
+    { "id": "discipline-computational-complexity-theory", "explanation": "The expressive power and parsing complexity of grammar formalisms are complexity-theoretic questions." },
+    { "id": "discipline-computational-logic", "explanation": "Categorial and type-logical grammars connect syntax with logic and proof theory." }
+  ],
+  "prerequisites": ["Formal languages and automata", "Introductory syntax", "Probability", "Programming"],
+  "prerequisiteIds": ["math-formal-languages-and-automata", "math-probability-theory", "discipline-computational-linguistics"],
+  "limitations": [
+    "Treebanks exist for a limited set of languages and genres, and annotation schemes encode theoretical choices.",
+    "Parsers degrade on noisy, conversational or historical text.",
+    "Different formalisms are not directly comparable, complicating evaluation across theories.",
+    "Neural parsers are accurate but give limited insight into grammatical generalizations."
+  ],
+  "difficulty": "advanced",
+  "careers": ["Computational linguist", "Grammar engineer", "NLP research scientist", "Language-technology developer"],
+  "computationalRequirements": "Chart parsers for small grammars run on a laptop; training neural parsers needs a single GPU; exhaustive parsing with rich grammars can be costly for long sentences.",
+  "learningResources": [
+    { "title": "Dependency Parsing", "type": "book", "authors": ["Sandra Kübler", "Ryan McDonald", "Joakim Nivre"] },
+    { "title": "Speech and Language Processing (chapters on parsing)", "type": "book", "authors": ["Daniel Jurafsky", "James H. Martin"] },
+    { "title": "Universal Dependencies documentation", "type": "documentation", "provider": "Universal Dependencies project", "url": "https://universaldependencies.org/" }
+  ],
+  "references": [
+    { "title": "Building a large annotated corpus of English: The Penn Treebank", "authors": ["Mitchell P. Marcus", "Beatrice Santorini", "Mary Ann Marcinkiewicz"], "year": 1993, "type": "article", "venue": "Computational Linguistics", "peerReviewed": true },
+    { "title": "Dependency Parsing", "authors": ["Sandra Kübler", "Ryan McDonald", "Joakim Nivre"], "year": 2009, "type": "book", "publisher": "Morgan & Claypool" },
+    { "title": "Three models for the description of language", "authors": ["Noam Chomsky"], "year": 1956, "type": "article", "venue": "IRE Transactions on Information Theory", "doi": "10.1109/TIT.1956.1056813", "peerReviewed": true }
+  ],
+  "equations": [
+    {
+      "name": "Probability of a parse under a PCFG",
+      "latex": "P(T, S) = \\prod_{(A \\to \\beta) \\in T} P(A \\to \\beta \\mid A)",
+      "description": "A parse tree's probability is the product of the probabilities of the grammar rules used to build it; the parser returns the most probable tree.",
+      "variables": [
+        { "symbol": "T", "meaning": "parse tree" },
+        { "symbol": "S", "meaning": "sentence" },
+        { "symbol": "A \\to \\beta", "meaning": "context-free rule rewriting nonterminal A as sequence β" }
+      ]
+    }
+  ],
+  "engineIds": ["engine-knowledge-representation", "engine-machine-learning", "engine-mathematical"],
+  "keywords": ["parsing", "grammar formalisms", "treebanks", "dependency grammar", "context-free grammar"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

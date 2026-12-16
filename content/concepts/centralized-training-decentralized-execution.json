@@ -1,0 +1,76 @@
+{
+  "id": "concept-centralized-training-decentralized-execution",
+  "slug": "centralized-training-decentralized-execution",
+  "name": "Centralized training with decentralized execution",
+  "aliases": [
+    "CTDE"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-multi-agent-artificial-intelligence"
+  ],
+  "plainDefinition": "A strategy for teaching teams of AI agents in which, during training, a coach-like component can see everything, but at run time each agent acts using only its own local observations.",
+  "scientificDefinition": "Centralized training with decentralized execution (CTDE) is a multi-agent RL paradigm in which learning uses privileged global information — joint observations, actions or state — typically in centralized critics or mixing networks (MADDPG, COMA, QMIX, MAPPO), while each agent's deployed policy π_i(a_i | o_i) conditions only on its local observation history.",
+  "purpose": "It eases non-stationarity and credit assignment during learning while keeping execution scalable and communication-free.",
+  "howItWorks": "A centralized critic Q(s, a_1,…,a_N) evaluates joint actions, so from each agent's perspective the learning target no longer shifts unpredictably as teammates change. Counterfactual baselines (COMA) or monotonic value factorization (QMIX) attribute team reward to individual agents. After training, only the local actor networks are deployed on each robot or controller.",
+  "whyItMatters": "It is the dominant design for cooperative multi-robot, drone-swarm and game-team learning in simulation.",
+  "example": "In the StarCraft Multi-Agent Challenge, QMIX trains a team of units with a mixing network that sees the global map, but in play each unit chooses actions from its own limited field of view.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-aerospace",
+    "industry-media-and-entertainment"
+  ],
+  "relatedConceptIds": [
+    "concept-multi-agent-reinforcement-learning",
+    "concept-actor-critic-method",
+    "concept-self-play"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-agent-based-modeling"
+  ],
+  "limitations": "It requires a simulator or setting where global information is available during training, centralized critics scale poorly with many agents, and value factorizations restrict which team strategies can be represented.",
+  "references": [
+    {
+      "title": "Multi-agent actor-critic for mixed cooperative-competitive environments",
+      "authors": [
+        "Ryan Lowe",
+        "Yi Wu",
+        "Aviv Tamar",
+        "Jean Harb",
+        "Pieter Abbeel",
+        "Igor Mordatch"
+      ],
+      "year": 2017,
+      "type": "article",
+      "venue": "Advances in Neural Information Processing Systems 30",
+      "peerReviewed": true
+    },
+    {
+      "title": "QMIX: Monotonic value function factorisation for deep multi-agent reinforcement learning",
+      "authors": [
+        "Tabish Rashid",
+        "Mikayel Samvelyan",
+        "Christian Schroeder de Witt",
+        "Gregory Farquhar",
+        "Jakob Foerster",
+        "Shimon Whiteson"
+      ],
+      "year": 2018,
+      "type": "article",
+      "venue": "Proceedings of the 35th International Conference on Machine Learning (ICML)",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "CTDE",
+    "MADDPG",
+    "QMIX",
+    "credit assignment",
+    "cooperative MARL"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

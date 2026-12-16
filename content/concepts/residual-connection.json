@@ -1,0 +1,74 @@
+{
+  "id": "concept-residual-connection",
+  "slug": "residual-connection",
+  "name": "Residual connection",
+  "aliases": [
+    "Skip connection",
+    "ResNet block"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-deep-learning",
+    "discipline-neural-operators"
+  ],
+  "plainDefinition": "A shortcut in a neural network that adds a layer's input directly to its output, so each layer only has to learn a small correction rather than a complete transformation.",
+  "scientificDefinition": "A residual (skip) connection computes h_{ℓ+1} = h_ℓ + F(h_ℓ; θ_ℓ), giving each block an identity path; the Jacobian is I + ∂F/∂h, which keeps gradients well-conditioned in very deep networks. A residual network can be viewed as a forward-Euler discretization of the ODE dh/dt = F(h, t).",
+  "purpose": "It enables training of networks with hundreds of layers and is used in virtually all modern architectures, including transformers and neural operators.",
+  "howItWorks": "Instead of asking a block to output the desired features directly, the block outputs a residual that is added to its input. If the identity is already good, the block can learn F ≈ 0. Gradients flow through the identity branch unchanged, avoiding vanishing. Normalization is placed before or after the residual branch (pre-norm vs post-norm) to stabilize training.",
+  "whyItMatters": "Residual networks won the 2015 ImageNet competition and inspired the neural ODE view connecting deep learning with dynamical systems.",
+  "example": "A 152-layer ResNet image classifier trains successfully, whereas an equally deep plain network without skip connections shows higher training error than a much shallower one.",
+  "industryIds": [
+    "industry-artificial-intelligence",
+    "industry-healthcare"
+  ],
+  "relatedConceptIds": [
+    "concept-vanishing-gradient-problem",
+    "concept-neural-ordinary-differential-equation",
+    "concept-transformer-architecture"
+  ],
+  "methodIds": [
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Residual block",
+    "latex": "\\mathbf h_{\\ell+1} = \\mathbf h_{\\ell} + \\mathcal F(\\mathbf h_{\\ell};\\theta_\\ell)",
+    "description": "Block output equals its input plus a learned residual function.",
+    "variables": [
+      {
+        "symbol": "\\mathcal F",
+        "meaning": "residual branch, e.g. two convolution layers"
+      },
+      {
+        "symbol": "\\theta_\\ell",
+        "meaning": "parameters of block ℓ"
+      }
+    ]
+  },
+  "limitations": "Skip connections require matching dimensions (or projection layers), and very deep residual stacks can still suffer from redundancy, where many blocks contribute little.",
+  "references": [
+    {
+      "title": "Deep residual learning for image recognition",
+      "authors": [
+        "Kaiming He",
+        "Xiangyu Zhang",
+        "Shaoqing Ren",
+        "Jian Sun"
+      ],
+      "year": 2016,
+      "type": "article",
+      "venue": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "doi": "10.1109/CVPR.2016.90",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "ResNet",
+    "skip connection",
+    "identity mapping",
+    "deep networks"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,77 @@
+{
+  "id": "concept-adam-optimizer",
+  "slug": "adam-optimizer",
+  "name": "Adam optimizer",
+  "aliases": [
+    "Adaptive moment estimation",
+    "AdamW"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-deep-learning",
+    "discipline-physics-informed-machine-learning"
+  ],
+  "plainDefinition": "A popular training algorithm for neural networks that automatically adjusts how big a step to take for each parameter, based on how large and consistent its recent gradients have been.",
+  "scientificDefinition": "Adam (adaptive moment estimation) maintains exponential moving averages of the gradient m_t and of its elementwise square v_t, corrects their initialization bias, and updates θ_t = θ_{t−1} − η m̂_t/(√v̂_t + ε); it combines momentum with per-parameter RMS-based step-size adaptation.",
+  "purpose": "It trains a wide range of models with little learning-rate tuning and is the default optimizer for transformers and physics-informed networks.",
+  "howItWorks": "For each parameter Adam tracks an average gradient (direction, with momentum β₁ ≈ 0.9) and an average squared gradient (scale, β₂ ≈ 0.999). Dividing the first by the square root of the second normalizes step sizes, so parameters with consistently small gradients still move and those with large noisy gradients move cautiously. AdamW decouples weight decay from the adaptive update.",
+  "whyItMatters": "Its robustness has made large-scale deep learning more accessible and reproducible.",
+  "example": "Training a physics-informed network for Burgers' equation, practitioners typically run Adam with η = 10⁻³ for tens of thousands of steps to get near a good solution, then switch to L-BFGS for final refinement.",
+  "industryIds": [
+    "industry-artificial-intelligence",
+    "industry-cloud-computing"
+  ],
+  "relatedConceptIds": [
+    "concept-stochastic-gradient-descent",
+    "concept-gradient-descent",
+    "concept-hyperparameter-optimization"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Adam update",
+    "latex": "\\mathbf m_t=\\beta_1\\mathbf m_{t-1}+(1-\\beta_1)\\mathbf g_t,\\quad \\mathbf v_t=\\beta_2\\mathbf v_{t-1}+(1-\\beta_2)\\mathbf g_t^{2},\\quad \\theta_t=\\theta_{t-1}-\\eta\\frac{\\hat{\\mathbf m}_t}{\\sqrt{\\hat{\\mathbf v}_t}+\\epsilon}",
+    "description": "First and second moment estimates (bias-corrected as hats) give an adaptive, momentum-based step.",
+    "variables": [
+      {
+        "symbol": "\\mathbf g_t",
+        "meaning": "stochastic gradient at step t"
+      },
+      {
+        "symbol": "\\beta_1,\\beta_2",
+        "meaning": "decay rates of the moment estimates"
+      },
+      {
+        "symbol": "\\eta",
+        "meaning": "base learning rate"
+      }
+    ]
+  },
+  "limitations": "Adam can converge to solutions that generalize worse than well-tuned SGD on some vision tasks, has known non-convergence counterexamples, and doubles optimizer memory relative to plain SGD.",
+  "references": [
+    {
+      "title": "Adam: A method for stochastic optimization",
+      "authors": [
+        "Diederik P. Kingma",
+        "Jimmy Ba"
+      ],
+      "year": 2015,
+      "type": "article",
+      "venue": "International Conference on Learning Representations (ICLR)",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "Adam",
+    "AdamW",
+    "adaptive learning rate",
+    "momentum",
+    "optimizer"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,63 @@
+{
+  "id": "concept-elmore-delay",
+  "slug": "elmore-delay",
+  "name": "Elmore delay",
+  "aliases": [
+    "First-moment delay",
+    "RC tree delay"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-microelectronics"
+  ],
+  "plainDefinition": "A quick estimate of how long a signal takes to travel along a chip wire modeled as a chain of tiny resistors and capacitors, found by adding up each resistance times all the capacitance it must charge beyond it.",
+  "scientificDefinition": "The Elmore delay of an RC tree from the source to node i is the first moment of the impulse response, T_D(i) = Σ_k R_{ik} C_k, where R_{ik} is the resistance of the portion of the path from the source to i shared with the path to k, and C_k the capacitance at node k; it is an upper bound on the 50 percent delay for RC trees with step inputs.",
+  "purpose": "Its simplicity and additivity make it the workhorse delay metric inside placement, routing, buffering and clock-tree algorithms, where millions of wire delays must be estimated quickly.",
+  "howItWorks": "The RC tree is traversed from the root: downstream capacitance at each node is accumulated by a post-order traversal, then delays are computed by a pre-order traversal adding R_edge × C_downstream. For a uniform distributed line of total resistance R and capacitance C the Elmore delay is RC/2. Higher-order moment-matching methods (AWE, PRIMA, D2M) give more accurate delays and slews when resistive shielding or inductance matters.",
+  "whyItMatters": "Because wire delay grows quadratically with length, Elmore analysis explains why long wires need repeaters, a key insight of interconnect design.",
+  "example": "A driver with 1 kΩ output resistance driving a wire of 500 Ω and 200 fF total, ending at a 10 fF gate, has Elmore delay ≈ 1 kΩ × 210 fF + 500 Ω × (100 fF + 10 fF) ≈ 265 ps.",
+  "industryIds": [
+    "industry-semiconductor-manufacturing",
+    "industry-electronics"
+  ],
+  "relatedConceptIds": [
+    "concept-static-timing-analysis",
+    "concept-analytical-placement",
+    "concept-maze-routing"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-model-reduction"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Elmore delay of an RC tree",
+    "latex": "T_{D}(i) = \\sum_{k \\in \\text{nodes}} R_{ik}\\, C_k",
+    "description": "Sum over all capacitors of the capacitance times the resistance shared between the paths to node i and node k.",
+    "variables": [
+      {
+        "symbol": "T_D(i)",
+        "meaning": "Elmore delay to node i"
+      },
+      {
+        "symbol": "R_{ik}",
+        "meaning": "shared path resistance from source to nodes i and k"
+      },
+      {
+        "symbol": "C_k",
+        "meaning": "capacitance at node k"
+      }
+    ]
+  },
+  "limitations": "It ignores input slew, inductance and resistive shielding, and can overestimate delay substantially at near-end nodes of long wires.",
+  "references": [],
+  "difficulty": "beginner",
+  "keywords": [
+    "interconnect delay",
+    "RC tree",
+    "timing",
+    "repeaters"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

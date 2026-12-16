@@ -1,0 +1,75 @@
+{
+  "id": "concept-robust-design-optimization",
+  "slug": "robust-design-optimization",
+  "name": "Robust design optimization",
+  "aliases": [
+    "RDO",
+    "Robust optimization (engineering design)"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-systems-optimization"
+  ],
+  "plainDefinition": "Designing something so that it keeps working well even when materials, manufacturing or operating conditions vary a little from what was planned.",
+  "scientificDefinition": "Robust design optimization (RDO) optimizes statistics of performance under input uncertainty — typically a weighted combination of mean and standard deviation, or quantiles — subject to probabilistic or worst-case constraints; reliability-based design optimization (RBDO) is the related formulation that bounds failure probabilities.",
+  "purpose": "It avoids designs that are optimal on paper but sensitive to inevitable variation, which would cause poor quality or failures in service.",
+  "howItWorks": "Uncertain inputs such as tolerances and loads are given probability distributions. For each candidate design, uncertainty propagation (Monte Carlo, polynomial chaos, first-order second-moment or surrogate-based) estimates the mean and spread of the objective and the probability of violating constraints. The optimizer searches for designs that balance good average performance with low variability.",
+  "whyItMatters": "Taguchi's insight that reducing sensitivity can be cheaper than tightening tolerances is formalized and automated by RDO.",
+  "example": "A compressor blade optimized only for nominal geometry loses efficiency sharply with machining errors; an RDO version accepts slightly lower peak efficiency but holds it across the tolerance band.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-automotive",
+    "industry-industrial-manufacturing",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-multidisciplinary-design-optimization",
+    "concept-pareto-front",
+    "concept-sobol-sensitivity-index"
+  ],
+  "methodIds": [
+    "method-uncertainty-quantification",
+    "method-mathematical-optimization",
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Mean–variance robust objective",
+    "latex": "\\min_{x}\\; w\\,\\mu_f(x) + (1-w)\\,\\sigma_f(x)\\;\\; \\text{s.t.}\\;\\; P\\big[g(x,\\xi) > 0\\big] \\le p_f",
+    "description": "Trades off mean performance against its standard deviation while bounding the probability of constraint violation.",
+    "variables": [
+      {
+        "symbol": "x",
+        "meaning": "design variables"
+      },
+      {
+        "symbol": "\\xi",
+        "meaning": "uncertain parameters"
+      },
+      {
+        "symbol": "\\mu_f, \\sigma_f",
+        "meaning": "mean and standard deviation of the objective"
+      },
+      {
+        "symbol": "w",
+        "meaning": "weight between mean and spread"
+      },
+      {
+        "symbol": "p_f",
+        "meaning": "allowable failure probability"
+      }
+    ]
+  },
+  "limitations": "Nested uncertainty propagation inside an optimization loop is very expensive; results depend on assumed input distributions, which are often poorly known.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "RDO",
+    "RBDO",
+    "robust design",
+    "Taguchi",
+    "design under uncertainty"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,224 @@
+{
+  "id": "method-symbolic-computation",
+  "number": 31,
+  "slug": "symbolic-computation",
+  "name": "Symbolic computation",
+  "icon": "Sigma",
+  "definition": "Symbolic computation (computer algebra) manipulates mathematical expressions exactly—as formulas with symbols, rational numbers and algebraic objects—to simplify, differentiate, integrate, solve equations and transform models without rounding error.",
+  "whatItDoes": "Computer algebra systems represent expressions as trees or canonical polynomial forms and apply algorithms rather than numerical approximation: exact polynomial arithmetic and factorization, greatest common divisors, Gröbner bases for systems of polynomial equations, the Risch algorithm for symbolic integration, closed-form solutions of ODEs and recurrences, series expansions and simplification. Symbolic tools also generate efficient numerical code from derived formulas (Jacobians, stiffness matrices) and support automated theorem proving and exact verification of identities.",
+  "whenToUse": [
+    "Exact closed-form results, formulas or parameter dependence are desired rather than numbers",
+    "Tedious derivations (Jacobians, Taylor expansions, perturbation series, equations of motion) are error-prone by hand",
+    "Code for derivatives or element matrices should be generated automatically from symbolic expressions",
+    "Exact arithmetic is required to avoid round-off, as in cryptography or number theory"
+  ],
+  "whenNotToUse": [
+    "Problems are large and numerical; symbolic expression swell makes exact computation infeasible",
+    "Input data are noisy measurements, so exact manipulation gives a false sense of precision",
+    "Closed forms do not exist (most nonlinear ODEs, general quintics) and numerical methods are needed"
+  ],
+  "requiredData": [
+    "Mathematical expressions, equations or models in symbolic form",
+    "Assumptions about symbols (real, positive, integer)",
+    "Desired output form (simplified, expanded, factored, code)"
+  ],
+  "assumptions": [
+    "Expressions stay manageable in size during computation (no catastrophic expression swell)",
+    "Branch cuts and assumptions about symbol domains are specified correctly, since simplifications like sqrt(x^2) = x depend on them",
+    "Decision procedures exist for the problem class, or heuristic results are checked"
+  ],
+  "mathematicalFoundationIds": [
+    "math-abstract-algebra",
+    "math-algebraic-geometry",
+    "math-calculus",
+    "math-number-theory",
+    "math-mathematical-logic",
+    "math-combinatorics"
+  ],
+  "costConsiderations": "Many symbolic algorithms have high worst-case complexity: Gröbner basis computation is doubly exponential in the number of variables in the worst case, and intermediate expression swell can exhaust memory even when final answers are small. Modular and sparse algorithms, fast polynomial multiplication (FFT-based) and careful variable ordering mitigate cost. Generated code should be optimized with common subexpression elimination.",
+  "outputs": [
+    "Simplified closed-form expressions",
+    "Exact solutions of equations and integrals",
+    "Series expansions and asymptotic formulas",
+    "Generated numerical source code",
+    "Proofs or certificates of identities"
+  ],
+  "applications": [
+    "Deriving equations of motion for multibody robots and vehicles with Lagrangian mechanics",
+    "Perturbation expansions in celestial mechanics and fluid dynamics",
+    "Automatic generation of Jacobians and sensitivities for chemical kinetics codes",
+    "Solving polynomial systems in robot kinematics and computer vision",
+    "Exact computation in cryptography and coding theory",
+    "Teaching calculus and algebra with interactive notebooks"
+  ],
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-education",
+    "industry-aerospace",
+    "industry-robotics",
+    "industry-cybersecurity",
+    "industry-software-engineering"
+  ],
+  "toolIds": [
+    "tool-sympy",
+    "tool-wolfram-mathematica",
+    "tool-sagemath",
+    "tool-gap",
+    "tool-macaulay2",
+    "tool-julia",
+    "tool-matlab"
+  ],
+  "educationalExamples": [
+    "Use SymPy to derive the equations of motion of a double pendulum from its Lagrangian",
+    "Compute a Gröbner basis to solve the intersection of a circle and a parabola exactly",
+    "Generate C code for the Jacobian of a reaction network and compare with finite differences"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-polynomial-gcd-and-factorization",
+      "name": "Polynomial GCD and factorization",
+      "description": "Computes greatest common divisors with Euclidean, subresultant or modular algorithms and factors polynomials over finite fields (Berlekamp, Cantor–Zassenhaus) and integers (Hensel lifting).",
+      "useCase": "Simplification of rational functions, exact algebra"
+    },
+    {
+      "id": "algorithm-groebner-bases",
+      "name": "Gröbner bases (Buchberger, F4/F5)",
+      "description": "Transform a system of polynomial equations into a canonical basis from which solutions can be read off by elimination.",
+      "useCase": "Solving polynomial systems in kinematics, geometry and chemistry",
+      "complexity": "Doubly exponential worst case"
+    },
+    {
+      "id": "algorithm-risch-algorithm",
+      "name": "Risch algorithm for symbolic integration",
+      "description": "Decides whether an elementary function has an elementary antiderivative and computes it, based on differential algebra.",
+      "useCase": "Indefinite integration in computer algebra systems"
+    },
+    {
+      "id": "algorithm-symbolic-differentiation",
+      "name": "Symbolic differentiation and simplification",
+      "description": "Applies differentiation rules to expression trees followed by rewriting and canonicalization.",
+      "useCase": "Deriving Jacobians, sensitivities and gradients in closed form"
+    },
+    {
+      "id": "algorithm-cylindrical-algebraic-decomposition",
+      "name": "Cylindrical algebraic decomposition",
+      "description": "Decomposes real space into cells where polynomials have constant sign, enabling quantifier elimination over the reals.",
+      "useCase": "Real algebraic geometry, robot motion feasibility, stability conditions"
+    },
+    {
+      "id": "algorithm-symbolic-ode-solving",
+      "name": "Symbolic ODE and recurrence solving",
+      "description": "Applies classification and algorithms such as Kovacic's for second-order linear ODEs and generating functions for recurrences.",
+      "useCase": "Closed-form solutions for teaching and analytical modeling"
+    },
+    {
+      "id": "algorithm-code-generation-cse",
+      "name": "Code generation with common subexpression elimination",
+      "description": "Translates symbolic expressions into optimized C, Fortran or Julia code, eliminating repeated subexpressions.",
+      "useCase": "High-performance assembly of finite element matrices and model Jacobians"
+    },
+    {
+      "id": "algorithm-term-rewriting",
+      "name": "Term rewriting and pattern matching",
+      "description": "Transforms expressions by applying rewrite rules until a normal form is reached; the computational model behind Mathematica.",
+      "useCase": "Simplification engines and domain-specific transformations"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-numerical-methods",
+    "method-constraint-programming",
+    "method-knowledge-representation",
+    "method-verification-and-validation",
+    "method-differential-equations"
+  ],
+  "equations": [
+    {
+      "name": "Symbolic integration example",
+      "latex": "\\int x\\, e^{x}\\, dx = (x - 1)\\, e^{x} + C",
+      "description": "A result obtained exactly by integration by parts, which a computer algebra system derives algorithmically.",
+      "variables": [
+        {
+          "symbol": "C",
+          "meaning": "constant of integration"
+        }
+      ]
+    },
+    {
+      "name": "Ideal generated by a polynomial system",
+      "latex": "I = \\langle f_1, \\dots, f_m \\rangle = \\Big\\{ \\sum_{i} h_i f_i : h_i \\in k[x_1, \\dots, x_n] \\Big\\}",
+      "description": "Gröbner basis methods compute a canonical generating set of this ideal, whose common zeros are the solutions of the system.",
+      "variables": [
+        {
+          "symbol": "f_i",
+          "meaning": "polynomials"
+        },
+        {
+          "symbol": "k[x_1,\\dots,x_n]",
+          "meaning": "polynomial ring over field k"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Modern Computer Algebra",
+      "authors": [
+        "Joachim von zur Gathen",
+        "Jürgen Gerhard"
+      ],
+      "year": 2013,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "Ideals, Varieties, and Algorithms",
+      "authors": [
+        "David A. Cox",
+        "John Little",
+        "Donal O'Shea"
+      ],
+      "year": 2015,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Algorithms for Computer Algebra",
+      "authors": [
+        "Keith O. Geddes",
+        "Stephen R. Czapor",
+        "George Labahn"
+      ],
+      "year": 1992,
+      "type": "book",
+      "publisher": "Kluwer Academic Publishers"
+    },
+    {
+      "title": "SymPy: symbolic computing in Python",
+      "authors": [
+        "Aaron Meurer",
+        "Christopher P. Smith",
+        "Mateusz Paprocki",
+        "Ondřej Čertík",
+        "Sergey B. Kirpichev",
+        "Matthew Rocklin"
+      ],
+      "year": 2017,
+      "type": "article",
+      "venue": "PeerJ Computer Science",
+      "peerReviewed": true,
+      "doi": "10.7717/peerj-cs.103"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "computer algebra",
+    "exact arithmetic",
+    "Gröbner bases",
+    "symbolic integration",
+    "code generation",
+    "CAS"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

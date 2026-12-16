@@ -1,0 +1,83 @@
+{
+  "id": "concept-hawkes-process",
+  "slug": "hawkes-process",
+  "name": "Hawkes process",
+  "aliases": [
+    "self-exciting point process"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-market-microstructure",
+    "discipline-econophysics",
+    "discipline-computational-actuarial-science"
+  ],
+  "plainDefinition": "A model for events that trigger more events — like trades setting off further trades or earthquakes causing aftershocks — so events arrive in bursts.",
+  "scientificDefinition": "A Hawkes process is a self-exciting point process with conditional intensity λ(t) = μ + Σ_{t_i < t} φ(t − t_i), where μ is a baseline rate and φ ≥ 0 a kernel (often exponential αe^{−βt} or power-law); it is stationary when the branching ratio n = ∫φ < 1, and n measures the fraction of events endogenously triggered by earlier events. Multivariate versions model cross-excitation among event types.",
+  "purpose": "It models clustering in order arrivals, trades, price jumps, defaults and claims, and quantifies market 'reflexivity'.",
+  "howItWorks": "Fit by maximum likelihood (with an O(N) recursion for exponential kernels) or EM using the branching structure; simulate by Ogata's thinning algorithm or cluster representation. In microstructure, multivariate Hawkes processes for buy/sell market orders and limit-order events reproduce order-flow clustering and signature plots; in credit, they model default contagion.",
+  "whyItMatters": "Event clustering is a basic stylized fact of high-frequency data, and Hawkes models provide a parsimonious, interpretable account of it.",
+  "example": "Fitted to mid-price changes of liquid futures, Hawkes models often estimate branching ratios close to 1, suggesting most price moves are triggered by previous activity rather than news.",
+  "industryIds": [
+    "industry-investment-management",
+    "industry-insurance",
+    "industry-financial-services"
+  ],
+  "relatedConceptIds": [
+    "concept-limit-order-book",
+    "concept-volatility-clustering",
+    "concept-market-impact",
+    "concept-financial-contagion"
+  ],
+  "methodIds": [
+    "method-stochastic-modeling",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Hawkes intensity",
+    "latex": "\\lambda(t) = \\mu + \\sum_{t_i<t}\\alpha\\,e^{-\\beta(t-t_i)},\\qquad n = \\frac{\\alpha}{\\beta} < 1",
+    "description": "Event rate equals a baseline plus exponentially decaying contributions from past events; n is the branching ratio.",
+    "variables": [
+      {
+        "symbol": "\\mu",
+        "meaning": "baseline intensity"
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "jump in intensity per event"
+      },
+      {
+        "symbol": "\\beta",
+        "meaning": "decay rate"
+      },
+      {
+        "symbol": "t_i",
+        "meaning": "past event times"
+      }
+    ]
+  },
+  "limitations": "Branching-ratio estimates are biased by non-stationary baselines (intraday seasonality, regime changes), kernel choice matters, and pure excitation cannot represent inhibition without extensions.",
+  "references": [
+    {
+      "title": "Spectra of Some Self-Exciting and Mutually Exciting Point Processes",
+      "authors": [
+        "Alan G. Hawkes"
+      ],
+      "type": "article",
+      "year": 1971,
+      "venue": "Biometrika",
+      "doi": "10.1093/biomet/58.1.83",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "self-exciting process",
+    "point process",
+    "order flow",
+    "clustering",
+    "reflexivity"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,73 @@
+{
+  "id": "concept-metagenomic-binning",
+  "slug": "metagenomic-binning",
+  "name": "Metagenomic binning",
+  "aliases": [
+    "Contig binning"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-metagenomics"
+  ],
+  "plainDefinition": "Sorting assembled DNA fragments from a mixed microbial sample into groups, each group hopefully representing one organism's genome.",
+  "scientificDefinition": "Metagenomic binning clusters contigs into putative genomes using sequence composition (tetranucleotide frequencies, GC content) and differential coverage profiles across multiple samples, via probabilistic models, graph clustering or deep embeddings (MetaBAT2, CONCOCT, VAMB), often refined by ensemble methods and single-copy gene checks.",
+  "purpose": "It enables recovery of genomes of uncultured organisms from community sequencing data.",
+  "howItWorks": "Reads from each sample are mapped back to the co-assembly to compute per-contig coverage; composition vectors are computed; contigs are clustered so that those with similar composition and correlated coverage across samples group together; bins are scored with marker genes and refined.",
+  "whyItMatters": "Binning has expanded the known tree of life with thousands of new bacterial and archaeal lineages.",
+  "example": "Using coverage across 30 wastewater samples, contigs from two co-occurring but compositionally similar Nitrospira species are separated into distinct bins.",
+  "industryIds": [
+    "industry-environmental-services",
+    "industry-biotechnology",
+    "industry-healthcare"
+  ],
+  "relatedConceptIds": [
+    "concept-metagenome-assembled-genome",
+    "concept-sequencing-coverage",
+    "concept-genome-assembly"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Coverage correlation between contigs",
+    "latex": "\\rho_{ab}=\\mathrm{corr}\\big(\\log c_a^{(s)},\\log c_b^{(s)}\\big)_{s=1}^{S}",
+    "description": "Correlation of log coverage of contigs a and b across S samples; high values suggest the same source genome.",
+    "variables": [
+      {
+        "symbol": "c_a^{(s)}",
+        "meaning": "coverage of contig a in sample s"
+      },
+      {
+        "symbol": "S",
+        "meaning": "number of samples"
+      }
+    ]
+  },
+  "limitations": "Short contigs, mobile elements and plasmids are often unbinned, closely related strains merge into chimeric bins, and single-sample datasets lack coverage information.",
+  "references": [
+    {
+      "title": "MetaBAT 2: an adaptive binning algorithm for robust and efficient genome reconstruction from metagenome assemblies",
+      "authors": [
+        "Dongwan D. Kang",
+        "Feng Li",
+        "Zhong Wang"
+      ],
+      "year": 2019,
+      "type": "article",
+      "venue": "PeerJ",
+      "doi": "10.7717/peerj.7359",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "MetaBAT",
+    "tetranucleotide frequency",
+    "differential coverage",
+    "clustering"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

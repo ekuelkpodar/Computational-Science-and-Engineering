@@ -1,0 +1,90 @@
+{
+  "id": "concept-backpropagation",
+  "slug": "backpropagation",
+  "name": "Backpropagation",
+  "aliases": [
+    "Backprop",
+    "Backward propagation of errors"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-deep-learning",
+    "discipline-machine-learning"
+  ],
+  "plainDefinition": "The method neural networks use to learn: it works backward from the error at the output to figure out how much each connection inside the network contributed to that error.",
+  "scientificDefinition": "Backpropagation is reverse-mode automatic differentiation applied to a neural network's computational graph: after a forward pass stores intermediate activations, the chain rule propagates adjoint vectors δ^{(ℓ)} = (W^{(ℓ+1)})ᵀδ^{(ℓ+1)} ⊙ σ'(z^{(ℓ)}) from the loss back to every parameter, yielding the full gradient at a cost of a small constant multiple of the forward pass.",
+  "purpose": "It makes gradient-based training of networks with millions or billions of parameters computationally tractable.",
+  "howItWorks": "In the forward pass the input flows through the layers and every intermediate value is recorded. The loss's derivative with respect to the output is computed, and then, layer by layer in reverse, the chain rule converts the gradient with respect to a layer's output into gradients with respect to its weights and its input. Those weight gradients are handed to an optimizer. Memory grows with depth because activations must be stored; checkpointing trades recomputation for memory.",
+  "whyItMatters": "Without an efficient way to compute gradients, deep learning would be impossible; backpropagation is equally central to differentiable physics, PINNs and neural ODEs.",
+  "example": "For a two-layer network predicting temperature, if the output is 2 °C too high, backpropagation computes that a particular hidden unit's weight increased the output by 0.3 per unit, so the optimizer reduces that weight slightly.",
+  "industryIds": [
+    "industry-artificial-intelligence",
+    "industry-software-engineering"
+  ],
+  "relatedConceptIds": [
+    "concept-neural-network",
+    "concept-gradient-descent",
+    "concept-vanishing-gradient-problem",
+    "concept-automatic-differentiation"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Backpropagated error signal",
+    "latex": "\\boldsymbol\\delta^{(\\ell)} = \\big(\\mathbf W^{(\\ell+1)}\\big)^{\\top}\\boldsymbol\\delta^{(\\ell+1)} \\odot \\sigma'\\big(\\mathbf z^{(\\ell)}\\big),\\qquad \\frac{\\partial \\mathcal L}{\\partial \\mathbf W^{(\\ell)}} = \\boldsymbol\\delta^{(\\ell)}\\big(\\mathbf h^{(\\ell-1)}\\big)^{\\top}",
+    "description": "Errors flow backward through transposed weights and activation derivatives to give weight gradients.",
+    "variables": [
+      {
+        "symbol": "\\boldsymbol\\delta^{(\\ell)}",
+        "meaning": "gradient of the loss with respect to pre-activations of layer ℓ"
+      },
+      {
+        "symbol": "\\mathbf z^{(\\ell)}",
+        "meaning": "pre-activations of layer ℓ"
+      },
+      {
+        "symbol": "\\odot",
+        "meaning": "elementwise product"
+      }
+    ]
+  },
+  "limitations": "Gradients can vanish or explode through many layers or time steps, memory for stored activations limits model and batch size, and it requires every operation to be differentiable.",
+  "references": [
+    {
+      "title": "Learning representations by back-propagating errors",
+      "authors": [
+        "David E. Rumelhart",
+        "Geoffrey E. Hinton",
+        "Ronald J. Williams"
+      ],
+      "year": 1986,
+      "type": "article",
+      "venue": "Nature",
+      "doi": "10.1038/323533a0",
+      "peerReviewed": true
+    },
+    {
+      "title": "Deep Learning",
+      "authors": [
+        "Ian Goodfellow",
+        "Yoshua Bengio",
+        "Aaron Courville"
+      ],
+      "year": 2016,
+      "type": "book",
+      "publisher": "MIT Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "chain rule",
+    "reverse-mode differentiation",
+    "gradient computation",
+    "training"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

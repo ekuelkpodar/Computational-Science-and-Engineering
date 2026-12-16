@@ -1,0 +1,69 @@
+{
+  "id": "concept-lamport-clock",
+  "slug": "lamport-clock",
+  "name": "Lamport logical clock",
+  "aliases": [],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-distributed-computing"
+  ],
+  "plainDefinition": "A simple counter kept by each computer in a network that lets them put events in a consistent order without relying on perfectly synchronized real clocks.",
+  "scientificDefinition": "A Lamport clock assigns each event a timestamp C(e) such that if e happens-before e′ (→, the causal order defined by process order and message passing) then C(e) < C(e′); each process increments its counter before every event and, on receiving a message with timestamp t, sets its counter to max(local, t) + 1. Vector clocks strengthen this to characterize causality exactly.",
+  "purpose": "Logical clocks give distributed systems a way to reason about causality and to build total orders for mutual exclusion, replication and debugging when physical clocks drift.",
+  "howItWorks": "Every process keeps an integer. Local events increment it; sent messages carry its current value; receivers jump their counter past the received value. Ties between processes are broken by process identifier to obtain a total order consistent with causality. Vector clocks keep one counter per process and compare vectors componentwise.",
+  "whyItMatters": "Causal ordering is essential for consistent snapshots, causal-consistency databases, conflict detection in replicated data and interpreting logs from many machines.",
+  "example": "If server A writes a value at Lamport time 5 and sends it to server B, which then updates it, B's update receives a timestamp of at least 6, so any replica ordering updates by timestamp applies them in causal order.",
+  "industryIds": [
+    "industry-cloud-computing",
+    "industry-software-engineering"
+  ],
+  "relatedConceptIds": [
+    "concept-distributed-consensus",
+    "concept-cap-theorem"
+  ],
+  "methodIds": [
+    "method-network-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Clock condition",
+    "latex": "e \\rightarrow e' \\;\\Rightarrow\\; C(e) < C(e'), \\qquad C_{\\mathrm{recv}} \\leftarrow \\max(C_{\\mathrm{recv}},\\ t_{\\mathrm{msg}}) + 1",
+    "description": "Logical timestamps respect the happens-before relation; the receive rule enforces it across messages.",
+    "variables": [
+      {
+        "symbol": "\\rightarrow",
+        "meaning": "happens-before relation"
+      },
+      {
+        "symbol": "C(e)",
+        "meaning": "logical timestamp of event e"
+      },
+      {
+        "symbol": "t_{\\mathrm{msg}}",
+        "meaning": "timestamp carried by a message"
+      }
+    ]
+  },
+  "limitations": "Lamport timestamps cannot detect concurrency — C(e) < C(e′) does not imply e happened before e′ — and vector clocks that fix this grow linearly with the number of processes; neither relates events to real time.",
+  "references": [
+    {
+      "title": "Time, clocks, and the ordering of events in a distributed system",
+      "authors": [
+        "Leslie Lamport"
+      ],
+      "year": 1978,
+      "type": "article",
+      "venue": "Communications of the ACM",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "happens-before",
+    "logical time",
+    "vector clocks",
+    "causality"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,102 @@
+{
+  "id": "concept-master-stability-function",
+  "slug": "master-stability-function",
+  "name": "Master stability function",
+  "aliases": [
+    "MSF",
+    "Pecora–Carroll criterion"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-synchronization"
+  ],
+  "plainDefinition": "The master stability function is a shortcut for deciding whether identical oscillators linked in a network can all stay perfectly in step, by separating the effect of the network from the effect of the oscillators themselves.",
+  "scientificDefinition": "For N identical systems dx_i/dt = F(x_i) − σ Σ_j L_ij H(x_j) coupled through a Laplacian L, the stability of the synchronized state x_1 = … = x_N = s(t) can be decoupled along Laplacian eigenmodes. The master stability function Λ(α) is the largest Lyapunov exponent of the variational equation dξ/dt = [DF(s) − α DH(s)]ξ as a function of the generic coupling α; synchronization is stable if Λ(σλ_k) < 0 for every non-zero Laplacian eigenvalue λ_k (Pecora and Carroll, 1998).",
+  "purpose": "It separates node dynamics from network structure, so synchronizability of any network can be assessed from its Laplacian spectrum once Λ is computed.",
+  "howItWorks": "Compute Λ(α) once for the chosen oscillator and coupling function by integrating the variational equation along the synchronous trajectory. For many systems Λ < 0 on an interval (α_1, α_2), so a network synchronizes if σλ_2 > α_1 and σλ_N < α_2, i.e. if the eigenratio λ_N/λ_2 < α_2/α_1. Network design then aims at small eigenratios.",
+  "whyItMatters": "It turned synchronization analysis into a spectral network-design problem used for power grids, sensor networks, laser arrays and neural circuits.",
+  "example": "For chaotic Rössler oscillators with x-coupling, the master stability function is negative only within a bounded interval, so a ring of many oscillators with a large eigenratio cannot synchronize at any coupling strength, whereas a small-world rewiring of the same ring can.",
+  "industryIds": [
+    "industry-electricity",
+    "industry-telecommunications",
+    "industry-electronics",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-graph-laplacian",
+    "concept-lyapunov-exponent",
+    "concept-kuramoto-model",
+    "concept-small-world-network"
+  ],
+  "methodIds": [
+    "method-dynamical-systems",
+    "method-network-modeling",
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Master stability condition",
+    "latex": "\\dot{\\boldsymbol{\\xi}} = \\left[DF(\\mathbf{s}) - \\alpha\\,DH(\\mathbf{s})\\right]\\boldsymbol{\\xi}, \\qquad \\Lambda(\\sigma\\lambda_k) < 0 \\ \\ \\forall k \\ge 2",
+    "description": "The synchronous state is stable if the master stability function is negative at every scaled non-zero Laplacian eigenvalue.",
+    "variables": [
+      {
+        "symbol": "\\boldsymbol{\\xi}",
+        "meaning": "perturbation transverse to synchrony"
+      },
+      {
+        "symbol": "DF, DH",
+        "meaning": "Jacobians of node dynamics and coupling"
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "generic coupling parameter"
+      },
+      {
+        "symbol": "\\lambda_k",
+        "meaning": "Laplacian eigenvalues"
+      },
+      {
+        "symbol": "\\sigma",
+        "meaning": "coupling strength"
+      }
+    ]
+  },
+  "limitations": "It assumes identical nodes, identical coupling functions and linear stability; it does not guarantee global basins of attraction and must be extended for heterogeneous or adaptive networks.",
+  "references": [
+    {
+      "title": "Master stability functions for synchronized coupled systems",
+      "authors": [
+        "Louis M. Pecora",
+        "Thomas L. Carroll"
+      ],
+      "year": 1998,
+      "type": "article",
+      "venue": "Physical Review Letters",
+      "doi": "10.1103/PhysRevLett.80.2109",
+      "peerReviewed": true
+    },
+    {
+      "title": "Synchronization in complex networks",
+      "authors": [
+        "Alex Arenas",
+        "Albert Díaz-Guilera",
+        "Jurgen Kurths",
+        "Yamir Moreno",
+        "Changsong Zhou"
+      ],
+      "year": 2008,
+      "type": "review",
+      "venue": "Physics Reports",
+      "doi": "10.1016/j.physrep.2008.09.002",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "expert",
+  "keywords": [
+    "synchronizability",
+    "Laplacian eigenratio",
+    "complete synchronization"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

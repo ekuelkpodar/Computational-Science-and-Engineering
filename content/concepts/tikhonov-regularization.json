@@ -1,0 +1,86 @@
+{
+  "id": "concept-tikhonov-regularization",
+  "slug": "tikhonov-regularization",
+  "name": "Tikhonov regularization",
+  "aliases": [
+    "Ridge regularization",
+    "Damped least squares"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-geophysics",
+    "discipline-computational-geodesy",
+    "discipline-computational-tectonics"
+  ],
+  "plainDefinition": "A trick for solving ill-posed problems—where many answers fit the data—by adding a penalty that prefers smooth or small solutions, so the answer stops jumping around when data are noisy.",
+  "scientificDefinition": "Tikhonov regularization stabilizes the solution of an ill-posed linear or nonlinear inverse problem by minimizing a data misfit plus α times a quadratic penalty ‖L(m − m₀)‖², where L is typically the identity or a derivative operator and α trades data fit against model norm or roughness.",
+  "purpose": "It makes geophysical inversions (gravity, magnetics, tomography, slip inversion) yield stable, interpretable models despite noise and incomplete coverage.",
+  "howItWorks": "The penalty adds αLᵀL to the normal equations, damping the small singular values that would otherwise amplify noise. The regularization parameter α is chosen by the L-curve, generalized cross-validation or the discrepancy principle so that residuals match the expected noise level.",
+  "whyItMatters": "Nearly every practical inversion in geophysics depends on it; without regularization the recovered models are dominated by noise and artifacts.",
+  "example": "Inverting InSAR displacements for fault slip, a Laplacian smoothing penalty prevents unphysical checkerboard slip patterns while fitting the data to the noise level.",
+  "industryIds": [
+    "industry-oil-and-gas",
+    "industry-mining",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-full-waveform-inversion",
+    "concept-adjoint-state-method",
+    "concept-seismic-tomography"
+  ],
+  "methodIds": [
+    "method-inverse-problems",
+    "method-linear-algebra",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Tikhonov-regularized least squares",
+    "latex": "\\hat{\\mathbf{m}} = \\arg\\min_{\\mathbf{m}} \\; \\| \\mathbf{G}\\mathbf{m} - \\mathbf{d} \\|_2^2 + \\alpha^2 \\| \\mathbf{L}(\\mathbf{m} - \\mathbf{m}_0) \\|_2^2",
+    "description": "Balances fit to the data against a penalty on model size or roughness.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{G}",
+        "meaning": "forward operator"
+      },
+      {
+        "symbol": "\\mathbf{d}",
+        "meaning": "observed data"
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "regularization parameter"
+      },
+      {
+        "symbol": "\\mathbf{L}",
+        "meaning": "regularization operator"
+      },
+      {
+        "symbol": "\\mathbf{m}_0",
+        "meaning": "reference model"
+      }
+    ]
+  },
+  "limitations": "The choice of α and L imprints structure (smoothness) on the result, so features may reflect the penalty rather than the Earth; quadratic penalties blur sharp boundaries, for which total-variation or sparsity penalties are better.",
+  "references": [
+    {
+      "title": "Inverse Problem Theory and Methods for Model Parameter Estimation",
+      "authors": [
+        "Albert Tarantola"
+      ],
+      "year": 2005,
+      "type": "book",
+      "publisher": "SIAM",
+      "doi": "10.1137/1.9780898717921"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "ill-posed problem",
+    "L-curve",
+    "inverse problem",
+    "damping"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

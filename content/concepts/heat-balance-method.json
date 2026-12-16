@@ -1,0 +1,88 @@
+{
+  "id": "concept-heat-balance-method",
+  "slug": "heat-balance-method",
+  "name": "Heat balance method",
+  "aliases": [],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-building-performance"
+  ],
+  "plainDefinition": "The bookkeeping approach building simulators use: every hour, all heat entering and leaving each room and wall surface is added up so that energy is conserved.",
+  "scientificDefinition": "The heat balance method computes building thermal loads by simultaneously solving energy balances at the outside face of each surface, conduction through each construction, the inside face of each surface and the zone air, including convection, longwave radiation exchange between surfaces, solar gains, infiltration and internal gains; it is the core algorithm of EnergyPlus and the ASHRAE fundamental load procedure.",
+  "purpose": "It provides physically consistent hourly or sub-hourly predictions of zone temperatures and heating and cooling loads.",
+  "howItWorks": "For each time step, outside surface temperatures are found from absorbed solar, longwave exchange with sky and ground, convection to outdoor air and conduction; conduction through walls is computed with conduction transfer functions or finite differences; inside surface balances include radiant exchange among surfaces and with internal gains; finally the zone air balance determines air temperature or the HVAC energy needed to hold a setpoint. The coupled equations are iterated to convergence.",
+  "whyItMatters": "Unlike simplified methods, it captures thermal mass, radiant asymmetry and dynamic solar effects, which strongly influence comfort and peak loads in modern buildings.",
+  "example": "Simulating a glass-walled meeting room hourly over a summer day, the heat balance shows that the cooling peak lags the solar peak by several hours because the concrete floor stores heat.",
+  "industryIds": [
+    "industry-construction",
+    "industry-energy",
+    "industry-architecture"
+  ],
+  "relatedConceptIds": [
+    "concept-degree-day",
+    "concept-mean-radiant-temperature",
+    "concept-building-energy-model-calibration",
+    "concept-conservation-of-mass"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Inside surface heat balance",
+    "latex": "q''_{LWX} + q''_{SW} + q''_{LWS} + q''_{ki} + q''_{sol} + q''_{conv} = 0",
+    "description": "At each inside surface, net longwave exchange with other surfaces, shortwave from lights, longwave from internal gains, conduction, transmitted solar and convection to zone air sum to zero.",
+    "variables": [
+      {
+        "symbol": "q''_{LWX}",
+        "meaning": "net longwave exchange with zone surfaces"
+      },
+      {
+        "symbol": "q''_{ki}",
+        "meaning": "conduction flux through the wall"
+      },
+      {
+        "symbol": "q''_{sol}",
+        "meaning": "absorbed transmitted solar"
+      },
+      {
+        "symbol": "q''_{conv}",
+        "meaning": "convective flux to zone air"
+      }
+    ]
+  },
+  "limitations": "It assumes well-mixed zone air and one-dimensional conduction, so it misses stratification, thermal bridges and local drafts unless coupled to CFD or 2D/3D conduction models.",
+  "references": [
+    {
+      "title": "EnergyPlus: creating a new-generation building energy simulation program",
+      "authors": [
+        "Drury B. Crawley",
+        "Linda K. Lawrie",
+        "Frederick C. Winkelmann",
+        "W. F. Buhl",
+        "Y. Joe Huang",
+        "Curtis O. Pedersen",
+        "Richard K. Strand",
+        "Richard J. Liesen",
+        "Daniel E. Fisher",
+        "Michael J. Witte",
+        "Jason Glazer"
+      ],
+      "year": 2001,
+      "type": "article",
+      "venue": "Energy and Buildings",
+      "doi": "10.1016/S0378-7788(00)00114-6",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "building energy simulation",
+    "EnergyPlus",
+    "thermal load",
+    "conduction transfer function"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

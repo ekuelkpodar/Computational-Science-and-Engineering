@@ -1,0 +1,78 @@
+{
+  "id": "concept-compact-transistor-model",
+  "slug": "compact-transistor-model",
+  "name": "Compact transistor model",
+  "aliases": [
+    "SPICE model",
+    "BSIM model",
+    "Device model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-microelectronics",
+    "discipline-computational-circuit-analysis"
+  ],
+  "plainDefinition": "A set of equations that quickly calculates how much current a transistor carries and how much charge it stores for given voltages, accurate enough to stand in for the real device in circuit simulations of millions of transistors.",
+  "scientificDefinition": "A compact model is an analytical or semi-empirical description of a device's terminal currents, charges and noise as functions of terminal voltages, geometry and temperature, designed for fast, smooth and charge-conserving evaluation in circuit simulators; industry-standard MOSFET models include BSIM4, BSIM-CMG (FinFET/GAA) and the surface-potential-based PSP, with hundreds of parameters extracted from measurements.",
+  "purpose": "Circuit simulation is only as accurate as its compact models, which encapsulate the physics of a technology for designers who never see the device simulations or measurements behind them.",
+  "howItWorks": "Physics-based formulations compute surface potential or inversion charge from gate and body voltages, then derive drain current including short-channel effects (velocity saturation, DIBL, channel-length modulation), quantum and mobility corrections. Charge partitioning provides capacitances for transient analysis; noise and parasitic resistances are added. Models must be continuous with continuous derivatives across operating regions for Newton convergence. Parameter extraction fits measured I–V and C–V data with optimization, and statistical versions encode corners and mismatch.",
+  "whyItMatters": "Process design kits delivered to every chip designer are built around compact models, and the Compact Model Coalition standardizes them across the industry.",
+  "example": "A BSIM-CMG model card for a FinFET technology lets SPICE simulate a ring oscillator in seconds and predict its frequency within a few percent of silicon measurements.",
+  "industryIds": [
+    "industry-semiconductor-manufacturing",
+    "industry-electronics"
+  ],
+  "relatedConceptIds": [
+    "concept-drift-diffusion-model",
+    "concept-pelgrom-mismatch-model",
+    "concept-modified-nodal-analysis"
+  ],
+  "methodIds": [
+    "method-inverse-problems",
+    "method-mathematical-optimization",
+    "method-model-reduction"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Long-channel square-law drain current (simplest compact model)",
+    "latex": "I_D = \\frac{\\mu C_{ox}}{2}\\frac{W}{L}(V_{GS} - V_T)^2 (1 + \\lambda V_{DS}) \\quad (V_{DS} \\ge V_{GS} - V_T)",
+    "description": "The classical saturation-region MOSFET equation; modern compact models replace it with surface-potential-based expressions valid across all regions.",
+    "variables": [
+      {
+        "symbol": "I_D",
+        "meaning": "drain current"
+      },
+      {
+        "symbol": "\\mu",
+        "meaning": "carrier mobility"
+      },
+      {
+        "symbol": "C_{ox}",
+        "meaning": "gate oxide capacitance per area"
+      },
+      {
+        "symbol": "W, L",
+        "meaning": "channel width and length"
+      },
+      {
+        "symbol": "V_T",
+        "meaning": "threshold voltage"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "channel-length modulation coefficient"
+      }
+    ]
+  },
+  "limitations": "Compact models are approximations whose accuracy degrades outside the calibrated range; new device types require years of model development and parameter extraction effort.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "BSIM",
+    "MOSFET model",
+    "PDK",
+    "circuit simulation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

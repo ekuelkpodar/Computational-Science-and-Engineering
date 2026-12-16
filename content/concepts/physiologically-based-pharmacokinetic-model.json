@@ -1,0 +1,91 @@
+{
+  "id": "concept-physiologically-based-pharmacokinetic-model",
+  "slug": "physiologically-based-pharmacokinetic-model",
+  "name": "Physiologically based pharmacokinetic model",
+  "aliases": [
+    "PBPK model",
+    "Whole-body PK model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-pharmacokinetics",
+    "discipline-quantitative-systems-pharmacology",
+    "discipline-computational-toxicology"
+  ],
+  "plainDefinition": "A computer model of the body built from real organs — liver, kidneys, gut, fat, brain — connected by blood flow, used to predict how much drug ends up where and when.",
+  "scientificDefinition": "A PBPK model is a mechanistic mass-balance ODE system in which compartments correspond to anatomical tissues with physiological volumes and blood flows, drug partitioning is described by tissue:plasma partition coefficients, and elimination is parameterized from in vitro enzyme and transporter data via in vitro–in vivo extrapolation.",
+  "purpose": "It separates drug-specific properties from system-specific physiology, so the same drug parameters can be combined with different virtual populations — children, pregnant women, organ-impaired patients — to predict exposure where clinical data are lacking.",
+  "howItWorks": "Each organ is represented as a perfusion-limited (well-stirred) or permeability-limited compartment. Arterial blood delivers drug at the organ's blood flow, drug equilibrates with tissue according to its partition coefficient, and venous blood returns it. The liver and kidney include clearance terms. Partition coefficients are predicted from lipophilicity, ionization and tissue composition. Population variability is added by sampling physiological parameters.",
+  "whyItMatters": "PBPK is the main computational approach accepted by regulators for predicting enzyme-mediated drug–drug interactions and for supporting pediatric dosing.",
+  "example": "A PBPK model calibrated in healthy adults can be combined with a pediatric physiology database to estimate the dose that gives children similar exposure to adults, informing the design of a pediatric study.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-government",
+    "industry-chemicals"
+  ],
+  "relatedConceptIds": [
+    "concept-compartmental-pharmacokinetic-model",
+    "concept-drug-clearance",
+    "concept-drug-drug-interaction",
+    "concept-partition-coefficient",
+    "concept-volume-of-distribution"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-multiscale-modeling",
+    "method-uncertainty-quantification"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Perfusion-limited tissue compartment",
+    "latex": "V_T \\frac{dC_T}{dt} = Q_T\\left(C_A - \\frac{C_T}{K_{p,T}/B{:}P}\\right)",
+    "description": "Rate of change of drug in a tissue driven by blood flow, with venous concentration in equilibrium with the tissue.",
+    "variables": [
+      {
+        "symbol": "V_T",
+        "meaning": "tissue volume"
+      },
+      {
+        "symbol": "C_T",
+        "meaning": "tissue concentration"
+      },
+      {
+        "symbol": "Q_T",
+        "meaning": "tissue blood flow"
+      },
+      {
+        "symbol": "C_A",
+        "meaning": "arterial blood concentration"
+      },
+      {
+        "symbol": "K_{p,T}",
+        "meaning": "tissue:plasma partition coefficient"
+      },
+      {
+        "symbol": "B{:}P",
+        "meaning": "blood-to-plasma ratio"
+      }
+    ]
+  },
+  "limitations": "PBPK models have many parameters, some poorly known (especially transporters and special-population physiology), and good fits to plasma data do not guarantee correct tissue predictions.",
+  "references": [
+    {
+      "title": "Clinical Pharmacokinetics and Pharmacodynamics: Concepts and Applications",
+      "authors": [
+        "Malcolm Rowland",
+        "Thomas N. Tozer"
+      ],
+      "type": "book",
+      "publisher": "Wolters Kluwer"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "PBPK",
+    "IVIVE",
+    "virtual population",
+    "drug-drug interaction"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,83 @@
+{
+  "id": "concept-spectral-unmixing",
+  "slug": "spectral-unmixing",
+  "name": "Spectral unmixing",
+  "aliases": [
+    "Linear spectral mixture analysis",
+    "Endmember analysis",
+    "Subpixel classification"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-remote-sensing"
+  ],
+  "plainDefinition": "A method that estimates what fractions of a single image pixel are covered by different materials, such as 60% grass, 30% soil and 10% roof.",
+  "scientificDefinition": "Spectral unmixing models each pixel's spectrum as a combination of pure component spectra (endmembers) and estimates their abundances, usually under the linear mixing model with non-negativity and sum-to-one constraints; endmembers are obtained from libraries or extracted by geometric algorithms such as N-FINDR or vertex component analysis.",
+  "purpose": "It recovers subpixel composition where pixels are larger than the objects of interest.",
+  "howItWorks": "Endmember spectra are selected. For each pixel, a fully constrained least-squares problem finds non-negative abundances summing to one that best reproduce the observed spectrum. Residual error indicates missing endmembers. Nonlinear models handle multiple scattering in vegetation or intimate mineral mixtures, and multiple-endmember approaches allow different endmember sets per pixel.",
+  "whyItMatters": "Coarse-resolution and hyperspectral sensors observe mixtures; unmixing yields fractional cover maps of impervious surface, vegetation or minerals that hard classification cannot.",
+  "example": "Unmixing Landsat pixels into vegetation, impervious surface and soil fractions produces continuous maps of urban imperviousness used in stormwater modeling.",
+  "industryIds": [
+    "industry-mining",
+    "industry-environmental-services",
+    "industry-agriculture"
+  ],
+  "relatedConceptIds": [
+    "concept-normalized-difference-vegetation-index",
+    "concept-object-based-image-analysis"
+  ],
+  "methodIds": [
+    "method-inverse-problems",
+    "method-linear-algebra",
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Fully constrained least-squares unmixing",
+    "latex": "\\min_{\\mathbf{f}} \\lVert \\mathbf{r} - \\mathbf{E}\\mathbf{f} \\rVert_2^2 \\;\\; \\text{s.t.}\\; \\mathbf{f} \\ge 0,\\; \\mathbf{1}^{\\top}\\mathbf{f} = 1",
+    "description": "Estimate abundance vector f given endmember matrix E and pixel spectrum r.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{r}",
+        "meaning": "observed pixel spectrum"
+      },
+      {
+        "symbol": "\\mathbf{E}",
+        "meaning": "matrix whose columns are endmember spectra"
+      },
+      {
+        "symbol": "\\mathbf{f}",
+        "meaning": "abundance fractions"
+      }
+    ]
+  },
+  "limitations": "Results depend on endmember selection; spectral variability within classes and nonlinear mixing cause abundance errors.",
+  "references": [
+    {
+      "title": "Hyperspectral unmixing overview: geometrical, statistical, and sparse regression-based approaches",
+      "authors": [
+        "José M. Bioucas-Dias",
+        "Antonio Plaza",
+        "Nicolas Dobigeon",
+        "Mario Parente",
+        "Qian Du",
+        "Paul Gader",
+        "Jocelyn Chanussot"
+      ],
+      "year": 2012,
+      "type": "review",
+      "venue": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+      "doi": "10.1109/JSTARS.2012.2194696",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "hyperspectral",
+    "endmembers",
+    "abundance",
+    "mixed pixels"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,73 @@
+{
+  "id": "concept-level-set-method",
+  "slug": "level-set-method",
+  "name": "Level-set method",
+  "aliases": [],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-multiphase-flow",
+    "discipline-computational-materials-mechanics"
+  ],
+  "plainDefinition": "A technique that tracks a moving boundary as the zero contour of a smooth function covering the whole domain, like the coastline on a height map.",
+  "scientificDefinition": "The level-set method represents an interface as the zero level set of a signed-distance function φ(x,t) evolved by the advection equation ∂φ/∂t + u·∇φ = 0; normals and curvature are computed from derivatives of φ, and periodic reinitialization restores the distance property.",
+  "purpose": "It handles topological changes — merging and splitting — naturally and yields accurate curvature for surface tension, making it popular in multiphase flow, crystal growth and shape optimization.",
+  "howItWorks": "Initialize φ as the signed distance to the interface. Advect φ with the flow using high-order schemes such as WENO, then periodically solve a reinitialization equation or use fast marching to keep |∇φ| = 1. Fluid properties are blended across a smeared Heaviside function of φ.",
+  "whyItMatters": "Its smooth representation simplifies geometry calculations and is widely used beyond fluids, in image segmentation and topology optimization.",
+  "example": "A rising bubble simulation with a level-set interface accurately predicts the shape change from spherical to cap-shaped as the bubble Reynolds number increases.",
+  "industryIds": [
+    "industry-chemicals",
+    "industry-industrial-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-volume-of-fluid-method",
+    "concept-phase-field-method"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Level-set advection",
+    "latex": "\\frac{\\partial \\phi}{\\partial t} + \\mathbf{u}\\cdot\\nabla\\phi = 0, \\qquad \\kappa = \\nabla\\cdot\\frac{\\nabla\\phi}{\\lvert\\nabla\\phi\\rvert}",
+    "description": "Interface moves with the flow; curvature follows from the level-set gradient.",
+    "variables": [
+      {
+        "symbol": "\\phi",
+        "meaning": "signed-distance level-set function"
+      },
+      {
+        "symbol": "\\mathbf{u}",
+        "meaning": "velocity"
+      },
+      {
+        "symbol": "\\kappa",
+        "meaning": "interface curvature"
+      }
+    ]
+  },
+  "limitations": "Standard level-set methods do not conserve mass exactly; coupling with VOF (CLSVOF) or conservative level-set variants is often required.",
+  "references": [
+    {
+      "title": "Fronts propagating with curvature-dependent speed: Algorithms based on Hamilton-Jacobi formulations",
+      "authors": [
+        "Stanley Osher",
+        "James A. Sethian"
+      ],
+      "year": 1988,
+      "type": "article",
+      "venue": "Journal of Computational Physics",
+      "peerReviewed": true,
+      "doi": "10.1016/0021-9991(88)90002-2"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "interface tracking",
+    "signed distance",
+    "topology change",
+    "curvature"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

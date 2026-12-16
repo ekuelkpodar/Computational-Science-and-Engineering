@@ -1,0 +1,73 @@
+{
+  "id": "concept-two-fluid-model",
+  "slug": "two-fluid-model",
+  "name": "Two-fluid model",
+  "aliases": [
+    "Euler–Euler model",
+    "interpenetrating continua model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-multiphase-flow",
+    "discipline-computational-particle-technology"
+  ],
+  "plainDefinition": "A way of simulating swarms of bubbles or particles by treating each phase as a continuous fluid that shares the same space with the other.",
+  "scientificDefinition": "The Euler–Euler two-fluid model solves averaged mass and momentum equations for each phase weighted by volume fractions, α_k, with interphase momentum transfer closures (drag, lift, virtual mass, turbulent dispersion) and, for granular phases, solids stress from the kinetic theory of granular flow.",
+  "purpose": "It makes large dispersed multiphase systems — bubble columns, fluidized beds, slurry reactors — tractable at industrial scale where tracking individual bubbles or particles is impossible.",
+  "howItWorks": "Phase-averaging the local equations produces coupled conservation laws per phase sharing a pressure field. Closure correlations convert slip velocities into drag forces, and the coupled system is solved with segregated algorithms that treat stiff drag terms implicitly, such as partial elimination.",
+  "whyItMatters": "It is the main engineering tool for scale-up of multiphase reactors and for nuclear thermal-hydraulics codes.",
+  "example": "A two-fluid simulation of a gas–solid fluidized bed predicts bubble formation and bed expansion as superficial gas velocity increases beyond minimum fluidization.",
+  "industryIds": [
+    "industry-chemicals",
+    "industry-energy",
+    "industry-oil-and-gas"
+  ],
+  "relatedConceptIds": [
+    "concept-volume-of-fluid-method",
+    "concept-population-balance-equation",
+    "concept-cfd-dem-coupling"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-multiphysics-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Phase-k momentum equation",
+    "latex": "\\frac{\\partial(\\alpha_k\\rho_k\\mathbf{u}_k)}{\\partial t} + \\nabla\\cdot(\\alpha_k\\rho_k\\mathbf{u}_k\\mathbf{u}_k) = -\\alpha_k\\nabla p + \\nabla\\cdot(\\alpha_k\\boldsymbol{\\tau}_k) + \\alpha_k\\rho_k\\mathbf{g} + \\mathbf{M}_k",
+    "description": "Averaged momentum balance for phase k including interphase momentum exchange M_k.",
+    "variables": [
+      {
+        "symbol": "\\alpha_k",
+        "meaning": "volume fraction of phase k"
+      },
+      {
+        "symbol": "\\rho_k, \\mathbf{u}_k",
+        "meaning": "density and velocity of phase k"
+      },
+      {
+        "symbol": "p",
+        "meaning": "shared pressure"
+      },
+      {
+        "symbol": "\\boldsymbol{\\tau}_k",
+        "meaning": "phase stress"
+      },
+      {
+        "symbol": "\\mathbf{M}_k",
+        "meaning": "interphase forces (drag, lift, virtual mass)"
+      }
+    ]
+  },
+  "limitations": "Results are sensitive to closure choices; the basic model can be ill-posed (non-hyperbolic) without additional terms, and size polydispersity requires coupling with population balances.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "multiphase",
+    "fluidized bed",
+    "bubble column",
+    "interphase drag"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,856 @@
+[
+  {
+    "id": "project-scientific-citation-network-analysis",
+    "slug": "scientific-citation-network-analysis",
+    "title": "Scientific Citation Network Analysis",
+    "description": "Build a directed citation network for a research field from open bibliographic metadata, then measure influence, detect research fronts and trace how ideas flow between subfields over time.",
+    "problemStatement": "Citation counts alone are a crude measure of influence and say nothing about how a field is structured. Which papers act as bridges, which clusters form distinct research fronts, and how has the field's structure evolved?",
+    "learningOutcomes": [
+      "Retrieve and clean bibliographic metadata through a public scholarly API",
+      "Construct directed, time-stamped citation graphs and handle missing references",
+      "Compute and interpret in-degree, PageRank and betweenness centrality on directed acyclic graphs",
+      "Detect communities and label them with characteristic keywords",
+      "Recognize biases in citation data (field size, recency, self-citation)"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-bibliometrics",
+      "discipline-computational-scientometrics",
+      "discipline-computational-network-science"
+    ],
+    "methodIds": [
+      "method-network-modeling",
+      "method-statistical-inference",
+      "method-scientific-visualization"
+    ],
+    "mathPrerequisiteIds": [
+      "math-graph-theory",
+      "math-linear-algebra",
+      "math-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-networkx",
+      "tool-igraph",
+      "tool-pandas",
+      "tool-gephi"
+    ],
+    "datasets": [
+      "OpenAlex works and references, retrieved through its free public API for a chosen topic",
+      "arXiv HEP-Th citation network from the Stanford SNAP collection (cit-HepTh) as a ready-made benchmark"
+    ],
+    "steps": [
+      "Choose a well-bounded topic and download works plus their referenced-work lists from OpenAlex",
+      "Build a directed citation graph, deduplicate works and keep the largest weakly connected component",
+      "Compute in-degree, PageRank and betweenness centrality and compare the top-ranked papers under each",
+      "Normalize citations by publication year to reduce recency bias",
+      "Detect communities (Leiden or Louvain on the symmetrized graph) and label them using frequent title terms",
+      "Compute main-path analysis or citation flows between communities over time windows",
+      "Visualize the network in Gephi with communities colored and node size by PageRank"
+    ],
+    "expectedResults": "A map of the field showing a handful of research fronts, a small set of high-PageRank foundational papers that differ partly from the most-cited list, and bridge papers with high betweenness connecting subfields.",
+    "metrics": [
+      "Modularity of the community partition",
+      "Rank correlation between citation count and PageRank",
+      "Stability of communities across random seeds",
+      "Share of references resolved to known works"
+    ],
+    "extensions": [
+      "Predict future citations from early network position with a regression model",
+      "Add co-citation and bibliographic-coupling layers",
+      "Detect sleeping beauties — papers that receive attention only years later"
+    ],
+    "industryRelevance": "Research funders, publishers, patent offices and R&D strategy teams use citation-network analysis to map technology landscapes and identify emerging topics.",
+    "industryIds": [
+      "industry-scientific-research",
+      "industry-government",
+      "industry-business-consulting"
+    ],
+    "effort": "15–25 hours",
+    "keywords": [
+      "citation network",
+      "PageRank",
+      "bibliometrics",
+      "community detection",
+      "OpenAlex"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-research-collaboration-network-analysis",
+    "slug": "research-collaboration-network-analysis",
+    "title": "Research Collaboration (Co-Authorship) Network Analysis",
+    "description": "Construct a co-authorship network from public bibliographic records and analyze its small-world structure, degree distribution, collaboration communities and the evolution of team sizes over time.",
+    "problemStatement": "Science is increasingly done in teams. How connected is a research community, who are the brokers between groups, and how have collaboration patterns changed over the decades?",
+    "learningOutcomes": [
+      "Project a bipartite author–paper network onto a weighted co-authorship graph",
+      "Handle author-name disambiguation issues and quantify their effect",
+      "Measure clustering, path lengths and degree distributions and compare with random-graph baselines",
+      "Identify brokers using betweenness and structural-hole measures",
+      "Analyze temporal snapshots of an evolving network"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-scientometrics",
+      "discipline-computational-social-network-analysis",
+      "discipline-computational-network-science"
+    ],
+    "methodIds": [
+      "method-network-modeling",
+      "method-statistical-inference"
+    ],
+    "mathPrerequisiteIds": [
+      "math-graph-theory",
+      "math-statistics",
+      "math-probability-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-networkx",
+      "tool-igraph",
+      "tool-pandas",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "DBLP computer-science bibliography XML dump (public)",
+      "SNAP ca-GrQc or ca-AstroPh collaboration networks derived from arXiv"
+    ],
+    "steps": [
+      "Parse author lists and years from DBLP (or load a SNAP collaboration network)",
+      "Build the bipartite graph and project it to a co-authorship graph with edge weights equal to joint papers",
+      "Compute degree distribution, clustering coefficient and average shortest path, and compare with Erdős–Rényi and configuration-model baselines",
+      "Detect collaboration communities and describe them by venue",
+      "Rank brokers with betweenness and Burt's constraint",
+      "Slice the data into five-year windows and plot growth in mean team size and giant-component share"
+    ],
+    "expectedResults": "A heavy-tailed degree distribution, clustering far above random baselines with short path lengths (small-world structure), growing team sizes over time and a giant component that absorbs most active authors.",
+    "metrics": [
+      "Clustering coefficient versus random baseline",
+      "Average shortest-path length",
+      "Giant-component fraction",
+      "Modularity"
+    ],
+    "extensions": [
+      "Predict new collaborations with link-prediction scores and evaluate with time-split AUC",
+      "Study gender or geographic diversity using carefully validated public metadata",
+      "Model the network growth with preferential attachment and compare"
+    ],
+    "industryRelevance": "Universities, funding agencies and corporate R&D groups use collaboration networks to find experts, plan consortia and evaluate interdisciplinary programs.",
+    "industryIds": [
+      "industry-scientific-research",
+      "industry-education",
+      "industry-government"
+    ],
+    "effort": "12–20 hours",
+    "keywords": [
+      "co-authorship network",
+      "small world",
+      "brokerage",
+      "DBLP",
+      "team science"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-supply-chain-dependency-graph",
+    "slug": "supply-chain-dependency-graph",
+    "title": "Supply Chain Dependency Graph and Disruption Propagation",
+    "description": "Model a multi-tier supply network as a directed graph of firms or sectors, identify single points of failure, and simulate how a disruption at one supplier cascades downstream through production dependencies.",
+    "problemStatement": "Firms usually see only their direct suppliers, yet disruptions spread through hidden tiers. Which nodes are critical, and how much output is lost downstream when one of them fails?",
+    "learningOutcomes": [
+      "Represent supplier–customer relations as a weighted directed graph",
+      "Compute dependency measures such as upstream reachability and dominator-style single points of failure",
+      "Use input–output coefficients to propagate demand and supply shocks",
+      "Simulate cascading failures with inventory buffers",
+      "Communicate risk with network visualizations and ranked criticality lists"
+    ],
+    "difficulty": "advanced",
+    "disciplineIds": [
+      "discipline-computational-supply-chain-risk",
+      "discipline-computational-supply-chain-engineering",
+      "discipline-computational-cascading-failures"
+    ],
+    "methodIds": [
+      "method-network-modeling",
+      "method-agent-based-modeling",
+      "method-monte-carlo-simulation"
+    ],
+    "mathPrerequisiteIds": [
+      "math-graph-theory",
+      "math-linear-algebra",
+      "math-probability-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-networkx",
+      "tool-pandas",
+      "tool-numpy",
+      "tool-plotly"
+    ],
+    "datasets": [
+      "World Input-Output Database (WIOD) or OECD Inter-Country Input-Output tables for sector-level dependencies",
+      "A synthetic multi-tier firm network generated with a layered preferential-attachment model and assigned capacities"
+    ],
+    "steps": [
+      "Load sector-to-sector flows from an input–output table and build a weighted directed graph",
+      "Generate a synthetic firm-level network beneath selected sectors with multiple tiers and sourcing redundancy",
+      "Compute upstream dependency sets and flag nodes whose removal disconnects final producers",
+      "Implement a Leontief-type shock propagation for sector-level output losses",
+      "Implement an agent-based cascade where firms draw down inventories before halting production",
+      "Run Monte Carlo disruption scenarios and rank nodes by expected downstream loss",
+      "Test mitigation strategies: dual sourcing, safety stocks and buffer placement"
+    ],
+    "expectedResults": "A ranked list of critical suppliers, often small upstream nodes that are not obvious from first-tier data, and quantified reductions in expected loss from adding redundancy at those nodes.",
+    "metrics": [
+      "Expected downstream output loss per disruption",
+      "Time to recovery",
+      "Number of single points of failure",
+      "Loss reduction per mitigation dollar (synthetic cost model)"
+    ],
+    "extensions": [
+      "Add geography and correlate disruptions through shared natural-hazard exposure",
+      "Infer hidden supplier links from partial data with link prediction",
+      "Couple with an inventory optimization model"
+    ],
+    "industryRelevance": "Manufacturers, automotive OEMs, electronics firms and governments map supply-chain dependencies to plan resilience against disruptions such as pandemics, natural disasters and component shortages.",
+    "industryIds": [
+      "industry-supply-chains",
+      "industry-automotive",
+      "industry-electronics",
+      "industry-industrial-manufacturing"
+    ],
+    "effort": "20–30 hours",
+    "keywords": [
+      "supply chain",
+      "dependency graph",
+      "cascading failure",
+      "input-output",
+      "resilience"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-collective-behavior-boids-vicsek",
+    "slug": "collective-behavior-boids-vicsek",
+    "title": "Collective Behavior Simulation: Boids and the Vicsek Model",
+    "description": "Simulate flocking with Reynolds' boids rules and the Vicsek self-propelled particle model, then measure how a global order parameter changes with noise and density to reveal a transition from disorder to collective motion.",
+    "problemStatement": "Birds, fish and insects move in coordinated groups without a leader. What simple local rules are enough to produce flocking, and at what noise level does order break down?",
+    "learningOutcomes": [
+      "Implement agent-based models with local interaction neighborhoods",
+      "Use periodic boundaries and spatial hashing for efficient neighbor search",
+      "Define and compute a polarization order parameter",
+      "Map an order–disorder transition by sweeping noise and density",
+      "Animate agent simulations clearly"
+    ],
+    "difficulty": "beginner",
+    "disciplineIds": [
+      "discipline-computational-collective-behavior",
+      "discipline-computational-self-organization",
+      "discipline-computational-swarm-robotics"
+    ],
+    "methodIds": [
+      "method-agent-based-modeling",
+      "method-swarm-intelligence",
+      "method-stochastic-modeling"
+    ],
+    "mathPrerequisiteIds": [
+      "math-calculus",
+      "math-probability-theory",
+      "math-statistical-mechanics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-matplotlib",
+      "tool-mesa"
+    ],
+    "datasets": [
+      "Synthetic agent trajectories generated by the simulation"
+    ],
+    "steps": [
+      "Implement boids with separation, alignment and cohesion rules and animate them",
+      "Implement the Vicsek model: constant speed, heading set to the neighborhood average plus angular noise η",
+      "Use scipy.spatial.cKDTree with periodic boxes for neighbor queries",
+      "Define the polarization φ = |Σ v_i| / (N v0) and record it after transients",
+      "Sweep noise η and density ρ and plot φ(η) for several system sizes",
+      "Visualize band formation near the transition and discuss finite-size effects"
+    ],
+    "expectedResults": "High polarization at low noise falling toward near zero at high noise, with the transition sharpening for larger systems and traveling density bands appearing near the transition.",
+    "metrics": [
+      "Polarization order parameter",
+      "Binder cumulant of φ",
+      "Mean nearest-neighbor distance",
+      "Simulation steps per second"
+    ],
+    "extensions": [
+      "Add predators and obstacles to boids and study escape waves",
+      "Compare metric (radius) and topological (k-nearest) neighbor rules",
+      "Fit model parameters to public animal-tracking trajectories"
+    ],
+    "industryRelevance": "Flocking rules guide drone-swarm and multi-robot coordination, crowd animation in films and games, and inspire distributed control algorithms.",
+    "industryIds": [
+      "industry-robotics",
+      "industry-media-and-entertainment",
+      "industry-aerospace"
+    ],
+    "effort": "10–15 hours",
+    "keywords": [
+      "boids",
+      "Vicsek model",
+      "flocking",
+      "collective motion",
+      "order parameter"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-network-epidemic-spreading",
+    "slug": "network-epidemic-spreading",
+    "title": "Epidemic Spreading on Contact Networks",
+    "description": "Compare compartmental SIR dynamics in a well-mixed population with stochastic SIR on contact networks of different structure, and evaluate vaccination strategies that target highly connected individuals.",
+    "problemStatement": "Why do some outbreaks fizzle while others explode, even with the same transmission rate? How does network structure change the epidemic threshold and which vaccination strategies use the fewest doses?",
+    "learningOutcomes": [
+      "Solve the mean-field SIR ODEs and relate R0 to model parameters",
+      "Implement event-driven (Gillespie) stochastic SIR on networks",
+      "Explain why heterogeneous degree distributions lower the epidemic threshold",
+      "Compare random, degree-targeted and acquaintance vaccination",
+      "Report outcome distributions rather than single runs"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-contagion-dynamics",
+      "discipline-computational-epidemiology",
+      "discipline-computational-network-science"
+    ],
+    "methodIds": [
+      "method-network-modeling",
+      "method-stochastic-modeling",
+      "method-monte-carlo-simulation",
+      "method-differential-equations"
+    ],
+    "mathPrerequisiteIds": [
+      "math-ordinary-differential-equations",
+      "math-graph-theory",
+      "math-probability-theory",
+      "math-stochastic-processes"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-networkx",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic networks: Erdős–Rényi, Barabási–Albert, Watts–Strogatz with matched mean degree",
+      "SocioPatterns face-to-face contact datasets (e.g., primary school contacts) as an empirical network"
+    ],
+    "steps": [
+      "Solve mean-field SIR ODEs for several R0 values",
+      "Implement continuous-time Gillespie SIR on a NetworkX graph",
+      "Run hundreds of stochastic realizations on each network type and plot final-size distributions",
+      "Estimate the epidemic threshold numerically and compare with ⟨k⟩/(⟨k²⟩−⟨k⟩) predictions",
+      "Implement random, highest-degree and acquaintance vaccination at fixed coverage",
+      "Repeat on an empirical contact network and compare with synthetic results"
+    ],
+    "expectedResults": "Scale-free networks show lower thresholds and larger outbreaks for the same transmission rate; degree-targeted and acquaintance vaccination reduce final size far more than random vaccination at equal coverage.",
+    "metrics": [
+      "Final attack rate distribution",
+      "Probability of a major outbreak",
+      "Peak prevalence and timing",
+      "Doses needed to keep attack rate below a target"
+    ],
+    "extensions": [
+      "Add an exposed (SEIR) stage and waning immunity",
+      "Use temporal networks where contacts change over time",
+      "Model behavioral response where individuals cut links when infected neighbors appear"
+    ],
+    "industryRelevance": "Network epidemic models inform public-health planning, vaccine allocation, workplace and school policy, and are also used for malware and misinformation spread.",
+    "industryIds": [
+      "industry-public-health",
+      "industry-healthcare",
+      "industry-cybersecurity"
+    ],
+    "effort": "12–18 hours",
+    "keywords": [
+      "SIR model",
+      "epidemic threshold",
+      "contact network",
+      "Gillespie algorithm",
+      "vaccination"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-power-grid-cascading-failures",
+    "slug": "power-grid-cascading-failures",
+    "title": "Cascading Failures in a Power-Grid Network",
+    "description": "Model a transmission grid with DC power flow, remove a line or generator, redistribute flows and trip overloaded lines iteratively to study how local failures grow into blackouts and how network topology and margins affect risk.",
+    "problemStatement": "Large blackouts often start with a single failure that triggers a chain of overloads. Which lines are most dangerous to lose, and how much spare capacity is needed to stop cascades?",
+    "learningOutcomes": [
+      "Formulate DC power flow as a linear system based on the network Laplacian",
+      "Implement an overload-and-trip cascade model",
+      "Contrast purely topological robustness measures with flow-based vulnerability",
+      "Estimate blackout-size distributions with Monte Carlo",
+      "Evaluate the effect of capacity tolerance on cascade risk"
+    ],
+    "difficulty": "advanced",
+    "disciplineIds": [
+      "discipline-computational-cascading-failures",
+      "discipline-computational-electrical-grid-modeling",
+      "discipline-computational-infrastructure-resilience"
+    ],
+    "methodIds": [
+      "method-network-modeling",
+      "method-monte-carlo-simulation",
+      "method-linear-algebra"
+    ],
+    "mathPrerequisiteIds": [
+      "math-linear-algebra",
+      "math-graph-theory",
+      "math-probability-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-pandapower",
+      "tool-networkx",
+      "tool-numpy",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "IEEE test cases (e.g., IEEE 118-bus) distributed with pandapower and MATPOWER",
+      "Synthetic loading scenarios sampled around the base case"
+    ],
+    "steps": [
+      "Load the IEEE 118-bus case in pandapower and run AC and DC power flow",
+      "Assign line capacities as (1 + α) times base-case flow for tolerance α",
+      "Implement the cascade: trip a line, recompute DC flows, trip lines above capacity, repeat until stable",
+      "Handle islanding by rebalancing generation and load within each island",
+      "Simulate all single-line initiating failures and Monte Carlo double failures",
+      "Plot blackout-size distributions and rank lines by expected load shed",
+      "Compare with rankings from edge betweenness alone"
+    ],
+    "expectedResults": "Heavy-tailed blackout-size distributions at low tolerance, a sharp reduction in large cascades as α increases, and a criticality ranking that only partly overlaps with topological measures.",
+    "metrics": [
+      "Expected and 95th-percentile load shed",
+      "Number of cascade generations",
+      "Rank correlation between flow-based and topological criticality"
+    ],
+    "extensions": [
+      "Add protection-system hidden failures with small trip probabilities",
+      "Model coupled grid–communication interdependence",
+      "Optimize where to add capacity under a budget"
+    ],
+    "industryRelevance": "Transmission operators and regulators run contingency and cascade analyses to plan reinforcements and to satisfy reliability standards.",
+    "industryIds": [
+      "industry-electricity",
+      "industry-energy",
+      "industry-government"
+    ],
+    "effort": "20–30 hours",
+    "keywords": [
+      "cascading failure",
+      "DC power flow",
+      "blackout",
+      "power grid",
+      "resilience"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-kuramoto-synchronization",
+    "slug": "kuramoto-synchronization",
+    "title": "Synchronization of Coupled Oscillators: The Kuramoto Model",
+    "description": "Simulate populations of phase oscillators with heterogeneous natural frequencies, measure the transition to synchrony as coupling grows, and compare all-to-all coupling with network coupling.",
+    "problemStatement": "Fireflies flash in unison, neurons fire together and generators lock to a common grid frequency. How strong must coupling be for synchrony, and how does network structure change that threshold?",
+    "learningOutcomes": [
+      "Implement the Kuramoto model and its network generalization",
+      "Compute the complex order parameter r e^{iψ}",
+      "Compare numerical thresholds with the analytic K_c = 2/(π g(0)) for all-to-all coupling",
+      "Explore hysteresis and explosive synchronization",
+      "Relate synchronization to applications such as power-grid stability"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-synchronization",
+      "discipline-computational-nonlinear-dynamics",
+      "discipline-computational-network-science"
+    ],
+    "methodIds": [
+      "method-dynamical-systems",
+      "method-differential-equations",
+      "method-network-modeling"
+    ],
+    "mathPrerequisiteIds": [
+      "math-ordinary-differential-equations",
+      "math-dynamical-systems-theory",
+      "math-graph-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-networkx",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic oscillator populations with Lorentzian or Gaussian frequency distributions on generated networks"
+    ],
+    "steps": [
+      "Implement the all-to-all Kuramoto model using the mean-field form for O(N) cost",
+      "Sweep coupling K and plot the stationary order parameter r(K)",
+      "Compare the observed onset with K_c for the chosen frequency distribution",
+      "Generalize to network coupling with an adjacency matrix and test ring, small-world and scale-free graphs",
+      "Implement degree–frequency correlation and look for explosive (discontinuous) transitions with hysteresis",
+      "Visualize phases on the unit circle over time"
+    ],
+    "expectedResults": "A continuous transition near the analytic threshold for all-to-all coupling, network-dependent thresholds, and abrupt hysteretic transitions when frequencies correlate with degree.",
+    "metrics": [
+      "Order parameter r",
+      "Critical coupling estimate",
+      "Width of hysteresis loop",
+      "Fraction of frequency-locked oscillators"
+    ],
+    "extensions": [
+      "Add inertia to model synchronous generators (swing equation)",
+      "Study chimera states in nonlocally coupled rings",
+      "Fit the model to public EEG phase data"
+    ],
+    "industryRelevance": "Synchronization theory supports power-grid frequency-stability analysis, clock synchronization in communications networks and understanding of rhythmic activity in neuroscience.",
+    "industryIds": [
+      "industry-electricity",
+      "industry-telecommunications",
+      "industry-scientific-research"
+    ],
+    "effort": "10–15 hours",
+    "keywords": [
+      "Kuramoto model",
+      "synchronization",
+      "order parameter",
+      "coupled oscillators",
+      "explosive synchronization"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-community-detection-benchmarking",
+    "slug": "community-detection-benchmarking",
+    "title": "Benchmarking Community Detection Algorithms",
+    "description": "Generate LFR benchmark graphs with planted communities of controlled difficulty and compare Louvain, Leiden, Infomap, label propagation and stochastic-block-model inference on accuracy, stability and speed.",
+    "problemStatement": "Dozens of community detection algorithms exist and they often disagree. Under what conditions does each succeed, and when does no algorithm recover the planted structure?",
+    "learningOutcomes": [
+      "Generate benchmark graphs with ground-truth communities and tunable mixing parameter μ",
+      "Run modularity-, flow- and inference-based community detection algorithms",
+      "Evaluate partitions with normalized mutual information and adjusted Rand index",
+      "Understand the resolution limit of modularity",
+      "Design fair, reproducible algorithm benchmarks with multiple seeds"
+    ],
+    "difficulty": "advanced",
+    "disciplineIds": [
+      "discipline-computational-network-science",
+      "discipline-computational-graph-theory",
+      "discipline-algorithm-engineering"
+    ],
+    "methodIds": [
+      "method-network-modeling",
+      "method-statistical-inference",
+      "method-machine-learning"
+    ],
+    "mathPrerequisiteIds": [
+      "math-graph-theory",
+      "math-probability-theory",
+      "math-information-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-networkx",
+      "tool-igraph",
+      "tool-graph-tool",
+      "tool-pandas"
+    ],
+    "datasets": [
+      "Synthetic LFR benchmark graphs (networkx.LFR_benchmark_graph) with μ from 0.1 to 0.7",
+      "Zachary's karate club network as a small sanity check"
+    ],
+    "steps": [
+      "Generate LFR graphs across mixing parameters and sizes with fixed degree and community-size exponents",
+      "Run Louvain and Leiden (igraph), Infomap, label propagation and nested SBM inference (graph-tool)",
+      "Compute NMI and ARI against ground truth for each run, repeating over seeds",
+      "Plot accuracy versus μ and identify each method's breakdown point",
+      "Demonstrate the resolution limit with a ring of small cliques",
+      "Record runtime scaling with graph size and summarize recommendations"
+    ],
+    "expectedResults": "All methods succeed at low mixing; accuracy collapses at different μ values, with flow- and inference-based methods often more robust; modularity methods merge small cliques in the ring-of-cliques test.",
+    "metrics": [
+      "Normalized mutual information",
+      "Adjusted Rand index",
+      "Runtime",
+      "Variance across seeds"
+    ],
+    "extensions": [
+      "Add overlapping-community algorithms and benchmarks",
+      "Test on temporal networks with evolving communities",
+      "Compare against graph-neural-network clustering"
+    ],
+    "industryRelevance": "Community detection is used for customer segmentation, fraud-ring discovery, protein-complex identification and organizing large knowledge graphs.",
+    "industryIds": [
+      "industry-financial-services",
+      "industry-social-media",
+      "industry-biotechnology"
+    ],
+    "effort": "15–25 hours",
+    "keywords": [
+      "community detection",
+      "LFR benchmark",
+      "modularity",
+      "Infomap",
+      "stochastic block model"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-network-percolation-robustness",
+    "slug": "network-percolation-robustness",
+    "title": "Network Robustness and Percolation Under Attack",
+    "description": "Measure how random failures and targeted attacks fragment different network types, connect the results to percolation theory, and test simple strategies for making networks more robust.",
+    "problemStatement": "The internet survives random router failures yet could be vulnerable to attacks on hubs. How quickly does the giant component collapse under different removal strategies, and can rewiring help?",
+    "learningOutcomes": [
+      "Simulate node and edge percolation and track the giant component",
+      "Compare random failure with degree- and betweenness-based attacks",
+      "Relate critical thresholds to the Molloy–Reed criterion",
+      "Use efficient union–find algorithms for percolation sweeps",
+      "Evaluate robustness-improving rewiring"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": [
+      "discipline-computational-percolation-theory",
+      "discipline-computational-network-science",
+      "discipline-computational-infrastructure-networks"
+    ],
+    "methodIds": [
+      "method-network-modeling",
+      "method-monte-carlo-simulation"
+    ],
+    "mathPrerequisiteIds": [
+      "math-graph-theory",
+      "math-probability-theory",
+      "math-combinatorics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-networkx",
+      "tool-networkit",
+      "tool-numpy",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "Synthetic Erdős–Rényi and Barabási–Albert networks",
+      "SNAP autonomous-systems (as-733 or as-Skitter) internet topology graphs",
+      "OpenFlights airport–route network"
+    ],
+    "steps": [
+      "Implement removal sequences: random, initial-degree, adaptive-degree and adaptive-betweenness",
+      "Use a union–find (Newman–Ziff) algorithm to compute giant-component size along each sequence",
+      "Plot S(f) versus removed fraction f for each network and strategy",
+      "Compare measured thresholds with the Molloy–Reed prediction for random failures",
+      "Compute the robustness index R (area under S(f))",
+      "Apply degree-preserving rewiring that increases assortativity and re-measure R"
+    ],
+    "expectedResults": "Scale-free networks tolerate random failure well but fragment rapidly under hub attacks; adaptive attacks are more damaging than static ones; assortative rewiring raises robustness against attacks.",
+    "metrics": [
+      "Critical removal fraction",
+      "Robustness index R",
+      "Assortativity coefficient before and after rewiring"
+    ],
+    "extensions": [
+      "Study interdependent networks where failures propagate between layers",
+      "Add geographic correlation to failures (e.g., regional outages)",
+      "Use cost-weighted removal to model realistic attacker budgets"
+    ],
+    "industryRelevance": "Robustness analysis guides design of telecommunications backbones, airline hub networks, power grids and supply networks.",
+    "industryIds": [
+      "industry-telecommunications",
+      "industry-airlines",
+      "industry-cybersecurity"
+    ],
+    "effort": "10–15 hours",
+    "keywords": [
+      "percolation",
+      "network robustness",
+      "targeted attack",
+      "giant component",
+      "Molloy–Reed"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-cellular-automata-explorer",
+    "slug": "cellular-automata-explorer",
+    "title": "Cellular Automata Explorer: From Rule 30 to the Game of Life",
+    "description": "Implement elementary one-dimensional cellular automata and Conway's Game of Life, catalog their behaviors, and measure simple statistics that distinguish ordered, periodic and complex rules.",
+    "problemStatement": "Very simple update rules on a grid of cells can produce gliders, chaos and even universal computation. How can we classify rules by the patterns they produce?",
+    "learningOutcomes": [
+      "Encode elementary cellular-automaton rules as 8-bit lookup tables",
+      "Implement 2D Life-like automata efficiently with convolution",
+      "Recognize Wolfram's four behavior classes",
+      "Measure density, entropy and compressibility as complexity indicators",
+      "Experiment with pattern files from community catalogs"
+    ],
+    "difficulty": "beginner",
+    "disciplineIds": [
+      "discipline-computational-artificial-life",
+      "discipline-computational-emergence",
+      "discipline-computational-complexity-science"
+    ],
+    "methodIds": [
+      "method-cellular-automata",
+      "method-information-theory",
+      "method-scientific-visualization"
+    ],
+    "mathPrerequisiteIds": [
+      "math-discrete-mathematics",
+      "math-probability-theory"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-matplotlib",
+      "tool-golly"
+    ],
+    "datasets": [
+      "Synthetic random initial conditions; standard Life patterns in RLE format (gliders, guns, oscillators) bundled with Golly"
+    ],
+    "steps": [
+      "Implement all 256 elementary rules and render space–time diagrams",
+      "Compute spatial entropy and compressed size (zlib) of each diagram after transients",
+      "Cluster the 256 rules by these statistics and compare with Wolfram classes",
+      "Implement Game of Life with scipy.signal.convolve2d and toroidal boundaries",
+      "Load classic patterns (glider gun) and verify their period",
+      "Track population density over time from random soups and explore other Life-like rules (e.g., HighLife)"
+    ],
+    "expectedResults": "Rules such as 30 show high entropy and low compressibility, rule 110 shows localized structures, and the Game of Life random soups decay to a low-density mixture of still lifes, oscillators and gliders.",
+    "metrics": [
+      "Spatial entropy",
+      "Compression ratio",
+      "Steady-state density",
+      "Correct period of known oscillators"
+    ],
+    "extensions": [
+      "Search for new oscillators with a genetic algorithm",
+      "Implement a continuous-state automaton such as Lenia",
+      "Use Golly to explore large engineered patterns"
+    ],
+    "industryRelevance": "Cellular automata underlie models of traffic, wildfire spread, urban growth and crystal growth, and are a classic way to teach emergence and parallel computation.",
+    "industryIds": [
+      "industry-education",
+      "industry-scientific-research"
+    ],
+    "effort": "6–10 hours",
+    "keywords": [
+      "cellular automata",
+      "Game of Life",
+      "Rule 30",
+      "emergence",
+      "complexity"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "project-airline-route-network-analysis",
+    "slug": "airline-route-network-analysis",
+    "title": "Global Airline Route Network Analysis",
+    "description": "Build the worldwide airport–route network from open data and analyze hubs, shortest itineraries, regional communities and the vulnerability of the network to the closure of major hubs.",
+    "problemStatement": "Which airports are the true connectors of global air travel, how many flights separate two random cities, and what happens to connectivity if a major hub closes?",
+    "learningOutcomes": [
+      "Load and clean real-world relational data into a graph",
+      "Compute degree, betweenness and closeness centrality and interpret differences",
+      "Compute shortest paths and the hop-distance distribution",
+      "Detect geographic communities",
+      "Visualize networks on a map projection"
+    ],
+    "difficulty": "beginner",
+    "disciplineIds": [
+      "discipline-computational-transportation-science",
+      "discipline-spatial-network-science",
+      "discipline-computational-network-science"
+    ],
+    "methodIds": [
+      "method-network-modeling",
+      "method-scientific-visualization",
+      "method-spatial-modeling"
+    ],
+    "mathPrerequisiteIds": [
+      "math-graph-theory",
+      "math-statistics"
+    ],
+    "toolIds": [
+      "tool-python",
+      "tool-pandas",
+      "tool-networkx",
+      "tool-cartopy",
+      "tool-matplotlib"
+    ],
+    "datasets": [
+      "OpenFlights airports and routes data (openflights.org), noting that the routes snapshot is historical"
+    ],
+    "steps": [
+      "Load airports and routes, drop routes with missing airport codes and build a directed graph",
+      "Compute degree, betweenness and closeness and list the top airports under each",
+      "Compute the distribution of minimum number of flights between airport pairs in the largest component",
+      "Detect communities and color airports on a world map with Cartopy",
+      "Remove the top hubs one at a time and measure the change in average path length and component sizes",
+      "Write a short interpretation of why betweenness highlights some medium-size airports that bridge regions"
+    ],
+    "expectedResults": "A heavy-tailed degree distribution, most airport pairs reachable in a few flights, communities that broadly align with continents, and some regional gateway airports with betweenness far above what their degree suggests.",
+    "metrics": [
+      "Average shortest path (hops)",
+      "Diameter",
+      "Modularity",
+      "Largest component size after hub removal"
+    ],
+    "extensions": [
+      "Weight edges by great-circle distance and compute fastest-geodesic itineraries",
+      "Combine with population data to estimate passenger-flow potential",
+      "Simulate spread of an infection seeded at one airport"
+    ],
+    "industryRelevance": "Airlines and airports use route-network analysis for network planning and hub strategy, and public-health agencies use it to assess international spread risk.",
+    "industryIds": [
+      "industry-airlines",
+      "industry-transportation",
+      "industry-public-health"
+    ],
+    "effort": "8–12 hours",
+    "keywords": [
+      "air transport network",
+      "OpenFlights",
+      "centrality",
+      "hubs",
+      "geospatial network"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  }
+]

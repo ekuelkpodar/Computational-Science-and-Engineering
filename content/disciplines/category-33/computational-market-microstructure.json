@@ -1,0 +1,319 @@
+{
+  "id": "discipline-computational-market-microstructure",
+  "slug": "computational-market-microstructure",
+  "name": "Computational market microstructure",
+  "aliases": [
+    "High-frequency market analysis",
+    "Electronic market modeling"
+  ],
+  "primaryCategoryId": "category-33",
+  "categoryIds": [
+    "category-33"
+  ],
+  "summary": "Computational market microstructure models how trading rules, order books and trader behavior form prices and liquidity, using high-frequency data, stochastic order-flow models and market simulators.",
+  "beginnerExplanation": "When you click 'buy' on a stock, your order meets sell orders waiting in an exchange's order book, and the price you pay depends on who is waiting and how much they offer. Market microstructure studies these mechanics: how bid and ask prices are set, why big orders move prices, how fast traders provide or withdraw liquidity, and how exchange rules affect fairness and crashes. Computers are essential because modern markets generate billions of messages a day, and simulations let researchers and regulators test rule changes before using them.",
+  "technicalExplanation": "The field models price formation at the level of individual orders. Theory includes inventory models (Ho–Stoll, Avellaneda–Stoikov stochastic control for market making), information models (Glosten–Milgrom sequential trade, Kyle's strategic insider with linear impact λ) and limit-order-book equilibria. Empirical work reconstructs order books from exchange message feeds (ITCH, MBO data), measures spreads, depth, order imbalance, realized volatility and price impact, and documents regularities such as long memory in order signs and the square-root impact law. Statistical models include Poisson and queue-reactive order-flow models, multivariate Hawkes processes for self- and cross-excitation, and propagator models of transient impact. Optimal execution (Almgren–Chriss, Obizhaeva–Wang) and market making are solved as stochastic control problems via HJB equations or reinforcement learning. Agent-based and discrete-event LOB simulators with matching-engine fidelity test strategies and market-design changes (tick sizes, batch auctions, speed bumps, circuit breakers). Data challenges include nanosecond timestamps, fragmentation across venues and hidden liquidity.",
+  "studies": "Order-level price formation, liquidity, transaction costs, the behavior of market makers and high-frequency traders, and the effects of trading rules and market design.",
+  "uses": [
+    "Estimating transaction costs and market impact for institutional trading",
+    "Designing market-making and execution algorithms",
+    "Evaluating market-design changes such as tick sizes and auction mechanisms",
+    "Surveillance for manipulation such as spoofing and layering",
+    "Analyzing flash crashes and liquidity withdrawal"
+  ],
+  "problemsSolved": [
+    "Large orders moving prices against the trader",
+    "Inventory and adverse-selection risk faced by liquidity providers",
+    "Predicting the effect of new exchange rules before deployment",
+    "Detecting manipulative order patterns in massive message streams"
+  ],
+  "buildIdeas": [
+    "Reconstruct a limit order book from public sample message data and compute spread, depth and imbalance",
+    "Fit a bivariate Hawkes process to buy and sell market-order arrivals",
+    "Implement Avellaneda–Stoikov market making in a simulated order book and study inventory risk",
+    "Simulate a zero-intelligence order book and compare spreads with real data"
+  ],
+  "inputs": [
+    "Order-book message data (adds, cancels, executions)",
+    "Trade and quote (TAQ) data",
+    "Exchange matching rules and fee schedules",
+    "Execution records with parent-order identifiers"
+  ],
+  "outputs": [
+    "Liquidity metrics (spreads, depth, resilience)",
+    "Price-impact and transaction-cost models",
+    "Optimal quoting and execution schedules",
+    "Simulated market outcomes under alternative rules",
+    "Surveillance alerts"
+  ],
+  "howItWorks": {
+    "inputs": "High-frequency message data and market rules describe trading activity.",
+    "model": "Order flow and price formation are modeled with stochastic processes, game-theoretic models or agent-based simulators.",
+    "processing": "Models are estimated on data and used to optimize strategies via stochastic control or to run counterfactual market-design experiments.",
+    "outputs": "Outputs are validated against realized costs, order-book statistics and historical stress episodes."
+  },
+  "conceptIds": [
+    "concept-limit-order-book",
+    "concept-bid-ask-spread",
+    "concept-market-impact",
+    "concept-optimal-execution",
+    "concept-hawkes-process",
+    "concept-market-making-model",
+    "concept-zero-intelligence-trader",
+    "concept-stylized-facts-of-asset-returns"
+  ],
+  "mathematicalFoundationIds": [
+    "math-stochastic-processes",
+    "math-stochastic-calculus",
+    "math-control-theory",
+    "math-statistics",
+    "math-game-theory",
+    "math-queueing-theory"
+  ],
+  "algorithms": [
+    "Order-book reconstruction from message feeds",
+    "Maximum-likelihood estimation of Hawkes processes",
+    "HJB solution for market making and execution",
+    "Propagator-model estimation",
+    "Discrete-event matching-engine simulation",
+    "Reinforcement learning for execution"
+  ],
+  "models": [
+    "Kyle model",
+    "Glosten–Milgrom model",
+    "Avellaneda–Stoikov market-making model",
+    "Almgren–Chriss execution model",
+    "Queue-reactive and zero-intelligence order-book models"
+  ],
+  "methodIds": [
+    "method-stochastic-modeling",
+    "method-agent-based-modeling",
+    "method-discrete-event-simulation",
+    "method-control-theory",
+    "method-statistical-inference"
+  ],
+  "industries": [
+    {
+      "id": "industry-investment-management",
+      "explanation": "Institutional investors reduce implementation shortfall by modeling impact and choosing execution schedules."
+    },
+    {
+      "id": "industry-financial-services",
+      "explanation": "Exchanges, brokers and market makers design matching rules, fees and quoting algorithms based on microstructure models."
+    },
+    {
+      "id": "industry-government",
+      "explanation": "Securities regulators analyze high-frequency data to assess market quality, investigate crashes and calibrate rules."
+    },
+    {
+      "id": "industry-banking",
+      "explanation": "Dealer banks' electronic trading desks run market-making and internalization algorithms."
+    }
+  ],
+  "applications": [
+    "Transaction-cost analysis",
+    "Algorithmic execution (VWAP, implementation shortfall)",
+    "Electronic market making",
+    "Market-design and tick-size studies",
+    "Trade surveillance"
+  ],
+  "toolIds": [
+    "tool-pandas",
+    "tool-polars",
+    "tool-numpy",
+    "tool-duckdb",
+    "tool-simpy",
+    "tool-mesa",
+    "tool-pytorch",
+    "tool-cpp"
+  ],
+  "datasets": [
+    "NYSE TAQ data",
+    "LOBSTER limit-order-book data",
+    "Exchange ITCH/MBO message feeds",
+    "Consolidated audit trail data (regulators)"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-finance",
+      "explanation": "Microstructure models supply execution costs and liquidity effects omitted from frictionless pricing models."
+    },
+    {
+      "id": "discipline-agent-based-computational-economics",
+      "explanation": "Agent-based market simulators are a main tool for studying order-book dynamics and market design."
+    },
+    {
+      "id": "discipline-econophysics",
+      "explanation": "Econophysics contributed empirical scaling laws of impact and order flow and statistical order-book models."
+    },
+    {
+      "id": "discipline-computational-portfolio-optimization",
+      "explanation": "Impact models determine transaction-cost penalties in portfolio rebalancing."
+    },
+    {
+      "id": "discipline-computational-mechanism-design",
+      "explanation": "Exchange rules such as auctions and priority rules are mechanisms whose incentives can be analyzed formally."
+    }
+  ],
+  "prerequisites": [
+    "Probability and stochastic processes",
+    "Statistics and econometrics",
+    "Financial markets basics",
+    "Efficient programming for large data"
+  ],
+  "prerequisiteIds": [
+    "math-stochastic-processes",
+    "math-statistics"
+  ],
+  "limitations": [
+    "High-quality order-level data are expensive and often proprietary.",
+    "Models struggle to represent strategic reactions of other traders to one's own orders.",
+    "Market fragmentation and hidden orders mean any single venue's book is an incomplete picture.",
+    "Regime changes from technology or regulation quickly make calibrated models obsolete."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Execution quant",
+    "High-frequency trading researcher",
+    "Market structure analyst",
+    "Exchange product designer",
+    "Market surveillance analyst"
+  ],
+  "computationalRequirements": "Tick data for a single liquid instrument can reach gigabytes per day, requiring columnar storage and efficient compiled code; simulators must process millions of events per second.",
+  "learningResources": [
+    {
+      "title": "Trades, Quotes and Prices: Financial Markets Under the Microscope",
+      "type": "book",
+      "authors": [
+        "Jean-Philippe Bouchaud",
+        "Julius Bonart",
+        "Jonathan Donier",
+        "Martin Gould"
+      ]
+    },
+    {
+      "title": "Algorithmic and High-Frequency Trading",
+      "type": "book",
+      "authors": [
+        "Álvaro Cartea",
+        "Sebastian Jaimungal",
+        "José Penalva"
+      ]
+    },
+    {
+      "title": "Market Microstructure Theory",
+      "type": "book",
+      "authors": [
+        "Maureen O'Hara"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Continuous Auctions and Insider Trading",
+      "authors": [
+        "Albert S. Kyle"
+      ],
+      "type": "article",
+      "year": 1985,
+      "venue": "Econometrica",
+      "doi": "10.2307/1913210",
+      "peerReviewed": true
+    },
+    {
+      "title": "Limit Order Books",
+      "authors": [
+        "Martin D. Gould",
+        "Mason A. Porter",
+        "Stacy Williams",
+        "Mark McDonald",
+        "Daniel J. Fenn",
+        "Sam D. Howison"
+      ],
+      "type": "article",
+      "year": 2013,
+      "venue": "Quantitative Finance",
+      "doi": "10.1080/14697688.2013.803148",
+      "peerReviewed": true
+    },
+    {
+      "title": "Trades, Quotes and Prices: Financial Markets Under the Microscope",
+      "authors": [
+        "Jean-Philippe Bouchaud",
+        "Julius Bonart",
+        "Jonathan Donier",
+        "Martin Gould"
+      ],
+      "type": "book",
+      "year": 2018,
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "The Flash Crash: High-Frequency Trading in an Electronic Market",
+      "authors": [
+        "Andrei Kirilenko",
+        "Albert S. Kyle",
+        "Mehrdad Samadi",
+        "Tugkan Tuzun"
+      ],
+      "type": "article",
+      "year": 2017,
+      "venue": "Journal of Finance",
+      "doi": "10.1111/jofi.12498",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Kyle price impact",
+      "latex": "p_t = p_{t-1} + \\lambda\\,(x_t + u_t)",
+      "description": "Price moves linearly with net order flow from informed (x) and noise (u) traders.",
+      "variables": [
+        {
+          "symbol": "\\lambda",
+          "meaning": "Kyle's lambda (price impact per unit flow)"
+        },
+        {
+          "symbol": "x_t",
+          "meaning": "informed order flow"
+        },
+        {
+          "symbol": "u_t",
+          "meaning": "noise-trader flow"
+        }
+      ]
+    },
+    {
+      "name": "Square-root impact law",
+      "latex": "\\mathcal I(Q)\\approx Y\\sigma\\sqrt{Q/V}",
+      "description": "Average impact of a metaorder of size Q relative to daily volume V.",
+      "variables": [
+        {
+          "symbol": "Y",
+          "meaning": "order-one constant"
+        },
+        {
+          "symbol": "\\sigma",
+          "meaning": "daily volatility"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-simulation",
+    "engine-agent-based-modeling",
+    "engine-statistical",
+    "engine-optimization"
+  ],
+  "keywords": [
+    "order book",
+    "liquidity",
+    "high-frequency trading",
+    "market impact",
+    "execution",
+    "market design"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

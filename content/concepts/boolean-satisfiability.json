@@ -1,0 +1,91 @@
+{
+  "id": "concept-boolean-satisfiability",
+  "slug": "boolean-satisfiability",
+  "name": "Boolean satisfiability problem",
+  "aliases": [],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-automated-reasoning",
+    "discipline-computational-complexity-theory",
+    "discipline-formal-verification"
+  ],
+  "plainDefinition": "The puzzle of deciding whether a set of true/false conditions can all be made true at once by choosing a value for each variable.",
+  "scientificDefinition": "The Boolean satisfiability problem (SAT) asks whether a propositional formula, usually in conjunctive normal form (a conjunction of clauses, each a disjunction of literals), has a satisfying truth assignment. SAT was the first problem proved NP-complete (Cook–Levin), and 3-SAT remains NP-complete.",
+  "purpose": "SAT is a universal target language: hardware verification, planning, scheduling, software testing and cryptanalysis problems are encoded as CNF formulas and handed to highly optimized SAT solvers.",
+  "howItWorks": "Modern solvers combine unit propagation, decision heuristics such as VSIDS, conflict-driven clause learning, non-chronological backjumping, restarts and preprocessing. When a conflict occurs the solver derives a new clause that rules out the faulty partial assignment; if the empty clause is derived the formula is unsatisfiable and the solver can emit a checkable proof.",
+  "whyItMatters": "Although SAT is NP-complete in the worst case, industrial instances with millions of variables are often solved in seconds, making SAT solving one of the most successful applied outcomes of theoretical computer science.",
+  "example": "The formula (x ∨ y) ∧ (¬x ∨ z) ∧ (¬y ∨ ¬z) is satisfied by x = true, y = false, z = true. Adding the unit clauses ¬y and ¬z makes it unsatisfiable: the first clause then forces x = true, the second forces z = true, contradicting ¬z — a solver detects this by unit propagation alone.",
+  "industryIds": [
+    "industry-semiconductor-manufacturing",
+    "industry-software-engineering",
+    "industry-cybersecurity"
+  ],
+  "relatedConceptIds": [
+    "concept-np-completeness",
+    "concept-conflict-driven-clause-learning",
+    "concept-satisfiability-modulo-theories",
+    "concept-resolution-refutation"
+  ],
+  "methodIds": [
+    "method-constraint-programming",
+    "method-symbolic-computation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Conjunctive normal form",
+    "latex": "\\varphi = \\bigwedge_{i=1}^{m} \\Big( \\bigvee_{j=1}^{k_i} \\ell_{ij} \\Big), \\qquad \\ell_{ij} \\in \\{x_1,\\neg x_1,\\dots,x_n,\\neg x_n\\}",
+    "description": "A CNF formula is a conjunction of m clauses, each a disjunction of literals over n Boolean variables.",
+    "variables": [
+      {
+        "symbol": "\\varphi",
+        "meaning": "the formula"
+      },
+      {
+        "symbol": "\\ell_{ij}",
+        "meaning": "literal: a variable or its negation"
+      },
+      {
+        "symbol": "m",
+        "meaning": "number of clauses"
+      },
+      {
+        "symbol": "n",
+        "meaning": "number of variables"
+      }
+    ]
+  },
+  "limitations": "Performance is unpredictable: small crafted formulas (e.g. pigeonhole principles) require exponentially long resolution proofs, and encodings of arithmetic-heavy problems can explode in size; solver success often depends on encoding choices and heuristics rather than guarantees.",
+  "references": [
+    {
+      "title": "Handbook of Satisfiability",
+      "authors": [
+        "Armin Biere",
+        "Marijn Heule",
+        "Hans van Maaren",
+        "Toby Walsh"
+      ],
+      "year": 2009,
+      "type": "book",
+      "publisher": "IOS Press"
+    },
+    {
+      "title": "The complexity of theorem-proving procedures",
+      "authors": [
+        "Stephen A. Cook"
+      ],
+      "year": 1971,
+      "type": "article",
+      "venue": "Proceedings of the Third Annual ACM Symposium on Theory of Computing",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "SAT",
+    "CNF",
+    "SAT solver",
+    "propositional logic"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

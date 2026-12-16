@@ -1,0 +1,71 @@
+{
+  "id": "concept-panel-method",
+  "slug": "panel-method",
+  "name": "Panel method",
+  "aliases": [],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-aerodynamics",
+    "discipline-computational-aircraft-design",
+    "discipline-computational-aeroelasticity"
+  ],
+  "plainDefinition": "A fast way to estimate airflow around a shape by covering its surface with flat patches (panels) and computing how each patch disturbs the surrounding flow.",
+  "scientificDefinition": "Panel methods solve the Laplace equation for incompressible potential flow by distributing singularities (sources, doublets, vortices) on surface panels and determining their strengths from flow-tangency boundary conditions and a Kutta condition at trailing edges; compressibility corrections such as Prandtl–Glauert extend them to subsonic compressible flow.",
+  "purpose": "They give lift, induced drag and pressure distributions in seconds, which makes them ideal for conceptual design, optimization loops and aeroelastic coupling.",
+  "howItWorks": "Each panel carries a singularity whose influence on every collocation point is computed analytically, forming a dense influence-coefficient matrix. Solving it enforces zero normal velocity; wakes are modeled as doublet sheets shed from trailing edges. Surface velocities give pressures by Bernoulli's equation. Viscous effects can be added by coupling with integral boundary-layer methods (as in XFOIL for airfoils).",
+  "whyItMatters": "Their low cost lets designers evaluate thousands of configurations, and they remain the aerodynamic engine of many flight simulators and loads processes.",
+  "example": "XFOIL couples a 2D panel method with a boundary-layer solver to predict airfoil polars, widely used for sailplane and wind-turbine airfoil design.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-renewable-energy",
+    "industry-maritime-transportation"
+  ],
+  "relatedConceptIds": [
+    "concept-kutta-condition",
+    "concept-boundary-element-method",
+    "concept-lift-coefficient",
+    "concept-doublet-lattice-method"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Potential flow problem",
+    "latex": "\\nabla^{2}\\phi=0,\\qquad \\nabla\\phi\\cdot\\mathbf{n}=0\\ \\text{on the body}",
+    "description": "Laplace equation for the velocity potential with flow tangency at the surface.",
+    "variables": [
+      {
+        "symbol": "\\phi",
+        "meaning": "velocity potential (perturbation)"
+      },
+      {
+        "symbol": "\\mathbf{n}",
+        "meaning": "surface normal"
+      }
+    ]
+  },
+  "limitations": "Inviscid, irrotational assumptions miss separation, stall and viscous drag; shocks at transonic speed are beyond basic panel methods.",
+  "references": [
+    {
+      "title": "Low-Speed Aerodynamics",
+      "authors": [
+        "Joseph Katz",
+        "Allen Plotkin"
+      ],
+      "year": 2001,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "potential flow",
+    "vortex panels",
+    "source panels",
+    "XFOIL"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

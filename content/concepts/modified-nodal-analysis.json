@@ -1,0 +1,89 @@
+{
+  "id": "concept-modified-nodal-analysis",
+  "slug": "modified-nodal-analysis",
+  "name": "Modified nodal analysis",
+  "aliases": [
+    "MNA"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-circuit-analysis"
+  ],
+  "plainDefinition": "The standard recipe circuit simulators use to turn a circuit diagram into a set of equations, by writing current balance at each connection point and adding extra equations for voltage sources and coils.",
+  "scientificDefinition": "Modified nodal analysis (Ho, Ruehli and Brennan, 1975) formulates circuit equations with node voltages plus the branch currents of voltage sources, inductors and other non-admittance elements as unknowns, combining Kirchhoff's current law at every non-ground node with the constitutive equations of those elements; element contributions are added to the system matrix by simple 'stamps'.",
+  "purpose": "It handles any circuit element, including ideal voltage sources and controlled sources, in a systematic way that is easy to automate, and it is the formulation used by SPICE and nearly all circuit simulators.",
+  "howItWorks": "The simulator scans the netlist and, for each element, adds its stamp: a resistor adds conductances to four entries, a current source adds to the right-hand side, a voltage source adds a row and column linking its terminal voltages to a new current unknown. Nonlinear devices contribute linearized conductance stamps and equivalent currents at each Newton iteration, and capacitors and inductors contribute companion-model stamps during transient analysis. The resulting sparse system is solved by LU factorization.",
+  "whyItMatters": "Its simplicity and generality made automatic simulation of arbitrary circuits possible and underpin every analog design flow.",
+  "example": "For a circuit with a 5 V source driving two resistors in series to ground, MNA has three unknowns: the two node voltages and the source current, and solving the 3×3 system gives the divider voltage and the current drawn.",
+  "industryIds": [
+    "industry-electronics",
+    "industry-semiconductor-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-kirchhoffs-circuit-laws",
+    "concept-companion-model",
+    "concept-newton-raphson-method",
+    "concept-differential-algebraic-equations"
+  ],
+  "methodIds": [
+    "method-linear-algebra",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "MNA system structure",
+    "latex": "\\begin{bmatrix} \\mathbf{G} & \\mathbf{B} \\\\ \\mathbf{C} & \\mathbf{D} \\end{bmatrix} \\begin{bmatrix} \\mathbf{v} \\\\ \\mathbf{i} \\end{bmatrix} = \\begin{bmatrix} \\mathbf{i}_s \\\\ \\mathbf{e}_s \\end{bmatrix}",
+    "description": "Nodal conductance matrix augmented with incidence of voltage-defined branches whose currents are additional unknowns.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{G}",
+        "meaning": "nodal conductance matrix"
+      },
+      {
+        "symbol": "\\mathbf{B}, \\mathbf{C}",
+        "meaning": "incidence of voltage sources and inductors"
+      },
+      {
+        "symbol": "\\mathbf{D}",
+        "meaning": "coefficients for controlled sources"
+      },
+      {
+        "symbol": "\\mathbf{v}",
+        "meaning": "node voltages"
+      },
+      {
+        "symbol": "\\mathbf{i}",
+        "meaning": "currents of voltage-defined branches"
+      },
+      {
+        "symbol": "\\mathbf{i}_s, \\mathbf{e}_s",
+        "meaning": "source currents and voltages"
+      }
+    ]
+  },
+  "limitations": "The MNA matrix is generally unsymmetric and can be singular for topologically ill-posed circuits (floating nodes, loops of voltage sources), requiring checks or small conductances to ground.",
+  "references": [
+    {
+      "title": "The modified nodal approach to network analysis",
+      "authors": [
+        "Chung-Wen Ho",
+        "Albert E. Ruehli",
+        "Pierce A. Brennan"
+      ],
+      "year": 1975,
+      "type": "article",
+      "venue": "IEEE Transactions on Circuits and Systems",
+      "peerReviewed": true,
+      "doi": "10.1109/TCS.1975.1084079"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "SPICE",
+    "circuit equations",
+    "element stamps",
+    "nodal analysis"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

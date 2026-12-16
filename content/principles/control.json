@@ -1,0 +1,142 @@
+{
+  "id": "principle-control",
+  "slug": "control",
+  "name": "Control",
+  "icon": "SlidersHorizontal",
+  "summary": "Control is the deliberate manipulation of a system's inputs, using information about its state, to steer it toward desired behavior.",
+  "explanation": "Control theory provides a general framework for making systems behave as desired despite disturbances and uncertainty. Its central ideas include controllability (whether inputs can steer the system to any state), observability (whether the state can be inferred from outputs), feedback versus feedforward control, optimal control (minimizing a cost over time, e.g. the linear-quadratic regulator and Pontryagin's maximum principle), model predictive control (repeatedly solving finite-horizon optimizations), robust and adaptive control, and stochastic control. Originally developed for mechanical and electrical systems, these ideas now apply to chemical plants, aircraft, robots, power grids, drug dosing, epidemic interventions, monetary policy and the training of AI agents. Reinforcement learning can be viewed as data-driven optimal control. Control also exists in nature, where organisms regulate internal variables and behavior, inspiring the field of cybernetics.",
+  "applications": [
+    {
+      "domain": "Engineering",
+      "title": "Flight control systems",
+      "disciplineId": "discipline-computational-flight-dynamics",
+      "modeled": "Stabilizing and guiding aircraft or drones through commanded maneuvers.",
+      "systemRepresentation": "Six-degree-of-freedom rigid-body dynamics with aerodynamic models; state-feedback, gain-scheduled or model predictive controllers.",
+      "changesOverTime": "Attitude, velocity and position follow commanded trajectories while rejecting gusts.",
+      "assumptions": "Accurate aerodynamic models over the flight envelope, measured or estimated states, actuator limits respected.",
+      "sharedProperties": "Feedback, controllability and optimal control are reused in medicine and economics.",
+      "analogyBreaksDown": "Aircraft dynamics are well characterized and certifiable; biological and social plants are poorly modeled and may respond strategically to control actions."
+    },
+    {
+      "domain": "Medicine",
+      "title": "Closed-loop drug dosing and artificial pancreas",
+      "disciplineId": "discipline-computational-pharmacometrics",
+      "modeled": "Automatic insulin delivery or anesthesia dosing based on measured patient response.",
+      "systemRepresentation": "Pharmacokinetic-pharmacodynamic models with model predictive control using continuous glucose or depth-of-anesthesia measurements.",
+      "changesOverTime": "Drug concentrations and physiological responses are adjusted continuously.",
+      "assumptions": "Patient model adequately captures dynamics; sensor delays known; safety constraints enforced.",
+      "sharedProperties": "Model predictive control and feedback identical to industrial process control.",
+      "analogyBreaksDown": "Patients differ widely and change with meals, exercise and illness; safety and ethical constraints restrict experimentation in ways that industrial plants do not."
+    },
+    {
+      "domain": "Public health",
+      "title": "Optimal control of epidemics",
+      "disciplineId": "discipline-computational-disease-modeling",
+      "modeled": "Timing and intensity of interventions such as vaccination or distancing to minimize harm.",
+      "systemRepresentation": "Compartmental epidemic models with control inputs; optimal control via Pontryagin's principle or dynamic programming.",
+      "changesOverTime": "Infection levels respond to interventions over weeks and months.",
+      "assumptions": "Model parameters known, interventions have predictable effects, objective weights health and economic costs.",
+      "sharedProperties": "Optimal control formulation and trade-offs between control effort and outcome, as in engineering.",
+      "analogyBreaksDown": "Population compliance is uncertain and adapts, objectives involve contested value judgments, and the 'plant' is a society, not a machine."
+    },
+    {
+      "domain": "Economics",
+      "title": "Monetary policy rules",
+      "disciplineId": "discipline-computational-macroeconomics",
+      "modeled": "How central banks set interest rates to stabilize inflation and output.",
+      "systemRepresentation": "Macroeconomic models with policy rules (e.g. Taylor rule) or optimal policy derived from loss functions.",
+      "changesOverTime": "Interest rates respond to inflation and output gaps; the economy adjusts with lags.",
+      "assumptions": "Stable model relationships, observable gaps, credible commitment.",
+      "sharedProperties": "Feedback rules with gains on deviations from targets, analogous to PID control.",
+      "analogyBreaksDown": "Agents form expectations about policy, so announcing a rule changes the system (expectations channel), and measurement of key states such as the output gap is highly uncertain."
+    },
+    {
+      "domain": "Robotics",
+      "title": "Motion control of robot manipulators",
+      "disciplineId": "discipline-computational-robot-dynamics",
+      "modeled": "Accurate tracking of trajectories by robot arms interacting with objects.",
+      "systemRepresentation": "Rigid multibody dynamics with joint actuators; computed-torque, impedance or learning-based controllers.",
+      "changesOverTime": "Joint angles and end-effector positions follow planned paths while contact forces are regulated.",
+      "assumptions": "Known kinematics and inertia parameters, reliable sensing, bounded disturbances.",
+      "sharedProperties": "Feedback stabilization, feedforward compensation and optimal trajectory control shared with flight control.",
+      "analogyBreaksDown": "Contact and friction introduce discontinuities, and learned controllers may lack the stability guarantees of classical designs."
+    }
+  ],
+  "mathematicalForms": [
+    {
+      "name": "Linear state-space control system",
+      "latex": "\\dot{\\mathbf{x}} = A\\mathbf{x} + B\\mathbf{u}, \\qquad \\mathbf{u} = -K\\mathbf{x}",
+      "description": "Linear plant with state feedback; gain K is chosen to place closed-loop eigenvalues or minimize a quadratic cost.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{x}",
+          "meaning": "state"
+        },
+        {
+          "symbol": "\\mathbf{u}",
+          "meaning": "control input"
+        },
+        {
+          "symbol": "K",
+          "meaning": "feedback gain matrix"
+        }
+      ]
+    },
+    {
+      "name": "Linear-quadratic cost",
+      "latex": "J = \\int_{0}^{\\infty}\\left(\\mathbf{x}^{\\top}Q\\mathbf{x} + \\mathbf{u}^{\\top}R\\mathbf{u}\\right)dt",
+      "description": "Quadratic penalty on state deviation and control effort minimized by the LQR.",
+      "variables": [
+        {
+          "symbol": "Q",
+          "meaning": "state weighting matrix"
+        },
+        {
+          "symbol": "R",
+          "meaning": "control weighting matrix"
+        }
+      ]
+    },
+    {
+      "name": "PID control law",
+      "latex": "u(t) = K_p e(t) + K_i\\int_0^t e(\\tau)\\,d\\tau + K_d\\frac{de}{dt}",
+      "description": "Proportional-integral-derivative feedback on the tracking error, the most widely used industrial controller.",
+      "variables": [
+        {
+          "symbol": "e(t)",
+          "meaning": "error between set point and output"
+        },
+        {
+          "symbol": "K_p, K_i, K_d",
+          "meaning": "controller gains"
+        }
+      ]
+    }
+  ],
+  "caution": "The same feedback and optimal-control equations steer aircraft, insulin pumps, epidemics, economies and robots, but only engineered plants have well-characterized dynamics and passive responses. Patients vary, populations adapt to interventions and economic agents anticipate policy, so formally identical control laws can behave very differently and carry ethical stakes that engineering analogies hide.",
+  "relatedPrincipleIds": [
+    "principle-feedback",
+    "principle-optimization",
+    "principle-stability",
+    "principle-state",
+    "principle-robustness"
+  ],
+  "methodIds": [
+    "method-control-theory",
+    "method-mathematical-optimization",
+    "method-dynamical-systems",
+    "method-data-assimilation",
+    "method-machine-learning"
+  ],
+  "keywords": [
+    "feedback control",
+    "optimal control",
+    "model predictive control",
+    "controllability",
+    "PID",
+    "cybernetics"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,74 @@
+{
+  "id": "concept-maximum-entropy-phonotactics",
+  "slug": "maximum-entropy-phonotactics",
+  "name": "Maximum-entropy phonotactic model",
+  "aliases": [
+    "MaxEnt phonotactic learner",
+    "Hayes–Wilson learner"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-phonology"
+  ],
+  "plainDefinition": "A statistical model that learns which sound combinations a language likes or avoids from its word list, and then rates how word-like new made-up words sound.",
+  "scientificDefinition": "A maximum-entropy phonotactic model defines a log-linear probability distribution over possible phonological strings in which each string's probability decreases exponentially with the weighted sum of its violations of constraints over feature-based n-grams; weights are learned by maximizing likelihood of the lexicon, and constraints may be induced greedily.",
+  "purpose": "To model gradient well-formedness judgments of novel words and learn phonotactic grammars from data.",
+  "howItWorks": "Candidate constraints such as *[+sonorant][−sonorant] word-initially are evaluated on every lexicon word. The learner chooses constraints that are violated less often in the lexicon than expected, fits weights by convex optimization, and scores a nonce word by its total weighted violations (harmony).",
+  "whyItMatters": "It connected phonological theory to probabilistic learning and predicts human acceptability ratings better than categorical grammars.",
+  "example": "Trained on English onsets, the model assigns 'blick' a high score, 'bwick' an intermediate score and 'bnick' a very low score, matching speaker ratings.",
+  "industryIds": [
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-optimality-theory",
+    "concept-n-gram-language-model"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "MaxEnt string probability",
+    "latex": "P(x) = \\frac{\\exp(-\\sum_k w_k C_k(x))}{Z}",
+    "description": "Probability of a phonological string x from weighted constraint violations, normalized by Z over all strings.",
+    "variables": [
+      {
+        "symbol": "C_k(x)",
+        "meaning": "violations of constraint k"
+      },
+      {
+        "symbol": "w_k",
+        "meaning": "learned weight"
+      },
+      {
+        "symbol": "Z",
+        "meaning": "normalizing constant"
+      }
+    ]
+  },
+  "limitations": "The normalizing constant requires restricting string length or using finite-state methods; constraint induction is heuristic; results depend on the feature system.",
+  "references": [
+    {
+      "title": "A maximum entropy model of phonotactics and phonotactic learning",
+      "authors": [
+        "Bruce Hayes",
+        "Colin Wilson"
+      ],
+      "year": 2008,
+      "type": "article",
+      "venue": "Linguistic Inquiry",
+      "doi": "10.1162/ling.2008.39.3.379",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "phonotactics",
+    "log-linear model",
+    "nonce words",
+    "gradient acceptability"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

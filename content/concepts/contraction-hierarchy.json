@@ -1,0 +1,56 @@
+{
+  "id": "concept-contraction-hierarchy",
+  "slug": "contraction-hierarchy",
+  "name": "Contraction hierarchy",
+  "aliases": [],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-algorithm-engineering"
+  ],
+  "plainDefinition": "A preprocessing trick for road maps that adds shortcut roads between important junctions so that the fastest route between two places can be found almost instantly.",
+  "scientificDefinition": "Contraction hierarchies are a speed-up technique for shortest-path queries in which vertices are ordered by importance and contracted one at a time, inserting shortcut edges that preserve shortest-path distances; queries then run a bidirectional Dijkstra search that only relaxes edges leading to more important vertices.",
+  "purpose": "They make exact shortest-path queries on continental road networks fast enough for interactive navigation, routing services and logistics optimization.",
+  "howItWorks": "During preprocessing each vertex v is removed in increasing importance order; for every pair of neighbors u, w whose only shortest path runs through v, a shortcut u→w with the combined weight is added. At query time a forward search from the source and a backward search from the target each move only 'upward' in the hierarchy, and they meet at the highest vertex on the shortest path.",
+  "whyItMatters": "They are a showcase of algorithm engineering: plain Dijkstra's algorithm explores millions of vertices per query, whereas engineered preprocessing reduces this to a few hundred while keeping answers exact, enabling routing engines used by navigation and mobility services.",
+  "example": "On a road network of Western Europe with tens of millions of vertices, a contraction-hierarchy query settles only a few hundred vertices and answers in well under a millisecond, compared with seconds for unaccelerated Dijkstra.",
+  "industryIds": [
+    "industry-logistics",
+    "industry-transportation",
+    "industry-smart-cities"
+  ],
+  "relatedConceptIds": [
+    "concept-amortized-analysis",
+    "concept-big-o-notation"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-mathematical-optimization"
+  ],
+  "limitations": "Preprocessing must be redone or repaired when edge weights change (for example with live traffic), which motivated customizable variants; the worst-case number of shortcuts is not bounded well on graphs without road-network-like hierarchy.",
+  "references": [
+    {
+      "title": "Exact routing in large road networks using contraction hierarchies",
+      "authors": [
+        "Robert Geisberger",
+        "Peter Sanders",
+        "Dominik Schultes",
+        "Christian Vetter"
+      ],
+      "year": 2012,
+      "type": "article",
+      "venue": "Transportation Science",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "route planning",
+    "shortest path",
+    "Dijkstra",
+    "road networks",
+    "preprocessing"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

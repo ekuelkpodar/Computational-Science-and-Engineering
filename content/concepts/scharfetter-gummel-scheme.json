@@ -1,0 +1,88 @@
+{
+  "id": "concept-scharfetter-gummel-scheme",
+  "slug": "scharfetter-gummel-scheme",
+  "name": "Scharfetter–Gummel scheme",
+  "aliases": [
+    "Exponential fitting scheme",
+    "SG discretization"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-electronics"
+  ],
+  "plainDefinition": "A special formula for calculating electric current between neighboring grid points in a semiconductor simulation that stays accurate even when carrier densities change by many orders of magnitude over tiny distances.",
+  "scientificDefinition": "The Scharfetter–Gummel discretization approximates the drift–diffusion current density between two mesh nodes by assuming constant current and field along the edge, solving the resulting 1D ODE exactly to obtain an exponentially fitted flux expressed through the Bernoulli function B(x) = x/(eˣ − 1) of the normalized potential difference; it is the standard edge flux in box-method (finite volume) device simulators.",
+  "purpose": "Naive central differences produce oscillations and negative carrier densities unless meshes are impractically fine; Scharfetter–Gummel gives stable, positivity-preserving solutions on realistic meshes.",
+  "howItWorks": "For an edge between nodes i and j with potential difference Δψ in units of the thermal voltage, the electron current is J = (qD/h)[n_j B(Δψ) − n_i B(−Δψ)], which reduces to pure diffusion when Δψ → 0 and to upwinded drift for large |Δψ|. Assembled over control volumes, these fluxes form the continuity equations solved together with Poisson's equation by Newton's method. Generalizations handle Fermi–Dirac statistics, heterostructures and energy-transport models.",
+  "whyItMatters": "Essentially every commercial and academic TCAD device simulator uses the Scharfetter–Gummel scheme or a variant.",
+  "example": "In a p–n junction where electron density drops by ten orders of magnitude across the depletion region, the Scharfetter–Gummel flux yields a smooth, physically correct profile on a mesh of only a few dozen points across the junction.",
+  "industryIds": [
+    "industry-semiconductor-manufacturing",
+    "industry-electronics",
+    "industry-renewable-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-drift-diffusion-model",
+    "concept-finite-volume-method",
+    "concept-newton-raphson-method"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Scharfetter–Gummel electron flux",
+    "latex": "J_{n,ij} = \\frac{q D_n}{h_{ij}}\\left[n_j\\, B\\!\\left(\\frac{\\psi_j - \\psi_i}{V_T}\\right) - n_i\\, B\\!\\left(\\frac{\\psi_i - \\psi_j}{V_T}\\right)\\right], \\qquad B(x) = \\frac{x}{e^x - 1}",
+    "description": "Exponentially fitted current between nodes i and j using the Bernoulli function of the normalized potential difference.",
+    "variables": [
+      {
+        "symbol": "J_{n,ij}",
+        "meaning": "electron current density along edge ij"
+      },
+      {
+        "symbol": "D_n",
+        "meaning": "electron diffusivity"
+      },
+      {
+        "symbol": "h_{ij}",
+        "meaning": "edge length"
+      },
+      {
+        "symbol": "n_i, n_j",
+        "meaning": "electron densities at the nodes"
+      },
+      {
+        "symbol": "\\psi",
+        "meaning": "electrostatic potential"
+      },
+      {
+        "symbol": "V_T",
+        "meaning": "thermal voltage kT/q"
+      }
+    ]
+  },
+  "limitations": "It assumes constant field and current along each edge and is first-order accurate; anisotropic meshes and non-Delaunay triangulations can produce errors or loss of positivity.",
+  "references": [
+    {
+      "title": "Large-signal analysis of a silicon Read diode oscillator",
+      "authors": [
+        "D. L. Scharfetter",
+        "H. K. Gummel"
+      ],
+      "year": 1969,
+      "type": "article",
+      "venue": "IEEE Transactions on Electron Devices",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "TCAD",
+    "finite volume",
+    "drift-diffusion",
+    "Bernoulli function"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

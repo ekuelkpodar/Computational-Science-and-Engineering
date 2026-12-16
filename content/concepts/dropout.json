@@ -1,0 +1,89 @@
+{
+  "id": "concept-dropout",
+  "slug": "dropout",
+  "name": "Dropout",
+  "aliases": [
+    "Monte Carlo dropout"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-deep-learning",
+    "discipline-probabilistic-artificial-intelligence"
+  ],
+  "plainDefinition": "A training method that randomly switches off a fraction of a neural network's units at each step, forcing the network not to rely too heavily on any single unit.",
+  "scientificDefinition": "Dropout multiplies each unit's activation by an independent Bernoulli(1−p) mask during training (with rescaling by 1/(1−p)), which approximately trains an exponential ensemble of thinned subnetworks that share weights; at test time the full network is used. Monte Carlo dropout keeps the masks at inference to approximate Bayesian predictive uncertainty.",
+  "purpose": "It is a simple, effective regularizer that reduces overfitting in large fully connected and recurrent networks.",
+  "howItWorks": "At each training step, every hidden unit is dropped with probability p, commonly 0.1–0.5, so the network must spread information redundantly. Because a different random subnetwork is trained each step, co-adaptation of units is discouraged. At inference all units are active and activations are correctly scaled. Running several stochastic forward passes at inference gives a spread of predictions that can be used as an uncertainty estimate.",
+  "whyItMatters": "It improves generalization cheaply and provides a practical route to uncertainty estimates in deep learning.",
+  "example": "In a network predicting material properties from composition, MC dropout with 50 stochastic forward passes yields a predictive standard deviation that flags compositions far from the training data as uncertain.",
+  "industryIds": [
+    "industry-artificial-intelligence",
+    "industry-materials-science"
+  ],
+  "relatedConceptIds": [
+    "concept-regularization",
+    "concept-overfitting",
+    "concept-bayesian-neural-network"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-uncertainty-quantification"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Inverted dropout",
+    "latex": "\\tilde{\\mathbf h} = \\frac{\\mathbf m\\odot\\mathbf h}{1-p},\\qquad m_j\\sim\\mathrm{Bernoulli}(1-p)",
+    "description": "Activations are randomly masked and rescaled during training.",
+    "variables": [
+      {
+        "symbol": "\\mathbf m",
+        "meaning": "random binary mask"
+      },
+      {
+        "symbol": "p",
+        "meaning": "drop probability"
+      },
+      {
+        "symbol": "\\mathbf h",
+        "meaning": "layer activations"
+      }
+    ]
+  },
+  "limitations": "Dropout slows convergence, interacts poorly with batch normalization in some architectures, and MC-dropout uncertainties are often poorly calibrated compared with ensembles.",
+  "references": [
+    {
+      "title": "Dropout: a simple way to prevent neural networks from overfitting",
+      "authors": [
+        "Nitish Srivastava",
+        "Geoffrey Hinton",
+        "Alex Krizhevsky",
+        "Ilya Sutskever",
+        "Ruslan Salakhutdinov"
+      ],
+      "year": 2014,
+      "type": "article",
+      "venue": "Journal of Machine Learning Research",
+      "peerReviewed": true
+    },
+    {
+      "title": "Dropout as a Bayesian approximation: representing model uncertainty in deep learning",
+      "authors": [
+        "Yarin Gal",
+        "Zoubin Ghahramani"
+      ],
+      "year": 2016,
+      "type": "article",
+      "venue": "Proceedings of the 33rd International Conference on Machine Learning (ICML)",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "regularization",
+    "MC dropout",
+    "ensemble",
+    "uncertainty"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

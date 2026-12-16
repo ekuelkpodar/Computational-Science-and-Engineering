@@ -1,0 +1,241 @@
+{
+  "id": "method-control-theory",
+  "number": 20,
+  "slug": "control-theory",
+  "name": "Control theory",
+  "icon": "Gauge",
+  "definition": "Control theory designs feedback laws that steer dynamical systems toward desired behavior despite disturbances and uncertainty, using models of the plant to guarantee stability, performance and robustness.",
+  "whatItDoes": "Control methods measure a system's output, compare it with a reference and compute inputs that drive the error down. Classical control uses transfer functions, PID loops and frequency-response tools (Bode, Nyquist); state-space control uses pole placement, linear–quadratic regulators and Kalman filters; robust control (H-infinity) guarantees performance under model uncertainty; model predictive control repeatedly solves an optimization over a receding horizon while respecting constraints; and nonlinear and adaptive control handle strongly nonlinear or changing plants. Computational tools make it possible to design, simulate and verify these controllers before deployment.",
+  "whenToUse": [
+    "A physical or process system must track setpoints or trajectories automatically (temperature, speed, attitude, concentration)",
+    "Disturbances and model uncertainty must be rejected with guaranteed stability margins",
+    "Constraints on actuators and states must be respected while optimizing performance (MPC)",
+    "State variables must be estimated from noisy, incomplete sensors"
+  ],
+  "whenNotToUse": [
+    "No dynamic model can be obtained and the system cannot be safely experimented on for identification",
+    "The decision problem is one-off and static rather than a repeated feedback loop",
+    "Feedback delays are so long relative to dynamics that open-loop planning or scheduling is more effective"
+  ],
+  "requiredData": [
+    "Dynamic model of the plant (from physics or system identification)",
+    "Sensor and actuator specifications, including noise and limits",
+    "Performance specifications (settling time, overshoot, bandwidth, cost weights)",
+    "Disturbance and uncertainty characterization"
+  ],
+  "assumptions": [
+    "The model captures the dominant dynamics in the bandwidth of interest",
+    "The system is controllable and observable (or stabilizable and detectable)",
+    "Sampling rate and computation time are fast enough for digital implementation"
+  ],
+  "mathematicalFoundationIds": [
+    "math-control-theory",
+    "math-ordinary-differential-equations",
+    "math-linear-algebra",
+    "math-complex-analysis",
+    "math-optimization-theory",
+    "math-stochastic-processes"
+  ],
+  "costConsiderations": "Linear controller synthesis (LQR via Riccati equations, H-infinity via LMIs) costs O(n^3) in state dimension and is done offline. Model predictive control solves a quadratic or nonlinear program at every sampling instant, so real-time feasibility drives solver choice (explicit MPC, warm-started QP, code generation with CasADi or acados). Kalman filtering costs O(n^3) per step for covariance updates; large-scale estimation uses ensemble or reduced-order variants.",
+  "outputs": [
+    "Controller gains or control laws",
+    "Closed-loop simulations and step responses",
+    "Stability margins and robustness certificates",
+    "State estimates with covariance",
+    "Real-time control code"
+  ],
+  "applications": [
+    "Flight control and autopilots for aircraft and drones",
+    "Process control of chemical reactors and distillation columns with MPC",
+    "Robot arm and legged locomotion control",
+    "Automotive cruise control, ABS and battery management",
+    "Grid frequency regulation and power electronics converters",
+    "Insulin dosing in artificial pancreas systems"
+  ],
+  "industryIds": [
+    "industry-aerospace",
+    "industry-automotive",
+    "industry-robotics",
+    "industry-chemicals",
+    "industry-electricity",
+    "industry-industrial-manufacturing",
+    "industry-medical-devices"
+  ],
+  "toolIds": [
+    "tool-casadi",
+    "tool-scipy",
+    "tool-matlab",
+    "tool-drake",
+    "tool-ros-2",
+    "tool-openmodelica",
+    "tool-mujoco",
+    "tool-julia"
+  ],
+  "educationalExamples": [
+    "Tune a PID controller for a simulated DC motor and observe the effect of each gain on overshoot",
+    "Design an LQR controller to balance an inverted pendulum on a cart",
+    "Implement a Kalman filter to track a moving object from noisy position measurements"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-pid-control",
+      "name": "PID control",
+      "description": "Combines proportional, integral and derivative actions on the error signal; tuned by Ziegler–Nichols, relay auto-tuning or optimization, and used in the vast majority of industrial loops.",
+      "useCase": "Single-loop regulation of temperature, pressure, flow and speed"
+    },
+    {
+      "id": "algorithm-pole-placement",
+      "name": "State feedback by pole placement",
+      "description": "Chooses a gain matrix K so that closed-loop eigenvalues of A - BK are at desired locations, using Ackermann's formula or robust algorithms.",
+      "useCase": "Shaping transient response of controllable linear systems"
+    },
+    {
+      "id": "algorithm-linear-quadratic-regulator",
+      "name": "Linear–quadratic regulator",
+      "description": "Minimizes an infinite-horizon quadratic cost of state deviation and control effort; the optimal gain follows from the algebraic Riccati equation.",
+      "useCase": "Optimal stabilization of aircraft, satellites and balancing robots",
+      "complexity": "O(n^3) Riccati solve"
+    },
+    {
+      "id": "algorithm-kalman-filter",
+      "name": "Kalman filter",
+      "description": "Recursive optimal estimator for linear Gaussian systems combining model prediction with measurements; extended and unscented variants handle nonlinearity.",
+      "useCase": "Navigation, tracking, sensor fusion"
+    },
+    {
+      "id": "algorithm-model-predictive-control",
+      "name": "Model predictive control",
+      "description": "At each sample solves a finite-horizon constrained optimal control problem, applies the first input and repeats, explicitly handling constraints.",
+      "useCase": "Chemical processes, autonomous driving, building energy management"
+    },
+    {
+      "id": "algorithm-h-infinity-robust-control",
+      "name": "H-infinity robust control",
+      "description": "Minimizes the worst-case gain from disturbances to errors over uncertainty, synthesized via Riccati equations or linear matrix inequalities.",
+      "useCase": "Systems with significant model uncertainty such as flexible structures"
+    },
+    {
+      "id": "algorithm-system-identification",
+      "name": "System identification",
+      "description": "Estimates dynamic models (ARX, state-space via subspace methods, prediction-error methods) from input–output experiments.",
+      "useCase": "Obtaining control-oriented models of plants"
+    },
+    {
+      "id": "algorithm-adaptive-control",
+      "name": "Adaptive control",
+      "description": "Adjusts controller parameters online using model-reference or self-tuning schemes as plant dynamics change.",
+      "useCase": "Aircraft across flight envelopes, varying loads"
+    },
+    {
+      "id": "algorithm-frequency-domain-loop-shaping",
+      "name": "Frequency-domain analysis and loop shaping",
+      "description": "Uses Bode and Nyquist plots to assess gain and phase margins and shape the open-loop transfer function for robustness.",
+      "useCase": "Classical controller design and verification"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-dynamical-systems",
+    "method-mathematical-optimization",
+    "method-signal-processing",
+    "method-data-assimilation",
+    "method-digital-twins",
+    "method-system-dynamics"
+  ],
+  "equations": [
+    {
+      "name": "Linear state-space model",
+      "latex": "\\dot{\\mathbf{x}} = A\\mathbf{x} + B\\mathbf{u}, \\qquad \\mathbf{y} = C\\mathbf{x} + D\\mathbf{u}",
+      "description": "Standard representation of linear time-invariant systems used for state feedback, estimation and optimal control.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{x}",
+          "meaning": "state"
+        },
+        {
+          "symbol": "\\mathbf{u}",
+          "meaning": "control input"
+        },
+        {
+          "symbol": "\\mathbf{y}",
+          "meaning": "measured output"
+        },
+        {
+          "symbol": "A,B,C,D",
+          "meaning": "system matrices"
+        }
+      ]
+    },
+    {
+      "name": "PID control law",
+      "latex": "u(t) = K_p e(t) + K_i \\int_0^t e(\\tau)\\, d\\tau + K_d \\frac{de(t)}{dt}",
+      "description": "The control signal combines terms proportional to the current error, its accumulated integral and its rate of change.",
+      "variables": [
+        {
+          "symbol": "e",
+          "meaning": "tracking error"
+        },
+        {
+          "symbol": "K_p, K_i, K_d",
+          "meaning": "proportional, integral and derivative gains"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Feedback Systems: An Introduction for Scientists and Engineers",
+      "authors": [
+        "Karl Johan Åström",
+        "Richard M. Murray"
+      ],
+      "year": 2008,
+      "type": "book",
+      "publisher": "Princeton University Press"
+    },
+    {
+      "title": "A New Approach to Linear Filtering and Prediction Problems",
+      "authors": [
+        "R. E. Kalman"
+      ],
+      "year": 1960,
+      "type": "article",
+      "venue": "Journal of Basic Engineering",
+      "peerReviewed": true,
+      "doi": "10.1115/1.3662552"
+    },
+    {
+      "title": "Model Predictive Control: Theory, Computation, and Design",
+      "authors": [
+        "James B. Rawlings",
+        "David Q. Mayne",
+        "Moritz M. Diehl"
+      ],
+      "year": 2017,
+      "type": "book",
+      "publisher": "Nob Hill Publishing"
+    },
+    {
+      "title": "Multivariable Feedback Control: Analysis and Design",
+      "authors": [
+        "Sigurd Skogestad",
+        "Ian Postlethwaite"
+      ],
+      "year": 2005,
+      "type": "book",
+      "publisher": "Wiley"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "feedback",
+    "PID",
+    "LQR",
+    "Kalman filter",
+    "MPC",
+    "robust control",
+    "stability"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

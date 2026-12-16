@@ -1,0 +1,91 @@
+{
+  "id": "concept-global-gradient-algorithm",
+  "slug": "global-gradient-algorithm",
+  "name": "Global gradient algorithm",
+  "aliases": [
+    "GGA",
+    "Todini–Pilati method",
+    "EPANET hydraulic solver"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-hydraulic-engineering"
+  ],
+  "plainDefinition": "The method used by water-network software to work out the pressure at every junction and the flow in every pipe at once, by repeatedly improving a guess until all the pipes and junctions balance.",
+  "scientificDefinition": "The global gradient algorithm (Todini–Pilati, 1988) solves the steady-state hydraulics of looped pressurized pipe networks by applying Newton–Raphson iteration simultaneously to the nodal mass-balance and link energy (head-loss) equations, eliminating flows to obtain a symmetric positive-definite linear system for nodal heads at each iteration.",
+  "purpose": "It is fast and robust for networks with tens of thousands of pipes, pumps and valves and is the solver inside EPANET, the de facto standard for water distribution modeling.",
+  "howItWorks": "Unknowns are pipe flows Q and junction heads H. Head loss in each link follows Hazen–Williams, Darcy–Weisbach or Chezy–Manning laws, linearized around the current flows. Block elimination yields the head-update equations (A21 D⁻¹ A12) H = F, solved with sparse Cholesky factorization, after which flows are updated explicitly. Iterations continue until flow changes fall below a tolerance. Extended-period simulation repeats the solve at each time step with tank levels and controls updated between steps.",
+  "whyItMatters": "Planning, operation, leak management and water-quality modeling of distribution networks worldwide depend on this algorithm.",
+  "example": "A city network of 20,000 pipes converges in under ten Newton iterations, giving pressures at every customer node for the morning peak demand and identifying zones that fall below the 20 m minimum service pressure.",
+  "industryIds": [
+    "industry-water-and-wastewater",
+    "industry-smart-cities"
+  ],
+  "relatedConceptIds": [
+    "concept-newton-raphson-method",
+    "concept-water-hammer",
+    "concept-manning-equation"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-linear-algebra",
+    "method-network-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Newton update for heads in the global gradient algorithm",
+    "latex": "\\left(\\mathbf{A}_{21}\\mathbf{N}^{-1}\\mathbf{A}_{11}^{\\prime -1}\\mathbf{A}_{12}\\right)\\mathbf{H}^{k+1} = -\\mathbf{A}_{21}\\mathbf{N}^{-1}\\left(\\mathbf{Q}^{k} + \\mathbf{A}_{11}^{\\prime -1}\\mathbf{A}_{10}\\mathbf{H}_0\\right) + \\left(\\mathbf{q} - \\mathbf{A}_{21}\\mathbf{Q}^{k}\\right)",
+    "description": "Symmetric linear system for unknown nodal heads at each iteration, derived by block elimination of the linearized flow equations; flows are then updated from the new heads.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{A}_{12}, \\mathbf{A}_{21}",
+        "meaning": "link–node incidence matrices (transposes)"
+      },
+      {
+        "symbol": "\\mathbf{A}_{11}^{\\prime}",
+        "meaning": "diagonal matrix of head-loss derivatives"
+      },
+      {
+        "symbol": "\\mathbf{N}",
+        "meaning": "diagonal matrix of head-loss exponents"
+      },
+      {
+        "symbol": "\\mathbf{H}",
+        "meaning": "unknown nodal heads"
+      },
+      {
+        "symbol": "\\mathbf{H}_0",
+        "meaning": "fixed heads at reservoirs and tanks"
+      },
+      {
+        "symbol": "\\mathbf{q}",
+        "meaning": "nodal demands"
+      },
+      {
+        "symbol": "\\mathbf{Q}",
+        "meaning": "link flows"
+      }
+    ]
+  },
+  "limitations": "It assumes demand-driven steady hydraulics; pressure-deficient conditions, very small flows near zero and control switching can cause convergence difficulties without special handling.",
+  "references": [
+    {
+      "title": "EPANET 2 Users Manual",
+      "authors": [
+        "Lewis A. Rossman"
+      ],
+      "year": 2000,
+      "type": "report",
+      "publisher": "US Environmental Protection Agency"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "water distribution",
+    "EPANET",
+    "pipe networks",
+    "Newton-Raphson"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

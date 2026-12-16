@@ -1,0 +1,93 @@
+{
+  "id": "concept-catastrophic-forgetting",
+  "slug": "catastrophic-forgetting",
+  "name": "Catastrophic forgetting",
+  "aliases": [
+    "Catastrophic interference"
+  ],
+  "conceptType": "phenomenon",
+  "parentDisciplineIds": [
+    "discipline-artificial-general-intelligence-research",
+    "discipline-deep-learning"
+  ],
+  "plainDefinition": "The tendency of a neural network to abruptly lose what it learned about an old task when it is trained on a new one.",
+  "scientificDefinition": "Catastrophic forgetting (catastrophic interference) is the rapid degradation of performance on previously learned tasks when a network's shared parameters are updated by gradient descent on data from a new task without access to old data; continual-learning methods counter it with regularization of important weights (elastic weight consolidation), replay of stored or generated examples, and parameter isolation or expansion.",
+  "purpose": "Overcoming it is necessary for agents and models that must learn continually over a lifetime, a hallmark of general intelligence.",
+  "howItWorks": "Because the same weights encode all tasks, gradients for a new task move weights that were important for old ones. Elastic weight consolidation adds a quadratic penalty, weighted by the Fisher information, that anchors weights important to previous tasks. Replay methods interleave a buffer of old examples. Architectural methods freeze or allocate separate subnetworks or adapters per task.",
+  "whyItMatters": "It limits updating deployed models with new data and is a key gap between machine and human learning.",
+  "example": "A network trained to classify digits 0–4 and then only on digits 5–9 typically loses most of its ability to recognize 0–4, unless it rehearses a small stored sample of the earlier digits.",
+  "industryIds": [
+    "industry-artificial-intelligence",
+    "industry-robotics",
+    "industry-healthcare"
+  ],
+  "relatedConceptIds": [
+    "concept-transfer-learning",
+    "concept-meta-learning",
+    "concept-regularization"
+  ],
+  "methodIds": [
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Elastic weight consolidation penalty",
+    "latex": "\\mathcal L(\\theta)=\\mathcal L_B(\\theta)+\\sum_i\\frac{\\lambda}{2}F_i\\big(\\theta_i-\\theta_{A,i}^{*}\\big)^2",
+    "description": "Train on task B while anchoring parameters important to task A, weighted by Fisher information F_i.",
+    "variables": [
+      {
+        "symbol": "\\theta_{A}^{*}",
+        "meaning": "parameters after learning task A"
+      },
+      {
+        "symbol": "F_i",
+        "meaning": "diagonal Fisher information for parameter i"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "importance of the old task"
+      }
+    ]
+  },
+  "limitations": "Mitigations trade plasticity for stability, replay raises privacy and storage issues, and most benchmarks use artificial task sequences unlike real nonstationary data.",
+  "references": [
+    {
+      "title": "Overcoming catastrophic forgetting in neural networks",
+      "authors": [
+        "James Kirkpatrick",
+        "Razvan Pascanu",
+        "Neil Rabinowitz",
+        "Joel Veness",
+        "Guillaume Desjardins",
+        "Andrei A. Rusu"
+      ],
+      "year": 2017,
+      "type": "article",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "doi": "10.1073/pnas.1611835114",
+      "peerReviewed": true
+    },
+    {
+      "title": "Catastrophic interference in connectionist networks: the sequential learning problem",
+      "authors": [
+        "Michael McCloskey",
+        "Neal J. Cohen"
+      ],
+      "year": 1989,
+      "type": "article",
+      "venue": "Psychology of Learning and Motivation",
+      "doi": "10.1016/S0079-7421(08)60536-8",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "continual learning",
+    "lifelong learning",
+    "catastrophic interference",
+    "EWC",
+    "replay"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

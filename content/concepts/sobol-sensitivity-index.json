@@ -1,0 +1,77 @@
+{
+  "id": "concept-sobol-sensitivity-index",
+  "slug": "sobol-sensitivity-index",
+  "name": "Sobol sensitivity index",
+  "aliases": [
+    "Sobol indices",
+    "Variance-based sensitivity index"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-systems-analysis"
+  ],
+  "plainDefinition": "A number between 0 and 1 telling you what share of the uncertainty in a model's result is caused by one particular uncertain input.",
+  "scientificDefinition": "Sobol indices arise from the ANOVA (Hoeffding–Sobol) decomposition of a square-integrable function of independent inputs: the first-order index S_i = Var(E[Y|X_i])/Var(Y) measures the main effect of X_i, while the total-effect index S_Ti = E[Var(Y|X_~i)]/Var(Y) includes all interactions involving X_i.",
+  "purpose": "They rank uncertain inputs by importance so analysts know which uncertainties to reduce and which inputs can be fixed.",
+  "howItWorks": "Generate two independent sample matrices of inputs, form hybrid matrices that swap one column at a time, and run the model on all of them. Estimators such as Saltelli's or Jansen's combine the outputs to compute first-order and total indices for every input; bootstrapping gives confidence intervals. Polynomial chaos or Gaussian-process surrogates can supply indices analytically to save model runs.",
+  "whyItMatters": "Variance-based indices capture nonlinear effects and interactions that local derivatives or one-at-a-time tests miss.",
+  "example": "In a groundwater-contamination model, the total Sobol index of hydraulic conductivity is 0.7 while porosity's is 0.05, so field investigation should focus on conductivity.",
+  "industryIds": [
+    "industry-environmental-services",
+    "industry-energy",
+    "industry-aerospace",
+    "industry-pharmaceuticals"
+  ],
+  "relatedConceptIds": [
+    "concept-latin-hypercube-sampling",
+    "concept-design-of-experiments",
+    "concept-surrogate-model"
+  ],
+  "methodIds": [
+    "method-uncertainty-quantification",
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Total-effect index",
+    "latex": "S_{T_i} = \\frac{\\mathbb{E}_{X_{\\sim i}}\\big[\\operatorname{Var}_{X_i}(Y \\mid X_{\\sim i})\\big]}{\\operatorname{Var}(Y)}",
+    "description": "Expected remaining variance when all inputs except X_i are fixed, normalized by total variance; captures X_i's main effect plus all its interactions.",
+    "variables": [
+      {
+        "symbol": "S_{T_i}",
+        "meaning": "total-effect index of input i"
+      },
+      {
+        "symbol": "X_{\\sim i}",
+        "meaning": "all inputs except X_i"
+      },
+      {
+        "symbol": "Y",
+        "meaning": "model output"
+      }
+    ]
+  },
+  "limitations": "Classical Sobol indices assume independent inputs and summarize variance only, which may not reflect tail risk; estimation requires many model evaluations, typically N(d+2).",
+  "references": [
+    {
+      "title": "Global sensitivity indices for nonlinear mathematical models and their Monte Carlo estimates",
+      "authors": [
+        "I. M. Sobol'"
+      ],
+      "year": 2001,
+      "type": "article",
+      "venue": "Mathematics and Computers in Simulation",
+      "doi": "10.1016/S0378-4754(00)00270-6",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "global sensitivity analysis",
+    "variance decomposition",
+    "total-effect index",
+    "Saltelli"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

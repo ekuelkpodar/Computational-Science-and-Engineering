@@ -1,0 +1,211 @@
+{
+  "id": "method-process-mining",
+  "number": 37,
+  "slug": "process-mining",
+  "name": "Process mining",
+  "icon": "Workflow",
+  "definition": "Process mining discovers, monitors and improves real processes by extracting knowledge from event logs recorded by information systems, bridging data mining and business process modeling.",
+  "whatItDoes": "Every ERP, hospital or workflow system records events—case identifier, activity, timestamp, resource. Process mining turns these logs into process models (Petri nets, BPMN, directly-follows graphs) that show how work actually flows, checks conformance between observed behavior and prescribed models, and enhances models with performance information such as waiting times, bottlenecks and rework loops. Predictive and object-centric extensions forecast case outcomes and handle processes involving several interacting object types (orders, items, deliveries).",
+  "whenToUse": [
+    "Event logs with case IDs, activities and timestamps are available from operational systems",
+    "The actual execution of a process is unknown or differs from documentation",
+    "Bottlenecks, compliance violations or rework loops must be identified objectively",
+    "Process redesign or automation must be justified with evidence"
+  ],
+  "whenNotToUse": [
+    "No reliable event data exist, or case identifiers cannot be reconstructed",
+    "Processes are unstructured knowledge work where every case is unique, producing uninterpretable 'spaghetti' models",
+    "Simulation of hypothetical future processes with no historical analog (use discrete-event simulation instead)"
+  ],
+  "requiredData": [
+    "Event logs (case ID, activity, timestamp; optionally resource and attributes), e.g. in XES or OCEL format",
+    "Reference process models for conformance checking",
+    "Organizational data on resources and costs"
+  ],
+  "assumptions": [
+    "Logged events correctly reflect real activities and are complete for each case",
+    "Case notion is well defined (or object-centric methods are used)",
+    "Timestamps are accurate and consistently recorded across systems"
+  ],
+  "mathematicalFoundationIds": [
+    "math-graph-theory",
+    "math-formal-languages-and-automata",
+    "math-discrete-mathematics",
+    "math-statistics",
+    "math-optimization-theory"
+  ],
+  "costConsiderations": "Discovery algorithms such as the inductive miner run in polynomial time in log size and are fast for millions of events; conformance checking with optimal alignments requires A* search per trace variant and can be exponential, so approximations and decomposition are used. Data extraction and log preparation from enterprise systems often dominate effort.",
+  "outputs": [
+    "Discovered process models (Petri nets, BPMN, process trees)",
+    "Conformance and fitness metrics with deviation reports",
+    "Performance maps with waiting and service times",
+    "Variant analyses and social networks of handovers",
+    "Predictions of remaining time or outcome"
+  ],
+  "applications": [
+    "Purchase-to-pay and order-to-cash analysis in ERP systems",
+    "Hospital patient pathway analysis and clinical guideline conformance",
+    "Auditing and compliance checking in banking and insurance",
+    "Manufacturing execution and logistics flow analysis",
+    "Customer journey analysis in digital services"
+  ],
+  "industryIds": [
+    "industry-enterprise-technology",
+    "industry-hospitals",
+    "industry-banking",
+    "industry-insurance",
+    "industry-business-consulting",
+    "industry-logistics",
+    "industry-government"
+  ],
+  "toolIds": [
+    "tool-pm4py",
+    "tool-prom",
+    "tool-pandas",
+    "tool-python",
+    "tool-duckdb"
+  ],
+  "educationalExamples": [
+    "Discover a directly-follows graph from a small loan application log in PM4Py and identify the most common variant",
+    "Check conformance of a hospital event log against a guideline Petri net and list deviating cases",
+    "Compute average waiting times between activities and highlight the bottleneck"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-alpha-algorithm",
+      "name": "Alpha algorithm",
+      "description": "The first process discovery algorithm, deriving a Petri net from causal, parallel and choice relations among activities in the log.",
+      "useCase": "Teaching foundations of process discovery"
+    },
+    {
+      "id": "algorithm-inductive-miner",
+      "name": "Inductive miner",
+      "description": "Recursively splits the log by detecting cuts in the directly-follows graph, producing sound block-structured process trees, with infrequent-behavior filtering.",
+      "useCase": "Robust discovery of sound models from real logs",
+      "complexity": "Polynomial in log size"
+    },
+    {
+      "id": "algorithm-heuristics-miner",
+      "name": "Heuristics miner",
+      "description": "Uses frequency-based dependency measures to build models resilient to noise and infrequent behavior.",
+      "useCase": "Noisy logs from real information systems"
+    },
+    {
+      "id": "algorithm-directly-follows-graph-discovery",
+      "name": "Directly-follows graph discovery",
+      "description": "Builds a weighted graph of how often one activity immediately follows another, filtered for readability.",
+      "useCase": "Fast exploratory process maps in commercial tools"
+    },
+    {
+      "id": "algorithm-token-based-replay",
+      "name": "Token-based replay conformance",
+      "description": "Replays traces on a Petri net, counting missing and remaining tokens to compute fitness.",
+      "useCase": "Quick conformance assessment"
+    },
+    {
+      "id": "algorithm-alignment-based-conformance",
+      "name": "Alignment-based conformance checking",
+      "description": "Computes optimal alignments between traces and model runs with A* search, pinpointing exact deviations.",
+      "useCase": "Precise compliance diagnostics",
+      "complexity": "Exponential worst case per trace variant"
+    },
+    {
+      "id": "algorithm-performance-enhancement",
+      "name": "Performance analysis and enhancement",
+      "description": "Annotates models with time, frequency and resource statistics to reveal bottlenecks and rework.",
+      "useCase": "Process improvement and capacity planning"
+    },
+    {
+      "id": "algorithm-predictive-process-monitoring",
+      "name": "Predictive process monitoring",
+      "description": "Predicts next activities, remaining time or outcomes of running cases using sequence models such as LSTMs or gradient boosting.",
+      "useCase": "Operational alerts and proactive intervention"
+    },
+    {
+      "id": "algorithm-object-centric-process-mining",
+      "name": "Object-centric process mining",
+      "description": "Analyzes logs where events relate to multiple object types, avoiding convergence and divergence problems of flattening to a single case notion.",
+      "useCase": "Order-to-cash processes involving orders, items and deliveries"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-discrete-event-simulation",
+    "method-machine-learning",
+    "method-network-modeling",
+    "method-knowledge-representation",
+    "method-digital-twins"
+  ],
+  "equations": [
+    {
+      "name": "Token-replay fitness",
+      "latex": "\\mathrm{fitness} = \\tfrac{1}{2}\\left(1 - \\frac{m}{c}\\right) + \\tfrac{1}{2}\\left(1 - \\frac{r}{p}\\right)",
+      "description": "Fitness combines the fraction of tokens that did not have to be artificially created and the fraction that were not left behind during replay.",
+      "variables": [
+        {
+          "symbol": "m",
+          "meaning": "missing tokens"
+        },
+        {
+          "symbol": "c",
+          "meaning": "consumed tokens"
+        },
+        {
+          "symbol": "r",
+          "meaning": "remaining tokens"
+        },
+        {
+          "symbol": "p",
+          "meaning": "produced tokens"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Process Mining: Data Science in Action",
+      "authors": [
+        "Wil M. P. van der Aalst"
+      ],
+      "year": 2016,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Workflow mining: discovering process models from event logs",
+      "authors": [
+        "Wil van der Aalst",
+        "Ton Weijters",
+        "Laura Maruster"
+      ],
+      "year": 2004,
+      "type": "article",
+      "venue": "IEEE Transactions on Knowledge and Data Engineering",
+      "peerReviewed": true,
+      "doi": "10.1109/TKDE.2004.47"
+    },
+    {
+      "title": "Conformance Checking: Relating Processes and Models",
+      "authors": [
+        "Josep Carmona",
+        "Boudewijn van Dongen",
+        "Andreas Solti",
+        "Matthias Weidlich"
+      ],
+      "year": 2018,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "event logs",
+    "process discovery",
+    "conformance checking",
+    "Petri nets",
+    "BPMN",
+    "bottleneck analysis"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

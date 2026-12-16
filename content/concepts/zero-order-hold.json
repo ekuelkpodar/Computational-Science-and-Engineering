@@ -1,0 +1,62 @@
+{
+  "id": "concept-zero-order-hold",
+  "slug": "zero-order-hold",
+  "name": "Zero-order hold",
+  "aliases": [
+    "ZOH",
+    "Sample-and-hold"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-mechatronics",
+    "discipline-computational-cyber-physical-systems"
+  ],
+  "plainDefinition": "The way a digital controller keeps each output value constant until the next computation, turning numbers into a staircase signal.",
+  "scientificDefinition": "A zero-order hold (ZOH) reconstructs a continuous-time signal from samples by holding each value constant over the sampling interval; for a linear plant ẋ = Ax + Bu with ZOH input and sampling period T, the exact discrete model is x_{k+1} = e^{AT}x_k + (∫₀ᵀ e^{Aσ}dσ)B u_k.",
+  "purpose": "It is the standard model for converting continuous controllers and plants into discrete-time equivalents for embedded implementation.",
+  "howItWorks": "Compute the matrix exponential of the augmented matrix [[A, B],[0, 0]]T to get Φ and Γ. In the frequency domain the ZOH adds a delay of roughly T/2 and a sinc-shaped gain, reducing phase margin.",
+  "whyItMatters": "Ignoring ZOH effects leads to controllers that are stable in continuous-time design but oscillate or destabilize when implemented digitally.",
+  "example": "A motor speed loop designed with 60° phase margin loses about 9° at 1 kHz sampling and a 50 Hz crossover, because the hold delay of half a sample is 0.5 ms.",
+  "industryIds": [
+    "industry-automotive",
+    "industry-electronics",
+    "industry-robotics"
+  ],
+  "relatedConceptIds": [
+    "concept-networked-control-system",
+    "concept-transfer-function",
+    "concept-pulse-width-modulation",
+    "concept-state-space-representation"
+  ],
+  "methodIds": [
+    "method-control-theory",
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "ZOH discretization",
+    "latex": "\\Phi = e^{AT},\\qquad \\Gamma = \\int_0^{T} e^{A\\sigma}\\,d\\sigma\\; B,\\qquad x_{k+1} = \\Phi x_k + \\Gamma u_k",
+    "description": "Exact discrete-time model of a linear plant driven through a zero-order hold.",
+    "variables": [
+      {
+        "symbol": "A, B",
+        "meaning": "continuous-time system matrices"
+      },
+      {
+        "symbol": "T",
+        "meaning": "sampling period"
+      }
+    ]
+  },
+  "limitations": "Exact only for piecewise-constant inputs; computation delay, jitter and quantization add further discrepancies.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "discretization",
+    "sampled-data",
+    "digital control",
+    "matrix exponential"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

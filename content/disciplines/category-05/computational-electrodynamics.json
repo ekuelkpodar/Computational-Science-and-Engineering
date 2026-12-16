@@ -1,0 +1,289 @@
+{
+  "id": "discipline-computational-electrodynamics",
+  "slug": "computational-electrodynamics",
+  "name": "Computational electrodynamics",
+  "acronym": "CEM",
+  "aliases": [
+    "Computational electromagnetics",
+    "Numerical electromagnetics"
+  ],
+  "primaryCategoryId": "category-05",
+  "categoryIds": [
+    "category-05"
+  ],
+  "summary": "Computational electrodynamics solves Maxwell's equations numerically to predict how electromagnetic fields radiate, scatter, propagate and interact with materials and devices.",
+  "beginnerExplanation": "Radio, Wi-Fi, microwaves, radar and light are all electromagnetic waves governed by Maxwell's four equations. For a real antenna in a phone, a stealth aircraft or a chip full of tiny wires, those equations cannot be solved by hand. Computational electrodynamics chops space into a fine grid or the object's surface into small patches and calculates how the electric and magnetic fields change from one moment to the next. Engineers watch waves bounce, bend and leak in the simulation to improve antenna range, reduce interference between circuits, or check how much radio energy a human head absorbs.",
+  "technicalExplanation": "Three solver families dominate. The finite-difference time-domain (FDTD) method discretizes Maxwell's curl equations on a staggered Yee lattice with leapfrog time stepping, giving second-order accuracy, explicit updates bounded by the Courant–Friedrichs–Lewy condition, and broadband results from a single run via Fourier transform. Frequency-domain finite element methods use curl-conforming Nédélec edge elements to avoid spurious modes and handle complex geometries and materials, producing large sparse indefinite systems that need specialized preconditioners. Integral-equation methods (method of moments with Rao–Wilton–Glisson basis functions on surface meshes) solve EFIE/MFIE/CFIE formulations for radiation and scattering from conductors, accelerated by the multilevel fast multipole algorithm to O(N log N). Open boundaries are truncated with perfectly matched layers; dispersive media use auxiliary differential equations (Drude, Lorentz, Debye) and recursive convolution. Discontinuous Galerkin time-domain, transmission-line matrix and hybrid FEM–BEM methods complete the toolbox, and verification uses canonical Mie scattering and waveguide solutions.",
+  "studies": "Electromagnetic fields and waves in the presence of conductors, dielectrics, magnetic and dispersive materials: radiation from sources, scattering, guided propagation, resonance, coupling and absorption.",
+  "uses": [
+    "Designing antennas, waveguides and microwave circuits",
+    "Predicting radar cross section and scattering from vehicles and aircraft",
+    "Assessing electromagnetic compatibility and signal integrity on boards and chips",
+    "Computing specific absorption rate of radio energy in human tissue",
+    "Modeling MRI coils and medical hyperthermia applicators"
+  ],
+  "problemsSolved": [
+    "Unwanted coupling and interference between circuits and cables",
+    "Poor antenna efficiency and bandwidth in compact devices",
+    "Radar detectability of platforms",
+    "Regulatory compliance for human exposure to RF fields"
+  ],
+  "buildIdeas": [
+    "A 2D FDTD solver with a perfectly matched layer that shows a dipole radiating into free space",
+    "A Mie-scattering comparison that validates an FDTD sphere simulation",
+    "A patch-antenna design study using an open-source FEM solver",
+    "A method-of-moments wire-antenna code for computing input impedance versus frequency"
+  ],
+  "inputs": [
+    "Geometry and CAD of conductors and dielectrics",
+    "Material properties (permittivity, permeability, conductivity, dispersion models)",
+    "Sources and excitation ports",
+    "Boundary conditions and frequency range"
+  ],
+  "outputs": [
+    "Electric and magnetic field distributions",
+    "Scattering parameters and input impedance",
+    "Radiation patterns, gain and radar cross section",
+    "Absorbed power density and specific absorption rate"
+  ],
+  "howItWorks": {
+    "inputs": "Geometry, material parameters, excitation sources and frequency or time window define the electromagnetic problem.",
+    "model": "Maxwell's equations in differential (FDTD, FEM) or integral (method of moments) form with constitutive relations for each material.",
+    "processing": "The domain or surface is meshed; fields are updated by explicit time stepping or obtained by solving large sparse or dense linear systems with fast multipole or multigrid acceleration.",
+    "outputs": "Fields are post-processed into S-parameters, far-field patterns, RCS and absorption maps for design decisions."
+  },
+  "conceptIds": [
+    "concept-maxwells-equations",
+    "concept-finite-difference-time-domain-method",
+    "concept-yee-lattice",
+    "concept-perfectly-matched-layer",
+    "concept-cfl-condition"
+  ],
+  "mathematicalFoundationIds": [
+    "math-electromagnetic-theory",
+    "math-partial-differential-equations",
+    "math-vector-calculus",
+    "math-integral-equations",
+    "math-numerical-analysis",
+    "math-linear-algebra"
+  ],
+  "algorithms": [
+    "Yee FDTD leapfrog scheme",
+    "Nédélec edge finite elements",
+    "Method of moments with RWG basis functions",
+    "Multilevel fast multipole algorithm",
+    "Discontinuous Galerkin time domain",
+    "Near-to-far-field transformation"
+  ],
+  "models": [
+    "Maxwell's equations with linear constitutive relations",
+    "Drude and Lorentz dispersive material models",
+    "Perfect electric conductor and surface-impedance boundaries",
+    "Lumped-port and waveguide-port excitation models"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations",
+    "method-linear-algebra",
+    "method-multiphysics-modeling",
+    "method-mathematical-optimization"
+  ],
+  "industries": [
+    {
+      "id": "industry-telecommunications",
+      "explanation": "Base-station and handset antennas, 5G arrays and filters are designed with full-wave solvers because prototypes are slow and coupling effects are hard to measure."
+    },
+    {
+      "id": "industry-electronics",
+      "explanation": "Signal-integrity and EMC analysis of high-speed boards and packages uses electromagnetic simulation to find crosstalk and radiated emissions before fabrication."
+    },
+    {
+      "id": "industry-aerospace",
+      "explanation": "Radar cross-section reduction and antenna placement on aircraft and satellites are evaluated with integral-equation and FDTD solvers on full-platform models."
+    },
+    {
+      "id": "industry-medical-devices",
+      "explanation": "MRI coil design and implant safety assessments compute RF fields and tissue heating in anatomical body models."
+    },
+    {
+      "id": "industry-automotive",
+      "explanation": "Automotive radar sensors and in-vehicle wireless systems are simulated to predict performance behind bumpers and windshields."
+    }
+  ],
+  "applications": [
+    "Antenna and array design",
+    "Radar cross-section prediction",
+    "EMC and signal-integrity analysis",
+    "RF dosimetry and MRI safety",
+    "Microwave filter and waveguide design"
+  ],
+  "toolIds": [
+    "tool-comsol-multiphysics",
+    "tool-ansys",
+    "tool-fenicsx",
+    "tool-numpy",
+    "tool-petsc",
+    "tool-paraview"
+  ],
+  "datasets": [
+    "Canonical validation problems such as Mie scattering from spheres",
+    "Virtual Population (anatomical human body models) used for RF dosimetry"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-optics",
+      "explanation": "Optics is electrodynamics at optical wavelengths, where full-wave solvers give way to beam propagation and ray methods for large domains."
+    },
+    {
+      "id": "discipline-computational-electromagnetics",
+      "explanation": "The engineering discipline of computational electromagnetics applies these Maxwell solvers to device and system design."
+    },
+    {
+      "id": "discipline-computational-plasma-physics",
+      "explanation": "Particle-in-cell plasma codes embed an electromagnetic field solver, often the same Yee FDTD scheme."
+    },
+    {
+      "id": "discipline-computational-photonics",
+      "explanation": "Photonic device modeling uses FDTD and RCWA to design waveguides, gratings and metasurfaces."
+    },
+    {
+      "id": "discipline-numerical-differential-equations",
+      "explanation": "Stability, dispersion and convergence analysis of FDTD and FEM schemes come from numerical PDE theory."
+    }
+  ],
+  "prerequisites": [
+    "Electromagnetic theory at undergraduate level",
+    "Vector calculus and partial differential equations",
+    "Numerical methods for PDEs"
+  ],
+  "prerequisiteIds": [
+    "math-electromagnetic-theory",
+    "math-vector-calculus",
+    "math-partial-differential-equations"
+  ],
+  "limitations": [
+    "FDTD suffers numerical dispersion and staircasing on curved boundaries unless grids are fine or conformal methods are used.",
+    "Electrically large problems (many wavelengths across) quickly exhaust memory and runtime.",
+    "Accurate dispersive and nonlinear material models are often unavailable or poorly characterized.",
+    "Results depend on correct port, boundary and excitation modeling, which is easy to get subtly wrong."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "RF and antenna engineer",
+    "EMC/signal-integrity engineer",
+    "Computational electromagnetics developer",
+    "Photonics engineer"
+  ],
+  "computationalRequirements": "Small 2D problems run on laptops; full 3D platform-scale or broadband simulations need many GB of memory, GPU-accelerated FDTD or parallel fast-multipole solvers.",
+  "learningResources": [
+    {
+      "title": "Computational Electrodynamics: The Finite-Difference Time-Domain Method",
+      "type": "book",
+      "authors": [
+        "Allen Taflove",
+        "Susan C. Hagness"
+      ]
+    },
+    {
+      "title": "The Finite Element Method in Electromagnetics",
+      "type": "book",
+      "authors": [
+        "Jian-Ming Jin"
+      ]
+    },
+    {
+      "title": "Field Computation by Moment Methods",
+      "type": "book",
+      "authors": [
+        "Roger F. Harrington"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Numerical solution of initial boundary value problems involving Maxwell's equations in isotropic media",
+      "authors": [
+        "Kane S. Yee"
+      ],
+      "year": 1966,
+      "type": "article",
+      "venue": "IEEE Transactions on Antennas and Propagation",
+      "doi": "10.1109/TAP.1966.1138693",
+      "peerReviewed": true
+    },
+    {
+      "title": "A perfectly matched layer for the absorption of electromagnetic waves",
+      "authors": [
+        "Jean-Pierre Bérenger"
+      ],
+      "year": 1994,
+      "type": "article",
+      "venue": "Journal of Computational Physics",
+      "doi": "10.1006/jcph.1994.1159",
+      "peerReviewed": true
+    },
+    {
+      "title": "Computational Electrodynamics: The Finite-Difference Time-Domain Method",
+      "authors": [
+        "Allen Taflove",
+        "Susan C. Hagness"
+      ],
+      "year": 2005,
+      "type": "book",
+      "publisher": "Artech House"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Maxwell's curl equations",
+      "latex": "\\nabla\\times\\mathbf{E} = -\\frac{\\partial \\mathbf{B}}{\\partial t}, \\qquad \\nabla\\times\\mathbf{H} = \\mathbf{J} + \\frac{\\partial \\mathbf{D}}{\\partial t}",
+      "description": "Faraday's and Ampère–Maxwell laws, which FDTD discretizes directly in time and space.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{E}, \\mathbf{H}",
+          "meaning": "electric and magnetic field intensities"
+        },
+        {
+          "symbol": "\\mathbf{D}, \\mathbf{B}",
+          "meaning": "electric displacement and magnetic flux density"
+        },
+        {
+          "symbol": "\\mathbf{J}",
+          "meaning": "current density"
+        }
+      ]
+    },
+    {
+      "name": "3D FDTD Courant limit",
+      "latex": "\\Delta t \\le \\frac{1}{c\\sqrt{\\frac{1}{\\Delta x^2}+\\frac{1}{\\Delta y^2}+\\frac{1}{\\Delta z^2}}}",
+      "description": "Stability bound on the time step of the explicit Yee scheme on a uniform grid.",
+      "variables": [
+        {
+          "symbol": "c",
+          "meaning": "speed of light in the medium"
+        },
+        {
+          "symbol": "\\Delta x, \\Delta y, \\Delta z",
+          "meaning": "grid spacings"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-numerical",
+    "engine-simulation",
+    "engine-visualization"
+  ],
+  "keywords": [
+    "Maxwell's equations",
+    "FDTD",
+    "antenna",
+    "radar cross section",
+    "EMC",
+    "method of moments",
+    "finite element"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

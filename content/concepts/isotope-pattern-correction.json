@@ -1,0 +1,72 @@
+{
+  "id": "concept-isotope-pattern-correction",
+  "slug": "isotope-pattern-correction",
+  "name": "Isotope pattern correction",
+  "aliases": [
+    "Deisotoping",
+    "Type-II isotope correction"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-lipidomics",
+    "discipline-computational-metabolomics"
+  ],
+  "plainDefinition": "Removing the overlap caused by naturally heavy atoms, which make each molecule show up as a small family of peaks that can mask its neighbors.",
+  "scientificDefinition": "Isotope pattern correction uses the theoretical isotopic distribution of a molecular formula, derived from natural isotope abundances (chiefly ¹³C), to deisotope spectra (type-I correction, summing the isotope envelope) and to subtract contributions of one species' M+2 isotopologue from another species' monoisotopic peak (type-II correction), and in tracer studies to remove natural abundance from labeling patterns.",
+  "purpose": "It gives accurate quantities when related molecules differ by small mass increments, as for lipids differing by one double bond.",
+  "howItWorks": "For each species, the isotope envelope is computed from its formula (binomial/multinomial over atoms). Starting from the lightest species, predicted M+1 and M+2 intensities are subtracted from overlapping peaks of heavier species, then each species' monoisotopic intensity is scaled up by the fraction of the envelope it represents.",
+  "whyItMatters": "Uncorrected overlap biases shotgun lipidomics quantification, especially for unsaturated species of the same class.",
+  "example": "The M+2 isotope of PC 34:2 lies about 0.009 Da from the monoisotopic peak of PC 34:1 and inflates its intensity unless subtracted.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-biotechnology"
+  ],
+  "relatedConceptIds": [
+    "concept-mass-accuracy",
+    "concept-metabolomic-feature-detection",
+    "concept-lipid-shorthand-nomenclature"
+  ],
+  "methodIds": [
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Probability of the M+1 carbon isotopologue",
+    "latex": "P(M{+}1)\\approx n_C\\,p_{13}(1-p_{13})^{n_C-1}",
+    "description": "Binomial probability that exactly one of n_C carbons is ¹³C, with natural abundance p₁₃ ≈ 0.0107.",
+    "variables": [
+      {
+        "symbol": "n_C",
+        "meaning": "number of carbon atoms"
+      },
+      {
+        "symbol": "p_{13}",
+        "meaning": "natural abundance of carbon-13"
+      }
+    ]
+  },
+  "limitations": "Corrections assume correct formula assignment and accurate peak intensities; errors propagate when overlapping species are misannotated or saturated.",
+  "references": [
+    {
+      "title": "High-throughput quantification of phosphatidylcholine and sphingomyelin by electrospray ionization tandem mass spectrometry coupled with isotope correction algorithm",
+      "authors": [
+        "Gerhard Liebisch",
+        "Bernd Lieser",
+        "Gerd Schmitz"
+      ],
+      "year": 2004,
+      "type": "article",
+      "venue": "Biochimica et Biophysica Acta",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "isotopologue",
+    "deisotoping",
+    "natural abundance",
+    "shotgun lipidomics"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

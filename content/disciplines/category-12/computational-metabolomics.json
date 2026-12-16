@@ -1,0 +1,254 @@
+{
+  "id": "discipline-computational-metabolomics",
+  "slug": "computational-metabolomics",
+  "name": "Computational metabolomics",
+  "aliases": [
+    "Metabolome informatics",
+    "Metabolomics data analysis"
+  ],
+  "primaryCategoryId": "category-12",
+  "categoryIds": [
+    "category-12"
+  ],
+  "summary": "Computational metabolomics processes mass spectrometry and NMR data to detect, identify and quantify the small molecules in biological samples and interpret them through metabolic pathways.",
+  "beginnerExplanation": "Metabolites are the small molecules of life — sugars, amino acids, vitamins, drug breakdown products. Their levels change quickly with diet, disease and medicine, so they are a live snapshot of what a body or a microbe is doing. Instruments produce thousands of signal peaks for each sample, and most are not labeled. Computational metabolomics finds the real peaks, lines them up across samples, guesses which molecule each one is by comparing with reference libraries, and connects changes to biochemical pathways.",
+  "technicalExplanation": "Untargeted LC-MS metabolomics pipelines perform centroiding, chromatographic peak detection (e.g. the centWave algorithm in XCMS), retention-time alignment, correspondence grouping across samples, gap filling and adduct/isotope annotation (CAMERA), producing a feature table of m/z–retention-time pairs. Batch drift is corrected with pooled QC samples using LOESS or random-forest signal correction. Identification is the bottleneck: candidate formulas are derived from accurate mass and isotope patterns, and MS/MS spectra are matched to libraries (MassBank, GNPS, NIST) with cosine similarity or annotated through in silico fragmentation and fingerprint prediction (SIRIUS/CSI:FingerID, MetFrag); confidence is reported using Metabolomics Standards Initiative levels. Molecular networking clusters related spectra. NMR metabolomics instead uses spectral binning, deconvolution and chemical-shift databases. Statistical analysis combines univariate tests with FDR control, multivariate PCA and PLS-DA with proper cross-validation, and pathway or enrichment analysis. Flux analysis with stable-isotope tracers links concentrations to reaction rates through isotopomer models.",
+  "studies": "The complete set of small-molecule metabolites in cells, biofluids and tissues, their concentrations, chemical identities and the metabolic pathways that connect them.",
+  "uses": [
+    "Discovering metabolic biomarkers of disease in blood or urine",
+    "Profiling drug metabolism and toxicity",
+    "Tracing nutrient fluxes with isotope labeling",
+    "Characterizing natural products from plants and microbes",
+    "Monitoring fermentation and bioprocess metabolism"
+  ],
+  "problemsSolved": [
+    "Extracting true compound peaks from noisy, drifting LC-MS signals",
+    "Annotating unknown features without authentic standards",
+    "Correcting batch and instrument drift across long runs",
+    "Relating concentration changes to pathway activity"
+  ],
+  "buildIdeas": [
+    "A peak-picking and alignment notebook comparing two plasma samples",
+    "A spectral cosine-similarity matcher against a public MS/MS library",
+    "A QC-based LOESS drift-correction tool",
+    "A pathway enrichment report for a list of altered metabolites"
+  ],
+  "inputs": [
+    "LC-MS or GC-MS raw data (mzML)",
+    "NMR spectra",
+    "Pooled QC and blank samples",
+    "Spectral and compound libraries",
+    "Sample metadata"
+  ],
+  "outputs": [
+    "Aligned feature intensity tables",
+    "Putative and confirmed metabolite annotations",
+    "Differential metabolite lists",
+    "Molecular networks",
+    "Pathway enrichment and flux estimates"
+  ],
+  "howItWorks": {
+    "inputs": "Raw spectra from many samples plus QC injections and reference spectral libraries.",
+    "model": "Peak-shape models, mass-accuracy and isotope models, spectral similarity scoring and pathway maps.",
+    "processing": "Peak detection, alignment, normalization and drift correction, library matching and multivariate statistics.",
+    "outputs": "Annotated metabolite tables and pathway-level interpretations with stated identification confidence."
+  },
+  "conceptIds": [
+    "concept-metabolomic-feature-detection",
+    "concept-spectral-library-matching",
+    "concept-mass-accuracy",
+    "concept-partial-least-squares-discriminant-analysis",
+    "concept-metabolic-pathway-enrichment",
+    "concept-false-discovery-rate"
+  ],
+  "mathematicalFoundationIds": [
+    "math-statistics",
+    "math-linear-algebra",
+    "math-fourier-analysis",
+    "math-graph-theory"
+  ],
+  "algorithms": [
+    "centWave chromatographic peak detection",
+    "Retention-time alignment by obiwarp dynamic time warping",
+    "Cosine and modified-cosine spectral matching",
+    "PLS-DA with permutation testing",
+    "Isotopologue distribution correction"
+  ],
+  "models": [
+    "Gaussian chromatographic peak model",
+    "Isotope pattern model",
+    "Metabolic network stoichiometry",
+    "Fingerprint prediction models for in silico identification"
+  ],
+  "methodIds": [
+    "method-signal-processing",
+    "method-statistical-inference",
+    "method-machine-learning",
+    "method-network-modeling"
+  ],
+  "industries": [
+    {
+      "id": "industry-healthcare",
+      "explanation": "Newborn screening and clinical biochemistry labs measure metabolite panels to detect inborn errors of metabolism."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Metabolite identification determines how drugs are transformed in the body and whether metabolites are toxic."
+    },
+    {
+      "id": "industry-food-and-beverage",
+      "explanation": "Metabolite fingerprints are used to verify food origin, detect adulteration and track flavor compounds."
+    },
+    {
+      "id": "industry-biotechnology",
+      "explanation": "Strain engineers monitor intracellular metabolites to find bottlenecks in engineered production pathways."
+    },
+    {
+      "id": "industry-agriculture",
+      "explanation": "Plant metabolomics links crop quality traits such as flavor and nutritional content to genotype and environment."
+    }
+  ],
+  "applications": [
+    "Plasma metabolite biomarkers for metabolic disease",
+    "Drug metabolite identification",
+    "Food authenticity and adulteration screening",
+    "Natural-product discovery with molecular networking"
+  ],
+  "toolIds": [
+    "tool-python",
+    "tool-r",
+    "tool-bioconductor",
+    "tool-scikit-learn",
+    "tool-rdkit",
+    "tool-pandas"
+  ],
+  "datasets": [
+    "Human Metabolome Database (HMDB)",
+    "MetaboLights",
+    "Metabolomics Workbench",
+    "GNPS spectral libraries",
+    "MassBank"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-lipidomics",
+      "explanation": "Lipidomics specializes metabolomics workflows for the structurally diverse lipid classes."
+    },
+    {
+      "id": "discipline-computational-proteomics",
+      "explanation": "Both fields rely on mass spectrometry signal processing and error-controlled identification."
+    },
+    {
+      "id": "discipline-computational-systems-biology",
+      "explanation": "Genome-scale metabolic models use metabolite data to constrain fluxes."
+    },
+    {
+      "id": "discipline-cheminformatics",
+      "explanation": "Molecular fingerprints and structure databases support metabolite annotation."
+    },
+    {
+      "id": "discipline-computational-analytical-chemistry",
+      "explanation": "Chromatography and spectroscopy theory underlie metabolomic signal processing."
+    }
+  ],
+  "prerequisites": [
+    "Biochemistry and metabolic pathways",
+    "Analytical chemistry of LC-MS and NMR",
+    "Multivariate statistics",
+    "Programming in R or Python"
+  ],
+  "prerequisiteIds": [
+    "math-statistics",
+    "math-linear-algebra"
+  ],
+  "limitations": [
+    "Most detected features in untargeted data remain unidentified or only putatively annotated.",
+    "Isomers with identical mass and similar fragmentation are hard to distinguish computationally.",
+    "Signal intensity depends on ionization efficiency, so untargeted data are only semi-quantitative.",
+    "Multivariate models such as PLS-DA overfit easily when samples are few and features many."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Metabolomics data scientist",
+    "Analytical bioinformatician",
+    "Biomarker scientist"
+  ],
+  "computationalRequirements": "Most processing fits on a workstation with 16–64 GB RAM; in silico identification of thousands of spectra and large cohorts benefit from multicore servers.",
+  "learningResources": [
+    {
+      "title": "XCMS vignettes",
+      "type": "documentation",
+      "provider": "Bioconductor"
+    },
+    {
+      "title": "MetaboAnalyst tutorials",
+      "type": "website",
+      "provider": "MetaboAnalyst"
+    }
+  ],
+  "references": [
+    {
+      "title": "XCMS: processing mass spectrometry data for metabolite profiling using nonlinear peak alignment, matching, and identification",
+      "authors": [
+        "Colin A. Smith",
+        "Elizabeth J. Want",
+        "Grace O'Maille",
+        "Ruben Abagyan",
+        "Gary Siuzdak"
+      ],
+      "year": 2006,
+      "type": "article",
+      "venue": "Analytical Chemistry",
+      "doi": "10.1021/ac051437y",
+      "peerReviewed": true
+    },
+    {
+      "title": "MZmine 2: modular framework for processing, visualizing, and analyzing mass spectrometry-based molecular profile data",
+      "authors": [
+        "Tomáš Pluskal",
+        "Sandra Castillo",
+        "Alejandro Villar-Briones",
+        "Matej Orešič"
+      ],
+      "year": 2010,
+      "type": "article",
+      "venue": "BMC Bioinformatics",
+      "doi": "10.1186/1471-2105-11-395",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Mass error in parts per million",
+      "latex": "\\Delta m_{\\mathrm{ppm}} = \\frac{m_{\\mathrm{obs}} - m_{\\mathrm{theo}}}{m_{\\mathrm{theo}}}\\times 10^{6}",
+      "description": "Relative deviation between an observed and a theoretical m/z; candidate formulas are accepted only within the instrument's ppm tolerance.",
+      "variables": [
+        {
+          "symbol": "m_{\\mathrm{obs}}",
+          "meaning": "observed mass-to-charge ratio"
+        },
+        {
+          "symbol": "m_{\\mathrm{theo}}",
+          "meaning": "theoretical mass-to-charge ratio of the candidate ion"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-statistical",
+    "engine-pattern-discovery",
+    "engine-machine-learning"
+  ],
+  "keywords": [
+    "metabolomics",
+    "LC-MS",
+    "NMR",
+    "metabolite identification",
+    "biomarkers",
+    "molecular networking",
+    "XCMS"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

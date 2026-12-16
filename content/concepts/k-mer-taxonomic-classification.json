@@ -1,0 +1,57 @@
+{
+  "id": "concept-k-mer-taxonomic-classification",
+  "slug": "k-mer-taxonomic-classification",
+  "name": "k-mer taxonomic classification",
+  "aliases": [
+    "Kraken classification",
+    "LCA read classification"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-metagenomics"
+  ],
+  "plainDefinition": "Identifying which organism a DNA read came from by checking its short words against a database of words known from each organism.",
+  "scientificDefinition": "k-mer taxonomic classification assigns sequencing reads to taxa by looking up their constituent k-mers (or minimizers) in a database mapping each k-mer to the lowest common ancestor of all genomes containing it, then resolving the read's label by the highest-weighted root-to-leaf path in the taxonomy (as in Kraken) or by k-mer sketch containment.",
+  "purpose": "It profiles which organisms are in a metagenome at very high speed without full alignment.",
+  "howItWorks": "A reference database is built by extracting k-mers (e.g. k = 35) from genomes and storing the LCA taxon of each. For a read, each k-mer is looked up, hits are mapped onto the taxonomy tree, and the read is assigned to the leaf of the path with the most hits, or left unclassified. Abundance re-estimation (Bracken) redistributes reads assigned to higher ranks.",
+  "whyItMatters": "Fast classification makes clinical and environmental metagenomic screening feasible in minutes per sample.",
+  "example": "A sepsis blood metagenome yields reads whose k-mers map overwhelmingly to Klebsiella pneumoniae, flagging the likely pathogen.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-public-health",
+    "industry-food-and-beverage"
+  ],
+  "relatedConceptIds": [
+    "concept-de-bruijn-graph",
+    "concept-metagenomic-binning",
+    "concept-metagenome-assembled-genome"
+  ],
+  "methodIds": [
+    "method-machine-learning"
+  ],
+  "limitations": "Organisms absent from the database are misassigned or unclassified, shared k-mers among relatives force assignments to higher ranks, and contaminated references cause false detections.",
+  "references": [
+    {
+      "title": "Kraken: ultrafast metagenomic sequence classification using exact alignments",
+      "authors": [
+        "Derrick E. Wood",
+        "Steven L. Salzberg"
+      ],
+      "year": 2014,
+      "type": "article",
+      "venue": "Genome Biology",
+      "doi": "10.1186/gb-2014-15-3-r46",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "Kraken2",
+    "lowest common ancestor",
+    "minimizers",
+    "taxonomic profiling"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

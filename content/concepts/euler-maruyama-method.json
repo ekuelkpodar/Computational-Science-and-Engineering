@@ -1,0 +1,75 @@
+{
+  "id": "concept-euler-maruyama-method",
+  "slug": "euler-maruyama-method",
+  "name": "Euler–Maruyama method",
+  "aliases": [
+    "Euler scheme for SDEs"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-stochastic-simulation"
+  ],
+  "plainDefinition": "The simplest way to simulate a quantity that changes over time with random shocks: take small time steps, add the average change plus a random kick scaled to the step size.",
+  "scientificDefinition": "The Euler–Maruyama scheme approximates the Itô SDE dX = a(X, t)dt + b(X, t)dW by X_{n+1} = X_n + a(X_n, t_n)Δt + b(X_n, t_n)ΔW_n with independent increments ΔW_n ~ N(0, Δt); it has strong order 1/2 and weak order 1 under Lipschitz conditions.",
+  "purpose": "It simulates stochastic models in finance, physics, biology and engineering, and serves as the base level of multilevel Monte Carlo methods.",
+  "howItWorks": "Choose a step Δt, generate a Gaussian increment with variance Δt for each step, and update the state. Strong convergence concerns pathwise accuracy; weak convergence concerns expectations. The Milstein scheme adds a correction term (1/2)bb′(ΔW² − Δt) to achieve strong order 1 for scalar noise.",
+  "whyItMatters": "Its simplicity makes it the default first method, and understanding its convergence orders guides step-size choices in stochastic simulation.",
+  "example": "Simulating a stock price under geometric Brownian motion with drift 5% and volatility 20% using daily steps (Δt = 1/252) generates price paths for Monte Carlo option pricing.",
+  "industryIds": [
+    "industry-financial-services",
+    "industry-energy",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-stochastic-differential-equation",
+    "concept-wiener-process",
+    "concept-multilevel-monte-carlo-method",
+    "concept-geometric-brownian-motion"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Euler–Maruyama update",
+    "latex": "X_{n+1} = X_n + a(X_n, t_n)\\,\\Delta t + b(X_n, t_n)\\,\\sqrt{\\Delta t}\\, Z_n, \\qquad Z_n \\sim \\mathcal{N}(0,1)",
+    "description": "One step of the scheme using a standard normal draw.",
+    "variables": [
+      {
+        "symbol": "a",
+        "meaning": "drift coefficient"
+      },
+      {
+        "symbol": "b",
+        "meaning": "diffusion coefficient"
+      },
+      {
+        "symbol": "\\Delta t",
+        "meaning": "time step"
+      }
+    ]
+  },
+  "limitations": "Low strong order requires small steps for pathwise accuracy; it can produce negative values for positive processes (e.g. square-root diffusions) and diverge for SDEs with superlinearly growing coefficients unless tamed or implicit variants are used.",
+  "references": [
+    {
+      "title": "Numerical Solution of Stochastic Differential Equations",
+      "authors": [
+        "Peter E. Kloeden",
+        "Eckhard Platen"
+      ],
+      "year": 1992,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "SDE",
+    "strong convergence",
+    "weak convergence",
+    "Milstein"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

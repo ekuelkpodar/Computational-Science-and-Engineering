@@ -1,0 +1,67 @@
+{
+  "id": "concept-power-system-state-estimation",
+  "slug": "power-system-state-estimation",
+  "name": "Power system state estimation",
+  "aliases": [
+    "Grid state estimation",
+    "Weighted least-squares state estimation"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-electrical-grid-modeling"
+  ],
+  "plainDefinition": "Using many imperfect meter readings across the grid to work out the most likely voltages everywhere, and to spot meters that are giving bad data.",
+  "scientificDefinition": "Power system state estimation computes the bus voltage magnitudes and angles that best fit redundant, noisy measurements (power flows, injections, voltage magnitudes, PMU phasors) through the nonlinear measurement model z = h(x) + e, typically by weighted least squares solved with Gauss–Newton iterations, followed by chi-square and normalized-residual bad-data detection.",
+  "purpose": "It provides the validated real-time network model on which control-room security analysis, market operations and automatic control depend.",
+  "howItWorks": "Telemetered SCADA and PMU measurements are collected with assumed error variances. Observability analysis checks that the state is determinable. The estimator minimizes Σ (z_i − h_i(x))²/σ_i² by iterating on the gain matrix H^T R⁻¹ H. Large normalized residuals identify gross errors, which are removed and the estimate repeated. PMU-only estimators become linear because phasors are measured directly.",
+  "whyItMatters": "Without a reliable state estimate, operators cannot run contingency analysis or detect developing problems; it is also a target for false-data injection attacks studied in cybersecurity.",
+  "example": "A faulty current transformer reports 500 MW on a line that actually carries 300 MW; the estimator flags its normalized residual as abnormally large and excludes it.",
+  "industryIds": [
+    "industry-electricity",
+    "industry-cybersecurity"
+  ],
+  "relatedConceptIds": [
+    "concept-power-flow-equations",
+    "concept-kalman-filter",
+    "concept-bus-admittance-matrix"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-data-assimilation",
+    "method-inverse-problems"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Weighted least-squares estimator",
+    "latex": "\\hat{\\mathbf{x}} = \\arg\\min_{\\mathbf{x}} \\left(\\mathbf{z} - h(\\mathbf{x})\\right)^{\\top} R^{-1} \\left(\\mathbf{z} - h(\\mathbf{x})\\right)",
+    "description": "Find the state minimizing variance-weighted squared measurement residuals.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{z}",
+        "meaning": "measurement vector"
+      },
+      {
+        "symbol": "h(\\mathbf{x})",
+        "meaning": "nonlinear measurement functions of the state"
+      },
+      {
+        "symbol": "R",
+        "meaning": "measurement error covariance"
+      },
+      {
+        "symbol": "\\mathbf{x}",
+        "meaning": "state (voltage magnitudes and angles)"
+      }
+    ]
+  },
+  "limitations": "Results depend on correct topology and parameters; topology errors can masquerade as bad data, distribution networks are poorly observable, and coordinated false-data attacks can evade residual-based detection.",
+  "difficulty": "advanced",
+  "keywords": [
+    "SCADA",
+    "PMU",
+    "bad data detection",
+    "observability"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

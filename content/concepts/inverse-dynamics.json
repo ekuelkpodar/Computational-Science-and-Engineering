@@ -1,0 +1,84 @@
+{
+  "id": "concept-inverse-dynamics",
+  "slug": "inverse-dynamics",
+  "name": "Inverse dynamics",
+  "aliases": [
+    "Inverse dynamic analysis"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-biomechanics",
+    "discipline-computational-musculoskeletal-modeling",
+    "discipline-computational-rehabilitation-engineering"
+  ],
+  "plainDefinition": "Working backward from how a body moves to figure out the forces and twisting efforts at its joints that must have caused that motion.",
+  "scientificDefinition": "Inverse dynamics computes generalized forces (net joint moments and reaction forces) from measured kinematics and external loads by evaluating the equations of motion M(q)q̈ + C(q,q̇) + G(q) = τ + J^T F_ext for τ, given q, q̇ and q̈.",
+  "purpose": "It estimates internal joint loads that cannot be measured directly in living people, using motion capture and force plates.",
+  "howItWorks": "Marker trajectories are fitted to a segmented skeletal model to obtain joint angles over time; these are filtered and differentiated twice for accelerations. Starting from a distal segment with known ground reaction forces, the Newton–Euler equations are solved segment by segment toward the trunk, or the full multibody equations are evaluated at once, yielding net moments at the ankle, knee, hip and other joints.",
+  "whyItMatters": "Joint moments are the standard currency of clinical gait analysis, prosthesis tuning and sports biomechanics, and they are the input to muscle-force estimation methods.",
+  "example": "In a gait lab, a child with cerebral palsy walks over force plates while cameras track reflective markers; inverse dynamics reveals abnormally low ankle push-off moments that guide surgical and orthotic decisions.",
+  "industryIds": [
+    "industry-hospitals",
+    "industry-medical-devices",
+    "industry-robotics"
+  ],
+  "relatedConceptIds": [
+    "concept-static-optimization",
+    "concept-gait-cycle",
+    "concept-hill-type-muscle-model"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-inverse-problems",
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Multibody equations of motion solved for joint torques",
+    "latex": "\\boldsymbol{\\tau} = M(\\mathbf{q})\\,\\ddot{\\mathbf{q}} + C(\\mathbf{q},\\dot{\\mathbf{q}}) + G(\\mathbf{q}) - J^{\\top}(\\mathbf{q})\\,\\mathbf{F}_{\\text{ext}}",
+    "description": "Net joint torques are computed from measured generalized coordinates and their derivatives plus external contact forces.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{q}",
+        "meaning": "generalized coordinates (joint angles)"
+      },
+      {
+        "symbol": "M",
+        "meaning": "mass matrix"
+      },
+      {
+        "symbol": "C",
+        "meaning": "Coriolis and centrifugal terms"
+      },
+      {
+        "symbol": "G",
+        "meaning": "gravitational terms"
+      },
+      {
+        "symbol": "\\mathbf{F}_{\\text{ext}}",
+        "meaning": "external forces such as ground reaction"
+      }
+    ]
+  },
+  "limitations": "Double differentiation amplifies marker noise and soft-tissue artifact; only net joint moments are obtained, not individual muscle or ligament forces, and results depend on segment inertial parameters estimated from population tables.",
+  "references": [
+    {
+      "title": "Biomechanics and Motor Control of Human Movement",
+      "authors": [
+        "David A. Winter"
+      ],
+      "year": 2009,
+      "type": "book",
+      "publisher": "Wiley"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "joint moments",
+    "gait analysis",
+    "motion capture",
+    "Newton–Euler"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

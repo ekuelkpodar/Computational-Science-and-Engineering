@@ -1,0 +1,80 @@
+{
+  "id": "concept-visual-odometry",
+  "slug": "visual-odometry",
+  "name": "Visual odometry",
+  "aliases": [
+    "VO",
+    "Visual-inertial odometry"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-navigation",
+    "discipline-computational-robotics"
+  ],
+  "plainDefinition": "Working out how a camera has moved by tracking how the scene shifts between successive video frames.",
+  "scientificDefinition": "Visual odometry (VO) estimates incremental camera ego-motion from image sequences, using feature-based pipelines (keypoint detection, matching, essential-matrix or PnP estimation with RANSAC, local bundle adjustment) or direct methods minimizing photometric error; monocular VO recovers motion only up to scale, which stereo, depth or IMU fusion (visual-inertial odometry) resolves.",
+  "purpose": "It provides accurate relative motion where wheels slip or GNSS is unavailable, at low sensor cost.",
+  "howItWorks": "Detect features (e.g. ORB, FAST), match across frames, reject outliers with RANSAC, estimate relative pose, triangulate landmarks and refine poses and points in a sliding-window optimization; fuse with IMU preintegration for robustness.",
+  "whyItMatters": "VO navigated Mars rovers and powers AR headsets, drones and mobile robots.",
+  "example": "A stereo camera on a rover tracking 200 features per frame estimates traversed distance with drift of a few percent over 100 m in sand where wheel odometry slips.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-space-exploration",
+    "industry-electronics",
+    "industry-automotive"
+  ],
+  "relatedConceptIds": [
+    "concept-simultaneous-localization-and-mapping",
+    "concept-dead-reckoning",
+    "concept-extended-kalman-filter"
+  ],
+  "methodIds": [
+    "method-computational-geometry",
+    "method-mathematical-optimization",
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Epipolar constraint",
+    "latex": "\\mathbf{x}_2^{\\top} E\\, \\mathbf{x}_1 = 0,\\qquad E = [t]_{\\times} R",
+    "description": "Corresponding normalized image points satisfy the essential-matrix constraint encoding relative rotation R and translation t.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{x}_1,\\mathbf{x}_2",
+        "meaning": "normalized image coordinates"
+      },
+      {
+        "symbol": "E",
+        "meaning": "essential matrix"
+      },
+      {
+        "symbol": "R, t",
+        "meaning": "relative rotation and translation"
+      }
+    ]
+  },
+  "limitations": "Fails in low texture, motion blur, poor lighting and dynamic scenes; drift accumulates without loop closure; monocular scale is unobservable.",
+  "references": [
+    {
+      "title": "Visual odometry [tutorial]",
+      "authors": [
+        "Davide Scaramuzza",
+        "Friedrich Fraundorfer"
+      ],
+      "year": 2011,
+      "type": "article",
+      "venue": "IEEE Robotics & Automation Magazine",
+      "doi": "10.1109/MRA.2011.943233",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "ego-motion",
+    "feature tracking",
+    "bundle adjustment",
+    "RANSAC"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

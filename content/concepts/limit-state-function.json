@@ -1,0 +1,66 @@
+{
+  "id": "concept-limit-state-function",
+  "slug": "limit-state-function",
+  "name": "Limit-state function",
+  "aliases": [
+    "Performance function",
+    "Failure function",
+    "g-function"
+  ],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-computational-structural-reliability"
+  ],
+  "plainDefinition": "A formula that separates safe from failed conditions: it gives a positive number when a structure is fine and a negative number when it fails, for any given combination of loads and material strengths.",
+  "scientificDefinition": "A limit-state (performance) function g(X) maps the vector of basic random variables X to a scalar such that g > 0 denotes the safe domain, g ≤ 0 the failure domain and g = 0 the limit-state surface; the probability of failure is the probability content of {g(X) ≤ 0}, and g may be an explicit expression or implicitly defined through a numerical model.",
+  "purpose": "It translates engineering failure criteria into a mathematical form suitable for reliability analysis, and its shape governs which reliability method is accurate and efficient.",
+  "howItWorks": "The simplest form is g = R − S, resistance minus load effect. In practice g may combine a finite element response with an allowable value, e.g. g = δ_allow − δ_FE(X). FORM linearizes g at the design point, SORM fits a quadratic, sampling methods evaluate the sign of g at many points, and surrogates approximate g near the limit-state surface. Systems with several failure modes combine limit states in series (any failure) or parallel (all must fail).",
+  "whyItMatters": "Getting the limit-state function right — including model-uncertainty variables — is often more important for the result than the choice of reliability algorithm.",
+  "example": "For a steel tie the limit-state function g = f_y A − (G + Q) uses random yield stress, area, permanent load and variable load; sampling these variables shows how often g becomes negative.",
+  "industryIds": [
+    "industry-civil-engineering",
+    "industry-aerospace",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-reliability-index",
+    "concept-first-order-reliability-method",
+    "concept-subset-simulation",
+    "concept-limit-state-design"
+  ],
+  "methodIds": [
+    "method-uncertainty-quantification",
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Failure domain and probability",
+    "latex": "P_f = P\\left[g(\\mathbf{X}) \\le 0\\right] = \\int_{g(\\mathbf{x}) \\le 0} f_{\\mathbf{X}}(\\mathbf{x})\\, d\\mathbf{x}",
+    "description": "The failure probability is the integral of the joint density over the region where the limit-state function is non-positive.",
+    "variables": [
+      {
+        "symbol": "g(\\mathbf{X})",
+        "meaning": "limit-state function"
+      },
+      {
+        "symbol": "\\mathbf{X}",
+        "meaning": "vector of basic random variables"
+      },
+      {
+        "symbol": "f_{\\mathbf{X}}",
+        "meaning": "joint probability density function"
+      }
+    ]
+  },
+  "limitations": "Real failure is often gradual or involves several interacting mechanisms, so a single sharp boundary is an idealization; implicit limit states from numerical models may be noisy or non-smooth.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "failure domain",
+    "structural reliability",
+    "safety margin",
+    "probability of failure"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

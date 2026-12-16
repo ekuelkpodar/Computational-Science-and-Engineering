@@ -1,0 +1,278 @@
+{
+  "id": "discipline-computational-epigenomics",
+  "slug": "computational-epigenomics",
+  "name": "Computational epigenomics",
+  "aliases": [
+    "Epigenome informatics",
+    "Regulatory genomics"
+  ],
+  "primaryCategoryId": "category-12",
+  "categoryIds": [
+    "category-12"
+  ],
+  "summary": "Computational epigenomics analyzes genome-wide maps of DNA methylation, histone marks, chromatin accessibility and 3D genome folding to explain how gene activity is regulated without changing DNA sequence.",
+  "beginnerExplanation": "Every cell in your body carries the same DNA, yet a nerve cell and a liver cell behave very differently. The difference lies in chemical tags and packaging that decide which genes are open for use and which are locked away. Computational epigenomics reads experiments that map these tags across the whole genome and uses software to find the switched-on and switched-off regions, compare them between healthy and diseased cells, and link them to the genes they control.",
+  "technicalExplanation": "Epigenomic assays are sequencing-based readouts of regulatory state: bisulfite sequencing and nanopore signal for 5-methylcytosine, ChIP-seq and CUT&RUN for histone modifications and transcription-factor binding, ATAC-seq and DNase-seq for chromatin accessibility, and Hi-C or Micro-C for 3D contacts. Analysis begins with assay-specific alignment (bisulfite-aware aligners such as Bismark), followed by signal modeling — peak calling with local Poisson or negative-binomial backgrounds (MACS2), methylation level estimation as beta-binomial proportions, and differential analysis with count-based generalized linear models. Multi-mark data are combined into chromatin states by multivariate hidden Markov models (ChromHMM, Segway). Hi-C contact matrices are normalized by iterative correction (ICE/KR balancing), then segmented into A/B compartments by eigenvector decomposition and into topologically associating domains with insulation or directionality scores. Motif enrichment, enhancer–gene linking and epigenetic clocks (penalized regression on CpG methylation) translate these maps into biology. Challenges include cell-type heterogeneity in bulk samples, antibody variability, bisulfite conversion artifacts and the confounding of epigenetic marks by genotype.",
+  "studies": "Genome-wide patterns of DNA methylation, histone modification, chromatin accessibility and three-dimensional chromatin organization, and how they regulate gene expression across cell types, development and disease.",
+  "uses": [
+    "Identifying enhancers and promoters active in a given cell type",
+    "Finding differentially methylated regions in tumors",
+    "Building epigenetic age clocks from methylation arrays",
+    "Mapping 3D genome domains and enhancer–promoter loops",
+    "Annotating noncoding disease-associated variants with regulatory function"
+  ],
+  "problemsSolved": [
+    "Distinguishing real enrichment peaks from background noise in ChIP-seq and ATAC-seq",
+    "Summarizing dozens of histone marks into interpretable chromatin states",
+    "Correcting biases in Hi-C contact frequencies",
+    "Deconvolving mixed cell-type signals in bulk methylation data"
+  ],
+  "buildIdeas": [
+    "A peak caller that compares a Poisson background model with MACS2 output on public ATAC-seq data",
+    "A methylation clock trained with elastic-net regression on public array data",
+    "An insulation-score TAD caller for a Hi-C contact matrix",
+    "A chromatin-state map of one chromosome using a Gaussian hidden Markov model"
+  ],
+  "inputs": [
+    "Bisulfite or enzymatic methylation sequencing reads",
+    "ChIP-seq, CUT&RUN and ATAC-seq reads",
+    "Hi-C contact pairs",
+    "Methylation microarray intensities",
+    "Reference genome and gene annotations"
+  ],
+  "outputs": [
+    "Peak and enriched-region calls",
+    "Per-CpG methylation levels and differentially methylated regions",
+    "Chromatin-state segmentations",
+    "Normalized contact matrices, compartments and TADs",
+    "Candidate enhancer–gene links"
+  ],
+  "howItWorks": {
+    "inputs": "Sequencing reads or array signals that report a chemical mark, protein binding or physical proximity along the genome.",
+    "model": "Count-based background models, beta-binomial methylation models, multivariate HMMs and matrix-balancing models of contact frequency.",
+    "processing": "Assay-aware alignment, peak calling, normalization, differential testing, segmentation and integration with expression data.",
+    "outputs": "Genome tracks and region sets describing regulatory state that can be compared across cells, conditions and individuals."
+  },
+  "conceptIds": [
+    "concept-dna-methylation",
+    "concept-peak-calling",
+    "concept-chromatin-accessibility",
+    "concept-chromatin-state-segmentation",
+    "concept-topologically-associating-domain",
+    "concept-hidden-markov-model",
+    "concept-false-discovery-rate"
+  ],
+  "mathematicalFoundationIds": [
+    "math-probability-theory",
+    "math-statistics",
+    "math-linear-algebra",
+    "math-stochastic-processes"
+  ],
+  "algorithms": [
+    "MACS2 model-based peak calling",
+    "Bisulfite-aware alignment",
+    "Multivariate hidden Markov segmentation",
+    "Iterative correction (ICE) matrix balancing",
+    "Elastic-net regression for epigenetic clocks"
+  ],
+  "models": [
+    "Local Poisson background model",
+    "Beta-binomial methylation model",
+    "ChromHMM chromatin-state model",
+    "A/B compartment eigenvector model"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-machine-learning",
+    "method-stochastic-modeling",
+    "method-linear-algebra"
+  ],
+  "industries": [
+    {
+      "id": "industry-healthcare",
+      "explanation": "Methylation-based classifiers help pathologists subtype brain tumors and support cancer diagnosis from tissue samples."
+    },
+    {
+      "id": "industry-biotechnology",
+      "explanation": "Liquid-biopsy companies analyze methylation patterns in cell-free DNA to detect cancer signals and infer tissue of origin."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Drug developers profile chromatin changes to study epigenetic drugs such as DNA methyltransferase and histone deacetylase inhibitors."
+    },
+    {
+      "id": "industry-scientific-research",
+      "explanation": "Consortia such as ENCODE and Roadmap Epigenomics depend on standardized computational pipelines to produce reference regulatory maps."
+    }
+  ],
+  "applications": [
+    "Methylation-based tumor classification",
+    "Cell-free DNA methylation cancer screening research",
+    "Interpretation of noncoding GWAS loci with enhancer maps",
+    "Epigenetic aging and exposure biomarkers"
+  ],
+  "toolIds": [
+    "tool-bioconductor",
+    "tool-samtools",
+    "tool-python",
+    "tool-r",
+    "tool-snakemake"
+  ],
+  "datasets": [
+    "ENCODE Project data portal",
+    "Roadmap Epigenomics reference epigenomes",
+    "4D Nucleome Hi-C data",
+    "TCGA methylation array data"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-genomics",
+      "explanation": "Epigenomic reads are aligned against the same reference assemblies and variant-aware pipelines used in genomics."
+    },
+    {
+      "id": "discipline-computational-transcriptomics",
+      "explanation": "Expression data are integrated with chromatin maps to link regulatory elements to the genes they control."
+    },
+    {
+      "id": "discipline-computational-single-cell-biology",
+      "explanation": "Single-cell ATAC-seq and multiome assays extend epigenomics to individual cells."
+    },
+    {
+      "id": "discipline-computational-oncology",
+      "explanation": "Aberrant methylation and chromatin remodeling are hallmarks studied in cancer genomics."
+    },
+    {
+      "id": "discipline-computational-multi-omics-integration",
+      "explanation": "Epigenomic layers are a core input to integrated multi-omics models of regulation."
+    }
+  ],
+  "prerequisites": [
+    "Molecular biology of chromatin and gene regulation",
+    "Statistics for count data",
+    "Programming in R or Python",
+    "Experience with genome alignment tools"
+  ],
+  "prerequisiteIds": [
+    "math-statistics",
+    "discipline-computational-genomics"
+  ],
+  "limitations": [
+    "Bulk assays average over mixtures of cell types, so changes may reflect composition rather than regulation.",
+    "ChIP-based measurements depend on antibody specificity and can be hard to compare quantitatively across labs.",
+    "Correlation between a mark and expression does not show that the mark causes the expression change.",
+    "Hi-C resolution is limited by sequencing depth, making fine-scale loop detection expensive."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Epigenomics bioinformatician",
+    "Regulatory genomics scientist",
+    "Cancer methylation analyst"
+  ],
+  "computationalRequirements": "Peak calling runs on a workstation, but whole-genome bisulfite and deep Hi-C datasets require tens to hundreds of gigabytes of storage and cluster resources for alignment and matrix construction.",
+  "learningResources": [
+    {
+      "title": "ENCODE pipeline documentation",
+      "type": "documentation",
+      "provider": "ENCODE Consortium"
+    },
+    {
+      "title": "Bioconductor workflows for ChIP-seq and methylation",
+      "type": "documentation",
+      "provider": "Bioconductor"
+    }
+  ],
+  "references": [
+    {
+      "title": "Model-based Analysis of ChIP-Seq (MACS)",
+      "authors": [
+        "Yong Zhang",
+        "Tao Liu",
+        "Clifford A. Meyer",
+        "X. Shirley Liu"
+      ],
+      "year": 2008,
+      "type": "article",
+      "venue": "Genome Biology",
+      "doi": "10.1186/gb-2008-9-9-r137",
+      "peerReviewed": true
+    },
+    {
+      "title": "ChromHMM: automating chromatin-state discovery and characterization",
+      "authors": [
+        "Jason Ernst",
+        "Manolis Kellis"
+      ],
+      "year": 2012,
+      "type": "article",
+      "venue": "Nature Methods",
+      "doi": "10.1038/nmeth.1906",
+      "peerReviewed": true
+    },
+    {
+      "title": "Comprehensive mapping of long-range interactions reveals folding principles of the human genome",
+      "authors": [
+        "Erez Lieberman-Aiden",
+        "Nynke L. van Berkum",
+        "Job Dekker"
+      ],
+      "year": 2009,
+      "type": "article",
+      "venue": "Science",
+      "doi": "10.1126/science.1181369",
+      "peerReviewed": true
+    },
+    {
+      "title": "DNA methylation patterns and epigenetic memory",
+      "authors": [
+        "Adrian Bird"
+      ],
+      "year": 2002,
+      "type": "review",
+      "venue": "Genes & Development",
+      "doi": "10.1101/gad.947102",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Methylation beta value",
+      "latex": "\\beta = \\frac{M}{M + U + \\alpha}",
+      "description": "Fraction of methylated signal at a CpG site from methylated (M) and unmethylated (U) intensities or read counts, with a small offset α to stabilize low-coverage sites.",
+      "variables": [
+        {
+          "symbol": "\\beta",
+          "meaning": "methylation level between 0 and 1"
+        },
+        {
+          "symbol": "M",
+          "meaning": "methylated signal or read count"
+        },
+        {
+          "symbol": "U",
+          "meaning": "unmethylated signal or read count"
+        },
+        {
+          "symbol": "\\alpha",
+          "meaning": "stabilizing offset (often 100 for arrays)"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-statistical",
+    "engine-pattern-discovery",
+    "engine-machine-learning"
+  ],
+  "keywords": [
+    "DNA methylation",
+    "ChIP-seq",
+    "ATAC-seq",
+    "Hi-C",
+    "chromatin",
+    "enhancers",
+    "epigenetic clock"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

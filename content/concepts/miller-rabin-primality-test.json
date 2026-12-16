@@ -1,0 +1,72 @@
+{
+  "id": "concept-miller-rabin-primality-test",
+  "slug": "miller-rabin-primality-test",
+  "name": "Miller–Rabin primality test",
+  "aliases": [
+    "Rabin–Miller test",
+    "Strong probable-prime test"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-number-theory"
+  ],
+  "plainDefinition": "A fast randomized check that tells whether a very large number is almost certainly prime, by testing it against a few randomly chosen numbers.",
+  "scientificDefinition": "The Miller–Rabin test writes n − 1 = 2ˢd with d odd and, for a random base a, checks whether a^d ≡ 1 or a^{2ʳd} ≡ −1 (mod n) for some 0 ≤ r < s; a composite n passes for at most one quarter of bases, so k independent rounds give error probability at most 4^{−k}.",
+  "purpose": "It generates the large primes needed for RSA and Diffie–Hellman keys quickly and with negligible error probability.",
+  "howItWorks": "Compute a^d mod n by square-and-multiply, then square repeatedly up to s − 1 times. A prime modulus must produce 1 immediately or reach −1 along the way, because the only square roots of 1 modulo a prime are ±1. Any other pattern is a witness that n is composite. Fixed sets of bases make the test deterministic below known bounds.",
+  "whyItMatters": "Cryptographic libraries run it billions of times; its efficiency makes 2048- and 4096-bit key generation practical on phones and smart cards.",
+  "example": "For n = 561 (a Carmichael number that fools the plain Fermat test), base a = 2 gives the sequence 2^35 ≡ 263, then 263² ≡ 166, then 166² ≡ 67, then 67² ≡ 1 (mod 561); reaching 1 without passing through −1 proves 561 composite.",
+  "industryIds": [
+    "industry-cybersecurity",
+    "industry-banking"
+  ],
+  "relatedConceptIds": [
+    "concept-modular-exponentiation",
+    "concept-integer-factorization"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Miller–Rabin condition",
+    "latex": "a^{d} \\equiv 1 \\pmod n \\quad\\text{or}\\quad a^{2^r d} \\equiv -1 \\pmod n \\ \\text{ for some } 0 \\le r < s",
+    "description": "Condition every prime n = 2^s d + 1 satisfies for every base a; failure proves compositeness.",
+    "variables": [
+      {
+        "symbol": "n",
+        "meaning": "odd number being tested"
+      },
+      {
+        "symbol": "a",
+        "meaning": "random base, 2 ≤ a ≤ n − 2"
+      },
+      {
+        "symbol": "s, d",
+        "meaning": "decomposition n − 1 = 2^s d with d odd"
+      }
+    ]
+  },
+  "limitations": "It is probabilistic: a passing number is prime only with high probability unless a deterministic base set or a primality certificate (ECPP, AKS) is used, and adversarially chosen inputs require random rather than fixed bases.",
+  "references": [
+    {
+      "title": "Probabilistic algorithm for testing primality",
+      "authors": [
+        "Michael O. Rabin"
+      ],
+      "year": 1980,
+      "type": "article",
+      "venue": "Journal of Number Theory",
+      "peerReviewed": true,
+      "doi": "10.1016/0022-314X(80)90084-0"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "primality",
+    "probabilistic algorithm",
+    "RSA key generation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

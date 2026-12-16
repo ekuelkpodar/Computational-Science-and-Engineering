@@ -1,0 +1,259 @@
+{
+  "id": "method-uncertainty-quantification",
+  "number": 34,
+  "slug": "uncertainty-quantification",
+  "name": "Uncertainty quantification",
+  "icon": "CircleHelp",
+  "definition": "Uncertainty quantification (UQ) characterizes, propagates and reduces uncertainty in computational models—arising from uncertain inputs, parameters, model form and numerical error—so that predictions are accompanied by credible confidence statements.",
+  "whatItDoes": "UQ treats a simulation as a function of uncertain inputs and asks how uncertain its outputs are, which inputs matter most, and how data can reduce uncertainty. Forward UQ propagates input distributions through models with Monte Carlo, Latin hypercube or polynomial chaos expansions; global sensitivity analysis (Sobol indices, Morris screening) ranks inputs; surrogate models (Gaussian processes, polynomial chaos) make thousands of evaluations affordable; and inverse UQ calibrates parameters and model discrepancy against data using Bayesian methods. Results support risk-informed decisions and certification in engineering and policy.",
+  "whenToUse": [
+    "Decisions depend on the reliability of simulation predictions (certification, safety margins, policy)",
+    "Model inputs are uncertain and it is unclear which ones drive output variability",
+    "Simulations must be calibrated against data with honest uncertainty, including model discrepancy",
+    "Rare-event or failure probabilities must be estimated"
+  ],
+  "whenNotToUse": [
+    "Input uncertainties cannot be characterized even roughly; propagating invented distributions gives false confidence",
+    "Model-form error dominates and is ignored, so parametric UQ underestimates true uncertainty",
+    "A single nominal answer is sufficient for the decision at hand"
+  ],
+  "requiredData": [
+    "Computational model with identified uncertain inputs",
+    "Probability distributions or intervals for inputs (from data or expert elicitation)",
+    "Experimental data for calibration and validation",
+    "Quantities of interest and decision thresholds"
+  ],
+  "assumptions": [
+    "Input distributions and dependencies represent the real state of knowledge",
+    "The model responds smoothly enough to inputs for surrogates or spectral expansions to converge (or sampling is used)",
+    "Numerical error is controlled and smaller than the uncertainties being studied"
+  ],
+  "mathematicalFoundationIds": [
+    "math-probability-theory",
+    "math-statistics",
+    "math-bayesian-statistics",
+    "math-approximation-theory",
+    "math-functional-analysis",
+    "math-measure-theory"
+  ],
+  "costConsiderations": "UQ multiplies the cost of a simulation by the number of evaluations: crude Monte Carlo needs hundreds to thousands of runs, Sobol index estimation needs N(d+2) runs for d inputs, and polynomial chaos grows combinatorially with dimension and order unless sparse or adaptive. Expensive models therefore rely on surrogates, multifidelity and multilevel methods, and dimension reduction (active subspaces).",
+  "outputs": [
+    "Output probability distributions and confidence bands",
+    "Sensitivity indices ranking input importance",
+    "Calibrated parameter posteriors and model discrepancy",
+    "Failure probabilities and reliability indices",
+    "Surrogate models"
+  ],
+  "applications": [
+    "Certification of aircraft and nuclear reactor safety margins",
+    "Climate projection uncertainty and ensemble interpretation",
+    "Reliability-based design of structures under uncertain loads",
+    "Uncertainty in epidemiological projections for policy",
+    "Battery lifetime prediction with manufacturing variability",
+    "Groundwater contamination risk assessment"
+  ],
+  "industryIds": [
+    "industry-aerospace",
+    "industry-energy",
+    "industry-civil-engineering",
+    "industry-climate-technology",
+    "industry-public-health",
+    "industry-insurance",
+    "industry-automotive"
+  ],
+  "toolIds": [
+    "tool-chaospy",
+    "tool-openturns",
+    "tool-salib",
+    "tool-pymc",
+    "tool-emcee",
+    "tool-numpy",
+    "tool-scikit-learn",
+    "tool-pymor"
+  ],
+  "educationalExamples": [
+    "Propagate uncertain beam stiffness and load through a deflection formula with Monte Carlo and compare with first-order error propagation",
+    "Compute Sobol sensitivity indices of the Ishigami test function with SALib",
+    "Build a polynomial chaos surrogate of a simple ODE model with Chaospy and compare its moments with Monte Carlo"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-monte-carlo-propagation",
+      "name": "Sampling-based uncertainty propagation",
+      "description": "Propagates input distributions by running the model on random or Latin hypercube samples and summarizing output statistics.",
+      "useCase": "Black-box models with moderate cost",
+      "complexity": "O(N) model runs; error O(N^-1/2)"
+    },
+    {
+      "id": "algorithm-latin-hypercube-sampling",
+      "name": "Latin hypercube sampling",
+      "description": "Stratifies each input's marginal distribution into N equal-probability intervals and samples each exactly once, improving coverage over random sampling.",
+      "useCase": "Design of computer experiments and surrogate training"
+    },
+    {
+      "id": "algorithm-polynomial-chaos-expansion",
+      "name": "Polynomial chaos expansion",
+      "description": "Represents the model output as a series of orthogonal polynomials in the random inputs (Wiener–Askey scheme), computed by projection, regression or stochastic collocation.",
+      "useCase": "Smooth models with moderate numbers of uncertain inputs",
+      "complexity": "Number of terms grows as (d+p)!/(d!p!)"
+    },
+    {
+      "id": "algorithm-sobol-sensitivity-analysis",
+      "name": "Sobol global sensitivity analysis",
+      "description": "Decomposes output variance into contributions from each input and their interactions, giving first-order and total-effect indices.",
+      "useCase": "Ranking influential parameters and simplifying models",
+      "complexity": "N(d+2) model runs with Saltelli's estimator"
+    },
+    {
+      "id": "algorithm-morris-screening",
+      "name": "Morris elementary effects screening",
+      "description": "Estimates the influence of each input from randomized one-at-a-time trajectories at low cost.",
+      "useCase": "Screening many inputs before detailed analysis"
+    },
+    {
+      "id": "algorithm-gaussian-process-emulation",
+      "name": "Gaussian process emulation",
+      "description": "Fits a Gaussian process to a modest number of simulator runs, giving a fast surrogate with its own predictive uncertainty.",
+      "useCase": "Expensive simulators in climate, engineering and cosmology",
+      "complexity": "O(n^3) in training points"
+    },
+    {
+      "id": "algorithm-kennedy-ohagan-calibration",
+      "name": "Bayesian calibration with model discrepancy",
+      "description": "Kennedy–O'Hagan framework jointly infers physical parameters and a Gaussian-process model discrepancy term from field data and simulator runs.",
+      "useCase": "Honest calibration when the model is imperfect"
+    },
+    {
+      "id": "algorithm-first-order-reliability-method",
+      "name": "Reliability methods (FORM/SORM)",
+      "description": "Approximate failure probabilities by finding the most probable failure point in standard normal space and approximating the limit state linearly or quadratically.",
+      "useCase": "Structural reliability and safety assessment"
+    },
+    {
+      "id": "algorithm-multifidelity-uq",
+      "name": "Multifidelity and multilevel UQ",
+      "description": "Combine many cheap low-fidelity runs with few high-fidelity runs via control variates or multilevel estimators to reduce cost.",
+      "useCase": "UQ with expensive PDE models"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-monte-carlo-simulation",
+    "method-statistical-inference",
+    "method-inverse-problems",
+    "method-verification-and-validation",
+    "method-model-reduction",
+    "method-data-assimilation"
+  ],
+  "equations": [
+    {
+      "name": "First-order Sobol index",
+      "latex": "S_i = \\frac{\\operatorname{Var}_{X_i}\\big(\\mathbb{E}[Y \\mid X_i]\\big)}{\\operatorname{Var}(Y)}",
+      "description": "The fraction of output variance explained by input X_i alone.",
+      "variables": [
+        {
+          "symbol": "Y",
+          "meaning": "model output"
+        },
+        {
+          "symbol": "X_i",
+          "meaning": "i-th uncertain input"
+        }
+      ]
+    },
+    {
+      "name": "Polynomial chaos expansion",
+      "latex": "Y(\\boldsymbol{\\xi}) \\approx \\sum_{|\\alpha| \\le p} c_{\\alpha}\\, \\Psi_{\\alpha}(\\boldsymbol{\\xi})",
+      "description": "The output is approximated by orthogonal polynomials in the random inputs; mean and variance follow directly from the coefficients.",
+      "variables": [
+        {
+          "symbol": "\\boldsymbol{\\xi}",
+          "meaning": "standardized random inputs"
+        },
+        {
+          "symbol": "\\Psi_\\alpha",
+          "meaning": "multivariate orthogonal polynomials"
+        },
+        {
+          "symbol": "c_\\alpha",
+          "meaning": "expansion coefficients"
+        },
+        {
+          "symbol": "p",
+          "meaning": "total polynomial degree"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Uncertainty Quantification: Theory, Implementation, and Applications",
+      "authors": [
+        "Ralph C. Smith"
+      ],
+      "year": 2014,
+      "type": "book",
+      "publisher": "SIAM"
+    },
+    {
+      "title": "Introduction to Uncertainty Quantification",
+      "authors": [
+        "T. J. Sullivan"
+      ],
+      "year": 2015,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Global Sensitivity Analysis: The Primer",
+      "authors": [
+        "Andrea Saltelli",
+        "Marco Ratto",
+        "Terry Andres",
+        "Francesca Campolongo",
+        "Jessica Cariboni",
+        "Debora Gatelli",
+        "Michaela Saisana",
+        "Stefano Tarantola"
+      ],
+      "year": 2008,
+      "type": "book",
+      "publisher": "Wiley"
+    },
+    {
+      "title": "The Wiener–Askey polynomial chaos for stochastic differential equations",
+      "authors": [
+        "Dongbin Xiu",
+        "George Em Karniadakis"
+      ],
+      "year": 2002,
+      "type": "article",
+      "venue": "SIAM Journal on Scientific Computing",
+      "peerReviewed": true,
+      "doi": "10.1137/S1064827501387826"
+    },
+    {
+      "title": "Bayesian calibration of computer models",
+      "authors": [
+        "Marc C. Kennedy",
+        "Anthony O'Hagan"
+      ],
+      "year": 2001,
+      "type": "article",
+      "venue": "Journal of the Royal Statistical Society: Series B",
+      "peerReviewed": true,
+      "doi": "10.1111/1467-9868.00294"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "uncertainty propagation",
+    "sensitivity analysis",
+    "polynomial chaos",
+    "surrogate model",
+    "calibration",
+    "reliability"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

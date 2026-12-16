@@ -1,0 +1,159 @@
+{
+  "id": "industry-financial-services",
+  "number": 22,
+  "slug": "financial-services",
+  "name": "Financial services",
+  "icon": "LineChart",
+  "overview": "Financial services covers the firms that intermediate capital and risk: brokers and exchanges, payment providers, insurers' investment arms, market makers and the quantitative groups that price and hedge derivatives. Computation is the product in much of this sector. Derivative prices are expectations computed by numerical integration, Monte Carlo or partial differential equation solvers; risk is measured by simulating thousands of market scenarios; execution algorithms decide how to trade without moving prices; and regulatory capital rests on models whose assumptions are themselves scrutinized.",
+  "problems": [
+    "Pricing and hedging derivatives whose payoffs depend on paths and multiple risk factors",
+    "Calibrating models to observed market prices consistently and stably",
+    "Measuring market risk, counterparty exposure and funding costs portfolio-wide",
+    "Executing large orders with minimal market impact",
+    "Detecting market abuse and settlement anomalies",
+    "Managing model risk when calibrated models extrapolate beyond observed conditions"
+  ],
+  "datasets": [
+    "Tick-level trade and quote data with order book depth",
+    "Option implied volatility surfaces and interest-rate curves",
+    "Reference data for instruments, issuers and corporate actions",
+    "Credit default swap spreads and bond prices",
+    "Collateral and margin records for counterparties",
+    "Macroeconomic and alternative data series"
+  ],
+  "models": [
+    "Black–Scholes and local/stochastic volatility models (Heston, SABR, Dupire)",
+    "Short-rate and Heath–Jarrow–Morton interest-rate models",
+    "Monte Carlo and finite-difference pricing engines with Greeks",
+    "Value-at-risk and expected shortfall models (historical, parametric, Monte Carlo)",
+    "Market impact and optimal execution models",
+    "Hawkes and limit order book models of high-frequency dynamics"
+  ],
+  "methodIds": [
+    "method-stochastic-modeling",
+    "method-monte-carlo-simulation",
+    "method-differential-equations",
+    "method-mathematical-optimization",
+    "method-time-series-modeling",
+    "method-statistical-inference",
+    "method-machine-learning"
+  ],
+  "toolIds": [
+    "tool-quantlib",
+    "tool-numpy",
+    "tool-scipy",
+    "tool-arch",
+    "tool-statsmodels",
+    "tool-cvxpy",
+    "tool-jax",
+    "tool-pandas"
+  ],
+  "implementationIdeas": [
+    "Price a European and an American option with binomial, finite-difference and Monte Carlo methods and compare convergence",
+    "Calibrate a Heston model to an implied volatility surface and inspect calibration stability over time",
+    "Compute historical and Monte Carlo value-at-risk for a multi-asset portfolio and backtest exceptions",
+    "Implement an Almgren–Chriss optimal execution schedule and simulate its cost under different impact parameters"
+  ],
+  "researchOpportunities": [
+    "Deep learning solvers for high-dimensional pricing and hedging problems with error control",
+    "Robust calibration that penalizes implausible parameter instability and model-form risk",
+    "Market microstructure models that remain valid across liquidity regimes",
+    "Measuring systemic risk from network exposures and common holdings"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-banking",
+      "explanation": "Banks are the largest participants in payments, lending and derivatives markets and share risk infrastructure and regulation."
+    },
+    {
+      "id": "industry-investment-management",
+      "explanation": "Asset managers consume pricing, risk and execution analytics produced by financial services firms."
+    },
+    {
+      "id": "industry-insurance",
+      "explanation": "Insurers' asset-liability management uses the same stochastic models for market variables as derivative desks."
+    },
+    {
+      "id": "industry-cybersecurity",
+      "explanation": "Market infrastructure and payment systems require strong detection and resilience against intrusion and fraud."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-financial-services-derivative-pricing",
+      "title": "Derivative pricing and hedging",
+      "disciplineId": "discipline-computational-finance",
+      "explanation": "Most derivative prices have no closed form, so computational finance evaluates them as expectations or solutions of partial differential equations and differentiates them to produce hedge ratios.",
+      "description": "Builds pricing engines for vanilla and path-dependent products using Monte Carlo and finite-difference methods, computes sensitivities, and validates them against market quotes and analytic limits.",
+      "method": "Monte Carlo and finite-difference pricing with pathwise and adjoint sensitivity computation",
+      "methodIds": ["method-monte-carlo-simulation", "method-differential-equations", "method-stochastic-modeling"],
+      "inputs": ["Market curves and volatility surfaces", "Instrument term sheets", "Model parameters", "Discounting and collateral conventions"],
+      "outputs": ["Prices and confidence intervals", "Greeks for hedging", "Convergence and validation reports"],
+      "toolIds": ["tool-quantlib", "tool-jax", "tool-numpy"]
+    },
+    {
+      "id": "application-financial-services-model-calibration",
+      "title": "Volatility model calibration",
+      "disciplineId": "discipline-computational-asset-pricing",
+      "explanation": "A pricing model is only useful if it reproduces observed prices, so asset pricing treats calibration as an inverse problem whose stability and uniqueness must be examined.",
+      "description": "Fits stochastic and local volatility model parameters to quoted option prices by minimizing weighted pricing error with regularization, and monitors parameter stability across days.",
+      "method": "Regularized nonlinear least-squares calibration of stochastic volatility models",
+      "methodIds": ["method-inverse-problems", "method-mathematical-optimization", "method-stochastic-modeling"],
+      "inputs": ["Option implied volatility quotes", "Forward curves and dividends", "Initial parameter guesses", "Regularization weights"],
+      "outputs": ["Calibrated model parameters", "Fit residuals by strike and maturity", "Parameter stability diagnostics"],
+      "toolIds": ["tool-quantlib", "tool-scipy", "tool-cvxpy"]
+    },
+    {
+      "id": "application-financial-services-market-risk",
+      "title": "Market risk measurement and backtesting",
+      "disciplineId": "discipline-computational-risk-management",
+      "explanation": "Capital and limits depend on tail loss estimates for whole portfolios, which risk management computes by revaluing positions across many scenarios and validating against realized outcomes.",
+      "description": "Generates historical and simulated market scenarios, revalues the portfolio under each, computes value-at-risk and expected shortfall, and backtests exceptions against realized profit and loss.",
+      "method": "Historical and Monte Carlo scenario revaluation with expected shortfall estimation",
+      "methodIds": ["method-monte-carlo-simulation", "method-time-series-modeling", "method-statistical-inference"],
+      "inputs": ["Portfolio positions and pricing models", "Historical risk factor returns", "Correlation and volatility estimates", "Realized profit and loss series"],
+      "outputs": ["Value-at-risk and expected shortfall by desk", "Risk factor attribution", "Backtest exception reports"],
+      "toolIds": ["tool-arch", "tool-numpy", "tool-pandas"]
+    },
+    {
+      "id": "application-financial-services-optimal-execution",
+      "title": "Optimal trade execution",
+      "disciplineId": "discipline-computational-market-microstructure",
+      "explanation": "Large orders move prices, so microstructure models quantify the trade-off between market impact from trading fast and price risk from trading slowly.",
+      "description": "Estimates temporary and permanent impact from historical fills, then computes execution schedules and order placement policies that minimize expected cost plus risk penalty.",
+      "method": "Impact model estimation with stochastic optimal control of execution schedules",
+      "methodIds": ["method-control-theory", "method-stochastic-modeling", "method-mathematical-optimization"],
+      "inputs": ["Order book and trade data", "Parent order size and horizon", "Volatility estimates", "Historical fill and slippage data"],
+      "outputs": ["Execution schedules", "Expected cost and risk estimates", "Venue and order-type policies"],
+      "toolIds": ["tool-numpy", "tool-casadi", "tool-pandas"]
+    },
+    {
+      "id": "application-financial-services-counterparty-exposure",
+      "title": "Counterparty credit exposure and valuation adjustments",
+      "disciplineId": "discipline-computational-financial-engineering",
+      "explanation": "Over-the-counter trades create exposure that fluctuates with market factors, so financial engineering simulates future portfolio values to price credit and funding adjustments.",
+      "description": "Simulates market factor paths, revalues netting sets at future dates to build exposure profiles, and computes credit and funding valuation adjustments with collateral and margin effects.",
+      "method": "Nested Monte Carlo exposure simulation with collateral modeling",
+      "methodIds": ["method-monte-carlo-simulation", "method-stochastic-modeling", "method-model-reduction"],
+      "inputs": ["Trade population by netting set", "Market factor models", "Collateral agreements and thresholds", "Counterparty credit spreads"],
+      "outputs": ["Expected and potential future exposure profiles", "Valuation adjustments", "Capital and limit usage"],
+      "toolIds": ["tool-quantlib", "tool-jax", "tool-ray"]
+    },
+    {
+      "id": "application-financial-services-systemic-risk",
+      "title": "Systemic risk and contagion analysis",
+      "disciplineId": "discipline-computational-systemic-risk",
+      "explanation": "Losses propagate through exposures, collateral chains and common holdings, so systemic risk analysis uses network models rather than firm-by-firm risk measures.",
+      "description": "Builds networks of interbank exposures and overlapping portfolios, simulates default cascades and fire-sale spirals, and identifies institutions and assets whose distress spreads most.",
+      "method": "Network contagion and fire-sale cascade simulation with stress scenarios",
+      "methodIds": ["method-network-modeling", "method-monte-carlo-simulation", "method-agent-based-modeling"],
+      "inputs": ["Bilateral exposure estimates", "Portfolio holdings and liquidity measures", "Capital buffers", "Initial shock scenarios"],
+      "outputs": ["Cascade loss distributions", "Systemic importance rankings", "Scenario amplification metrics"],
+      "toolIds": ["tool-networkx", "tool-mesa", "tool-numpy"]
+    }
+  ],
+  "keywords": ["derivative pricing", "volatility calibration", "value at risk", "execution", "counterparty risk", "systemic risk"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,97 @@
+{
+  "id": "concept-stochastic-volatility-model",
+  "slug": "stochastic-volatility-model",
+  "name": "Stochastic volatility model",
+  "aliases": [
+    "Heston model",
+    "SV model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-quantitative-finance",
+    "discipline-computational-financial-engineering",
+    "discipline-econophysics"
+  ],
+  "plainDefinition": "A price model in which the size of price swings is itself random and changes over time, rather than being a fixed number.",
+  "scientificDefinition": "A stochastic volatility model specifies the instantaneous variance v_t of an asset as a separate stochastic process, typically correlated with the price; the Heston model sets dv_t = κ(θ − v_t)dt + ξ√v_t dW^v_t with correlation ρ to the price Brownian motion, yielding a semi-closed-form characteristic function.",
+  "purpose": "It reproduces volatility clustering, the implied-volatility skew and its term structure, and gives more realistic dynamics for pricing and hedging exotics than constant-volatility models.",
+  "howItWorks": "Volatility mean-reverts at speed κ toward long-run level θ with volatility-of-volatility ξ; a negative ρ produces the equity skew (prices fall as volatility rises). Vanilla options are priced by Fourier inversion of the characteristic function (Carr–Madan FFT or COS method), parameters are calibrated by least-squares fitting to the implied-volatility surface, and exotics are priced by Monte Carlo with careful discretization of the variance process (e.g. Andersen's QE scheme) to keep variance non-negative.",
+  "whyItMatters": "It is the standard upgrade from Black–Scholes for equity, FX and commodity derivatives and the foundation of stochastic-local-volatility models used on production desks.",
+  "example": "Calibrating Heston to S&P 500 options typically yields a strongly negative ρ, encoding the empirical tendency of volatility to spike when the index falls.",
+  "industryIds": [
+    "industry-banking",
+    "industry-investment-management"
+  ],
+  "relatedConceptIds": [
+    "concept-volatility-smile",
+    "concept-implied-volatility",
+    "concept-local-volatility-model",
+    "concept-garch-model",
+    "concept-volatility-clustering"
+  ],
+  "methodIds": [
+    "method-stochastic-modeling",
+    "method-inverse-problems",
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Heston model",
+    "latex": "dS_t = \\mu S_t\\,dt + \\sqrt{v_t}\\,S_t\\,dW^S_t,\\qquad dv_t = \\kappa(\\theta - v_t)\\,dt + \\xi\\sqrt{v_t}\\,dW^v_t,\\qquad d\\langle W^S,W^v\\rangle_t = \\rho\\,dt",
+    "description": "Price with stochastic variance following a mean-reverting square-root process correlated with the price.",
+    "variables": [
+      {
+        "symbol": "v_t",
+        "meaning": "instantaneous variance"
+      },
+      {
+        "symbol": "\\kappa",
+        "meaning": "mean-reversion speed"
+      },
+      {
+        "symbol": "\\theta",
+        "meaning": "long-run variance"
+      },
+      {
+        "symbol": "\\xi",
+        "meaning": "volatility of volatility"
+      },
+      {
+        "symbol": "\\rho",
+        "meaning": "price–variance correlation"
+      }
+    ]
+  },
+  "limitations": "Calibration is often ill-posed (κ, θ and ξ trade off), the model struggles to fit very short-maturity skews without jumps, and naive Euler discretization can produce negative variances. Rough-volatility research suggests real volatility is much rougher than diffusive models assume.",
+  "references": [
+    {
+      "title": "A Closed-Form Solution for Options with Stochastic Volatility with Applications to Bond and Currency Options",
+      "authors": [
+        "Steven L. Heston"
+      ],
+      "type": "article",
+      "year": 1993,
+      "venue": "Review of Financial Studies",
+      "doi": "10.1093/rfs/6.2.327",
+      "peerReviewed": true
+    },
+    {
+      "title": "The Volatility Surface: A Practitioner's Guide",
+      "authors": [
+        "Jim Gatheral"
+      ],
+      "type": "book",
+      "year": 2006,
+      "publisher": "Wiley"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "Heston",
+    "SABR",
+    "volatility of volatility",
+    "calibration"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

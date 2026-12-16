@@ -1,0 +1,159 @@
+{
+  "id": "industry-airlines",
+  "number": 3,
+  "slug": "airlines",
+  "name": "Airlines",
+  "icon": "Plane",
+  "overview": "Airlines run some of the largest and most tightly coupled planning problems in commerce: which routes to fly, how often, with which aircraft, crews and prices, and how to recover when weather or a technical fault disrupts the plan. Margins are thin and seats are perishable, so operations research has been embedded in airline planning for decades, from fleet assignment and crew pairing to revenue management. Today machine learning forecasts demand and delays, while optimization and simulation coordinate aircraft, crews, gates and maintenance in near real time.",
+  "problems": [
+    "Building a flight schedule and assigning aircraft types to each leg to match demand",
+    "Constructing legal, low-cost crew pairings and rosters under complex labor rules",
+    "Setting fares and seat inventory controls to maximize revenue from perishable capacity",
+    "Recovering aircraft, crew and passenger itineraries after disruptions",
+    "Reducing fuel burn through flight planning, tankering and weight management",
+    "Planning maintenance checks without breaking aircraft rotations"
+  ],
+  "datasets": [
+    "Booking curves and passenger name record (PNR) histories",
+    "Published schedules and competitor fares",
+    "Aircraft rotation, crew roster and duty-time records",
+    "ADS-B tracks and on-time performance records",
+    "Fuel uplift and flight-plan data with winds aloft",
+    "Aircraft maintenance logs and deferred-defect lists"
+  ],
+  "models": [
+    "Multicommodity network flow models for fleet assignment",
+    "Set-partitioning and set-covering models solved by column generation for crew pairing",
+    "Expected marginal seat revenue (EMSR) and bid-price network revenue management",
+    "Choice-based demand models (multinomial logit)",
+    "Delay propagation and stochastic schedule simulation models",
+    "Gradient-boosted tree models for delay and no-show prediction"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-stochastic-modeling",
+    "method-machine-learning",
+    "method-discrete-event-simulation",
+    "method-network-modeling",
+    "method-time-series-modeling",
+    "method-constraint-programming"
+  ],
+  "toolIds": [
+    "tool-gurobi",
+    "tool-cplex",
+    "tool-or-tools",
+    "tool-pyomo",
+    "tool-xgboost",
+    "tool-simpy",
+    "tool-networkx",
+    "tool-pandas"
+  ],
+  "implementationIdeas": [
+    "Build a small fleet-assignment model on a public schedule extract using a time-space network in Pyomo",
+    "Implement an EMSR-b seat protection calculator and compare it with a simulation of booking arrivals",
+    "Train a delay predictor from public on-time performance data and weather observations",
+    "Simulate delay propagation through aircraft rotations to evaluate schedule buffer strategies"
+  ],
+  "researchOpportunities": [
+    "Integrated schedule, fleet and crew optimization rather than sequential planning",
+    "Robust and stochastic scheduling that anticipates disruptions instead of only reacting",
+    "Offer and continuous pricing with choice models learned from sparse, censored booking data",
+    "Optimization of contrail-avoiding trajectories to reduce non-CO2 climate effects"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-aerospace",
+      "explanation": "Airlines are the main customers of commercial aircraft and engines, and their operational data informs aircraft design and maintenance programs."
+    },
+    {
+      "id": "industry-logistics",
+      "explanation": "Air cargo moves in belly holds of passenger flights, and both industries use similar network design and routing optimization."
+    },
+    {
+      "id": "industry-weather-forecasting",
+      "explanation": "Winds aloft, convection and de-icing conditions drive fuel planning and disruption, so airlines consume specialized aviation forecasts."
+    },
+    {
+      "id": "industry-transportation",
+      "explanation": "Airlines are one mode in multimodal travel networks, sharing demand-modeling and network-planning methods with rail and road transport."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-airlines-crew-pairing",
+      "title": "Crew pairing and rostering optimization",
+      "disciplineId": "discipline-computational-scheduling",
+      "explanation": "Crew is one of an airline's largest costs and crew legality rules are intricate, so scheduling algorithms that search billions of possible pairings are needed to find feasible low-cost plans.",
+      "description": "Generates candidate multi-day pairings that respect duty, rest and base rules and selects a minimum-cost subset covering every flight, then builds monthly rosters that respect preferences and seniority.",
+      "method": "Set-partitioning with column generation and resource-constrained shortest-path pricing",
+      "methodIds": ["method-mathematical-optimization", "method-constraint-programming"],
+      "inputs": ["Flight schedule", "Crew bases and qualifications", "Labor and regulatory duty-time rules", "Hotel and deadhead costs"],
+      "outputs": ["Crew pairings", "Monthly rosters", "Crew cost and utilization metrics"],
+      "toolIds": ["tool-gurobi", "tool-or-tools", "tool-pyomo"]
+    },
+    {
+      "id": "application-airlines-revenue-management",
+      "title": "Network revenue management",
+      "disciplineId": "discipline-computational-operations-management",
+      "explanation": "Seats are perishable and demand arrives over time at different willingness to pay; operations management models decide how many seats to protect for later, higher-fare passengers across connecting itineraries.",
+      "description": "Forecasts demand by origin–destination and fare product, then computes bid prices for each flight leg so that a booking is accepted only if its fare exceeds the opportunity cost of the seats it uses.",
+      "method": "Demand forecasting with unconstraining, and deterministic linear programming bid prices",
+      "methodIds": ["method-mathematical-optimization", "method-time-series-modeling", "method-stochastic-modeling"],
+      "inputs": ["Historical bookings and cancellations", "Fare structure", "Seat capacity per leg", "Competitor fares"],
+      "outputs": ["Demand forecasts by fare class", "Leg bid prices", "Booking limits"],
+      "toolIds": ["tool-highs", "tool-statsmodels", "tool-pandas"]
+    },
+    {
+      "id": "application-airlines-delay-prediction",
+      "title": "Flight delay prediction",
+      "disciplineId": "discipline-machine-learning",
+      "explanation": "Delays emerge from weather, congestion and upstream aircraft rotations in nonlinear ways; supervised learning models capture these interactions from historical operations data.",
+      "description": "Predicts departure and arrival delay distributions hours ahead so operations controllers can swap aircraft, re-crew or rebook passengers before misconnections happen.",
+      "method": "Gradient-boosted decision trees with engineered rotation and weather features",
+      "methodIds": ["method-machine-learning"],
+      "inputs": ["On-time performance history", "Aircraft rotation and inbound status", "Airport weather observations and forecasts", "Air traffic flow restrictions"],
+      "outputs": ["Delay probability by flight", "Expected delay minutes", "Feature attributions for controllers"],
+      "toolIds": ["tool-xgboost", "tool-lightgbm", "tool-pandas"]
+    },
+    {
+      "id": "application-airlines-disruption-recovery",
+      "title": "Disruption recovery planning",
+      "disciplineId": "discipline-computational-operations-research",
+      "explanation": "When a hub closes for a storm, aircraft, crews and passengers must be re-planned jointly within minutes; operations research provides models that search recovery options under many hard constraints.",
+      "description": "Proposes flight cancellations, delays and aircraft swaps that restore the schedule at minimum cost while keeping crews legal and reaccommodating passengers.",
+      "method": "Time-space network integer programming and rolling-horizon heuristics",
+      "methodIds": ["method-mathematical-optimization", "method-network-modeling"],
+      "inputs": ["Current aircraft and crew positions", "Airport capacity reductions", "Passenger itineraries", "Maintenance constraints"],
+      "outputs": ["Revised flight schedule", "Aircraft and crew reassignments", "Passenger rebooking plan"],
+      "toolIds": ["tool-cplex", "tool-networkx", "tool-or-tools"]
+    },
+    {
+      "id": "application-airlines-schedule-robustness",
+      "title": "Schedule robustness simulation",
+      "disciplineId": "discipline-stochastic-simulation",
+      "explanation": "Delays propagate through tight aircraft and crew connections; stochastic simulation estimates how buffers and connection times change on-time performance before a schedule is published.",
+      "description": "Replays a planned schedule thousands of times with sampled taxi, block and turn-time variability to estimate delay propagation and compare buffer placement strategies.",
+      "method": "Discrete-event Monte Carlo simulation of aircraft rotations",
+      "methodIds": ["method-discrete-event-simulation", "method-monte-carlo-simulation"],
+      "inputs": ["Planned schedule and rotations", "Empirical block-time and turn-time distributions", "Crew connection plan"],
+      "outputs": ["On-time performance distribution", "Propagated delay by flight", "Critical connections"],
+      "toolIds": ["tool-simpy", "tool-numpy"]
+    },
+    {
+      "id": "application-airlines-fuel-efficient-trajectories",
+      "title": "Fuel-efficient flight planning",
+      "disciplineId": "discipline-computational-atmospheric-flight-modeling",
+      "explanation": "Fuel burn depends on winds, temperature and altitude along the route; atmospheric flight modeling combines aircraft performance with forecast fields to choose cheaper trajectories.",
+      "description": "Computes a route, altitude and speed profile that minimizes cost of fuel and time given forecast winds and airspace constraints, and evaluates whether tankering fuel is economical.",
+      "method": "Optimal control of aircraft performance over gridded wind fields",
+      "methodIds": ["method-control-theory", "method-mathematical-optimization"],
+      "inputs": ["Aircraft performance model", "Gridded wind and temperature forecasts", "Airspace route network", "Fuel prices at origin and destination"],
+      "outputs": ["Optimized trajectory", "Planned fuel load", "Cost-index recommendation"],
+      "toolIds": ["tool-casadi", "tool-xarray", "tool-metpy"]
+    }
+  ],
+  "keywords": ["airline operations", "revenue management", "crew scheduling", "fleet assignment", "disruption management"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

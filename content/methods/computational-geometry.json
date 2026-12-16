@@ -1,0 +1,238 @@
+{
+  "id": "method-computational-geometry",
+  "number": 24,
+  "slug": "computational-geometry",
+  "name": "Computational geometry",
+  "icon": "Shapes",
+  "definition": "Computational geometry designs and analyzes algorithms and data structures for geometric objects—points, polygons, meshes, surfaces—solving problems such as convex hulls, triangulations, Voronoi diagrams, intersections, proximity search and mesh generation robustly and efficiently.",
+  "whatItDoes": "Computational geometry provides the geometric substrate for simulation, graphics, robotics and GIS. It computes convex hulls, Delaunay triangulations and Voronoi diagrams, answers nearest-neighbor and range queries with spatial data structures (k-d trees, R-trees, BVHs), detects intersections and collisions, performs Boolean operations on solids, and generates and adapts meshes for finite element and finite volume solvers. Because floating-point errors can make algorithms inconsistent, robust geometric predicates and exact arithmetic are central concerns.",
+  "whenToUse": [
+    "Simulations need quality meshes of complex geometries",
+    "Spatial queries (nearest neighbor, range, collision) must run fast on large point or object sets",
+    "CAD, 3D printing or graphics pipelines require Boolean operations, offsets or surface reconstruction",
+    "Robot or vehicle motion must avoid obstacles in configuration space"
+  ],
+  "whenNotToUse": [
+    "Data have no meaningful geometric embedding",
+    "Approximate statistical summaries suffice and exact geometric structures add needless complexity",
+    "Extremely high-dimensional data, where exact geometric structures grow exponentially (use approximate or randomized methods instead)"
+  ],
+  "requiredData": [
+    "Point coordinates, polygons, polyhedra or CAD boundary representations",
+    "Tolerances and units",
+    "Mesh quality and size requirements",
+    "Query workloads (for data-structure choice)"
+  ],
+  "assumptions": [
+    "Input geometry is valid (closed, non-self-intersecting) or can be repaired",
+    "Geometric predicates are evaluated robustly; naive floating point may give inconsistent orientation tests",
+    "Dimension is low (usually 2D or 3D) so worst-case complexities are acceptable"
+  ],
+  "mathematicalFoundationIds": [
+    "math-discrete-mathematics",
+    "math-combinatorics",
+    "math-linear-algebra",
+    "math-topology",
+    "math-differential-geometry",
+    "math-graph-theory"
+  ],
+  "costConsiderations": "Many core problems have optimal O(n log n) algorithms in 2D (convex hull, Delaunay triangulation, Voronoi diagrams), while 3D convex hulls can have O(n) faces and d-dimensional hulls up to O(n^{floor(d/2)}). Spatial indices give O(log n) average queries. Practical cost is dominated by robustness (exact predicates, adaptive precision) and, for meshing, by quality improvement and boundary recovery on complex CAD models.",
+  "outputs": [
+    "Triangulations and volume meshes",
+    "Convex hulls, Voronoi diagrams and medial axes",
+    "Spatial indices and query results",
+    "Intersection, collision and distance results",
+    "Reconstructed surfaces"
+  ],
+  "applications": [
+    "Mesh generation for finite element and CFD simulations",
+    "Collision detection in robotics, games and surgical simulation",
+    "GIS polygon overlay and spatial indexing in databases",
+    "Surface reconstruction from LiDAR and 3D scans",
+    "Toolpath planning in CNC machining and additive manufacturing",
+    "Molecular surface and cavity computation in drug design"
+  ],
+  "industryIds": [
+    "industry-industrial-manufacturing",
+    "industry-aerospace",
+    "industry-automotive",
+    "industry-media-and-entertainment",
+    "industry-robotics",
+    "industry-architecture",
+    "industry-construction"
+  ],
+  "toolIds": [
+    "tool-scipy",
+    "tool-shapely",
+    "tool-gmsh",
+    "tool-vtk",
+    "tool-pyvista",
+    "tool-rhino-and-grasshopper",
+    "tool-postgis",
+    "tool-cpp"
+  ],
+  "educationalExamples": [
+    "Compute a convex hull of random points with Graham scan and compare with SciPy's Qhull wrapper",
+    "Build a Voronoi diagram of city fire stations to define their service regions",
+    "Mesh a 2D airfoil domain in Gmsh and examine element quality near the leading edge"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-convex-hull-algorithms",
+      "name": "Convex hull algorithms",
+      "description": "Graham scan, Andrew's monotone chain and Quickhull compute the smallest convex set containing a point set.",
+      "useCase": "Collision bounds, shape analysis and preprocessing for other algorithms",
+      "complexity": "O(n log n) in 2D"
+    },
+    {
+      "id": "algorithm-delaunay-triangulation",
+      "name": "Delaunay triangulation",
+      "description": "Triangulation maximizing the minimum angle in 2D, with empty circumcircle property; computed by incremental insertion with edge flips or divide-and-conquer.",
+      "useCase": "Mesh generation, terrain models and interpolation",
+      "complexity": "O(n log n) expected"
+    },
+    {
+      "id": "algorithm-voronoi-diagram",
+      "name": "Voronoi diagrams",
+      "description": "Partition space into regions closest to each site; dual to the Delaunay triangulation and computed by Fortune's sweep line in 2D.",
+      "useCase": "Service areas, crystal growth, nearest-facility queries",
+      "complexity": "O(n log n) in 2D"
+    },
+    {
+      "id": "algorithm-kd-tree-and-r-tree-indexing",
+      "name": "Spatial indexing (k-d trees, R-trees, BVHs)",
+      "description": "Hierarchical space-partitioning or bounding-volume structures accelerating nearest-neighbor, range and ray queries.",
+      "useCase": "GIS databases, point-cloud processing, ray tracing",
+      "complexity": "O(log n) average query"
+    },
+    {
+      "id": "algorithm-line-segment-intersection",
+      "name": "Line segment intersection (Bentley–Ottmann)",
+      "description": "Sweep-line algorithm reporting all intersections among n segments.",
+      "useCase": "Map overlay and polygon Boolean operations",
+      "complexity": "O((n + k) log n) for k intersections"
+    },
+    {
+      "id": "algorithm-constrained-mesh-generation",
+      "name": "Mesh generation and refinement",
+      "description": "Constrained Delaunay refinement (Ruppert, Shewchuk's Triangle), advancing front and octree methods create quality triangular and tetrahedral meshes.",
+      "useCase": "Finite element and CFD preprocessing"
+    },
+    {
+      "id": "algorithm-robust-geometric-predicates",
+      "name": "Robust geometric predicates",
+      "description": "Adaptive-precision floating-point evaluation of orientation and in-circle tests guarantees consistent combinatorial decisions.",
+      "useCase": "Making geometric software reliable on degenerate inputs"
+    },
+    {
+      "id": "algorithm-marching-cubes",
+      "name": "Marching cubes isosurface extraction",
+      "description": "Extracts a triangulated isosurface from a 3D scalar field by processing cubes with a lookup table of intersection patterns.",
+      "useCase": "Medical imaging surfaces, scientific visualization"
+    },
+    {
+      "id": "algorithm-configuration-space-motion-planning",
+      "name": "Configuration-space motion planning",
+      "description": "Represents obstacles in the robot's configuration space and finds collision-free paths with visibility graphs, cell decomposition or sampling-based planners (PRM, RRT).",
+      "useCase": "Robot arm and mobile robot path planning"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-spatial-modeling",
+    "method-differential-equations",
+    "method-topological-data-analysis",
+    "method-scientific-visualization",
+    "method-multiphysics-modeling"
+  ],
+  "equations": [
+    {
+      "name": "Orientation predicate",
+      "latex": "\\operatorname{orient}(a,b,c) = \\operatorname{sign}\\begin{vmatrix} b_x - a_x & b_y - a_y \\\\ c_x - a_x & c_y - a_y \\end{vmatrix}",
+      "description": "Determines whether point c lies to the left, right or on the line through a and b; the primitive underlying hulls, triangulations and intersection tests.",
+      "variables": [
+        {
+          "symbol": "a, b, c",
+          "meaning": "points in the plane"
+        }
+      ]
+    },
+    {
+      "name": "Euler characteristic for planar meshes",
+      "latex": "V - E + F = 2",
+      "description": "For a connected planar graph (including the outer face), vertices minus edges plus faces equals two; used to check mesh consistency and bound sizes of triangulations.",
+      "variables": [
+        {
+          "symbol": "V",
+          "meaning": "vertices"
+        },
+        {
+          "symbol": "E",
+          "meaning": "edges"
+        },
+        {
+          "symbol": "F",
+          "meaning": "faces"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Computational Geometry: Algorithms and Applications",
+      "authors": [
+        "Mark de Berg",
+        "Otfried Cheong",
+        "Marc van Kreveld",
+        "Mark Overmars"
+      ],
+      "year": 2008,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Computational Geometry: An Introduction",
+      "authors": [
+        "Franco P. Preparata",
+        "Michael Ian Shamos"
+      ],
+      "year": 1985,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Adaptive precision floating-point arithmetic and fast robust geometric predicates",
+      "authors": [
+        "Jonathan Richard Shewchuk"
+      ],
+      "year": 1997,
+      "type": "article",
+      "venue": "Discrete & Computational Geometry",
+      "peerReviewed": true,
+      "doi": "10.1007/PL00009321"
+    },
+    {
+      "title": "Marching cubes: A high resolution 3D surface construction algorithm",
+      "authors": [
+        "William E. Lorensen",
+        "Harvey E. Cline"
+      ],
+      "year": 1987,
+      "type": "article",
+      "venue": "ACM SIGGRAPH Computer Graphics",
+      "peerReviewed": true,
+      "doi": "10.1145/37402.37422"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "convex hull",
+    "Delaunay",
+    "Voronoi",
+    "mesh generation",
+    "spatial indexing",
+    "robust predicates"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

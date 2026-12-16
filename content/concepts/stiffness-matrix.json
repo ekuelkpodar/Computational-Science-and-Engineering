@@ -1,0 +1,69 @@
+{
+  "id": "concept-stiffness-matrix",
+  "slug": "stiffness-matrix",
+  "name": "Stiffness matrix",
+  "aliases": [],
+  "conceptType": "data-structure",
+  "parentDisciplineIds": [
+    "discipline-computational-mechanics",
+    "discipline-computational-structural-mechanics",
+    "discipline-computational-elasticity",
+    "discipline-computational-solid-mechanics"
+  ],
+  "plainDefinition": "A large table of numbers that tells how much force is needed at each point of a structure to move each point by a given amount — the computer version of a spring constant.",
+  "scientificDefinition": "The global stiffness matrix K is the sparse, typically symmetric positive-definite (after constraints) matrix assembled from element stiffness matrices k_e = ∫ Bᵀ D B dΩ, relating nodal displacements to nodal forces in the discrete equilibrium equation K u = f.",
+  "purpose": "It encodes geometry, material properties and connectivity of a discretized structure, and solving with it yields displacements, from which strains and stresses follow.",
+  "howItWorks": "Each element computes a small matrix from its shape-function derivatives (B), material matrix (D) and geometry using Gauss quadrature. A connectivity map scatters these entries into the global matrix, which is stored in compressed sparse formats because each node interacts only with neighbors. Boundary conditions remove or penalize rows, and the system is solved with sparse Cholesky factorization or preconditioned conjugate gradients. In nonlinear analysis the tangent stiffness matrix is reassembled each Newton iteration.",
+  "whyItMatters": "Its eigenvalues give natural frequencies (with the mass matrix), its singularity signals a mechanism or missing support, and its conditioning governs solver accuracy.",
+  "example": "For a single 1D bar element of length L, area A and modulus E, the stiffness matrix is (EA/L)[[1, −1], [−1, 1]]; assembling three such bars in series gives a tridiagonal 4×4 global matrix.",
+  "industryIds": [
+    "industry-civil-engineering",
+    "industry-aerospace",
+    "industry-automotive"
+  ],
+  "relatedConceptIds": [
+    "concept-finite-element-method",
+    "concept-shape-function",
+    "concept-weak-form",
+    "concept-modal-analysis"
+  ],
+  "methodIds": [
+    "method-linear-algebra",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Element stiffness matrix",
+    "latex": "\\mathbf{k}_e=\\int_{\\Omega_e}\\mathbf{B}^{T}\\mathbf{D}\\,\\mathbf{B}\\,d\\Omega,\\qquad \\mathbf{K}\\mathbf{u}=\\mathbf{f}",
+    "description": "Element stiffness from strain–displacement matrix B and constitutive matrix D, assembled into the global equilibrium system.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{B}",
+        "meaning": "strain–displacement matrix (shape-function derivatives)"
+      },
+      {
+        "symbol": "\\mathbf{D}",
+        "meaning": "material (constitutive) matrix"
+      },
+      {
+        "symbol": "\\mathbf{K}",
+        "meaning": "global stiffness matrix"
+      },
+      {
+        "symbol": "\\mathbf{u},\\mathbf{f}",
+        "meaning": "nodal displacements and forces"
+      }
+    ]
+  },
+  "limitations": "Very stiff and very flexible parts in one model make K ill-conditioned; large models need hundreds of gigabytes for direct factorization, and a positive-definite K assumes stable material behavior (softening breaks this).",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "assembly",
+    "sparse matrix",
+    "K u = f",
+    "FEA"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

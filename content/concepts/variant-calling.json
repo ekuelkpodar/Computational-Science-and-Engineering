@@ -1,0 +1,80 @@
+{
+  "id": "concept-variant-calling",
+  "slug": "variant-calling",
+  "name": "Variant calling",
+  "aliases": [
+    "Genotype calling",
+    "SNP calling"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-genomics",
+    "discipline-computational-genetics"
+  ],
+  "plainDefinition": "Deciding, from many aligned sequencing reads, at which positions a person's or organism's DNA differs from the reference and what the differences are.",
+  "scientificDefinition": "Variant calling is the statistical inference of genotypes at each genomic site from aligned reads, combining base qualities, mapping qualities and a prior over genotypes to compute posterior genotype probabilities for SNVs, indels and structural variants, followed by filtering or recalibration.",
+  "purpose": "It produces the catalog of genetic differences used in diagnosis, association studies, breeding and evolutionary analysis.",
+  "howItWorks": "Callers identify candidate sites or locally reassemble haplotypes in active regions, compute the likelihood of the reads under each candidate genotype using an error model (often a pair-HMM), multiply by a population prior and report the most probable genotype with a quality score. Deep-learning callers instead classify pileup images. Filters or variant quality score recalibration remove artifacts.",
+  "whyItMatters": "False positives and false negatives in variant calls translate directly into misdiagnoses and spurious associations.",
+  "example": "In a trio exome, joint calling identifies a de novo missense variant present in the child at 48% allele fraction but absent in both parents.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-agriculture",
+    "industry-pharmaceuticals"
+  ],
+  "relatedConceptIds": [
+    "concept-read-mapping",
+    "concept-sequencing-coverage",
+    "concept-genotype-imputation"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Genotype posterior",
+    "latex": "P(G \\mid D) = \\frac{P(G)\\prod_{r\\in D} P(r \\mid G)}{\\sum_{G'} P(G')\\prod_{r\\in D} P(r\\mid G')}",
+    "description": "Bayes' rule combining a genotype prior with the likelihood of each read r given candidate genotype G.",
+    "variables": [
+      {
+        "symbol": "G",
+        "meaning": "candidate genotype (e.g. A/A, A/T, T/T)"
+      },
+      {
+        "symbol": "D",
+        "meaning": "set of reads covering the site"
+      },
+      {
+        "symbol": "P(r\\mid G)",
+        "meaning": "read likelihood from base and mapping error model"
+      }
+    ]
+  },
+  "limitations": "Accuracy drops in low-complexity and repetitive regions, for large indels and structural variants, and for somatic variants at low allele fractions; benchmark truth sets cover mainly the easier parts of the genome.",
+  "references": [
+    {
+      "title": "A framework for variation discovery and genotyping using next-generation DNA sequencing data",
+      "authors": [
+        "Mark A. DePristo",
+        "Eric Banks",
+        "Mark J. Daly"
+      ],
+      "year": 2011,
+      "type": "article",
+      "venue": "Nature Genetics",
+      "doi": "10.1038/ng.806",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "SNV",
+    "indel",
+    "VCF",
+    "HaplotypeCaller",
+    "DeepVariant"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

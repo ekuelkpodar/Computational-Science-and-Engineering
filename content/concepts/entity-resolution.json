@@ -1,0 +1,85 @@
+{
+  "id": "concept-entity-resolution",
+  "slug": "entity-resolution",
+  "name": "Entity resolution",
+  "aliases": [
+    "Record linkage",
+    "Deduplication",
+    "Data matching"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-competitive-intelligence",
+    "discipline-computational-entrepreneurship",
+    "discipline-computational-management-information-systems",
+    "discipline-computational-history"
+  ],
+  "plainDefinition": "Working out which records in one or more datasets refer to the same real-world person, company or place, even when names are spelled differently.",
+  "scientificDefinition": "Entity resolution identifies co-referent records across or within databases by computing field-wise similarity (string, phonetic, numeric, geographic) between candidate pairs produced by blocking or indexing, classifying pairs as matches using probabilistic (Fellegi–Sunter), supervised or graph-based models, and clustering matched pairs into entities with transitivity constraints.",
+  "purpose": "To build consistent views of firms, customers, inventors or historical individuals from fragmented and inconsistent records.",
+  "howItWorks": "Blocking first restricts comparisons to records sharing a key, such as postcode or name prefix, avoiding a quadratic number of pairs. Each candidate pair is compared field by field with measures such as Jaro–Winkler similarity. A model combines these into a match probability, and pairs above a threshold are linked; clerical review handles uncertain cases.",
+  "whyItMatters": "Errors in linkage propagate into every downstream analysis, from patent-inventor networks to census-based historical demography and customer analytics.",
+  "example": "Linking 'IBM Corp.', 'International Business Machines' and 'I.B.M. Deutschland GmbH' in a patent database to a single parent company before counting its patents.",
+  "industryIds": [
+    "industry-government",
+    "industry-healthcare",
+    "industry-financial-services",
+    "industry-business-consulting"
+  ],
+  "relatedConceptIds": [
+    "concept-named-entity-recognition"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Fellegi–Sunter log-likelihood ratio",
+    "latex": "w(\\boldsymbol{\\gamma}) = \\sum_{k} \\log \\frac{m_k(\\gamma_k)}{u_k(\\gamma_k)}",
+    "description": "Match weight summing per-field log ratios of agreement probabilities among true matches (m) and non-matches (u).",
+    "variables": [
+      {
+        "symbol": "\\gamma_k",
+        "meaning": "comparison outcome on field k"
+      },
+      {
+        "symbol": "m_k, u_k",
+        "meaning": "probabilities of that outcome for matches and non-matches"
+      }
+    ]
+  },
+  "limitations": "Errors are unevenly distributed — names from some cultures or common surnames link worse — which can bias analyses; ground truth for evaluation is scarce.",
+  "references": [
+    {
+      "title": "A theory for record linkage",
+      "authors": [
+        "Ivan P. Fellegi",
+        "Alan B. Sunter"
+      ],
+      "year": 1969,
+      "type": "article",
+      "venue": "Journal of the American Statistical Association",
+      "doi": "10.1080/01621459.1969.10501049",
+      "peerReviewed": true
+    },
+    {
+      "title": "Data Matching: Concepts and Techniques for Record Linkage, Entity Resolution, and Duplicate Detection",
+      "authors": [
+        "Peter Christen"
+      ],
+      "year": 2012,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "record linkage",
+    "deduplication",
+    "blocking",
+    "name matching"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

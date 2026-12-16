@@ -1,0 +1,268 @@
+{
+  "id": "industry-mining",
+  "number": 36,
+  "slug": "mining",
+  "name": "Mining",
+  "icon": "Pickaxe",
+  "overview": "Mining extracts metallic ores, coal, industrial minerals and the critical minerals needed for batteries and electronics. A mine is a long-lived project in which uncertain geology, large earth-moving fleets, rock stability and energy-intensive mineral processing all interact. Computation is used from exploration through closure: geostatistics estimates ore bodies from sparse drill holes, optimization schedules what to mine and when, geomechanical models keep slopes and tunnels stable, fleet systems dispatch trucks and shovels, and process models tune crushing, grinding and flotation circuits while tailings and water are managed for environmental safety.",
+  "problems": [
+    "Estimating ore grade and tonnage from sparse and expensive drill-hole data",
+    "Designing open-pit limits and production schedules that maximize project value",
+    "Keeping pit slopes, underground openings and tailings dams stable",
+    "Dispatching haul trucks to shovels to reduce queuing and fuel use",
+    "Improving recovery and energy efficiency in grinding and flotation circuits",
+    "Managing water, dust and acid mine drainage impacts"
+  ],
+  "datasets": [
+    "Drill-hole assays, lithology logs and collar surveys",
+    "Geophysical surveys (magnetic, gravity, induced polarization)",
+    "Fleet management system cycle times and GPS traces",
+    "Slope radar and prism monitoring displacements",
+    "Mill sensor data (throughput, power draw, particle size, reagent dosing)",
+    "Tailings piezometer and water-quality records"
+  ],
+  "models": [
+    "Variogram-based kriging and conditional simulation",
+    "Block models with economic block values",
+    "Lerchs–Grossmann and network-flow pit optimization",
+    "Precedence-constrained production scheduling integer programs",
+    "Limit-equilibrium and finite element slope-stability models",
+    "Population-balance models of comminution and flotation kinetics"
+  ],
+  "methodIds": [
+    "method-spatial-modeling",
+    "method-stochastic-modeling",
+    "method-mathematical-optimization",
+    "method-discrete-event-simulation",
+    "method-multiphysics-modeling",
+    "method-machine-learning",
+    "method-inverse-problems"
+  ],
+  "toolIds": [
+    "tool-pysal",
+    "tool-numpy",
+    "tool-scipy",
+    "tool-or-tools",
+    "tool-pyomo",
+    "tool-simpy",
+    "tool-fenicsx",
+    "tool-scikit-learn",
+    "tool-qgis",
+    "tool-pyvista"
+  ],
+  "implementationIdeas": [
+    "Fit a variogram to a public drill-hole dataset and produce an ordinary kriging grade map with NumPy and SciPy",
+    "Solve a small ultimate-pit-limit problem as a maximum-closure network flow with NetworkX",
+    "Simulate a truck–shovel haulage circuit in SimPy and test how adding one truck changes queue times",
+    "Fit a first-order flotation kinetics model to laboratory recovery-versus-time data"
+  ],
+  "researchOpportunities": [
+    "Stochastic mine planning that optimizes schedules across many equally probable geological realizations",
+    "Real-time ore-grade sensing and adaptive mill control using machine learning",
+    "Physics-informed models of tailings dam behavior for early warning",
+    "Life-cycle and water modeling to reduce the footprint of critical-mineral supply"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-renewable-energy",
+      "explanation": "Wind turbines, solar panels and batteries depend on copper, lithium, nickel and rare earths supplied by mining."
+    },
+    {
+      "id": "industry-environmental-services",
+      "explanation": "Mine water treatment, rehabilitation and tailings monitoring overlap with environmental engineering and remediation."
+    },
+    {
+      "id": "industry-materials-science",
+      "explanation": "Ore mineralogy and metallurgical processing link mining to the materials whose properties depend on purity and composition."
+    },
+    {
+      "id": "industry-oil-and-gas",
+      "explanation": "Both are subsurface resource industries that share geophysics, geostatistics and rock-mechanics methods."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-mining-resource-estimation",
+      "title": "Ore body resource estimation",
+      "disciplineId": "discipline-spatial-statistics",
+      "explanation": "Drill holes sample only a tiny fraction of a deposit, and spatial statistics quantifies how grade varies between holes so tonnage and metal content can be estimated with honest uncertainty.",
+      "description": "Builds a three-dimensional block model of ore grade from drill-hole assays and produces both best estimates and probabilistic realizations for resource classification.",
+      "method": "Variogram modeling with ordinary kriging and sequential Gaussian simulation",
+      "methodIds": [
+        "method-spatial-modeling",
+        "method-stochastic-modeling",
+        "method-uncertainty-quantification"
+      ],
+      "inputs": [
+        "Drill-hole assays and coordinates",
+        "Geological domain boundaries",
+        "Density measurements"
+      ],
+      "outputs": [
+        "Grade block model",
+        "Grade–tonnage curves",
+        "Uncertainty realizations for classification"
+      ],
+      "toolIds": [
+        "tool-numpy",
+        "tool-scipy",
+        "tool-pyvista",
+        "tool-pysal"
+      ]
+    },
+    {
+      "id": "application-mining-pit-scheduling",
+      "title": "Open-pit limit and production schedule optimization",
+      "disciplineId": "discipline-computational-mining-engineering",
+      "explanation": "The order in which blocks are mined determines cash flow, and slope-precedence constraints plus mill capacity make this a huge combinatorial problem that mining engineers solve with optimization rather than manual design.",
+      "description": "Determines the economically optimal pit shell and a period-by-period schedule of which blocks to mine and whether to send them to the mill, stockpile or waste dump.",
+      "method": "Maximum-closure network flow for pit limits and precedence-constrained mixed-integer scheduling",
+      "methodIds": [
+        "method-mathematical-optimization",
+        "method-network-modeling"
+      ],
+      "inputs": [
+        "Block model with grades and economic values",
+        "Slope angle constraints",
+        "Mining and processing capacities",
+        "Metal prices and discount rate"
+      ],
+      "outputs": [
+        "Ultimate pit shell",
+        "Period-by-period extraction schedule",
+        "Net present value"
+      ],
+      "toolIds": [
+        "tool-networkx",
+        "tool-pyomo",
+        "tool-gurobi",
+        "tool-or-tools"
+      ]
+    },
+    {
+      "id": "application-mining-slope-stability",
+      "title": "Pit slope and underground stability analysis",
+      "disciplineId": "discipline-computational-rock-mechanics",
+      "explanation": "Failures of pit walls or tunnel roofs endanger workers and halt production, and rock-mechanics models are needed to judge how joints, water pressure and excavation geometry affect stability.",
+      "description": "Computes factors of safety and deformation for pit slopes and underground openings, and interprets monitoring data to warn of developing instability.",
+      "method": "Limit-equilibrium analysis and finite element strength-reduction modeling with monitoring back-analysis",
+      "methodIds": [
+        "method-multiphysics-modeling",
+        "method-numerical-methods",
+        "method-inverse-problems"
+      ],
+      "inputs": [
+        "Rock mass strength parameters",
+        "Joint orientations and groundwater levels",
+        "Excavation geometry",
+        "Radar and prism displacement data"
+      ],
+      "outputs": [
+        "Factor of safety",
+        "Predicted displacement fields",
+        "Alert thresholds"
+      ],
+      "toolIds": [
+        "tool-fenicsx",
+        "tool-code-aster",
+        "tool-numpy"
+      ]
+    },
+    {
+      "id": "application-mining-fleet-dispatch",
+      "title": "Haul truck dispatch and fleet simulation",
+      "disciplineId": "discipline-computational-operations-research",
+      "explanation": "Haulage is often the largest operating cost in open-pit mining, and assigning trucks to shovels dynamically to avoid both shovel idling and truck queues is a classic operations-research problem.",
+      "description": "Assigns each empty truck to a loading point in real time and simulates fleet sizes to balance production targets with fuel and equipment costs.",
+      "method": "Linear-programming flow targets with real-time assignment heuristics, evaluated by discrete-event simulation",
+      "methodIds": [
+        "method-mathematical-optimization",
+        "method-discrete-event-simulation",
+        "method-stochastic-modeling"
+      ],
+      "inputs": [
+        "Truck and shovel locations and states",
+        "Haul road network and travel times",
+        "Production targets by destination"
+      ],
+      "outputs": [
+        "Truck assignments",
+        "Predicted production and queue times",
+        "Recommended fleet size"
+      ],
+      "toolIds": [
+        "tool-pulp",
+        "tool-simpy",
+        "tool-networkx"
+      ]
+    },
+    {
+      "id": "application-mining-grinding-flotation",
+      "title": "Grinding and flotation circuit optimization",
+      "disciplineId": "discipline-computational-mineral-processing",
+      "explanation": "Comminution consumes a large share of a mine's energy and flotation recovery determines revenue, and both depend on particle-size and kinetic behavior that process models capture.",
+      "description": "Models particle breakage and flotation kinetics to choose mill settings, cyclone configurations and reagent doses that raise recovery while lowering energy use.",
+      "method": "Population-balance breakage models and first-order flotation kinetics, combined with data-driven soft sensors",
+      "methodIds": [
+        "method-differential-equations",
+        "method-machine-learning",
+        "method-mathematical-optimization"
+      ],
+      "inputs": [
+        "Feed particle-size distribution and hardness",
+        "Mill power and throughput data",
+        "Flotation cell recovery data"
+      ],
+      "outputs": [
+        "Predicted product size and recovery",
+        "Optimal operating setpoints",
+        "Energy per tonne estimates"
+      ],
+      "toolIds": [
+        "tool-scipy",
+        "tool-scikit-learn",
+        "tool-dwsim"
+      ]
+    },
+    {
+      "id": "application-mining-exploration-targeting",
+      "title": "Mineral exploration targeting",
+      "disciplineId": "discipline-computational-geophysics",
+      "explanation": "Most exploration drilling finds nothing, and inverting geophysical survey data into subsurface property models helps focus scarce drilling budgets on the most prospective volumes.",
+      "description": "Inverts magnetic, gravity and electrical survey data into 3D models of subsurface properties and combines them with geology to rank drill targets.",
+      "method": "Regularized geophysical inversion with prospectivity mapping by machine learning",
+      "methodIds": [
+        "method-inverse-problems",
+        "method-machine-learning",
+        "method-spatial-modeling"
+      ],
+      "inputs": [
+        "Geophysical survey grids",
+        "Geological maps",
+        "Known deposit locations"
+      ],
+      "outputs": [
+        "3D susceptibility, density or conductivity models",
+        "Prospectivity maps",
+        "Ranked drill targets"
+      ],
+      "toolIds": [
+        "tool-numpy",
+        "tool-scipy",
+        "tool-scikit-learn",
+        "tool-qgis"
+      ]
+    }
+  ],
+  "keywords": [
+    "mine planning",
+    "geostatistics",
+    "kriging",
+    "haulage",
+    "mineral processing",
+    "slope stability"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,69 @@
+{
+  "id": "concept-external-memory-model",
+  "slug": "external-memory-model",
+  "name": "External-memory model",
+  "aliases": [],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-algorithm-engineering",
+    "discipline-high-performance-computing"
+  ],
+  "plainDefinition": "A way of analyzing algorithms for data too large to fit in fast memory, counting how many times blocks of data must be moved between fast memory and a slower disk.",
+  "scientificDefinition": "The external-memory (I/O or disk-access) model of Aggarwal and Vitter has an internal memory of M items and unbounded external memory accessed in blocks of B items; complexity is measured as the number of block transfers (I/Os) rather than CPU operations.",
+  "purpose": "It guides the design of algorithms for massive data sets — sorting, graph traversal, database joins and geographic processing — where disk or network transfers dominate run time.",
+  "howItWorks": "Algorithms are rewritten to read and write data in large contiguous blocks and to reuse every block as much as possible while it is in memory. Fundamental bounds are scan(N) = Θ(N/B) and sort(N) = Θ((N/B) log_{M/B}(N/B)) I/Os; many problems, such as list ranking and permuting, are shown to be as hard as sorting in this model.",
+  "whyItMatters": "Moving a block from disk or across a network can be millions of times slower than an arithmetic operation, so counting I/Os predicts performance on big data far better than counting instructions.",
+  "example": "Sorting a terabyte of log records with multiway merge sort reads and writes the data only a few times, because each merge pass combines about M/B sorted runs at once.",
+  "industryIds": [],
+  "relatedConceptIds": [
+    "concept-cache-oblivious-algorithm",
+    "concept-big-o-notation",
+    "concept-mapreduce"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "External-memory sorting bound",
+    "latex": "\\mathrm{sort}(N) = \\Theta\\!\\left(\\frac{N}{B}\\log_{M/B}\\frac{N}{B}\\right)",
+    "description": "Number of block I/Os needed to sort N items with internal memory M and block size B.",
+    "variables": [
+      {
+        "symbol": "N",
+        "meaning": "number of items"
+      },
+      {
+        "symbol": "M",
+        "meaning": "internal memory size in items"
+      },
+      {
+        "symbol": "B",
+        "meaning": "block size in items"
+      }
+    ]
+  },
+  "limitations": "The model ignores CPU cost, parallel disks or SSD access characteristics, and the cost asymmetry between reads and writes on flash memory; real systems also have multiple cache levels, which the two-level model simplifies.",
+  "references": [
+    {
+      "title": "The input/output complexity of sorting and related problems",
+      "authors": [
+        "Alok Aggarwal",
+        "Jeffrey Scott Vitter"
+      ],
+      "year": 1988,
+      "type": "article",
+      "venue": "Communications of the ACM",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "I/O complexity",
+    "disk access model",
+    "big data algorithms",
+    "multiway merge sort"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

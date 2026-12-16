@@ -1,0 +1,283 @@
+{
+  "id": "discipline-computational-celestial-mechanics",
+  "slug": "computational-celestial-mechanics",
+  "name": "Computational celestial mechanics",
+  "aliases": [
+    "Numerical celestial mechanics",
+    "Solar System dynamics computation"
+  ],
+  "primaryCategoryId": "category-07",
+  "categoryIds": [
+    "category-07"
+  ],
+  "summary": "Computational celestial mechanics integrates the gravitational motion of planets, moons, asteroids and stars over long times to study orbital stability, resonances, chaos and the architecture of planetary systems.",
+  "beginnerExplanation": "Isaac Newton could calculate the path of one planet around the Sun exactly, but as soon as planets tug on each other the problem has no neat formula. Will the Solar System stay stable for another five billion years? Where did the asteroid belt's gaps come from? Computational celestial mechanics answers these questions by letting a computer add up the gravitational pulls between bodies and step their orbits forward — sometimes for billions of years of simulated time — using special methods that do not let small errors pile up.",
+  "technicalExplanation": "The gravitational N-body problem is Hamiltonian, so long-term integrations use symplectic and time-reversible schemes. The Wisdom–Holman mixed-variable map splits the Hamiltonian into Keplerian motion (solved analytically via Kepler's equation and f and g functions) and interaction kicks in Jacobi or democratic heliocentric coordinates, allowing large steps with bounded energy error; symplectic correctors (WHFast) raise accuracy. Close encounters are handled by hybrid schemes (MERCURY's hybrid integrator, MERCURIUS) or by adaptive high-order non-symplectic integrators such as IAS15 (15th-order Gauss–Radau) with machine-precision error control, and Bulirsch–Stoer extrapolation. Compensated summation controls round-off over 10^10+ steps. Chaos is diagnosed with Lyapunov times, MEGNO and frequency-map analysis; secular theory (Laplace–Lagrange, averaged Hamiltonians, the Kozai–Lidov mechanism) and resonance analysis via resonant angles explain long-term evolution. Regularization (Kustaanheimo–Stiefel, chain regularization) treats close binaries in star clusters. Additional physics — general-relativistic precession, tides, Yarkovsky and radiation forces, gas drag — enters through perturbing accelerations, and ephemeris-quality models fit integrations to observations.",
+  "studies": "Gravitational dynamics of planetary and stellar systems: orbital evolution, resonances, secular perturbations, chaos and stability, small-body dynamics, and the dynamical history of the Solar System and exoplanetary systems.",
+  "uses": [
+    "Assessing the long-term stability of the Solar System and exoplanet systems",
+    "Explaining resonant structures such as Kirkwood gaps and resonant chains",
+    "Reconstructing planetary migration histories (e.g. Nice-model scenarios)",
+    "Predicting trajectories of asteroids and comets, including impact probabilities",
+    "Modeling dynamics of star clusters and hierarchical triple systems"
+  ],
+  "problemsSolved": [
+    "Integrating orbits over billions of years without spurious energy drift",
+    "Quantifying chaos and predictability limits in planetary systems",
+    "Constraining unseen planets and masses from orbital perturbations",
+    "Explaining the origin of eccentric and misaligned exoplanet orbits"
+  ],
+  "buildIdeas": [
+    "A Wisdom–Holman integrator compared with RK4 for the Sun–Jupiter–Saturn system",
+    "A REBOUND study of the stability of a two-planet system versus separation",
+    "A visualization of the Kozai–Lidov cycles of an inclined test particle",
+    "A frequency analysis that identifies mean-motion resonances in an asteroid population"
+  ],
+  "inputs": [
+    "Masses and initial orbital elements or state vectors",
+    "Perturbing forces (relativity, tides, radiation, gas drag)",
+    "Integration time span and accuracy requirements",
+    "Observational astrometry for orbit fitting"
+  ],
+  "outputs": [
+    "Orbital element histories",
+    "Stability maps and Lyapunov times",
+    "Resonance and secular frequency identifications",
+    "Ephemerides and impact probabilities"
+  ],
+  "howItWorks": {
+    "inputs": "Initial positions, velocities and masses of the bodies plus any non-gravitational forces define the system.",
+    "model": "Newtonian gravity as a Hamiltonian N-body problem, perturbed by relativistic, tidal and radiation forces where needed.",
+    "processing": "Symplectic or high-order adaptive integrators advance the orbits, with chaos indicators and close-encounter handling running alongside.",
+    "outputs": "Orbital elements, resonant angles, stability maps and ephemerides are analyzed and compared with observations."
+  },
+  "conceptIds": [
+    "concept-gravitational-n-body-problem",
+    "concept-symplectic-integrator",
+    "concept-orbital-resonance",
+    "concept-kozai-lidov-mechanism",
+    "concept-wisdom-holman-integrator",
+    "concept-restricted-three-body-problem",
+    "concept-lyapunov-exponent"
+  ],
+  "mathematicalFoundationIds": [
+    "math-classical-mechanics",
+    "math-ordinary-differential-equations",
+    "math-dynamical-systems-theory",
+    "math-numerical-analysis",
+    "math-differential-geometry"
+  ],
+  "algorithms": [
+    "Wisdom–Holman symplectic map (WHFast)",
+    "IAS15 Gauss–Radau adaptive integrator",
+    "Hybrid symplectic integrators for close encounters",
+    "Bulirsch–Stoer extrapolation",
+    "MEGNO and frequency-map analysis",
+    "Kustaanheimo–Stiefel regularization"
+  ],
+  "models": [
+    "Newtonian N-body problem",
+    "Circular restricted three-body problem",
+    "Laplace–Lagrange secular theory",
+    "Post-Newtonian corrections for orbital precession"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations",
+    "method-dynamical-systems",
+    "method-monte-carlo-simulation"
+  ],
+  "industries": [
+    {
+      "id": "industry-space-exploration",
+      "explanation": "Planetary ephemerides that spacecraft navigation depends on are built from high-precision Solar System integrations fit to observations."
+    },
+    {
+      "id": "industry-government",
+      "explanation": "Planetary-defense agencies compute long-term impact probabilities of near-Earth asteroids with these orbit propagation methods."
+    },
+    {
+      "id": "industry-scientific-research",
+      "explanation": "Exoplanet discoveries are validated by dynamical stability analyses that rule out configurations that would quickly fall apart."
+    }
+  ],
+  "applications": [
+    "Solar System long-term stability studies",
+    "Exoplanet system architecture analysis",
+    "Near-Earth object hazard assessment",
+    "Planetary ephemeris construction"
+  ],
+  "toolIds": [
+    "tool-rebound",
+    "tool-astropy",
+    "tool-numpy",
+    "tool-scipy",
+    "tool-matplotlib",
+    "tool-julia"
+  ],
+  "datasets": [
+    "JPL Horizons ephemeris system",
+    "Minor Planet Center orbit database",
+    "NASA Exoplanet Archive planetary system parameters"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-orbital-mechanics",
+      "explanation": "Orbital mechanics applies the same dynamics to spacecraft and satellites, emphasizing engineering trajectories and perturbations near Earth."
+    },
+    {
+      "id": "discipline-computational-classical-mechanics",
+      "explanation": "Celestial mechanics is the gravitational branch of classical Hamiltonian mechanics and its geometric integrators."
+    },
+    {
+      "id": "discipline-computational-galactic-dynamics",
+      "explanation": "Star-cluster and galactic dynamics scale N-body methods to millions of stars."
+    },
+    {
+      "id": "discipline-computational-planetary-science",
+      "explanation": "Planet formation and small-body evolution depend on long-term orbital integrations."
+    },
+    {
+      "id": "discipline-computational-nonlinear-physics",
+      "explanation": "Resonance overlap and chaos in planetary systems are textbook nonlinear dynamics."
+    }
+  ],
+  "prerequisites": [
+    "Classical mechanics including the two-body problem",
+    "Ordinary differential equations",
+    "Programming in Python or C"
+  ],
+  "prerequisiteIds": [
+    "math-classical-mechanics",
+    "math-ordinary-differential-equations"
+  ],
+  "limitations": [
+    "Chaos limits deterministic prediction of planetary orbits to tens of millions of years; only statistical statements are possible beyond that.",
+    "Symplectic methods with fixed step sizes struggle with close encounters and highly eccentric orbits.",
+    "Non-gravitational forces on small bodies (Yarkovsky, outgassing) are uncertain and dominate long-term predictions.",
+    "Masses and initial conditions of exoplanets are poorly constrained, limiting stability conclusions."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Planetary dynamicist",
+    "Ephemeris scientist",
+    "Near-Earth object analyst",
+    "Astrophysics researcher"
+  ],
+  "computationalRequirements": "Few-body integrations run on laptops; ensembles of billion-year Solar System runs or star-cluster simulations require clusters and GPUs.",
+  "learningResources": [
+    {
+      "title": "Solar System Dynamics",
+      "type": "book",
+      "authors": [
+        "Carl D. Murray",
+        "Stanley F. Dermott"
+      ]
+    },
+    {
+      "title": "Dynamics of Planetary Systems",
+      "type": "book",
+      "authors": [
+        "Scott Tremaine"
+      ]
+    },
+    {
+      "title": "REBOUND documentation and examples",
+      "type": "documentation",
+      "provider": "REBOUND developers"
+    }
+  ],
+  "references": [
+    {
+      "title": "Symplectic maps for the N-body problem",
+      "authors": [
+        "Jack Wisdom",
+        "Matthew Holman"
+      ],
+      "year": 1991,
+      "type": "article",
+      "venue": "The Astronomical Journal",
+      "doi": "10.1086/115978",
+      "peerReviewed": true
+    },
+    {
+      "title": "REBOUND: an open-source multi-purpose N-body code for collisional dynamics",
+      "authors": [
+        "Hanno Rein",
+        "Shang-Fei Liu"
+      ],
+      "year": 2012,
+      "type": "article",
+      "venue": "Astronomy & Astrophysics",
+      "doi": "10.1051/0004-6361/201118085",
+      "peerReviewed": true
+    },
+    {
+      "title": "Solar System Dynamics",
+      "authors": [
+        "Carl D. Murray",
+        "Stanley F. Dermott"
+      ],
+      "year": 1999,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Gravitational N-body equations",
+      "latex": "\\ddot{\\mathbf{r}}_i = -\\sum_{j\\neq i} \\frac{G m_j\\,(\\mathbf{r}_i - \\mathbf{r}_j)}{|\\mathbf{r}_i - \\mathbf{r}_j|^3}",
+      "description": "Newtonian acceleration of body i due to all other bodies.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{r}_i",
+          "meaning": "position of body i"
+        },
+        {
+          "symbol": "m_j",
+          "meaning": "mass of body j"
+        },
+        {
+          "symbol": "G",
+          "meaning": "gravitational constant"
+        }
+      ]
+    },
+    {
+      "name": "Wisdom–Holman Hamiltonian splitting",
+      "latex": "H = H_{\\mathrm{Kepler}} + H_{\\mathrm{interaction}}, \\qquad \\Phi_{\\Delta t} \\approx e^{\\frac{\\Delta t}{2}\\hat{H}_{\\mathrm{int}}}\\, e^{\\Delta t\\,\\hat{H}_{\\mathrm{Kep}}}\\, e^{\\frac{\\Delta t}{2}\\hat{H}_{\\mathrm{int}}}",
+      "description": "Dominant Keplerian motion is solved exactly while small planet–planet interactions are applied as kicks, giving a symplectic map.",
+      "variables": [
+        {
+          "symbol": "H_{\\mathrm{Kepler}}",
+          "meaning": "sum of two-body Kepler Hamiltonians"
+        },
+        {
+          "symbol": "H_{\\mathrm{interaction}}",
+          "meaning": "mutual planetary perturbations"
+        },
+        {
+          "symbol": "\\Phi_{\\Delta t}",
+          "meaning": "one-step map"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-dynamical-systems",
+    "engine-numerical",
+    "engine-simulation"
+  ],
+  "keywords": [
+    "N-body",
+    "orbital stability",
+    "resonance",
+    "symplectic integrator",
+    "Kozai–Lidov",
+    "asteroids",
+    "exoplanet dynamics"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,80 @@
+{
+  "id": "concept-false-discovery-rate",
+  "slug": "false-discovery-rate",
+  "name": "False discovery rate",
+  "aliases": [
+    "FDR",
+    "Benjamini–Hochberg procedure",
+    "q-value"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-transcriptomics",
+    "discipline-computational-proteomics",
+    "discipline-computational-epigenomics",
+    "discipline-computational-metabolomics"
+  ],
+  "plainDefinition": "When you test thousands of things at once, the false discovery rate is the expected fraction of your 'hits' that are actually false alarms.",
+  "scientificDefinition": "The false discovery rate (FDR) is the expected proportion of false positives among rejected null hypotheses, E[V/max(R,1)]; the Benjamini–Hochberg step-up procedure controls it at level q for independent or positively dependent tests, and q-values report the minimum FDR at which each test is significant.",
+  "purpose": "FDR control lets genome-scale studies report many discoveries while keeping the proportion of errors among them bounded.",
+  "howItWorks": "Sort m p-values ascending; find the largest k with p_(k) ≤ (k/m)q and reject hypotheses 1..k. In proteomics, FDR is instead estimated empirically from decoy matches. Storey's q-value refines BH by estimating the proportion of true nulls.",
+  "whyItMatters": "Without multiplicity control, testing 20,000 genes at p < 0.05 would yield about 1,000 false positives even with no real effects.",
+  "example": "An RNA-seq study reports 812 differentially expressed genes at FDR 5%, meaning about 40 of them are expected to be false discoveries.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-healthcare",
+    "industry-biotechnology"
+  ],
+  "relatedConceptIds": [
+    "concept-differential-expression-analysis",
+    "concept-target-decoy-approach",
+    "concept-genome-wide-association-study"
+  ],
+  "methodIds": [
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Benjamini–Hochberg criterion",
+    "latex": "k^*=\\max\\Big\\{k: p_{(k)}\\le \\frac{k}{m}\\,q\\Big\\}",
+    "description": "Reject the k* hypotheses with smallest p-values to control the FDR at level q among m tests.",
+    "variables": [
+      {
+        "symbol": "p_{(k)}",
+        "meaning": "k-th smallest p-value"
+      },
+      {
+        "symbol": "m",
+        "meaning": "number of tests"
+      },
+      {
+        "symbol": "q",
+        "meaning": "target FDR level"
+      }
+    ]
+  },
+  "limitations": "FDR guarantees hold on average and under dependence assumptions; it does not tell which individual discoveries are false, and miscalibrated p-values (e.g. from wrong count models) invalidate control.",
+  "references": [
+    {
+      "title": "Controlling the false discovery rate: a practical and powerful approach to multiple testing",
+      "authors": [
+        "Yoav Benjamini",
+        "Yosef Hochberg"
+      ],
+      "year": 1995,
+      "type": "article",
+      "venue": "Journal of the Royal Statistical Society: Series B",
+      "doi": "10.1111/j.2517-6161.1995.tb02031.x",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "multiple testing",
+    "q-value",
+    "Benjamini-Hochberg",
+    "p-value"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

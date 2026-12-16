@@ -1,0 +1,80 @@
+{
+  "id": "concept-federated-learning",
+  "slug": "federated-learning",
+  "name": "Federated learning",
+  "aliases": [
+    "Distributed machine learning across sites",
+    "Federated analysis"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-biomedical-informatics",
+    "discipline-computational-privacy"
+  ],
+  "plainDefinition": "Training a shared model across several hospitals by sending the model to the data instead of collecting everyone’s data in one place.",
+  "scientificDefinition": "A distributed training paradigm in which participating sites compute model updates on local data and a coordinating server aggregates them — classically by federated averaging of weights — without exchanging record-level data; privacy can be strengthened with secure aggregation, differential privacy or trusted execution, while statistical challenges arise from non-identically distributed local data.",
+  "purpose": "To exploit multi-institutional data for model development under legal, ethical and competitive constraints that prevent pooling.",
+  "howItWorks": "The server broadcasts the current model; each site performs local epochs on its own data; updates are returned and averaged, weighted by local sample size; rounds repeat until convergence. Variants address site heterogeneity with proximal terms, personalization layers or site-specific normalization.",
+  "whyItMatters": "Health data are legally and practically hard to centralize, and single-site models often generalize poorly, so federated approaches offer a route to larger and more diverse training without data transfer.",
+  "example": "Several hospitals jointly train a tumor-segmentation network, each keeping its images locally while sharing only model weight updates with the coordinating site.",
+  "industryIds": [
+    "industry-hospitals",
+    "industry-healthcare",
+    "industry-artificial-intelligence",
+    "industry-software-engineering"
+  ],
+  "relatedConceptIds": [
+    "concept-de-identification",
+    "concept-dataset-shift",
+    "concept-algorithmic-bias"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Federated averaging",
+    "latex": "\\mathbf{w}^{t+1} = \\sum_{k=1}^{K} \\frac{n_k}{n}\\,\\mathbf{w}_k^{t+1}",
+    "description": "The global model is the sample-size-weighted average of locally updated models.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{w}_k",
+        "meaning": "model parameters after local training at site k"
+      },
+      {
+        "symbol": "n_k",
+        "meaning": "number of local examples at site k"
+      },
+      {
+        "symbol": "n",
+        "meaning": "total examples across sites"
+      }
+    ]
+  },
+  "limitations": "Model updates can leak information about training data unless additional protections are used; non-identically distributed and unbalanced site data slow or destabilize convergence; governance, auditing and infrastructure burdens are substantial.",
+  "references": [
+    {
+      "title": "Communication-Efficient Learning of Deep Networks from Decentralized Data",
+      "authors": [
+        "H. Brendan McMahan",
+        "Eider Moore",
+        "Daniel Ramage",
+        "Blaise Agüera y Arcas"
+      ],
+      "year": 2017,
+      "type": "article",
+      "venue": "Proceedings of the 20th International Conference on Artificial Intelligence and Statistics (PMLR)",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "federated averaging",
+    "privacy-preserving machine learning",
+    "multi-site",
+    "secure aggregation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

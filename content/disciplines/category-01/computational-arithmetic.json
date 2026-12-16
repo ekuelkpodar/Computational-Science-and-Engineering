@@ -1,0 +1,276 @@
+{
+  "id": "discipline-computational-arithmetic",
+  "slug": "computational-arithmetic",
+  "name": "Computational arithmetic",
+  "aliases": [
+    "Computer arithmetic",
+    "Machine arithmetic",
+    "Arithmetic algorithms"
+  ],
+  "primaryCategoryId": "category-01",
+  "categoryIds": [
+    "category-01"
+  ],
+  "summary": "Computational arithmetic studies how computers represent and operate on numbers — integers, floating-point, interval and arbitrary-precision formats — and how to make those operations fast, accurate and reproducible.",
+  "beginnerExplanation": "Computers store numbers in a fixed number of bits, so most real numbers like 1/3 or π must be rounded. In ordinary software this can cause surprises: 0.1 + 0.2 is not exactly 0.3. Computational arithmetic is the study of number formats and the algorithms that add, multiply, divide and take square roots with them. It explains how rounding errors arise, how to keep them small, how to multiply numbers with millions of digits quickly, and how to get guaranteed bounds instead of approximate answers. Every calculator, GPU and supercomputer depends on it.",
+  "technicalExplanation": "Computational arithmetic covers number representations and the algorithms implementing basic operations in hardware and software. The IEEE 754 standard defines binary and decimal floating-point formats, correctly rounded operations, rounding modes, subnormals, infinities and NaNs; its unit roundoff u = 2^{−p} (half of machine epsilon) bounds the relative error of each operation and drives forward and backward error analysis. Error-free transformations (TwoSum, FMA-based TwoProduct) enable compensated summation (Kahan), double-double and reproducible summation. Multi-precision integer and floating-point libraries (GMP, MPFR) implement schoolbook, Karatsuba, Toom–Cook and FFT-based (Schönhage–Strassen, Harvey–van der Hoeven O(n log n)) multiplication, Newton iteration for division and square roots, and correctly rounded elementary functions via range reduction and polynomial approximation with the table-maker's dilemma in mind. Interval and ball arithmetic propagate rigorous enclosures for verified computation. Hardware arithmetic designs adders (carry-lookahead), multipliers (Booth recoding, Wallace trees), and low-precision formats (bfloat16, FP8, posits, fixed point) for machine learning and embedded signal processing, where mixed-precision algorithms trade accuracy for speed and energy.",
+  "studies": "Number representations and algorithms for arithmetic operations, their rounding errors and cost, from hardware circuits to arbitrary-precision software and verified interval computation.",
+  "uses": [
+    "Designing floating-point units and low-precision formats for CPUs, GPUs and AI accelerators",
+    "Implementing correctly rounded mathematical libraries (exp, log, sin)",
+    "Computing with millions of digits for cryptography and experimental mathematics",
+    "Producing rigorous error bounds with interval arithmetic for computer-assisted proofs",
+    "Making parallel sums bitwise reproducible across machines"
+  ],
+  "problemsSolved": [
+    "Catastrophic cancellation and accumulated rounding error in long computations",
+    "Slow multiplication of very large integers",
+    "Non-reproducible results caused by different operation orders on parallel hardware",
+    "Choosing the lowest precision that still meets accuracy targets in machine learning and embedded systems"
+  ],
+  "buildIdeas": [
+    "A notebook demonstrating 0.1 + 0.2, Kahan summation and catastrophic cancellation in NumPy",
+    "A Karatsuba multiplication implementation compared with schoolbook multiplication on 10,000-digit numbers",
+    "A small interval-arithmetic class that bounds the result of a numerical formula",
+    "An experiment training a small neural network in float32, bfloat16 and float16 and comparing accuracy"
+  ],
+  "inputs": [
+    "Numeric operands in a chosen format",
+    "Precision and rounding-mode requirements",
+    "Hardware characteristics (word size, FMA availability)",
+    "Accuracy or verification targets"
+  ],
+  "outputs": [
+    "Correctly rounded results",
+    "Error bounds and enclosures",
+    "Arithmetic circuits and libraries",
+    "Precision and format recommendations"
+  ],
+  "howItWorks": {
+    "inputs": "Numbers are encoded in a format — integer, fixed point, binary or decimal floating point, interval or multi-precision.",
+    "model": "A rounding model such as fl(x ∘ y) = (x ∘ y)(1 + δ), |δ| ≤ u, describes each operation's error.",
+    "processing": "Algorithms (fast multiplication, Newton division, compensated summation, interval operations) are built and analyzed for cost and error.",
+    "outputs": "Results come with known accuracy guarantees, enabling stable numerical software and verified computation."
+  },
+  "conceptIds": [
+    "concept-floating-point-arithmetic",
+    "concept-machine-epsilon",
+    "concept-catastrophic-cancellation",
+    "concept-interval-arithmetic",
+    "concept-arbitrary-precision-arithmetic",
+    "concept-karatsuba-multiplication",
+    "concept-modular-exponentiation"
+  ],
+  "mathematicalFoundationIds": [
+    "math-numerical-analysis",
+    "math-real-analysis",
+    "math-number-theory",
+    "math-discrete-mathematics"
+  ],
+  "algorithms": [
+    "Kahan compensated summation",
+    "Error-free transformations TwoSum and TwoProduct",
+    "Karatsuba and Toom–Cook multiplication",
+    "FFT-based (Schönhage–Strassen) multiplication",
+    "Newton–Raphson reciprocal and square-root iteration",
+    "CORDIC",
+    "Booth recoding and Wallace-tree multipliers"
+  ],
+  "models": [
+    "IEEE 754 floating-point model",
+    "Standard rounding error model",
+    "Interval and ball arithmetic",
+    "Fixed-point arithmetic"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-symbolic-computation",
+    "method-verification-and-validation"
+  ],
+  "industries": [
+    {
+      "id": "industry-semiconductor-manufacturing",
+      "explanation": "Processor and accelerator designers implement floating-point units and new low-precision formats whose correctness and efficiency depend on arithmetic algorithms."
+    },
+    {
+      "id": "industry-artificial-intelligence",
+      "explanation": "Training and inference rely on mixed-precision arithmetic (bfloat16, FP8) to multiply throughput while keeping loss of accuracy under control."
+    },
+    {
+      "id": "industry-financial-services",
+      "explanation": "Monetary calculations require decimal arithmetic and well-defined rounding to avoid accumulating cent-level discrepancies."
+    },
+    {
+      "id": "industry-aerospace",
+      "explanation": "Flight and guidance software must avoid overflow and precision-loss failures, motivating formally analyzed fixed- and floating-point code."
+    }
+  ],
+  "applications": [
+    "Floating-point unit and AI accelerator design",
+    "Mathematical function libraries (libm, CRlibm)",
+    "Big-number libraries for cryptography and computer algebra",
+    "Verified numerics and computer-assisted proofs",
+    "Reproducible summation in climate and HPC codes"
+  ],
+  "toolIds": [
+    "tool-numpy",
+    "tool-julia",
+    "tool-cpp",
+    "tool-sagemath",
+    "tool-cuda"
+  ],
+  "datasets": [
+    "IEEE 754 conformance test suites (e.g. Berkeley TestFloat)",
+    "Hard-to-round cases tables for elementary functions"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-numerical-analysis",
+      "explanation": "Numerical analysis builds its stability and error theory on the rounding model of floating-point arithmetic."
+    },
+    {
+      "id": "discipline-computational-number-theory",
+      "explanation": "Number-theoretic algorithms depend on fast multi-precision multiplication and modular arithmetic."
+    },
+    {
+      "id": "discipline-scientific-computing",
+      "explanation": "Mixed-precision and reproducibility techniques are essential in large-scale simulation codes."
+    },
+    {
+      "id": "discipline-computational-geometry",
+      "explanation": "Robust geometric predicates require exact or adaptive-precision arithmetic."
+    },
+    {
+      "id": "discipline-symbolic-computation",
+      "explanation": "Computer algebra systems rely on arbitrary-precision integers and rationals for exact results."
+    }
+  ],
+  "prerequisites": [
+    "Binary representation and computer organization",
+    "Calculus and basic real analysis",
+    "Algorithms and complexity",
+    "Programming in C, C++ or Python"
+  ],
+  "prerequisiteIds": [
+    "math-numerical-analysis",
+    "math-real-analysis"
+  ],
+  "limitations": [
+    "Rounding error analysis often gives pessimistic worst-case bounds that are hard to tighten for real programs.",
+    "Arbitrary precision and interval arithmetic are orders of magnitude slower than hardware floating point.",
+    "Interval arithmetic suffers from the dependency problem and wrapping effect, producing overly wide enclosures.",
+    "Low-precision formats can overflow, underflow or stagnate silently, requiring careful scaling and validation."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Numerical library developer",
+    "Hardware arithmetic designer",
+    "Compiler and runtime engineer",
+    "Verified computing researcher"
+  ],
+  "computationalRequirements": "Most experiments run on a laptop; billion-digit computations and exhaustive floating-point testing use large memory machines or clusters.",
+  "learningResources": [
+    {
+      "title": "Handbook of Floating-Point Arithmetic",
+      "type": "book",
+      "authors": [
+        "Jean-Michel Muller",
+        "et al."
+      ]
+    },
+    {
+      "title": "What Every Computer Scientist Should Know About Floating-Point Arithmetic",
+      "type": "paper",
+      "authors": [
+        "David Goldberg"
+      ]
+    },
+    {
+      "title": "Modern Computer Arithmetic",
+      "type": "book",
+      "authors": [
+        "Richard P. Brent",
+        "Paul Zimmermann"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "What every computer scientist should know about floating-point arithmetic",
+      "authors": [
+        "David Goldberg"
+      ],
+      "year": 1991,
+      "type": "article",
+      "venue": "ACM Computing Surveys",
+      "peerReviewed": true,
+      "doi": "10.1145/103162.103163"
+    },
+    {
+      "title": "Modern Computer Arithmetic",
+      "authors": [
+        "Richard P. Brent",
+        "Paul Zimmermann"
+      ],
+      "year": 2010,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "Accuracy and Stability of Numerical Algorithms",
+      "authors": [
+        "Nicholas J. Higham"
+      ],
+      "year": 2002,
+      "type": "book",
+      "publisher": "SIAM"
+    },
+    {
+      "title": "IEEE Standard for Floating-Point Arithmetic (IEEE 754-2019)",
+      "authors": [],
+      "year": 2019,
+      "type": "standard",
+      "publisher": "IEEE"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Standard model of floating-point arithmetic",
+      "latex": "\\mathrm{fl}(x \\circ y) = (x \\circ y)(1 + \\delta), \\qquad |\\delta| \\le u = 2^{-p}",
+      "description": "Each correctly rounded basic operation introduces a relative error no larger than the unit roundoff.",
+      "variables": [
+        {
+          "symbol": "\\circ",
+          "meaning": "one of +, −, ×, ÷"
+        },
+        {
+          "symbol": "\\delta",
+          "meaning": "relative rounding error"
+        },
+        {
+          "symbol": "u",
+          "meaning": "unit roundoff"
+        },
+        {
+          "symbol": "p",
+          "meaning": "precision in bits including the implicit bit"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-numerical",
+    "engine-model-validation"
+  ],
+  "keywords": [
+    "floating point",
+    "IEEE 754",
+    "rounding error",
+    "big integers",
+    "interval arithmetic",
+    "mixed precision"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

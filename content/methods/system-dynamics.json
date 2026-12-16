@@ -1,0 +1,209 @@
+{
+  "id": "method-system-dynamics",
+  "number": 8,
+  "slug": "system-dynamics",
+  "name": "System dynamics",
+  "icon": "RefreshCw",
+  "definition": "System dynamics is a cross-disciplinary modeling method, reclassified in this atlas from a discipline, that represents a system as stocks, flows and feedback loops and simulates them as coupled differential equations to understand how structure produces behavior over time.",
+  "whatItDoes": "Developed by Jay Forrester at MIT, system dynamics maps causal structure—reinforcing and balancing feedback loops, accumulations and delays—into stock-and-flow diagrams, then integrates the resulting ODEs to reveal behavior modes such as exponential growth, goal seeking, oscillation and overshoot-and-collapse. It emphasizes aggregate, long-horizon policy analysis and is used by managers, policymakers and scientists to test interventions and expose counterintuitive consequences of feedback and delay.",
+  "whenToUse": [
+    "Problems where feedback loops and delays create counterintuitive dynamics, such as supply chain oscillations (the bullwhip effect)",
+    "Strategic or policy questions over years to decades where aggregate stocks are adequate",
+    "Participatory modeling with stakeholders who need a visual, causal representation",
+    "Exploring scenarios for resources, health systems, climate–economy interactions or product diffusion"
+  ],
+  "whenNotToUse": [
+    "Individual heterogeneity, spatial position or network structure is central to the question (use agent-based or network models)",
+    "Short-term operational questions with detailed queues and resources (use discrete-event simulation)",
+    "Precise point forecasts are needed; system dynamics models aim at understanding behavior modes rather than exact prediction"
+  ],
+  "requiredData": [
+    "Causal loop and stock-and-flow structure elicited from experts and literature",
+    "Initial stock values",
+    "Flow rate equations and table functions",
+    "Delay times",
+    "Historical time series for calibration"
+  ],
+  "assumptions": [
+    "Aggregation into homogeneous stocks is acceptable for the purpose",
+    "Causal relations, including soft variables like morale or perceived quality, can be quantified",
+    "Model boundary includes the feedback loops that generate the behavior of interest"
+  ],
+  "mathematicalFoundationIds": [
+    "math-ordinary-differential-equations",
+    "math-dynamical-systems-theory",
+    "math-control-theory",
+    "math-calculus"
+  ],
+  "costConsiderations": "Models typically contain tens to hundreds of stocks and run in seconds, so cost lies mainly in model building, calibration and extensive sensitivity and policy analysis (thousands of runs for Monte Carlo sensitivity or optimization). Stiff structures and discontinuous table functions may require small time steps or Runge–Kutta integration.",
+  "outputs": [
+    "Time paths of stocks and flows",
+    "Behavior-over-time graphs for scenarios",
+    "Loop dominance and sensitivity analyses",
+    "Policy comparison metrics"
+  ],
+  "applications": [
+    "World3 global resource and population scenarios in The Limits to Growth",
+    "Bass diffusion of new products and market adoption",
+    "Health-system capacity planning and chronic disease prevalence models",
+    "Supply chain inventory oscillation and the beer distribution game",
+    "Energy transition and climate policy simulators such as En-ROADS"
+  ],
+  "industryIds": [
+    "industry-business-consulting",
+    "industry-government",
+    "industry-supply-chains",
+    "industry-healthcare",
+    "industry-energy",
+    "industry-climate-technology",
+    "industry-environmental-services"
+  ],
+  "toolIds": [
+    "tool-vensim",
+    "tool-pysd",
+    "tool-anylogic",
+    "tool-openmodelica",
+    "tool-modelica",
+    "tool-scipy"
+  ],
+  "educationalExamples": [
+    "Model a bathtub with inflow and outflow to build intuition for stocks and flows",
+    "Simulate SIR epidemic dynamics as a stock-and-flow model and test how contact reduction flattens the curve",
+    "Recreate the beer game supply chain and show how ordering delays create oscillating inventories"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-stock-and-flow-modeling",
+      "name": "Stock-and-flow modeling",
+      "description": "Represents accumulations as integrals of net flows; each stock becomes a state variable of an ODE system.",
+      "useCase": "Core representation for any system dynamics model"
+    },
+    {
+      "id": "algorithm-causal-loop-diagramming",
+      "name": "Causal loop diagramming",
+      "description": "Qualitative mapping of variables and signed causal links to identify reinforcing (R) and balancing (B) feedback loops.",
+      "useCase": "Problem structuring and stakeholder workshops"
+    },
+    {
+      "id": "algorithm-material-and-information-delays",
+      "name": "Material and information delays",
+      "description": "Models pipeline delays with first- or higher-order exponential delay chains (Erlang-distributed) and perception lags with exponential smoothing.",
+      "useCase": "Capturing lags in production, hiring and perception of trends"
+    },
+    {
+      "id": "algorithm-loop-dominance-analysis",
+      "name": "Loop dominance analysis",
+      "description": "Identifies which feedback loops control behavior during each phase using eigenvalue elasticity or pathway participation methods.",
+      "useCase": "Explaining why a model shifts between growth and decline"
+    },
+    {
+      "id": "algorithm-bass-diffusion-model",
+      "name": "Bass diffusion model",
+      "description": "Captures adoption through innovation and imitation coefficients, producing the classic S-shaped adoption curve.",
+      "useCase": "Forecasting new product and technology adoption"
+    },
+    {
+      "id": "algorithm-system-dynamics-calibration",
+      "name": "Model calibration and policy optimization",
+      "description": "Fits uncertain parameters to historical data by maximizing likelihood or minimizing weighted error, then searches policy parameters with optimization.",
+      "useCase": "Quantitative validation and policy design in Vensim or PySD workflows"
+    },
+    {
+      "id": "algorithm-monte-carlo-sensitivity-sd",
+      "name": "Monte Carlo sensitivity analysis",
+      "description": "Samples uncertain parameters and plots confidence bands of behavior-over-time to assess robustness of policy conclusions.",
+      "useCase": "Testing whether insights hold under uncertainty"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-differential-equations",
+    "method-agent-based-modeling",
+    "method-discrete-event-simulation",
+    "method-control-theory",
+    "method-dynamical-systems"
+  ],
+  "equations": [
+    {
+      "name": "Stock accumulation",
+      "latex": "S(t) = S(t_0) + \\int_{t_0}^{t} \\big[ \\mathrm{inflow}(\\tau) - \\mathrm{outflow}(\\tau) \\big]\\, d\\tau",
+      "description": "A stock changes only through its flows; the integral form is what simulation software computes with time stepping.",
+      "variables": [
+        {
+          "symbol": "S",
+          "meaning": "stock (level)"
+        },
+        {
+          "symbol": "inflow, outflow",
+          "meaning": "rates that fill and drain the stock"
+        }
+      ]
+    },
+    {
+      "name": "Bass diffusion model",
+      "latex": "\\frac{dN}{dt} = \\left(p + q\\frac{N}{M}\\right)(M - N)",
+      "description": "Adoption is driven by external innovation p and internal imitation q acting on the remaining market potential.",
+      "variables": [
+        {
+          "symbol": "N",
+          "meaning": "cumulative adopters"
+        },
+        {
+          "symbol": "M",
+          "meaning": "market potential"
+        },
+        {
+          "symbol": "p",
+          "meaning": "coefficient of innovation"
+        },
+        {
+          "symbol": "q",
+          "meaning": "coefficient of imitation"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Industrial Dynamics",
+      "authors": [
+        "Jay W. Forrester"
+      ],
+      "year": 1961,
+      "type": "book",
+      "publisher": "MIT Press"
+    },
+    {
+      "title": "Business Dynamics: Systems Thinking and Modeling for a Complex World",
+      "authors": [
+        "John D. Sterman"
+      ],
+      "year": 2000,
+      "type": "book",
+      "publisher": "Irwin/McGraw-Hill"
+    },
+    {
+      "title": "The Limits to Growth",
+      "authors": [
+        "Donella H. Meadows",
+        "Dennis L. Meadows",
+        "Jørgen Randers",
+        "William W. Behrens III"
+      ],
+      "year": 1972,
+      "type": "book",
+      "publisher": "Universe Books"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "stocks and flows",
+    "feedback loops",
+    "delays",
+    "Forrester",
+    "policy analysis",
+    "causal loop diagram"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,290 @@
+{
+  "id": "discipline-computational-sensor-fusion",
+  "slug": "computational-sensor-fusion",
+  "name": "Computational sensor fusion",
+  "aliases": [
+    "Multisensor data fusion",
+    "State estimation",
+    "Sensor data fusion"
+  ],
+  "primaryCategoryId": "category-28",
+  "categoryIds": [
+    "category-28"
+  ],
+  "summary": "Computational sensor fusion combines measurements from multiple imperfect sensors with motion models to estimate states — position, orientation, velocity, object tracks — more accurately and robustly than any single sensor.",
+  "beginnerExplanation": "Your phone knows which way it is facing by combining a gyroscope, which is fast but slowly drifts, with a compass and accelerometer, which do not drift but are jittery. Neither alone is good enough; together they are excellent. Sensor fusion is the mathematics of combining sensors like this. It weighs each source by how trustworthy it is and uses a model of how things move to fill gaps. Self-driving cars fuse cameras, radar and lidar to track other vehicles; drones fuse GPS and motion sensors to hold steady in the wind.",
+  "technicalExplanation": "Sensor fusion is grounded in Bayesian state estimation: a process model p(x_k | x_{k−1}, u_k) and measurement models p(z_k | x_k) are combined recursively to compute the posterior p(x_k | z_{1:k}). For linear-Gaussian systems the Kalman filter is optimal; nonlinear systems use the extended Kalman filter (first-order linearization, including error-state formulations on manifolds for attitude), the unscented Kalman filter (sigma-point propagation), or particle filters (sequential Monte Carlo) for multimodal posteriors. Complementary and Mahony/Madgwick filters provide lightweight attitude estimation from IMUs. Smoothing approaches — factor graphs solved by nonlinear least squares with incremental solvers such as iSAM2 — jointly estimate trajectories and landmarks, with IMU preintegration for visual-inertial odometry. Multi-target tracking adds data association (nearest neighbor, global nearest neighbor, JPDA, MHT) and random-finite-set filters (PHD, GLMB). Architectures range from centralized to decentralized fusion; covariance intersection handles unknown cross-correlations. Practical systems require spatial and temporal calibration, time synchronization, observability analysis, outlier rejection (chi-square gating, robust kernels) and consistency checks such as normalized estimation error squared.",
+  "studies": "How to combine heterogeneous, noisy, possibly delayed sensor measurements with dynamic models to estimate system states and their uncertainty.",
+  "uses": [
+    "Estimating vehicle and drone attitude, position and velocity from IMU, GNSS and odometry",
+    "Tracking multiple objects around autonomous vehicles with radar, lidar and cameras",
+    "Visual-inertial odometry for AR headsets and robots",
+    "Health monitoring by fusing redundant sensors",
+    "Target tracking in surveillance and air-traffic systems"
+  ],
+  "problemsSolved": [
+    "Drift of inertial sensors over time",
+    "Gaps and outages of GNSS or camera tracking",
+    "Noisy, conflicting measurements from multiple sensors",
+    "Ambiguity about which measurement belongs to which object"
+  ],
+  "buildIdeas": [
+    "A complementary filter and an EKF for roll and pitch from a phone IMU, compared against ground truth",
+    "A 2D constant-velocity Kalman tracker with gating for simulated radar returns",
+    "A particle-filter localizer for a robot in a known map using range-finder measurements"
+  ],
+  "inputs": [
+    "IMU, GNSS, wheel-odometry, camera, lidar and radar measurements",
+    "Sensor noise statistics and calibration parameters",
+    "Process (motion) models",
+    "Timestamps for synchronization"
+  ],
+  "outputs": [
+    "State estimates with covariance",
+    "Object tracks with identities",
+    "Fault and outlier detections",
+    "Calibrated extrinsics and biases"
+  ],
+  "howItWorks": {
+    "inputs": "Time-stamped, calibrated measurements and their noise models.",
+    "model": "Probabilistic process and measurement models in a Bayesian filter or factor graph.",
+    "processing": "Predict–update cycles or nonlinear least-squares optimization combine information, with gating and association for multiple targets.",
+    "outputs": "Estimates and uncertainties of states, tracks and sensor biases feed planning and control."
+  },
+  "conceptIds": [
+    "concept-kalman-filter",
+    "concept-extended-kalman-filter",
+    "concept-unscented-kalman-filter",
+    "concept-particle-filter",
+    "concept-complementary-filter",
+    "concept-gnss-positioning"
+  ],
+  "mathematicalFoundationIds": [
+    "math-probability-theory",
+    "math-linear-algebra",
+    "math-stochastic-processes",
+    "math-bayesian-statistics",
+    "math-optimization-theory"
+  ],
+  "algorithms": [
+    "Kalman, extended and unscented Kalman filters",
+    "Particle filters with resampling",
+    "Factor-graph smoothing (iSAM2)",
+    "Joint probabilistic data association",
+    "Covariance intersection"
+  ],
+  "models": [
+    "Constant-velocity and constant-turn motion models",
+    "Strapdown IMU error-state model",
+    "Camera and lidar measurement models",
+    "Random-finite-set multi-target models"
+  ],
+  "methodIds": [
+    "method-data-assimilation",
+    "method-statistical-inference",
+    "method-signal-processing",
+    "method-monte-carlo-simulation",
+    "method-mathematical-optimization"
+  ],
+  "industries": [
+    {
+      "id": "industry-automotive",
+      "explanation": "Driver-assistance and automated-driving systems fuse radar, camera and lidar to track road users reliably."
+    },
+    {
+      "id": "industry-aerospace",
+      "explanation": "Aircraft and spacecraft navigation fuse inertial, GNSS, star-tracker and air-data sensors."
+    },
+    {
+      "id": "industry-robotics",
+      "explanation": "Mobile robots and drones depend on fused estimates of pose and velocity for stable control."
+    },
+    {
+      "id": "industry-electronics",
+      "explanation": "Smartphones, wearables and AR headsets fuse inertial and visual data for orientation and tracking."
+    },
+    {
+      "id": "industry-government",
+      "explanation": "Air-traffic and maritime surveillance fuse radar and transponder data to track many targets."
+    }
+  ],
+  "applications": [
+    "GNSS/INS integration",
+    "Visual-inertial odometry",
+    "Multi-object tracking for autonomous driving",
+    "Attitude and heading reference systems"
+  ],
+  "toolIds": [
+    "tool-numpy",
+    "tool-scipy",
+    "tool-ros-2",
+    "tool-opencv",
+    "tool-matlab",
+    "tool-pytorch"
+  ],
+  "datasets": [
+    "EuRoC MAV visual-inertial data set",
+    "KITTI vision benchmark suite",
+    "nuScenes data set"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-navigation",
+      "explanation": "Navigation is the principal consumer of fused position and orientation estimates."
+    },
+    {
+      "id": "discipline-computational-signal-processing",
+      "explanation": "Signal processing supplies filtering, detection and spectral tools used in fusion."
+    },
+    {
+      "id": "discipline-computational-inference",
+      "explanation": "Bayesian inference provides the theory behind recursive estimation."
+    },
+    {
+      "id": "discipline-computational-perception",
+      "explanation": "Perception produces detections from raw sensor data that fusion combines over time."
+    },
+    {
+      "id": "discipline-computational-robotics",
+      "explanation": "Robots depend on fused state estimates to plan and control."
+    }
+  ],
+  "prerequisites": [
+    "Probability and random variables",
+    "Linear algebra",
+    "Linear systems and state-space models",
+    "Programming in Python or C++"
+  ],
+  "prerequisiteIds": [
+    "math-probability-theory",
+    "math-linear-algebra",
+    "method-data-assimilation"
+  ],
+  "limitations": [
+    "Filters are only as good as their noise and motion models; mis-tuned covariances cause divergence or overconfidence.",
+    "Linearization errors in EKFs can produce inconsistent estimates for strongly nonlinear systems.",
+    "Particle filters scale poorly with state dimension.",
+    "Calibration and time-synchronization errors between sensors corrupt fused estimates."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Sensor fusion engineer",
+    "Navigation and estimation engineer",
+    "Tracking systems engineer",
+    "Perception engineer"
+  ],
+  "computationalRequirements": "Kalman-type filters run at hundreds of Hz on microcontrollers; particle filters and factor-graph smoothing require multi-core CPUs for real-time operation.",
+  "learningResources": [
+    {
+      "title": "Probabilistic Robotics",
+      "type": "book",
+      "authors": [
+        "Sebastian Thrun",
+        "Wolfram Burgard",
+        "Dieter Fox"
+      ]
+    },
+    {
+      "title": "Estimation with Applications to Tracking and Navigation",
+      "type": "book",
+      "authors": [
+        "Yaakov Bar-Shalom",
+        "X. Rong Li",
+        "Thiagalingam Kirubarajan"
+      ]
+    },
+    {
+      "title": "Bayesian Filtering and Smoothing",
+      "type": "book",
+      "authors": [
+        "Simo Särkkä"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "A new approach to linear filtering and prediction problems",
+      "authors": [
+        "R. E. Kalman"
+      ],
+      "year": 1960,
+      "type": "article",
+      "venue": "Journal of Basic Engineering",
+      "doi": "10.1115/1.3662552",
+      "peerReviewed": true
+    },
+    {
+      "title": "Estimation with Applications to Tracking and Navigation",
+      "authors": [
+        "Yaakov Bar-Shalom",
+        "X. Rong Li",
+        "Thiagalingam Kirubarajan"
+      ],
+      "year": 2001,
+      "type": "book",
+      "publisher": "Wiley"
+    },
+    {
+      "title": "Probabilistic Robotics",
+      "authors": [
+        "Sebastian Thrun",
+        "Wolfram Burgard",
+        "Dieter Fox"
+      ],
+      "year": 2005,
+      "type": "book",
+      "publisher": "MIT Press"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Kalman filter update",
+      "latex": "K_k = P_k^{-}H^{\\top}(HP_k^{-}H^{\\top}+R)^{-1},\\quad \\hat{x}_k = \\hat{x}_k^{-} + K_k(z_k - H\\hat{x}_k^{-}),\\quad P_k = (I-K_kH)P_k^{-}",
+      "description": "Measurement update combining predicted state and new measurement weighted by their uncertainties.",
+      "variables": [
+        {
+          "symbol": "K_k",
+          "meaning": "Kalman gain"
+        },
+        {
+          "symbol": "P_k^-",
+          "meaning": "predicted state covariance"
+        },
+        {
+          "symbol": "H",
+          "meaning": "measurement matrix"
+        },
+        {
+          "symbol": "R",
+          "meaning": "measurement noise covariance"
+        },
+        {
+          "symbol": "z_k",
+          "meaning": "measurement"
+        },
+        {
+          "symbol": "\\hat{x}_k",
+          "meaning": "state estimate"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-statistical",
+    "engine-probability",
+    "engine-dynamical-systems"
+  ],
+  "keywords": [
+    "Kalman filter",
+    "EKF",
+    "UKF",
+    "particle filter",
+    "IMU",
+    "tracking",
+    "state estimation",
+    "data association"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

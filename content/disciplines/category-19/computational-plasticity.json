@@ -1,0 +1,269 @@
+{
+  "id": "discipline-computational-plasticity",
+  "slug": "computational-plasticity",
+  "name": "Computational plasticity",
+  "aliases": [],
+  "primaryCategoryId": "category-19",
+  "categoryIds": [
+    "category-19"
+  ],
+  "summary": "Computational plasticity models permanent, irreversible deformation of metals, soils and other materials once they yield, using numerical stress-update and nonlinear solution algorithms.",
+  "beginnerExplanation": "Bend a paper clip a little and it springs back; bend it further and it stays bent. That permanent change is plasticity. It matters whenever metal is stamped into car doors, when a crash crumples a bumper, or when a pipe is overloaded. Computational plasticity teaches computers when a material starts to yield, how it hardens as it is deformed, and how the permanent strain builds up. With these rules, simulations can predict the final shape of a formed part, the forces needed to make it, and how much energy a structure absorbs before collapsing.",
+  "technicalExplanation": "Computational plasticity integrates rate-independent and rate-dependent inelastic constitutive equations within finite element frameworks. A model specifies a yield function (von Mises, Hill anisotropic, Tresca, Drucker–Prager, Mohr–Coulomb, Gurson for porous metals), a flow rule (associative or non-associative), hardening laws (isotropic Voce or Swift, kinematic Armstrong–Frederick, combined Chaboche) and Karush–Kuhn–Tucker loading–unloading conditions. At each integration point, strain increments are converted to stresses by implicit return-mapping algorithms — radial return for J₂ plasticity, closest-point projection or cutting-plane methods for general surfaces — and the algorithmically consistent tangent is supplied to the global Newton–Raphson solver to retain quadratic convergence. Finite-strain plasticity uses the multiplicative decomposition F = FᵉFᵖ or hypoelastic formulations with objective rates. Viscoplastic (Perzyna, Johnson–Cook) models introduce rate and temperature dependence, and coupling with damage captures ductile fracture. Key numerical challenges are volumetric locking from isochoric plastic flow, strain localization and mesh dependence, corner singularities of non-smooth yield surfaces, and parameter identification from tests.",
+  "studies": "Yielding, plastic flow, hardening, rate dependence and ductile failure of metals, geomaterials and polymers, and the algorithms that integrate these behaviors in simulations.",
+  "uses": [
+    "Sheet-metal forming and springback prediction",
+    "Crashworthiness and energy-absorption simulation",
+    "Limit-load and collapse assessment of pressure equipment and pipelines",
+    "Geotechnical analysis of soil and rock yielding",
+    "Residual-stress prediction from welding and cold working"
+  ],
+  "problemsSolved": [
+    "Predicting final shapes and thinning of formed parts",
+    "Estimating energy absorbed by deforming structures in crashes",
+    "Determining collapse loads beyond the elastic limit",
+    "Predicting residual stresses that affect fatigue and distortion"
+  ],
+  "buildIdeas": [
+    "A Python return-mapping routine for J2 plasticity with linear hardening, tested on cyclic uniaxial loading",
+    "A comparison of radial return with explicit forward-Euler stress integration for large increments",
+    "A necking simulation of a tensile bar showing mesh dependence of localization",
+    "An Abaqus UMAT implementing Chaboche kinematic hardening checked against ratcheting data"
+  ],
+  "inputs": [
+    "Elastic constants and yield strength",
+    "Hardening curves from tensile or cyclic tests",
+    "Strain-rate and temperature sensitivity data",
+    "Component geometry, loads and boundary conditions"
+  ],
+  "outputs": [
+    "Plastic strain and equivalent stress fields",
+    "Residual stress and springback shape",
+    "Load–displacement and energy-absorption curves",
+    "Damage and failure indicators"
+  ],
+  "howItWorks": {
+    "inputs": "Material test curves, geometry and loading define the inelastic problem.",
+    "model": "Yield surface, flow rule and hardening laws with loading–unloading conditions.",
+    "processing": "Incremental loading with return-mapping stress updates at integration points and Newton–Raphson iterations using the consistent tangent.",
+    "outputs": "Plastic strain, residual stresses and collapse loads are output and validated against forming or structural tests."
+  },
+  "conceptIds": [
+    "concept-von-mises-yield-criterion",
+    "concept-return-mapping-algorithm",
+    "concept-strain-hardening",
+    "concept-consistent-tangent-modulus",
+    "concept-newton-raphson-method",
+    "concept-deformation-gradient",
+    "concept-volumetric-locking",
+    "concept-residual-stress"
+  ],
+  "mathematicalFoundationIds": [
+    "math-continuum-mechanics",
+    "math-tensor-analysis",
+    "math-convex-analysis",
+    "math-numerical-analysis",
+    "math-partial-differential-equations"
+  ],
+  "algorithms": [
+    "Radial return mapping",
+    "Closest-point projection",
+    "Cutting-plane algorithm",
+    "Newton–Raphson with algorithmic tangent",
+    "Substepping explicit stress integration"
+  ],
+  "models": [
+    "J2 (von Mises) plasticity with isotropic hardening",
+    "Chaboche combined kinematic hardening",
+    "Johnson–Cook viscoplasticity",
+    "Gurson–Tvergaard–Needleman porous plasticity",
+    "Drucker–Prager and Mohr–Coulomb soil plasticity"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations",
+    "method-statistical-inference",
+    "method-verification-and-validation"
+  ],
+  "industries": [
+    {
+      "id": "industry-automotive",
+      "explanation": "Stamping, crash and occupant-safety simulations depend on accurate plastic flow and hardening of sheet steels and aluminum."
+    },
+    {
+      "id": "industry-industrial-manufacturing",
+      "explanation": "Forging, rolling, extrusion and machining process design relies on plasticity models to predict forces and defects."
+    },
+    {
+      "id": "industry-oil-and-gas",
+      "explanation": "Pipelines and pressure vessels are assessed for plastic collapse and strain-based design under ground movement."
+    },
+    {
+      "id": "industry-civil-engineering",
+      "explanation": "Soil and rock plasticity models predict bearing capacity, slope stability and tunnel deformation."
+    },
+    {
+      "id": "industry-aerospace",
+      "explanation": "Plastic hinging, residual stresses from cold expansion and forming of aluminum skins affect airframe fatigue and fit-up."
+    }
+  ],
+  "applications": [
+    "Sheet-metal stamping simulation",
+    "Vehicle crash simulation",
+    "Pipeline strain-based design",
+    "Foundation and slope stability analysis",
+    "Weld residual-stress prediction"
+  ],
+  "toolIds": [
+    "tool-abaqus",
+    "tool-ansys",
+    "tool-code-aster",
+    "tool-moose",
+    "tool-fenicsx",
+    "tool-calculix"
+  ],
+  "datasets": [
+    "NUMISHEET forming benchmark data",
+    "Published tensile and cyclic hardening curves for common steels and aluminum alloys",
+    "Sandia Fracture Challenge ductile failure datasets"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-solid-mechanics",
+      "explanation": "Plasticity is the inelastic core of solid mechanics analyses of metals and geomaterials."
+    },
+    {
+      "id": "discipline-computational-elasticity",
+      "explanation": "The elastic predictor and elastic unloading behavior come from elasticity theory."
+    },
+    {
+      "id": "discipline-computational-fracture-mechanics",
+      "explanation": "Ductile fracture follows plastic deformation, and elastic–plastic fracture parameters such as J depend on plasticity."
+    },
+    {
+      "id": "discipline-computational-metallurgy",
+      "explanation": "Metallurgy explains the microstructural origins of yield and hardening that plasticity models represent."
+    },
+    {
+      "id": "discipline-computational-thermomechanics",
+      "explanation": "High-rate plasticity generates heat and depends on temperature, requiring thermomechanical coupling."
+    }
+  ],
+  "prerequisites": [
+    "Strength of materials",
+    "Continuum mechanics",
+    "Finite element method",
+    "Numerical methods for nonlinear equations"
+  ],
+  "prerequisiteIds": [
+    "discipline-computational-solid-mechanics",
+    "math-continuum-mechanics",
+    "math-convex-analysis"
+  ],
+  "limitations": [
+    "Hardening and failure parameters fitted to simple tests can extrapolate poorly to complex strain paths.",
+    "Softening and localization produce mesh-dependent results without regularization.",
+    "Non-smooth yield surfaces and contact interactions can cause convergence problems.",
+    "Anisotropy and texture evolution in real metals are often simplified."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Forming simulation engineer",
+    "Crash analyst",
+    "Material modeling engineer",
+    "Geotechnical numerical analyst"
+  ],
+  "computationalRequirements": "Single-element and small-model studies run instantly; full forming or crash simulations with millions of elements require hours on many cores.",
+  "learningResources": [
+    {
+      "title": "Computational Inelasticity",
+      "type": "book",
+      "authors": [
+        "Juan C. Simo",
+        "Thomas J. R. Hughes"
+      ]
+    },
+    {
+      "title": "Computational Methods for Plasticity: Theory and Applications",
+      "type": "book",
+      "authors": [
+        "E. A. de Souza Neto",
+        "D. Perić",
+        "D. R. J. Owen"
+      ]
+    },
+    {
+      "title": "Abaqus User Subroutines Reference (UMAT)",
+      "type": "documentation",
+      "provider": "Dassault Systèmes"
+    }
+  ],
+  "references": [
+    {
+      "title": "Computational Inelasticity",
+      "authors": [
+        "Juan C. Simo",
+        "Thomas J. R. Hughes"
+      ],
+      "year": 1998,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Computational Methods for Plasticity: Theory and Applications",
+      "authors": [
+        "E. A. de Souza Neto",
+        "D. Perić",
+        "D. R. J. Owen"
+      ],
+      "year": 2008,
+      "type": "book",
+      "publisher": "Wiley"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Yield condition and associative flow rule",
+      "latex": "f(\\boldsymbol{\\sigma},\\bar{\\varepsilon}_p)=\\sigma_{eq}-\\sigma_y(\\bar{\\varepsilon}_p)\\le 0,\\qquad \\dot{\\boldsymbol{\\varepsilon}}^{p}=\\dot{\\gamma}\\frac{\\partial f}{\\partial\\boldsymbol{\\sigma}},\\quad \\dot{\\gamma}\\ge 0,\\ \\dot{\\gamma}f=0",
+      "description": "Elastic domain bounded by the yield surface; plastic strain rate normal to it with Kuhn–Tucker loading conditions.",
+      "variables": [
+        {
+          "symbol": "f",
+          "meaning": "yield function"
+        },
+        {
+          "symbol": "\\sigma_{eq}",
+          "meaning": "equivalent stress"
+        },
+        {
+          "symbol": "\\sigma_y",
+          "meaning": "current yield stress"
+        },
+        {
+          "symbol": "\\dot{\\boldsymbol{\\varepsilon}}^{p}",
+          "meaning": "plastic strain rate"
+        },
+        {
+          "symbol": "\\dot{\\gamma}",
+          "meaning": "plastic multiplier"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-numerical",
+    "engine-simulation",
+    "engine-model-validation"
+  ],
+  "keywords": [
+    "yielding",
+    "plastic flow",
+    "hardening",
+    "metal forming",
+    "return mapping",
+    "viscoplasticity"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,80 @@
+{
+  "id": "concept-record-linkage",
+  "slug": "record-linkage",
+  "name": "Record linkage",
+  "aliases": [
+    "Data matching",
+    "Entity resolution",
+    "Patient matching"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-biomedical-informatics",
+    "discipline-public-health-informatics"
+  ],
+  "plainDefinition": "Working out which records in different databases refer to the same person when there is no shared identifier, using details like name, date of birth and address.",
+  "scientificDefinition": "The probabilistic or deterministic matching of records across files, formalized by the Fellegi–Sunter model in which each comparison pattern of agreement across fields receives a log-likelihood-ratio weight estimated from match and non-match probabilities (often via expectation–maximization), with thresholds chosen to control false-match and missed-match rates; blocking or indexing restricts comparisons to plausible candidate pairs.",
+  "purpose": "To assemble complete longitudinal histories from fragmented sources such as hospital, death, cancer-registry and vaccination records.",
+  "howItWorks": "Fields are standardized (names, dates, addresses); blocking keys limit the comparison space; string similarity measures such as Jaro–Winkler produce partial agreement levels; weights are summed per pair; pairs above a threshold are accepted, borderline pairs are reviewed clerically, and privacy-preserving variants compare encrypted Bloom-filter encodings instead of plain identifiers.",
+  "whyItMatters": "Linkage quality directly determines the validity of registry and surveillance analyses: missed links cause undercounting and false links create impossible histories.",
+  "example": "Linking a cancer registry to death certificates establishes survival follow-up, with blocking on birth year and sex to make the comparison computationally feasible.",
+  "industryIds": [
+    "industry-government",
+    "industry-public-health",
+    "industry-hospitals",
+    "industry-insurance"
+  ],
+  "relatedConceptIds": [
+    "concept-electronic-health-record",
+    "concept-de-identification",
+    "concept-omop-common-data-model"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-knowledge-representation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Fellegi–Sunter weight",
+    "latex": "w(\\gamma) = \\log_2\\frac{m(\\gamma)}{u(\\gamma)}",
+    "description": "Weight of an agreement pattern, where m and u are its probabilities among true matches and non-matches.",
+    "variables": [
+      {
+        "symbol": "\\gamma",
+        "meaning": "agreement pattern across compared fields"
+      },
+      {
+        "symbol": "m(\\gamma)",
+        "meaning": "probability of the pattern given a true match"
+      },
+      {
+        "symbol": "u(\\gamma)",
+        "meaning": "probability given a non-match"
+      }
+    ]
+  },
+  "limitations": "Errors and changes in names, addresses and dates cause missed matches; common names cause false matches; linkage error is often differential by age, ethnicity and mobility, which can bias results in systematic directions.",
+  "references": [
+    {
+      "title": "A Theory for Record Linkage",
+      "authors": [
+        "Ivan P. Fellegi",
+        "Alan B. Sunter"
+      ],
+      "year": 1969,
+      "type": "article",
+      "venue": "Journal of the American Statistical Association",
+      "doi": "10.1080/01621459.1969.10501049",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "Fellegi-Sunter",
+    "blocking",
+    "entity resolution",
+    "data linkage"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

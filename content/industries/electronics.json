@@ -1,0 +1,159 @@
+{
+  "id": "industry-electronics",
+  "number": 19,
+  "slug": "electronics",
+  "name": "Electronics",
+  "icon": "CircuitBoard",
+  "overview": "The electronics industry designs and builds circuits, boards and devices, from power converters and sensors to consumer and industrial products. Design is almost entirely virtual: circuit simulators predict analog and switching behavior before boards exist, electromagnetic solvers check signal integrity and radiated emissions, thermal models verify that components stay within limits, and place-and-route algorithms turn netlists into physical layouts. Reliability physics and test optimization then decide how long products last and how thoroughly they must be screened.",
+  "problems": [
+    "Verifying analog, mixed-signal and power-converter behavior across process and temperature variation",
+    "Maintaining signal and power integrity at high switching speeds",
+    "Passing electromagnetic compatibility and emissions requirements",
+    "Keeping junction temperatures within limits in dense assemblies",
+    "Routing complex boards and packages within manufacturability rules",
+    "Predicting field reliability from accelerated life tests"
+  ],
+  "datasets": [
+    "Device compartmental models and SPICE parameter sets",
+    "S-parameter measurements of interconnects and components",
+    "Thermal characterization data and material conductivities",
+    "Board layouts, netlists and design rule files",
+    "Accelerated life test and field return data",
+    "Production test measurements and yield statistics"
+  ],
+  "models": [
+    "SPICE-class nonlinear circuit models with device compact models",
+    "Full-wave electromagnetic models (finite element, method of moments, FDTD)",
+    "Compact and finite-element thermal models of packages and boards",
+    "Place-and-route optimization models with timing closure",
+    "Arrhenius and Coffin–Manson acceleration models for reliability",
+    "Statistical process variation and Monte Carlo yield models"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations",
+    "method-mathematical-optimization",
+    "method-monte-carlo-simulation",
+    "method-signal-processing",
+    "method-multiphysics-modeling",
+    "method-uncertainty-quantification"
+  ],
+  "toolIds": [
+    "tool-ngspice",
+    "tool-kicad",
+    "tool-openroad",
+    "tool-elmer-fem",
+    "tool-comsol-multiphysics",
+    "tool-scipy",
+    "tool-ansys",
+    "tool-numpy"
+  ],
+  "implementationIdeas": [
+    "Simulate a switching converter in ngspice and run a Monte Carlo analysis over component tolerances",
+    "Extract transmission-line parameters for a differential pair and compute eye diagrams from S-parameters",
+    "Model the thermal path of a power device from junction to ambient and compare with measured step response",
+    "Use OpenROAD on an open benchmark design to study timing and area trade-offs in placement"
+  ],
+  "researchOpportunities": [
+    "Machine-learning surrogates for electromagnetic and thermal solvers that run inside design loops",
+    "Automated analog circuit sizing and topology synthesis with verifiable specifications",
+    "Physics-based lifetime models for wide-bandgap power devices under realistic mission profiles",
+    "Co-simulation of electrical, thermal and mechanical effects in high-density packaging"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-semiconductor-manufacturing",
+      "explanation": "Chips designed with electronic design automation are produced by semiconductor fabs, and process variation feeds back into circuit design margins."
+    },
+    {
+      "id": "industry-automotive",
+      "explanation": "Vehicles contain extensive power and control electronics subject to harsh thermal and vibration environments."
+    },
+    {
+      "id": "industry-telecommunications",
+      "explanation": "Radio and high-speed interconnect design shares electromagnetic simulation and signal processing methods."
+    },
+    {
+      "id": "industry-medical-devices",
+      "explanation": "Medical electronics require the same circuit, electromagnetic and reliability analysis with additional safety and compatibility constraints."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-electronics-circuit-simulation",
+      "title": "Analog and power circuit simulation",
+      "disciplineId": "discipline-computational-circuit-analysis",
+      "explanation": "Circuit behavior follows from nonlinear device equations and parasitics that cannot be predicted by hand for anything beyond trivial topologies, so numerical circuit simulation is the basic design tool.",
+      "description": "Builds netlists with compact device models, runs DC, AC, transient and noise analyses, and sweeps process, voltage and temperature corners to confirm specifications hold across variation.",
+      "method": "Nonlinear transient and small-signal circuit simulation with corner and Monte Carlo analysis",
+      "methodIds": ["method-differential-equations", "method-numerical-methods", "method-monte-carlo-simulation"],
+      "inputs": ["Netlist and schematic", "Device compact models", "Component tolerances", "Operating condition corners"],
+      "outputs": ["Waveforms and frequency responses", "Specification margins across corners", "Yield estimates"],
+      "toolIds": ["tool-ngspice", "tool-kicad", "tool-numpy"]
+    },
+    {
+      "id": "application-electronics-signal-integrity",
+      "title": "Signal and power integrity analysis",
+      "disciplineId": "discipline-computational-electromagnetics",
+      "explanation": "At fast edge rates, traces behave as transmission lines and power planes resonate, so electromagnetic field solution is needed to predict reflections, crosstalk and supply noise.",
+      "description": "Extracts interconnect models with full-wave or quasi-static solvers, simulates channels to produce eye diagrams, and evaluates power-distribution impedance against target limits.",
+      "method": "Full-wave extraction with channel simulation and power-distribution network impedance analysis",
+      "methodIds": ["method-numerical-methods", "method-signal-processing", "method-linear-algebra"],
+      "inputs": ["Board stackup and trace geometry", "Dielectric and conductor properties", "Driver and receiver models", "Decoupling capacitor placement"],
+      "outputs": ["S-parameter models", "Eye diagrams and timing margins", "Power-plane impedance profiles"],
+      "toolIds": ["tool-elmer-fem", "tool-ansys", "tool-scipy"]
+    },
+    {
+      "id": "application-electronics-emc",
+      "title": "Electromagnetic compatibility and emissions prediction",
+      "disciplineId": "discipline-computational-radio-engineering",
+      "explanation": "Products must meet emission and immunity limits, and radio engineering simulation locates the loops and cables that radiate before an expensive chamber test fails.",
+      "description": "Simulates radiated and conducted emissions from switching currents and cable structures, identifies dominant coupling paths and tests filtering and shielding changes virtually.",
+      "method": "Time- and frequency-domain electromagnetic simulation with coupling path analysis",
+      "methodIds": ["method-numerical-methods", "method-signal-processing"],
+      "inputs": ["Board and enclosure geometry", "Switching current waveforms", "Cable harness routing", "Regulatory limit lines"],
+      "outputs": ["Predicted emission spectra", "Dominant radiating structures", "Filter and shielding recommendations"],
+      "toolIds": ["tool-elmer-fem", "tool-ngspice", "tool-gnu-radio"]
+    },
+    {
+      "id": "application-electronics-thermal-management",
+      "title": "Electronics thermal management",
+      "disciplineId": "discipline-computational-heat-transfer",
+      "explanation": "Device lifetime and performance depend on junction temperature, which is set by conduction through the package and convection in the enclosure, requiring coupled heat-transfer analysis.",
+      "description": "Models conduction, convection and radiation paths from die to ambient, predicts junction temperatures under mission profiles, and sizes heatsinks, vias and airflow.",
+      "method": "Finite-element and compact thermal network modeling with conjugate convection",
+      "methodIds": ["method-numerical-methods", "method-multiphysics-modeling", "method-differential-equations"],
+      "inputs": ["Package and board geometry", "Power dissipation profiles", "Material thermal conductivities", "Airflow or enclosure conditions"],
+      "outputs": ["Temperature fields and junction temperatures", "Thermal resistance networks", "Cooling design requirements"],
+      "toolIds": ["tool-elmer-fem", "tool-comsol-multiphysics", "tool-openfoam"]
+    },
+    {
+      "id": "application-electronics-place-and-route",
+      "title": "Physical design place and route",
+      "disciplineId": "discipline-electronic-design-automation",
+      "explanation": "Turning a netlist into a manufacturable layout that closes timing is a vast combinatorial optimization that electronic design automation algorithms handle at scales no human could.",
+      "description": "Places cells and routes interconnect to meet timing, congestion and design-rule constraints, iterating with static timing analysis until timing and area targets are met.",
+      "method": "Analytical placement and multi-commodity routing with static timing-driven optimization",
+      "methodIds": ["method-mathematical-optimization", "method-computational-geometry", "method-network-modeling"],
+      "inputs": ["Synthesized netlist", "Technology library and design rules", "Timing constraints", "Floorplan and pin locations"],
+      "outputs": ["Placed and routed layout", "Timing slack reports", "Area and congestion metrics"],
+      "toolIds": ["tool-openroad", "tool-kicad", "tool-python"]
+    },
+    {
+      "id": "application-electronics-reliability-testing",
+      "title": "Reliability physics and test planning",
+      "disciplineId": "discipline-computational-reliability-engineering",
+      "explanation": "Field lifetime must be inferred from short accelerated tests, which requires physics-based acceleration models and statistical inference rather than simple pass/fail counts.",
+      "description": "Fits acceleration models to stress-test failures, translates them into field life predictions under mission profiles, and designs test plans that achieve required confidence with the fewest samples.",
+      "method": "Accelerated life-test modeling with maximum likelihood estimation and test plan optimization",
+      "methodIds": ["method-statistical-inference", "method-mathematical-optimization", "method-uncertainty-quantification"],
+      "inputs": ["Accelerated test failure times and stress levels", "Mission profile temperature and cycling data", "Failure mechanism assumptions"],
+      "outputs": ["Life distribution parameters", "Predicted field failure rates", "Optimized test plans"],
+      "toolIds": ["tool-statsmodels", "tool-pymc", "tool-r"]
+    }
+  ],
+  "keywords": ["circuit simulation", "signal integrity", "electromagnetic compatibility", "thermal design", "place and route", "reliability"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

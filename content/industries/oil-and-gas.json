@@ -1,0 +1,266 @@
+{
+  "id": "industry-oil-and-gas",
+  "number": 37,
+  "slug": "oil-and-gas",
+  "name": "Oil and gas",
+  "icon": "Fuel",
+  "overview": "The oil and gas industry explores for, produces, transports and refines hydrocarbons, and increasingly repurposes its subsurface expertise for carbon capture and storage, geothermal energy and hydrogen storage. Reservoirs lie kilometers below ground and can only be observed indirectly, so the industry has long been one of the largest users of high-performance computing: seismic imaging reconstructs geology from recorded waves, reservoir simulators solve multiphase flow in porous rock, and process models optimize refineries and pipelines. Reducing methane leakage and flaring is now a major computational monitoring task.",
+  "problems": [
+    "Imaging subsurface structures from noisy seismic recordings",
+    "Forecasting reservoir production and choosing well locations",
+    "Matching simulation models to observed production history",
+    "Detecting and quantifying methane leaks across large facilities",
+    "Preventing pipeline corrosion and failure",
+    "Optimizing refinery operations and product blending"
+  ],
+  "datasets": [
+    "2D and 3D seismic surveys",
+    "Well logs (gamma ray, resistivity, porosity) and core measurements",
+    "Production and pressure histories",
+    "SCADA data from pipelines and processing plants",
+    "Satellite and aerial methane observations",
+    "In-line inspection data for pipelines"
+  ],
+  "models": [
+    "Acoustic and elastic wave equations for seismic imaging",
+    "Darcy-based multiphase flow and black-oil reservoir models",
+    "Geostatistical facies and property models",
+    "Pipeline hydraulic and transient flow models",
+    "Refinery process and linear-programming planning models",
+    "Corrosion growth and reliability models"
+  ],
+  "methodIds": [
+    "method-inverse-problems",
+    "method-differential-equations",
+    "method-data-assimilation",
+    "method-uncertainty-quantification",
+    "method-mathematical-optimization",
+    "method-machine-learning",
+    "method-signal-processing"
+  ],
+  "toolIds": [
+    "tool-specfem3d",
+    "tool-obspy",
+    "tool-petsc",
+    "tool-mpi",
+    "tool-pyomo",
+    "tool-aspen-plus",
+    "tool-scikit-learn",
+    "tool-pytorch",
+    "tool-numpy",
+    "tool-xarray"
+  ],
+  "implementationIdeas": [
+    "Implement a 2D acoustic finite-difference wave simulation and generate a synthetic shot gather",
+    "Fit Arps decline curves to public well production data and forecast estimated ultimate recovery",
+    "Run a small ensemble Kalman filter history match on a one-dimensional reservoir model",
+    "Detect anomalous pressure drops in simulated pipeline SCADA data with an isolation forest"
+  ],
+  "researchOpportunities": [
+    "Full-waveform inversion with better handling of cycle skipping and uncertainty",
+    "Reservoir simulation surrogates using neural operators for fast ensemble forecasting",
+    "Monitoring CO2 plumes in storage reservoirs by joint inversion of seismic and pressure data",
+    "Satellite-based quantification of methane emissions at facility scale"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-energy",
+      "explanation": "Oil and gas remain a large part of the energy system, and their supply and prices feed into energy-system planning models."
+    },
+    {
+      "id": "industry-chemicals",
+      "explanation": "Refineries and petrochemical plants supply feedstocks to the chemicals industry and share process-simulation tools."
+    },
+    {
+      "id": "industry-climate-technology",
+      "explanation": "Carbon capture and storage reuses reservoir simulation and seismic monitoring developed for hydrocarbon production."
+    },
+    {
+      "id": "industry-mining",
+      "explanation": "Both rely on geophysics, geostatistics and rock mechanics to characterize resources underground."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-oil-and-gas-seismic-imaging",
+      "title": "Seismic imaging and full-waveform inversion",
+      "disciplineId": "discipline-computational-seismology",
+      "explanation": "Seismic waves are the main way to see geology kilometers deep, but turning recorded echoes into accurate images requires solving wave equations and large inverse problems.",
+      "description": "Migrates seismic data into depth images and inverts for velocity models that reveal faults, traps and reservoir boundaries.",
+      "method": "Reverse-time migration and full-waveform inversion using adjoint-state gradients on parallel computers",
+      "methodIds": [
+        "method-inverse-problems",
+        "method-differential-equations",
+        "method-signal-processing"
+      ],
+      "inputs": [
+        "Recorded seismic shot gathers",
+        "Source and receiver geometry",
+        "Initial velocity model"
+      ],
+      "outputs": [
+        "Depth-migrated seismic image",
+        "Updated velocity model",
+        "Interpreted horizons and faults"
+      ],
+      "toolIds": [
+        "tool-specfem3d",
+        "tool-obspy",
+        "tool-mpi",
+        "tool-petsc"
+      ]
+    },
+    {
+      "id": "application-oil-and-gas-reservoir-simulation",
+      "title": "Reservoir flow simulation and production forecasting",
+      "disciplineId": "discipline-computational-reservoir-engineering",
+      "explanation": "Field development decisions depend on how oil, gas and water will move through heterogeneous rock over decades, which only multiphase porous-media flow simulation can predict.",
+      "description": "Simulates pressure and saturation evolution in the reservoir under different well placements and injection strategies to forecast production and recovery.",
+      "method": "Finite-volume solution of multiphase Darcy flow equations with implicit time stepping",
+      "methodIds": [
+        "method-differential-equations",
+        "method-numerical-methods",
+        "method-multiphysics-modeling"
+      ],
+      "inputs": [
+        "Geological grid with porosity and permeability",
+        "Fluid PVT properties",
+        "Well locations and controls"
+      ],
+      "outputs": [
+        "Production forecasts per well",
+        "Pressure and saturation maps",
+        "Recovery factor estimates"
+      ],
+      "toolIds": [
+        "tool-petsc",
+        "tool-numpy",
+        "tool-paraview"
+      ]
+    },
+    {
+      "id": "application-oil-and-gas-history-matching",
+      "title": "History matching and forecast uncertainty",
+      "disciplineId": "discipline-uncertainty-quantification",
+      "explanation": "Reservoir properties are uncertain and many models can reproduce past production, so forecasts are only trustworthy when that uncertainty is quantified and propagated.",
+      "description": "Calibrates ensembles of reservoir models to observed pressures and rates and produces probabilistic production forecasts for investment decisions.",
+      "method": "Ensemble Kalman methods and ensemble smoothers with multiple data assimilation",
+      "methodIds": [
+        "method-data-assimilation",
+        "method-uncertainty-quantification",
+        "method-inverse-problems"
+      ],
+      "inputs": [
+        "Prior ensemble of geological models",
+        "Observed production and pressure data",
+        "Measurement error estimates"
+      ],
+      "outputs": [
+        "Calibrated model ensemble",
+        "P10, P50 and P90 forecasts",
+        "Parameter sensitivity rankings"
+      ],
+      "toolIds": [
+        "tool-dapper",
+        "tool-numpy",
+        "tool-salib"
+      ]
+    },
+    {
+      "id": "application-oil-and-gas-methane-detection",
+      "title": "Methane leak detection and quantification",
+      "disciplineId": "discipline-computational-remote-sensing",
+      "explanation": "Methane is a potent greenhouse gas, and leaks are intermittent and spread over thousands of sites, so detecting them requires automated analysis of satellite, aerial and sensor observations.",
+      "description": "Detects methane plumes in hyperspectral imagery and sensor networks, estimates emission rates, and prioritizes repair work.",
+      "method": "Spectral retrieval, plume segmentation and inverse dispersion modeling",
+      "methodIds": [
+        "method-inverse-problems",
+        "method-machine-learning",
+        "method-spatial-modeling"
+      ],
+      "inputs": [
+        "Hyperspectral satellite or aerial imagery",
+        "Wind fields",
+        "Facility locations"
+      ],
+      "outputs": [
+        "Plume detections and maps",
+        "Emission rate estimates",
+        "Repair priority lists"
+      ],
+      "toolIds": [
+        "tool-rasterio",
+        "tool-xarray",
+        "tool-pytorch",
+        "tool-google-earth-engine"
+      ]
+    },
+    {
+      "id": "application-oil-and-gas-refinery-planning",
+      "title": "Refinery and gas processing optimization",
+      "disciplineId": "discipline-computational-process-systems-engineering",
+      "explanation": "Refineries choose among crude slates, unit operating modes and product blends, and process-systems models are needed to find the combination that meets specifications at the highest margin.",
+      "description": "Optimizes crude selection, unit throughput and product blending recipes subject to equipment capacities and product quality specifications.",
+      "method": "Linear and nonlinear programming coupled with rigorous process simulation",
+      "methodIds": [
+        "method-mathematical-optimization",
+        "method-numerical-methods"
+      ],
+      "inputs": [
+        "Crude assays and prices",
+        "Unit yields and capacities",
+        "Product specifications and demand"
+      ],
+      "outputs": [
+        "Crude purchase plan",
+        "Unit operating targets",
+        "Blend recipes and margin"
+      ],
+      "toolIds": [
+        "tool-aspen-plus",
+        "tool-pyomo",
+        "tool-ipopt"
+      ]
+    },
+    {
+      "id": "application-oil-and-gas-pipeline-integrity",
+      "title": "Pipeline integrity and anomaly detection",
+      "disciplineId": "discipline-computational-reliability-engineering",
+      "explanation": "Pipeline failures cause environmental damage and safety incidents, and reliability engineering combines inspection data with degradation models to prioritize maintenance before defects grow critical.",
+      "description": "Estimates corrosion growth and failure probability from inspection data, and detects leaks or abnormal operation in real-time SCADA streams.",
+      "method": "Probabilistic corrosion-growth models with structural reliability analysis and anomaly detection",
+      "methodIds": [
+        "method-stochastic-modeling",
+        "method-machine-learning",
+        "method-time-series-modeling"
+      ],
+      "inputs": [
+        "In-line inspection defect data",
+        "Pressure and flow SCADA data",
+        "Material and operating properties"
+      ],
+      "outputs": [
+        "Failure probability per segment",
+        "Repair and re-inspection schedule",
+        "Leak and anomaly alerts"
+      ],
+      "toolIds": [
+        "tool-scipy",
+        "tool-pyod",
+        "tool-pandas",
+        "tool-openturns"
+      ]
+    }
+  ],
+  "keywords": [
+    "seismic imaging",
+    "reservoir simulation",
+    "history matching",
+    "pipelines",
+    "refining",
+    "methane monitoring"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

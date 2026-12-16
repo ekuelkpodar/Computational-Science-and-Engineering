@@ -1,0 +1,84 @@
+{
+  "id": "concept-equivalent-circuit-battery-model",
+  "slug": "equivalent-circuit-battery-model",
+  "name": "Equivalent circuit battery model",
+  "aliases": [
+    "ECM",
+    "Thevenin battery model",
+    "RC battery model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-battery-science",
+    "discipline-computational-energy-storage"
+  ],
+  "plainDefinition": "A simple stand-in for a battery made of a voltage source, resistors and capacitors that imitates how its voltage responds to current, fast enough to run inside a car's or phone's battery manager.",
+  "scientificDefinition": "An equivalent circuit model represents a cell as an open-circuit voltage source dependent on state of charge (and temperature), a series ohmic resistance and one or more parallel RC branches capturing diffusion and charge-transfer dynamics; parameters are identified from pulse tests or impedance spectroscopy.",
+  "purpose": "It provides a computationally cheap, adequately accurate voltage model for state estimation, power prediction and system simulation.",
+  "howItWorks": "Terminal voltage equals OCV(SOC) minus I·R0 minus the voltages across RC branches, each evolving as a first-order ODE. SOC is integrated from current. Parameters are fitted as lookup tables over SOC and temperature. Inside a battery management system, the model is the process model for Kalman-filter SOC estimation and for predicting available power.",
+  "whyItMatters": "Nearly all production battery management systems rely on equivalent-circuit models because they run in real time on microcontrollers.",
+  "example": "A one-RC model fitted to a 10-second current pulse captures the instantaneous voltage drop (R0) and the slower relaxation (R1C1), enough for SOC estimation within a few percent in an EV.",
+  "industryIds": [
+    "industry-automotive",
+    "industry-electronics",
+    "industry-renewable-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-state-of-charge",
+    "concept-kalman-filter",
+    "concept-doyle-fuller-newman-model"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-inverse-problems"
+  ],
+  "mathematicalRepresentation": {
+    "name": "One-RC (Thevenin) model",
+    "latex": "V_t = \\mathrm{OCV}(z) - I R_0 - V_1, \\qquad \\frac{dV_1}{dt} = -\\frac{V_1}{R_1 C_1} + \\frac{I}{C_1}",
+    "description": "Terminal voltage from open-circuit voltage minus ohmic and polarization drops, with polarization voltage dynamics.",
+    "variables": [
+      {
+        "symbol": "V_t",
+        "meaning": "terminal voltage"
+      },
+      {
+        "symbol": "z",
+        "meaning": "state of charge"
+      },
+      {
+        "symbol": "R_0",
+        "meaning": "ohmic resistance"
+      },
+      {
+        "symbol": "R_1, C_1",
+        "meaning": "polarization resistance and capacitance"
+      },
+      {
+        "symbol": "I",
+        "meaning": "current (positive for discharge)"
+      }
+    ]
+  },
+  "limitations": "Parameters lack direct physical meaning, vary with aging and temperature, and the model cannot predict internal states such as lithium plating; accuracy degrades at extreme currents and temperatures.",
+  "references": [
+    {
+      "title": "Battery Management Systems, Volume I: Battery Modeling",
+      "authors": [
+        "Gregory L. Plett"
+      ],
+      "year": 2015,
+      "type": "book",
+      "publisher": "Artech House"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "battery management system",
+    "Thevenin model",
+    "voltage prediction",
+    "parameter identification"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,87 @@
+{
+  "id": "concept-loss-function",
+  "slug": "loss-function",
+  "name": "Loss function",
+  "aliases": [
+    "Cost function",
+    "Objective function"
+  ],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-machine-learning",
+    "discipline-deep-learning",
+    "discipline-generative-artificial-intelligence"
+  ],
+  "plainDefinition": "A formula that scores how wrong a model's prediction is, giving a single number that training tries to make as small as possible.",
+  "scientificDefinition": "A loss function ℓ(ŷ, y) maps a prediction and target to a non-negative real number; its expectation under the data distribution defines the risk that learning minimizes. Common choices are squared error for regression, cross-entropy (negative log-likelihood) for classification and hinge loss for margin classifiers.",
+  "purpose": "It encodes what 'good performance' means for a task and supplies the gradients that drive optimization.",
+  "howItWorks": "For each training example the model's output is compared with the target through ℓ, and the average over a batch becomes the objective. Many losses are negative log-likelihoods of a probabilistic model: squared error corresponds to Gaussian noise, cross-entropy to a categorical distribution. Robust losses (Huber, absolute error) reduce the influence of outliers; task-specific losses encode asymmetric costs.",
+  "whyItMatters": "Choosing the wrong loss can produce models that optimize the wrong objective, for example predicting the mean when the decision requires a quantile.",
+  "example": "A spam filter outputs p = 0.9 for an email that is truly spam; the cross-entropy loss is −log 0.9 ≈ 0.105, whereas a confident wrong answer p = 0.01 would incur −log 0.01 ≈ 4.6, a far larger penalty.",
+  "industryIds": [
+    "industry-artificial-intelligence",
+    "industry-financial-services",
+    "industry-retail"
+  ],
+  "relatedConceptIds": [
+    "concept-empirical-risk-minimization",
+    "concept-gradient-descent",
+    "concept-regularization"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Cross-entropy loss",
+    "latex": "\\ell_{\\mathrm{CE}}(\\hat{\\mathbf p}, y) = -\\sum_{c=1}^{C} \\mathbb{1}[y=c]\\,\\log \\hat p_c",
+    "description": "Negative log-probability the model assigns to the correct class.",
+    "variables": [
+      {
+        "symbol": "\\hat p_c",
+        "meaning": "predicted probability of class c"
+      },
+      {
+        "symbol": "C",
+        "meaning": "number of classes"
+      },
+      {
+        "symbol": "y",
+        "meaning": "true class label"
+      }
+    ]
+  },
+  "limitations": "The loss used for training is often only a differentiable surrogate for the metric that matters (accuracy, F1, profit), so optimizing it may not optimize the real objective.",
+  "references": [
+    {
+      "title": "Deep Learning",
+      "authors": [
+        "Ian Goodfellow",
+        "Yoshua Bengio",
+        "Aaron Courville"
+      ],
+      "year": 2016,
+      "type": "book",
+      "publisher": "MIT Press"
+    },
+    {
+      "title": "Pattern Recognition and Machine Learning",
+      "authors": [
+        "Christopher M. Bishop"
+      ],
+      "year": 2006,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "cost function",
+    "objective function",
+    "cross-entropy",
+    "mean squared error"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

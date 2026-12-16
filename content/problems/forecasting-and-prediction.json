@@ -1,0 +1,1648 @@
+[
+  {
+    "id": "problem-predict-future-demand",
+    "slug": "predict-future-demand",
+    "title": "Predict future demand",
+    "theme": "forecasting-and-prediction",
+    "description": "Estimate how much of a product, service or resource customers will need over coming days, weeks or months so that purchasing, production, staffing and capacity decisions can be made ahead of time. Demand series typically mix trend, multiple seasonalities, promotions, holidays and price effects, and forecasts are usually needed for thousands of item-location combinations.",
+    "synonyms": [
+      "demand forecasting",
+      "sales forecasting",
+      "How do I forecast how much we will sell next month?",
+      "How can I predict product demand?",
+      "predict customer orders",
+      "forecast future consumption",
+      "volume forecasting"
+    ],
+    "keywords": [
+      "demand",
+      "sales",
+      "seasonality",
+      "promotions",
+      "time series",
+      "forecast horizon"
+    ],
+    "disciplineIds": [
+      "discipline-computational-time-series-analysis",
+      "discipline-computational-business-analytics",
+      "discipline-computational-operations-management",
+      "discipline-statistical-learning",
+      "discipline-computational-inventory-management"
+    ],
+    "methodIds": [
+      "method-time-series-modeling",
+      "method-machine-learning",
+      "method-statistical-inference"
+    ],
+    "approaches": [
+      "Fit classical per-series models (exponential smoothing, ARIMA) as strong, interpretable baselines.",
+      "Train a global gradient-boosted model across many series using lag features, calendar effects, price and promotion indicators.",
+      "Use deep global forecasters (e.g. sequence models) when there are very many related series with shared patterns."
+    ],
+    "algorithms": [
+      "ETS / Holt-Winters exponential smoothing",
+      "Seasonal ARIMA (SARIMAX) with exogenous regressors",
+      "LightGBM with lag and rolling-window features",
+      "DeepAR-style autoregressive recurrent networks",
+      "Prophet additive trend-seasonality model"
+    ],
+    "inputs": [
+      "Historical sales or order quantities by item, location and time",
+      "Calendar of holidays, promotions and events",
+      "Prices, discounts and marketing spend",
+      "Stock-out flags to separate censored demand from true zero demand"
+    ],
+    "outputs": [
+      "Point forecasts per item, location and horizon",
+      "Prediction intervals or quantiles for safety-stock planning",
+      "Decomposition of trend, seasonality and promotion lift"
+    ],
+    "dataRequirements": "At least two full seasonal cycles of history at the decision granularity (e.g. two years of weekly data for yearly seasonality), with stock-outs and data errors flagged; external drivers must also be known or forecastable for the future horizon.",
+    "toolIds": [
+      "tool-statsmodels",
+      "tool-sktime",
+      "tool-prophet",
+      "tool-lightgbm",
+      "tool-pandas"
+    ],
+    "metrics": [
+      "MASE (mean absolute scaled error)",
+      "WAPE / weighted MAPE",
+      "Forecast bias",
+      "Pinball (quantile) loss"
+    ],
+    "limitations": [
+      "Sales history measures fulfilled demand, so stock-outs and capacity limits censor true demand unless corrected.",
+      "Structural breaks such as new competitors or pandemics invalidate patterns learned from history.",
+      "Accuracy degrades quickly for long horizons and for slow-moving or newly launched items."
+    ],
+    "exampleProject": "A grocery chain builds a weekly store-by-product forecast using a LightGBM global model with holiday and promotion features, compares it against per-series ETS baselines in rolling-origin backtests, and feeds the 90th-percentile forecasts into replenishment orders.",
+    "alternatives": [
+      "Judgmental forecasting by planners with structured adjustment processes",
+      "Causal market-mix or econometric demand models when explaining drivers matters more than accuracy"
+    ],
+    "industryIds": [
+      "industry-retail",
+      "industry-consumer-goods",
+      "industry-supply-chains",
+      "industry-food-and-beverage"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-estimate-uncertainty-in-forecasts",
+    "slug": "estimate-uncertainty-in-forecasts",
+    "title": "Estimate uncertainty in forecasts",
+    "theme": "forecasting-and-prediction",
+    "description": "Attach honest uncertainty to predictions—prediction intervals, full predictive distributions or scenario fans—so that decision makers know how far to trust a forecast and can size buffers, reserves or hedges. Point forecasts alone hide the risk of being wrong; calibrated uncertainty turns a forecast into an input for risk-aware decisions.",
+    "synonyms": [
+      "prediction intervals",
+      "probabilistic forecasting",
+      "How confident should I be in my forecast?",
+      "How do I put error bars on a prediction?",
+      "forecast confidence bands",
+      "quantile forecasting",
+      "uncertainty quantification for forecasts"
+    ],
+    "keywords": [
+      "prediction interval",
+      "quantiles",
+      "calibration",
+      "predictive distribution",
+      "conformal prediction",
+      "ensembles"
+    ],
+    "disciplineIds": [
+      "discipline-uncertainty-quantification",
+      "discipline-computational-time-series-analysis",
+      "discipline-bayesian-computation",
+      "discipline-computational-statistics",
+      "discipline-statistical-learning"
+    ],
+    "methodIds": [
+      "method-uncertainty-quantification",
+      "method-statistical-inference",
+      "method-time-series-modeling",
+      "method-monte-carlo-simulation"
+    ],
+    "approaches": [
+      "Use models with an explicit likelihood (state-space, Bayesian) to derive predictive distributions directly.",
+      "Train quantile regressors or distributional neural networks that output several quantiles at once.",
+      "Wrap any point forecaster with conformal prediction or empirical residual bootstrapping to obtain distribution-free intervals."
+    ],
+    "algorithms": [
+      "Bayesian structural time-series with MCMC",
+      "Quantile regression (linear or gradient boosting with pinball loss)",
+      "Split / adaptive conformal prediction",
+      "Residual bootstrap and simulation of future sample paths",
+      "Ensemble spread from perturbed models"
+    ],
+    "inputs": [
+      "Historical observations and fitted forecast model",
+      "Held-out calibration period of forecast errors",
+      "Optional ensemble members or scenario drivers"
+    ],
+    "outputs": [
+      "Prediction intervals at chosen coverage levels",
+      "Quantile forecasts or sample paths",
+      "Calibration diagnostics (PIT histograms, coverage plots)"
+    ],
+    "dataRequirements": "Enough out-of-sample forecast errors to estimate error distributions at every horizon of interest; ideally hundreds of backtest forecast origins and data that represent the regimes expected in the future.",
+    "toolIds": [
+      "tool-statsmodels",
+      "tool-pymc",
+      "tool-sktime",
+      "tool-lightgbm",
+      "tool-arviz"
+    ],
+    "metrics": [
+      "Empirical coverage versus nominal coverage",
+      "Interval width (sharpness)",
+      "CRPS (continuous ranked probability score)",
+      "Pinball loss across quantiles"
+    ],
+    "limitations": [
+      "Intervals calibrated on calm historical periods under-cover during regime changes.",
+      "Most methods capture only data noise and parameter uncertainty, not model-structure error.",
+      "Conformal guarantees assume exchangeability, which time series violate unless adaptive variants are used."
+    ],
+    "exampleProject": "A hospital network forecasting daily emergency admissions replaces point forecasts with 80% and 95% conformal prediction intervals, checks empirical coverage over a year of rolling backtests, and staffs to the upper quantile on high-risk days.",
+    "alternatives": [
+      "Scenario analysis with hand-built optimistic, base and pessimistic cases",
+      "Robust decision making that avoids relying on any single forecast distribution"
+    ],
+    "industryIds": [
+      "industry-energy",
+      "industry-retail",
+      "industry-financial-services",
+      "industry-weather-forecasting"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-forecast-many-related-time-series-consistently",
+    "slug": "forecast-many-related-time-series-consistently",
+    "title": "Forecast many related time series consistently",
+    "theme": "forecasting-and-prediction",
+    "description": "Produce forecasts for thousands of series arranged in hierarchies or groupings—product to category to total, store to region to country—so that lower-level forecasts add up exactly to higher-level ones. Coherent forecasts let different departments plan from the same numbers while borrowing statistical strength across levels.",
+    "synonyms": [
+      "hierarchical forecasting",
+      "forecast reconciliation",
+      "How do I make store forecasts add up to the regional total?",
+      "grouped time series forecasting",
+      "top-down vs bottom-up forecasting",
+      "coherent forecasts across levels"
+    ],
+    "keywords": [
+      "hierarchy",
+      "reconciliation",
+      "MinT",
+      "aggregation",
+      "coherence"
+    ],
+    "disciplineIds": [
+      "discipline-computational-time-series-analysis",
+      "discipline-computational-statistics",
+      "discipline-computational-business-analytics",
+      "discipline-computational-supply-chain-engineering"
+    ],
+    "methodIds": [
+      "method-time-series-modeling",
+      "method-linear-algebra",
+      "method-statistical-inference"
+    ],
+    "approaches": [
+      "Forecast every node of the hierarchy independently and reconcile with an optimal linear projection.",
+      "Train a single global model on all bottom-level series and aggregate upward.",
+      "Use top-down disaggregation by historical or forecast proportions when bottom series are very noisy."
+    ],
+    "algorithms": [
+      "Bottom-up and top-down aggregation",
+      "MinT (minimum trace) optimal reconciliation",
+      "OLS and WLS structural-scaling reconciliation",
+      "Probabilistic reconciliation via sample-path projection"
+    ],
+    "inputs": [
+      "Bottom-level time series",
+      "Hierarchy or grouping structure (summing matrix)",
+      "Base forecasts and in-sample residuals for each node"
+    ],
+    "outputs": [
+      "Coherent forecasts at every aggregation level",
+      "Reconciled prediction intervals",
+      "Comparison of accuracy gains per level"
+    ],
+    "dataRequirements": "Clean, aligned histories for every bottom-level series and a correct mapping to all aggregate levels; residual covariance estimation needs enough history relative to the number of series, or shrinkage.",
+    "toolIds": [
+      "tool-statsmodels",
+      "tool-sktime",
+      "tool-r",
+      "tool-pandas",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "MASE at each hierarchy level",
+      "Coherence error (should be zero)",
+      "Relative accuracy gain versus base forecasts"
+    ],
+    "limitations": [
+      "Full covariance-based reconciliation becomes expensive and unstable for very large hierarchies.",
+      "Linear reconciliation can produce negative forecasts for intermittent series unless constrained.",
+      "Benefits depend on base forecast quality; reconciliation cannot fix systematically biased models."
+    ],
+    "exampleProject": "A national tourism board forecasts overnight stays for each region, state and the whole country, then applies MinT reconciliation so that regional marketing budgets and the national plan use mutually consistent numbers.",
+    "alternatives": [
+      "Forecast only the level at which decisions are made and ignore coherence",
+      "Use a single multivariate model (e.g. vector autoregression) for small hierarchies"
+    ],
+    "industryIds": [
+      "industry-retail",
+      "industry-supply-chains",
+      "industry-electricity",
+      "industry-consumer-goods"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-forecast-intermittent-demand-for-spare-parts",
+    "slug": "forecast-intermittent-demand-for-spare-parts",
+    "title": "Forecast intermittent demand for spare parts",
+    "theme": "forecasting-and-prediction",
+    "description": "Predict demand for slow-moving items—spare parts, medical supplies, luxury goods—whose sales history is mostly zeros punctuated by occasional, irregular orders. Standard forecasting methods badly misestimate both the timing and size of such demand, which leads to expensive overstock or critical shortages of parts that keep equipment running.",
+    "synonyms": [
+      "intermittent demand forecasting",
+      "lumpy demand",
+      "How do I forecast parts that rarely sell?",
+      "spare parts forecasting",
+      "sparse demand prediction",
+      "Croston method"
+    ],
+    "keywords": [
+      "intermittent demand",
+      "Croston",
+      "spare parts",
+      "lumpy demand",
+      "service level"
+    ],
+    "disciplineIds": [
+      "discipline-computational-inventory-management",
+      "discipline-computational-time-series-analysis",
+      "discipline-computational-maintenance-engineering",
+      "discipline-computational-supply-chain-engineering"
+    ],
+    "methodIds": [
+      "method-time-series-modeling",
+      "method-stochastic-modeling",
+      "method-statistical-inference"
+    ],
+    "approaches": [
+      "Separate demand size from inter-demand interval and forecast each with smoothing methods.",
+      "Fit compound distributions (e.g. negative binomial, compound Poisson) and plan inventory from the full distribution.",
+      "Link demand to installed base and failure rates when equipment usage data are available."
+    ],
+    "algorithms": [
+      "Croston's method",
+      "Syntetos-Boylan approximation (SBA)",
+      "Teunter-Syntetos-Babai (TSB) method",
+      "Bootstrapping of demand occurrence and size (Willemain)",
+      "Negative binomial / compound Poisson fitting"
+    ],
+    "inputs": [
+      "Per-part demand history with zero periods kept",
+      "Lead times and ordering costs",
+      "Installed base size and maintenance schedules where available"
+    ],
+    "outputs": [
+      "Demand rate and distribution forecasts per part",
+      "Reorder points meeting target fill rate",
+      "Classification of parts into smooth, erratic, intermittent and lumpy"
+    ],
+    "dataRequirements": "Long histories (often several years) because non-zero events are rare; demand must be recorded per period including zeros, with returns and one-off project orders separated.",
+    "toolIds": [
+      "tool-statsmodels",
+      "tool-r",
+      "tool-scipy",
+      "tool-pandas"
+    ],
+    "metrics": [
+      "Fill rate and service level achieved in simulation",
+      "Inventory holding cost",
+      "Scaled MAE or periods-in-stock metrics rather than MAPE"
+    ],
+    "limitations": [
+      "Percentage-error metrics are undefined with zero demand, making evaluation tricky.",
+      "Very sparse histories give unreliable estimates, so pooling across similar parts is often needed.",
+      "Demand driven by rare equipment failures may be better forecast from reliability models than from sales history."
+    ],
+    "exampleProject": "An airline maintenance organization classifies 20,000 rotable parts by demand pattern, applies TSB forecasting with bootstrapped lead-time demand distributions, and sets stocking levels per part to hit a target aircraft-availability service level.",
+    "alternatives": [
+      "Reliability-based forecasting from fleet usage and component failure rates",
+      "Pooling slow movers in a shared regional stock and forecasting aggregate demand"
+    ],
+    "industryIds": [
+      "industry-airlines",
+      "industry-industrial-manufacturing",
+      "industry-automotive",
+      "industry-healthcare"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-detect-change-points-in-a-time-series",
+    "slug": "detect-change-points-in-a-time-series",
+    "title": "Detect change points in a time series",
+    "theme": "forecasting-and-prediction",
+    "description": "Find the moments when the statistical behavior of a signal changes—a shift in mean level, variance, trend or seasonality—either retrospectively in historical data or online as data stream in. Change points mark regime shifts such as process faults, policy interventions, market crashes or sensor recalibrations and must be identified before models can be fitted to homogeneous segments.",
+    "synonyms": [
+      "change point detection",
+      "structural break detection",
+      "How do I find when my data suddenly changed?",
+      "regime shift detection",
+      "detect level shifts",
+      "online change detection"
+    ],
+    "keywords": [
+      "change point",
+      "structural break",
+      "CUSUM",
+      "segmentation",
+      "regime shift"
+    ],
+    "disciplineIds": [
+      "discipline-computational-time-series-analysis",
+      "discipline-computational-statistics",
+      "discipline-computational-anomaly-detection",
+      "discipline-computational-signal-processing"
+    ],
+    "methodIds": [
+      "method-time-series-modeling",
+      "method-statistical-inference",
+      "method-signal-processing"
+    ],
+    "approaches": [
+      "Run offline segmentation that minimises a penalised cost over all possible split points.",
+      "Apply sequential tests (CUSUM, Page-Hinkley) to detect shifts online with controlled false-alarm rates.",
+      "Use Bayesian online change point detection to maintain a posterior over the current run length."
+    ],
+    "algorithms": [
+      "PELT (pruned exact linear time)",
+      "Binary segmentation",
+      "CUSUM and Page-Hinkley tests",
+      "Bayesian online change point detection (Adams-MacKay)",
+      "Kernel change point detection"
+    ],
+    "inputs": [
+      "Univariate or multivariate time series",
+      "Cost function or model of within-segment behavior",
+      "Penalty or false-alarm tolerance"
+    ],
+    "outputs": [
+      "Estimated change point locations",
+      "Segment-level parameters (means, variances, trends)",
+      "Detection delay and alarm timestamps for online use"
+    ],
+    "dataRequirements": "Sampling rate fast enough relative to the regimes of interest and segments long enough to estimate parameters; known intervention dates help validate detections.",
+    "toolIds": [
+      "tool-r",
+      "tool-scipy",
+      "tool-statsmodels",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "Detection delay",
+      "False alarm rate / average run length",
+      "Precision and recall within a tolerance window",
+      "Hausdorff distance between true and estimated change points"
+    ],
+    "limitations": [
+      "Penalty choice strongly affects the number of change points found.",
+      "Autocorrelation and heavy tails cause spurious detections with methods that assume independent Gaussian noise.",
+      "Gradual drifts are harder to localise than abrupt jumps."
+    ],
+    "exampleProject": "A water utility applies PELT segmentation to five years of district flow data to find abrupt baseline increases that signal new leaks, then validates detections against repair logs.",
+    "alternatives": [
+      "Rolling-window anomaly scores when only individual outliers matter",
+      "Intervention analysis when the change date is already known"
+    ],
+    "industryIds": [
+      "industry-industrial-manufacturing",
+      "industry-financial-services",
+      "industry-water-and-wastewater",
+      "industry-telecommunications"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-nowcast-current-conditions-from-delayed-data",
+    "slug": "nowcast-current-conditions-from-delayed-data",
+    "title": "Nowcast current conditions from delayed data",
+    "theme": "forecasting-and-prediction",
+    "description": "Estimate the present (or very recent past) value of an indicator that is published with a long lag—such as GDP, unemployment or disease incidence—by exploiting timelier, higher-frequency signals like surveys, payments, search trends or satellite data. Nowcasting closes the information gap between what has happened and what official statistics have reported.",
+    "synonyms": [
+      "nowcasting",
+      "real-time estimation",
+      "How can I estimate this quarter's GDP before it's published?",
+      "estimate current values from lagged data",
+      "mixed-frequency forecasting",
+      "flash estimates"
+    ],
+    "keywords": [
+      "nowcasting",
+      "mixed frequency",
+      "ragged edge",
+      "dynamic factor model",
+      "MIDAS"
+    ],
+    "disciplineIds": [
+      "discipline-computational-econometrics",
+      "discipline-computational-time-series-analysis",
+      "discipline-computational-macroeconomics",
+      "discipline-computational-statistics"
+    ],
+    "methodIds": [
+      "method-time-series-modeling",
+      "method-data-assimilation",
+      "method-statistical-inference"
+    ],
+    "approaches": [
+      "Fit a dynamic factor model in state-space form and use the Kalman filter to handle missing recent values (the ragged edge).",
+      "Use mixed-data sampling (MIDAS) regressions linking monthly or weekly indicators to a quarterly target.",
+      "Apply regularised machine-learning regressions to large panels of alternative data."
+    ],
+    "algorithms": [
+      "Dynamic factor models with Kalman filtering and smoothing",
+      "MIDAS regression",
+      "Bridge equations",
+      "Elastic-net / LASSO on alternative-data panels"
+    ],
+    "inputs": [
+      "Low-frequency target series with publication lags",
+      "High-frequency indicators (surveys, card transactions, mobility, search data)",
+      "Release calendar describing data vintages"
+    ],
+    "outputs": [
+      "Current-period estimate of the target",
+      "News decomposition showing which releases moved the nowcast",
+      "Uncertainty band that narrows as data arrive"
+    ],
+    "dataRequirements": "Real-time data vintages are ideal, because later revisions overstate historical accuracy; indicators must be aligned to a common calendar with known release dates.",
+    "toolIds": [
+      "tool-statsmodels",
+      "tool-r",
+      "tool-pandas",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "RMSE versus first official release",
+      "Improvement over naive or survey benchmarks",
+      "Accuracy as a function of days before publication"
+    ],
+    "limitations": [
+      "Relationships between indicators and the target can break during crises.",
+      "Using revised rather than real-time data inflates apparent accuracy.",
+      "Alternative data sources may change methodology or disappear."
+    ],
+    "exampleProject": "A central bank research team builds a dynamic factor model with 40 monthly indicators to nowcast quarterly GDP growth, updating the estimate after every data release and reporting which series drove each revision.",
+    "alternatives": [
+      "Expert surveys of professional forecasters",
+      "Simple bridge regressions on one or two key indicators"
+    ],
+    "industryIds": [
+      "industry-government",
+      "industry-financial-services",
+      "industry-investment-management",
+      "industry-public-health"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-forecast-rare-extreme-events",
+    "slug": "forecast-rare-extreme-events",
+    "title": "Forecast rare extreme events",
+    "theme": "forecasting-and-prediction",
+    "description": "Estimate the probability and magnitude of extremes—record floods, peak wind gusts, maximum loads, market crashes—that lie at or beyond the edge of observed data. Ordinary models fitted to typical behavior systematically underestimate tails, so extreme value theory is used to extrapolate return levels such as the 100-year event.",
+    "synonyms": [
+      "extreme value analysis",
+      "return period estimation",
+      "What is the 100-year flood level?",
+      "tail risk estimation",
+      "How likely is a record-breaking event?",
+      "estimate maximum loads"
+    ],
+    "keywords": [
+      "extreme value theory",
+      "GEV",
+      "peaks over threshold",
+      "return level",
+      "tail"
+    ],
+    "disciplineIds": [
+      "discipline-extreme-value-modeling",
+      "discipline-computational-statistics",
+      "discipline-climate-risk-modeling",
+      "discipline-computational-risk-science"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-stochastic-modeling",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Fit a generalized extreme value distribution to block maxima (e.g. annual maxima).",
+      "Fit a generalized Pareto distribution to exceedances above a high threshold.",
+      "Use non-stationary extreme value models with covariates such as time or climate indices."
+    ],
+    "algorithms": [
+      "Generalized extreme value (GEV) fitting by maximum likelihood or L-moments",
+      "Peaks-over-threshold with generalized Pareto distribution",
+      "Hill estimator for heavy-tail index",
+      "Bayesian extreme value models with MCMC"
+    ],
+    "inputs": [
+      "Long record of the variable of interest",
+      "Optional covariates for non-stationarity",
+      "Declustering rules for dependent extremes"
+    ],
+    "outputs": [
+      "Return levels for chosen return periods",
+      "Exceedance probabilities with confidence intervals",
+      "Tail shape parameter estimate"
+    ],
+    "dataRequirements": "Several decades of consistent observations are typically required, with homogeneity checks for instrument or site changes; extremes must be declustered to approximate independence.",
+    "toolIds": [
+      "tool-r",
+      "tool-scipy",
+      "tool-pymc",
+      "tool-openturns"
+    ],
+    "metrics": [
+      "Return-level confidence interval width",
+      "QQ and return-level plot diagnostics",
+      "Out-of-sample exceedance counts"
+    ],
+    "limitations": [
+      "Extrapolating far beyond the record length produces very wide uncertainty.",
+      "Stationarity assumptions fail under climate or market regime change.",
+      "Threshold and block-size choices influence results."
+    ],
+    "exampleProject": "A coastal engineering consultancy fits a peaks-over-threshold model to 60 years of tide-gauge surge data to estimate 1-in-200-year still-water levels for sizing a new sea wall.",
+    "alternatives": [
+      "Physics-based stochastic event sets (synthetic storms) to extend short records",
+      "Regional frequency analysis pooling data across similar sites"
+    ],
+    "industryIds": [
+      "industry-insurance",
+      "industry-civil-engineering",
+      "industry-weather-forecasting",
+      "industry-financial-services"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-predict-customer-churn",
+    "slug": "predict-customer-churn",
+    "title": "Predict customer churn",
+    "theme": "forecasting-and-prediction",
+    "description": "Identify which customers are likely to cancel a subscription, stop purchasing or switch providers in the near future so that retention efforts can be targeted where they matter. Churn prediction combines behavioral, transactional and service-interaction data and must handle class imbalance and the fact that the timing of churn is often as important as whether it occurs.",
+    "synonyms": [
+      "churn prediction",
+      "customer attrition",
+      "Which customers are about to leave?",
+      "How do I predict subscription cancellations?",
+      "customer retention modeling",
+      "predict who will stop buying"
+    ],
+    "keywords": [
+      "churn",
+      "attrition",
+      "survival analysis",
+      "retention",
+      "classification"
+    ],
+    "disciplineIds": [
+      "discipline-computational-business-analytics",
+      "discipline-computational-marketing",
+      "discipline-statistical-learning",
+      "discipline-computational-consumer-behavior"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-statistical-inference",
+      "method-causal-inference"
+    ],
+    "approaches": [
+      "Train a binary classifier on features computed over an observation window to predict churn in a following window.",
+      "Model time-to-churn with survival analysis to handle censored customers who have not yet left.",
+      "Estimate uplift (treatment effect of retention offers) rather than raw churn risk to decide whom to contact."
+    ],
+    "algorithms": [
+      "Gradient-boosted trees (XGBoost, LightGBM)",
+      "Logistic regression with regularisation",
+      "Cox proportional hazards and random survival forests",
+      "Uplift modeling with two-model or causal forest estimators"
+    ],
+    "inputs": [
+      "Customer usage and transaction history",
+      "Contract, billing and tenure data",
+      "Support tickets and complaints",
+      "Past retention campaign records"
+    ],
+    "outputs": [
+      "Churn probability or hazard per customer",
+      "Ranked target list for retention campaigns",
+      "Key drivers of churn from feature attributions"
+    ],
+    "dataRequirements": "Historical customer snapshots with clearly defined churn events and timestamps; features must be computed only from information available before the prediction date to avoid leakage.",
+    "toolIds": [
+      "tool-scikit-learn",
+      "tool-xgboost",
+      "tool-lightgbm",
+      "tool-econml",
+      "tool-pandas"
+    ],
+    "metrics": [
+      "AUC-ROC and AUC-PR",
+      "Lift or capture rate in top deciles",
+      "Concordance index for survival models",
+      "Incremental retained revenue from campaigns"
+    ],
+    "limitations": [
+      "High churn risk does not mean a customer will respond to an intervention; uplift is what drives value.",
+      "Definitions of churn are ambiguous for non-contractual businesses.",
+      "Data leakage from post-churn signals inflates offline accuracy."
+    ],
+    "exampleProject": "A mobile operator trains a LightGBM model on monthly usage, billing and call-centre features, then runs a randomised retention-offer test to build an uplift model that targets only customers whose churn is reduced by the offer.",
+    "alternatives": [
+      "RFM (recency-frequency-monetary) segmentation rules",
+      "Probabilistic customer-lifetime models such as BG/NBD for non-contractual settings"
+    ],
+    "industryIds": [
+      "industry-telecommunications",
+      "industry-digital-commerce",
+      "industry-banking",
+      "industry-media-and-entertainment"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-combine-multiple-forecasts-into-one",
+    "slug": "combine-multiple-forecasts-into-one",
+    "title": "Combine multiple forecasts into one",
+    "theme": "forecasting-and-prediction",
+    "description": "Merge predictions from several models, data sources or experts into a single forecast that is more accurate and robust than any individual one. Forecast combination exploits the fact that different models make different errors, and is a reliable way to reduce the risk of committing to one misspecified model.",
+    "synonyms": [
+      "forecast combination",
+      "ensemble forecasting",
+      "Should I average my forecasting models?",
+      "model averaging",
+      "stacking forecasts",
+      "blend predictions from several models"
+    ],
+    "keywords": [
+      "ensemble",
+      "forecast combination",
+      "stacking",
+      "Bayesian model averaging",
+      "weights"
+    ],
+    "disciplineIds": [
+      "discipline-computational-time-series-analysis",
+      "discipline-statistical-learning",
+      "discipline-computational-statistics",
+      "discipline-bayesian-computation"
+    ],
+    "methodIds": [
+      "method-time-series-modeling",
+      "method-machine-learning",
+      "method-statistical-inference"
+    ],
+    "approaches": [
+      "Use a simple equal-weight average of diverse models, which is hard to beat in practice.",
+      "Estimate combination weights from out-of-sample performance (inverse error, stacking regression).",
+      "Combine full predictive distributions via linear or quantile pooling."
+    ],
+    "algorithms": [
+      "Equal-weight and trimmed-mean combination",
+      "Inverse-MSE weighting",
+      "Stacked generalization with constrained regression",
+      "Bayesian model averaging",
+      "Linear opinion pools for probabilistic forecasts"
+    ],
+    "inputs": [
+      "Forecasts from several models or experts",
+      "Historical out-of-sample errors of each member",
+      "Realised outcomes for weight estimation"
+    ],
+    "outputs": [
+      "Combined point or probabilistic forecast",
+      "Estimated combination weights",
+      "Diversity and correlation analysis of member errors"
+    ],
+    "dataRequirements": "A backtest history long enough to evaluate every member on the same out-of-sample periods; estimated weights need many periods to be more reliable than equal weights.",
+    "toolIds": [
+      "tool-sktime",
+      "tool-scikit-learn",
+      "tool-statsmodels",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "Accuracy relative to best single model",
+      "CRPS of combined distribution",
+      "Stability of weights over time"
+    ],
+    "limitations": [
+      "Estimated optimal weights often perform worse than equal weights due to estimation noise (the forecast combination puzzle).",
+      "Combining highly correlated models gives little benefit.",
+      "Linear pooling of probabilistic forecasts tends to be under-confident."
+    ],
+    "exampleProject": "An electricity retailer combines ARIMA, gradient boosting and a neural forecaster for half-hourly load with weights learned by constrained stacking over a rolling year, and monitors whether the combination beats each member.",
+    "alternatives": [
+      "Model selection by cross-validation, choosing one best model",
+      "A single large global model trained on all available features"
+    ],
+    "industryIds": [
+      "industry-energy",
+      "industry-weather-forecasting",
+      "industry-retail",
+      "industry-financial-services"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-evaluate-forecast-accuracy-with-backtesting",
+    "slug": "evaluate-forecast-accuracy-with-backtesting",
+    "title": "Evaluate forecast accuracy with backtesting",
+    "theme": "forecasting-and-prediction",
+    "description": "Measure how well a forecasting method would have performed in the past by repeatedly training on data up to a cutoff and forecasting the period after it, mimicking real deployment. Proper time-ordered evaluation prevents look-ahead leakage and gives realistic estimates of error by horizon, which is essential for choosing between models.",
+    "synonyms": [
+      "forecast backtesting",
+      "time series cross-validation",
+      "How do I test my forecasting model properly?",
+      "rolling origin evaluation",
+      "walk-forward validation",
+      "compare forecasting models"
+    ],
+    "keywords": [
+      "backtesting",
+      "rolling origin",
+      "cross-validation",
+      "leakage",
+      "forecast error metrics"
+    ],
+    "disciplineIds": [
+      "discipline-computational-time-series-analysis",
+      "discipline-statistical-learning",
+      "discipline-computational-statistics",
+      "discipline-computational-experimental-design"
+    ],
+    "methodIds": [
+      "method-time-series-modeling",
+      "method-verification-and-validation",
+      "method-statistical-inference"
+    ],
+    "approaches": [
+      "Run expanding- or sliding-window rolling-origin evaluation and report error per horizon.",
+      "Use scale-free metrics so accuracy can be aggregated across series of different magnitudes.",
+      "Test whether accuracy differences between models are statistically significant."
+    ],
+    "algorithms": [
+      "Rolling-origin (walk-forward) evaluation",
+      "Blocked time-series cross-validation",
+      "Diebold-Mariano test",
+      "Model confidence set procedure"
+    ],
+    "inputs": [
+      "Historical time series",
+      "Candidate forecasting models",
+      "Decision-relevant horizons and loss functions"
+    ],
+    "outputs": [
+      "Error metrics per model, horizon and series",
+      "Significance of performance differences",
+      "Selected model and expected real-world error"
+    ],
+    "dataRequirements": "Enough history to create many forecast origins covering different seasons and regimes; any external regressors must be available as they would have been at each origin (real-time vintages).",
+    "toolIds": [
+      "tool-sktime",
+      "tool-statsmodels",
+      "tool-scikit-learn",
+      "tool-pandas"
+    ],
+    "metrics": [
+      "MASE and RMSSE",
+      "sMAPE (with caution)",
+      "CRPS for probabilistic forecasts",
+      "Diebold-Mariano statistics"
+    ],
+    "limitations": [
+      "Using future-revised regressors or tuned hyperparameters on the full sample leaks information.",
+      "Past periods may not represent future conditions.",
+      "Different metrics can rank models differently, so the metric should reflect the decision cost."
+    ],
+    "exampleProject": "A retailer evaluates five candidate forecasting pipelines with 52 weekly rolling origins and 1-to-8-week horizons, and selects the method with the lowest MASE at the 4-week ordering lead time.",
+    "alternatives": [
+      "Simple single holdout split at the end of the series",
+      "Prospective live trial (shadow forecasting) before full deployment"
+    ],
+    "industryIds": [
+      "industry-retail",
+      "industry-energy",
+      "industry-financial-services",
+      "industry-supply-chains"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-explain-what-drives-a-time-series",
+    "slug": "explain-what-drives-a-time-series",
+    "title": "Explain what drives a time series",
+    "theme": "forecasting-and-prediction",
+    "description": "Quantify how external factors—price, weather, marketing, policy, macroeconomic conditions—influence a time-dependent outcome, separating their effects from trend, seasonality and autocorrelation. Driver analysis supports what-if planning and avoids attributing changes to the wrong cause.",
+    "synonyms": [
+      "time series regression",
+      "driver analysis",
+      "What factors drive my sales over time?",
+      "How much does weather affect demand?",
+      "dynamic regression",
+      "explain changes in a time series"
+    ],
+    "keywords": [
+      "regression with ARIMA errors",
+      "exogenous variables",
+      "distributed lags",
+      "attribution",
+      "impulse response"
+    ],
+    "disciplineIds": [
+      "discipline-computational-econometrics",
+      "discipline-computational-time-series-analysis",
+      "discipline-computational-causal-inference",
+      "discipline-computational-statistics"
+    ],
+    "methodIds": [
+      "method-time-series-modeling",
+      "method-statistical-inference",
+      "method-causal-inference"
+    ],
+    "approaches": [
+      "Fit a dynamic regression (regression with ARIMA errors) with lagged exogenous drivers.",
+      "Estimate vector autoregressions and impulse responses for jointly evolving variables.",
+      "Use interpretable machine learning with SHAP attributions when relationships are non-linear."
+    ],
+    "algorithms": [
+      "Regression with ARIMA errors (ARIMAX)",
+      "Distributed lag and polynomial lag models",
+      "Vector autoregression with impulse response functions",
+      "Granger causality tests",
+      "SHAP values on gradient-boosted models"
+    ],
+    "inputs": [
+      "Target time series",
+      "Candidate driver series aligned in time",
+      "Known intervention dates"
+    ],
+    "outputs": [
+      "Estimated effect sizes and lag structures",
+      "Scenario forecasts under alternative driver paths",
+      "Variance decomposition by driver"
+    ],
+    "dataRequirements": "Sufficient variation in each driver over history and aligned timestamps; drivers that are themselves forecast introduce extra uncertainty into scenarios.",
+    "toolIds": [
+      "tool-statsmodels",
+      "tool-r",
+      "tool-xgboost",
+      "tool-pandas"
+    ],
+    "metrics": [
+      "Out-of-sample forecast accuracy with versus without drivers",
+      "Coefficient significance and stability",
+      "Residual autocorrelation diagnostics"
+    ],
+    "limitations": [
+      "Correlated drivers make individual effects hard to separate.",
+      "Granger causality is predictive precedence, not true causation.",
+      "Omitted confounders bias estimated effects."
+    ],
+    "exampleProject": "A gas distributor models daily consumption as a function of heating degree days, day-of-week and holidays with ARIMA errors, then uses the fitted model to answer how consumption would change in an unusually cold winter.",
+    "alternatives": [
+      "Controlled experiments where drivers such as price can be randomised",
+      "Structural causal models built from domain knowledge"
+    ],
+    "industryIds": [
+      "industry-energy",
+      "industry-retail",
+      "industry-consumer-goods",
+      "industry-government"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-forecast-sales-of-a-new-product",
+    "slug": "forecast-sales-of-a-new-product",
+    "title": "Forecast sales of a new product",
+    "theme": "forecasting-and-prediction",
+    "description": "Predict adoption and sales for a product or service that has little or no sales history—a new drug, device, technology or store—by using analogies to similar launches, diffusion theory, early sales signals and pre-launch market research. New-product forecasts drive capacity investment decisions made before any data exist.",
+    "synonyms": [
+      "new product forecasting",
+      "adoption forecasting",
+      "How do I forecast sales for something we haven't launched?",
+      "technology diffusion forecast",
+      "Bass diffusion model",
+      "launch forecasting"
+    ],
+    "keywords": [
+      "Bass model",
+      "diffusion",
+      "analogous products",
+      "adoption curve",
+      "cold start"
+    ],
+    "disciplineIds": [
+      "discipline-computational-marketing",
+      "discipline-computational-innovation-studies",
+      "discipline-computational-business-analytics",
+      "discipline-computational-diffusion-dynamics"
+    ],
+    "methodIds": [
+      "method-dynamical-systems",
+      "method-statistical-inference",
+      "method-machine-learning"
+    ],
+    "approaches": [
+      "Fit a Bass diffusion model with parameters borrowed from analogous product launches.",
+      "Update diffusion parameters with Bayesian inference as early sales arrive.",
+      "Use attribute-based machine learning that predicts launch curves from product characteristics of past launches."
+    ],
+    "algorithms": [
+      "Bass diffusion model",
+      "Gompertz and logistic growth curves",
+      "Bayesian updating of diffusion parameters",
+      "Gradient boosting on product-attribute features"
+    ],
+    "inputs": [
+      "Sales curves of analogous past products",
+      "Market size estimates",
+      "Pre-launch survey or conjoint data",
+      "Early post-launch sales"
+    ],
+    "outputs": [
+      "Adoption curve and peak timing",
+      "Cumulative sales with uncertainty bands",
+      "Sensitivity of forecast to market potential"
+    ],
+    "dataRequirements": "A library of comparable launches with consistent definitions, or survey-based estimates of market potential; uncertainty must be communicated because estimates are weak before launch.",
+    "toolIds": [
+      "tool-scipy",
+      "tool-pymc",
+      "tool-scikit-learn",
+      "tool-r"
+    ],
+    "metrics": [
+      "Error of cumulative sales at fixed post-launch horizons",
+      "Calibration of interval forecasts",
+      "Accuracy of peak-timing prediction"
+    ],
+    "limitations": [
+      "Analogous products are rarely truly comparable.",
+      "Diffusion models fitted on few early points are highly unstable.",
+      "Competitor reactions and supply constraints are not captured by pure diffusion models."
+    ],
+    "exampleProject": "A consumer electronics company forecasts first-year unit sales for a new wearable by fitting Bass parameters from three previous device generations, then re-estimates weekly with Bayesian updating after launch to adjust production orders.",
+    "alternatives": [
+      "Structured expert judgment and Delphi panels",
+      "Test-market launches in a limited region"
+    ],
+    "industryIds": [
+      "industry-consumer-goods",
+      "industry-pharmaceuticals",
+      "industry-electronics",
+      "industry-digital-commerce"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-forecast-call-center-arrivals-for-staffing",
+    "slug": "forecast-call-center-arrivals-for-staffing",
+    "title": "Forecast call center arrivals for staffing",
+    "theme": "forecasting-and-prediction",
+    "description": "Predict the number of incoming calls, chats or service requests in short intervals (often 15 or 30 minutes) and translate them into the number of agents needed to meet a service-level target. Arrival forecasts must capture intraday and weekly patterns, and the staffing step must account for queueing effects and abandonment.",
+    "synonyms": [
+      "call volume forecasting",
+      "workforce planning",
+      "How many agents do I need each half hour?",
+      "contact centre forecasting",
+      "service request forecasting",
+      "Erlang C staffing"
+    ],
+    "keywords": [
+      "arrival rate",
+      "Erlang C",
+      "service level",
+      "intraday seasonality",
+      "workforce management"
+    ],
+    "disciplineIds": [
+      "discipline-computational-operations-research",
+      "discipline-computational-time-series-analysis",
+      "discipline-computational-operations-management",
+      "discipline-computational-scheduling"
+    ],
+    "methodIds": [
+      "method-time-series-modeling",
+      "method-stochastic-modeling",
+      "method-mathematical-optimization"
+    ],
+    "approaches": [
+      "Forecast daily volumes and split them into intervals with intraday profiles.",
+      "Model arrivals as a doubly stochastic Poisson process with random daily rates.",
+      "Convert forecasts to staffing with Erlang C or Erlang A queueing formulas, then optimise shift schedules."
+    ],
+    "algorithms": [
+      "Multiple-seasonality exponential smoothing (e.g. TBATS)",
+      "Poisson / negative binomial regression with calendar effects",
+      "Erlang C and Erlang A staffing formulas",
+      "Integer programming for shift scheduling"
+    ],
+    "inputs": [
+      "Historical arrivals per interval",
+      "Average handling times",
+      "Service-level targets and abandonment data",
+      "Marketing or billing events that cause spikes"
+    ],
+    "outputs": [
+      "Interval-level arrival forecasts",
+      "Required agents per interval",
+      "Feasible shift schedules"
+    ],
+    "dataRequirements": "At least a year of interval-level arrival data with handling times; outages and unusual events should be labelled so they do not distort profiles.",
+    "toolIds": [
+      "tool-statsmodels",
+      "tool-sktime",
+      "tool-pulp",
+      "tool-pandas"
+    ],
+    "metrics": [
+      "Interval-level WAPE",
+      "Achieved service level (e.g. 80% answered within 20 s)",
+      "Staffing cost versus plan"
+    ],
+    "limitations": [
+      "Erlang C ignores abandonment and overestimates required staff under heavy load.",
+      "Sudden campaign-driven spikes are hard to forecast from history.",
+      "Multi-skill routing invalidates simple single-queue formulas."
+    ],
+    "exampleProject": "A utility's customer service team forecasts half-hourly call arrivals with TBATS, converts them to required agents with Erlang A including abandonment, and solves an integer program to build weekly rosters.",
+    "alternatives": [
+      "Discrete-event simulation of multi-skill contact centres",
+      "Rule-of-thumb staffing from last year's same week"
+    ],
+    "industryIds": [
+      "industry-telecommunications",
+      "industry-banking",
+      "industry-electricity",
+      "industry-healthcare"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-calibrate-probability-predictions",
+    "slug": "calibrate-probability-predictions",
+    "title": "Calibrate probability predictions",
+    "theme": "forecasting-and-prediction",
+    "description": "Make sure that predicted probabilities from a classifier or risk model mean what they say—events predicted at 30% happen about 30% of the time. Many machine-learning models rank cases well but produce miscalibrated probabilities, which misleads decisions that depend on expected costs, such as pricing, triage or alarm thresholds.",
+    "synonyms": [
+      "probability calibration",
+      "reliability diagram",
+      "Are my model's probabilities trustworthy?",
+      "How do I fix overconfident predictions?",
+      "calibrate classifier outputs",
+      "Platt scaling"
+    ],
+    "keywords": [
+      "calibration",
+      "Brier score",
+      "reliability diagram",
+      "isotonic regression",
+      "temperature scaling"
+    ],
+    "disciplineIds": [
+      "discipline-statistical-learning",
+      "discipline-machine-learning",
+      "discipline-computational-statistics",
+      "discipline-uncertainty-quantification"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-statistical-inference",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Post-process scores with Platt scaling or isotonic regression fitted on held-out data.",
+      "Use temperature scaling for deep neural network logits.",
+      "Monitor calibration over time and by subgroup, recalibrating when drift appears."
+    ],
+    "algorithms": [
+      "Platt (logistic) scaling",
+      "Isotonic regression",
+      "Temperature scaling",
+      "Beta calibration",
+      "Venn-Abers predictors"
+    ],
+    "inputs": [
+      "Model scores on a held-out calibration set",
+      "Observed binary or multiclass outcomes",
+      "Subgroup labels for fairness checks"
+    ],
+    "outputs": [
+      "Calibrated probabilities",
+      "Reliability diagrams",
+      "Calibration error estimates"
+    ],
+    "dataRequirements": "A held-out calibration set separate from training data, large enough to populate probability bins, and representative of the deployment population.",
+    "toolIds": [
+      "tool-scikit-learn",
+      "tool-pytorch",
+      "tool-numpy",
+      "tool-matplotlib"
+    ],
+    "metrics": [
+      "Brier score",
+      "Expected calibration error (ECE)",
+      "Log loss",
+      "Calibration slope and intercept"
+    ],
+    "limitations": [
+      "Calibration on one population may not transfer to another.",
+      "Binned calibration metrics depend on bin choices.",
+      "Calibration does not improve discrimination (ranking) ability."
+    ],
+    "exampleProject": "A hospital readmission model built with gradient boosting is recalibrated with isotonic regression on a recent year of discharges so that predicted risks can be used directly to allocate follow-up nurse calls.",
+    "alternatives": [
+      "Use inherently well-calibrated models such as logistic regression",
+      "Make decisions from ranks or thresholds tuned on outcomes rather than raw probabilities"
+    ],
+    "industryIds": [
+      "industry-healthcare",
+      "industry-insurance",
+      "industry-banking",
+      "industry-weather-forecasting"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-detect-drift-in-deployed-prediction-models",
+    "slug": "detect-drift-in-deployed-prediction-models",
+    "title": "Detect drift in deployed prediction models",
+    "theme": "forecasting-and-prediction",
+    "description": "Notice when the data feeding a production model, or the relationship between inputs and outcomes, changes enough that predictions become unreliable—then decide whether to retrain. Covariate shift, label shift and concept drift silently erode accuracy in demand, credit, fraud and sensor models long after deployment.",
+    "synonyms": [
+      "concept drift detection",
+      "model monitoring",
+      "How do I know when my model needs retraining?",
+      "data drift",
+      "dataset shift detection",
+      "ML model degradation"
+    ],
+    "keywords": [
+      "concept drift",
+      "covariate shift",
+      "monitoring",
+      "retraining",
+      "MLOps"
+    ],
+    "disciplineIds": [
+      "discipline-machine-learning",
+      "discipline-statistical-learning",
+      "discipline-computational-anomaly-detection",
+      "discipline-computational-statistics"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-statistical-inference",
+      "method-time-series-modeling"
+    ],
+    "approaches": [
+      "Compare feature distributions between a reference window and recent data with two-sample tests.",
+      "Track prediction error online with adaptive windowing drift detectors when labels arrive.",
+      "Use adaptive learners that update continuously or weight recent data more heavily."
+    ],
+    "algorithms": [
+      "Population stability index and Kolmogorov-Smirnov tests",
+      "Maximum mean discrepancy two-sample tests",
+      "ADWIN and DDM drift detectors",
+      "Classifier two-sample tests (domain classifiers)"
+    ],
+    "inputs": [
+      "Reference training data",
+      "Stream of production inputs and predictions",
+      "Delayed ground-truth labels where available"
+    ],
+    "outputs": [
+      "Drift alarms per feature and model",
+      "Estimated performance degradation",
+      "Retraining triggers and reports"
+    ],
+    "dataRequirements": "Logged production inputs and predictions with timestamps and, where possible, eventual outcomes; reference distributions saved from training time.",
+    "toolIds": [
+      "tool-scikit-learn",
+      "tool-scipy",
+      "tool-pandas",
+      "tool-duckdb"
+    ],
+    "metrics": [
+      "Detection delay after a known drift",
+      "False alarm rate",
+      "Model accuracy recovered after retraining"
+    ],
+    "limitations": [
+      "Input drift does not always harm accuracy, so alarms can be noisy.",
+      "Concept drift can only be confirmed once labels arrive, often with delay.",
+      "Many simultaneous feature tests need multiple-comparison control."
+    ],
+    "exampleProject": "A lender monitors the population stability index of every scorecard input monthly and runs a domain-classifier test; when an economic downturn shifts income distributions, it triggers a challenger model rebuild.",
+    "alternatives": [
+      "Scheduled periodic retraining regardless of drift",
+      "Online learning algorithms that continuously adapt"
+    ],
+    "industryIds": [
+      "industry-financial-services",
+      "industry-digital-commerce",
+      "industry-artificial-intelligence",
+      "industry-industrial-manufacturing"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-fill-gaps-in-time-series-data",
+    "slug": "fill-gaps-in-time-series-data",
+    "title": "Fill gaps in time series data",
+    "theme": "forecasting-and-prediction",
+    "description": "Reconstruct missing observations in sensor, financial or survey time series caused by outages, transmission errors or irregular sampling, in a way that preserves trends, seasonality and cross-series correlation. Good imputation prevents downstream forecasts and statistics from being biased by gaps or by naive filling.",
+    "synonyms": [
+      "time series imputation",
+      "missing data interpolation",
+      "How do I fill missing sensor readings?",
+      "gap filling",
+      "handle missing values in time series",
+      "reconstruct missing data"
+    ],
+    "keywords": [
+      "imputation",
+      "Kalman smoothing",
+      "interpolation",
+      "missing data",
+      "gaps"
+    ],
+    "disciplineIds": [
+      "discipline-computational-time-series-analysis",
+      "discipline-computational-statistics",
+      "discipline-computational-signal-processing",
+      "discipline-environmental-informatics"
+    ],
+    "methodIds": [
+      "method-time-series-modeling",
+      "method-data-assimilation",
+      "method-statistical-inference"
+    ],
+    "approaches": [
+      "Use state-space models with Kalman smoothing, which handle missing observations natively.",
+      "Exploit correlated neighbouring series with regression or matrix completion.",
+      "Apply multiple imputation to propagate imputation uncertainty into later analyses."
+    ],
+    "algorithms": [
+      "Kalman smoothing on structural time-series models",
+      "Seasonal decomposition plus interpolation",
+      "Low-rank matrix completion",
+      "Multiple imputation by chained equations (MICE)",
+      "Gaussian process regression"
+    ],
+    "inputs": [
+      "Time series with gaps",
+      "Correlated auxiliary series or neighbouring sensors",
+      "Information on why data are missing"
+    ],
+    "outputs": [
+      "Completed series",
+      "Uncertainty of imputed values",
+      "Flags distinguishing observed and imputed points"
+    ],
+    "dataRequirements": "Knowledge of the missingness mechanism (random outages vs. values missing because they were extreme) and enough observed data around gaps to estimate dynamics.",
+    "toolIds": [
+      "tool-statsmodels",
+      "tool-scikit-learn",
+      "tool-r",
+      "tool-pandas"
+    ],
+    "metrics": [
+      "RMSE on artificially masked observed values",
+      "Preservation of variance and autocorrelation",
+      "Coverage of imputation intervals"
+    ],
+    "limitations": [
+      "Long gaps cannot be recovered reliably from the series alone.",
+      "Values missing not at random (e.g. sensor saturates at extremes) bias most methods.",
+      "Imputed values treated as real data understate uncertainty."
+    ],
+    "exampleProject": "An air-quality network fills gaps in hourly PM2.5 records with a Gaussian process using nearby stations and meteorology, flags imputed hours, and runs multiple imputations before computing annual exceedance statistics.",
+    "alternatives": [
+      "Analyse only complete periods",
+      "Models that accept irregular observation times directly"
+    ],
+    "industryIds": [
+      "industry-environmental-services",
+      "industry-electricity",
+      "industry-financial-services",
+      "industry-water-and-wastewater"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-forecast-with-multiple-seasonal-cycles",
+    "slug": "forecast-with-multiple-seasonal-cycles",
+    "title": "Forecast with multiple seasonal cycles",
+    "theme": "forecasting-and-prediction",
+    "description": "Forecast high-frequency data such as hourly electricity load, web traffic or transit ridership whose patterns repeat on several nested cycles—daily, weekly and yearly—and whose seasonal shape itself changes with holidays and weather. Standard seasonal models handle only one period, so specialised representations are needed.",
+    "synonyms": [
+      "multiple seasonality",
+      "complex seasonality",
+      "How do I forecast hourly data with daily and weekly patterns?",
+      "intraday forecasting",
+      "high-frequency time series forecasting",
+      "Fourier terms for seasonality"
+    ],
+    "keywords": [
+      "multiple seasonality",
+      "Fourier terms",
+      "TBATS",
+      "high frequency",
+      "calendar effects"
+    ],
+    "disciplineIds": [
+      "discipline-computational-time-series-analysis",
+      "discipline-computational-signal-processing",
+      "discipline-statistical-learning",
+      "discipline-computational-electrical-grid-modeling"
+    ],
+    "methodIds": [
+      "method-time-series-modeling",
+      "method-signal-processing",
+      "method-machine-learning"
+    ],
+    "approaches": [
+      "Represent each seasonal cycle with Fourier terms in a regression or ARIMA model.",
+      "Use decomposition methods that separate multiple seasonal components (MSTL).",
+      "Train gradient-boosting or neural models with hour-of-day, day-of-week and holiday features."
+    ],
+    "algorithms": [
+      "TBATS",
+      "MSTL decomposition",
+      "Dynamic harmonic regression with Fourier terms",
+      "Prophet with multiple seasonalities",
+      "Gradient boosting with calendar features"
+    ],
+    "inputs": [
+      "High-frequency time series",
+      "Holiday and daylight-saving calendars",
+      "Weather or other covariates"
+    ],
+    "outputs": [
+      "Forecasts at native resolution",
+      "Separate seasonal component estimates",
+      "Holiday effect estimates"
+    ],
+    "dataRequirements": "Several years of data to estimate yearly seasonality at hourly resolution, with daylight-saving shifts and missing intervals handled explicitly.",
+    "toolIds": [
+      "tool-statsmodels",
+      "tool-prophet",
+      "tool-sktime",
+      "tool-lightgbm"
+    ],
+    "metrics": [
+      "MAPE / MAE by hour of day",
+      "Peak error",
+      "CRPS for probabilistic versions"
+    ],
+    "limitations": [
+      "Non-integer or changing seasonal periods complicate classical models.",
+      "Holiday effects interact with day-of-week effects in ways that need many years to learn.",
+      "Very long seasonal periods make ARIMA-style models computationally heavy."
+    ],
+    "exampleProject": "A city transit agency forecasts hourly ridership for each station using MSTL decomposition plus gradient boosting on weather and event calendars, and uses the forecasts to schedule extra trains.",
+    "alternatives": [
+      "Fit separate models per hour of day",
+      "Similar-day (analog) methods that copy matched historical days"
+    ],
+    "industryIds": [
+      "industry-electricity",
+      "industry-telecommunications",
+      "industry-transportation",
+      "industry-cloud-computing"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-build-longrange-scenarios-for-planning",
+    "slug": "build-longrange-scenarios-for-planning",
+    "title": "Build long-range scenarios for planning",
+    "theme": "forecasting-and-prediction",
+    "description": "Construct a coherent set of plausible futures over 10–50 year horizons—for energy demand, population, technology costs or climate—when genuine forecasting is impossible because uncertainty is deep. Scenario modeling explores how decisions perform across futures instead of betting on one prediction.",
+    "synonyms": [
+      "scenario planning",
+      "long-term projections",
+      "How do I plan when the future is too uncertain to forecast?",
+      "exploratory modeling",
+      "deep uncertainty analysis",
+      "what-if futures"
+    ],
+    "keywords": [
+      "scenarios",
+      "deep uncertainty",
+      "robust decision making",
+      "exploratory modeling",
+      "projections"
+    ],
+    "disciplineIds": [
+      "discipline-computational-decision-engineering",
+      "discipline-computational-policy-analysis",
+      "discipline-computational-systems-analysis",
+      "discipline-uncertainty-quantification"
+    ],
+    "methodIds": [
+      "method-system-dynamics",
+      "method-monte-carlo-simulation",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Build a system dynamics or integrated model and sample thousands of combinations of uncertain drivers.",
+      "Use scenario discovery (e.g. PRIM) to find which combinations of assumptions cause policy failure.",
+      "Select a small set of narrative scenarios spanning key uncertainties for communication."
+    ],
+    "algorithms": [
+      "Latin hypercube sampling of uncertain parameters",
+      "Patient rule induction method (PRIM) for scenario discovery",
+      "Robust decision making (RDM) regret analysis",
+      "Cross-impact balance analysis"
+    ],
+    "inputs": [
+      "Simulation model of the system",
+      "Ranges or distributions for uncertain drivers",
+      "Candidate policies or strategies"
+    ],
+    "outputs": [
+      "Ensemble of simulated futures",
+      "Vulnerable scenario regions for each strategy",
+      "Robust strategies and their trade-offs"
+    ],
+    "dataRequirements": "Expert-elicited ranges for key drivers and a validated model of system structure; historical data mainly calibrates structure rather than predicting outcomes.",
+    "toolIds": [
+      "tool-pysd",
+      "tool-vensim",
+      "tool-salib",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "Regret across scenarios",
+      "Coverage and density of scenario discovery boxes",
+      "Robustness (fraction of futures meeting goals)"
+    ],
+    "limitations": [
+      "Outputs depend on modeler choices of ranges and model structure.",
+      "Scenarios are not probabilities and should not be read as forecasts.",
+      "Large ensembles of complex models are computationally expensive."
+    ],
+    "exampleProject": "A regional water authority runs 10,000 combinations of population growth, climate-driven inflow and demand-efficiency assumptions through a system dynamics model and uses PRIM to identify conditions under which a proposed reservoir fails to prevent shortages.",
+    "alternatives": [
+      "Single trend extrapolation with sensitivity bands",
+      "Expert Delphi studies"
+    ],
+    "industryIds": [
+      "industry-government",
+      "industry-energy",
+      "industry-water-and-wastewater",
+      "industry-climate-technology"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-forecast-prices-in-volatile-commodity-markets",
+    "slug": "forecast-prices-in-volatile-commodity-markets",
+    "title": "Forecast prices in volatile commodity markets",
+    "theme": "forecasting-and-prediction",
+    "description": "Predict spot and forward prices of commodities such as electricity, natural gas, metals or crops, whose prices exhibit mean reversion, seasonality, jumps and spikes driven by supply shocks, weather and storage constraints. Price forecasts underpin procurement, trading and hedging decisions.",
+    "synonyms": [
+      "commodity price forecasting",
+      "electricity price forecasting",
+      "How do I predict power prices tomorrow?",
+      "forecast gas prices",
+      "spot price prediction",
+      "energy market price forecasts"
+    ],
+    "keywords": [
+      "commodity prices",
+      "price spikes",
+      "mean reversion",
+      "day-ahead market",
+      "forward curve"
+    ],
+    "disciplineIds": [
+      "discipline-quantitative-finance",
+      "discipline-computational-energy-economics",
+      "discipline-computational-time-series-analysis",
+      "discipline-computational-econometrics"
+    ],
+    "methodIds": [
+      "method-time-series-modeling",
+      "method-stochastic-modeling",
+      "method-machine-learning"
+    ],
+    "approaches": [
+      "Fit mean-reverting jump-diffusion or regime-switching models for price dynamics.",
+      "Train machine-learning models on fundamentals (load, renewables, fuel prices, outages) for day-ahead prices.",
+      "Produce probabilistic forecasts with quantile regression for trading risk management."
+    ],
+    "algorithms": [
+      "Ornstein-Uhlenbeck mean-reverting models with jumps",
+      "Markov regime-switching models",
+      "LASSO-estimated autoregressive models (LEAR)",
+      "Gradient boosting and neural networks on fundamental drivers",
+      "Quantile regression averaging"
+    ],
+    "inputs": [
+      "Historical spot and forward prices",
+      "Fundamental drivers (demand, weather, inventories, outages)",
+      "Fuel and carbon prices"
+    ],
+    "outputs": [
+      "Point and quantile price forecasts",
+      "Spike probability estimates",
+      "Scenario paths for risk analysis"
+    ],
+    "dataRequirements": "Clean price histories at market resolution with daylight-saving and market rule changes documented; fundamental drivers available at forecast time, ideally as forecasts not actuals.",
+    "toolIds": [
+      "tool-statsmodels",
+      "tool-lightgbm",
+      "tool-arch",
+      "tool-pandas"
+    ],
+    "metrics": [
+      "MAE and RMSE versus naive benchmarks",
+      "Pinball loss",
+      "Trading profit in backtests"
+    ],
+    "limitations": [
+      "Market design changes alter price formation and break historical relationships.",
+      "Spikes are rare and difficult to predict in timing.",
+      "Using realised fundamentals instead of their forecasts overstates accuracy."
+    ],
+    "exampleProject": "An energy trader forecasts next-day hourly power prices with a LEAR model on load and wind forecasts, adds quantile regression averaging for intervals, and uses the forecasts to set battery charge-discharge bids.",
+    "alternatives": [
+      "Fundamental supply-stack (merit order) simulation",
+      "Market-implied forecasts from forward prices"
+    ],
+    "industryIds": [
+      "industry-electricity",
+      "industry-energy",
+      "industry-agriculture",
+      "industry-mining"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  }
+]

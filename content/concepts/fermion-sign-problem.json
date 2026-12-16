@@ -1,0 +1,85 @@
+{
+  "id": "concept-fermion-sign-problem",
+  "slug": "fermion-sign-problem",
+  "name": "Fermion sign problem",
+  "aliases": [
+    "Sign problem",
+    "Negative-sign problem"
+  ],
+  "conceptType": "phenomenon",
+  "parentDisciplineIds": [
+    "discipline-computational-many-body-physics",
+    "discipline-computational-quantum-field-theory"
+  ],
+  "plainDefinition": "A fundamental obstacle in simulating many interacting electrons: random-sampling methods end up adding huge positive and negative numbers that almost cancel, so the useful signal drowns in noise.",
+  "scientificDefinition": "The sign problem arises when the weights in a Monte Carlo representation of a quantum partition function or path integral are not positive (due to fermionic antisymmetry, frustration, real time or finite density), forcing sampling with |w| and reweighting by sign; the average sign decays as exp(−βNΔf), so statistical errors grow exponentially with system size and inverse temperature, and the general problem is NP-hard.",
+  "purpose": "Recognizing it determines which quantum many-body and field-theory problems can be solved exactly with Monte Carlo.",
+  "howItWorks": "Monte Carlo samples configurations from |w|, measuring ⟨A·sign⟩/⟨sign⟩. When positive and negative contributions nearly cancel, the denominator is exponentially small. Mitigation strategies include choosing sign-free representations (half-filled Hubbard, Majorana QMC), fixed-node approximations, complex Langevin, Lefschetz thimbles and tensor-network alternatives.",
+  "whyItMatters": "It blocks unbiased simulation of doped Hubbard models, frustrated magnets and dense QCD matter in neutron stars, motivating quantum simulation.",
+  "example": "Determinant QMC of the 2D Hubbard model at half filling has no sign problem, but at 1/8 hole doping the average sign falls below 0.01 at low temperature, making results unreliable.",
+  "industryIds": [
+    "industry-quantum-technology",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-diffusion-monte-carlo",
+    "concept-hubbard-model",
+    "concept-lattice-qcd",
+    "concept-metropolis-hastings-algorithm"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Average sign scaling",
+    "latex": "\\langle \\mathrm{sign} \\rangle = \\frac{Z}{Z_{|w|}} = e^{-\\beta N \\Delta f}",
+    "description": "Ratio of the true partition function to that of absolute weights decays exponentially.",
+    "variables": [
+      {
+        "symbol": "Z",
+        "meaning": "partition function"
+      },
+      {
+        "symbol": "Z_{|w|}",
+        "meaning": "partition function with absolute weights"
+      },
+      {
+        "symbol": "\\Delta f",
+        "meaning": "free-energy density difference"
+      },
+      {
+        "symbol": "\\beta",
+        "meaning": "inverse temperature"
+      },
+      {
+        "symbol": "N",
+        "meaning": "system size"
+      }
+    ]
+  },
+  "limitations": "Basis changes can reduce but not generally eliminate it; approximations used to avoid it introduce uncontrolled biases.",
+  "references": [
+    {
+      "title": "Computational Complexity and Fundamental Limitations to Fermionic Quantum Monte Carlo Simulations",
+      "authors": [
+        "Matthias Troyer",
+        "Uwe-Jens Wiese"
+      ],
+      "year": 2005,
+      "type": "article",
+      "venue": "Physical Review Letters",
+      "doi": "10.1103/PhysRevLett.94.170201",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "expert",
+  "keywords": [
+    "quantum Monte Carlo",
+    "fermions",
+    "computational complexity",
+    "finite density"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

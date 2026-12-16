@@ -1,0 +1,127 @@
+{
+  "id": "principle-state",
+  "slug": "state",
+  "name": "State",
+  "icon": "CircleDot",
+  "summary": "The state of a system is the minimal set of variables that, together with the governing rules and inputs, determines its future behavior.",
+  "explanation": "The concept of state is the foundation of dynamical modeling. A state captures everything about the present that matters for predicting the future: positions and momenta in mechanics, concentrations and temperature in a reactor, the wavefunction in quantum mechanics, compartment sizes in an epidemic model, the hidden memory of a recurrent neural network, or the configuration of a computer program. The set of all possible states is the state space or phase space, and a system's history is a trajectory through it. Choosing the state is a modeling decision: too few variables and the system appears random or history-dependent; too many and the model becomes intractable. Many states are not directly observed, so estimation methods such as Kalman filters, hidden Markov models and data assimilation infer them from noisy measurements. State-space thinking unifies differential equations, Markov chains, finite automata and control theory.",
+  "applications": [
+    {
+      "domain": "Physics",
+      "title": "Phase space in classical mechanics",
+      "disciplineId": "discipline-computational-classical-mechanics",
+      "modeled": "The motion of particles, planets or rigid bodies under forces.",
+      "systemRepresentation": "A point (q, p) in phase space with generalized positions and momenta, evolving under Hamilton's equations.",
+      "changesOverTime": "The state point moves along a trajectory; Hamiltonian flow preserves phase-space volume (Liouville's theorem).",
+      "assumptions": "Deterministic, conservative dynamics; complete knowledge of forces; classical (non-quantum) regime.",
+      "sharedProperties": "Full state determines future; trajectories in a state space; same formalism reused in control and epidemiology.",
+      "analogyBreaksDown": "Mechanical state is exactly defined by physical law, while in biological or social models the 'state' is a modeling choice and unmodeled variables act as hidden memory or noise."
+    },
+    {
+      "domain": "Public health",
+      "title": "Compartmental epidemic models",
+      "disciplineId": "discipline-computational-epidemiology",
+      "modeled": "The spread of an infectious disease in a population.",
+      "systemRepresentation": "A state vector of compartment sizes (susceptible, infected, recovered), evolving via ordinary differential equations or a stochastic Markov chain.",
+      "changesOverTime": "Individuals move between compartments as they are infected and recover; the state trajectory traces an epidemic curve.",
+      "assumptions": "Homogeneous mixing within compartments, exponentially distributed residence times, constant parameters over the modeled period.",
+      "sharedProperties": "State variables plus rules determine the future, like phase space in mechanics; estimation from partial observations mirrors filtering in engineering.",
+      "analogyBreaksDown": "Compartments lump heterogeneous people into a few numbers, and behavior and policy change in response to the state itself, so the 'rules' are not fixed laws of nature."
+    },
+    {
+      "domain": "Engineering",
+      "title": "State-space models and Kalman filtering",
+      "disciplineId": "discipline-computational-control-engineering",
+      "modeled": "Tracking and controlling vehicles, aircraft or industrial processes from noisy sensors.",
+      "systemRepresentation": "A state vector x_k evolving by x_{k+1} = A x_k + B u_k + w_k with observations y_k = C x_k + v_k.",
+      "changesOverTime": "The estimated state is updated recursively as new measurements arrive and control inputs are applied.",
+      "assumptions": "Linear dynamics (or local linearization), Gaussian noise with known covariances, observability of the state.",
+      "sharedProperties": "Hidden state inferred from observations is the same idea as data assimilation in weather and hidden Markov models in biology.",
+      "analogyBreaksDown": "Engineered systems have well-characterized dynamics and sensors by design; in ecology or economics the model structure itself is uncertain, so filtering can confidently track a wrong state."
+    },
+    {
+      "domain": "Computer science",
+      "title": "Finite-state machines and recurrent networks",
+      "disciplineId": "discipline-machine-learning",
+      "modeled": "The behavior of digital circuits, protocols, parsers and sequence models that process inputs over time.",
+      "systemRepresentation": "A finite set of discrete states with a transition function, or a continuous hidden vector in a recurrent neural network updated at each input.",
+      "changesOverTime": "State transitions on each input symbol or time step; learned recurrent states accumulate a compressed memory of the past.",
+      "assumptions": "Discrete, deterministic transitions for automata; for recurrent networks, a fixed learned update with finite memory capacity.",
+      "sharedProperties": "Markov property: the current state summarizes relevant history, as in physical and epidemiological models.",
+      "analogyBreaksDown": "The state is a designed or learned abstraction with no conservation laws or physical meaning, and recurrent hidden states may not correspond to any interpretable property of the data-generating process."
+    },
+    {
+      "domain": "Chemistry",
+      "title": "Thermodynamic state of a mixture",
+      "disciplineId": "discipline-computational-thermodynamics",
+      "modeled": "The equilibrium condition of a gas, liquid or reacting mixture used in process design.",
+      "systemRepresentation": "State variables such as temperature, pressure and composition linked by an equation of state; state functions like enthalpy and Gibbs energy.",
+      "changesOverTime": "At equilibrium the state is fixed; processes move the system between equilibrium states along paths.",
+      "assumptions": "Local or global thermodynamic equilibrium, a valid equation of state, macroscopic averaging over many molecules.",
+      "sharedProperties": "A small number of variables summarizes a huge microscopic system, akin to compartment counts summarizing a population.",
+      "analogyBreaksDown": "Thermodynamic state functions are path-independent by physical law, whereas many economic, ecological or biological 'states' carry memory and path dependence that a few variables cannot capture."
+    }
+  ],
+  "mathematicalForms": [
+    {
+      "name": "General state-space model",
+      "latex": "\\dot{\\mathbf{x}} = f(\\mathbf{x}, \\mathbf{u}, t), \\qquad \\mathbf{y} = h(\\mathbf{x}, \\mathbf{u}, t)",
+      "description": "Describes how a state vector evolves under inputs and how observations relate to it; the common template for physics, engineering and biology models.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{x}",
+          "meaning": "state vector"
+        },
+        {
+          "symbol": "\\mathbf{u}",
+          "meaning": "inputs or controls"
+        },
+        {
+          "symbol": "\\mathbf{y}",
+          "meaning": "observations"
+        }
+      ]
+    },
+    {
+      "name": "Hamilton's equations",
+      "latex": "\\dot{q}_i = \\frac{\\partial H}{\\partial p_i}, \\qquad \\dot{p}_i = -\\frac{\\partial H}{\\partial q_i}",
+      "description": "Evolution of the classical mechanical state in phase space.",
+      "variables": [
+        {
+          "symbol": "H",
+          "meaning": "Hamiltonian (total energy)"
+        },
+        {
+          "symbol": "q_i, p_i",
+          "meaning": "generalized coordinates and momenta"
+        }
+      ]
+    }
+  ],
+  "caution": "Writing an epidemic, a robot and a planet in the same state-space form does not make their states equally well defined. Physical state variables follow from established laws, while state variables in biological, social or learned models are modeling choices that may omit important hidden variables. Identical state-space equations can conceal very different degrees of mechanistic justification.",
+  "relatedPrincipleIds": [
+    "principle-dynamics",
+    "principle-prediction",
+    "principle-uncertainty",
+    "principle-control",
+    "principle-path-dependence"
+  ],
+  "methodIds": [
+    "method-dynamical-systems",
+    "method-data-assimilation",
+    "method-control-theory",
+    "method-time-series-modeling",
+    "method-stochastic-modeling"
+  ],
+  "keywords": [
+    "state space",
+    "phase space",
+    "Markov property",
+    "Kalman filter",
+    "hidden state",
+    "state variables"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,76 @@
+{
+  "id": "concept-motter-lai-model",
+  "slug": "motter-lai-model",
+  "name": "Motter–Lai model",
+  "aliases": [
+    "Load-redistribution cascade model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-cascading-failures"
+  ],
+  "plainDefinition": "The Motter–Lai model imagines that every node in a network can carry only a limited amount of traffic; when a busy node fails, its traffic is rerouted, overloading others in a chain reaction.",
+  "scientificDefinition": "In the Motter–Lai model (2002) the load L_i of node i is its betweenness (number of shortest paths through it) and its capacity is C_i = (1 + α)L_i, with tolerance parameter α ≥ 0. After removing a node, shortest paths and loads are recomputed; nodes whose new load exceeds capacity fail, and the process repeats. The damage is measured by G = N′/N, the relative size of the largest remaining component.",
+  "purpose": "It provides a simple, structure-based model of overload cascades that reveals how tolerance margins and the removal of high-load nodes affect network-wide damage.",
+  "howItWorks": "Compute initial betweenness loads (e.g. with Brandes' algorithm), set capacities, remove a target node, and alternately recompute loads and remove overloaded nodes until stable. Sweeping α yields curves of damage versus tolerance; comparing random and load-targeted removals shows that heterogeneous networks are vulnerable to attacks on single high-load nodes.",
+  "whyItMatters": "It shows that a single, well-chosen failure can collapse a heterogeneous network unless spare capacity is generous, guiding where to invest in redundancy.",
+  "example": "On Internet-like scale-free networks with α = 0.2, removing the single highest-load node can reduce the largest connected component to a small fraction, whereas removing a random node rarely causes noticeable damage.",
+  "industryIds": [
+    "industry-electricity",
+    "industry-telecommunications",
+    "industry-transportation"
+  ],
+  "relatedConceptIds": [
+    "concept-cascading-failure",
+    "concept-betweenness-centrality",
+    "concept-network-robustness",
+    "concept-fiber-bundle-model"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Capacity–load rule",
+    "latex": "C_i = (1 + \\alpha)\\,L_i(0), \\qquad \\text{node } i \\text{ fails if } L_i(t) > C_i",
+    "description": "Each node tolerates load up to a margin α above its initial load; overload after redistribution causes failure.",
+    "variables": [
+      {
+        "symbol": "C_i",
+        "meaning": "capacity of node i"
+      },
+      {
+        "symbol": "L_i(t)",
+        "meaning": "load (betweenness) at iteration t"
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "tolerance parameter"
+      }
+    ]
+  },
+  "limitations": "Shortest-path load is a proxy that ignores physical flow laws (Kirchhoff's laws in power grids), routing protocols and operator interventions; capacities proportional to initial load are a stylized assumption.",
+  "references": [
+    {
+      "title": "Cascade-based attacks on complex networks",
+      "authors": [
+        "Adilson E. Motter",
+        "Ying-Cheng Lai"
+      ],
+      "year": 2002,
+      "type": "article",
+      "venue": "Physical Review E",
+      "doi": "10.1103/PhysRevE.66.065102",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "overload",
+    "betweenness load",
+    "tolerance parameter"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

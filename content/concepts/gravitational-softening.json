@@ -1,0 +1,62 @@
+{
+  "id": "concept-gravitational-softening",
+  "slug": "gravitational-softening",
+  "name": "Gravitational softening",
+  "aliases": [
+    "Force softening",
+    "Plummer softening"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-galactic-dynamics"
+  ],
+  "plainDefinition": "A small fudge in simulations that stops the pull between two simulated particles from becoming infinitely strong when they get very close, because each particle actually represents a smeared-out cloud of stars or dark matter.",
+  "scientificDefinition": "Gravitational softening modifies the Newtonian 1/r² force at separations below a softening length ε — e.g. Plummer softening F ∝ r/(r² + ε²)^{3/2} or compact spline kernels — to suppress artificial two-body relaxation and large accelerations in collisionless N-body simulations, effectively representing each particle as a smoothed mass distribution.",
+  "purpose": "It keeps collisionless simulations faithful to the smooth-potential limit and allows reasonable time steps.",
+  "howItWorks": "Choose ε comparable to the mean interparticle spacing in the densest resolved regions (optimal values balance bias and noise); apply the softened kernel in direct, tree or PM force calculations; time steps are limited by ε and local accelerations. Adaptive softening varies ε with local density.",
+  "whyItMatters": "The choice of softening affects halo central densities, disk heating and the convergence radius of simulations.",
+  "example": "A cosmological simulation with softening length of 1 kpc cannot reliably predict dark-matter density profiles inside a few kpc of a halo center.",
+  "industryIds": [
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-gravitational-n-body-problem",
+    "concept-barnes-hut-algorithm",
+    "concept-two-body-relaxation-time",
+    "concept-particle-mesh-method"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Plummer-softened potential",
+    "latex": "\\Phi(r) = -\\frac{G m}{\\sqrt{r^2 + \\varepsilon^2}}",
+    "description": "Potential of a point mass softened over length ε.",
+    "variables": [
+      {
+        "symbol": "m",
+        "meaning": "particle mass"
+      },
+      {
+        "symbol": "\\varepsilon",
+        "meaning": "softening length"
+      },
+      {
+        "symbol": "r",
+        "meaning": "separation"
+      }
+    ]
+  },
+  "limitations": "Softening biases forces on scales below a few ε, and fixed softening is suboptimal in systems with wide density ranges.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "N-body",
+    "collisionless",
+    "force resolution",
+    "Plummer"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

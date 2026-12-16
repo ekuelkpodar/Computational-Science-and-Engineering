@@ -1,0 +1,78 @@
+{
+  "id": "concept-graph-network-simulator",
+  "slug": "graph-network-simulator",
+  "name": "Graph network simulator",
+  "aliases": [
+    "GNS",
+    "MeshGraphNets"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-ai-assisted-simulation",
+    "discipline-graph-machine-learning",
+    "discipline-computational-world-modeling"
+  ],
+  "plainDefinition": "A machine learning model that learns to simulate physics — such as flowing sand, water or cloth — by representing particles or mesh points as a network and learning how neighbors push and pull on each other.",
+  "scientificDefinition": "A graph network simulator represents a physical state as a graph of particles or mesh nodes with edges between spatial or mesh neighbors and learns a one-step update x_{t+1} = x_t + Δt·Φ_θ(G_t) with an encode–process–decode message-passing GNN; MeshGraphNets extend the approach to Eulerian/Lagrangian meshes with world-space and mesh-space edges and adaptive remeshing. Rollouts apply the learned step autoregressively.",
+  "purpose": "It learns fast, general surrogate simulators for complex materials and geometries directly from simulation data.",
+  "howItWorks": "Node features include positions, velocities and material types; edges carry relative displacements. An encoder embeds these, several message-passing steps model interactions, and a decoder predicts accelerations integrated to update positions. Training uses one-step supervision with noise injection so that the model learns to correct its own accumulated errors during long rollouts. Because rules are local, models trained on small domains generalize to larger ones.",
+  "whyItMatters": "Such simulators can run faster than classical solvers and are differentiable, enabling design optimization and control through the simulator.",
+  "example": "A MeshGraphNets model trained on cloth simulations predicts how a flag flaps in wind on new meshes, producing plausible dynamics one to two orders of magnitude faster than the reference solver on the same hardware.",
+  "industryIds": [
+    "industry-media-and-entertainment",
+    "industry-aerospace",
+    "industry-industrial-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-message-passing-neural-network",
+    "concept-graph-neural-network",
+    "concept-surrogate-model",
+    "concept-world-model"
+  ],
+  "methodIds": [
+    "method-scientific-machine-learning",
+    "method-multiphysics-modeling"
+  ],
+  "limitations": "Autoregressive rollouts accumulate error and may drift or violate conservation laws, accuracy degrades outside trained regimes, and generating training data requires expensive classical simulations.",
+  "references": [
+    {
+      "title": "Learning to simulate complex physics with graph networks",
+      "authors": [
+        "Alvaro Sanchez-Gonzalez",
+        "Jonathan Godwin",
+        "Tobias Pfaff",
+        "Rex Ying",
+        "Jure Leskovec",
+        "Peter W. Battaglia"
+      ],
+      "year": 2020,
+      "type": "article",
+      "venue": "Proceedings of the 37th International Conference on Machine Learning (ICML)",
+      "peerReviewed": true
+    },
+    {
+      "title": "Learning mesh-based simulation with graph networks",
+      "authors": [
+        "Tobias Pfaff",
+        "Meire Fortunato",
+        "Alvaro Sanchez-Gonzalez",
+        "Peter W. Battaglia"
+      ],
+      "year": 2021,
+      "type": "article",
+      "venue": "International Conference on Learning Representations (ICLR)",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "GNS",
+    "MeshGraphNets",
+    "learned simulator",
+    "particle simulation",
+    "rollout"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

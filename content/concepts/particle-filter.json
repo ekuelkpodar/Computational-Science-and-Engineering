@@ -1,0 +1,80 @@
+{
+  "id": "concept-particle-filter",
+  "slug": "particle-filter",
+  "name": "Particle filter",
+  "aliases": [
+    "Sequential Monte Carlo",
+    "Monte Carlo localization"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-sensor-fusion",
+    "discipline-computational-navigation",
+    "discipline-computational-robotics"
+  ],
+  "plainDefinition": "An estimator that represents its belief with many random guesses, each weighted by how well it matches the sensor readings, and repeatedly keeps the good ones.",
+  "scientificDefinition": "A particle filter (sequential Monte Carlo) approximates the Bayesian posterior p(x_k | z_{1:k}) by a set of weighted samples; particles are propagated through the process model, reweighted by the measurement likelihood and resampled to avoid degeneracy, allowing arbitrary nonlinear, non-Gaussian and multimodal beliefs.",
+  "purpose": "It handles global localization, kidnapped-robot recovery and tracking problems where Gaussian filters fail.",
+  "howItWorks": "For each particle, sample a new state from the motion model, set its weight proportional to p(z | x), normalize, and resample (e.g. systematic or low-variance resampling) when the effective sample size drops. Monte Carlo localization applies this with a map-based range-sensor model.",
+  "whyItMatters": "It made robust indoor robot localization practical and is used for tracking, prognostics and SLAM (FastSLAM).",
+  "example": "A robot placed anywhere in a building starts with particles spread over all corridors; after a few laser scans they concentrate around the true pose.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-aerospace",
+    "industry-automotive"
+  ],
+  "relatedConceptIds": [
+    "concept-kalman-filter",
+    "concept-extended-kalman-filter",
+    "concept-simultaneous-localization-and-mapping",
+    "concept-occupancy-grid-map"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-data-assimilation",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Weight update",
+    "latex": "w_k^{(i)} \\propto w_{k-1}^{(i)}\\, p\\!\\left(z_k \\mid x_k^{(i)}\\right),\\qquad N_{\\mathrm{eff}} = \\frac{1}{\\sum_i \\left(w_k^{(i)}\\right)^2}",
+    "description": "Importance weights from the measurement likelihood and effective sample size for triggering resampling.",
+    "variables": [
+      {
+        "symbol": "w^{(i)}",
+        "meaning": "weight of particle i"
+      },
+      {
+        "symbol": "x^{(i)}",
+        "meaning": "state of particle i"
+      },
+      {
+        "symbol": "z_k",
+        "meaning": "measurement"
+      }
+    ]
+  },
+  "limitations": "The number of particles needed grows exponentially with state dimension; sample impoverishment and poor proposal distributions cause failure.",
+  "references": [
+    {
+      "title": "Probabilistic Robotics",
+      "authors": [
+        "Sebastian Thrun",
+        "Wolfram Burgard",
+        "Dieter Fox"
+      ],
+      "year": 2005,
+      "type": "book",
+      "publisher": "MIT Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "SMC",
+    "resampling",
+    "multimodal belief",
+    "localization"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

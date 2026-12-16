@@ -1,0 +1,79 @@
+{
+  "id": "concept-subgrid-scale-parameterization",
+  "slug": "subgrid-scale-parameterization",
+  "name": "Subgrid-scale parameterization",
+  "aliases": [
+    "Physics parameterization",
+    "Model physics"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-earth-system-modeling",
+    "discipline-computational-atmospheric-physics",
+    "discipline-computational-climatology",
+    "discipline-computational-cloud-physics"
+  ],
+  "plainDefinition": "A rule built into a climate or weather model that estimates the combined effect of things too small for the model's grid to see—individual clouds, turbulent eddies, raindrops—on the larger-scale weather.",
+  "scientificDefinition": "Subgrid-scale parameterization represents the statistical effect of unresolved processes (convection, clouds, turbulence, gravity-wave drag, radiation, microphysics, land-surface exchange) on resolved-scale tendencies as functions of grid-scale variables, using physically based closures (mass-flux, eddy-diffusivity, PDF-based) and tunable parameters; stochastic and machine-learned parameterizations are active research areas.",
+  "purpose": "Parameterizations allow global models with 10–100 km grids to represent processes that occur at meters to kilometers and dominate uncertainty in climate projections.",
+  "howItWorks": "Each physics scheme receives the column state, computes fluxes or tendencies (e.g. convective heating and moistening from a plume model with a CAPE-based closure), and returns them to the dynamical core. Schemes are coupled through a physics driver with process splitting and are tuned against observations and high-resolution simulations.",
+  "whyItMatters": "Differences in cloud and convection parameterizations are the main reason climate models disagree on climate sensitivity and regional rainfall changes.",
+  "example": "A mass-flux convection scheme in a 50 km climate model removes instability by computing updraft and downdraft fluxes, producing realistic tropical rainfall without resolving individual thunderstorms.",
+  "industryIds": [
+    "industry-weather-forecasting",
+    "industry-climate-technology",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-convective-available-potential-energy",
+    "concept-bulk-microphysics-scheme",
+    "concept-monin-obukhov-similarity-theory",
+    "concept-gravity-wave-drag-parameterization"
+  ],
+  "methodIds": [
+    "method-multiscale-modeling",
+    "method-scientific-machine-learning",
+    "method-uncertainty-quantification"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Reynolds decomposition of subgrid flux",
+    "latex": "\\frac{\\partial \\bar{\\phi}}{\\partial t} = -\\bar{\\mathbf{u}}\\cdot\\nabla\\bar{\\phi} - \\nabla\\cdot\\overline{\\mathbf{u}'\\phi'} + \\bar{S}",
+    "description": "Resolved tendency of a grid-mean quantity includes the divergence of unresolved eddy fluxes, which must be parameterized.",
+    "variables": [
+      {
+        "symbol": "\\bar{\\phi}",
+        "meaning": "grid-mean quantity"
+      },
+      {
+        "symbol": "\\overline{\\mathbf{u}'\\phi'}",
+        "meaning": "subgrid eddy flux"
+      },
+      {
+        "symbol": "\\bar{S}",
+        "meaning": "grid-mean sources"
+      }
+    ]
+  },
+  "limitations": "Closures rely on scale-separation assumptions that fail in the convective 'gray zone' (1–10 km), parameters are tuned and may compensate for other errors, and structural uncertainty is hard to quantify.",
+  "references": [
+    {
+      "title": "Parameterization Schemes: Keys to Understanding Numerical Weather Prediction Models",
+      "authors": [
+        "David J. Stensrud"
+      ],
+      "year": 2007,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "convection scheme",
+    "clouds",
+    "turbulence",
+    "closure"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

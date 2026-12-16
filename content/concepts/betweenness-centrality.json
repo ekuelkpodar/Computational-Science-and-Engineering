@@ -1,0 +1,83 @@
+{
+  "id": "concept-betweenness-centrality",
+  "slug": "betweenness-centrality",
+  "name": "Betweenness centrality",
+  "aliases": [],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-network-science",
+    "discipline-computational-cascading-failures"
+  ],
+  "plainDefinition": "Betweenness centrality measures how often a node lies on the shortest routes between other nodes — how much it acts as a bridge or gatekeeper.",
+  "scientificDefinition": "For node v, C_B(v) = Σ_{s≠v≠t} σ_st(v)/σ_st, where σ_st is the number of shortest paths from s to t and σ_st(v) the number passing through v. Edge betweenness is defined analogously for edges and underlies the Girvan–Newman community algorithm.",
+  "purpose": "It identifies brokers, bottlenecks and choke points through which traffic, information or load must pass.",
+  "howItWorks": "Brandes' algorithm runs a breadth-first search (unweighted) or Dijkstra search (weighted) from every source node and accumulates path dependencies backward, giving exact betweenness in O(NM) time for unweighted graphs. For very large graphs, betweenness is estimated by sampling source nodes or node pairs with provable error bounds.",
+  "whyItMatters": "High-betweenness nodes and edges carry disproportionate load, so their removal fragments networks and triggers load-redistribution cascades; they are prime targets for protection in power grids and transport systems.",
+  "example": "In a road network, a bridge connecting two halves of a city has very high edge betweenness; closing it reroutes most cross-city trips and causes congestion elsewhere.",
+  "industryIds": [
+    "industry-transportation",
+    "industry-electricity",
+    "industry-telecommunications",
+    "industry-cybersecurity"
+  ],
+  "relatedConceptIds": [
+    "concept-shortest-path",
+    "concept-degree-centrality",
+    "concept-community-detection",
+    "concept-motter-lai-model",
+    "concept-cascading-failure"
+  ],
+  "methodIds": [
+    "method-network-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Betweenness centrality",
+    "latex": "C_B(v) = \\sum_{s \\neq v \\neq t} \\frac{\\sigma_{st}(v)}{\\sigma_{st}}",
+    "description": "Sum over node pairs of the fraction of shortest paths between them that pass through v.",
+    "variables": [
+      {
+        "symbol": "\\sigma_{st}",
+        "meaning": "number of shortest paths from s to t"
+      },
+      {
+        "symbol": "\\sigma_{st}(v)",
+        "meaning": "number of those paths passing through v"
+      }
+    ]
+  },
+  "limitations": "It assumes flows follow shortest paths, which is unrealistic for random-walk-like spreading or routed traffic with congestion; exact computation is expensive for graphs with hundreds of millions of edges.",
+  "references": [
+    {
+      "title": "A set of measures of centrality based on betweenness",
+      "authors": [
+        "Linton C. Freeman"
+      ],
+      "year": 1977,
+      "type": "article",
+      "venue": "Sociometry",
+      "doi": "10.2307/3033543",
+      "peerReviewed": true
+    },
+    {
+      "title": "A faster algorithm for betweenness centrality",
+      "authors": [
+        "Ulrik Brandes"
+      ],
+      "year": 2001,
+      "type": "article",
+      "venue": "Journal of Mathematical Sociology",
+      "doi": "10.1080/0022250X.2001.9990249",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "bridge",
+    "broker",
+    "bottleneck",
+    "Brandes algorithm"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

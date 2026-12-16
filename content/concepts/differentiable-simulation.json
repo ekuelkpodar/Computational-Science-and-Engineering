@@ -1,0 +1,85 @@
+{
+  "id": "concept-differentiable-simulation",
+  "slug": "differentiable-simulation",
+  "name": "Differentiable simulation",
+  "aliases": [],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-scientific-machine-learning",
+    "discipline-computational-optimization"
+  ],
+  "plainDefinition": "Writing a physics simulator so that the computer can automatically work out how every output would change if any input or parameter were nudged, making the simulator trainable and optimizable like a neural network.",
+  "scientificDefinition": "Differentiable simulation implements numerical solvers (time integrators, finite-element or particle codes, rendering pipelines) in frameworks supporting automatic differentiation, or derives discrete adjoints, so that exact gradients of simulation outputs with respect to initial conditions, parameters, controls or geometry are available for gradient-based optimization, inverse problems and end-to-end training of hybrid physics–ML models.",
+  "purpose": "It enables calibration of thousands of parameters, shape and control optimization, and the embedding of learned closures inside solvers trained against observations.",
+  "howItWorks": "The simulator's operations are recorded and differentiated in reverse mode (backpropagation through time), or a discrete adjoint system is solved backward. Checkpointing trades recomputation for memory on long trajectories, and implicit-function-theorem tricks differentiate through linear and nonlinear solves without storing iterations. Gradients feed optimizers such as Adam or L-BFGS.",
+  "whyItMatters": "Gradients make optimization cost nearly independent of the number of parameters, which is why adjoint methods dominate aerodynamic shape design, seismic full-waveform inversion and data assimilation, and why JAX- and Julia-based differentiable solvers are spreading across science.",
+  "example": "A differentiable rigid-body simulator lets a robot controller be optimized directly by backpropagating the distance between a thrown ball's landing point and its target through hundreds of simulated time steps.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-robotics",
+    "industry-oil-and-gas",
+    "industry-weather-forecasting"
+  ],
+  "relatedConceptIds": [
+    "concept-automatic-differentiation",
+    "concept-physics-informed-neural-network",
+    "concept-neural-ordinary-differential-equation",
+    "concept-gradient-descent"
+  ],
+  "methodIds": [
+    "method-scientific-machine-learning",
+    "method-inverse-problems",
+    "method-mathematical-optimization",
+    "method-data-assimilation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Discrete adjoint gradient",
+    "latex": "\\frac{dJ}{d\\theta} = \\frac{\\partial J}{\\partial \\theta} - \\lambda^{\\top}\\frac{\\partial R}{\\partial \\theta}, \\qquad \\left(\\frac{\\partial R}{\\partial u}\\right)^{\\!\\top}\\lambda = \\left(\\frac{\\partial J}{\\partial u}\\right)^{\\!\\top}",
+    "description": "Gradient of an objective J constrained by discrete residual equations R(u, θ) = 0, computed with one adjoint solve for λ regardless of the number of parameters.",
+    "variables": [
+      {
+        "symbol": "J",
+        "meaning": "objective function"
+      },
+      {
+        "symbol": "\\theta",
+        "meaning": "parameters"
+      },
+      {
+        "symbol": "u",
+        "meaning": "simulated state"
+      },
+      {
+        "symbol": "R",
+        "meaning": "discretized governing equations"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "adjoint variables"
+      }
+    ]
+  },
+  "limitations": "Gradients through chaotic dynamics can explode or become meaningless over long horizons, discontinuities such as contact or shocks make derivatives ill-defined, and memory for reverse-mode differentiation of long simulations can be prohibitive without checkpointing.",
+  "references": [
+    {
+      "title": "Evaluating Derivatives: Principles and Techniques of Algorithmic Differentiation",
+      "authors": [
+        "Andreas Griewank",
+        "Andrea Walther"
+      ],
+      "year": 2008,
+      "type": "book",
+      "publisher": "SIAM"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "adjoint method",
+    "differentiable physics",
+    "backpropagation through time",
+    "JAX"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

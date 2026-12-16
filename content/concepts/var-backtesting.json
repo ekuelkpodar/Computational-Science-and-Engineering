@@ -1,0 +1,85 @@
+{
+  "id": "concept-var-backtesting",
+  "slug": "var-backtesting",
+  "name": "VaR backtesting",
+  "aliases": [
+    "risk model backtesting"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-risk-management",
+    "discipline-computational-finance"
+  ],
+  "plainDefinition": "Checking whether a risk model's value-at-risk forecasts were right by counting how often actual losses exceeded them and whether those exceedances bunched together.",
+  "scientificDefinition": "VaR backtesting compares a sequence of ex-ante VaR forecasts with realized profit-and-loss; under a correct α-level model the exceedance indicators are i.i.d. Bernoulli(1 − α). Kupiec's proportion-of-failures likelihood-ratio test checks the exceedance rate, Christoffersen's test checks independence (no clustering), and regulators use traffic-light zones based on the number of exceptions in 250 days.",
+  "purpose": "It validates risk models, triggers model review and, under Basel rules, scales up capital multipliers for banks whose models under-predict losses.",
+  "howItWorks": "Record daily VaR and the next day's hypothetical or actual P&L. Count exceptions, compute the likelihood-ratio statistic for the unconditional rate, and test for serial dependence using transition counts. Expected-shortfall models are evaluated with joint VaR–ES scoring functions or tests of average exceedance severity.",
+  "whyItMatters": "A risk model that is never confronted with outcomes can drift into complacency; backtesting is the main empirical discipline on internal risk models.",
+  "example": "With a 99% VaR, about 2.5 exceptions are expected in 250 trading days; under the Basel traffic-light approach 10 or more exceptions place a model in the red zone.",
+  "industryIds": [
+    "industry-banking",
+    "industry-investment-management"
+  ],
+  "relatedConceptIds": [
+    "concept-value-at-risk",
+    "concept-expected-shortfall",
+    "concept-stress-test"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-verification-and-validation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Kupiec proportion-of-failures statistic",
+    "latex": "LR_{POF} = -2\\ln\\!\\left[\\frac{(1-p)^{T-x}p^{x}}{(1-x/T)^{T-x}(x/T)^{x}}\\right] \\sim \\chi^2_1",
+    "description": "Likelihood ratio comparing the expected exception probability p with the observed rate x/T.",
+    "variables": [
+      {
+        "symbol": "p",
+        "meaning": "expected exception probability, 1 − α"
+      },
+      {
+        "symbol": "x",
+        "meaning": "number of exceptions"
+      },
+      {
+        "symbol": "T",
+        "meaning": "number of observations"
+      }
+    ]
+  },
+  "limitations": "Tests have low power with one year of daily data, cannot distinguish a slightly wrong model from bad luck, and say little about the size of tail losses; clustered exceptions in a crisis are often detected only after the damage is done.",
+  "references": [
+    {
+      "title": "Techniques for Verifying the Accuracy of Risk Measurement Models",
+      "authors": [
+        "Paul H. Kupiec"
+      ],
+      "type": "article",
+      "year": 1995,
+      "venue": "Journal of Derivatives",
+      "peerReviewed": true
+    },
+    {
+      "title": "Quantitative Risk Management: Concepts, Techniques and Tools",
+      "authors": [
+        "Alexander J. McNeil",
+        "Rüdiger Frey",
+        "Paul Embrechts"
+      ],
+      "type": "book",
+      "year": 2015,
+      "publisher": "Princeton University Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "model validation",
+    "exceptions",
+    "traffic light",
+    "Kupiec test"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

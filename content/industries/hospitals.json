@@ -1,0 +1,159 @@
+{
+  "id": "industry-hospitals",
+  "number": 26,
+  "slug": "hospitals",
+  "name": "Hospitals",
+  "icon": "Hospital",
+  "overview": "Hospitals are capacity-constrained service systems in which beds, operating rooms, imaging slots, clinicians and supplies must be matched to demand that arrives partly by emergency and partly by schedule. Their computational problems are operational rather than clinical: queueing and simulation models of patient flow, surgical and nurse scheduling optimization, bed and surge capacity planning, inventory and sterile-supply management, and infection transmission modeling within wards. Poor coordination shows up directly as boarding in emergency departments, canceled surgeries and staff burnout, so flow modeling has measurable clinical consequences.",
+  "problems": [
+    "Reducing emergency department crowding and inpatient boarding",
+    "Scheduling operating rooms so that theaters are neither idle nor overrunning",
+    "Building nurse and physician rosters that meet demand, skill mix and rest rules",
+    "Planning bed and critical-care capacity for seasonal and surge demand",
+    "Managing pharmacy, implant and sterile-instrument inventories",
+    "Limiting healthcare-associated infection transmission between patients and wards"
+  ],
+  "datasets": [
+    "Admission, discharge and transfer event logs with timestamps",
+    "Emergency department arrival and triage records",
+    "Operating room case durations and scheduling histories",
+    "Staff rosters, skills and availability",
+    "Supply consumption, par levels and sterilization cycles",
+    "Infection surveillance cultures with ward and movement histories"
+  ],
+  "models": [
+    "Queueing network models of patient flow across units",
+    "Discrete-event simulation models of departments and whole hospitals",
+    "Surgical duration prediction and block-scheduling optimization models",
+    "Integer programming nurse rostering models",
+    "Compartmental and network transmission models of nosocomial infection",
+    "Inventory models with stochastic demand and perishability"
+  ],
+  "methodIds": [
+    "method-discrete-event-simulation",
+    "method-stochastic-modeling",
+    "method-mathematical-optimization",
+    "method-machine-learning",
+    "method-network-modeling",
+    "method-time-series-modeling",
+    "method-constraint-programming"
+  ],
+  "toolIds": [
+    "tool-simpy",
+    "tool-anylogic",
+    "tool-or-tools",
+    "tool-pyomo",
+    "tool-scikit-learn",
+    "tool-networkx",
+    "tool-pm4py",
+    "tool-pandas"
+  ],
+  "implementationIdeas": [
+    "Simulate an emergency department with SimPy and test fast-track and triage changes against boarding time",
+    "Predict surgical case duration from procedure, surgeon and patient factors and measure schedule accuracy gains",
+    "Build a cyclic nurse rostering model that satisfies skill mix and rest constraints",
+    "Mine admission-transfer-discharge logs with process mining to visualize real patient pathways"
+  ],
+  "researchOpportunities": [
+    "Flow models that capture coupling between departments rather than optimizing one unit at a time",
+    "Robust capacity planning under epidemic and seasonal surge uncertainty",
+    "Scheduling that explicitly accounts for staff fatigue, fairness and retention",
+    "Combining patient movement networks with genomic surveillance to attribute infection transmission"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-healthcare",
+      "explanation": "Clinical risk and diagnostic models are deployed inside hospital workflows, and care decisions drive the demand hospitals must staff for."
+    },
+    {
+      "id": "industry-public-health",
+      "explanation": "Hospital occupancy and infection data feed regional surveillance, and public health measures change hospital demand."
+    },
+    {
+      "id": "industry-supply-chains",
+      "explanation": "Pharmaceuticals, implants and consumables reach hospitals through supply chains whose disruptions directly affect care."
+    },
+    {
+      "id": "industry-medical-devices",
+      "explanation": "Devices and monitoring equipment require maintenance, calibration and utilization planning within hospital operations."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-hospitals-patient-flow-simulation",
+      "title": "Patient flow and emergency department simulation",
+      "disciplineId": "discipline-healthcare-operations-research",
+      "explanation": "Crowding arises from interactions between arrivals, staffing and downstream bed availability, which operations research models as a queueing network rather than isolated averages.",
+      "description": "Simulates patient arrivals, triage, treatment and admission across linked units to test staffing, fast-track and discharge-timing changes before implementing them.",
+      "method": "Discrete-event simulation of queueing networks with empirical arrival and service distributions",
+      "methodIds": ["method-discrete-event-simulation", "method-stochastic-modeling", "method-process-mining"],
+      "inputs": ["Arrival patterns by hour and acuity", "Service time distributions by pathway", "Staffing rosters", "Downstream bed availability"],
+      "outputs": ["Wait and boarding time distributions", "Utilization by resource", "Scenario comparison of interventions"],
+      "toolIds": ["tool-simpy", "tool-anylogic", "tool-pm4py"]
+    },
+    {
+      "id": "application-hospitals-or-scheduling",
+      "title": "Operating room scheduling and block allocation",
+      "disciplineId": "discipline-computational-scheduling",
+      "explanation": "Surgical schedules fail when case durations are uncertain, so scheduling optimization combined with duration prediction is needed to balance theater utilization against overruns and cancellations.",
+      "description": "Predicts case durations, allocates block time to services and sequences cases within blocks to maximize utilization while limiting overtime and same-day cancellations.",
+      "method": "Stochastic surgical scheduling with duration prediction and overtime-penalized optimization",
+      "methodIds": ["method-mathematical-optimization", "method-machine-learning", "method-stochastic-modeling"],
+      "inputs": ["Historical case durations by procedure and surgeon", "Theater and equipment availability", "Surgeon availability and preferences", "Waiting list priorities"],
+      "outputs": ["Block allocations and case schedules", "Expected utilization and overtime", "Cancellation risk estimates"],
+      "toolIds": ["tool-or-tools", "tool-lightgbm", "tool-pyomo"]
+    },
+    {
+      "id": "application-hospitals-nurse-rostering",
+      "title": "Nurse and clinician rostering",
+      "disciplineId": "discipline-computational-operations-research",
+      "explanation": "Rosters must satisfy demand, skill mix, contracts and rest rules simultaneously, a combinatorial problem that operations research solves while also reflecting fairness among staff.",
+      "description": "Generates shift rosters meeting coverage and skill requirements with legal rest and contract constraints, balancing unpopular shifts fairly and allowing preference requests.",
+      "method": "Integer programming and constraint programming for cyclic and acyclic rostering",
+      "methodIds": ["method-mathematical-optimization", "method-constraint-programming"],
+      "inputs": ["Shift demand by unit and skill", "Staff contracts and qualifications", "Leave and preference requests", "Rest and overtime rules"],
+      "outputs": ["Published rosters", "Coverage gaps and agency requirements", "Fairness and preference-satisfaction metrics"],
+      "toolIds": ["tool-or-tools", "tool-gurobi", "tool-pyomo"]
+    },
+    {
+      "id": "application-hospitals-capacity-forecasting",
+      "title": "Bed demand forecasting and surge planning",
+      "disciplineId": "discipline-healthcare-systems-modeling",
+      "explanation": "Occupancy depends on admission rates and length of stay that vary seasonally and during outbreaks, and systems modeling converts forecasts into bed and critical-care requirements.",
+      "description": "Forecasts admissions and length-of-stay distributions, propagates them into occupancy projections with uncertainty, and evaluates surge options such as escalation areas and elective deferral.",
+      "method": "Admission forecasting coupled with length-of-stay convolution and occupancy simulation",
+      "methodIds": ["method-time-series-modeling", "method-stochastic-modeling", "method-monte-carlo-simulation"],
+      "inputs": ["Historical admissions by specialty", "Length-of-stay distributions", "Seasonal and epidemic indicators", "Bed and staffing capacity"],
+      "outputs": ["Occupancy forecasts with intervals", "Probability of exceeding capacity", "Surge plan requirements"],
+      "toolIds": ["tool-sktime", "tool-numpy", "tool-simpy"]
+    },
+    {
+      "id": "application-hospitals-infection-transmission",
+      "title": "Healthcare-associated infection transmission modeling",
+      "disciplineId": "discipline-computational-epidemiology",
+      "explanation": "Pathogens spread through patient movements and shared staff contacts, so epidemiological network models are needed to evaluate isolation, screening and cohorting policies.",
+      "description": "Builds a contact network from patient transfers and staff assignments, simulates transmission with ward-level parameters, and compares screening, isolation and staff-cohorting interventions.",
+      "method": "Network-based stochastic transmission simulation with intervention scenario comparison",
+      "methodIds": ["method-network-modeling", "method-stochastic-modeling", "method-agent-based-modeling"],
+      "inputs": ["Patient transfer and ward occupancy records", "Staff assignment data", "Surveillance culture results", "Intervention parameters"],
+      "outputs": ["Projected incidence under each policy", "High-risk wards and pathways", "Screening strategy recommendations"],
+      "toolIds": ["tool-networkx", "tool-mesa", "tool-epimodel"]
+    },
+    {
+      "id": "application-hospitals-supply-inventory",
+      "title": "Clinical supply and pharmacy inventory optimization",
+      "disciplineId": "discipline-computational-inventory-management",
+      "explanation": "Stockouts of implants or medications cancel procedures while overstocking wastes expiring product, a trade-off inventory models resolve with explicit service-level targets.",
+      "description": "Sets reorder points and par levels for consumables and pharmaceuticals using demand variability, lead times and expiry, and flags items whose policies should change.",
+      "method": "Stochastic inventory policy optimization with perishability and service-level constraints",
+      "methodIds": ["method-stochastic-modeling", "method-mathematical-optimization", "method-time-series-modeling"],
+      "inputs": ["Historical consumption by item and location", "Supplier lead times and minimum orders", "Shelf-life and storage constraints", "Service-level targets"],
+      "outputs": ["Par levels and reorder policies", "Projected stockout and expiry rates", "Working capital estimates"],
+      "toolIds": ["tool-pyomo", "tool-statsmodels", "tool-pandas"]
+    }
+  ],
+  "keywords": ["patient flow", "operating room scheduling", "rostering", "capacity planning", "infection control", "hospital inventory"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

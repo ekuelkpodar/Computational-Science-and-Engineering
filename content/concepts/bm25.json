@@ -1,0 +1,77 @@
+{
+  "id": "concept-bm25",
+  "slug": "bm25",
+  "name": "BM25 ranking function",
+  "aliases": [],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-information-retrieval"
+  ],
+  "plainDefinition": "A widely used formula that scores how relevant a document is to a search query, rewarding query words that appear in the document while preventing long documents and repeated words from dominating.",
+  "scientificDefinition": "Okapi BM25 is a ranking function derived from the probabilistic relevance framework: score(D, Q) = Σ_{q∈Q} IDF(q) · f(q, D)(k₁ + 1) / [f(q, D) + k₁(1 − b + b|D|/avgdl)], where f is term frequency, |D| document length, avgdl the average length, and k₁ (≈1.2–2.0) and b (≈0.75) control term-frequency saturation and length normalization.",
+  "purpose": "It is the standard lexical retrieval baseline and first-stage ranker in search engines, question answering and retrieval-augmented generation pipelines.",
+  "howItWorks": "For each query term present in a document, the contribution grows with term frequency but saturates, so the tenth occurrence adds much less than the first. Longer-than-average documents are penalized in proportion to b. Contributions are weighted by inverse document frequency and summed; scoring is computed efficiently over an inverted index.",
+  "whyItMatters": "Despite its simplicity, BM25 remains competitive with neural retrievers on many out-of-domain benchmarks and is often combined with them in hybrid search.",
+  "example": "With k₁ = 1.2 and b = 0.75, a term occurring three times in a document of average length contributes IDF × 3 × 2.2/(3 + 1.2) ≈ 1.57 × IDF, compared with 1.0 × IDF for a single occurrence — far less than a threefold increase.",
+  "industryIds": [
+    "industry-digital-commerce",
+    "industry-software-engineering",
+    "industry-legal-services"
+  ],
+  "relatedConceptIds": [
+    "concept-tf-idf",
+    "concept-inverted-index",
+    "concept-dense-retrieval",
+    "concept-precision-and-recall"
+  ],
+  "methodIds": [
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Okapi BM25",
+    "latex": "\\mathrm{score}(D,Q) = \\sum_{q\\in Q}\\mathrm{IDF}(q)\\,\\frac{f(q,D)\\,(k_1+1)}{f(q,D) + k_1\\left(1 - b + b\\,\\frac{|D|}{\\mathrm{avgdl}}\\right)}",
+    "description": "Relevance score of document D for query Q.",
+    "variables": [
+      {
+        "symbol": "f(q,D)",
+        "meaning": "frequency of term q in D"
+      },
+      {
+        "symbol": "|D|",
+        "meaning": "document length"
+      },
+      {
+        "symbol": "\\mathrm{avgdl}",
+        "meaning": "average document length"
+      },
+      {
+        "symbol": "k_1, b",
+        "meaning": "free parameters"
+      }
+    ]
+  },
+  "limitations": "BM25 relies on exact term matches (vocabulary mismatch), ignores term proximity and semantics unless extended, and its parameters need tuning per collection.",
+  "references": [
+    {
+      "title": "The probabilistic relevance framework: BM25 and beyond",
+      "authors": [
+        "Stephen Robertson",
+        "Hugo Zaragoza"
+      ],
+      "year": 2009,
+      "type": "review",
+      "venue": "Foundations and Trends in Information Retrieval",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "Okapi BM25",
+    "probabilistic retrieval",
+    "lexical search",
+    "ranking"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

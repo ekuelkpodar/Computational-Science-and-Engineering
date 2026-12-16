@@ -1,0 +1,76 @@
+{
+  "id": "concept-calcium-imaging-deconvolution",
+  "slug": "calcium-imaging-deconvolution",
+  "name": "Calcium imaging deconvolution",
+  "aliases": [
+    "Spike inference from calcium imaging",
+    "Calcium trace deconvolution"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-behavioral-neuroscience",
+    "discipline-computational-neuroscience"
+  ],
+  "plainDefinition": "A computational step that converts the slow glowing signals from fluorescent calcium sensors in neurons back into estimates of when the neurons actually fired.",
+  "scientificDefinition": "Calcium imaging deconvolution infers spike times or rates from fluorescence traces of calcium indicators, modeling fluorescence as spikes convolved with an indicator kernel (often autoregressive with fast rise and slow decay) plus noise and baseline, and solving constrained non-negative or sparse inverse problems, Bayesian sequential Monte Carlo methods or supervised neural networks.",
+  "purpose": "It recovers temporal information blurred by slow indicator dynamics, enabling analyses of spiking from large populations imaged simultaneously.",
+  "howItWorks": "Cell regions are first identified and their fluorescence extracted, often jointly with deconvolution using constrained non-negative matrix factorization. The trace is modeled as an AR(1) or AR(2) process driven by spikes; deconvolution finds the sparse non-negative spike signal that best explains the trace, with sparsity penalties or thresholds. Supervised methods are trained on simultaneous electrophysiology and imaging ground truth.",
+  "whyItMatters": "Two-photon and widefield calcium imaging are among the most widely used methods for recording large neural populations, and deconvolution quality affects all downstream analyses.",
+  "example": "Applying a non-negative deconvolution to a GCaMP trace with decay time of a few hundred milliseconds can separate bursts of spikes that overlap in the raw fluorescence.",
+  "industryIds": [
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-spike-sorting",
+    "concept-neural-encoding-model",
+    "concept-markerless-pose-estimation"
+  ],
+  "methodIds": [
+    "method-inverse-problems",
+    "method-signal-processing",
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "AR(1) fluorescence model",
+    "latex": "c_t = \\gamma c_{t-1} + s_t, \\qquad F_t = a\\,c_t + b + \\varepsilon_t, \\qquad \\hat{\\mathbf{s}} = \\arg\\min_{\\mathbf{s}\\ge 0} \\tfrac12\\lVert \\mathbf{F} - a\\mathbf{c} - b\\rVert^2 + \\lambda\\lVert\\mathbf{s}\\rVert_1",
+    "description": "Calcium concentration decays geometrically and jumps with spikes; deconvolution finds sparse non-negative spikes explaining fluorescence.",
+    "variables": [
+      {
+        "symbol": "c_t",
+        "meaning": "calcium concentration"
+      },
+      {
+        "symbol": "s_t",
+        "meaning": "spiking activity"
+      },
+      {
+        "symbol": "\\gamma",
+        "meaning": "decay factor"
+      },
+      {
+        "symbol": "F_t",
+        "meaning": "fluorescence"
+      },
+      {
+        "symbol": "a, b",
+        "meaning": "scale and baseline"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "sparsity penalty"
+      }
+    ]
+  },
+  "limitations": "Single spikes are often undetectable in noisy data, inferred rates depend on indicator nonlinearity and saturation, and ground truth is rarely available for each preparation.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "two-photon imaging",
+    "GCaMP",
+    "CNMF",
+    "spike inference"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

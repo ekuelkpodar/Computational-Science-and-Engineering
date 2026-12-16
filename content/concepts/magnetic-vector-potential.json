@@ -1,0 +1,69 @@
+{
+  "id": "concept-magnetic-vector-potential",
+  "slug": "magnetic-vector-potential",
+  "name": "Magnetic vector potential",
+  "aliases": [
+    "Vector potential",
+    "A-formulation"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-electrical-engineering"
+  ],
+  "plainDefinition": "A helper field from which the magnetic field can be calculated; using it instead of the magnetic field itself makes the equations for motors and transformers much easier for a computer to solve.",
+  "scientificDefinition": "The magnetic vector potential A is a vector field whose curl equals the magnetic flux density, B = ∇×A, which automatically satisfies Gauss's law for magnetism ∇·B = 0; it is defined up to the gradient of a scalar (gauge freedom), fixed by conditions such as the Coulomb gauge ∇·A = 0 or by tree–cotree gauging in edge-element discretizations.",
+  "purpose": "It is the primary unknown in most finite element formulations of magnetostatic and eddy-current problems, and in 2D planar problems it reduces to a single scalar component whose contour lines are magnetic flux lines.",
+  "howItWorks": "Substituting B = ∇×A into Ampère's law gives ∇×(ν∇×A) = J, a vector Poisson-type equation. In 2D (planar) problems only A_z is nonzero, so standard nodal finite elements suffice and flux between two points equals the difference in A_z times the depth. In 3D, A is discretized with Nédélec edge elements; time-varying problems add the eddy-current term σ∂A/∂t and electric scalar potential V (A–V formulation). Flux linkages, inductances and induced voltages are computed from A by line or volume integrals.",
+  "whyItMatters": "Nearly all commercial and open-source low-frequency electromagnetic solvers for electrical machines and transformers are built around vector-potential formulations.",
+  "example": "In a 2D finite element model of a motor cross-section, plotting contour lines of A_z shows the flux paths through stator teeth and rotor iron, revealing saturated regions where flux lines crowd together.",
+  "industryIds": [
+    "industry-electricity",
+    "industry-automotive",
+    "industry-industrial-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-maxwells-equations",
+    "concept-eddy-current",
+    "concept-nedelec-edge-element",
+    "concept-finite-element-method"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Magnetostatic vector potential equation",
+    "latex": "\\mathbf{B} = \\nabla \\times \\mathbf{A}, \\qquad \\nabla \\times \\left(\\frac{1}{\\mu} \\nabla \\times \\mathbf{A}\\right) = \\mathbf{J}",
+    "description": "The flux density derives from the vector potential, and Ampère's law becomes a second-order equation for A.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{A}",
+        "meaning": "magnetic vector potential (Wb/m)"
+      },
+      {
+        "symbol": "\\mathbf{B}",
+        "meaning": "magnetic flux density (T)"
+      },
+      {
+        "symbol": "\\mu",
+        "meaning": "magnetic permeability"
+      },
+      {
+        "symbol": "\\mathbf{J}",
+        "meaning": "current density"
+      }
+    ]
+  },
+  "limitations": "Gauge freedom must be handled carefully in 3D to obtain unique, well-conditioned systems, and A is less convenient than scalar potentials for problems dominated by permanent magnets or current-free regions.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "magnetostatics",
+    "finite elements",
+    "electrical machines",
+    "flux lines"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

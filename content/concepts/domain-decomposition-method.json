@@ -1,0 +1,73 @@
+{
+  "id": "concept-domain-decomposition-method",
+  "slug": "domain-decomposition-method",
+  "name": "Domain decomposition method",
+  "aliases": [
+    "Schwarz methods",
+    "Substructuring"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-scientific-computing",
+    "discipline-numerical-differential-equations"
+  ],
+  "plainDefinition": "A strategy that splits a large simulation region into smaller pieces, solves each piece separately (often on different processors) and stitches the answers together.",
+  "scientificDefinition": "Domain decomposition methods partition the computational domain Ω into subdomains Ωᵢ, solve local problems on each, and enforce interface consistency iteratively, either with overlapping Schwarz methods or non-overlapping substructuring (Schur complement, FETI, BDDC); a coarse space is added to achieve scalability independent of the number of subdomains.",
+  "purpose": "They are the main way to parallelize implicit PDE solvers and to couple different physical models or discretizations across regions.",
+  "howItWorks": "In additive Schwarz, each processor solves its subdomain problem with the current residual; contributions are summed to precondition a Krylov method. Non-overlapping methods reduce the problem to unknowns on subdomain interfaces and solve the interface system iteratively, with local Neumann or Dirichlet solves as preconditioners. A coarse problem transmits global information that local solves cannot.",
+  "whyItMatters": "They map naturally onto distributed-memory supercomputers and enable multiphysics coupling, making them central to large-scale structural, fluid and reservoir simulation.",
+  "example": "A finite element model of an aircraft wing with a hundred million unknowns is split into 10,000 subdomains; a FETI-DP solver performs local factorizations in parallel and solves a small coarse problem to keep iteration counts bounded.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-civil-engineering",
+    "industry-oil-and-gas"
+  ],
+  "relatedConceptIds": [
+    "concept-multigrid-method",
+    "concept-preconditioner",
+    "concept-krylov-subspace-method",
+    "concept-strong-and-weak-scaling"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Additive Schwarz preconditioner",
+    "latex": "M^{-1}_{\\text{AS}} = \\sum_{i=0}^{N} R_i^{\\top} \\big(R_i A R_i^{\\top}\\big)^{-1} R_i",
+    "description": "Sum of local subdomain solves (i ≥ 1) and a coarse-space solve (i = 0).",
+    "variables": [
+      {
+        "symbol": "R_i",
+        "meaning": "restriction to subdomain i (or coarse space for i = 0)"
+      },
+      {
+        "symbol": "A",
+        "meaning": "global stiffness matrix"
+      }
+    ]
+  },
+  "limitations": "Without a good coarse space, iteration counts grow with the number of subdomains; constructing coarse spaces for heterogeneous coefficients is difficult, and load balancing and interface communication can dominate cost.",
+  "references": [
+    {
+      "title": "Domain Decomposition Methods — Algorithms and Theory",
+      "authors": [
+        "Andrea Toselli",
+        "Olof Widlund"
+      ],
+      "year": 2005,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "parallel solvers",
+    "Schwarz",
+    "FETI",
+    "coarse space"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,88 @@
+{
+  "id": "concept-finite-volume-method",
+  "slug": "finite-volume-method",
+  "name": "Finite volume method",
+  "aliases": [
+    "FVM"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-fluid-dynamics",
+    "discipline-computational-heat-transfer",
+    "discipline-computational-aerodynamics",
+    "discipline-computational-aerothermodynamics"
+  ],
+  "plainDefinition": "A way of solving flow equations by splitting space into small boxes and keeping careful track of how much mass, momentum and energy flows in and out of each box.",
+  "scientificDefinition": "The finite volume method integrates conservation laws over control volumes and applies the divergence theorem, so that the rate of change of the cell-averaged quantity equals the sum of numerical fluxes through the cell faces; face fluxes are reconstructed from neighboring cell values using interpolation, upwinding or Riemann solvers.",
+  "purpose": "It guarantees discrete conservation of mass, momentum and energy and handles arbitrary unstructured meshes, which is why it is the dominant discretization in commercial and open-source CFD.",
+  "howItWorks": "For each cell, the volume integral of a source and the time derivative are approximated with cell-centered values, and the surface integral is a sum over faces. Convective fluxes use upwind-biased or high-resolution schemes with limiters to stay bounded; diffusive fluxes use central differences with non-orthogonal corrections. The resulting coupled algebraic equations are solved iteratively, often with pressure-correction (SIMPLE, PISO) or density-based time marching.",
+  "whyItMatters": "Because whatever leaves one cell enters its neighbor, the method conserves quantities exactly at the discrete level, which is essential for capturing shocks at the correct position and for mass-balanced engineering results.",
+  "example": "OpenFOAM, ANSYS Fluent and SU2 all use finite volume discretizations; computing flow over an airfoil in SU2 involves solving for cell-averaged density, momentum and energy in hundreds of thousands of cells.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-automotive",
+    "industry-energy",
+    "industry-chemicals"
+  ],
+  "relatedConceptIds": [
+    "concept-navier-stokes-equations",
+    "concept-conservation-of-mass",
+    "concept-mesh-generation",
+    "concept-riemann-solver",
+    "concept-numerical-stability"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Semi-discrete finite volume balance",
+    "latex": "\\frac{d\\bar{\\phi}_i}{dt}\\,V_i+\\sum_{f\\in\\partial V_i}\\mathbf{F}_f\\cdot\\mathbf{S}_f=S_i V_i",
+    "description": "Rate of change of the cell average plus the net flux through all faces equals the volumetric source.",
+    "variables": [
+      {
+        "symbol": "\\bar{\\phi}_i",
+        "meaning": "cell-averaged conserved quantity"
+      },
+      {
+        "symbol": "V_i",
+        "meaning": "cell volume"
+      },
+      {
+        "symbol": "\\mathbf{F}_f",
+        "meaning": "numerical flux at face f"
+      },
+      {
+        "symbol": "\\mathbf{S}_f",
+        "meaning": "face area vector"
+      },
+      {
+        "symbol": "S_i",
+        "meaning": "source term"
+      }
+    ]
+  },
+  "limitations": "Achieving higher than second-order accuracy on unstructured meshes is difficult, results are sensitive to mesh skewness and non-orthogonality, and limiters can introduce numerical diffusion that smears vortices and shear layers.",
+  "references": [
+    {
+      "title": "Finite Volume Methods for Hyperbolic Problems",
+      "authors": [
+        "Randall J. LeVeque"
+      ],
+      "year": 2002,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "FVM",
+    "conservation",
+    "flux",
+    "control volume",
+    "upwind"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

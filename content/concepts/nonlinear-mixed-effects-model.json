@@ -1,0 +1,88 @@
+{
+  "id": "concept-nonlinear-mixed-effects-model",
+  "slug": "nonlinear-mixed-effects-model",
+  "name": "Nonlinear mixed-effects model",
+  "aliases": [
+    "NLME model",
+    "Population model",
+    "Hierarchical nonlinear model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-pharmacometrics",
+    "discipline-computational-pharmacokinetics",
+    "discipline-computational-clinical-trial-modeling"
+  ],
+  "plainDefinition": "A statistical model that describes a typical patient's drug curve and, at the same time, how much each individual patient differs from that typical curve.",
+  "scientificDefinition": "A nonlinear mixed-effects (NLME) model is a hierarchical model in which observations follow a nonlinear structural function of individual parameters, individual parameters are random deviations (random effects) from population values that may depend on covariates (fixed effects), and residual error accounts for measurement noise and model misspecification.",
+  "purpose": "It allows population parameters and variability to be estimated from sparse, unbalanced clinical data where individuals contribute only a few samples.",
+  "howItWorks": "Each patient's parameters, such as clearance, are modeled as the typical value multiplied by covariate factors and an exponentiated random effect. The marginal likelihood integrates over the random effects; because this integral has no closed form for nonlinear models, it is approximated (first-order conditional estimation, Laplace) or handled by stochastic methods (SAEM, MCMC). Empirical Bayes estimates give individual parameters.",
+  "whyItMatters": "NLME modeling is the statistical foundation of population pharmacokinetics and pharmacometrics and is used in many regulatory submissions.",
+  "example": "In a trial with only two or three blood samples per patient, an NLME model pools information across hundreds of patients to estimate typical clearance, its variability and the effect of body weight.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-government"
+  ],
+  "relatedConceptIds": [
+    "concept-between-subject-variability",
+    "concept-visual-predictive-check",
+    "concept-compartmental-pharmacokinetic-model",
+    "concept-exposure-response-analysis"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-uncertainty-quantification"
+  ],
+  "mathematicalRepresentation": {
+    "name": "NLME hierarchy",
+    "latex": "y_{ij} = f(t_{ij}, \\boldsymbol{\\phi}_i) + \\varepsilon_{ij}, \\quad \\boldsymbol{\\phi}_i = g(\\boldsymbol{\\theta}, \\mathbf{z}_i) \\odot e^{\\boldsymbol{\\eta}_i}, \\quad \\boldsymbol{\\eta}_i \\sim \\mathcal{N}(0,\\Omega), \\ \\varepsilon_{ij}\\sim\\mathcal{N}(0,\\sigma^2)",
+    "description": "Observations depend on individual parameters, which depend on population parameters, covariates and random effects.",
+    "variables": [
+      {
+        "symbol": "\\boldsymbol{\\phi}_i",
+        "meaning": "individual parameters"
+      },
+      {
+        "symbol": "\\boldsymbol{\\theta}",
+        "meaning": "fixed effects"
+      },
+      {
+        "symbol": "\\mathbf{z}_i",
+        "meaning": "covariates"
+      },
+      {
+        "symbol": "\\boldsymbol{\\eta}_i",
+        "meaning": "random effects"
+      },
+      {
+        "symbol": "\\Omega",
+        "meaning": "random-effects covariance"
+      }
+    ]
+  },
+  "limitations": "Estimation can be slow and unstable for complex ODE models, and results depend on distributional assumptions for random effects.",
+  "references": [
+    {
+      "title": "Basic concepts in population modeling, simulation, and model-based drug development",
+      "authors": [
+        "Diane R. Mould",
+        "Richard N. Upton"
+      ],
+      "type": "article",
+      "year": 2012,
+      "venue": "CPT: Pharmacometrics & Systems Pharmacology",
+      "doi": "10.1038/psp.2012.4",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "population PK",
+    "random effects",
+    "FOCE",
+    "SAEM"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

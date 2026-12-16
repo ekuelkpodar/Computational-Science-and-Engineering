@@ -1,0 +1,91 @@
+{
+  "id": "concept-variational-autoencoder",
+  "slug": "variational-autoencoder",
+  "name": "Variational autoencoder",
+  "aliases": [
+    "VAE"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-generative-artificial-intelligence",
+    "discipline-probabilistic-artificial-intelligence",
+    "discipline-deep-learning"
+  ],
+  "plainDefinition": "A neural network that learns to squeeze data into a small set of hidden numbers and back again, in a way that also lets it invent new, realistic data by sampling those hidden numbers.",
+  "scientificDefinition": "A variational autoencoder (VAE) is a latent-variable generative model p_θ(x|z)p(z) trained jointly with an amortized inference network q_φ(z|x) by maximizing the evidence lower bound ELBO = E_{q_φ}[log p_θ(x|z)] − KL(q_φ(z|x)‖p(z)), using the reparameterization trick z = μ_φ(x) + σ_φ(x)⊙ε to obtain low-variance gradients.",
+  "purpose": "VAEs provide a smooth, structured latent space for generation, compression, anomaly detection and reduced-order modeling, together with a principled probabilistic objective.",
+  "howItWorks": "The encoder maps an input to the mean and variance of a Gaussian over latent variables; a sample is drawn via the reparameterization trick and the decoder reconstructs the input from it. The loss balances reconstruction accuracy against keeping the latent distribution close to a standard normal prior. After training, sampling z from the prior and decoding generates new data; interpolating in latent space produces smooth transitions.",
+  "whyItMatters": "VAEs are widely used in molecular design, single-cell biology, anomaly detection and as compressors inside latent diffusion and world models.",
+  "example": "A VAE trained on SMILES strings of drug-like molecules embeds them in a continuous latent space where gradient-based optimization of a property predictor proposes new candidate molecules.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-biotechnology",
+    "industry-industrial-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-latent-space",
+    "concept-variational-inference",
+    "concept-diffusion-model",
+    "concept-generative-adversarial-network"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Evidence lower bound",
+    "latex": "\\log p_\\theta(\\mathbf x)\\ \\ge\\ \\mathbb E_{q_\\phi(\\mathbf z\\mid\\mathbf x)}\\big[\\log p_\\theta(\\mathbf x\\mid\\mathbf z)\\big] - \\mathrm{KL}\\big(q_\\phi(\\mathbf z\\mid\\mathbf x)\\,\\|\\,p(\\mathbf z)\\big)",
+    "description": "The VAE maximizes this lower bound on the data log-likelihood.",
+    "variables": [
+      {
+        "symbol": "q_\\phi",
+        "meaning": "encoder (approximate posterior)"
+      },
+      {
+        "symbol": "p_\\theta(\\mathbf x\\mid\\mathbf z)",
+        "meaning": "decoder (likelihood)"
+      },
+      {
+        "symbol": "p(\\mathbf z)",
+        "meaning": "latent prior, usually standard normal"
+      }
+    ]
+  },
+  "limitations": "VAE samples are often blurrier than GAN or diffusion samples, the KL term can cause posterior collapse where latents are ignored, and the Gaussian posterior assumption limits expressiveness.",
+  "references": [
+    {
+      "title": "Auto-encoding variational Bayes",
+      "authors": [
+        "Diederik P. Kingma",
+        "Max Welling"
+      ],
+      "year": 2014,
+      "type": "article",
+      "venue": "International Conference on Learning Representations (ICLR)",
+      "peerReviewed": true
+    },
+    {
+      "title": "Stochastic backpropagation and approximate inference in deep generative models",
+      "authors": [
+        "Danilo Jimenez Rezende",
+        "Shakir Mohamed",
+        "Daan Wierstra"
+      ],
+      "year": 2014,
+      "type": "article",
+      "venue": "Proceedings of the 31st International Conference on Machine Learning (ICML)",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "VAE",
+    "ELBO",
+    "reparameterization trick",
+    "latent variable model",
+    "autoencoder"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,159 @@
+{
+  "id": "industry-civil-engineering",
+  "number": 10,
+  "slug": "civil-engineering",
+  "name": "Civil engineering",
+  "icon": "Building2",
+  "overview": "Civil engineering designs and maintains the built environment: buildings, bridges, dams, tunnels, roads, water systems and coastal defenses. These structures must survive earthquakes, floods, wind and decades of traffic loading, and failures are catastrophic, so analysis is governed by codes anchored in mechanics and probability. Computation provides finite-element analysis of structures and soils, hazard and reliability models that set load factors, hydraulic models of rivers and drainage, and monitoring systems that infer condition from sensor data on aging infrastructure.",
+  "problems": [
+    "Sizing structures for combinations of gravity, wind, seismic and traffic loads",
+    "Predicting soil settlement, slope stability and soil–structure interaction",
+    "Assessing seismic performance and retrofit options for existing buildings and bridges",
+    "Modeling flood inundation and designing drainage and flood defenses",
+    "Prioritizing maintenance and replacement across aging asset portfolios",
+    "Quantifying reliability and resilience of networks of infrastructure"
+  ],
+  "datasets": [
+    "Geotechnical borehole logs and laboratory soil test results",
+    "Earthquake ground-motion records and seismic hazard curves",
+    "Structural health monitoring sensor streams (strain, acceleration, displacement)",
+    "Digital elevation models, river cross-sections and rainfall records",
+    "Bridge and pavement inspection ratings",
+    "Traffic counts and axle-load spectra"
+  ],
+  "models": [
+    "Linear and nonlinear finite-element structural models",
+    "Constitutive soil models (Mohr–Coulomb, Cam-Clay) in finite-element or finite-difference solvers",
+    "Probabilistic seismic hazard and fragility models",
+    "One- and two-dimensional hydraulic models of channels and floodplains",
+    "Markov and deterioration models of asset condition",
+    "Structural reliability models evaluated with FORM and Monte Carlo"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-uncertainty-quantification",
+    "method-monte-carlo-simulation",
+    "method-inverse-problems",
+    "method-mathematical-optimization",
+    "method-spatial-modeling",
+    "method-stochastic-modeling"
+  ],
+  "toolIds": [
+    "tool-calculix",
+    "tool-code-aster",
+    "tool-fenicsx",
+    "tool-hec-ras",
+    "tool-ansys",
+    "tool-openturns",
+    "tool-qgis",
+    "tool-obspy"
+  ],
+  "implementationIdeas": [
+    "Build a nonlinear pushover analysis of a simple reinforced-concrete frame and extract its capacity curve",
+    "Compute a fragility curve by running incremental dynamic analysis with a suite of scaled ground motions",
+    "Model a river reach in HEC-RAS and map inundation extents for several return-period flows",
+    "Fit a Markov deterioration model to bridge inspection ratings and optimize inspection intervals"
+  ],
+  "researchOpportunities": [
+    "Performance-based design frameworks that propagate hazard, structural and consequence uncertainty end to end",
+    "Automated damage detection from structural monitoring and image data on aging assets",
+    "Coupled models of interdependent infrastructure networks under compound hazards",
+    "Lower-carbon structural design optimization including embodied emissions of concrete and steel"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-construction",
+      "explanation": "Civil designs are realized by contractors, so constructability, sequencing and quantity models link design analysis to construction planning."
+    },
+    {
+      "id": "industry-architecture",
+      "explanation": "Structural and architectural models must be coordinated, and early structure-aware form finding improves both."
+    },
+    {
+      "id": "industry-water-and-wastewater",
+      "explanation": "Hydraulic design of pipes, treatment works and flood defenses is shared civil and water-utility engineering."
+    },
+    {
+      "id": "industry-smart-cities",
+      "explanation": "Instrumented infrastructure feeds city-scale monitoring and asset management platforms."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-civil-engineering-seismic-assessment",
+      "title": "Seismic performance assessment and retrofit design",
+      "disciplineId": "discipline-computational-earthquake-engineering",
+      "explanation": "Earthquake demand is uncertain and structural response is strongly nonlinear, so earthquake engineering uses dynamic analysis with recorded motions to estimate damage rather than static code checks alone.",
+      "description": "Builds a nonlinear structural model, subjects it to suites of scaled ground motions, derives fragility curves for damage states and compares retrofit options by expected loss.",
+      "method": "Nonlinear time-history and incremental dynamic analysis with fragility fitting",
+      "methodIds": ["method-numerical-methods", "method-monte-carlo-simulation", "method-uncertainty-quantification"],
+      "inputs": ["Structural geometry and detailing", "Material and hysteretic models", "Ground-motion record sets", "Site hazard curve"],
+      "outputs": ["Drift and damage demands", "Fragility curves", "Expected annual loss and retrofit comparison"],
+      "toolIds": ["tool-code-aster", "tool-obspy", "tool-openturns"]
+    },
+    {
+      "id": "application-civil-engineering-geotechnical-settlement",
+      "title": "Foundation settlement and slope stability analysis",
+      "disciplineId": "discipline-computational-geotechnical-engineering",
+      "explanation": "Soil is heterogeneous and its stiffness and strength depend on stress history and drainage, so geotechnical analysis requires constitutive models calibrated to site investigation data.",
+      "description": "Builds a finite-element model of the soil profile and structure, simulates staged construction and consolidation, and evaluates settlement, bearing capacity and slope factors of safety.",
+      "method": "Finite-element analysis with elastoplastic soil constitutive models and strength-reduction stability analysis",
+      "methodIds": ["method-numerical-methods", "method-inverse-problems"],
+      "inputs": ["Borehole stratigraphy and soil parameters", "Groundwater conditions", "Foundation geometry and loads", "Construction staging"],
+      "outputs": ["Settlement and consolidation predictions", "Factors of safety", "Required foundation dimensions"],
+      "toolIds": ["tool-fenicsx", "tool-code-aster", "tool-ansys"]
+    },
+    {
+      "id": "application-civil-engineering-flood-modeling",
+      "title": "Flood inundation and drainage design",
+      "disciplineId": "discipline-computational-hydraulic-engineering",
+      "explanation": "Flood depth and velocity depend on channel geometry, roughness and storage in ways only shallow-water hydraulics can resolve, and these results set design levels for defenses and drainage.",
+      "description": "Routes design and historical storm hydrographs through coupled one- and two-dimensional hydraulic models to map inundation extents, depths and velocities and to size channels, culverts and levees.",
+      "method": "Shallow-water and one-dimensional unsteady flow modeling with design-storm routing",
+      "methodIds": ["method-differential-equations", "method-numerical-methods", "method-spatial-modeling"],
+      "inputs": ["Terrain and bathymetry", "Channel roughness and structures", "Design rainfall or inflow hydrographs", "Observed flood marks for calibration"],
+      "outputs": ["Inundation depth and velocity maps", "Water-surface profiles", "Structure sizing and freeboard"],
+      "toolIds": ["tool-hec-ras", "tool-qgis", "tool-rasterio"]
+    },
+    {
+      "id": "application-civil-engineering-structural-reliability",
+      "title": "Structural reliability and code calibration",
+      "disciplineId": "discipline-computational-structural-reliability",
+      "explanation": "Loads and resistances are random, so safety is expressed as a probability of failure; reliability methods compute it and justify the partial factors used in design codes.",
+      "description": "Defines limit-state functions for governing failure modes, propagates distributions of load and material variables, and computes reliability indices used to calibrate or check design factors.",
+      "method": "First- and second-order reliability methods with importance sampling",
+      "methodIds": ["method-uncertainty-quantification", "method-monte-carlo-simulation", "method-statistical-inference"],
+      "inputs": ["Limit-state formulations", "Load and resistance distributions", "Correlation structure", "Target reliability levels"],
+      "outputs": ["Reliability indices and failure probabilities", "Sensitivity of safety to each variable", "Calibrated partial factors"],
+      "toolIds": ["tool-openturns", "tool-chaospy", "tool-numpy"]
+    },
+    {
+      "id": "application-civil-engineering-shm",
+      "title": "Structural health monitoring and model updating",
+      "disciplineId": "discipline-computational-infrastructure-engineering",
+      "explanation": "Instrumented bridges and buildings produce vibration and strain data from which stiffness loss can be inferred, turning inspection from scheduled to condition-based.",
+      "description": "Extracts modal properties from acceleration records, updates finite-element model parameters to match them, and flags statistically significant stiffness changes indicating damage.",
+      "method": "Operational modal analysis with Bayesian finite-element model updating",
+      "methodIds": ["method-inverse-problems", "method-signal-processing", "method-statistical-inference"],
+      "inputs": ["Acceleration and strain time series", "Baseline finite-element model", "Temperature and traffic covariates"],
+      "outputs": ["Identified natural frequencies and mode shapes", "Updated stiffness parameters", "Damage alerts with confidence"],
+      "toolIds": ["tool-scipy", "tool-pymc", "tool-calculix"]
+    },
+    {
+      "id": "application-civil-engineering-asset-management",
+      "title": "Infrastructure asset management prioritization",
+      "disciplineId": "discipline-computational-infrastructure-resilience",
+      "explanation": "Agencies must allocate limited budgets across thousands of deteriorating assets, which requires modeling deterioration, failure consequence and network importance together.",
+      "description": "Forecasts condition of each asset with deterioration models, estimates consequence from network criticality, and optimizes intervention timing within budget constraints.",
+      "method": "Markov deterioration modeling with budget-constrained integer optimization",
+      "methodIds": ["method-stochastic-modeling", "method-mathematical-optimization", "method-network-modeling"],
+      "inputs": ["Inspection condition ratings", "Asset inventory and age", "Traffic and criticality data", "Budget and unit costs"],
+      "outputs": ["Condition forecasts", "Prioritized intervention program", "Risk exposure over time"],
+      "toolIds": ["tool-pyomo", "tool-networkx", "tool-pandas"]
+    }
+  ],
+  "keywords": ["structural analysis", "geotechnics", "seismic design", "flood modeling", "reliability", "asset management"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

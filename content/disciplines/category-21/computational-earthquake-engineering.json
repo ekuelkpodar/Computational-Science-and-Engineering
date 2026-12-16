@@ -1,0 +1,120 @@
+{
+  "id": "discipline-computational-earthquake-engineering",
+  "slug": "computational-earthquake-engineering",
+  "name": "Computational earthquake engineering",
+  "aliases": ["Computational seismic engineering", "Numerical earthquake engineering", "Seismic performance simulation"],
+  "primaryCategoryId": "category-21",
+  "categoryIds": ["category-21"],
+  "summary": "Computational earthquake engineering simulates how ground shaking excites buildings, bridges and lifelines, predicting damage and collapse risk so structures can be designed or retrofitted to survive earthquakes.",
+  "beginnerExplanation": "During an earthquake the ground moves back and forth, and a building on top is shaken like a person standing on a moving bus. Some buildings sway gently and recover; others crack, lean or collapse. Computational earthquake engineering feeds recorded or simulated ground motions into computer models of structures and watches, second by second, how they sway and where they get damaged. Engineers use these virtual earthquakes to decide how strong and flexible a building must be and which old buildings most urgently need strengthening.",
+  "technicalExplanation": "Seismic analysis starts from the equation of motion M ü + C u̇ + f_s(u, u̇) = −M ι ü_g, where ü_g is the ground acceleration. Linear methods use modal decomposition with design response spectra and modal combination rules (SRSS, CQC). Nonlinear static (pushover) analysis traces the capacity curve of a structure under a monotonically increasing lateral load pattern and compares it with seismic demand (capacity-spectrum or N2 methods). Nonlinear response-history analysis integrates the equations of motion with implicit Newmark or HHT-α schemes using fiber beam-column elements, hysteretic hinge models with strength and stiffness degradation, and P-Δ effects. Performance-based earthquake engineering, as formalized in the PEER framework and FEMA P-58, chains probabilistic seismic hazard analysis, incremental or multiple-stripe dynamic analysis, fragility functions for components and collapse, and consequence models for repair cost, downtime and casualties. Site response analysis propagates bedrock motion through nonlinear soil columns, and soil–structure interaction modifies periods and damping. Regional simulations combine physics-based ground-motion simulation with inventories of thousands of building models. Ground-motion selection and scaling, record-to-record variability and modeling of collapse are the main sources of uncertainty.",
+  "studies": "The dynamic and inelastic response of structures, foundations and lifeline networks to earthquake ground motion, and the resulting damage, collapse probability and economic losses.",
+  "uses": [
+    "Designing new buildings and bridges to code seismic performance objectives",
+    "Evaluating and retrofitting existing vulnerable buildings",
+    "Estimating expected annual losses for seismic insurance and risk transfer",
+    "Designing base isolation and supplemental damping systems",
+    "Simulating regional earthquake scenarios for emergency planning"
+  ],
+  "problemsSolved": [
+    "Collapse of non-ductile concrete and masonry buildings in strong shaking",
+    "Uncertainty about whether a design meets life-safety or immediate-occupancy objectives",
+    "Poorly prioritized retrofit programs across large building stocks",
+    "Underpriced earthquake insurance due to crude loss estimates",
+    "Damage to sensitive facilities such as hospitals and data centers that must remain operational"
+  ],
+  "buildIdeas": [
+    "A single-degree-of-freedom response-spectrum generator from a recorded accelerogram using Newmark integration",
+    "A nonlinear pushover analysis of a reinforced-concrete frame in OpenSeesPy",
+    "An incremental dynamic analysis study producing a collapse fragility curve",
+    "A base-isolation comparison showing reduced floor accelerations for a simple shear building"
+  ],
+  "inputs": ["Ground-motion records or simulated accelerograms", "Site hazard curves and design spectra", "Structural geometry, mass and detailing", "Hysteretic material and component models", "Soil profile properties for site response"],
+  "outputs": ["Story drifts, floor accelerations and residual drifts", "Pushover capacity curves", "Collapse and damage-state fragility curves", "Expected repair cost, downtime and casualties", "Response spectra and site amplification factors"],
+  "howItWorks": {
+    "inputs": "A hazard analysis defines ground-motion intensity at the site; suites of accelerograms are selected and scaled to match target spectra.",
+    "model": "A nonlinear structural model with mass, damping, hysteretic components, P-Δ effects and, where needed, foundation springs or a soil domain.",
+    "processing": "The equations of motion are integrated in time for each record and intensity level, and response statistics are fitted to fragility functions.",
+    "outputs": "Engineering demand parameters are converted into damage, loss and collapse probabilities that support design decisions and retrofit priorities."
+  },
+  "conceptIds": [
+    "concept-response-spectrum",
+    "concept-pushover-analysis",
+    "concept-incremental-dynamic-analysis",
+    "concept-newmark-beta-method",
+    "concept-fragility-curve",
+    "concept-modal-analysis",
+    "concept-soil-structure-interaction",
+    "concept-plastic-hinge"
+  ],
+  "mathematicalFoundationIds": ["math-ordinary-differential-equations", "math-linear-algebra", "math-probability-theory", "math-stochastic-processes", "math-numerical-analysis", "math-fourier-analysis"],
+  "algorithms": ["Newmark-β and HHT-α implicit time integration", "Modal superposition with SRSS and CQC combination", "Displacement-controlled pushover with arc-length continuation", "Incremental dynamic analysis with hunt-and-fill intensity tracing", "Conditional-spectrum ground-motion selection"],
+  "models": ["Fiber-section force-based beam-column elements", "Ibarra–Medina–Krawinkler deteriorating hysteresis model", "Equivalent-linear and nonlinear 1D site response models", "Lumped-mass shear-building models", "FEMA P-58 fragility and consequence models"],
+  "methodIds": ["method-differential-equations", "method-numerical-methods", "method-uncertainty-quantification", "method-monte-carlo-simulation", "method-time-series-modeling"],
+  "industries": [
+    { "id": "industry-civil-engineering", "explanation": "Engineers in seismic regions must demonstrate code-level or performance-based seismic safety for nearly every new building and bridge." },
+    { "id": "industry-insurance", "explanation": "Catastrophe models used to price earthquake insurance and reinsurance rely on structural vulnerability functions derived from seismic analyses." },
+    { "id": "industry-government", "explanation": "Cities and national agencies use seismic risk models to set retrofit ordinances and plan emergency response." },
+    { "id": "industry-hospitals", "explanation": "Hospitals must remain functional after an earthquake, so their structures and equipment anchorage are checked with floor-acceleration and drift predictions." },
+    { "id": "industry-energy", "explanation": "Nuclear plants, LNG terminals and dams undergo rigorous seismic analysis because failure consequences are severe." }
+  ],
+  "applications": [
+    "Performance-based design of tall buildings in high-seismicity regions",
+    "Retrofit assessment of non-ductile concrete buildings",
+    "Base-isolated hospital and emergency-center design",
+    "Seismic analysis of highway bridges and viaducts",
+    "Regional earthquake loss scenarios for urban planning"
+  ],
+  "toolIds": ["tool-python", "tool-obspy", "tool-specfem3d", "tool-abaqus", "tool-openturns", "tool-matlab", "tool-scipy"],
+  "datasets": ["PEER NGA-West2 ground-motion database", "USGS National Seismic Hazard Model", "Strong-motion records from K-NET/KiK-net (Japan)", "FEMA P-58 fragility database"],
+  "relatedDisciplines": [
+    { "id": "discipline-computational-seismology", "explanation": "Seismology supplies source models, wave propagation and ground-motion predictions that define the seismic input to structures." },
+    { "id": "discipline-computational-structural-engineering", "explanation": "Earthquake engineering is built on structural analysis models extended into the nonlinear dynamic range." },
+    { "id": "discipline-computational-geotechnical-engineering", "explanation": "Site response, liquefaction and foundation behavior link soil models to structural seismic response." },
+    { "id": "discipline-computational-structural-reliability", "explanation": "Fragility analysis and risk integration in performance-based design are applications of structural reliability theory." },
+    { "id": "discipline-computational-vibration-analysis", "explanation": "Modal analysis and dynamic response computation are shared techniques with mechanical vibration engineering." },
+    { "id": "discipline-computational-disaster-science", "explanation": "Regional earthquake loss and recovery simulations feed broader disaster-risk and resilience studies." }
+  ],
+  "prerequisites": ["Structural dynamics", "Structural analysis and design", "Probability and statistics", "Numerical integration of ODEs"],
+  "prerequisiteIds": ["math-ordinary-differential-equations", "math-probability-theory", "discipline-computational-structural-engineering"],
+  "limitations": [
+    "Collapse prediction depends on component deterioration models calibrated on limited experimental data, so collapse probabilities carry wide uncertainty.",
+    "Results are sensitive to ground-motion selection and scaling, and record-to-record variability requires many analyses.",
+    "Inherent (Rayleigh) damping assumptions can produce spurious damping forces in nonlinear analyses.",
+    "Nonstructural components, contents and soil–foundation behavior are often simplified even though they drive much of the loss."
+  ],
+  "difficulty": "advanced",
+  "careers": ["Earthquake engineer", "Seismic risk analyst", "Catastrophe modeler", "Performance-based design engineer", "Research engineer in structural dynamics"],
+  "computationalRequirements": "Single nonlinear frame analyses take minutes, but incremental dynamic analysis over dozens of records and intensity levels, or regional simulations, require thousands of runs on clusters.",
+  "learningResources": [
+    { "title": "Dynamics of Structures: Theory and Applications to Earthquake Engineering", "type": "book", "authors": ["Anil K. Chopra"] },
+    { "title": "OpenSees documentation and OpenSeesPy examples", "type": "documentation", "provider": "Pacific Earthquake Engineering Research Center" },
+    { "title": "Seismic Design of Reinforced Concrete and Masonry Buildings", "type": "book", "authors": ["Thomas Paulay", "M. J. N. Priestley"] }
+  ],
+  "references": [
+    { "title": "Dynamics of Structures: Theory and Applications to Earthquake Engineering", "authors": ["Anil K. Chopra"], "year": 2017, "type": "book", "publisher": "Pearson" },
+    { "title": "Incremental dynamic analysis", "authors": ["Dimitrios Vamvatsikos", "C. Allin Cornell"], "year": 2002, "type": "article", "venue": "Earthquake Engineering & Structural Dynamics", "doi": "10.1002/eqe.141", "peerReviewed": true },
+    { "title": "OpenSees: a framework for earthquake engineering simulation", "authors": ["Frank McKenna"], "year": 2011, "type": "article", "venue": "Computing in Science & Engineering", "doi": "10.1109/MCSE.2011.66", "peerReviewed": true },
+    { "title": "A method of computation for structural dynamics", "authors": ["Nathan M. Newmark"], "year": 1959, "type": "article", "venue": "Journal of the Engineering Mechanics Division, ASCE", "peerReviewed": true }
+  ],
+  "equations": [
+    {
+      "name": "Equation of motion under ground excitation",
+      "latex": "\\mathbf{M}\\ddot{\\mathbf{u}} + \\mathbf{C}\\dot{\\mathbf{u}} + \\mathbf{f}_s(\\mathbf{u},\\dot{\\mathbf{u}}) = -\\mathbf{M}\\,\\boldsymbol{\\iota}\\,\\ddot{u}_g(t)",
+      "description": "Relative motion of a structure whose base is shaken by ground acceleration; the restoring force becomes nonlinear and history-dependent when members yield.",
+      "variables": [
+        { "symbol": "\\mathbf{M}", "meaning": "mass matrix" },
+        { "symbol": "\\mathbf{C}", "meaning": "viscous damping matrix" },
+        { "symbol": "\\mathbf{f}_s", "meaning": "restoring force vector (linear K u in the elastic case)" },
+        { "symbol": "\\mathbf{u}", "meaning": "displacements relative to the ground" },
+        { "symbol": "\\boldsymbol{\\iota}", "meaning": "influence vector selecting the excited degrees of freedom" },
+        { "symbol": "\\ddot{u}_g", "meaning": "ground acceleration history" }
+      ]
+    }
+  ],
+  "engineIds": ["engine-simulation", "engine-numerical", "engine-uncertainty-quantification", "engine-probability"],
+  "keywords": ["seismic analysis", "ground motion", "pushover", "response spectrum", "fragility", "performance-based design", "base isolation", "OpenSees"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

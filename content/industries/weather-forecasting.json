@@ -1,0 +1,257 @@
+{
+  "id": "industry-weather-forecasting",
+  "number": 55,
+  "slug": "weather-forecasting",
+  "name": "Weather forecasting",
+  "icon": "CloudSun",
+  "overview": "Weather forecasting predicts the state of the atmosphere from minutes to weeks ahead for public safety, aviation, energy, agriculture and many other users. National meteorological services and private providers run numerical weather prediction models that solve the equations of atmospheric motion on global and regional grids, initialized by assimilating millions of observations from satellites, radars, aircraft and surface stations. Ensembles quantify uncertainty, statistical post-processing corrects biases, and machine-learning weather models now complement physics-based systems.",
+  "problems": [
+    "Estimating the current atmospheric state from incomplete observations",
+    "Predicting severe weather such as storms and heavy rain",
+    "Quantifying forecast uncertainty",
+    "Correcting systematic model biases at local scale",
+    "Nowcasting rapidly developing convection",
+    "Running high-resolution models within operational time limits"
+  ],
+  "datasets": [
+    "Satellite radiances and imagery",
+    "Weather radar reflectivity",
+    "Radiosonde and aircraft observations",
+    "Surface station measurements",
+    "Reanalysis datasets such as ERA5",
+    "Ensemble forecast archives"
+  ],
+  "models": [
+    "Primitive equations of atmospheric dynamics",
+    "Parameterizations of convection, clouds and radiation",
+    "Variational and ensemble data assimilation",
+    "Ensemble prediction systems",
+    "Statistical post-processing models",
+    "Machine-learning weather prediction models"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-data-assimilation",
+    "method-numerical-methods",
+    "method-uncertainty-quantification",
+    "method-machine-learning",
+    "method-time-series-modeling",
+    "method-scientific-machine-learning"
+  ],
+  "toolIds": [
+    "tool-wrf",
+    "tool-metpy",
+    "tool-xarray",
+    "tool-cartopy",
+    "tool-netcdf",
+    "tool-dapper",
+    "tool-pytorch",
+    "tool-mpi",
+    "tool-numpy",
+    "tool-scipy"
+  ],
+  "implementationIdeas": [
+    "Plot reanalysis fields with xarray and Cartopy and compute geostrophic wind with MetPy",
+    "Implement a Lorenz-96 model with an ensemble Kalman filter using DAPPER",
+    "Run a small WRF case study of a historical storm",
+    "Calibrate ensemble precipitation forecasts with quantile regression"
+  ],
+  "researchOpportunities": [
+    "Machine-learning weather models with physical consistency and calibrated uncertainty",
+    "Assimilation of new satellite observations and all-sky radiances",
+    "Kilometer-scale global modeling",
+    "Seamless prediction from nowcasting to subseasonal timescales"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-renewable-energy",
+      "explanation": "Wind and solar production forecasts depend directly on weather forecasts."
+    },
+    {
+      "id": "industry-airlines",
+      "explanation": "Aviation safety and flight planning rely on weather forecasts for turbulence, icing and winds."
+    },
+    {
+      "id": "industry-agriculture",
+      "explanation": "Planting, irrigation and harvest decisions use weather forecasts."
+    },
+    {
+      "id": "industry-climate-technology",
+      "explanation": "Weather and climate models share dynamical cores and physical parameterizations."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-weather-forecasting-nwp",
+      "title": "Numerical weather prediction",
+      "disciplineId": "discipline-numerical-weather-prediction",
+      "explanation": "The atmosphere obeys known physical laws, and solving them numerically from an accurate initial state is the foundation of forecasts beyond a few hours.",
+      "description": "Integrates the equations of atmospheric motion forward in time on global or regional grids to produce forecasts of wind, temperature, precipitation and more.",
+      "method": "Finite-volume or spectral dynamical cores with physical parameterizations on parallel supercomputers",
+      "methodIds": [
+        "method-differential-equations",
+        "method-numerical-methods"
+      ],
+      "inputs": [
+        "Initial atmospheric state",
+        "Boundary conditions",
+        "Model configuration"
+      ],
+      "outputs": [
+        "Gridded forecast fields",
+        "Derived products",
+        "Forecast maps"
+      ],
+      "toolIds": [
+        "tool-wrf",
+        "tool-mpi",
+        "tool-netcdf"
+      ]
+    },
+    {
+      "id": "application-weather-forecasting-data-assimilation",
+      "title": "Atmospheric data assimilation",
+      "disciplineId": "discipline-computational-atmospheric-physics",
+      "explanation": "Forecast accuracy depends critically on the initial state, and data assimilation combines model forecasts and diverse observations optimally to estimate it.",
+      "description": "Produces the best estimate of the current atmosphere by blending observations with a short-range forecast, accounting for their errors.",
+      "method": "Four-dimensional variational and ensemble Kalman filter assimilation",
+      "methodIds": [
+        "method-data-assimilation",
+        "method-inverse-problems",
+        "method-mathematical-optimization"
+      ],
+      "inputs": [
+        "Observations from satellites, radar and stations",
+        "Background forecast",
+        "Error covariances"
+      ],
+      "outputs": [
+        "Analysis fields",
+        "Observation impact statistics",
+        "Initial conditions for forecasts"
+      ],
+      "toolIds": [
+        "tool-dapper",
+        "tool-numpy",
+        "tool-scipy"
+      ]
+    },
+    {
+      "id": "application-weather-forecasting-ensemble-forecasting",
+      "title": "Ensemble forecasting and probabilistic products",
+      "disciplineId": "discipline-uncertainty-quantification",
+      "explanation": "The atmosphere is chaotic and small initial errors grow, so ensembles of forecasts are needed to quantify the range of possible outcomes.",
+      "description": "Runs multiple perturbed forecasts and summarizes them into probabilities of events such as heavy rain or strong winds.",
+      "method": "Ensemble prediction with initial-condition and model perturbations",
+      "methodIds": [
+        "method-uncertainty-quantification",
+        "method-monte-carlo-simulation",
+        "method-differential-equations"
+      ],
+      "inputs": [
+        "Perturbed initial conditions",
+        "Model physics perturbations"
+      ],
+      "outputs": [
+        "Ensemble members",
+        "Event probabilities",
+        "Spread and skill metrics"
+      ],
+      "toolIds": [
+        "tool-wrf",
+        "tool-xarray",
+        "tool-numpy"
+      ]
+    },
+    {
+      "id": "application-weather-forecasting-post-processing",
+      "title": "Statistical post-processing of forecasts",
+      "disciplineId": "discipline-computational-statistics",
+      "explanation": "Raw model output has systematic biases and poorly calibrated spread at specific locations, and statistical correction against observations makes forecasts more reliable.",
+      "description": "Corrects biases and calibrates ensemble forecasts for specific sites and variables using historical forecast–observation pairs.",
+      "method": "Ensemble model output statistics, quantile regression and neural post-processing",
+      "methodIds": [
+        "method-statistical-inference",
+        "method-machine-learning"
+      ],
+      "inputs": [
+        "Archived forecasts",
+        "Matching observations"
+      ],
+      "outputs": [
+        "Calibrated probabilistic forecasts",
+        "Bias-corrected point forecasts",
+        "Verification scores"
+      ],
+      "toolIds": [
+        "tool-scikit-learn",
+        "tool-statsmodels",
+        "tool-xarray"
+      ]
+    },
+    {
+      "id": "application-weather-forecasting-nowcasting",
+      "title": "Radar-based precipitation nowcasting",
+      "disciplineId": "discipline-computational-meteorology",
+      "explanation": "Thunderstorms develop within an hour, faster than numerical models can be initialized, so extrapolation and learning from radar sequences provide short-term warnings.",
+      "description": "Predicts precipitation intensity and location for the next minutes to hours from recent radar images.",
+      "method": "Optical-flow extrapolation and deep generative nowcasting models",
+      "methodIds": [
+        "method-machine-learning",
+        "method-signal-processing",
+        "method-time-series-modeling"
+      ],
+      "inputs": [
+        "Radar reflectivity sequences",
+        "Satellite imagery"
+      ],
+      "outputs": [
+        "Precipitation nowcasts",
+        "Probability of heavy rain",
+        "Warning guidance"
+      ],
+      "toolIds": [
+        "tool-pytorch",
+        "tool-opencv",
+        "tool-numpy"
+      ]
+    },
+    {
+      "id": "application-weather-forecasting-ml-weather-models",
+      "title": "Machine-learning weather prediction",
+      "disciplineId": "discipline-scientific-machine-learning",
+      "explanation": "Neural networks trained on reanalysis can produce global forecasts much faster than physics-based models, enabling large ensembles if accuracy and physical consistency are verified.",
+      "description": "Trains data-driven models on historical reanalysis to produce medium-range forecasts and large ensembles quickly.",
+      "method": "Graph neural networks and transformers trained on reanalysis data",
+      "methodIds": [
+        "method-scientific-machine-learning",
+        "method-machine-learning"
+      ],
+      "inputs": [
+        "Reanalysis data",
+        "Initial conditions from assimilation"
+      ],
+      "outputs": [
+        "Global forecast fields",
+        "Large ensembles",
+        "Skill comparisons with physics models"
+      ],
+      "toolIds": [
+        "tool-pytorch",
+        "tool-jax",
+        "tool-xarray"
+      ]
+    }
+  ],
+  "keywords": [
+    "numerical weather prediction",
+    "data assimilation",
+    "ensembles",
+    "nowcasting",
+    "post-processing",
+    "meteorology"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,84 @@
+{
+  "id": "concept-cfl-condition",
+  "slug": "cfl-condition",
+  "name": "CFL condition",
+  "aliases": [
+    "Courant–Friedrichs–Lewy condition",
+    "Courant condition"
+  ],
+  "conceptType": "theorem",
+  "parentDisciplineIds": [
+    "discipline-computational-fluid-dynamics",
+    "discipline-computational-mechanics",
+    "discipline-computational-aeroacoustics",
+    "discipline-computational-aerothermodynamics"
+  ],
+  "plainDefinition": "A rule of thumb for simulations of moving things: in one time step, information must not travel farther than one grid cell, otherwise the simulation becomes unstable.",
+  "scientificDefinition": "The Courant–Friedrichs–Lewy condition is a necessary condition for convergence of explicit schemes for hyperbolic PDEs: the numerical domain of dependence must contain the physical one, typically expressed as a bound on the Courant number C = |a|Δt/Δx ≤ C_max (C_max = 1 for many first-order schemes).",
+  "purpose": "It sets the maximum stable time step for explicit CFD, wave-propagation, aeroacoustic and explicit crash simulations.",
+  "howItWorks": "The fastest signal speed (flow speed plus sound speed in compressible flow, or elastic wave speed in solids) is compared to the smallest cell size. If a wave can cross more than one cell per step, the explicit update uses information that cannot physically have arrived, and errors amplify. Local time stepping and implicit methods relax the constraint for steady-state problems, but time-accurate explicit simulations must obey it globally.",
+  "whyItMatters": "Because the time step scales with the smallest cell, one tiny badly-shaped element can make an entire explicit simulation dramatically slower; crash analysts use mass scaling to work around this.",
+  "example": "For air at 340 m/s sound speed plus 60 m/s flow on a 1 mm mesh, an explicit compressible solver needs Δt ≤ 1e-3/400 = 2.5 µs to keep C ≤ 1.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-automotive",
+    "industry-weather-forecasting"
+  ],
+  "relatedConceptIds": [
+    "concept-numerical-stability",
+    "concept-finite-volume-method",
+    "concept-riemann-solver"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Courant number",
+    "latex": "C=\\frac{|a|\\,\\Delta t}{\\Delta x}\\le C_{\\max}",
+    "description": "Signal speed times time step divided by cell size must not exceed the scheme's stability limit.",
+    "variables": [
+      {
+        "symbol": "C",
+        "meaning": "Courant number"
+      },
+      {
+        "symbol": "a",
+        "meaning": "maximum signal (wave) speed"
+      },
+      {
+        "symbol": "\\Delta t",
+        "meaning": "time step"
+      },
+      {
+        "symbol": "\\Delta x",
+        "meaning": "cell size"
+      }
+    ]
+  },
+  "limitations": "The CFL condition is necessary but not sufficient for stability; schemes can be unstable even when it holds, and it does not address accuracy or diffusive and source-term stiffness limits.",
+  "references": [
+    {
+      "title": "Über die partiellen Differenzengleichungen der mathematischen Physik",
+      "authors": [
+        "Richard Courant",
+        "Kurt Friedrichs",
+        "Hans Lewy"
+      ],
+      "year": 1928,
+      "type": "article",
+      "venue": "Mathematische Annalen",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "Courant number",
+    "time step",
+    "explicit scheme",
+    "hyperbolic PDE"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

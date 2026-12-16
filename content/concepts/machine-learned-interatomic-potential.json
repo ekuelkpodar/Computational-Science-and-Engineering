@@ -1,0 +1,98 @@
+{
+  "id": "concept-machine-learned-interatomic-potential",
+  "slug": "machine-learned-interatomic-potential",
+  "name": "Machine-learned interatomic potential",
+  "aliases": [
+    "ML force field",
+    "Neural network potential",
+    "MLIP"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-ai-assisted-simulation",
+    "discipline-geometric-deep-learning",
+    "discipline-physics-informed-machine-learning"
+  ],
+  "plainDefinition": "A machine learning model that predicts the energy and forces between atoms almost as accurately as quantum mechanics but thousands of times faster, so that much larger and longer molecular simulations become possible.",
+  "scientificDefinition": "A machine-learned interatomic potential (MLIP) approximates the Born–Oppenheimer potential energy surface as a sum of atomic energies E = Σ_i ε(environment of atom i within a cutoff), represented by neural networks on symmetry functions (Behler–Parrinello), Gaussian process kernels (GAP), linear atomic cluster expansions or equivariant message-passing networks; forces are F_i = −∂E/∂r_i, and models are trained on DFT or higher-level energies and forces.",
+  "purpose": "MLIPs enable molecular dynamics with near-ab-initio accuracy at scales of millions of atoms and nanoseconds or longer.",
+  "howItWorks": "Reference configurations are computed with DFT. Each atom's local neighborhood is encoded by rotation-, translation- and permutation-invariant descriptors or processed by an equivariant GNN. The model predicts per-atom energies that sum to the total; forces come from automatic differentiation, ensuring energy conservation. Active learning adds configurations where an ensemble disagrees, iteratively improving coverage of relevant chemistry.",
+  "whyItMatters": "They are transforming materials discovery, catalysis, battery and phase-transition studies that were limited by the cost of quantum calculations.",
+  "example": "An equivariant MLIP trained on a few thousand DFT snapshots of a lithium-ion solid electrolyte runs nanosecond molecular dynamics of thousands of atoms, yielding ionic conductivities that DFT-MD alone could not reach.",
+  "industryIds": [
+    "industry-materials-science",
+    "industry-chemicals",
+    "industry-energy",
+    "industry-semiconductor-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-equivariant-neural-network",
+    "concept-message-passing-neural-network",
+    "concept-active-learning",
+    "concept-potential-energy-surface"
+  ],
+  "methodIds": [
+    "method-molecular-simulation",
+    "method-scientific-machine-learning",
+    "method-multiscale-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Atomic energy decomposition and forces",
+    "latex": "E=\\sum_{i=1}^{N}\\varepsilon_\\theta\\big(\\{\\mathbf r_{ij}\\}_{j:\\,r_{ij}<r_c}\\big),\\qquad \\mathbf F_i=-\\frac{\\partial E}{\\partial\\mathbf r_i}",
+    "description": "Total energy is a sum of learned atomic contributions from local environments; forces are its negative gradient.",
+    "variables": [
+      {
+        "symbol": "\\varepsilon_\\theta",
+        "meaning": "learned atomic energy function"
+      },
+      {
+        "symbol": "\\mathbf r_{ij}",
+        "meaning": "relative position of neighbor j"
+      },
+      {
+        "symbol": "r_c",
+        "meaning": "cutoff radius"
+      }
+    ]
+  },
+  "limitations": "Accuracy is limited to configurations resembling the training set, finite cutoffs miss long-range electrostatics and dispersion unless added explicitly, and errors of the reference DFT functional are inherited.",
+  "references": [
+    {
+      "title": "Generalized neural-network representation of high-dimensional potential-energy surfaces",
+      "authors": [
+        "Jörg Behler",
+        "Michele Parrinello"
+      ],
+      "year": 2007,
+      "type": "article",
+      "venue": "Physical Review Letters",
+      "doi": "10.1103/PhysRevLett.98.146401",
+      "peerReviewed": true
+    },
+    {
+      "title": "Gaussian approximation potentials: the accuracy of quantum mechanics, without the electrons",
+      "authors": [
+        "Albert P. Bartók",
+        "Mike C. Payne",
+        "Risi Kondor",
+        "Gábor Csányi"
+      ],
+      "year": 2010,
+      "type": "article",
+      "venue": "Physical Review Letters",
+      "doi": "10.1103/PhysRevLett.104.136403",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "MLIP",
+    "neural network potential",
+    "machine learning force field",
+    "GAP",
+    "molecular dynamics"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

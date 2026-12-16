@@ -1,0 +1,82 @@
+{
+  "id": "concept-debtrank",
+  "slug": "debtrank",
+  "name": "DebtRank",
+  "aliases": [],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-economic-networks",
+    "discipline-econophysics",
+    "discipline-computational-risk-management"
+  ],
+  "plainDefinition": "A score that measures how much of a financial system's value could be lost if one institution gets into trouble, by following how its losses pass along the web of debts.",
+  "scientificDefinition": "DebtRank (Battiston et al., 2012) is a feedback-centrality measure of systemic impact: each node's relative equity loss h_i propagates to creditors j in proportion to exposure W_ij = min(1, A_ij/E_j), with each node propagating distress only once to prevent infinite reverberation; the DebtRank of an initially distressed set is the resulting economic-value-weighted total loss excluding the initial shock.",
+  "purpose": "It ranks institutions by systemic importance and estimates distress propagation even when shocks do not cause outright default.",
+  "howItWorks": "Initialize distress h_i(0) for shocked nodes; at each step update h_j(t) = min[1, h_j(t − 1) + Σ_{i active} W_ij h_i(t − 1)], switching nodes from active to inactive after they propagate once; stop when no active nodes remain; compute R = Σ_j h_j(T)v_j − Σ_j h_j(0)v_j with v_j economic weights. Later variants relate DebtRank to linear threshold-free contagion and to stress-test frameworks.",
+  "whyItMatters": "Unlike default-only cascade models, it captures the loss of value from deterioration in creditworthiness, revealing institutions that are 'too central to fail'.",
+  "example": "Applied to the U.S. Federal Reserve emergency-lending data for 2008, DebtRank identified a small group of highly central institutions whose distress would have affected a large share of the system's economic value.",
+  "industryIds": [
+    "industry-banking",
+    "industry-government"
+  ],
+  "relatedConceptIds": [
+    "concept-financial-network",
+    "concept-financial-contagion",
+    "concept-eisenberg-noe-clearing-model",
+    "concept-eigenvector-centrality",
+    "concept-pagerank"
+  ],
+  "methodIds": [
+    "method-network-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "DebtRank update",
+    "latex": "h_j(t) = \\min\\!\\Big[1,\\; h_j(t-1) + \\sum_{i\\in\\mathcal A(t-1)} W_{ij}\\,h_i(t-1)\\Big],\\qquad W_{ij} = \\min\\!\\Big(1,\\frac{A_{ij}}{E_j}\\Big)",
+    "description": "Relative equity loss of node j increases with distress of active debtors i weighted by exposure relative to j's equity.",
+    "variables": [
+      {
+        "symbol": "h_j",
+        "meaning": "relative equity loss of institution j"
+      },
+      {
+        "symbol": "A_{ij}",
+        "meaning": "exposure of j to i"
+      },
+      {
+        "symbol": "E_j",
+        "meaning": "equity of j"
+      },
+      {
+        "symbol": "\\mathcal A",
+        "meaning": "set of active (newly distressed) nodes"
+      }
+    ]
+  },
+  "limitations": "The 'propagate once' rule is a heuristic; mark-to-market valuation assumptions affect results; and exposures must be known or reconstructed.",
+  "references": [
+    {
+      "title": "DebtRank: Too Central to Fail? Financial Networks, the FED and Systemic Risk",
+      "authors": [
+        "Stefano Battiston",
+        "Michelangelo Puliga",
+        "Rahul Kaushik",
+        "Paolo Tasca",
+        "Guido Caldarelli"
+      ],
+      "type": "article",
+      "year": 2012,
+      "venue": "Scientific Reports",
+      "doi": "10.1038/srep00541",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "systemic importance",
+    "distress propagation",
+    "network centrality"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

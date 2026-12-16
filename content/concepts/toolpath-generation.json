@@ -1,0 +1,65 @@
+{
+  "id": "concept-toolpath-generation",
+  "slug": "toolpath-generation",
+  "name": "Toolpath generation",
+  "aliases": [
+    "CAM toolpath planning"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-manufacturing",
+    "discipline-computational-machining"
+  ],
+  "plainDefinition": "The computer step that works out exactly where a cutting tool or print nozzle should move to make the desired shape.",
+  "scientificDefinition": "Toolpath generation computes ordered tool positions and orientations that sweep the material to be removed or deposited, using offset curves and surfaces, contour-parallel or direction-parallel strategies, adaptive or trochoidal paths that bound tool engagement, and post-processing to machine-specific G-code including kinematic limits.",
+  "purpose": "It turns geometry into executable machine instructions while controlling engagement, scallop height, gouging and cycle time.",
+  "howItWorks": "The stock and target geometry are compared to find regions to machine; offsets of the boundary by the tool radius give contours; step-over is set to meet scallop-height limits; collisions and gouges are checked against the tool and holder; the result is post-processed to G-code.",
+  "whyItMatters": "Toolpaths determine surface finish, tool load and machining time, often more than the machine itself.",
+  "example": "An adaptive clearing path keeps the radial engagement of a 12 mm end mill below 10% so the shop can use full flute length and higher feed without chatter.",
+  "industryIds": [
+    "industry-industrial-manufacturing",
+    "industry-aerospace",
+    "industry-automotive"
+  ],
+  "relatedConceptIds": [
+    "concept-material-removal-rate",
+    "concept-layer-slicing",
+    "concept-computer-aided-process-planning"
+  ],
+  "methodIds": [
+    "method-computational-geometry",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Scallop height for ball-end tool on flat surface",
+    "latex": "h = R - \\sqrt{R^2 - \\left(\\frac{s}{2}\\right)^2}",
+    "description": "Residual cusp height between adjacent passes of a ball-end tool.",
+    "variables": [
+      {
+        "symbol": "h",
+        "meaning": "scallop height"
+      },
+      {
+        "symbol": "R",
+        "meaning": "tool radius"
+      },
+      {
+        "symbol": "s",
+        "meaning": "step-over between passes"
+      }
+    ]
+  },
+  "limitations": "Purely geometric paths ignore dynamics; feeds must be adapted to forces and machine acceleration limits, and five-axis paths can encounter kinematic singularities.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "CAM",
+    "G-code",
+    "offset curves",
+    "adaptive clearing",
+    "scallop"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

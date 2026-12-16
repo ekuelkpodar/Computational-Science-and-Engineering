@@ -1,0 +1,81 @@
+{
+  "id": "concept-manipulator-jacobian",
+  "slug": "manipulator-jacobian",
+  "name": "Manipulator Jacobian",
+  "aliases": [
+    "Geometric Jacobian",
+    "Robot Jacobian"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-robotics",
+    "discipline-computational-kinematics",
+    "discipline-computational-robot-dynamics"
+  ],
+  "plainDefinition": "A matrix that tells you how fast and in which direction a robot's hand moves when each joint turns a little.",
+  "scientificDefinition": "The manipulator (geometric) Jacobian J(q) ∈ ℝ^{6×n} maps joint velocities to the end-effector twist, V = J(q)q̇; by duality its transpose maps end-effector wrenches to joint torques, τ = Jᵀ(q)F.",
+  "purpose": "It is used for velocity control, inverse kinematics iteration, force control, singularity analysis and manipulability measures.",
+  "howItWorks": "Each column is the twist produced by moving one joint at unit speed with others fixed, computed from joint screw axes transformed by preceding joints. Its rank and singular values reveal how well the robot can move or exert force in each direction.",
+  "whyItMatters": "Nearly every Cartesian-space robot controller computes the Jacobian at every control cycle.",
+  "example": "For a planar two-link arm with unit links at θ₁ = 0°, θ₂ = 90°, the Jacobian shows the hand can move freely in both x and y; at θ₂ = 0° it loses the ability to move radially.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-industrial-manufacturing",
+    "industry-healthcare"
+  ],
+  "relatedConceptIds": [
+    "concept-kinematic-singularity",
+    "concept-inverse-kinematics",
+    "concept-forward-kinematics",
+    "concept-impedance-control"
+  ],
+  "methodIds": [
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Velocity and force mapping",
+    "latex": "\\mathcal{V} = J(q)\\dot{q},\\qquad \\tau = J(q)^{\\top}\\mathcal{F}",
+    "description": "Jacobian relations for velocities and statics.",
+    "variables": [
+      {
+        "symbol": "\\mathcal{V}",
+        "meaning": "end-effector twist"
+      },
+      {
+        "symbol": "\\dot q",
+        "meaning": "joint velocities"
+      },
+      {
+        "symbol": "\\tau",
+        "meaning": "joint torques"
+      },
+      {
+        "symbol": "\\mathcal{F}",
+        "meaning": "end-effector wrench"
+      }
+    ]
+  },
+  "limitations": "It is configuration-dependent and must be recomputed continuously; near singularities its inverse becomes ill-conditioned and requires damping or redundancy resolution.",
+  "references": [
+    {
+      "title": "Modern Robotics: Mechanics, Planning, and Control",
+      "authors": [
+        "Kevin M. Lynch",
+        "Frank C. Park"
+      ],
+      "year": 2017,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "differential kinematics",
+    "twist",
+    "wrench",
+    "manipulability"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

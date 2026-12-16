@@ -1,0 +1,94 @@
+{
+  "id": "concept-market-impact",
+  "slug": "market-impact",
+  "name": "Market impact",
+  "aliases": [
+    "price impact"
+  ],
+  "conceptType": "phenomenon",
+  "parentDisciplineIds": [
+    "discipline-computational-market-microstructure",
+    "discipline-econophysics",
+    "discipline-computational-portfolio-optimization"
+  ],
+  "plainDefinition": "The tendency of a large trade to push the price against the trader: buying lifts the price and selling lowers it, making big orders more expensive than the quoted price suggests.",
+  "scientificDefinition": "Market impact is the change in price caused by executing an order, decomposed into a temporary component (immediate liquidity cost that decays) and a permanent component (information revealed to the market). Empirically, the average impact of a metaorder of size Q follows a concave 'square-root law' I ≈ Yσ√(Q/V), with σ daily volatility and V daily volume; in Kyle's model permanent impact is linear in order flow with slope λ.",
+  "purpose": "It is the dominant transaction cost for institutional investors and the key input to execution algorithms and capacity estimates for strategies.",
+  "howItWorks": "Estimate impact from proprietary execution data or public trades by regressing price changes on signed order flow and metaorder size, controlling for volatility and volume. Propagator models describe impact as a decaying kernel convolved with past order flow, consistent with long-memory order signs. Kyle (1985) derives linear impact from strategic trading by an informed insider against noise traders and market makers.",
+  "whyItMatters": "Ignoring impact makes backtested strategies look far more profitable than they can be at scale, and impact feedback can amplify fire sales in crises.",
+  "example": "Under the square-root law, buying 4% of daily volume in a stock with 2% daily volatility costs on the order of 0.4% (with Y ≈ 1), and quadrupling the size only doubles the cost per share.",
+  "industryIds": [
+    "industry-investment-management",
+    "industry-financial-services"
+  ],
+  "relatedConceptIds": [
+    "concept-limit-order-book",
+    "concept-optimal-execution",
+    "concept-bid-ask-spread",
+    "concept-hawkes-process"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Square-root impact law",
+    "latex": "\\mathcal I(Q) \\approx Y\\,\\sigma\\,\\sqrt{\\frac{Q}{V}}",
+    "description": "Average price impact of a metaorder grows with the square root of its size relative to daily volume.",
+    "variables": [
+      {
+        "symbol": "Q",
+        "meaning": "metaorder size"
+      },
+      {
+        "symbol": "V",
+        "meaning": "daily traded volume"
+      },
+      {
+        "symbol": "\\sigma",
+        "meaning": "daily volatility"
+      },
+      {
+        "symbol": "Y",
+        "meaning": "dimensionless constant of order one"
+      }
+    ]
+  },
+  "limitations": "Impact is noisy and hard to measure without proprietary data, varies across assets and regimes, and models assume other traders do not react strategically to the observed footprint.",
+  "references": [
+    {
+      "title": "Continuous Auctions and Insider Trading",
+      "authors": [
+        "Albert S. Kyle"
+      ],
+      "type": "article",
+      "year": 1985,
+      "venue": "Econometrica",
+      "doi": "10.2307/1913210",
+      "peerReviewed": true
+    },
+    {
+      "title": "Trades, Quotes and Prices: Financial Markets Under the Microscope",
+      "authors": [
+        "Jean-Philippe Bouchaud",
+        "Julius Bonart",
+        "Jonathan Donier",
+        "Martin Gould"
+      ],
+      "type": "book",
+      "year": 2018,
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "price impact",
+    "square-root law",
+    "Kyle lambda",
+    "transaction cost",
+    "liquidity"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

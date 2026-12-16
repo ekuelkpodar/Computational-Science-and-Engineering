@@ -1,0 +1,251 @@
+{
+  "id": "discipline-computational-spatial-omics",
+  "slug": "computational-spatial-omics",
+  "name": "Computational spatial omics",
+  "aliases": [
+    "Spatial transcriptomics analysis",
+    "Spatially resolved omics"
+  ],
+  "primaryCategoryId": "category-12",
+  "categoryIds": [
+    "category-12"
+  ],
+  "summary": "Computational spatial omics analyzes molecular measurements that keep their position in tissue, mapping where genes, proteins and cell types are located and how neighboring cells interact.",
+  "beginnerExplanation": "Standard sequencing grinds tissue into a soup, so you learn what molecules are present but not where they were. Spatial omics keeps the map: it measures gene activity spot by spot across a thin tissue slice, like taking a census that records each household's address. Computational spatial omics turns these measurements into maps of cell types, finds genes that form patterns across the tissue, and studies which cells sit next to each other — for example, immune cells surrounding a tumor.",
+  "technicalExplanation": "Spatial technologies fall into sequencing-based capture (Visium, Slide-seq, Stereo-seq), with spots of varying size that mix several cells, and imaging-based in situ methods (MERFISH, seqFISH, Xenium, CosMx, CODEX/IMC for proteins) that resolve single cells but measure targeted panels. Analysis begins with image registration and, for imaging data, cell segmentation (Cellpose, Baysor) and transcript assignment. Spot-based data require cell-type deconvolution, which models each spot's counts as a mixture of single-cell reference profiles (cell2location, RCTD, SPOTlight) or uses optimal-transport mapping (Tangram). Spatially variable genes are detected with Gaussian-process models (SpatialDE), Moran's I or nonparametric tests; spatial domains are found by clustering with spatial smoothing (BayesSpace, graph neural networks). Neighborhood enrichment, ligand–receptor co-localization and cell–cell communication inference use spatial graphs built from Delaunay triangulation or k-nearest neighbors. Alignment of serial sections builds 3D atlases. Challenges include low capture efficiency, segmentation errors, lateral diffusion of transcripts, panel selection bias and the scale of subcellular imaging data.",
+  "studies": "The spatial distribution of transcripts, proteins and other molecules within intact tissues, the organization of cell types into niches and domains, and spatially dependent cell–cell interactions.",
+  "uses": [
+    "Mapping cell types within tumors and their microenvironments",
+    "Finding genes with spatially patterned expression",
+    "Defining anatomical domains in brain and developmental tissues",
+    "Inferring ligand–receptor signaling between neighboring cells",
+    "Building 3D molecular atlases from serial sections"
+  ],
+  "problemsSolved": [
+    "Resolving cell-type mixtures within multi-cell capture spots",
+    "Separating spatial patterns from noise and sampling sparsity",
+    "Segmenting cells and assigning transcripts in dense tissue images",
+    "Aligning spatial data to histology and reference atlases"
+  ],
+  "buildIdeas": [
+    "A Moran's I scan for spatially variable genes on a public Visium dataset",
+    "A non-negative least squares deconvolution of spots using a single-cell reference",
+    "A neighborhood enrichment analysis of immune cells in a tumor section",
+    "An interactive viewer overlaying gene expression on an H&E image"
+  ],
+  "inputs": [
+    "Spatial count matrices with spot or cell coordinates",
+    "Histology and fluorescence images",
+    "Single-cell RNA-seq reference atlases",
+    "Gene and protein panel definitions"
+  ],
+  "outputs": [
+    "Cell-type proportion maps",
+    "Spatially variable gene lists",
+    "Spatial domains and niches",
+    "Cell–cell communication networks",
+    "Registered 2D and 3D tissue atlases"
+  ],
+  "howItWorks": {
+    "inputs": "Molecular counts tied to x–y coordinates, accompanying tissue images and single-cell references.",
+    "model": "Spatial statistics, mixture models for deconvolution, Gaussian processes and spatial neighbor graphs.",
+    "processing": "Segmentation and registration, normalization, deconvolution, spatial pattern detection, domain clustering and interaction analysis.",
+    "outputs": "Annotated tissue maps showing which cells and programs are where and how neighborhoods differ across conditions."
+  },
+  "conceptIds": [
+    "concept-cell-type-deconvolution",
+    "concept-spatially-variable-gene",
+    "concept-spatial-autocorrelation",
+    "concept-image-registration",
+    "concept-cell-cell-communication-inference",
+    "concept-gaussian-process"
+  ],
+  "mathematicalFoundationIds": [
+    "math-statistics",
+    "math-linear-algebra",
+    "math-probability-theory",
+    "math-optimization-theory"
+  ],
+  "algorithms": [
+    "Non-negative least squares and Bayesian deconvolution",
+    "Gaussian-process spatial variance tests",
+    "Spatially smoothed clustering",
+    "Optimal-transport cell mapping",
+    "Delaunay neighbor-graph enrichment"
+  ],
+  "models": [
+    "Negative-binomial mixture model of spot counts",
+    "Gaussian-process spatial covariance model",
+    "Hidden Markov random field for spatial domains"
+  ],
+  "methodIds": [
+    "method-spatial-modeling",
+    "method-statistical-inference",
+    "method-machine-learning",
+    "method-network-modeling"
+  ],
+  "industries": [
+    {
+      "id": "industry-healthcare",
+      "explanation": "Pathology research uses spatial maps of tumor–immune interactions to explain why some patients respond to immunotherapy."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Drug developers locate target expression and drug effects within tissue compartments, such as fibrotic niches."
+    },
+    {
+      "id": "industry-biotechnology",
+      "explanation": "Spatial platform vendors depend on segmentation and deconvolution algorithms to turn raw images into interpretable data."
+    },
+    {
+      "id": "industry-scientific-research",
+      "explanation": "Atlas projects such as the Human BioMolecular Atlas Program build spatial reference maps of organs."
+    }
+  ],
+  "applications": [
+    "Tumor microenvironment mapping",
+    "Brain region and cortical layer atlases",
+    "Embryonic development spatial atlases",
+    "Spatial biomarker discovery in pathology"
+  ],
+  "toolIds": [
+    "tool-scanpy",
+    "tool-seurat",
+    "tool-python",
+    "tool-scikit-image",
+    "tool-pytorch"
+  ],
+  "datasets": [
+    "10x Genomics public Visium datasets",
+    "Allen Brain Cell Atlas spatial data",
+    "HuBMAP data portal",
+    "Human Tumor Atlas Network"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-single-cell-biology",
+      "explanation": "Single-cell references are essential to deconvolve and annotate spatial data."
+    },
+    {
+      "id": "discipline-computational-transcriptomics",
+      "explanation": "Spatial methods inherit count normalization and differential expression methods from transcriptomics."
+    },
+    {
+      "id": "discipline-spatial-statistics",
+      "explanation": "Spatial autocorrelation and Gaussian-process models come from spatial statistics."
+    },
+    {
+      "id": "discipline-computational-pathology",
+      "explanation": "Histology image analysis and spatial omics are increasingly combined in digital pathology."
+    },
+    {
+      "id": "discipline-computational-developmental-biology",
+      "explanation": "Spatial gene-expression patterns are central data for understanding pattern formation in development."
+    }
+  ],
+  "prerequisites": [
+    "Single-cell RNA-seq analysis",
+    "Spatial statistics basics",
+    "Image processing",
+    "Programming in Python or R"
+  ],
+  "prerequisiteIds": [
+    "math-statistics",
+    "discipline-computational-single-cell-biology"
+  ],
+  "limitations": [
+    "Sequencing-based spots mix several cells, so cell-level conclusions depend on deconvolution assumptions.",
+    "Imaging-based methods measure only preselected gene panels, biasing discovery toward known genes.",
+    "Cell segmentation errors propagate into misassigned transcripts and spurious co-expression.",
+    "Two-dimensional sections capture only a slice of three-dimensional tissue architecture."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Spatial omics data scientist",
+    "Computational pathologist",
+    "Single-cell and spatial bioinformatician"
+  ],
+  "computationalRequirements": "Spot-based datasets fit on a workstation, but subcellular imaging platforms produce hundreds of gigabytes per slide and need GPUs for segmentation.",
+  "learningResources": [
+    {
+      "title": "Squidpy documentation",
+      "type": "documentation",
+      "provider": "scverse"
+    },
+    {
+      "title": "Seurat spatial vignettes",
+      "type": "tutorial",
+      "provider": "Satija Lab"
+    }
+  ],
+  "references": [
+    {
+      "title": "Visualization and analysis of gene expression in tissue sections by spatial transcriptomics",
+      "authors": [
+        "Patrik L. Ståhl",
+        "Fredrik Salmén",
+        "Joakim Lundeberg",
+        "Jonas Frisén"
+      ],
+      "year": 2016,
+      "type": "article",
+      "venue": "Science",
+      "doi": "10.1126/science.aaf2403",
+      "peerReviewed": true
+    },
+    {
+      "title": "SpatialDE: identification of spatially variable genes",
+      "authors": [
+        "Valentine Svensson",
+        "Sarah A. Teichmann",
+        "Oliver Stegle"
+      ],
+      "year": 2018,
+      "type": "article",
+      "venue": "Nature Methods",
+      "doi": "10.1038/nmeth.4636",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Moran's I for a gene",
+      "latex": "I = \\frac{N}{W}\\,\\frac{\\sum_{i}\\sum_{j} w_{ij}(x_i-\\bar{x})(x_j-\\bar{x})}{\\sum_i (x_i-\\bar{x})^2}",
+      "description": "Spatial autocorrelation of expression across N spots with neighbor weights w_ij; values near +1 indicate that neighboring locations have similar expression.",
+      "variables": [
+        {
+          "symbol": "x_i",
+          "meaning": "expression at location i"
+        },
+        {
+          "symbol": "w_{ij}",
+          "meaning": "spatial weight between locations i and j"
+        },
+        {
+          "symbol": "W",
+          "meaning": "sum of all weights"
+        },
+        {
+          "symbol": "N",
+          "meaning": "number of locations"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-statistical",
+    "engine-machine-learning",
+    "engine-visualization"
+  ],
+  "keywords": [
+    "spatial transcriptomics",
+    "Visium",
+    "MERFISH",
+    "deconvolution",
+    "tissue architecture",
+    "cell niches"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

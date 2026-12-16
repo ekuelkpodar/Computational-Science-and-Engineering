@@ -1,0 +1,73 @@
+{
+  "id": "concept-peak-calling",
+  "slug": "peak-calling",
+  "name": "Peak calling",
+  "aliases": [
+    "Enrichment detection"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-epigenomics"
+  ],
+  "plainDefinition": "Scanning genome-wide sequencing signals to find the places where reads pile up far more than expected by chance, marking where a protein binds or DNA is open.",
+  "scientificDefinition": "Peak calling identifies genomic intervals with significant enrichment of ChIP-seq, ATAC-seq or CUT&RUN read density relative to a control or background model — commonly a local Poisson or negative-binomial distribution — reporting peak locations, summits, fold enrichment and FDR-adjusted significance.",
+  "purpose": "It converts raw read alignments into discrete regulatory elements and binding sites for downstream motif, differential and integrative analysis.",
+  "howItWorks": "Reads are shifted or extended to fragment centers; a sliding window counts tags; the expected count from input DNA or genome background is estimated using local windows to capture biases; windows with Poisson p-values below a threshold are merged into peaks, and empirical FDR is estimated by swapping treatment and control.",
+  "whyItMatters": "Peak sets define the enhancer and promoter catalogs used to interpret noncoding variants and cell-type regulation.",
+  "example": "MACS2 calls about 60,000 accessible-chromatin peaks in an ATAC-seq library from CD4+ T cells, many overlapping known immune enhancers.",
+  "industryIds": [
+    "industry-biotechnology",
+    "industry-pharmaceuticals"
+  ],
+  "relatedConceptIds": [
+    "concept-chromatin-accessibility",
+    "concept-false-discovery-rate",
+    "concept-sequencing-coverage"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Local Poisson enrichment test",
+    "latex": "P(X\\ge k)=1-\\sum_{i=0}^{k-1}\\frac{\\lambda_{\\mathrm{local}}^i e^{-\\lambda_{\\mathrm{local}}}}{i!},\\quad \\lambda_{\\mathrm{local}}=\\max(\\lambda_{\\mathrm{BG}},\\lambda_{1k},\\lambda_{10k})",
+    "description": "Probability of observing at least k reads in a window given the largest of genome-wide and local background rates, as in MACS.",
+    "variables": [
+      {
+        "symbol": "k",
+        "meaning": "observed read count"
+      },
+      {
+        "symbol": "\\lambda_{\\mathrm{local}}",
+        "meaning": "local expected count"
+      }
+    ]
+  },
+  "limitations": "Broad histone marks are poorly captured by narrow-peak models, thresholds are arbitrary, and peak calls depend on sequencing depth, antibody quality and control availability.",
+  "references": [
+    {
+      "title": "Model-based Analysis of ChIP-Seq (MACS)",
+      "authors": [
+        "Yong Zhang",
+        "Tao Liu",
+        "Clifford A. Meyer",
+        "X. Shirley Liu"
+      ],
+      "year": 2008,
+      "type": "article",
+      "venue": "Genome Biology",
+      "doi": "10.1186/gb-2008-9-9-r137",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "MACS2",
+    "ChIP-seq",
+    "ATAC-seq",
+    "enrichment"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,158 @@
+{
+  "id": "industry-legal-services",
+  "number": 30,
+  "slug": "legal-services",
+  "name": "Legal services",
+  "icon": "Scale",
+  "overview": "Legal services advise clients, draft and negotiate instruments, conduct litigation and ensure regulatory compliance. The work is text-intensive and precedent-bound, which makes it a natural domain for computation: retrieval and classification over case law and contracts, technology-assisted review that finds relevant documents in large evidence sets with measurable recall, citation-network analysis that identifies which authorities actually govern, rule formalization for compliance checking, and quantitative analysis of case outcomes and settlement value. Professional duties of accuracy and confidentiality constrain what tools may be used and demand verifiable, source-linked outputs.",
+  "problems": [
+    "Finding the authorities and documents that matter in very large corpora",
+    "Reviewing discovery sets at proportionate cost while meeting recall obligations",
+    "Extracting and comparing obligations, dates and risk clauses across contract portfolios",
+    "Checking whether processes and products comply with layered regulation",
+    "Estimating case outcomes, duration and settlement ranges",
+    "Preventing fabricated or unsupported citations in generated text"
+  ],
+  "datasets": [
+    "Published court opinions with citation metadata",
+    "Statutes, regulations and legislative histories",
+    "Contract corpora with clause annotations",
+    "Docket records with filing dates, motions and outcomes",
+    "Discovery document collections with reviewer coding decisions",
+    "Regulatory guidance and enforcement action records"
+  ],
+  "models": [
+    "Information retrieval models (BM25, dense embeddings, hybrid retrieval)",
+    "Clause and entity extraction models for contracts",
+    "Active-learning classifiers for technology-assisted review",
+    "Citation network models with authority and precedent-strength measures",
+    "Survival models for case duration and settlement timing",
+    "Rule-based and logic-programming representations of regulatory requirements"
+  ],
+  "methodIds": [
+    "method-knowledge-representation",
+    "method-machine-learning",
+    "method-network-modeling",
+    "method-statistical-inference",
+    "method-information-theory",
+    "method-constraint-programming"
+  ],
+  "toolIds": [
+    "tool-spacy",
+    "tool-hugging-face-transformers",
+    "tool-scikit-learn",
+    "tool-networkx",
+    "tool-neo4j",
+    "tool-rdflib",
+    "tool-duckdb",
+    "tool-statsmodels"
+  ],
+  "implementationIdeas": [
+    "Build a hybrid retrieval system over a public case law corpus and evaluate it with graded relevance judgments",
+    "Train a clause classifier on annotated contracts and measure per-clause precision and recall",
+    "Construct a citation network of court opinions and compute authority measures and overruling paths",
+    "Encode a small regulatory rule set in a logic programming framework and test it against scenario facts"
+  ],
+  "researchOpportunities": [
+    "Retrieval and generation systems with verifiable source grounding that make unsupported citations detectable",
+    "Statistically defensible recall estimation for technology-assisted review protocols",
+    "Formal representations of regulation that stay synchronized with amended text",
+    "Measuring and mitigating bias in outcome-prediction tools used in legal decision support"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-government",
+      "explanation": "Legislation and regulation originate in government, and compliance analytics mirror the rule structures agencies publish."
+    },
+    {
+      "id": "industry-banking",
+      "explanation": "Financial regulation, sanctions screening and contract volume make banks among the heaviest consumers of legal analytics."
+    },
+    {
+      "id": "industry-insurance",
+      "explanation": "Claims litigation and policy wording analysis connect legal analytics to insurance reserving and coverage disputes."
+    },
+    {
+      "id": "industry-artificial-intelligence",
+      "explanation": "Language models are reshaping drafting and research workflows while raising accuracy, privilege and confidentiality questions."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-legal-services-legal-research-retrieval",
+      "title": "Legal research and authority retrieval",
+      "disciplineId": "discipline-information-retrieval",
+      "explanation": "Legal questions are answered by locating a small set of governing authorities among millions of documents, which is precisely the ranked-retrieval problem information retrieval formalizes and evaluates.",
+      "description": "Indexes case law, statutes and secondary sources, combines lexical and semantic retrieval, and ranks results with jurisdiction and currency filters so that each answer links to verifiable sources.",
+      "method": "Hybrid lexical and dense retrieval with reranking and jurisdictional filtering",
+      "methodIds": ["method-information-theory", "method-machine-learning", "method-knowledge-representation"],
+      "inputs": ["Case law and statutory corpora", "Citation and treatment metadata", "Query text and jurisdiction scope", "Relevance judgments for evaluation"],
+      "outputs": ["Ranked authority lists with citations", "Passage-level supporting excerpts", "Retrieval quality metrics"],
+      "toolIds": ["tool-hugging-face-transformers", "tool-duckdb", "tool-spacy"]
+    },
+    {
+      "id": "application-legal-services-ediscovery",
+      "title": "Technology-assisted review in discovery",
+      "disciplineId": "discipline-computational-legal-analytics",
+      "explanation": "Discovery obligations require finding responsive documents with defensible completeness, and legal analytics supplies the active-learning and statistical sampling protocols courts have accepted.",
+      "description": "Trains classifiers from reviewer decisions in an active-learning loop, prioritizes documents for review, and estimates recall and precision from statistically valid control samples.",
+      "method": "Active-learning classification with statistical recall estimation from control sets",
+      "methodIds": ["method-machine-learning", "method-statistical-inference"],
+      "inputs": ["Document collection with text and metadata", "Reviewer responsiveness coding", "Control and validation samples", "Review budget"],
+      "outputs": ["Prioritized review queues", "Estimated recall and precision with intervals", "Defensibility documentation"],
+      "toolIds": ["tool-scikit-learn", "tool-hugging-face-transformers", "tool-statsmodels"]
+    },
+    {
+      "id": "application-legal-services-contract-analytics",
+      "title": "Contract clause extraction and portfolio analysis",
+      "disciplineId": "discipline-computational-semantics",
+      "explanation": "Obligations and risks are expressed in language whose meaning must be mapped to structured fields, which computational semantics does through clause typing and relation extraction.",
+      "description": "Extracts parties, dates, renewal terms, liability caps and change-of-control clauses across a contract portfolio, normalizes them into comparable fields and flags deviations from playbook positions.",
+      "method": "Clause classification and span extraction with normalization to a structured schema",
+      "methodIds": ["method-machine-learning", "method-knowledge-representation", "method-statistical-inference"],
+      "inputs": ["Contract documents", "Annotated clause training examples", "Playbook standard positions", "Entity and date reference data"],
+      "outputs": ["Structured contract field data", "Deviation and risk flags", "Portfolio obligation summaries"],
+      "toolIds": ["tool-spacy", "tool-hugging-face-transformers", "tool-duckdb"]
+    },
+    {
+      "id": "application-legal-services-citation-networks",
+      "title": "Precedent and citation network analysis",
+      "disciplineId": "discipline-computational-jurisprudence",
+      "explanation": "The weight of a decision depends on how later courts have treated it, and jurisprudence analysis measures that through the structure of the citation network rather than a document in isolation.",
+      "description": "Builds a directed citation graph with treatment labels, computes authority and influence measures, and traces chains of overruling or distinguishing to show whether a case remains good law.",
+      "method": "Citation graph construction with centrality, community and treatment-path analysis",
+      "methodIds": ["method-network-modeling", "method-knowledge-representation", "method-statistical-inference"],
+      "inputs": ["Opinion citation edges", "Treatment classifications", "Court hierarchy and dates", "Topic classifications"],
+      "outputs": ["Authority and influence rankings", "Doctrinal clusters", "Negative treatment chains"],
+      "toolIds": ["tool-networkx", "tool-neo4j", "tool-igraph"]
+    },
+    {
+      "id": "application-legal-services-compliance-rules",
+      "title": "Regulatory rule formalization and compliance checking",
+      "disciplineId": "discipline-computational-compliance",
+      "explanation": "Compliance requires applying many interacting rules to concrete facts, which is reliable only when the rules are formalized so that an engine can derive obligations and detect conflicts.",
+      "description": "Encodes regulatory requirements as logical rules linked to source provisions, evaluates product or process descriptions against them, and reports obligations, gaps and rule conflicts with citations.",
+      "method": "Logic-based rule representation with automated reasoning over fact descriptions",
+      "methodIds": ["method-knowledge-representation", "method-constraint-programming", "method-symbolic-computation"],
+      "inputs": ["Regulatory text and provision structure", "Formalized rule encodings", "Entity and process fact descriptions", "Jurisdiction scope"],
+      "outputs": ["Applicable obligation lists", "Compliance gap and conflict reports", "Traceability to source provisions"],
+      "toolIds": ["tool-rdflib", "tool-owlready2", "tool-z3"]
+    },
+    {
+      "id": "application-legal-services-outcome-analytics",
+      "title": "Case outcome and settlement analytics",
+      "disciplineId": "discipline-computational-law",
+      "explanation": "Litigation decisions depend on expected duration, cost and outcome, which computational law estimates from docket histories while being explicit about selection effects.",
+      "description": "Models time to resolution and outcome probabilities from docket and case features, producing expected value ranges to inform settlement and budget decisions with stated uncertainty.",
+      "method": "Survival and classification modeling of docket outcomes with selection-bias analysis",
+      "methodIds": ["method-statistical-inference", "method-machine-learning", "method-causal-inference"],
+      "inputs": ["Docket histories and case characteristics", "Court, judge and jurisdiction metadata", "Outcome and settlement records", "Cost and fee data"],
+      "outputs": ["Duration and outcome probability estimates", "Expected cost and value ranges", "Driver analysis with caveats"],
+      "toolIds": ["tool-statsmodels", "tool-lightgbm", "tool-r"]
+    }
+  ],
+  "keywords": ["legal research", "e-discovery", "contract analytics", "citation networks", "compliance", "legal informatics"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

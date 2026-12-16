@@ -1,0 +1,65 @@
+{
+  "id": "concept-dc-power-flow",
+  "slug": "dc-power-flow",
+  "name": "DC power-flow approximation",
+  "aliases": [
+    "DC load flow",
+    "Linearized power flow"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-electrical-grid-modeling",
+    "discipline-computational-energy-systems-optimization",
+    "discipline-computational-energy-economics"
+  ],
+  "plainDefinition": "A simplified, straight-line version of the grid's power-flow equations that ignores voltage changes and losses, making it fast enough for markets and planning studies with many scenarios.",
+  "scientificDefinition": "The DC power flow linearizes the AC equations assuming flat voltage magnitudes (1 p.u.), small angle differences (sin θ ≈ θ) and negligible resistance, giving P = B′θ for real power only; flows are linear in injections through power transfer distribution factors (PTDFs).",
+  "purpose": "It provides fast, convex network constraints for market clearing, unit commitment, transmission planning and contingency screening.",
+  "howItWorks": "Construct B′ from branch reactances, remove the slack bus row and column, and solve B′θ = P for angles. Line flows equal (θ_i − θ_k)/x_ik. Precomputing PTDFs gives each line flow as a weighted sum of nodal injections, so flow limits become linear constraints in optimization problems.",
+  "whyItMatters": "Locational marginal pricing in many electricity markets and most large planning models rely on DC network representations for tractability.",
+  "example": "A PTDF of 0.3 for bus A on line L means that each additional 100 MW injected at A (withdrawn at the reference) adds 30 MW to line L.",
+  "industryIds": [
+    "industry-electricity",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-power-flow-equations",
+    "concept-locational-marginal-price",
+    "concept-n-1-security-criterion",
+    "concept-optimal-power-flow"
+  ],
+  "methodIds": [
+    "method-linear-algebra",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "DC power flow",
+    "latex": "\\mathbf{P} = B'\\boldsymbol{\\theta}, \\qquad f_{ik} = \\frac{\\theta_i - \\theta_k}{x_{ik}}",
+    "description": "Linear relation between real power injections and bus angles, and resulting branch flows.",
+    "variables": [
+      {
+        "symbol": "B'",
+        "meaning": "susceptance matrix built from branch reactances"
+      },
+      {
+        "symbol": "\\boldsymbol{\\theta}",
+        "meaning": "bus voltage angles"
+      },
+      {
+        "symbol": "x_{ik}",
+        "meaning": "branch reactance"
+      }
+    ]
+  },
+  "limitations": "It ignores reactive power, voltage limits and losses, and can misestimate flows in networks with high R/X ratios such as distribution systems or under heavy loading.",
+  "difficulty": "intermediate",
+  "keywords": [
+    "PTDF",
+    "linearization",
+    "market clearing",
+    "transmission planning"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

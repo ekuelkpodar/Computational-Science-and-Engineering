@@ -1,0 +1,75 @@
+{
+  "id": "concept-particle-mesh-ewald",
+  "slug": "particle-mesh-ewald",
+  "name": "Particle mesh Ewald",
+  "aliases": [
+    "PME",
+    "Ewald summation"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-molecular-dynamics",
+    "discipline-computational-biochemistry"
+  ],
+  "plainDefinition": "A fast way to calculate the electric forces between all charged atoms in a periodic simulation, splitting the work into a nearby part done directly and a far-away part done with Fourier transforms on a grid.",
+  "scientificDefinition": "Particle mesh Ewald (PME) evaluates periodic Coulomb sums by Ewald splitting into a short-range real-space sum with screened (erfc) interactions and a smooth long-range reciprocal-space sum, where charges are interpolated onto a grid with B-splines and the reciprocal sum is computed with fast Fourier transforms, reducing cost from O(N²) to O(N log N).",
+  "purpose": "Accurate long-range electrostatics is essential for simulations of charged biomolecules, ionic liquids and electrolytes, and PME made it affordable.",
+  "howItWorks": "A splitting parameter β divides the interaction; the real-space part is truncated at a cutoff (≈1 nm). Charges are spread onto a 3D mesh using cardinal B-splines, the mesh is Fourier transformed, multiplied by the influence function, and inverse transformed to obtain potentials and forces interpolated back to atoms. Grid spacing and spline order control accuracy. Variants include smooth PME, P3M and LJ-PME for dispersion.",
+  "whyItMatters": "Truncated electrostatics produce artifacts in protein structure, membrane properties and ion distributions that PME avoids.",
+  "example": "In a GROMACS simulation of a DNA duplex in salt water, PME with 0.12 nm grid spacing provides stable helix structure that cutoff electrostatics distort.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-biotechnology",
+    "industry-materials-science"
+  ],
+  "relatedConceptIds": [
+    "concept-periodic-boundary-conditions",
+    "concept-force-field",
+    "concept-electrical-double-layer"
+  ],
+  "methodIds": [
+    "method-molecular-simulation",
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Ewald splitting of the Coulomb interaction",
+    "latex": "\\frac{1}{r} = \\frac{\\mathrm{erfc}(\\beta r)}{r} + \\frac{\\mathrm{erf}(\\beta r)}{r}",
+    "description": "The first term is short-ranged and summed in real space; the second is smooth and summed in reciprocal space via FFT.",
+    "variables": [
+      {
+        "symbol": "\\beta",
+        "meaning": "Ewald splitting parameter"
+      },
+      {
+        "symbol": "\\mathrm{erfc},\\mathrm{erf}",
+        "meaning": "complementary error function and error function"
+      }
+    ]
+  },
+  "limitations": "PME imposes periodicity artifacts on non-periodic or charged systems (requiring neutralizing backgrounds and corrections), and its FFT communication limits parallel scaling on very many processors.",
+  "references": [
+    {
+      "title": "Particle mesh Ewald: an N·log(N) method for Ewald sums in large systems",
+      "authors": [
+        "Tom Darden",
+        "Darrin York",
+        "Lee Pedersen"
+      ],
+      "year": 1993,
+      "type": "article",
+      "venue": "The Journal of Chemical Physics",
+      "doi": "10.1063/1.464397",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "PME",
+    "Ewald summation",
+    "long-range electrostatics",
+    "FFT"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

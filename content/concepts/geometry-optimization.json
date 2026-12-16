@@ -1,0 +1,77 @@
+{
+  "id": "concept-geometry-optimization",
+  "slug": "geometry-optimization",
+  "name": "Geometry optimization",
+  "aliases": [
+    "structure optimization",
+    "energy minimization"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-molecular-chemistry",
+    "discipline-computational-quantum-chemistry",
+    "discipline-molecular-modeling",
+    "discipline-computational-organic-chemistry"
+  ],
+  "plainDefinition": "Automatically adjusting the positions of a molecule's atoms, step by step, until the forces on them vanish and the structure reaches the bottom of an energy valley.",
+  "scientificDefinition": "Geometry optimization is the numerical search for stationary points of the potential energy surface — usually local minima — using energy gradients (forces) and approximate or exact Hessians in quasi-Newton schemes, typically expressed in redundant internal coordinates.",
+  "purpose": "It produces the equilibrium structures on which energies, spectra and properties are computed, and is the first step in almost every molecular calculation.",
+  "howItWorks": "At each step the code computes the energy and gradient, updates an approximate Hessian (e.g. by BFGS), and takes a step toward lower energy, often with a trust radius or line search. Convergence criteria on maximum force, RMS force and displacement are checked. Saddle-point variants (eigenvector following, partitioned rational function optimization) climb along one Hessian mode to find transition states. A frequency calculation then confirms the nature of the stationary point.",
+  "whyItMatters": "An unoptimized or wrongly optimized structure gives wrong energies and properties; comparing energies of unrelaxed structures is a common source of error.",
+  "example": "Optimizing the chair conformer of cyclohexane from a rough sketch with DFT converges in a few dozen steps to C–C bonds of about 1.53 Å and confirms all real vibrational frequencies.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-chemicals",
+    "industry-materials-science"
+  ],
+  "relatedConceptIds": [
+    "concept-potential-energy-surface",
+    "concept-vibrational-normal-mode-analysis",
+    "concept-conformational-analysis"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Quasi-Newton step",
+    "latex": "\\Delta\\mathbf{x} = -\\mathbf{B}^{-1}\\,\\mathbf{g}",
+    "description": "The step is the approximate Hessian inverse times the negative gradient; B is updated each iteration from gradient changes.",
+    "variables": [
+      {
+        "symbol": "\\Delta\\mathbf{x}",
+        "meaning": "geometry step"
+      },
+      {
+        "symbol": "\\mathbf{B}",
+        "meaning": "approximate Hessian"
+      },
+      {
+        "symbol": "\\mathbf{g}",
+        "meaning": "energy gradient (negative force)"
+      }
+    ]
+  },
+  "limitations": "Optimizers find only the nearest local minimum, so global structure requires conformer searches; flat surfaces, floppy molecules and numerical noise in the gradient (e.g. from coarse DFT grids) cause slow or false convergence.",
+  "references": [
+    {
+      "title": "Introduction to Computational Chemistry",
+      "authors": [
+        "Frank Jensen"
+      ],
+      "year": 2017,
+      "type": "book",
+      "publisher": "Wiley"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "energy minimization",
+    "BFGS",
+    "stationary point",
+    "internal coordinates"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

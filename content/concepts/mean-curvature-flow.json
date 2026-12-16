@@ -1,0 +1,82 @@
+{
+  "id": "concept-mean-curvature-flow",
+  "slug": "mean-curvature-flow",
+  "name": "Mean curvature flow",
+  "aliases": [
+    "Curvature flow"
+  ],
+  "conceptType": "equation",
+  "parentDisciplineIds": [
+    "discipline-computational-differential-geometry"
+  ],
+  "plainDefinition": "A process that smooths a surface by moving each point inward or outward in proportion to how curved the surface is there, like a soap film relaxing.",
+  "scientificDefinition": "Mean curvature flow evolves a hypersurface by ∂x/∂t = −H n, where H is the mean curvature and n the unit normal, which is equivalent to ∂x/∂t = Δ_M x with the Laplace–Beltrami operator of the evolving surface; it is the L²-gradient flow of surface area.",
+  "purpose": "It is used for mesh denoising and fairing, image segmentation via level sets, and modeling grain-boundary motion and interface evolution in materials.",
+  "howItWorks": "On meshes, implicit time stepping solves (M − τL)x^{n+1} = M x^n with the cotangent Laplacian L and mass matrix M, recomputed each step, giving stable smoothing with large steps. In level-set form, the surface is the zero set of a function φ evolved by φ_t = |∇φ| div(∇φ/|∇φ|) on a grid, handling topology changes automatically.",
+  "whyItMatters": "It provides a principled, geometry-aware smoothing operator and models many physical interface motions driven by surface tension.",
+  "example": "A noisy 3D scan of a sculpture is smoothed by a few implicit mean-curvature-flow steps, removing scanner noise while the large-scale shape changes little; a sphere under the same flow shrinks uniformly and vanishes in finite time.",
+  "industryIds": [
+    "industry-media-and-entertainment",
+    "industry-materials-science",
+    "industry-healthcare"
+  ],
+  "relatedConceptIds": [
+    "concept-cotangent-laplacian",
+    "concept-gaussian-curvature",
+    "concept-heat-equation"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Mean curvature flow",
+    "latex": "\\frac{\\partial \\mathbf{x}}{\\partial t} = -H\\,\\mathbf{n} = \\Delta_{M(t)} \\mathbf{x}",
+    "description": "Points move along the normal with speed equal to the mean curvature; the second form uses the surface Laplacian of the position.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{x}",
+        "meaning": "surface position"
+      },
+      {
+        "symbol": "H",
+        "meaning": "mean curvature"
+      },
+      {
+        "symbol": "\\mathbf{n}",
+        "meaning": "unit normal"
+      },
+      {
+        "symbol": "\\Delta_{M(t)}",
+        "meaning": "Laplace–Beltrami operator of the evolving surface"
+      }
+    ]
+  },
+  "limitations": "The flow develops singularities (necks pinch, surfaces shrink to points), shrinks volume unless corrected, and explicit schemes need tiny time steps; mesh-based implementations degrade as triangles distort.",
+  "references": [
+    {
+      "title": "Implicit fairing of irregular meshes using diffusion and curvature flow",
+      "authors": [
+        "Mathieu Desbrun",
+        "Mark Meyer",
+        "Peter Schröder",
+        "Alan H. Barr"
+      ],
+      "year": 1999,
+      "type": "article",
+      "venue": "Proceedings of SIGGRAPH 99",
+      "peerReviewed": true,
+      "doi": "10.1145/311535.311576"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "mesh smoothing",
+    "level set",
+    "geometric flow",
+    "fairing"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

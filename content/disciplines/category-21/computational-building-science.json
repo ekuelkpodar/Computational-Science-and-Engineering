@@ -1,0 +1,302 @@
+{
+  "id": "discipline-computational-building-science",
+  "slug": "computational-building-science",
+  "name": "Computational building science",
+  "aliases": [
+    "Computational building physics",
+    "Building physics simulation",
+    "Hygrothermal building simulation"
+  ],
+  "primaryCategoryId": "category-21",
+  "categoryIds": [
+    "category-21"
+  ],
+  "summary": "Computational building science simulates heat, air and moisture transport through building envelopes and indoor spaces to prevent condensation, mold and decay and to reduce energy losses.",
+  "beginnerExplanation": "Walls and roofs do much more than keep the rain out. Heat leaks through them, warm indoor air carries moisture into cold layers where it can condense, and damp timber or insulation can rot or grow mold. Computational building science uses physics-based computer models to follow heat, air and water through each layer of a wall, window or roof, hour by hour over many years of weather. Designers use the results to choose insulation and vapor barriers that save energy while keeping the building dry, healthy and durable.",
+  "technicalExplanation": "The discipline treats the building envelope as a coupled porous-media problem. Heat transfer combines conduction, latent heat of phase change, convection and long- and short-wave radiation at surfaces. Moisture transport is described by vapor diffusion driven by partial-pressure gradients and liquid transport driven by capillary suction, with material behavior captured by sorption isotherms, moisture-dependent conductivity and liquid diffusivity — the heat, air and moisture (HAM) formulation implemented in tools such as WUFI and DELPHIN and standardized in EN 15026. The steady-state Glaser method remains common for quick condensation checks but cannot represent liquid transport or moisture storage. Two- and three-dimensional finite element or finite volume conduction models quantify thermal bridges via linear and point thermal transmittances (ψ and χ values, ISO 10211) and minimum interior surface temperature factors for mold risk. Airflow through leaks and within rooms is modeled with multizone network models (CONTAM) or CFD, and hygrothermal results feed mold-growth (VTT, isopleth) and freeze–thaw damage models. Whole-building thermal balance links these envelope models to zone heat balances, as in EnergyPlus, which solves conduction transfer functions or finite-difference envelope models each timestep.",
+  "studies": "Coupled heat, air and moisture transport in building materials and assemblies, thermal bridging, airtightness, indoor hygrothermal conditions and the durability consequences of moisture.",
+  "uses": [
+    "Checking walls and roofs for interstitial condensation and moisture accumulation",
+    "Quantifying thermal-bridge heat losses at junctions, balconies and window frames",
+    "Assessing mold and decay risk when retrofitting insulation into old buildings",
+    "Designing airtightness and ventilation strategies",
+    "Predicting surface temperatures and comfort near cold envelope elements"
+  ],
+  "problemsSolved": [
+    "Hidden condensation and rot inside insulated timber assemblies",
+    "Mold growth on cold interior corners and window reveals",
+    "Unexpected heat losses through structural thermal bridges",
+    "Damage from moisture trapped behind internal insulation in historic masonry",
+    "Excessive air leakage that wastes energy and carries moisture"
+  ],
+  "buildIdeas": [
+    "A 1D transient heat-and-vapor diffusion model of a wall assembly driven by hourly weather files",
+    "A Glaser-method condensation calculator for multilayer walls",
+    "A 2D finite element thermal-bridge calculator that outputs linear thermal transmittance for a balcony slab junction",
+    "A mold-risk dashboard using measured indoor temperature and humidity"
+  ],
+  "inputs": [
+    "Layer-by-layer construction details and geometry",
+    "Material properties (conductivity, vapor resistance, sorption isotherms, capillary coefficients)",
+    "Hourly outdoor weather including driving rain and solar radiation",
+    "Indoor temperature and humidity loads",
+    "Air-leakage paths and ventilation rates"
+  ],
+  "outputs": [
+    "Temperature and moisture-content profiles over time",
+    "Condensation and drying rates",
+    "Thermal transmittances (U, ψ, χ values)",
+    "Surface temperature factors and mold-growth indices",
+    "Heat-loss contributions for energy calculations"
+  ],
+  "howItWorks": {
+    "inputs": "Assemblies are described layer by layer with measured or catalogued material properties, exposed to representative or design weather and indoor climate.",
+    "model": "Coupled partial differential equations for heat and moisture transport with nonlinear storage and transport coefficients, plus airflow network models.",
+    "processing": "Finite volume or finite element schemes integrate the coupled equations over multiple years until a periodic moisture state is reached; 2D/3D steady conduction is solved for junctions.",
+    "outputs": "Moisture and temperature histories are evaluated against damage criteria, and transmittances feed energy-performance calculations."
+  },
+  "conceptIds": [
+    "concept-thermal-transmittance",
+    "concept-thermal-bridge",
+    "concept-hygrothermal-simulation",
+    "concept-degree-day",
+    "concept-finite-volume-method",
+    "concept-finite-element-method",
+    "concept-glaser-method"
+  ],
+  "mathematicalFoundationIds": [
+    "math-partial-differential-equations",
+    "math-thermodynamics",
+    "math-numerical-analysis",
+    "math-conservation-laws"
+  ],
+  "algorithms": [
+    "Implicit finite volume time stepping for coupled heat and moisture",
+    "Newton iteration for nonlinear moisture-dependent coefficients",
+    "Conduction transfer functions",
+    "Multizone airflow network solution",
+    "Glaser steady-state vapor-pressure profile method"
+  ],
+  "models": [
+    "Künzel heat-and-moisture transport model",
+    "Sorption isotherm and capillary transport models",
+    "VTT mold-growth model",
+    "Multizone airflow network models",
+    "Zone heat-balance models"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods",
+    "method-multiphysics-modeling",
+    "method-verification-and-validation"
+  ],
+  "industries": [
+    {
+      "id": "industry-construction",
+      "explanation": "Envelope designers and contractors use hygrothermal simulation to avoid moisture-damage claims in highly insulated and airtight new buildings."
+    },
+    {
+      "id": "industry-architecture",
+      "explanation": "Architects need thermal-bridge and condensation analyses to detail junctions and facades that comply with energy codes."
+    },
+    {
+      "id": "industry-commercial-real-estate",
+      "explanation": "Owners planning deep energy retrofits use moisture-risk modeling to protect existing structures, especially historic masonry and timber."
+    },
+    {
+      "id": "industry-materials-science",
+      "explanation": "Manufacturers of insulation, membranes and facade systems use building-physics simulations to demonstrate product performance."
+    }
+  ],
+  "applications": [
+    "Internal insulation retrofit of historic brick buildings",
+    "Design of mass-timber and timber-frame envelopes",
+    "Thermal-bridge catalogs for facade connection details",
+    "Moisture-safe flat-roof and green-roof design",
+    "Passive-house envelope detailing"
+  ],
+  "toolIds": [
+    "tool-energyplus",
+    "tool-ladybug-tools",
+    "tool-openfoam",
+    "tool-elmer-fem",
+    "tool-fenicsx",
+    "tool-python"
+  ],
+  "datasets": [
+    "Typical meteorological year (TMY) and EPW weather files",
+    "Material property databases distributed with hygrothermal tools",
+    "ASHRAE Handbook—Fundamentals material property tables"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-building-performance",
+      "explanation": "Building performance simulation focuses on whole-building energy, daylight and comfort for design decisions, while building science resolves the envelope physics behind them."
+    },
+    {
+      "id": "discipline-computational-heat-transfer",
+      "explanation": "Conduction, convection and radiation models used for envelopes come from general heat-transfer computation."
+    },
+    {
+      "id": "discipline-computational-transport-phenomena",
+      "explanation": "Moisture diffusion and capillary flow in porous building materials are transport-phenomena problems."
+    },
+    {
+      "id": "discipline-computational-environmental-design",
+      "explanation": "Environmental design uses envelope and microclimate simulation to shape climate-responsive buildings."
+    },
+    {
+      "id": "discipline-computational-materials-science",
+      "explanation": "Material models of porosity, sorption and conductivity link building science to materials characterization."
+    }
+  ],
+  "prerequisites": [
+    "Heat transfer",
+    "Thermodynamics of moist air (psychrometrics)",
+    "Partial differential equations",
+    "Building construction basics"
+  ],
+  "prerequisiteIds": [
+    "math-partial-differential-equations",
+    "math-thermodynamics",
+    "discipline-computational-heat-transfer"
+  ],
+  "limitations": [
+    "Moisture-transport properties of real materials are scarce, variable and often measured only for new products.",
+    "Workmanship defects such as air leaks and rain penetration dominate real moisture damage but are hard to specify in models.",
+    "One-dimensional assembly models miss three-dimensional effects at junctions and penetrations.",
+    "Mold and decay models link simulated conditions to damage with considerable empirical uncertainty."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Building physicist",
+    "Building envelope consultant",
+    "Hygrothermal modeling specialist",
+    "Energy and sustainability engineer"
+  ],
+  "computationalRequirements": "1D hygrothermal simulations over several years run in seconds to minutes; 2D/3D coupled models and CFD of airflow may need hours on workstations.",
+  "learningResources": [
+    {
+      "title": "Building Physics – Heat, Air and Moisture: Fundamentals and Engineering Methods",
+      "type": "book",
+      "authors": [
+        "Hugo S. L. C. Hens"
+      ]
+    },
+    {
+      "title": "Energy Simulation in Building Design",
+      "type": "book",
+      "authors": [
+        "Joseph A. Clarke"
+      ]
+    },
+    {
+      "title": "EnergyPlus documentation",
+      "type": "documentation",
+      "provider": "US Department of Energy"
+    }
+  ],
+  "references": [
+    {
+      "title": "Building Physics – Heat, Air and Moisture: Fundamentals and Engineering Methods with Examples and Exercises",
+      "authors": [
+        "Hugo S. L. C. Hens"
+      ],
+      "year": 2007,
+      "type": "book",
+      "publisher": "Ernst & Sohn"
+    },
+    {
+      "title": "EnergyPlus: creating a new-generation building energy simulation program",
+      "authors": [
+        "Drury B. Crawley",
+        "Linda K. Lawrie",
+        "Frederick C. Winkelmann",
+        "W. F. Buhl",
+        "Y. Joe Huang",
+        "Curtis O. Pedersen",
+        "Richard K. Strand",
+        "Richard J. Liesen",
+        "Daniel E. Fisher",
+        "Michael J. Witte",
+        "Jason Glazer"
+      ],
+      "year": 2001,
+      "type": "article",
+      "venue": "Energy and Buildings",
+      "doi": "10.1016/S0378-7788(00)00114-6",
+      "peerReviewed": true
+    },
+    {
+      "title": "Energy Simulation in Building Design",
+      "authors": [
+        "Joseph A. Clarke"
+      ],
+      "year": 2001,
+      "type": "book",
+      "publisher": "Butterworth-Heinemann"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Coupled heat and moisture balance (Künzel form)",
+      "latex": "\\frac{\\partial H}{\\partial T}\\frac{\\partial T}{\\partial t} = \\nabla\\cdot(\\lambda \\nabla T) + h_v \\nabla\\cdot(\\delta_p \\nabla(\\phi p_{sat})), \\qquad \\frac{\\partial w}{\\partial \\phi}\\frac{\\partial \\phi}{\\partial t} = \\nabla\\cdot\\left(D_\\phi \\nabla \\phi + \\delta_p \\nabla(\\phi p_{sat})\\right)",
+      "description": "Energy storage changes by conduction plus latent heat carried by vapor; moisture storage changes by capillary liquid transport and vapor diffusion, with relative humidity as the moisture driving potential.",
+      "variables": [
+        {
+          "symbol": "H",
+          "meaning": "total enthalpy of the moist material"
+        },
+        {
+          "symbol": "T",
+          "meaning": "temperature"
+        },
+        {
+          "symbol": "\\lambda",
+          "meaning": "moisture-dependent thermal conductivity"
+        },
+        {
+          "symbol": "h_v",
+          "meaning": "latent heat of evaporation"
+        },
+        {
+          "symbol": "\\delta_p",
+          "meaning": "vapor permeability"
+        },
+        {
+          "symbol": "\\phi",
+          "meaning": "relative humidity"
+        },
+        {
+          "symbol": "p_{sat}",
+          "meaning": "saturation vapor pressure"
+        },
+        {
+          "symbol": "w",
+          "meaning": "moisture content"
+        },
+        {
+          "symbol": "D_\\phi",
+          "meaning": "liquid conduction coefficient"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-numerical",
+    "engine-simulation"
+  ],
+  "keywords": [
+    "building physics",
+    "hygrothermal",
+    "condensation",
+    "thermal bridges",
+    "mold risk",
+    "envelope",
+    "moisture transport",
+    "WUFI"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

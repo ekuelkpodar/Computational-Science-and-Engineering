@@ -1,0 +1,118 @@
+{
+  "id": "discipline-computational-structural-reliability",
+  "slug": "computational-structural-reliability",
+  "name": "Computational structural reliability",
+  "aliases": ["Structural reliability analysis", "Probabilistic structural analysis", "Structural safety computation"],
+  "primaryCategoryId": "category-21",
+  "categoryIds": ["category-21"],
+  "summary": "Computational structural reliability estimates the probability that structures fail to meet strength or serviceability requirements, treating loads, materials and models as uncertain random quantities.",
+  "beginnerExplanation": "No two steel bars are exactly equally strong, and no one knows exactly how heavy next century's snowstorm will be. Traditional design hides this uncertainty behind safety factors. Structural reliability asks the question directly: given everything that is uncertain, what is the chance this beam, bridge or tower will fail? Computers sample or approximate thousands of possible combinations of loads and strengths to estimate that probability. The answers are used to set fair safety factors in building codes and to decide whether an old structure is still safe enough to use.",
+  "technicalExplanation": "A reliability problem is defined by a vector of random variables X (loads, material strengths, geometry, model-error factors) with a joint distribution, and a limit-state function g(X) whose negative region is failure, giving P_f = P[g(X) ≤ 0]. The first-order reliability method (FORM) transforms X to independent standard normal space (Rosenblatt or Nataf transformation) and finds the design point closest to the origin by constrained optimization (Hasofer–Lind–Rackwitz–Fiessler algorithm); the distance is the reliability index β and P_f ≈ Φ(−β). SORM corrects for curvature. Because realistic g(X) is evaluated by finite element models, sampling methods are designed to minimize model calls: importance sampling around the design point, directional and line sampling, and subset simulation, which expresses small P_f as a product of larger conditional probabilities estimated with Markov chain Monte Carlo. Surrogate models — polynomial chaos expansions, Gaussian process (kriging) with active learning such as AK-MCS — further reduce cost. System reliability combines component failure modes via bounds or event trees; time-variant reliability uses out-crossing rates (Rice formula) and random-field representations (Karhunen–Loève expansion) for spatially varying properties. Applications include partial-factor calibration of design codes, fragility analysis and Bayesian updating of reliability with inspection data.",
+  "studies": "The probability of structural failure or unacceptable performance under uncertain loads, resistances and models, and how that probability changes with design, time, deterioration and new information.",
+  "uses": [
+    "Calibrating partial safety factors and load combinations in design codes",
+    "Assessing failure probability of existing or deteriorating structures",
+    "Reliability-based design optimization of components and systems",
+    "Developing fragility curves for seismic, wind and flood risk assessment",
+    "Planning inspections and updating safety estimates with inspection results"
+  ],
+  "problemsSolved": [
+    "Inconsistent safety levels across different structures designed with fixed safety factors",
+    "Unjustified demolition or replacement of structures that are actually adequate",
+    "Excessive computational cost of estimating rare failure probabilities by crude Monte Carlo",
+    "Lack of a rational basis for combining multiple uncertain loads",
+    "Uncertainty about how inspection findings change the risk of failure"
+  ],
+  "buildIdeas": [
+    "A FORM solver implementing the HL-RF algorithm with a Nataf transformation, verified on textbook limit states",
+    "A comparison notebook of crude Monte Carlo, importance sampling and subset simulation for a small failure probability",
+    "A kriging-based active-learning reliability analysis wrapped around a simple frame finite element model",
+    "A partial-factor calibration script that finds factors giving a target reliability index for a class of beams"
+  ],
+  "inputs": ["Probability distributions of loads, strengths and geometry", "Correlation structure and random-field parameters", "Limit-state functions or finite element models defining failure", "Model-uncertainty factors", "Inspection or monitoring data for updating"],
+  "outputs": ["Failure probabilities and reliability indices", "Design points and importance (sensitivity) factors", "Fragility curves", "Calibrated partial safety factors", "Updated reliability after new information"],
+  "howItWorks": {
+    "inputs": "Uncertain variables are characterized statistically from material tests, load surveys and expert judgment, and failure modes are formulated as limit-state functions.",
+    "model": "A probabilistic model of inputs linked to a deterministic mechanical model (analytical or finite element) through limit-state functions.",
+    "processing": "FORM/SORM optimization, variance-reduced sampling or surrogate-assisted methods estimate the probability of the failure domain, often with system and time-dependent extensions.",
+    "outputs": "Reliability indices, failure probabilities and sensitivity factors support design-code calibration, risk-based decisions and inspection planning."
+  },
+  "conceptIds": [
+    "concept-reliability-index",
+    "concept-first-order-reliability-method",
+    "concept-limit-state-function",
+    "concept-subset-simulation",
+    "concept-fragility-curve",
+    "concept-limit-state-design",
+    "concept-importance-sampling"
+  ],
+  "mathematicalFoundationIds": ["math-probability-theory", "math-statistics", "math-optimization-theory", "math-stochastic-processes", "math-bayesian-statistics", "math-numerical-analysis"],
+  "algorithms": ["Hasofer–Lind–Rackwitz–Fiessler (HL-RF) design-point search", "Importance sampling and line sampling", "Subset simulation with modified Metropolis–Hastings", "Active-learning kriging (AK-MCS)", "Karhunen–Loève expansion for random fields"],
+  "models": ["Nataf and Rosenblatt probability transformations", "Polynomial chaos and Gaussian process surrogates", "Series and parallel system reliability models", "Gumbel and other extreme-value load models", "Bayesian networks for reliability updating"],
+  "methodIds": ["method-uncertainty-quantification", "method-monte-carlo-simulation", "method-mathematical-optimization", "method-statistical-inference", "method-stochastic-modeling"],
+  "industries": [
+    { "id": "industry-civil-engineering", "explanation": "Code committees and consultants use reliability methods to calibrate design factors and to justify extending the service life of existing bridges and buildings." },
+    { "id": "industry-energy", "explanation": "Offshore platforms, wind turbines and nuclear facilities use explicit failure-probability targets that require reliability analysis." },
+    { "id": "industry-aerospace", "explanation": "Probabilistic structural analysis supports damage-tolerance and fatigue reliability assessment of airframes and engine components." },
+    { "id": "industry-insurance", "explanation": "Insurers and reinsurers use fragility and vulnerability functions derived from reliability analyses to model catastrophe losses." },
+    { "id": "industry-oil-and-gas", "explanation": "Pipeline integrity management uses reliability-based assessment of corrosion and crack defects to prioritize repairs." }
+  ],
+  "applications": [
+    "Calibration of Eurocode and AASHTO LRFD partial factors",
+    "Reliability assessment of aging bridges for continued service",
+    "Risk-based inspection planning for offshore structures",
+    "Seismic and hurricane fragility modeling",
+    "Reliability-based design optimization of wind turbine components"
+  ],
+  "toolIds": ["tool-openturns", "tool-chaospy", "tool-salib", "tool-pymc", "tool-python", "tool-scipy", "tool-matlab"],
+  "datasets": ["JCSS Probabilistic Model Code statistical descriptions of loads and materials", "Material test databases used for resistance statistics", "Load surveys and extreme-value climate records"],
+  "relatedDisciplines": [
+    { "id": "discipline-uncertainty-quantification", "explanation": "Structural reliability is a specialized branch of uncertainty quantification focused on rare failure events." },
+    { "id": "discipline-computational-reliability-engineering", "explanation": "Reliability engineering for products and systems shares probabilistic tools but focuses on component lifetimes and repairable systems." },
+    { "id": "discipline-computational-earthquake-engineering", "explanation": "Fragility and risk integration in seismic performance assessment are reliability computations." },
+    { "id": "discipline-computational-infrastructure-engineering", "explanation": "Time-dependent reliability of deteriorating assets supports risk-based maintenance planning." },
+    { "id": "discipline-stochastic-simulation", "explanation": "Variance-reduction and MCMC sampling techniques from stochastic simulation make rare-event estimation feasible." },
+    { "id": "discipline-extreme-value-modeling", "explanation": "Extreme-value statistics provide the distributions of maximum loads such as wind, snow and floods." }
+  ],
+  "prerequisites": ["Probability and statistics", "Structural analysis", "Nonlinear optimization", "Programming for numerical experiments"],
+  "prerequisiteIds": ["math-probability-theory", "math-statistics", "method-uncertainty-quantification"],
+  "limitations": [
+    "Computed failure probabilities are highly sensitive to the tails of input distributions, which are rarely supported by data.",
+    "FORM can be inaccurate for strongly nonlinear limit states or multiple design points.",
+    "Human error and gross mistakes, which cause many real failures, are outside the scope of standard reliability models.",
+    "Rare-event estimation with expensive finite element models remains costly even with advanced sampling and surrogates."
+  ],
+  "difficulty": "advanced",
+  "careers": ["Reliability engineer", "Structural risk analyst", "Code-calibration researcher", "Probabilistic modeling specialist"],
+  "computationalRequirements": "FORM with analytical limit states is instantaneous; reliability of nonlinear finite element models may require thousands of model runs, motivating surrogates and parallel computing.",
+  "learningResources": [
+    { "title": "Structural Reliability Methods", "type": "book", "authors": ["Ove Ditlevsen", "Henrik O. Madsen"] },
+    { "title": "Structural Reliability Analysis and Prediction", "type": "book", "authors": ["Robert E. Melchers", "André T. Beck"] },
+    { "title": "OpenTURNS documentation", "type": "documentation", "provider": "OpenTURNS consortium" }
+  ],
+  "references": [
+    { "title": "Structural Reliability Methods", "authors": ["Ove Ditlevsen", "Henrik O. Madsen"], "year": 1996, "type": "book", "publisher": "Wiley" },
+    { "title": "Exact and invariant second-moment code format", "authors": ["Abraham M. Hasofer", "Niels C. Lind"], "year": 1974, "type": "article", "venue": "Journal of the Engineering Mechanics Division, ASCE", "peerReviewed": true },
+    { "title": "Estimation of small failure probabilities in high dimensions by subset simulation", "authors": ["Siu-Kui Au", "James L. Beck"], "year": 2001, "type": "article", "venue": "Probabilistic Engineering Mechanics", "peerReviewed": true }
+  ],
+  "equations": [
+    {
+      "name": "Failure probability and first-order approximation",
+      "latex": "P_f = \\int_{g(\\mathbf{x}) \\le 0} f_{\\mathbf{X}}(\\mathbf{x})\\, d\\mathbf{x} \\;\\approx\\; \\Phi(-\\beta), \\qquad \\beta = \\min_{G(\\mathbf{u}) = 0} \\lVert \\mathbf{u} \\rVert",
+      "description": "The failure probability is the probability mass of the failure domain; FORM approximates it from the reliability index, the shortest distance from the origin to the limit-state surface in standard normal space.",
+      "variables": [
+        { "symbol": "P_f", "meaning": "probability of failure" },
+        { "symbol": "g(\\mathbf{x})", "meaning": "limit-state function, negative in the failure domain" },
+        { "symbol": "f_{\\mathbf{X}}", "meaning": "joint probability density of the random variables" },
+        { "symbol": "\\beta", "meaning": "reliability index" },
+        { "symbol": "\\Phi", "meaning": "standard normal cumulative distribution function" },
+        { "symbol": "\\mathbf{u}", "meaning": "variables in independent standard normal space" }
+      ]
+    }
+  ],
+  "engineIds": ["engine-uncertainty-quantification", "engine-probability", "engine-optimization", "engine-statistical"],
+  "keywords": ["reliability index", "failure probability", "FORM", "subset simulation", "fragility", "partial safety factors", "rare events"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

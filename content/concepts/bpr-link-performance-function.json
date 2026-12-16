@@ -1,0 +1,68 @@
+{
+  "id": "concept-bpr-link-performance-function",
+  "slug": "bpr-link-performance-function",
+  "name": "BPR link performance function",
+  "aliases": [
+    "Volume-delay function",
+    "BPR function",
+    "Link cost function"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-transportation-engineering"
+  ],
+  "plainDefinition": "A formula that estimates how long it takes to drive along a road segment as more and more cars use it, starting from the empty-road travel time and rising steeply as the road fills up.",
+  "scientificDefinition": "The Bureau of Public Roads (BPR) function is a monotonically increasing volume-delay function t(x) = t_0[1 + α(x/c)^β], with standard parameters α = 0.15 and β = 4, relating link travel time to link flow and practical capacity; it is used as the cost function in static traffic assignment.",
+  "purpose": "Its convexity and smoothness make user-equilibrium assignment a well-posed convex optimization problem, and it provides an easily calibrated relation between demand and congestion for planning models.",
+  "howItWorks": "Each link has a free-flow time and a capacity; during assignment, link flows from the current iteration determine travel times through the BPR curve, which then determine new shortest paths. The Beckmann objective integrates the function over flow, and Frank–Wolfe or path-based algorithms converge to equilibrium. Alternative volume-delay functions (Davidson, conical, Akçelik) better handle flows near and above capacity.",
+  "whyItMatters": "Almost every regional travel demand model uses BPR-type functions, so their parameters directly affect forecasts of congestion and benefits of new roads.",
+  "example": "A link with 10-minute free-flow time and capacity 2000 vehicles/hour has travel time 10 × [1 + 0.15 (2400/2000)^4] ≈ 13.1 minutes when 2400 vehicles/hour are assigned to it.",
+  "industryIds": [
+    "industry-transportation",
+    "industry-urban-development"
+  ],
+  "relatedConceptIds": [
+    "concept-wardrop-user-equilibrium",
+    "concept-four-step-travel-demand-model",
+    "concept-shortest-path"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "BPR volume-delay function",
+    "latex": "t_a(x_a) = t_a^0\\left[1 + \\alpha\\left(\\frac{x_a}{c_a}\\right)^{\\beta}\\right]",
+    "description": "Link travel time as a function of assigned flow relative to practical capacity.",
+    "variables": [
+      {
+        "symbol": "t_a^0",
+        "meaning": "free-flow travel time on link a"
+      },
+      {
+        "symbol": "x_a",
+        "meaning": "flow on link a"
+      },
+      {
+        "symbol": "c_a",
+        "meaning": "practical capacity"
+      },
+      {
+        "symbol": "\\alpha, \\beta",
+        "meaning": "calibration parameters, classically 0.15 and 4"
+      }
+    ]
+  },
+  "limitations": "Static volume-delay functions allow flows above capacity without queues, ignore spillback and intersection delays, and default parameters are often used without local calibration.",
+  "references": [],
+  "difficulty": "beginner",
+  "keywords": [
+    "traffic assignment",
+    "congestion",
+    "travel time",
+    "planning models"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

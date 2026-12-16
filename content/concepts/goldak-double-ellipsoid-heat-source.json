@@ -1,0 +1,83 @@
+{
+  "id": "concept-goldak-double-ellipsoid-heat-source",
+  "slug": "goldak-double-ellipsoid-heat-source",
+  "name": "Goldak double-ellipsoid heat source",
+  "aliases": [
+    "Double ellipsoid heat source"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-additive-manufacturing"
+  ],
+  "plainDefinition": "A mathematical shape used to describe how the heat from a welding arc or laser is spread out in a simulation.",
+  "scientificDefinition": "The Goldak double-ellipsoid model distributes volumetric heat input as two Gaussian semi-ellipsoids (front and rear) with distinct axes and energy fractions, moving with the source; it is the standard volumetric heat-source model in welding and directed energy deposition finite element simulations.",
+  "purpose": "It gives thermal models a realistic, calibratable heat distribution without simulating arc or laser physics directly.",
+  "howItWorks": "Parameters a, b, c_f, c_r and the fractions f_f + f_r = 2 are fitted so that predicted fusion-zone shape matches macrographs; the source is advanced along the path at the travel speed in the transient heat equation.",
+  "whyItMatters": "Accurate heat input is the starting point for predicting temperatures, residual stress and microstructure.",
+  "example": "For a wire-arc deposition bead, an engineer fits the ellipsoid to a cross-section showing a 6 mm wide, 2 mm deep fusion zone.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-energy",
+    "industry-automotive"
+  ],
+  "relatedConceptIds": [
+    "concept-melt-pool",
+    "concept-residual-stress"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Front ellipsoid power density",
+    "latex": "q_f(x,y,z) = \\frac{6\\sqrt{3}\\, f_f Q}{a b c_f \\pi\\sqrt{\\pi}} \\exp\\!\\left(-\\frac{3x^2}{c_f^2}-\\frac{3y^2}{a^2}-\\frac{3z^2}{b^2}\\right)",
+    "description": "Volumetric heat flux in the front quadrant; the rear uses c_r and f_r.",
+    "variables": [
+      {
+        "symbol": "Q",
+        "meaning": "effective heat input (efficiency × power)"
+      },
+      {
+        "symbol": "a,b",
+        "meaning": "half-width and depth of the source"
+      },
+      {
+        "symbol": "c_f",
+        "meaning": "front length"
+      },
+      {
+        "symbol": "f_f",
+        "meaning": "front heat fraction"
+      },
+      {
+        "symbol": "x",
+        "meaning": "coordinate along travel direction in the moving frame"
+      }
+    ]
+  },
+  "limitations": "Parameters are empirical and must be recalibrated for each process and parameter set; it cannot predict keyholing or melt-pool flow effects.",
+  "references": [
+    {
+      "title": "A new finite element model for welding heat sources",
+      "authors": [
+        "John Goldak",
+        "Aditya Chakravarti",
+        "Malcolm Bibby"
+      ],
+      "year": 1984,
+      "type": "article",
+      "venue": "Metallurgical Transactions B",
+      "doi": "10.1007/BF02667333",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "welding simulation",
+    "heat source",
+    "DED",
+    "thermal analysis"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,116 @@
+{
+  "id": "discipline-electronic-design-automation",
+  "slug": "electronic-design-automation",
+  "name": "Electronic design automation",
+  "acronym": "EDA",
+  "aliases": ["EDA", "Electronic computer-aided design (ECAD)", "VLSI CAD", "Chip design automation"],
+  "primaryCategoryId": "category-22",
+  "categoryIds": ["category-22"],
+  "summary": "Electronic design automation provides the algorithms and software that turn hardware descriptions into verified, manufacturable chip and circuit-board layouts containing up to billions of components.",
+  "beginnerExplanation": "No human could draw the billions of transistors and wires in a modern processor by hand. Instead, engineers describe what the chip should do in a programming-like hardware language, and electronic design automation software does the rest: it converts the description into logic gates, decides where each gate sits on the silicon, connects them with wires, checks that signals arrive on time, and verifies that the result matches the original intent and the factory's rules. EDA is a mix of clever algorithms from computer science and detailed electrical models.",
+  "technicalExplanation": "The EDA flow is a pipeline of hard combinatorial and numerical problems. High-level and logic synthesis translate RTL (Verilog/VHDL) into optimized gate-level netlists using two-level and multilevel Boolean minimization, and-inverter-graph rewriting, technology mapping by tree or cut-based covering, and retiming. Functional verification combines simulation with formal methods: equivalence checking and model checking with binary decision diagrams, SAT/SMT solving, bounded model checking and property-directed reachability (IC3). Physical design partitions netlists (Fiduccia–Mattheyses, multilevel hMETIS), floorplans, and places millions of cells with analytical placers that minimize smoothed wirelength under density constraints using Nesterov-accelerated gradient methods (as in RePlAce/DREAMPlace) followed by legalization and detailed placement; clock-tree synthesis builds low-skew trees; global and detailed routing use maze routing (Lee), A* search, Steiner-tree construction and negotiated-congestion rip-up-and-reroute. Static timing analysis propagates arrival and required times through timing graphs with library delay models (NLDM, CCS) and on-chip variation, driving timing closure through sizing and buffering. Sign-off adds parasitic extraction, power analysis, design-rule and layout-versus-schematic checking, and test generation (ATPG, scan insertion). Machine learning and GPU acceleration are increasingly used to predict congestion and timing and speed up placement and routing.",
+  "studies": "Algorithms, data structures and models for synthesizing, optimizing, verifying, physically implementing and testing digital, analog and mixed-signal integrated circuits and printed circuit boards.",
+  "uses": [
+    "Synthesizing RTL hardware descriptions into gate-level netlists",
+    "Placing and routing millions of cells on a chip",
+    "Verifying functional correctness with simulation and formal methods",
+    "Closing timing, power and signal-integrity requirements",
+    "Checking layouts against manufacturing rules and generating test patterns"
+  ],
+  "problemsSolved": [
+    "The impossibility of manually designing chips with billions of transistors",
+    "Functional bugs that would require costly silicon re-spins",
+    "Timing violations that limit clock frequency",
+    "Routing congestion and excessive wirelength and power",
+    "Manufacturing defects escaping detection without test generation"
+  ],
+  "buildIdeas": [
+    "A simple analytical placer that minimizes quadratic wirelength for a small netlist with NumPy",
+    "A Lee maze router on a grid with obstacles, extended to multi-pin nets",
+    "A static timing analyzer that computes arrival times and slack on a gate-level netlist graph",
+    "An equivalence checker that compares two small circuits with a SAT solver such as Z3"
+  ],
+  "inputs": ["RTL hardware descriptions (Verilog, VHDL, SystemVerilog)", "Standard-cell and IP libraries with timing and power models", "Design constraints (clock frequency, I/O timing, area, power)", "Technology files and design rules from the foundry", "Floorplan and package specifications"],
+  "outputs": ["Gate-level netlists", "Placed and routed layouts (GDSII/OASIS)", "Timing, power and congestion reports", "Verification results and counterexamples", "Test patterns and manufacturing-ready mask data"],
+  "howItWorks": {
+    "inputs": "Designers provide hardware descriptions, constraints, libraries and process rules.",
+    "model": "Boolean networks, timing graphs, hypergraphs of cells and nets, routing grids and electrical delay and power models.",
+    "processing": "Synthesis, verification, placement, clock-tree synthesis, routing and timing optimization are performed by combinatorial algorithms, SAT/BDD reasoning and large-scale numerical optimization, iterated until constraints are met.",
+    "outputs": "A verified, timing-closed layout and sign-off reports are delivered for mask making and fabrication."
+  },
+  "conceptIds": [
+    "concept-static-timing-analysis",
+    "concept-logic-synthesis",
+    "concept-analytical-placement",
+    "concept-maze-routing",
+    "concept-binary-decision-diagram",
+    "concept-boolean-satisfiability",
+    "concept-design-rule-checking"
+  ],
+  "mathematicalFoundationIds": ["math-graph-theory", "math-mathematical-logic", "math-combinatorics", "math-optimization-theory", "math-discrete-mathematics"],
+  "algorithms": ["Multilevel hypergraph partitioning (Fiduccia–Mattheyses, hMETIS)", "Nesterov-accelerated analytical placement", "Lee maze routing and A* search", "Negotiated-congestion (PathFinder) rip-up and reroute", "CDCL SAT solving and BDD manipulation"],
+  "models": ["And-inverter graphs", "Timing graphs with NLDM/CCS delay models", "Hypergraph netlist models", "Grid-graph routing models", "Stuck-at and transition fault models"],
+  "methodIds": ["method-mathematical-optimization", "method-constraint-programming", "method-network-modeling", "method-machine-learning", "method-verification-and-validation"],
+  "industries": [
+    { "id": "industry-semiconductor-manufacturing", "explanation": "Every chip produced by foundries and integrated device makers is designed and verified with EDA flows tuned to their process technologies." },
+    { "id": "industry-electronics", "explanation": "Fabless chip companies and board designers depend on EDA for synthesis, layout, verification and signal integrity." },
+    { "id": "industry-artificial-intelligence", "explanation": "AI accelerators with very large chips push EDA capacity, and AI methods are being applied to speed up placement, routing and verification." },
+    { "id": "industry-automotive", "explanation": "Safety-critical automotive chips require formal verification and fault analysis tools to meet functional-safety standards." },
+    { "id": "industry-aerospace", "explanation": "Radiation-hardened and high-reliability designs use EDA flows with special verification and test requirements." }
+  ],
+  "applications": [
+    "System-on-chip and processor implementation",
+    "FPGA synthesis and place-and-route",
+    "Formal verification of processors and security properties",
+    "Printed-circuit-board layout and routing",
+    "Design-for-test and manufacturing test generation"
+  ],
+  "toolIds": ["tool-openroad", "tool-kicad", "tool-ngspice", "tool-z3", "tool-python", "tool-cpp", "tool-pytorch"],
+  "datasets": ["ISPD and ICCAD placement and routing contest benchmarks", "ISCAS and EPFL combinational benchmark circuits", "OpenROAD flow designs on open PDKs such as SKY130"],
+  "relatedDisciplines": [
+    { "id": "discipline-computational-circuit-analysis", "explanation": "Circuit simulation is an EDA engine used for analog design and standard-cell characterization." },
+    { "id": "discipline-computational-microelectronics", "explanation": "Microelectronics supplies the device, interconnect and reliability models that EDA tools use for sign-off." },
+    { "id": "discipline-formal-verification", "explanation": "Model checking, SAT and theorem-proving methods from formal verification are core to hardware verification." },
+    { "id": "discipline-computational-optimization", "explanation": "Placement, routing and sizing are large-scale combinatorial and continuous optimization problems." },
+    { "id": "discipline-algorithm-engineering", "explanation": "EDA tools require carefully engineered algorithms and data structures to scale to billions of objects." },
+    { "id": "discipline-computational-semiconductor-engineering", "explanation": "Lithography-aware design and design-for-manufacturability link EDA to fabrication process modeling." }
+  ],
+  "prerequisites": ["Digital logic design", "Algorithms and data structures", "Graph theory and combinatorial optimization", "Computer architecture"],
+  "prerequisiteIds": ["math-graph-theory", "math-mathematical-logic", "discipline-algorithm-engineering"],
+  "limitations": [
+    "Most core problems (partitioning, placement, routing, verification) are NP-hard, so tools rely on heuristics without optimality guarantees.",
+    "Design flows take days per iteration for large chips, slowing exploration of design alternatives.",
+    "Formal verification scales poorly to complete systems, so coverage gaps remain and simulation is still needed.",
+    "Models and rules for advanced nodes are proprietary and complex, limiting reproducibility of academic EDA research."
+  ],
+  "difficulty": "advanced",
+  "careers": ["EDA software engineer", "Physical design engineer", "Verification engineer", "Timing closure engineer", "CAD/methodology engineer"],
+  "computationalRequirements": "Small blocks run on workstations; full-chip implementation and sign-off require server farms with hundreds of gigabytes to terabytes of memory and days of runtime.",
+  "learningResources": [
+    { "title": "VLSI Physical Design: From Graph Partitioning to Timing Closure", "type": "book", "authors": ["Andrew B. Kahng", "Jens Lienig", "Igor L. Markov", "Jin Hu"] },
+    { "title": "Electronic Design Automation: Synthesis, Verification, and Test", "type": "book", "authors": ["Laung-Terng Wang", "Yao-Wen Chang", "Kwang-Ting Cheng"] },
+    { "title": "OpenROAD documentation", "type": "documentation", "provider": "The OpenROAD Project" }
+  ],
+  "references": [
+    { "title": "VLSI Physical Design: From Graph Partitioning to Timing Closure", "authors": ["Andrew B. Kahng", "Jens Lienig", "Igor L. Markov", "Jin Hu"], "year": 2011, "type": "book", "publisher": "Springer" },
+    { "title": "Graph-based algorithms for Boolean function manipulation", "authors": ["Randal E. Bryant"], "year": 1986, "type": "article", "venue": "IEEE Transactions on Computers", "doi": "10.1109/TC.1986.1676819", "peerReviewed": true },
+    { "title": "Electronic Design Automation: Synthesis, Verification, and Test", "authors": ["Laung-Terng Wang", "Yao-Wen Chang", "Kwang-Ting Cheng"], "year": 2009, "type": "book", "publisher": "Morgan Kaufmann" }
+  ],
+  "equations": [
+    {
+      "name": "Static timing slack",
+      "latex": "AT(v) = \\max_{u \\in \\mathrm{fanin}(v)} \\left[AT(u) + d(u,v)\\right], \\quad RT(u) = \\min_{v \\in \\mathrm{fanout}(u)} \\left[RT(v) - d(u,v)\\right], \\quad \\mathrm{slack}(v) = RT(v) - AT(v)",
+      "description": "Arrival times propagate forward and required times backward through the timing graph; negative slack identifies paths that violate timing.",
+      "variables": [
+        { "symbol": "AT(v)", "meaning": "latest signal arrival time at node v" },
+        { "symbol": "RT(v)", "meaning": "required arrival time at node v" },
+        { "symbol": "d(u,v)", "meaning": "delay of the gate or wire arc from u to v" }
+      ]
+    }
+  ],
+  "engineIds": ["engine-optimization", "engine-graph", "engine-machine-learning", "engine-model-validation"],
+  "keywords": ["EDA", "logic synthesis", "placement", "routing", "static timing analysis", "formal verification", "physical design"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

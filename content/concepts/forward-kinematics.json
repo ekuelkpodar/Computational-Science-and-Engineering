@@ -1,0 +1,71 @@
+{
+  "id": "concept-forward-kinematics",
+  "slug": "forward-kinematics",
+  "name": "Forward kinematics",
+  "aliases": [
+    "Direct kinematics"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-kinematics",
+    "discipline-computational-robotics"
+  ],
+  "plainDefinition": "Working out where a robot's hand is and how it is pointing, given the angle or extension of every joint.",
+  "scientificDefinition": "Forward kinematics is the map f: C → SE(3) from joint coordinates to the pose of a link frame, computed by composing joint and link transformations along the kinematic chain, e.g. with Denavit–Hartenberg matrices or the product-of-exponentials formula.",
+  "purpose": "It provides the current tool pose for control, collision checking, visualization and calibration.",
+  "howItWorks": "Starting from the base frame, multiply homogeneous transforms for each joint (depending on its angle or displacement) and each fixed link offset; the product gives the end-effector pose. For serial chains this is direct and fast; for parallel mechanisms it requires solving nonlinear equations.",
+  "whyItMatters": "It is the basic building block of every kinematic and dynamic computation in robotics and animation.",
+  "example": "A planar arm with links 0.5 m and 0.4 m at angles 30° and 45° has its hand at x = 0.5cos30° + 0.4cos75° ≈ 0.54 m, y = 0.5sin30° + 0.4sin75° ≈ 0.64 m.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-industrial-manufacturing",
+    "industry-media-and-entertainment"
+  ],
+  "relatedConceptIds": [
+    "concept-inverse-kinematics",
+    "concept-homogeneous-transformation-matrix",
+    "concept-denavit-hartenberg-convention",
+    "concept-product-of-exponentials-formula"
+  ],
+  "methodIds": [
+    "method-linear-algebra",
+    "method-computational-geometry"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Serial-chain forward kinematics",
+    "latex": "T_{0n}(q) = T_{01}(q_1)\\,T_{12}(q_2)\\cdots T_{(n-1)n}(q_n)",
+    "description": "End-effector pose as the product of successive link transforms.",
+    "variables": [
+      {
+        "symbol": "T_{ij}",
+        "meaning": "homogeneous transform from frame i to frame j"
+      },
+      {
+        "symbol": "q_i",
+        "meaning": "joint variable"
+      }
+    ]
+  },
+  "limitations": "Accuracy is limited by errors in link parameters, joint offsets and link deflection, which calibration can only partly correct.",
+  "references": [
+    {
+      "title": "Modern Robotics: Mechanics, Planning, and Control",
+      "authors": [
+        "Kevin M. Lynch",
+        "Frank C. Park"
+      ],
+      "year": 2017,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "kinematic chain",
+    "end-effector pose",
+    "transformation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

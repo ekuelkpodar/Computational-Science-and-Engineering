@@ -1,0 +1,159 @@
+{
+  "id": "industry-insurance",
+  "number": 28,
+  "slug": "insurance",
+  "name": "Insurance",
+  "icon": "Umbrella",
+  "overview": "Insurers accept uncertain future obligations in exchange for premiums, so their entire business is a modeling exercise: pricing risk at the individual policy level, reserving for claims that have occurred but are not yet settled, estimating losses from catastrophes that may not have happened in the historical record, and holding capital against the tail of the aggregate loss distribution. Actuarial science supplies the statistical foundations, catastrophe models couple hazard physics with vulnerability functions, and machine learning increasingly informs pricing and claims triage within regulatory limits on fairness and explainability.",
+  "problems": [
+    "Pricing policies to reflect individual risk without unfair discrimination",
+    "Reserving accurately for claims that develop over years",
+    "Estimating losses from rare catastrophes with little historical data",
+    "Setting capital for aggregate tail risk and reinsurance structures",
+    "Detecting fraudulent and inflated claims",
+    "Adapting pricing and exposure management to changing climate hazard"
+  ],
+  "datasets": [
+    "Policy exposure records with coverage, location and characteristics",
+    "Claim histories with payment and development triangles",
+    "Hazard catalogs: hurricane tracks, earthquake catalogs, flood maps",
+    "Building vulnerability and construction attribute data",
+    "Mortality and morbidity tables and experience studies",
+    "Telematics and sensor data for usage-based insurance"
+  ],
+  "models": [
+    "Generalized linear models and gradient-boosted models for frequency and severity",
+    "Chain-ladder, Bornhuetter–Ferguson and Bayesian reserving models",
+    "Catastrophe models combining hazard, exposure and vulnerability modules",
+    "Extreme value models for tail severity",
+    "Collective risk models aggregating frequency and severity to annual loss",
+    "Mortality projection models (Lee–Carter and extensions)"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-stochastic-modeling",
+    "method-monte-carlo-simulation",
+    "method-machine-learning",
+    "method-spatial-modeling",
+    "method-uncertainty-quantification",
+    "method-time-series-modeling"
+  ],
+  "toolIds": [
+    "tool-r",
+    "tool-statsmodels",
+    "tool-pymc",
+    "tool-lightgbm",
+    "tool-geopandas",
+    "tool-openturns",
+    "tool-numpy",
+    "tool-rasterio"
+  ],
+  "implementationIdeas": [
+    "Fit frequency and severity GLMs on a public motor insurance dataset and build a technical premium",
+    "Implement chain-ladder and a Bayesian reserving model on a claims triangle and compare reserve uncertainty",
+    "Fit a generalized Pareto distribution to large losses and estimate return-period severities",
+    "Simulate aggregate annual losses from a collective risk model and price an excess-of-loss reinsurance layer"
+  ],
+  "researchOpportunities": [
+    "Pricing models that are demonstrably fair under regulatory definitions while retaining predictive accuracy",
+    "Reserving methods that handle changing claim-settlement behavior rather than assuming stable development",
+    "Catastrophe models conditioned on climate projections rather than historical hazard only",
+    "Credible modeling of correlated and systemic risks such as cyber and pandemic exposure"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-financial-services",
+      "explanation": "Insurers invest premium reserves in capital markets and use the same asset pricing and market risk models."
+    },
+    {
+      "id": "industry-weather-forecasting",
+      "explanation": "Short-term forecasts drive claims response and parametric products, while hazard climatology underpins catastrophe pricing."
+    },
+    {
+      "id": "industry-healthcare",
+      "explanation": "Health and disability insurance depend on clinical cost, utilization and morbidity models from healthcare data."
+    },
+    {
+      "id": "industry-climate-technology",
+      "explanation": "Changing hazard frequency and adaptation measures feed directly into exposure management and pricing assumptions."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-insurance-pricing",
+      "title": "Risk-based premium pricing",
+      "disciplineId": "discipline-computational-actuarial-science",
+      "explanation": "Premium must cover expected claims, expenses and capital cost for each risk, and actuarial science separates claim frequency from severity to estimate that expectation from exposure data.",
+      "description": "Fits frequency and severity models with exposure offsets, combines them into expected loss cost per policy, and applies loading and constraints to produce filed rates.",
+      "method": "Generalized linear and gradient-boosted frequency-severity modeling with loss-cost aggregation",
+      "methodIds": ["method-statistical-inference", "method-machine-learning", "method-stochastic-modeling"],
+      "inputs": ["Policy exposure and rating factors", "Historical claim counts and amounts", "Expense and capital cost loadings", "Regulatory rating constraints"],
+      "outputs": ["Expected loss cost per policy", "Rating factor relativities", "Technical premium and rate tables"],
+      "toolIds": ["tool-r", "tool-statsmodels", "tool-lightgbm"]
+    },
+    {
+      "id": "application-insurance-reserving",
+      "title": "Claims reserving and development analysis",
+      "disciplineId": "discipline-computational-insurance-risk",
+      "explanation": "Liabilities for incurred claims must be estimated before claims are settled, which insurance risk modeling does by projecting development patterns and quantifying reserve uncertainty.",
+      "description": "Projects ultimate claim costs from development triangles with deterministic and stochastic methods, producing best estimates and distributions that support capital and solvency reporting.",
+      "method": "Chain-ladder and Bayesian stochastic reserving with development pattern estimation",
+      "methodIds": ["method-statistical-inference", "method-stochastic-modeling", "method-uncertainty-quantification"],
+      "inputs": ["Paid and incurred claim triangles", "Exposure and earned premium by period", "Case reserve practices and changes", "Inflation assumptions"],
+      "outputs": ["Reserve best estimates by line", "Reserve distributions and risk margins", "Development diagnostics"],
+      "toolIds": ["tool-r", "tool-pymc", "tool-statsmodels"]
+    },
+    {
+      "id": "application-insurance-catastrophe-modeling",
+      "title": "Catastrophe loss modeling",
+      "disciplineId": "discipline-computational-disaster-science",
+      "explanation": "Hurricane, earthquake and flood losses are too rare for empirical estimation, so disaster science simulates synthetic event catalogs and applies vulnerability functions to exposure.",
+      "description": "Generates or samples event catalogs, computes hazard intensity at each insured location, applies vulnerability and policy terms, and aggregates to exceedance probability curves.",
+      "method": "Event-catalog simulation with hazard footprint, vulnerability and financial module chaining",
+      "methodIds": ["method-monte-carlo-simulation", "method-spatial-modeling", "method-uncertainty-quantification"],
+      "inputs": ["Exposure data with locations and construction attributes", "Stochastic event catalogs", "Vulnerability curves by construction class", "Policy terms and reinsurance structures"],
+      "outputs": ["Exceedance probability curves", "Average annual loss by region and peril", "Reinsurance layer loss estimates"],
+      "toolIds": ["tool-geopandas", "tool-rasterio", "tool-numpy"]
+    },
+    {
+      "id": "application-insurance-capital-modeling",
+      "title": "Economic capital and solvency modeling",
+      "disciplineId": "discipline-computational-risk-management",
+      "explanation": "Regulators require capital sufficient for extreme aggregate outcomes, so risk management aggregates underwriting, market and credit risks with their dependence structure.",
+      "description": "Simulates correlated losses and asset returns across business lines to produce an aggregate distribution, derives capital requirements at target confidence levels and allocates capital to lines.",
+      "method": "Internal capital model simulation with copula-based dependence and risk allocation",
+      "methodIds": ["method-monte-carlo-simulation", "method-stochastic-modeling", "method-statistical-inference"],
+      "inputs": ["Line-level loss distributions", "Asset return models", "Dependence and correlation assumptions", "Reinsurance program terms"],
+      "outputs": ["Aggregate loss distribution", "Capital requirement at target confidence", "Capital allocation by line"],
+      "toolIds": ["tool-openturns", "tool-numpy", "tool-pymc"]
+    },
+    {
+      "id": "application-insurance-fraud-detection",
+      "title": "Claims fraud detection and triage",
+      "disciplineId": "discipline-computational-fraud-detection",
+      "explanation": "Only a small fraction of claims are fraudulent and investigators are scarce, so detection models are needed to rank claims by suspicion while limiting disruption to genuine claimants.",
+      "description": "Scores claims on behavioral, network and textual features to prioritize investigation, and identifies organized rings through relationships among claimants, repairers and providers.",
+      "method": "Supervised scoring combined with network analysis of claim participant relationships",
+      "methodIds": ["method-machine-learning", "method-network-modeling", "method-statistical-inference"],
+      "inputs": ["Claim records and adjuster notes", "Participant identity and relationship data", "Historical investigation outcomes", "Repair and provider billing patterns"],
+      "outputs": ["Claim suspicion scores", "Suspected organized networks", "Investigation prioritization queues"],
+      "toolIds": ["tool-lightgbm", "tool-networkx", "tool-spacy"]
+    },
+    {
+      "id": "application-insurance-mortality-modeling",
+      "title": "Mortality and longevity modeling",
+      "disciplineId": "discipline-computational-demography",
+      "explanation": "Life and annuity liabilities depend on how long policyholders live, which demographic modeling projects from age-period-cohort mortality patterns with explicit uncertainty.",
+      "description": "Fits and projects mortality rates by age and cohort, performs experience analysis against portfolio data, and quantifies longevity risk for pricing and reserving.",
+      "method": "Lee–Carter and age-period-cohort mortality projection with experience credibility analysis",
+      "methodIds": ["method-time-series-modeling", "method-statistical-inference", "method-stochastic-modeling"],
+      "inputs": ["National and portfolio mortality experience", "Policyholder characteristics", "Population projections", "Underwriting class definitions"],
+      "outputs": ["Projected mortality improvement rates", "Portfolio mortality assumptions", "Longevity risk capital estimates"],
+      "toolIds": ["tool-r", "tool-statsmodels", "tool-pymc"]
+    }
+  ],
+  "keywords": ["actuarial pricing", "reserving", "catastrophe modeling", "capital modeling", "fraud detection", "longevity"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,238 @@
+{
+  "id": "method-verification-and-validation",
+  "number": 39,
+  "slug": "verification-and-validation",
+  "name": "Verification and validation",
+  "icon": "ShieldCheck",
+  "definition": "Verification and validation (V&V) are the methods for establishing the credibility of computational models: verification checks that equations are solved correctly (code and solution verification), and validation checks that the right equations are solved by comparing predictions with experiments for the intended use.",
+  "whatItDoes": "Verification asks whether the software implements the mathematical model correctly and whether numerical error is controlled—using code testing, convergence studies, the method of manufactured solutions and discretization error estimation such as Richardson extrapolation and the grid convergence index. Validation asks whether the model adequately represents reality for its intended purpose, by designing validation experiments, quantifying experimental and simulation uncertainty, and computing validation metrics. Formal verification goes further for software and protocols, proving properties with model checkers and theorem provers. Together with UQ, V&V frameworks support credibility assessments required in regulated domains.",
+  "whenToUse": [
+    "Simulation results inform safety-critical, regulatory or high-stakes decisions (aerospace, nuclear, medical devices)",
+    "A new or modified scientific code must be shown to converge at its theoretical order",
+    "Model predictions must be compared quantitatively with experimental data",
+    "Software or protocols must be proven free of certain classes of errors (formal verification)"
+  ],
+  "whenNotToUse": [
+    "Exploratory, qualitative modeling where no decision rests on quantitative accuracy (though basic code testing still helps)",
+    "No experimental data relevant to the intended use exist; validation claims would be unfounded, and the limitation should be stated instead",
+    "Full formal verification of very large legacy codes is impractical; targeted testing is more cost-effective"
+  ],
+  "requiredData": [
+    "Model and code with documented intended use",
+    "Exact or manufactured solutions and benchmark problems",
+    "Mesh/time-step refinement sequences",
+    "Validation experiment data with uncertainty",
+    "Formal specifications for formal verification"
+  ],
+  "assumptions": [
+    "The intended use and acceptance criteria are defined before validation",
+    "Solutions are in the asymptotic convergence range when applying Richardson extrapolation",
+    "Validation experiments are representative of the application domain, or extrapolation is explicitly assessed"
+  ],
+  "mathematicalFoundationIds": [
+    "math-numerical-analysis",
+    "math-statistics",
+    "math-mathematical-logic",
+    "math-probability-theory",
+    "math-formal-languages-and-automata"
+  ],
+  "costConsiderations": "Solution verification requires at least three systematically refined meshes, each potentially many times more expensive than the production run (halving cell size in 3D multiplies cells by 8). Validation needs dedicated experiments, which are often more expensive than computation. Formal verification cost grows with state-space size (state explosion in model checking) and proof effort for theorem proving.",
+  "outputs": [
+    "Observed orders of convergence and discretization error estimates",
+    "Grid convergence index values",
+    "Validation metrics and model-form error estimates",
+    "Credibility assessment reports",
+    "Formal proofs or counterexamples"
+  ],
+  "applications": [
+    "Credibility evidence for medical device simulations submitted to regulators",
+    "CFD code verification with manufactured solutions for aerospace design",
+    "Validation of nuclear reactor safety codes against integral experiments",
+    "Model checking of communication protocols and distributed algorithms",
+    "Verifying climate model components against analytical test cases",
+    "Structural analysis certification in civil and automotive engineering"
+  ],
+  "industryIds": [
+    "industry-aerospace",
+    "industry-medical-devices",
+    "industry-energy",
+    "industry-automotive",
+    "industry-software-engineering",
+    "industry-civil-engineering",
+    "industry-scientific-research"
+  ],
+  "toolIds": [
+    "tool-python",
+    "tool-salib",
+    "tool-openturns",
+    "tool-lean",
+    "tool-rocq",
+    "tool-isabelle",
+    "tool-z3",
+    "tool-tla-plus",
+    "tool-spin"
+  ],
+  "educationalExamples": [
+    "Run a heat-equation solver on three meshes, compute the observed order of accuracy and compare with the theoretical order",
+    "Use the method of manufactured solutions to find a deliberately introduced bug in a Poisson solver",
+    "Model a mutual-exclusion protocol in TLA+ and let the model checker find a deadlock"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-method-of-manufactured-solutions",
+      "name": "Method of manufactured solutions",
+      "description": "Chooses an analytic solution, derives the source terms that make it exact, and checks that the code converges to it at the expected order.",
+      "useCase": "Code verification of PDE solvers"
+    },
+    {
+      "id": "algorithm-grid-convergence-index",
+      "name": "Grid convergence index",
+      "description": "Roache's standardized estimate of discretization uncertainty from solutions on systematically refined grids, based on Richardson extrapolation with a safety factor.",
+      "useCase": "Reporting numerical uncertainty in CFD and structural simulations"
+    },
+    {
+      "id": "algorithm-order-of-accuracy-testing",
+      "name": "Observed order-of-accuracy testing",
+      "description": "Computes the observed convergence rate from errors on successive refinements and compares it with the formal order of the scheme.",
+      "useCase": "Detecting implementation errors"
+    },
+    {
+      "id": "algorithm-a-posteriori-error-estimation",
+      "name": "A posteriori error estimation",
+      "description": "Estimates discretization error from computed solutions (residual-based, recovery-based or adjoint goal-oriented estimators) to drive adaptive refinement.",
+      "useCase": "Error control in finite element simulations"
+    },
+    {
+      "id": "algorithm-validation-metrics",
+      "name": "Validation metrics",
+      "description": "Quantify agreement between simulation and experiment accounting for uncertainties, e.g. area metrics between CDFs or Bayesian model comparison.",
+      "useCase": "Model credibility assessment for intended use"
+    },
+    {
+      "id": "algorithm-regression-and-unit-testing",
+      "name": "Regression and unit testing for scientific software",
+      "description": "Automated tests of components and full benchmark cases run in continuous integration to catch changes in results.",
+      "useCase": "Maintaining correctness of evolving scientific codes"
+    },
+    {
+      "id": "algorithm-model-checking",
+      "name": "Model checking",
+      "description": "Exhaustively explores the state space of a finite model of a system to verify temporal-logic properties or produce counterexamples.",
+      "useCase": "Protocols, concurrent software and hardware designs",
+      "complexity": "Exponential state explosion in worst case"
+    },
+    {
+      "id": "algorithm-interactive-theorem-proving",
+      "name": "Interactive theorem proving",
+      "description": "Constructs machine-checked proofs of software or mathematical properties in proof assistants such as Lean, Rocq and Isabelle.",
+      "useCase": "Verified compilers, cryptographic code and numerical algorithm correctness"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-uncertainty-quantification",
+    "method-numerical-methods",
+    "method-differential-equations",
+    "method-constraint-programming",
+    "method-digital-twins"
+  ],
+  "equations": [
+    {
+      "name": "Observed order of accuracy",
+      "latex": "p = \\frac{\\ln\\!\\big( (f_3 - f_2)/(f_2 - f_1) \\big)}{\\ln r}",
+      "description": "Estimated from solutions on three grids with constant refinement ratio; it should approach the scheme's formal order.",
+      "variables": [
+        {
+          "symbol": "f_1, f_2, f_3",
+          "meaning": "solutions on fine, medium and coarse grids"
+        },
+        {
+          "symbol": "r",
+          "meaning": "grid refinement ratio"
+        }
+      ]
+    },
+    {
+      "name": "Grid convergence index (fine grid)",
+      "latex": "\\mathrm{GCI}_{\\mathrm{fine}} = \\frac{F_s\\, |\\varepsilon|}{r^{p} - 1}, \\qquad \\varepsilon = \\frac{f_2 - f_1}{f_1}",
+      "description": "A conservative error band on the fine-grid solution derived from Richardson extrapolation with safety factor F_s (commonly 1.25 for three-grid studies).",
+      "variables": [
+        {
+          "symbol": "F_s",
+          "meaning": "safety factor"
+        },
+        {
+          "symbol": "p",
+          "meaning": "order of accuracy"
+        },
+        {
+          "symbol": "\\varepsilon",
+          "meaning": "relative difference between grid solutions"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Verification and Validation in Scientific Computing",
+      "authors": [
+        "William L. Oberkampf",
+        "Christopher J. Roy"
+      ],
+      "year": 2010,
+      "type": "book",
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "Verification and Validation in Computational Science and Engineering",
+      "authors": [
+        "Patrick J. Roache"
+      ],
+      "year": 1998,
+      "type": "book",
+      "publisher": "Hermosa Publishers"
+    },
+    {
+      "title": "Perspective: A Method for Uniform Reporting of Grid Refinement Studies",
+      "authors": [
+        "Patrick J. Roache"
+      ],
+      "year": 1994,
+      "type": "article",
+      "venue": "Journal of Fluids Engineering",
+      "peerReviewed": true,
+      "doi": "10.1115/1.2910291"
+    },
+    {
+      "title": "Model Checking",
+      "authors": [
+        "Edmund M. Clarke",
+        "Orna Grumberg",
+        "Doron A. Peled"
+      ],
+      "year": 1999,
+      "type": "book",
+      "publisher": "MIT Press"
+    },
+    {
+      "title": "Assessing the Reliability of Complex Models: Mathematical and Statistical Foundations of Verification, Validation, and Uncertainty Quantification",
+      "authors": [
+        "National Research Council"
+      ],
+      "year": 2012,
+      "type": "report",
+      "publisher": "The National Academies Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "verification",
+    "validation",
+    "credibility",
+    "manufactured solutions",
+    "grid convergence",
+    "formal methods"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

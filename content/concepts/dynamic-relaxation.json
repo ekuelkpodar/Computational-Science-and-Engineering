@@ -1,0 +1,90 @@
+{
+  "id": "concept-dynamic-relaxation",
+  "slug": "dynamic-relaxation",
+  "name": "Dynamic relaxation",
+  "aliases": [
+    "Form-finding by dynamic relaxation",
+    "DR"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-architecture",
+    "discipline-computational-architectural-geometry"
+  ],
+  "plainDefinition": "A step-by-step simulation that lets a hanging net or stretched membrane settle into its natural balanced shape, used to find efficient forms for shells and tents.",
+  "scientificDefinition": "Dynamic relaxation is an explicit pseudo-dynamic method for solving nonlinear static equilibrium: nodal masses are accelerated by residual (out-of-balance) forces and damped — viscously or kinetically — until the residuals vanish, yielding the equilibrium shape of cable nets, membranes and gridshells.",
+  "purpose": "It finds equilibrium forms (form-finding) for structures whose shape depends on their internal forces, such as tensile membranes and funicular shells.",
+  "howItWorks": "Each iteration computes residual forces at nodes from element forces (e.g. springs or cables) and loads, updates velocities and positions with an explicit time step, and applies damping; in kinetic damping, velocities are reset to zero whenever total kinetic energy peaks. Iteration stops when residual forces fall below a tolerance.",
+  "whyItMatters": "It handles large displacements and geometric nonlinearity robustly with simple code, enabling interactive form-finding tools used by architects and engineers.",
+  "example": "A gridshell designer models a flat lattice of timber laths as springs, pins its edges to a boundary and runs dynamic relaxation; the lattice rises into an efficient doubly curved shell shape.",
+  "industryIds": [
+    "industry-architecture",
+    "industry-construction",
+    "industry-civil-engineering"
+  ],
+  "relatedConceptIds": [
+    "concept-topology-optimization",
+    "concept-finite-element-method"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-computational-geometry"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Explicit update with residual forces",
+    "latex": "\\mathbf{v}_i^{t+\\Delta t/2} = \\mathbf{v}_i^{t-\\Delta t/2} + \\frac{\\Delta t}{m_i}\\mathbf{R}_i^{t}, \\qquad \\mathbf{x}_i^{t+\\Delta t} = \\mathbf{x}_i^{t} + \\Delta t\\, \\mathbf{v}_i^{t+\\Delta t/2}",
+    "description": "Nodal velocities are updated from residual forces and fictitious masses, then positions are advanced (leapfrog scheme).",
+    "variables": [
+      {
+        "symbol": "\\mathbf{R}_i",
+        "meaning": "residual (out-of-balance) force at node i"
+      },
+      {
+        "symbol": "m_i",
+        "meaning": "fictitious nodal mass"
+      },
+      {
+        "symbol": "\\mathbf{v}_i, \\mathbf{x}_i",
+        "meaning": "nodal velocity and position"
+      },
+      {
+        "symbol": "\\Delta t",
+        "meaning": "time step"
+      }
+    ]
+  },
+  "limitations": "Convergence speed depends on fictitious masses, time step and damping choices; it is slow for very stiff systems and, as an equilibrium method, does not assess buckling or material failure by itself.",
+  "references": [
+    {
+      "title": "An introduction to dynamic relaxation",
+      "authors": [
+        "Alistair S. Day"
+      ],
+      "year": 1965,
+      "type": "article",
+      "venue": "The Engineer"
+    },
+    {
+      "title": "Architectural Geometry",
+      "authors": [
+        "Helmut Pottmann",
+        "Andreas Asperl",
+        "Michael Hofer",
+        "Axel Kilian"
+      ],
+      "year": 2007,
+      "type": "book",
+      "publisher": "Bentley Institute Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "form-finding",
+    "tensile structure",
+    "gridshell",
+    "kinetic damping"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

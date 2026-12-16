@@ -1,0 +1,61 @@
+{
+  "id": "concept-signorini-conditions",
+  "slug": "signorini-conditions",
+  "name": "Signorini contact conditions",
+  "aliases": [
+    "Karush–Kuhn–Tucker contact conditions"
+  ],
+  "conceptType": "law",
+  "parentDisciplineIds": [
+    "discipline-computational-contact-mechanics"
+  ],
+  "plainDefinition": "The mathematical rules for contact: two bodies cannot overlap, they can only push (not pull) on each other, and they push only when they are actually touching.",
+  "scientificDefinition": "The Signorini (Karush–Kuhn–Tucker) conditions for frictionless unilateral contact are g_N ≥ 0, p_N ≤ 0 (compressive), and g_N p_N = 0, expressing non-penetration, no adhesion and complementarity between gap and contact pressure; they make contact a variational inequality.",
+  "purpose": "They define precisely what any contact algorithm must enforce and are the basis of active-set, complementarity and mortar contact formulations.",
+  "howItWorks": "Because whether a point is in contact is not known in advance, solvers guess an active set, solve the resulting constrained problem, and check the conditions: points with tensile pressure are released, points with negative gap are activated. Semi-smooth Newton methods treat this as a nonlinear complementarity problem; mortar methods enforce the conditions weakly over segments for accurate pressures on non-matching meshes.",
+  "whyItMatters": "Correctly enforcing these conditions determines contact pressure distributions, load transfer through joints and stability of nonlinear solvers.",
+  "example": "When a bolted flange is loaded, the Signorini conditions determine which part of the flange interface stays closed and carries compression and which part opens up and carries none.",
+  "industryIds": [
+    "industry-automotive",
+    "industry-aerospace",
+    "industry-civil-engineering"
+  ],
+  "relatedConceptIds": [
+    "concept-penalty-method",
+    "concept-augmented-lagrangian-method",
+    "concept-hertzian-contact",
+    "concept-coulomb-friction"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Contact complementarity conditions",
+    "latex": "g_N\\ge 0,\\qquad p_N\\le 0,\\qquad g_N\\,p_N=0",
+    "description": "Non-penetration, compressive pressure only, and complementarity.",
+    "variables": [
+      {
+        "symbol": "g_N",
+        "meaning": "normal gap"
+      },
+      {
+        "symbol": "p_N",
+        "meaning": "normal contact pressure (negative in compression)"
+      }
+    ]
+  },
+  "limitations": "The resulting problem is non-smooth and non-convex with friction, so convergence can chatter between active sets; detecting contact between large deforming surfaces adds significant cost.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "KKT conditions",
+    "unilateral contact",
+    "complementarity",
+    "active set",
+    "mortar contact"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

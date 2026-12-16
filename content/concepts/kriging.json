@@ -1,0 +1,83 @@
+{
+  "id": "concept-kriging",
+  "slug": "kriging",
+  "name": "Kriging",
+  "aliases": [
+    "Gaussian process regression (spatial)",
+    "BLUP"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-geoscience",
+    "discipline-computational-geology",
+    "discipline-geoinformatics",
+    "discipline-computational-hydrology"
+  ],
+  "plainDefinition": "A way of filling in a map between measurement points by taking a weighted average of nearby samples, where the weights come from how strongly values are correlated over distance.",
+  "scientificDefinition": "Kriging is the best linear unbiased predictor of a spatial random field at an unsampled location: weights minimize the estimation variance subject to an unbiasedness constraint, using a covariance or variogram model; variants include simple, ordinary, universal and co-kriging.",
+  "purpose": "It produces interpolated maps together with a kriging variance that indicates where the estimate is reliable and where more data are needed.",
+  "howItWorks": "For each target location a linear system is assembled from the variogram values between all pairs of samples and between samples and the target. Solving the system (with a Lagrange multiplier for the unbiasedness constraint in ordinary kriging) gives weights that decline with distance, account for clustering of samples and honor the data exactly at sample points.",
+  "whyItMatters": "It is the standard estimator for mineral resources, groundwater levels, soil properties and pollutant concentrations, and its variance underpins drilling and monitoring design.",
+  "example": "A hydrogeologist kriges water-table elevations from 40 monitoring wells to draw a groundwater-contour map and uses the kriging-variance map to place two new wells where uncertainty is largest.",
+  "industryIds": [
+    "industry-mining",
+    "industry-environmental-services",
+    "industry-agriculture",
+    "industry-oil-and-gas"
+  ],
+  "relatedConceptIds": [
+    "concept-variogram",
+    "concept-sequential-gaussian-simulation",
+    "concept-inverse-distance-weighting"
+  ],
+  "methodIds": [
+    "method-spatial-modeling",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Ordinary kriging estimator",
+    "latex": "\\hat{Z}(x_0) = \\sum_{i=1}^{n} \\lambda_i Z(x_i), \\quad \\sum_{j=1}^{n} \\lambda_j \\gamma(x_i - x_j) + \\mu = \\gamma(x_i - x_0), \\quad \\sum_{i=1}^{n} \\lambda_i = 1",
+    "description": "The estimate is a weighted sum of samples; weights solve the kriging system with Lagrange multiplier μ enforcing unbiasedness.",
+    "variables": [
+      {
+        "symbol": "\\lambda_i",
+        "meaning": "kriging weight of sample i"
+      },
+      {
+        "symbol": "\\gamma",
+        "meaning": "variogram model"
+      },
+      {
+        "symbol": "\\mu",
+        "meaning": "Lagrange multiplier"
+      },
+      {
+        "symbol": "x_0",
+        "meaning": "prediction location"
+      }
+    ]
+  },
+  "limitations": "Kriging maps are smoother than reality (they underestimate variability), the kriging variance depends only on data geometry and the variogram rather than on local data values, and solving dense systems becomes expensive for very large datasets.",
+  "references": [
+    {
+      "title": "Mining Geostatistics",
+      "authors": [
+        "A. G. Journel",
+        "Ch. J. Huijbregts"
+      ],
+      "year": 1978,
+      "type": "book",
+      "publisher": "Academic Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "geostatistics",
+    "interpolation",
+    "BLUP",
+    "mapping"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

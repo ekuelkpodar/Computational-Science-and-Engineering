@@ -1,0 +1,292 @@
+{
+  "id": "method-monte-carlo-simulation",
+  "number": 5,
+  "slug": "monte-carlo-simulation",
+  "name": "Monte Carlo simulation",
+  "icon": "Dices",
+  "definition": "Monte Carlo simulation is a cross-disciplinary method family that estimates quantities—integrals, expectations, probabilities, distributions—by repeated random sampling; it was reclassified in this atlas from a discipline to a method family because physicists, statisticians, engineers and financiers all use the same sampling machinery.",
+  "whatItDoes": "Monte Carlo methods turn a hard deterministic problem into an average over random samples: an integral becomes the mean of the integrand at random points, a risk becomes the fraction of simulated scenarios that exceed a threshold, and a posterior distribution becomes a chain of correlated draws. By the law of large numbers the estimate converges, and by the central limit theorem its error shrinks as 1/sqrt(N) regardless of dimension, which is why Monte Carlo dominates high-dimensional integration. Variance reduction, importance sampling, Markov chain Monte Carlo, sequential Monte Carlo and quasi-random sequences make the sampling efficient enough for real problems.",
+  "whenToUse": [
+    "Integrals or expectations are high-dimensional (more than a handful of dimensions) so grid-based quadrature is infeasible",
+    "A system has many uncertain inputs and you need the distribution of outputs, tail probabilities or risk measures",
+    "Bayesian posterior distributions have no closed form and must be sampled (MCMC)",
+    "Physical processes are naturally random, such as particle transport, photon scattering or radiation shielding",
+    "A simulator is a black box that can be run but not differentiated or analyzed"
+  ],
+  "whenNotToUse": [
+    "Low-dimensional smooth integrals, where deterministic quadrature is orders of magnitude more accurate for the same cost",
+    "Extremely rare events (probabilities below about 1e-9) without importance sampling or splitting—plain sampling will almost never observe them",
+    "Each model evaluation is so expensive that only tens of runs are affordable; build a surrogate or use deterministic sensitivity methods first",
+    "Results must be bitwise reproducible without careful control of random number seeds and parallel streams"
+  ],
+  "requiredData": [
+    "Probability distributions for uncertain inputs",
+    "A model or function that maps sampled inputs to outputs",
+    "A high-quality pseudo-random number generator and seed management",
+    "Target accuracy (to set sample size)",
+    "For MCMC: an unnormalized target density (likelihood times prior)"
+  ],
+  "assumptions": [
+    "Samples are independent (plain MC) or the Markov chain is ergodic and has reached its stationary distribution (MCMC)",
+    "The quantity being estimated has finite variance so the central limit theorem gives 1/sqrt(N) error bars",
+    "The pseudo-random number generator is statistically adequate and streams do not overlap in parallel runs",
+    "Input distributions and their correlations faithfully represent real uncertainty"
+  ],
+  "mathematicalFoundationIds": [
+    "math-probability-theory",
+    "math-statistics",
+    "math-measure-theory",
+    "math-stochastic-processes",
+    "math-bayesian-statistics",
+    "math-statistical-mechanics"
+  ],
+  "costConsiderations": "Standard error decays as sigma/sqrt(N): one extra decimal digit costs 100 times more samples, so variance reduction often matters more than raw speed. Plain Monte Carlo is embarrassingly parallel and maps well to GPUs and clusters; MCMC is inherently sequential within a chain and its cost depends on mixing time and autocorrelation (effective sample size), so many short chains or gradient-based samplers are used. Quasi-Monte Carlo can approach O(1/N) for smooth integrands of moderate effective dimension.",
+  "outputs": [
+    "Point estimates with standard errors or confidence intervals",
+    "Empirical output distributions and histograms",
+    "Tail probabilities, quantiles and risk measures (VaR, CVaR)",
+    "Posterior samples and credible intervals",
+    "Convergence diagnostics (R-hat, effective sample size)"
+  ],
+  "applications": [
+    "Neutron and photon transport for reactor design, radiotherapy dose calculation and detector simulation (e.g. Geant4, OpenMC)",
+    "Pricing path-dependent options and computing value-at-risk in finance",
+    "Bayesian inference for epidemiological, cosmological and phylogenetic models via MCMC",
+    "Statistical mechanics: Metropolis sampling of Ising models, liquids and polymers",
+    "Project schedule and cost risk analysis in engineering and construction",
+    "Particle filtering for robot localization and object tracking"
+  ],
+  "industryIds": [
+    "industry-financial-services",
+    "industry-insurance",
+    "industry-energy",
+    "industry-pharmaceuticals",
+    "industry-healthcare",
+    "industry-scientific-research",
+    "industry-semiconductor-manufacturing",
+    "industry-construction"
+  ],
+  "toolIds": [
+    "tool-numpy",
+    "tool-scipy",
+    "tool-pymc",
+    "tool-stan",
+    "tool-emcee",
+    "tool-numpyro",
+    "tool-arviz",
+    "tool-geant4",
+    "tool-openmc",
+    "tool-chaospy",
+    "tool-openturns",
+    "tool-quantlib"
+  ],
+  "educationalExamples": [
+    "Estimate pi by throwing random points into a unit square and counting those inside the quarter circle; plot error versus N on log–log axes",
+    "Simulate 10,000 portfolios of correlated asset returns and estimate the 99 percent value-at-risk",
+    "Write a Metropolis sampler for the 2D Ising model and locate the magnetization transition near the critical temperature",
+    "Compare plain Monte Carlo with Sobol quasi-random points for a 10-dimensional integral"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-standard-monte-carlo",
+      "name": "Standard (crude) Monte Carlo",
+      "description": "Draws independent samples from the input distribution, evaluates the model, and averages; the error is estimated from the sample variance via the central limit theorem.",
+      "useCase": "Baseline estimation of expectations and probabilities for any black-box model",
+      "complexity": "O(N) model evaluations; error O(N^-1/2) independent of dimension"
+    },
+    {
+      "id": "algorithm-importance-sampling",
+      "name": "Importance sampling",
+      "description": "Samples from a proposal distribution concentrated where the integrand matters and reweights each sample by the likelihood ratio p/q; a good proposal can reduce variance by orders of magnitude, a bad one can make it infinite.",
+      "useCase": "Rare-event probabilities, reliability analysis, and estimating evidence or expectations under shifted distributions",
+      "complexity": "O(N); efficiency measured by effective sample size of the weights"
+    },
+    {
+      "id": "algorithm-markov-chain-monte-carlo",
+      "name": "Markov chain Monte Carlo (MCMC)",
+      "description": "Constructs a Markov chain whose stationary distribution is the target (often a Bayesian posterior known up to a constant), using Metropolis–Hastings, Gibbs, Hamiltonian Monte Carlo or NUTS; chain averages converge to target expectations. Reclassified in this atlas from a standalone discipline to an algorithm class within Monte Carlo.",
+      "useCase": "Bayesian inference in hierarchical models, statistical physics sampling, phylogenetics",
+      "complexity": "Cost per effective sample depends on mixing; HMC scales roughly as d^(5/4) in dimension d for well-conditioned targets"
+    },
+    {
+      "id": "algorithm-metropolis-hastings-algorithm",
+      "name": "Metropolis–Hastings algorithm",
+      "description": "The foundational MCMC step: propose a move from a proposal distribution and accept it with probability min(1, target ratio times proposal correction), which enforces detailed balance.",
+      "useCase": "General-purpose sampling from unnormalized densities",
+      "complexity": "Random-walk proposals need O(d) steps per independent sample"
+    },
+    {
+      "id": "algorithm-hamiltonian-monte-carlo",
+      "name": "Hamiltonian Monte Carlo",
+      "description": "Augments parameters with momenta and simulates Hamiltonian dynamics with a leapfrog integrator to make long, high-acceptance proposals; the No-U-Turn Sampler tunes trajectory length automatically.",
+      "useCase": "High-dimensional continuous Bayesian models in Stan, PyMC and NumPyro",
+      "complexity": "Requires gradients of the log density"
+    },
+    {
+      "id": "algorithm-gibbs-sampling",
+      "name": "Gibbs sampling",
+      "description": "Updates one variable or block at a time by sampling from its full conditional distribution; natural for conjugate hierarchical models and graphical models.",
+      "useCase": "Latent variable models, image restoration, topic models"
+    },
+    {
+      "id": "algorithm-sequential-monte-carlo",
+      "name": "Sequential Monte Carlo (particle filters)",
+      "description": "Propagates a population of weighted particles through a sequence of distributions—time steps of a state-space model or tempered posteriors—with resampling to avoid weight degeneracy.",
+      "useCase": "Online tracking, robot localization, nonlinear data assimilation and likelihood estimation for state-space models",
+      "complexity": "O(N) per step for N particles"
+    },
+    {
+      "id": "algorithm-quasi-monte-carlo",
+      "name": "Quasi-Monte Carlo",
+      "description": "Replaces random points with low-discrepancy sequences (Sobol, Halton, lattice rules) that fill space more evenly, giving errors near O((log N)^d / N); randomized QMC restores error estimates.",
+      "useCase": "Smooth moderate-dimensional integrals in option pricing and uncertainty quantification"
+    },
+    {
+      "id": "algorithm-variance-reduction-techniques",
+      "name": "Variance reduction techniques",
+      "description": "A toolbox—antithetic variates, control variates, stratified and Latin hypercube sampling, conditioning, common random numbers—that lowers estimator variance for the same number of samples.",
+      "useCase": "Any Monte Carlo study where samples are expensive, especially finance and engineering reliability"
+    },
+    {
+      "id": "algorithm-multilevel-monte-carlo",
+      "name": "Multilevel Monte Carlo",
+      "description": "Combines many cheap coarse-resolution simulations with few expensive fine ones through a telescoping sum of level differences, dramatically reducing cost for SDE and PDE models.",
+      "useCase": "Uncertainty quantification with discretized SDEs and PDEs",
+      "complexity": "Can reduce cost from O(eps^-3) to O(eps^-2 (log eps)^2) for Euler SDE discretizations"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-stochastic-modeling",
+    "method-statistical-inference",
+    "method-uncertainty-quantification",
+    "method-molecular-simulation",
+    "method-data-assimilation"
+  ],
+  "equations": [
+    {
+      "name": "Monte Carlo estimator and its error",
+      "latex": "\\hat{I}_N = \\frac{1}{N}\\sum_{i=1}^{N} f(X_i), \\qquad \\operatorname{SE}(\\hat{I}_N) = \\frac{\\sigma_f}{\\sqrt{N}}",
+      "description": "The sample mean of f over N independent draws estimates its expectation; the standard error falls as the inverse square root of N regardless of dimension.",
+      "variables": [
+        {
+          "symbol": "X_i",
+          "meaning": "independent samples from the input distribution"
+        },
+        {
+          "symbol": "f",
+          "meaning": "quantity of interest"
+        },
+        {
+          "symbol": "\\sigma_f",
+          "meaning": "standard deviation of f(X)"
+        },
+        {
+          "symbol": "N",
+          "meaning": "number of samples"
+        }
+      ]
+    },
+    {
+      "name": "Metropolis–Hastings acceptance probability",
+      "latex": "\\alpha(x \\to x') = \\min\\left(1, \\frac{\\pi(x')\\, q(x \\mid x')}{\\pi(x)\\, q(x' \\mid x)}\\right)",
+      "description": "A proposed move is accepted with this probability, which only requires the target density up to a normalizing constant and guarantees the chain targets pi.",
+      "variables": [
+        {
+          "symbol": "\\pi",
+          "meaning": "target density"
+        },
+        {
+          "symbol": "q",
+          "meaning": "proposal density"
+        },
+        {
+          "symbol": "x, x'",
+          "meaning": "current and proposed states"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "The Monte Carlo Method",
+      "authors": [
+        "Nicholas Metropolis",
+        "S. Ulam"
+      ],
+      "year": 1949,
+      "type": "article",
+      "venue": "Journal of the American Statistical Association",
+      "peerReviewed": true,
+      "doi": "10.1080/01621459.1949.10483310"
+    },
+    {
+      "title": "Equation of State Calculations by Fast Computing Machines",
+      "authors": [
+        "Nicholas Metropolis",
+        "Arianna W. Rosenbluth",
+        "Marshall N. Rosenbluth",
+        "Augusta H. Teller",
+        "Edward Teller"
+      ],
+      "year": 1953,
+      "type": "article",
+      "venue": "The Journal of Chemical Physics",
+      "peerReviewed": true,
+      "doi": "10.1063/1.1699114"
+    },
+    {
+      "title": "Monte Carlo sampling methods using Markov chains and their applications",
+      "authors": [
+        "W. K. Hastings"
+      ],
+      "year": 1970,
+      "type": "article",
+      "venue": "Biometrika",
+      "peerReviewed": true,
+      "doi": "10.1093/biomet/57.1.97"
+    },
+    {
+      "title": "Monte Carlo Statistical Methods",
+      "authors": [
+        "Christian P. Robert",
+        "George Casella"
+      ],
+      "year": 2004,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Monte Carlo Methods in Financial Engineering",
+      "authors": [
+        "Paul Glasserman"
+      ],
+      "year": 2003,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Sequential Monte Carlo Methods in Practice",
+      "authors": [
+        "Arnaud Doucet",
+        "Nando de Freitas",
+        "Neil Gordon"
+      ],
+      "year": 2001,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "random sampling",
+    "MCMC",
+    "importance sampling",
+    "variance reduction",
+    "particle filter",
+    "quasi-Monte Carlo",
+    "law of large numbers"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

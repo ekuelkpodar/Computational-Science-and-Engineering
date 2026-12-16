@@ -1,0 +1,221 @@
+{
+  "id": "method-topological-data-analysis",
+  "number": 25,
+  "slug": "topological-data-analysis",
+  "name": "Topological data analysis",
+  "icon": "CircleDashed",
+  "definition": "Topological data analysis (TDA) extracts robust shape features—connected components, loops, voids and their persistence across scales—from point clouds, images, networks and functions using tools from algebraic topology such as persistent homology and the Mapper algorithm.",
+  "whatItDoes": "TDA builds a nested family of simplicial complexes (a filtration) from data—for example by connecting points closer than a growing radius—and tracks when topological features appear and disappear. Persistent homology summarizes these births and deaths as barcodes or persistence diagrams, which are stable under small perturbations of the data. These summaries can be vectorized (persistence images, landscapes) for machine learning. The Mapper algorithm produces a graph summary of high-dimensional data, revealing branches and flares that clustering alone might miss.",
+  "whenToUse": [
+    "The shape of data—loops, branches, holes—is scientifically meaningful (periodic dynamics, porous materials, protein cavities)",
+    "Robust, coordinate-free summaries invariant to deformation are desired",
+    "High-dimensional data need exploratory visualization that preserves connectivity (Mapper)",
+    "Features for machine learning should capture multiscale geometry of images, signals or molecules"
+  ],
+  "whenNotToUse": [
+    "Data sets are tiny or dominated by noise at all scales so persistent features cannot be separated from noise",
+    "Simple statistical summaries already answer the question; topological features add complexity without insight",
+    "Very large point clouds without subsampling, where Vietoris–Rips complexes become intractable"
+  ],
+  "requiredData": [
+    "Point clouds with a distance metric, images or scalar fields, or graphs",
+    "Choice of filtration (Vietoris–Rips, alpha, cubical, sublevel set)",
+    "Lens/filter functions and cover parameters for Mapper",
+    "Homology dimensions of interest"
+  ],
+  "assumptions": [
+    "The chosen metric reflects meaningful similarity between data points",
+    "Data sample the underlying space densely enough for homology to be recovered",
+    "Long-lived features represent signal while short-lived ones represent noise (a heuristic that must be validated)"
+  ],
+  "mathematicalFoundationIds": [
+    "math-algebraic-topology",
+    "math-topology",
+    "math-linear-algebra",
+    "math-combinatorics",
+    "math-statistics"
+  ],
+  "costConsiderations": "Vietoris–Rips complexes grow combinatorially (up to O(n^{k+1}) simplices for dimension k), so practical computation limits n or homology dimension; persistence computation is matrix reduction with worst case cubic in the number of simplices but near linear in practice with optimizations (Ripser's cohomology and clearing). Alpha and cubical complexes are much smaller for low-dimensional data. Subsampling, landmarks and sparsified filtrations keep large problems tractable.",
+  "outputs": [
+    "Persistence barcodes and diagrams",
+    "Betti numbers across scales",
+    "Vectorized topological features (persistence images, landscapes)",
+    "Mapper graphs",
+    "Distances between diagrams (bottleneck, Wasserstein)"
+  ],
+  "applications": [
+    "Characterizing pore structure of materials and granular packings",
+    "Identifying cancer subtypes and patient trajectories with Mapper",
+    "Detecting periodicity and quasi-periodicity in time series via sliding-window embeddings",
+    "Analyzing neural population activity on ring and torus manifolds",
+    "Protein structure and binding-pocket characterization",
+    "Topological features for image and shape classification"
+  ],
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-materials-science",
+    "industry-biotechnology",
+    "industry-healthcare",
+    "industry-pharmaceuticals",
+    "industry-artificial-intelligence"
+  ],
+  "toolIds": [
+    "tool-gudhi",
+    "tool-ripser",
+    "tool-giotto-tda",
+    "tool-scikit-learn",
+    "tool-r",
+    "tool-python"
+  ],
+  "educationalExamples": [
+    "Sample points from a noisy circle, compute persistent homology with Ripser and identify the single long H1 bar",
+    "Compare persistence diagrams of images of the digits 0 and 8 to see the difference in loops",
+    "Build a Mapper graph of a branching 3D point cloud and color nodes by a filter function"
+  ],
+  "techniques": [
+    {
+      "id": "algorithm-persistent-homology",
+      "name": "Persistent homology",
+      "description": "Computes homology across a filtration by reducing boundary matrices, recording birth and death scales of components, loops and voids as persistence pairs.",
+      "useCase": "Multiscale shape summaries of point clouds, images and functions",
+      "complexity": "Worst-case cubic in number of simplices; near linear in practice"
+    },
+    {
+      "id": "algorithm-vietoris-rips-filtration",
+      "name": "Vietoris–Rips filtration",
+      "description": "Includes a simplex whenever all pairwise distances among its vertices are below the scale parameter; easy to build from any metric but large.",
+      "useCase": "Point clouds in arbitrary metric spaces"
+    },
+    {
+      "id": "algorithm-alpha-complex-filtration",
+      "name": "Alpha and Čech complexes",
+      "description": "Alpha complexes restrict balls to Voronoi cells, giving filtrations homotopy-equivalent to the Čech complex but much smaller in low dimensions.",
+      "useCase": "Low-dimensional geometric data such as atomic configurations"
+    },
+    {
+      "id": "algorithm-cubical-sublevel-persistence",
+      "name": "Cubical and sublevel-set persistence",
+      "description": "Filters images or scalar fields by intensity thresholds on a cubical grid, tracking topological changes of sublevel sets.",
+      "useCase": "Image analysis, porous media micro-CT, cosmological fields"
+    },
+    {
+      "id": "algorithm-mapper-algorithm",
+      "name": "Mapper algorithm",
+      "description": "Covers the range of a filter function with overlapping intervals, clusters each preimage and connects clusters sharing points, producing a graph skeleton of the data.",
+      "useCase": "Exploratory analysis of high-dimensional biomedical data"
+    },
+    {
+      "id": "algorithm-persistence-vectorization",
+      "name": "Persistence images and landscapes",
+      "description": "Convert persistence diagrams into fixed-length vectors or functions suitable for statistics and machine learning.",
+      "useCase": "Feeding topological features into classifiers"
+    },
+    {
+      "id": "algorithm-diagram-distances",
+      "name": "Bottleneck and Wasserstein distances",
+      "description": "Metrics between persistence diagrams obtained by optimal matching; stability theorems bound them by perturbations of input functions.",
+      "useCase": "Comparing shapes and testing significance"
+    },
+    {
+      "id": "algorithm-sliding-window-embedding-tda",
+      "name": "Sliding-window embeddings for time series",
+      "description": "Embed a time series with delay coordinates and use persistent H1 to quantify periodicity.",
+      "useCase": "Detecting periodic and quasiperiodic signals"
+    }
+  ],
+  "relatedMethodIds": [
+    "method-computational-geometry",
+    "method-network-modeling",
+    "method-machine-learning",
+    "method-dynamical-systems",
+    "method-scientific-visualization"
+  ],
+  "equations": [
+    {
+      "name": "Stability theorem for persistence diagrams",
+      "latex": "d_B\\big(\\mathrm{Dgm}(f), \\mathrm{Dgm}(g)\\big) \\le \\|f - g\\|_{\\infty}",
+      "description": "The bottleneck distance between persistence diagrams of two functions is bounded by their sup-norm difference, so small noise produces small changes in topology summaries.",
+      "variables": [
+        {
+          "symbol": "d_B",
+          "meaning": "bottleneck distance"
+        },
+        {
+          "symbol": "\\mathrm{Dgm}(f)",
+          "meaning": "persistence diagram of the sublevel-set filtration of f"
+        }
+      ]
+    },
+    {
+      "name": "Euler characteristic from Betti numbers",
+      "latex": "\\chi = \\sum_{k} (-1)^k \\beta_k",
+      "description": "The alternating sum of Betti numbers, counting components, loops and voids, equals the Euler characteristic of a space.",
+      "variables": [
+        {
+          "symbol": "\\beta_k",
+          "meaning": "k-th Betti number"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Computational Topology: An Introduction",
+      "authors": [
+        "Herbert Edelsbrunner",
+        "John Harer"
+      ],
+      "year": 2010,
+      "type": "book",
+      "publisher": "American Mathematical Society"
+    },
+    {
+      "title": "Topology and data",
+      "authors": [
+        "Gunnar Carlsson"
+      ],
+      "year": 2009,
+      "type": "article",
+      "venue": "Bulletin of the American Mathematical Society",
+      "peerReviewed": true,
+      "doi": "10.1090/S0273-0979-09-01249-X"
+    },
+    {
+      "title": "Topological persistence and simplification",
+      "authors": [
+        "Herbert Edelsbrunner",
+        "David Letscher",
+        "Afra Zomorodian"
+      ],
+      "year": 2002,
+      "type": "article",
+      "venue": "Discrete & Computational Geometry",
+      "peerReviewed": true,
+      "doi": "10.1007/s00454-002-2885-2"
+    },
+    {
+      "title": "Computing persistent homology",
+      "authors": [
+        "Afra Zomorodian",
+        "Gunnar Carlsson"
+      ],
+      "year": 2005,
+      "type": "article",
+      "venue": "Discrete & Computational Geometry",
+      "peerReviewed": true,
+      "doi": "10.1007/s00454-004-1146-y"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "persistent homology",
+    "barcodes",
+    "Mapper",
+    "Betti numbers",
+    "filtration",
+    "shape of data"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

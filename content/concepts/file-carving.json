@@ -1,0 +1,57 @@
+{
+  "id": "concept-file-carving",
+  "slug": "file-carving",
+  "name": "File carving",
+  "aliases": [
+    "Data carving",
+    "Signature-based recovery"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-digital-forensics"
+  ],
+  "plainDefinition": "Recovering deleted or damaged files from raw storage by searching for the typical beginnings and endings of file types, even when the file system no longer knows where they are.",
+  "scientificDefinition": "File carving reconstructs files from unallocated or corrupted storage without relying on file-system metadata, using format signatures (headers, footers), internal structure validation and, for fragmented files, combinatorial or statistical reassembly of blocks.",
+  "purpose": "It recovers evidence after deletion, formatting or partial corruption for investigations and data recovery.",
+  "howItWorks": "The raw image is scanned block by block for known header patterns (e.g. JPEG's FF D8). Contiguous carving extracts data until a footer or maximum size. For fragmented files, candidate block orderings are scored by how well adjacent blocks fit (e.g. pixel continuity in images, decoding validity), and graph or greedy algorithms choose the most likely sequence. Validation parsers check that recovered files are well formed.",
+  "whyItMatters": "Deleted content is often central evidence in incident response and criminal investigations; carving finds it when metadata is gone.",
+  "example": "An examiner carves JPEG images from the unallocated space of a formatted memory card, reassembling fragmented photos by matching image-boundary continuity.",
+  "industryIds": [
+    "industry-legal-services",
+    "industry-cybersecurity",
+    "industry-government"
+  ],
+  "relatedConceptIds": [
+    "concept-fuzzy-hashing",
+    "concept-cryptographic-hash-function",
+    "concept-forensic-timeline-analysis"
+  ],
+  "methodIds": [
+    "method-signal-processing",
+    "method-mathematical-optimization"
+  ],
+  "limitations": "Heavy fragmentation, compression, encryption and TRIM on solid-state drives can make recovery impossible; carving produces false positives that need validation.",
+  "references": [
+    {
+      "title": "Carving contiguous and fragmented files with fast object validation",
+      "authors": [
+        "Simson L. Garfinkel"
+      ],
+      "year": 2007,
+      "type": "article",
+      "venue": "Digital Investigation",
+      "doi": "10.1016/j.diin.2007.06.017",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "data recovery",
+    "unallocated space",
+    "fragmentation",
+    "file signatures"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

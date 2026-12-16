@@ -1,0 +1,81 @@
+{
+  "id": "concept-checkpoint-restart",
+  "slug": "checkpoint-restart",
+  "name": "Checkpoint/restart",
+  "aliases": [],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-high-performance-computing",
+    "discipline-distributed-computing"
+  ],
+  "plainDefinition": "Periodically saving the full state of a long computation so it can resume from the last save point after a crash, instead of starting over.",
+  "scientificDefinition": "Checkpoint/restart is a fault-tolerance technique in which an application (or system layer) writes a consistent snapshot of its state to stable storage at intervals and, after a failure, restarts from the latest snapshot; the near-optimal interval for checkpoint cost C and mean time between failures M is approximately √(2CM) (Young's formula), refined by Daly.",
+  "purpose": "Large supercomputer jobs run for hours to weeks across thousands of nodes, so component failures during a run are routine; checkpointing bounds lost work and also enables job preemption and migration.",
+  "howItWorks": "Application-level checkpointing writes only the essential arrays (e.g. field variables of a simulation) through parallel I/O libraries such as HDF5; system-level tools dump process memory transparently. Coordinated protocols ensure all processes snapshot a consistent global state. Multilevel schemes store frequent checkpoints in node-local memory or burst buffers and less frequent ones on the parallel file system.",
+  "whyItMatters": "Without checkpointing, the probability of completing a long, large job without failure becomes vanishingly small; checkpoint I/O cost is a major design driver for exascale storage systems.",
+  "example": "A climate simulation whose checkpoint takes 5 minutes to write, on a system with a 24-hour mean time between failures, should checkpoint roughly every √(2 × 5 × 1440) ≈ 120 minutes according to Young's formula.",
+  "industryIds": [
+    "industry-scientific-research",
+    "industry-weather-forecasting",
+    "industry-data-centers"
+  ],
+  "relatedConceptIds": [
+    "concept-distributed-consensus",
+    "concept-strong-and-weak-scaling"
+  ],
+  "methodIds": [
+    "method-verification-and-validation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Young's optimal checkpoint interval",
+    "latex": "\\tau_{\\mathrm{opt}} \\approx \\sqrt{2\\,C\\,M}",
+    "description": "First-order optimal time between checkpoints that minimizes expected lost work plus checkpoint overhead.",
+    "variables": [
+      {
+        "symbol": "\\tau_{\\mathrm{opt}}",
+        "meaning": "checkpoint interval"
+      },
+      {
+        "symbol": "C",
+        "meaning": "time to write one checkpoint"
+      },
+      {
+        "symbol": "M",
+        "meaning": "mean time between failures"
+      }
+    ]
+  },
+  "limitations": "Checkpoint size and I/O bandwidth limit frequency at extreme scale, coordinated checkpoints cause I/O bursts, and silent data corruption may be saved into checkpoints undetected.",
+  "references": [
+    {
+      "title": "A first order approximation to the optimum checkpoint interval",
+      "authors": [
+        "John W. Young"
+      ],
+      "year": 1974,
+      "type": "article",
+      "venue": "Communications of the ACM",
+      "peerReviewed": true
+    },
+    {
+      "title": "A higher order estimate of the optimum checkpoint interval for restart dumps",
+      "authors": [
+        "John T. Daly"
+      ],
+      "year": 2006,
+      "type": "article",
+      "venue": "Future Generation Computer Systems",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "fault tolerance",
+    "resilience",
+    "parallel I/O",
+    "mean time between failures"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

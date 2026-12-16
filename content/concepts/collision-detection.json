@@ -1,0 +1,76 @@
+{
+  "id": "concept-collision-detection",
+  "slug": "collision-detection",
+  "name": "Collision detection",
+  "aliases": [
+    "Proximity query",
+    "GJK algorithm"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-motion-planning",
+    "discipline-computational-robotics"
+  ],
+  "plainDefinition": "Software that checks whether two shapes overlap or how far apart they are, used to keep robots and virtual objects from bumping into things.",
+  "scientificDefinition": "Collision detection computes intersection, separation distance or penetration depth between geometric models using broad-phase culling (bounding-volume hierarchies of spheres, AABBs, OBBs; spatial hashing; sweep-and-prune) and narrow-phase tests such as the Gilbert–Johnson–Keerthi (GJK) algorithm for convex shapes and EPA for penetration depth; continuous collision detection checks swept volumes between poses.",
+  "purpose": "It is the core feasibility oracle for motion planning and the contact generator for physics simulation.",
+  "howItWorks": "Objects are decomposed into convex pieces; hierarchies prune distant pairs quickly; GJK iterates on the Minkowski difference using support functions to find the closest points; libraries like FCL implement these for robots.",
+  "whyItMatters": "Collision queries typically dominate the run time of sampling-based planners, so their efficiency determines planning speed.",
+  "example": "A planner checks thousands of arm configurations per second against a point-cloud-derived octree of the workspace to reject colliding samples.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-media-and-entertainment",
+    "industry-automotive",
+    "industry-industrial-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-configuration-space",
+    "concept-rapidly-exploring-random-tree",
+    "concept-convex-hull",
+    "concept-kd-tree"
+  ],
+  "methodIds": [
+    "method-computational-geometry"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Distance via Minkowski difference",
+    "latex": "d(A,B) = \\min_{a\\in A,\\, b\\in B}\\lVert a-b\\rVert = \\min_{z \\in A \\ominus B}\\lVert z \\rVert",
+    "description": "Separation of convex sets equals the distance from the origin to their Minkowski difference, which GJK computes.",
+    "variables": [
+      {
+        "symbol": "A, B",
+        "meaning": "convex shapes"
+      },
+      {
+        "symbol": "A \\ominus B",
+        "meaning": "Minkowski difference {a − b}"
+      }
+    ]
+  },
+  "limitations": "Non-convex and deformable shapes require decomposition or approximation; discrete checks can miss thin obstacles between samples unless continuous methods are used.",
+  "references": [
+    {
+      "title": "A fast procedure for computing the distance between complex objects in three-dimensional space",
+      "authors": [
+        "E. G. Gilbert",
+        "D. W. Johnson",
+        "S. S. Keerthi"
+      ],
+      "year": 1988,
+      "type": "article",
+      "venue": "IEEE Journal on Robotics and Automation",
+      "doi": "10.1109/56.2083",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "GJK",
+    "bounding volume hierarchy",
+    "distance query",
+    "FCL"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

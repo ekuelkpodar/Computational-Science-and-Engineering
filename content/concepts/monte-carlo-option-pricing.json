@@ -1,0 +1,100 @@
+{
+  "id": "concept-monte-carlo-option-pricing",
+  "slug": "monte-carlo-option-pricing",
+  "name": "Monte Carlo option pricing",
+  "aliases": [
+    "Monte Carlo pricing",
+    "Monte Carlo valuation"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-finance",
+    "discipline-computational-financial-engineering",
+    "discipline-quantitative-finance"
+  ],
+  "plainDefinition": "A way to value a financial contract by simulating thousands or millions of possible futures for the underlying price, computing the payoff in each, and averaging the discounted results.",
+  "scientificDefinition": "Under a risk-neutral measure Q the arbitrage-free price of a payoff H is V_0 = E^Q[e^{-∫r dt} H]. Monte Carlo pricing estimates this expectation by the sample mean of discounted payoffs over N independently simulated paths of the state variables, with a standard error that decays as σ_H/√N independently of the problem's dimension.",
+  "purpose": "It prices path-dependent, multi-asset and otherwise exotic derivatives for which no closed-form formula or practical PDE grid exists.",
+  "howItWorks": "Choose a risk-neutral model for the underlying (for example geometric Brownian motion, Heston or a LIBOR market model), discretize time, and generate paths from pseudo- or quasi-random numbers using exact sampling or an Euler or Milstein scheme. For each path evaluate the payoff, discount it at the risk-free rate and average. The sample standard deviation divided by √N gives a confidence interval; variance-reduction techniques, quasi-random sequences and multilevel estimators shrink it for a given budget. Sensitivities (Greeks) come from bumping inputs with common random numbers, pathwise derivatives or likelihood-ratio weights.",
+  "whyItMatters": "Its convergence rate does not deteriorate with the number of risk factors, so it is the workhorse for basket options, mortgage-backed securities, XVA and any contract whose payoff depends on the whole path.",
+  "example": "An Asian call on the average of 252 daily prices has no simple formula; simulating 100,000 GBM paths, averaging each path's prices, and discounting max(average − K, 0) gives the price with a standard error that can be read directly from the sample variance.",
+  "industryIds": [
+    "industry-banking",
+    "industry-investment-management",
+    "industry-insurance"
+  ],
+  "relatedConceptIds": [
+    "concept-geometric-brownian-motion",
+    "concept-risk-neutral-valuation",
+    "concept-variance-reduction",
+    "concept-quasi-monte-carlo-method",
+    "concept-longstaff-schwartz-algorithm",
+    "concept-multilevel-monte-carlo-method",
+    "concept-option-greeks"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Monte Carlo price estimator",
+    "latex": "\\hat V_0 = \\frac{1}{N}\\sum_{i=1}^{N} e^{-rT} H\\big(S^{(i)}\\big), \\qquad \\mathrm{SE} = \\frac{\\hat\\sigma_H}{\\sqrt{N}}",
+    "description": "Discounted sample mean of payoffs over N simulated paths and its standard error.",
+    "variables": [
+      {
+        "symbol": "N",
+        "meaning": "number of simulated paths"
+      },
+      {
+        "symbol": "H(S^{(i)})",
+        "meaning": "payoff evaluated on path i"
+      },
+      {
+        "symbol": "r",
+        "meaning": "risk-free rate"
+      },
+      {
+        "symbol": "T",
+        "meaning": "maturity"
+      },
+      {
+        "symbol": "\\hat\\sigma_H",
+        "meaning": "sample standard deviation of discounted payoffs"
+      }
+    ]
+  },
+  "limitations": "Convergence is slow (halving the error needs four times as many paths), discretization of the SDE adds bias, early-exercise (American) features require regression methods such as Longstaff–Schwartz, and the answer is only as good as the risk-neutral model and its calibration — Monte Carlo cannot correct a misspecified volatility or correlation assumption.",
+  "references": [
+    {
+      "title": "Options: A Monte Carlo approach",
+      "authors": [
+        "Phelim P. Boyle"
+      ],
+      "type": "article",
+      "year": 1977,
+      "venue": "Journal of Financial Economics",
+      "doi": "10.1016/0304-405X(77)90005-8",
+      "peerReviewed": true
+    },
+    {
+      "title": "Monte Carlo Methods in Financial Engineering",
+      "authors": [
+        "Paul Glasserman"
+      ],
+      "type": "book",
+      "year": 2003,
+      "publisher": "Springer",
+      "doi": "10.1007/978-0-387-21617-1"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "derivative pricing",
+    "simulation",
+    "exotic options",
+    "path dependence"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

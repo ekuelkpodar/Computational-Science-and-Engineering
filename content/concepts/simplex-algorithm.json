@@ -1,0 +1,71 @@
+{
+  "id": "concept-simplex-algorithm",
+  "slug": "simplex-algorithm",
+  "name": "Simplex algorithm",
+  "aliases": [
+    "Simplex method",
+    "Dantzig's simplex method"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-management-science"
+  ],
+  "plainDefinition": "A step-by-step procedure that solves a linear program by walking from one corner of the set of allowed plans to a neighboring, better corner until no better corner exists.",
+  "scientificDefinition": "The simplex algorithm maintains a basic feasible solution of a linear program in standard form and performs pivot operations that exchange one basic variable for a nonbasic variable with negative reduced cost, moving along edges of the feasible polyhedron until all reduced costs are non-negative, which certifies optimality.",
+  "purpose": "To compute exact optimal solutions and sensitivity information (reduced costs, dual prices) for linear programs used in planning and allocation.",
+  "howItWorks": "Starting from a feasible vertex (found if necessary by a phase-one problem), the algorithm computes reduced costs for nonbasic variables, selects an entering variable that improves the objective, uses a ratio test to choose the leaving variable that keeps the solution feasible, and updates the basis factorization. Anti-cycling rules such as Bland's rule guarantee termination under degeneracy.",
+  "whyItMatters": "Although worst-case exponential, the simplex method is extremely fast in practice and supports efficient warm starts, which is why it remains central in branch-and-bound solvers for integer programming.",
+  "example": "In a refinery blending LP, the simplex method pivots through a few hundred bases to find the cheapest crude mix; after a price change, it re-optimizes from the previous basis in a handful of pivots instead of starting over.",
+  "industryIds": [
+    "industry-oil-and-gas",
+    "industry-industrial-manufacturing",
+    "industry-logistics"
+  ],
+  "relatedConceptIds": [
+    "concept-linear-programming"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Reduced cost of a nonbasic variable",
+    "latex": "\\bar{c}_j = c_j - \\mathbf{c}_B^{\\top} B^{-1} A_j",
+    "description": "For a minimization problem, a negative reduced cost means bringing variable j into the basis lowers the objective.",
+    "variables": [
+      {
+        "symbol": "B",
+        "meaning": "basis matrix of current basic columns"
+      },
+      {
+        "symbol": "\\mathbf{c}_B",
+        "meaning": "objective coefficients of basic variables"
+      },
+      {
+        "symbol": "A_j",
+        "meaning": "constraint column of variable j"
+      }
+    ]
+  },
+  "limitations": "Klee–Minty-type examples force exponentially many pivots; degeneracy can stall progress; for very large sparse problems interior-point methods are often faster.",
+  "references": [
+    {
+      "title": "Linear Programming and Extensions",
+      "authors": [
+        "George B. Dantzig"
+      ],
+      "year": 1963,
+      "type": "book",
+      "publisher": "Princeton University Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "pivoting",
+    "basic feasible solution",
+    "reduced cost",
+    "LP solver"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

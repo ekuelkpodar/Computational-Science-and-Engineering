@@ -1,0 +1,293 @@
+{
+  "id": "industry-pharmaceuticals",
+  "number": 38,
+  "slug": "pharmaceuticals",
+  "name": "Pharmaceuticals",
+  "icon": "Pill",
+  "overview": "The pharmaceutical industry discovers, develops, manufactures and monitors medicines, a process that takes many years from target identification to approval and carries high failure rates in clinical development. Computation shortens and de-risks each stage: structure-based and AI-driven design proposes molecules, pharmacokinetic models predict dosing, pharmacometric models interpret trials, process models control manufacturing quality, and pharmacovigilance analytics monitor safety after launch. Model-informed drug development is now an accepted part of regulatory interactions.",
+  "problems": [
+    "Identifying promising molecules for a biological target among vast chemical space",
+    "Predicting absorption, distribution, metabolism and excretion before animal or human studies",
+    "Selecting first-in-human doses and dosing regimens",
+    "Designing efficient clinical trials and interpreting their results",
+    "Scaling up manufacturing while keeping product quality consistent",
+    "Detecting adverse drug reactions after approval"
+  ],
+  "datasets": [
+    "Bioactivity databases such as ChEMBL",
+    "Protein structures from the PDB and predicted structures",
+    "Pharmacokinetic concentration–time profiles",
+    "Clinical trial datasets with endpoints and covariates",
+    "Manufacturing batch records and process analytical technology data",
+    "Spontaneous adverse event reports"
+  ],
+  "models": [
+    "Molecular docking and free-energy perturbation",
+    "Quantitative structure–activity relationship models",
+    "Physiologically based pharmacokinetic models",
+    "Nonlinear mixed-effects population pharmacokinetic models",
+    "Quantitative systems pharmacology models",
+    "Disproportionality statistics for pharmacovigilance"
+  ],
+  "methodIds": [
+    "method-molecular-simulation",
+    "method-machine-learning",
+    "method-differential-equations",
+    "method-statistical-inference",
+    "method-causal-inference",
+    "method-uncertainty-quantification",
+    "method-mathematical-optimization"
+  ],
+  "toolIds": [
+    "tool-rdkit",
+    "tool-autodock-vina",
+    "tool-openmm",
+    "tool-alphafold",
+    "tool-pk-sim",
+    "tool-nonmem",
+    "tool-pymc",
+    "tool-stan",
+    "tool-r",
+    "tool-pytorch"
+  ],
+  "implementationIdeas": [
+    "Compute Lipinski descriptors with RDKit for a set of approved drugs and visualize chemical space with PCA",
+    "Dock a small ligand set against a public protein structure with AutoDock Vina and compare scores with measured affinities",
+    "Fit a one-compartment oral-absorption pharmacokinetic model to concentration data with SciPy",
+    "Fit a hierarchical Bayesian population pharmacokinetic model in Stan or PyMC"
+  ],
+  "researchOpportunities": [
+    "Generative molecular design constrained by synthesizability and multi-objective property targets",
+    "Reliable binding free-energy prediction at scale",
+    "In-silico trials and virtual control arms built from mechanistic and statistical models",
+    "Causal inference from real-world data to complement randomized trials"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-biotechnology",
+      "explanation": "Biologics, gene therapies and cell therapies are developed at the intersection of pharmaceuticals and biotechnology."
+    },
+    {
+      "id": "industry-healthcare",
+      "explanation": "Medicines are delivered through healthcare systems, and real-world clinical data inform effectiveness and safety."
+    },
+    {
+      "id": "industry-chemicals",
+      "explanation": "Active ingredients are produced by chemical synthesis and share process-engineering methods with fine chemicals."
+    },
+    {
+      "id": "industry-medical-devices",
+      "explanation": "Inhalers, auto-injectors and drug-eluting implants are combination products that require both drug and device modeling."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-pharmaceuticals-structure-based-design",
+      "title": "Structure-based hit discovery",
+      "disciplineId": "discipline-computational-drug-discovery",
+      "explanation": "Synthesizing and assaying molecules is slow and costly, and structure-based computation can evaluate millions of candidate binders against a protein pocket to prioritize a small set for testing.",
+      "description": "Screens virtual compound libraries against a target structure, scores predicted binding poses, and selects candidate hits for experimental confirmation.",
+      "method": "Molecular docking with physics-based rescoring and machine-learned affinity models",
+      "methodIds": [
+        "method-molecular-simulation",
+        "method-machine-learning"
+      ],
+      "inputs": [
+        "Target protein structure",
+        "Virtual compound library",
+        "Known actives for validation"
+      ],
+      "outputs": [
+        "Predicted binding poses",
+        "Ranked hit list",
+        "Enrichment statistics"
+      ],
+      "toolIds": [
+        "tool-autodock-vina",
+        "tool-rdkit",
+        "tool-alphafold",
+        "tool-openmm"
+      ]
+    },
+    {
+      "id": "application-pharmaceuticals-lead-optimization",
+      "title": "Lead optimization with property prediction",
+      "disciplineId": "discipline-computational-medicinal-chemistry",
+      "explanation": "A useful drug must balance potency with solubility, permeability, metabolic stability and safety, and predictive models let medicinal chemists explore these trade-offs before synthesis.",
+      "description": "Predicts potency and ADMET properties for proposed analogs and suggests modifications that improve the overall profile of a lead series.",
+      "method": "QSAR and graph neural network models with matched molecular pair analysis and free-energy calculations",
+      "methodIds": [
+        "method-machine-learning",
+        "method-molecular-simulation",
+        "method-mathematical-optimization"
+      ],
+      "inputs": [
+        "Assay data for the chemical series",
+        "Molecular structures",
+        "Target property profile"
+      ],
+      "outputs": [
+        "Predicted potency and ADMET values",
+        "Suggested analogs",
+        "Multi-parameter optimization scores"
+      ],
+      "toolIds": [
+        "tool-rdkit",
+        "tool-pytorch-geometric",
+        "tool-scikit-learn",
+        "tool-openmm"
+      ]
+    },
+    {
+      "id": "application-pharmaceuticals-pbpk-dosing",
+      "title": "Physiologically based pharmacokinetic dose prediction",
+      "disciplineId": "discipline-computational-pharmacokinetics",
+      "explanation": "Choosing safe starting doses and predicting drug–drug interactions requires knowing how a drug distributes through organs, which mechanistic pharmacokinetic models estimate from physiology and in-vitro data.",
+      "description": "Simulates drug concentration in plasma and tissues for virtual populations to support first-in-human dosing, pediatric extrapolation and interaction assessments.",
+      "method": "Physiologically based pharmacokinetic ordinary differential equation models with population variability",
+      "methodIds": [
+        "method-differential-equations",
+        "method-uncertainty-quantification",
+        "method-stochastic-modeling"
+      ],
+      "inputs": [
+        "Physicochemical and in-vitro ADME data",
+        "Physiological parameters by population",
+        "Dosing regimens"
+      ],
+      "outputs": [
+        "Concentration–time profiles",
+        "Exposure metrics (AUC, Cmax)",
+        "Predicted interaction effects"
+      ],
+      "toolIds": [
+        "tool-pk-sim",
+        "tool-scipy",
+        "tool-r"
+      ]
+    },
+    {
+      "id": "application-pharmaceuticals-population-pk",
+      "title": "Population pharmacokinetic and exposure–response analysis",
+      "disciplineId": "discipline-computational-pharmacometrics",
+      "explanation": "Patients differ in weight, organ function and genetics, and pharmacometric models separate this variability from noise so dosing can be justified for each subgroup.",
+      "description": "Fits population models to sparse clinical concentration and response data, identifies covariates that explain variability, and simulates alternative dosing regimens.",
+      "method": "Nonlinear mixed-effects modeling with Bayesian or maximum-likelihood estimation",
+      "methodIds": [
+        "method-statistical-inference",
+        "method-differential-equations",
+        "method-uncertainty-quantification"
+      ],
+      "inputs": [
+        "Clinical concentration and dosing records",
+        "Patient covariates",
+        "Efficacy and safety endpoints"
+      ],
+      "outputs": [
+        "Population parameter estimates",
+        "Covariate effects",
+        "Recommended dosing by subgroup"
+      ],
+      "toolIds": [
+        "tool-nonmem",
+        "tool-stan",
+        "tool-pymc",
+        "tool-r"
+      ]
+    },
+    {
+      "id": "application-pharmaceuticals-trial-design",
+      "title": "Adaptive clinical trial design simulation",
+      "disciplineId": "discipline-computational-clinical-trial-modeling",
+      "explanation": "Trials are expensive and often fail for design reasons, and simulating thousands of virtual trials reveals the power, sample size and decision rules that make a study informative.",
+      "description": "Simulates trial outcomes under plausible effect sizes to choose sample sizes, interim analyses and adaptive randomization rules that control error rates.",
+      "method": "Monte Carlo simulation of Bayesian and frequentist adaptive designs",
+      "methodIds": [
+        "method-monte-carlo-simulation",
+        "method-statistical-inference"
+      ],
+      "inputs": [
+        "Assumed effect sizes and variability",
+        "Enrollment rates",
+        "Decision rules"
+      ],
+      "outputs": [
+        "Operating characteristics (power, type I error)",
+        "Expected sample size and duration",
+        "Recommended design"
+      ],
+      "toolIds": [
+        "tool-r",
+        "tool-numpy",
+        "tool-pymc"
+      ]
+    },
+    {
+      "id": "application-pharmaceuticals-process-control",
+      "title": "Manufacturing process modeling and quality control",
+      "disciplineId": "discipline-computational-pharmaceutical-science",
+      "explanation": "Regulators expect quality to be designed into manufacturing, and process models link material attributes and settings to product quality so that a reliable design space can be defined.",
+      "description": "Models crystallization, granulation or bioreactor steps, defines the design space, and uses process analytical technology data to keep batches within specification.",
+      "method": "Mechanistic process models with multivariate statistical process control",
+      "methodIds": [
+        "method-differential-equations",
+        "method-statistical-inference",
+        "method-machine-learning"
+      ],
+      "inputs": [
+        "Process parameters and raw material attributes",
+        "In-line spectroscopic measurements",
+        "Batch quality results"
+      ],
+      "outputs": [
+        "Design space definition",
+        "Real-time quality predictions",
+        "Out-of-trend alerts"
+      ],
+      "toolIds": [
+        "tool-scipy",
+        "tool-scikit-learn",
+        "tool-statsmodels"
+      ]
+    },
+    {
+      "id": "application-pharmaceuticals-pharmacovigilance",
+      "title": "Post-market safety signal detection",
+      "disciplineId": "discipline-computational-epidemiological-surveillance",
+      "explanation": "Rare adverse reactions often appear only after millions of patients are treated, and surveillance statistics are needed to separate true signals from reporting noise and confounding.",
+      "description": "Mines adverse event reports and health records for drug–event combinations reported more often than expected and prioritizes them for clinical review.",
+      "method": "Disproportionality analysis and Bayesian shrinkage, supported by NLP of case narratives",
+      "methodIds": [
+        "method-statistical-inference",
+        "method-machine-learning",
+        "method-causal-inference"
+      ],
+      "inputs": [
+        "Spontaneous adverse event reports",
+        "Electronic health records",
+        "Drug exposure data"
+      ],
+      "outputs": [
+        "Ranked safety signals",
+        "Disproportionality scores with intervals",
+        "Case series for review"
+      ],
+      "toolIds": [
+        "tool-r",
+        "tool-spacy",
+        "tool-pandas"
+      ]
+    }
+  ],
+  "keywords": [
+    "drug discovery",
+    "pharmacokinetics",
+    "pharmacometrics",
+    "clinical trials",
+    "pharmacovigilance",
+    "model-informed drug development"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

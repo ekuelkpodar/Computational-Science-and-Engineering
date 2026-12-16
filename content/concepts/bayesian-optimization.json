@@ -1,0 +1,100 @@
+{
+  "id": "concept-bayesian-optimization",
+  "slug": "bayesian-optimization",
+  "name": "Bayesian optimization",
+  "aliases": [
+    "BO",
+    "Efficient global optimization"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-automated-scientific-discovery",
+    "discipline-probabilistic-artificial-intelligence",
+    "discipline-autonomous-scientific-agents"
+  ],
+  "plainDefinition": "A smart strategy for finding the best settings of an expensive experiment or simulation with as few tries as possible, by building a statistical model of results so far and using it to choose the most informative next try.",
+  "scientificDefinition": "Bayesian optimization (BO) sequentially optimizes an expensive black-box function f by maintaining a probabilistic surrogate (typically a Gaussian process) conditioned on evaluations so far and selecting the next query x_{n+1} = argmax α(x) of an acquisition function such as expected improvement, upper confidence bound or knowledge gradient that balances predicted value against uncertainty.",
+  "purpose": "It minimizes the number of costly evaluations needed to optimize experiments, simulations and machine learning hyperparameters.",
+  "howItWorks": "Start with a few evaluations (e.g. a Latin hypercube design). Fit the surrogate, compute the acquisition function over the domain — cheap because it uses only the surrogate — and evaluate f at its maximizer. Add the result and repeat. Expected improvement favors points likely to beat the current best, either because the predicted mean is high or because uncertainty is large. Batch, multi-fidelity, constrained and multi-objective extensions serve laboratory and engineering settings.",
+  "whyItMatters": "BO is the decision engine of many self-driving laboratories and automated design workflows.",
+  "example": "A battery lab optimizes the composition of a three-component electrolyte: after 40 experiments chosen by expected improvement, BO finds a formulation with higher conductivity than a 200-point grid would likely have found.",
+  "industryIds": [
+    "industry-materials-science",
+    "industry-pharmaceuticals",
+    "industry-chemicals",
+    "industry-artificial-intelligence"
+  ],
+  "relatedConceptIds": [
+    "concept-gaussian-process",
+    "concept-exploration-exploitation-tradeoff",
+    "concept-active-learning",
+    "concept-hyperparameter-optimization",
+    "concept-self-driving-laboratory"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-statistical-inference",
+    "method-uncertainty-quantification"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Expected improvement",
+    "latex": "\\mathrm{EI}(\\mathbf x) = \\mathbb E\\big[\\max\\big(f(\\mathbf x)-f^{+},0\\big)\\big] = (\\mu(\\mathbf x)-f^{+})\\,\\Phi(Z) + \\sigma(\\mathbf x)\\,\\varphi(Z),\\quad Z=\\frac{\\mu(\\mathbf x)-f^{+}}{\\sigma(\\mathbf x)}",
+    "description": "Expected amount by which a new evaluation would exceed the best value found so far under a Gaussian posterior.",
+    "variables": [
+      {
+        "symbol": "f^{+}",
+        "meaning": "best observed value"
+      },
+      {
+        "symbol": "\\mu,\\sigma",
+        "meaning": "surrogate posterior mean and standard deviation"
+      },
+      {
+        "symbol": "\\Phi,\\varphi",
+        "meaning": "standard normal CDF and PDF"
+      }
+    ]
+  },
+  "limitations": "BO becomes difficult beyond roughly 10–20 dimensions without structural assumptions, GP surrogates scale poorly with many evaluations, and performance depends on kernel choice and acquisition optimization.",
+  "references": [
+    {
+      "title": "Efficient global optimization of expensive black-box functions",
+      "authors": [
+        "Donald R. Jones",
+        "Matthias Schonlau",
+        "William J. Welch"
+      ],
+      "year": 1998,
+      "type": "article",
+      "venue": "Journal of Global Optimization",
+      "doi": "10.1023/A:1008306431147",
+      "peerReviewed": true
+    },
+    {
+      "title": "Taking the human out of the loop: a review of Bayesian optimization",
+      "authors": [
+        "Bobak Shahriari",
+        "Kevin Swersky",
+        "Ziyu Wang",
+        "Ryan P. Adams",
+        "Nando de Freitas"
+      ],
+      "year": 2016,
+      "type": "review",
+      "venue": "Proceedings of the IEEE",
+      "doi": "10.1109/JPROC.2015.2494218",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "BO",
+    "acquisition function",
+    "expected improvement",
+    "surrogate",
+    "black-box optimization"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

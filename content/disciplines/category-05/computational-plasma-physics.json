@@ -1,0 +1,290 @@
+{
+  "id": "discipline-computational-plasma-physics",
+  "slug": "computational-plasma-physics",
+  "name": "Computational plasma physics",
+  "aliases": [
+    "Plasma simulation",
+    "Numerical plasma physics"
+  ],
+  "primaryCategoryId": "category-05",
+  "categoryIds": [
+    "category-05"
+  ],
+  "summary": "Computational plasma physics simulates ionized gases with kinetic, gyrokinetic and fluid models to understand fusion confinement, space and astrophysical plasmas and industrial plasma processing.",
+  "beginnerExplanation": "Plasma is the fourth state of matter: a gas so hot that electrons are torn from atoms, leaving a soup of charged particles. It fills the Sun, lightning bolts, neon signs and the machines that etch computer chips, and it is the fuel in fusion reactors. Because every charged particle pushes on every other through electric and magnetic fields, plasmas swirl into waves, jets and turbulence. Computer simulations track either millions of representative particles or smoothed fluid quantities and update the fields they create, revealing why heat leaks out of a fusion device or how a solar flare releases energy.",
+  "technicalExplanation": "Plasma models form a hierarchy. Fully kinetic descriptions evolve the six-dimensional distribution function via the Vlasov–Maxwell (collisionless) or Fokker–Planck (collisional) equations, solved either by particle-in-cell (PIC) methods — macro-particles pushed with the Boris algorithm, charge/current deposited on a grid, Maxwell or Poisson fields solved and interpolated back — or by continuum Eulerian/semi-Lagrangian Vlasov solvers. Gyrokinetics averages over fast cyclotron motion to a five-dimensional description that dominates turbulence simulation in tokamaks and stellarators (codes such as GENE and GYRO-type solvers), using field-aligned coordinates and flux-tube or global domains. Fluid models — two-fluid, Hall and resistive/ideal magnetohydrodynamics — are solved with finite-volume Godunov schemes, divergence-cleaning or constrained transport to keep ∇·B = 0, and implicit methods for stiff Alfvén waves. Numerical issues include resolving the Debye length and plasma frequency in explicit PIC, particle noise and finite-grid instability, the CFL limit of light waves, and huge scale separation between electron and ion scales, addressed with implicit PIC, reduced mass ratios, hybrid kinetic-ion/fluid-electron models and adaptive meshes.",
+  "studies": "The collective dynamics of ionized gases interacting with electromagnetic fields: waves, instabilities, turbulence, transport, magnetic reconnection, particle acceleration and plasma–surface interaction.",
+  "uses": [
+    "Predicting turbulent heat and particle transport in fusion devices",
+    "Designing plasma heating, current drive and disruption mitigation schemes",
+    "Simulating laser–plasma interaction and plasma-wakefield accelerators",
+    "Modeling low-temperature plasma reactors for semiconductor etching and deposition",
+    "Studying reconnection and shocks in space and astrophysical plasmas"
+  ],
+  "problemsSolved": [
+    "Understanding anomalous transport that limits fusion confinement",
+    "Predicting magnetohydrodynamic instabilities and disruptions in tokamaks",
+    "Optimizing uniformity and chemistry in plasma processing tools",
+    "Explaining particle acceleration in shocks and reconnection sites"
+  ],
+  "buildIdeas": [
+    "A 1D electrostatic PIC code that reproduces the two-stream instability growth rate",
+    "A Vlasov–Poisson semi-Lagrangian solver demonstrating Landau damping",
+    "A 2D ideal MHD Orszag–Tang vortex simulation with a finite-volume scheme",
+    "A Boris-pusher demonstration of particle drifts in crossed E and B fields"
+  ],
+  "inputs": [
+    "Magnetic geometry and equilibrium profiles",
+    "Plasma composition, density and temperature profiles",
+    "Boundary conditions for walls, antennas or lasers",
+    "Collision operators and atomic/surface data"
+  ],
+  "outputs": [
+    "Electromagnetic fields and particle distribution functions",
+    "Turbulent fluxes and transport coefficients",
+    "Instability growth rates and mode structures",
+    "Particle energy spectra and plasma–surface fluxes"
+  ],
+  "howItWorks": {
+    "inputs": "Equilibrium geometry, density and temperature profiles and boundary conditions describe the plasma.",
+    "model": "Kinetic (Vlasov or gyrokinetic), hybrid or fluid (MHD) equations coupled to Maxwell's or Poisson's equations.",
+    "processing": "Particles are pushed and fields solved on a grid, or distribution functions and fluid moments are advanced by grid-based schemes, often in parallel on GPUs.",
+    "outputs": "Field and particle diagnostics are reduced to growth rates, fluxes, spectra and synthetic measurements for comparison with experiments."
+  },
+  "conceptIds": [
+    "concept-particle-in-cell-method",
+    "concept-debye-length",
+    "concept-vlasov-equation",
+    "concept-magnetohydrodynamics",
+    "concept-gyrokinetics",
+    "concept-magnetic-reconnection"
+  ],
+  "mathematicalFoundationIds": [
+    "math-electromagnetic-theory",
+    "math-partial-differential-equations",
+    "math-statistical-mechanics",
+    "math-numerical-analysis",
+    "math-fourier-analysis",
+    "math-differential-geometry"
+  ],
+  "algorithms": [
+    "Boris particle pusher",
+    "Charge- and current-conserving deposition (Esirkepov)",
+    "Semi-Lagrangian Vlasov solvers",
+    "Godunov finite-volume MHD with constrained transport",
+    "Implicit and energy-conserving PIC",
+    "Field-aligned gyrokinetic discretization"
+  ],
+  "models": [
+    "Vlasov–Maxwell kinetic model",
+    "Gyrokinetic model",
+    "Ideal and resistive magnetohydrodynamics",
+    "Hybrid kinetic-ion, fluid-electron model"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-differential-equations",
+    "method-multiphysics-modeling",
+    "method-multiscale-modeling",
+    "method-monte-carlo-simulation"
+  ],
+  "industries": [
+    {
+      "id": "industry-energy",
+      "explanation": "Fusion energy developers rely on gyrokinetic and MHD simulations to design confinement configurations, predict performance and avoid damaging disruptions."
+    },
+    {
+      "id": "industry-semiconductor-manufacturing",
+      "explanation": "Plasma etch and deposition chambers are optimized with fluid and kinetic plasma models to control ion energies and wafer uniformity."
+    },
+    {
+      "id": "industry-space-exploration",
+      "explanation": "Electric propulsion thrusters (Hall and ion engines) and spacecraft charging are designed with PIC and hybrid plasma codes."
+    },
+    {
+      "id": "industry-medical-devices",
+      "explanation": "Compact laser-plasma and plasma-wakefield accelerators studied with PIC codes are candidates for future radiotherapy and imaging sources."
+    }
+  ],
+  "applications": [
+    "Tokamak and stellarator turbulence and stability analysis",
+    "Laser–plasma accelerator design",
+    "Hall-thruster and ion-engine modeling",
+    "Plasma etching reactor design"
+  ],
+  "toolIds": [
+    "tool-numpy",
+    "tool-fortran",
+    "tool-cpp",
+    "tool-mpi",
+    "tool-cuda",
+    "tool-petsc",
+    "tool-paraview"
+  ],
+  "datasets": [
+    "ITPA international tokamak confinement and profile databases",
+    "Published benchmark cases (Landau damping, two-stream instability, GEM reconnection challenge)"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-space-physics",
+      "explanation": "Space physics applies kinetic, hybrid and MHD plasma models to the solar wind, magnetospheres and ionospheres."
+    },
+    {
+      "id": "discipline-computational-electrodynamics",
+      "explanation": "PIC codes embed electromagnetic field solvers such as Yee FDTD."
+    },
+    {
+      "id": "discipline-computational-fluid-physics",
+      "explanation": "MHD extends compressible fluid dynamics with magnetic forces and shares its shock-capturing schemes."
+    },
+    {
+      "id": "discipline-computational-astrophysics",
+      "explanation": "Astrophysical jets, accretion disks and supernova remnants are modeled with MHD and kinetic plasma simulations."
+    },
+    {
+      "id": "discipline-computational-fusion-engineering",
+      "explanation": "Fusion engineering turns plasma-physics predictions into reactor component and scenario design."
+    }
+  ],
+  "prerequisites": [
+    "Electromagnetism and introductory plasma physics",
+    "Partial differential equations and kinetic theory",
+    "Parallel programming in C++, Fortran or Python"
+  ],
+  "prerequisiteIds": [
+    "math-electromagnetic-theory",
+    "math-partial-differential-equations",
+    "math-statistical-mechanics"
+  ],
+  "limitations": [
+    "Scale separation between electrons and ions, and between turbulence and device scales, forces reduced models or prohibitive cost.",
+    "Explicit PIC suffers statistical noise and must resolve the Debye length and plasma frequency.",
+    "Gyrokinetic and fluid models rely on ordering assumptions that fail in edges, disruptions or strongly driven regimes.",
+    "Validation against experiments is limited by sparse diagnostics inside hot plasmas."
+  ],
+  "difficulty": "expert",
+  "careers": [
+    "Fusion plasma physicist",
+    "Plasma simulation code developer",
+    "Plasma process engineer",
+    "Space plasma scientist"
+  ],
+  "computationalRequirements": "Production gyrokinetic and 3D PIC simulations use leadership-class GPU supercomputers for millions of node-hours; 1D and 2D teaching problems run on laptops.",
+  "learningResources": [
+    {
+      "title": "Plasma Physics via Computer Simulation",
+      "type": "book",
+      "authors": [
+        "C. K. Birdsall",
+        "A. B. Langdon"
+      ]
+    },
+    {
+      "title": "Computer Simulation Using Particles",
+      "type": "book",
+      "authors": [
+        "R. W. Hockney",
+        "J. W. Eastwood"
+      ]
+    },
+    {
+      "title": "Introduction to Plasma Physics and Controlled Fusion",
+      "type": "book",
+      "authors": [
+        "Francis F. Chen"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Plasma Physics via Computer Simulation",
+      "authors": [
+        "C. K. Birdsall",
+        "A. B. Langdon"
+      ],
+      "year": 1991,
+      "type": "book",
+      "publisher": "Institute of Physics Publishing"
+    },
+    {
+      "title": "Computer Simulation Using Particles",
+      "authors": [
+        "R. W. Hockney",
+        "J. W. Eastwood"
+      ],
+      "year": 1988,
+      "type": "book",
+      "publisher": "Adam Hilger"
+    },
+    {
+      "title": "Foundations of nonlinear gyrokinetic theory",
+      "authors": [
+        "A. J. Brizard",
+        "T. S. Hahm"
+      ],
+      "year": 2007,
+      "type": "review",
+      "venue": "Reviews of Modern Physics",
+      "doi": "10.1103/RevModPhys.79.421",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Vlasov equation",
+      "latex": "\\frac{\\partial f_s}{\\partial t} + \\mathbf{v}\\cdot\\nabla_{\\mathbf{x}} f_s + \\frac{q_s}{m_s}\\left(\\mathbf{E} + \\mathbf{v}\\times\\mathbf{B}\\right)\\cdot\\nabla_{\\mathbf{v}} f_s = 0",
+      "description": "Collisionless evolution of the phase-space distribution of species s under self-consistent electromagnetic fields.",
+      "variables": [
+        {
+          "symbol": "f_s",
+          "meaning": "distribution function of species s"
+        },
+        {
+          "symbol": "q_s, m_s",
+          "meaning": "charge and mass"
+        },
+        {
+          "symbol": "\\mathbf{E}, \\mathbf{B}",
+          "meaning": "electric and magnetic fields"
+        }
+      ]
+    },
+    {
+      "name": "Debye length",
+      "latex": "\\lambda_D = \\sqrt{\\frac{\\varepsilon_0 k_B T_e}{n_e e^2}}",
+      "description": "Screening length of electric fields in a plasma; explicit PIC grids must resolve it to avoid numerical heating.",
+      "variables": [
+        {
+          "symbol": "T_e",
+          "meaning": "electron temperature"
+        },
+        {
+          "symbol": "n_e",
+          "meaning": "electron density"
+        },
+        {
+          "symbol": "\\varepsilon_0",
+          "meaning": "vacuum permittivity"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-simulation",
+    "engine-numerical",
+    "engine-visualization"
+  ],
+  "keywords": [
+    "plasma",
+    "fusion",
+    "particle-in-cell",
+    "gyrokinetics",
+    "MHD",
+    "tokamak",
+    "Vlasov equation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

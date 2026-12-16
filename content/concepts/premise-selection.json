@@ -1,0 +1,76 @@
+{
+  "id": "concept-premise-selection",
+  "slug": "premise-selection",
+  "name": "Premise selection",
+  "aliases": [
+    "Relevance filtering"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-automated-theorem-proving",
+    "discipline-machine-reasoning"
+  ],
+  "plainDefinition": "Choosing, from a huge library of already proven facts, the handful most likely to be useful for proving a new theorem, so that a prover is not overwhelmed.",
+  "scientificDefinition": "Premise selection ranks the axioms and lemmas of a large formal library by their predicted relevance to a conjecture, supplying a small subset to an automated theorem prover or a neural prover; methods include symbol-overlap heuristics (SInE), k-nearest neighbors and naive Bayes on proof dependencies (MaSh), and neural embeddings of formulas and retrieval-augmented provers.",
+  "purpose": "It makes automated reasoning feasible over libraries with tens or hundreds of thousands of facts, where using all premises would cause search explosion.",
+  "howItWorks": "Each formula is represented by features — symbols, subterms or learned embeddings. A model trained on past proofs learns which premises were used for which goals. For a new conjecture, the top-k premises are selected and given to a prover; several k values are tried in parallel. Learning from successful proofs iteratively improves selection.",
+  "whyItMatters": "Hammers such as Sledgehammer and CoqHammer depend on premise selection to automatically discharge many proof goals in interactive proof assistants.",
+  "example": "When an Isabelle user invokes Sledgehammer on a lemma about list lengths, premise selection picks a few hundred relevant facts from the library, and an external first-order prover finds a proof using three of them.",
+  "industryIds": [
+    "industry-software-engineering",
+    "industry-cybersecurity"
+  ],
+  "relatedConceptIds": [
+    "concept-proof-assistant",
+    "concept-resolution-refutation",
+    "concept-retrieval-augmented-generation",
+    "concept-autoformalization"
+  ],
+  "methodIds": [
+    "method-knowledge-representation",
+    "method-machine-learning",
+    "method-symbolic-computation"
+  ],
+  "limitations": "Missing a single necessary premise makes a proof impossible, relevance learned from past proofs may not transfer to new areas, and translating higher-order library facts to first-order provers loses information.",
+  "references": [
+    {
+      "title": "DeepMath – deep sequence models for premise selection",
+      "authors": [
+        "Alexander A. Alemi",
+        "François Chollet",
+        "Niklas Een",
+        "Geoffrey Irving",
+        "Christian Szegedy",
+        "Josef Urban"
+      ],
+      "year": 2016,
+      "type": "article",
+      "venue": "Advances in Neural Information Processing Systems 29",
+      "peerReviewed": true
+    },
+    {
+      "title": "Hammering towards QED",
+      "authors": [
+        "Jasmin C. Blanchette",
+        "Cezary Kaliszyk",
+        "Lawrence C. Paulson",
+        "Josef Urban"
+      ],
+      "year": 2016,
+      "type": "article",
+      "venue": "Journal of Formalized Reasoning",
+      "doi": "10.6092/issn.1972-5787/4593",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "relevance filtering",
+    "hammers",
+    "Sledgehammer",
+    "machine learning for theorem proving"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

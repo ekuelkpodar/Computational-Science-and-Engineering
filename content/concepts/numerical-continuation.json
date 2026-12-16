@@ -1,0 +1,92 @@
+{
+  "id": "concept-numerical-continuation",
+  "slug": "numerical-continuation",
+  "name": "Numerical continuation",
+  "aliases": [
+    "Pseudo-arclength continuation",
+    "Bifurcation tracking",
+    "Path following"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-nonlinear-dynamics",
+    "discipline-computational-resilience-science",
+    "discipline-computational-pattern-formation"
+  ],
+  "plainDefinition": "Numerical continuation is a computer method that follows how the solutions of a system change as you gradually turn a parameter, tracing out curves of steady states and cycles and spotting where they split or vanish.",
+  "scientificDefinition": "Numerical (parameter) continuation computes solution branches of F(x, μ) = 0 (equilibria, periodic orbits, boundary-value problems) as functions of a parameter μ using predictor–corrector schemes. Pseudo-arclength continuation parameterizes the branch by arclength so it can pass around fold points; test functions detect bifurcations (folds, Hopf, branch points), and branch switching follows new branches. Software includes AUTO, MatCont, pde2path and BifurcationKit.jl.",
+  "purpose": "It produces complete bifurcation diagrams, including unstable branches that time simulation cannot reach, revealing thresholds and hysteresis.",
+  "howItWorks": "Starting from a known solution, the predictor extrapolates along the tangent of the branch; the corrector applies Newton iterations with an added arclength constraint. Step sizes adapt to curvature. Periodic orbits are continued by discretizing them with orthogonal collocation; stability along branches is computed from Jacobian eigenvalues or Floquet multipliers.",
+  "whyItMatters": "It is the standard tool for systematically mapping how system behavior depends on parameters, essential for locating tipping points and designing operating envelopes.",
+  "example": "Continuing the equilibria of a lake-eutrophication model in nutrient loading reveals an S-shaped curve with two fold points, giving the loading levels at which the lake switches to turbid and back to clear.",
+  "industryIds": [
+    "industry-chemicals",
+    "industry-aerospace",
+    "industry-environmental-services",
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-bifurcation",
+    "concept-tipping-point",
+    "concept-limit-cycle"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-dynamical-systems"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Pseudo-arclength continuation system",
+    "latex": "F(\\mathbf{x}, \\mu) = 0, \\qquad \\dot{\\mathbf{x}}_0^{\\top}(\\mathbf{x} - \\mathbf{x}_0) + \\dot{\\mu}_0(\\mu - \\mu_0) - \\Delta s = 0",
+    "description": "Augmenting the equilibrium equations with an arclength constraint allows the branch to be followed through folds.",
+    "variables": [
+      {
+        "symbol": "F",
+        "meaning": "equilibrium (or boundary-value) equations"
+      },
+      {
+        "symbol": "\\mu",
+        "meaning": "continuation parameter"
+      },
+      {
+        "symbol": "(\\dot{\\mathbf{x}}_0, \\dot{\\mu}_0)",
+        "meaning": "unit tangent at the previous point"
+      },
+      {
+        "symbol": "\\Delta s",
+        "meaning": "arclength step"
+      }
+    ]
+  },
+  "limitations": "Continuation needs a good starting solution and smooth problems; it can miss disconnected branches, struggles with very high-dimensional systems without preconditioning, and does not handle stochastic dynamics directly.",
+  "references": [
+    {
+      "title": "Elements of Applied Bifurcation Theory",
+      "authors": [
+        "Yuri A. Kuznetsov"
+      ],
+      "year": 2004,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "Introduction to Numerical Continuation Methods",
+      "authors": [
+        "Eugene L. Allgower",
+        "Kurt Georg"
+      ],
+      "year": 2003,
+      "type": "book",
+      "publisher": "SIAM"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "bifurcation diagram",
+    "AUTO",
+    "MatCont",
+    "predictor-corrector"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

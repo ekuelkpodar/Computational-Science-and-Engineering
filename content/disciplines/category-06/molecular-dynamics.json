@@ -1,0 +1,295 @@
+{
+  "id": "discipline-molecular-dynamics",
+  "slug": "molecular-dynamics",
+  "name": "Molecular dynamics",
+  "acronym": "MD",
+  "aliases": [
+    "Molecular dynamics simulation",
+    "Classical molecular dynamics"
+  ],
+  "primaryCategoryId": "category-06",
+  "categoryIds": [
+    "category-06"
+  ],
+  "summary": "Molecular dynamics simulates the motion of atoms over time by integrating Newton's equations with interatomic forces, revealing structure, dynamics and thermodynamics of molecular systems.",
+  "beginnerExplanation": "Molecular dynamics is like a movie of atoms. The computer knows the forces between atoms and uses them to move every atom forward by a tiny step — a millionth of a billionth of a second — over and over, millions of times. The result shows how proteins wiggle and fold, how water flows, how a drug finds its binding pocket, or how a material melts. Averaging over the movie gives measurable properties like density, diffusion and binding strength.",
+  "technicalExplanation": "MD integrates Newton's equations for N particles with forces from a potential energy function — classical force fields, reactive potentials (ReaxFF), machine-learned interatomic potentials, or on-the-fly electronic structure in ab initio (Born–Oppenheimer or Car–Parrinello) MD. Symplectic integrators (velocity Verlet, leapfrog) with 1–4 fs time steps, holonomic constraints (SHAKE, LINCS) and multiple-time-step schemes advance the system; thermostats (Nosé–Hoover, Langevin, stochastic velocity rescaling) and barostats (Parrinello–Rahman, Monte Carlo) generate NVT and NPT ensembles. Periodic boundary conditions with particle mesh Ewald handle long-range electrostatics; neighbor lists and domain decomposition give near-linear scaling on GPUs and clusters. Observables follow from time and ensemble averages: radial distribution functions, mean squared displacement and Green–Kubo transport coefficients, order parameters and spectra. Rare events are addressed by enhanced sampling (umbrella sampling, metadynamics, replica exchange, accelerated MD) and Markov state models, while alchemical free-energy methods compute binding and solvation free energies. Statistical error analysis (block averaging, autocorrelation times) and force-field validation are essential.",
+  "studies": "The time evolution of atomic and molecular systems and the thermodynamic, structural and dynamical properties that emerge from interatomic interactions.",
+  "uses": [
+    "Simulating protein conformational changes, folding and ligand binding",
+    "Computing transport properties such as diffusion and viscosity",
+    "Predicting structure and phase behavior of liquids, polymers and materials",
+    "Calculating free energies of solvation and binding",
+    "Studying mechanical response and failure at the atomic scale"
+  ],
+  "problemsSolved": [
+    "Experiments cannot resolve atomic motions on picosecond-to-microsecond timescales",
+    "Need to predict properties of materials and solutions not yet made",
+    "Understanding mechanisms of molecular recognition and transport",
+    "Estimating thermodynamic quantities that are difficult to measure"
+  ],
+  "buildIdeas": [
+    "A Lennard-Jones fluid MD code with velocity Verlet and a thermostat that computes g(r) and the diffusion coefficient",
+    "A solvated protein simulation in GROMACS with RMSD and hydrogen-bond analysis",
+    "A metadynamics free-energy surface for alanine dipeptide with PLUMED",
+    "An ion-conductivity estimate for an electrolyte using OpenMM"
+  ],
+  "inputs": [
+    "Initial atomic coordinates and topology",
+    "Force-field parameters or interatomic potential",
+    "Thermodynamic ensemble, temperature and pressure",
+    "Simulation length, time step and boundary conditions"
+  ],
+  "outputs": [
+    "Atomic trajectories over time",
+    "Thermodynamic averages (energy, density, pressure)",
+    "Structural and dynamical properties (g(r), MSD, correlation functions)",
+    "Free energies and conformational ensembles"
+  ],
+  "howItWorks": {
+    "inputs": "Coordinates, topology, force field and ensemble conditions define the simulated system.",
+    "model": "Classical or machine-learned potentials provide energies and forces; thermostats and barostats represent the environment.",
+    "processing": "Equations of motion are integrated with symplectic algorithms under periodic boundaries with long-range electrostatics.",
+    "outputs": "Trajectories are analyzed statistically to produce structural, thermodynamic and kinetic observables."
+  },
+  "conceptIds": [
+    "concept-force-field",
+    "concept-velocity-verlet-algorithm",
+    "concept-periodic-boundary-conditions",
+    "concept-particle-mesh-ewald",
+    "concept-molecular-dynamics-thermostat",
+    "concept-lennard-jones-potential",
+    "concept-radial-distribution-function",
+    "concept-mean-squared-displacement",
+    "concept-umbrella-sampling",
+    "concept-metadynamics",
+    "concept-machine-learned-interatomic-potential"
+  ],
+  "mathematicalFoundationIds": [
+    "math-classical-mechanics",
+    "math-statistical-mechanics",
+    "math-ordinary-differential-equations",
+    "math-numerical-analysis",
+    "math-stochastic-processes"
+  ],
+  "algorithms": [
+    "Velocity Verlet and leapfrog integration",
+    "SHAKE/RATTLE and LINCS constraints",
+    "Particle mesh Ewald summation",
+    "Nosé–Hoover and Langevin thermostats",
+    "Replica-exchange and metadynamics enhanced sampling"
+  ],
+  "models": [
+    "Classical fixed-charge force fields (AMBER, CHARMM, OPLS)",
+    "Polarizable force fields (AMOEBA, Drude)",
+    "Reactive force fields (ReaxFF)",
+    "Machine-learned interatomic potentials"
+  ],
+  "methodIds": [
+    "method-molecular-simulation",
+    "method-numerical-methods",
+    "method-stochastic-modeling",
+    "method-multiscale-modeling",
+    "method-scientific-visualization"
+  ],
+  "industries": [
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "MD reveals binding pathways, cryptic pockets and relative binding free energies that guide lead optimization."
+    },
+    {
+      "id": "industry-materials-science",
+      "explanation": "Simulations predict mechanical, thermal and transport properties of polymers, alloys, glasses and nanomaterials."
+    },
+    {
+      "id": "industry-energy",
+      "explanation": "Electrolyte, membrane and interface simulations support battery, fuel-cell and carbon-capture technologies."
+    },
+    {
+      "id": "industry-biotechnology",
+      "explanation": "Protein engineering and antibody design use MD to assess stability and conformational dynamics."
+    },
+    {
+      "id": "industry-semiconductor-manufacturing",
+      "explanation": "Atomistic simulations of deposition, etching and diffusion inform process design."
+    }
+  ],
+  "applications": [
+    "Protein–ligand binding free energies",
+    "Membrane permeation of drugs",
+    "Ion conduction in electrolytes and channels",
+    "Thermal conductivity of materials",
+    "Self-assembly of surfactants and lipids"
+  ],
+  "toolIds": [
+    "tool-gromacs",
+    "tool-lammps",
+    "tool-openmm",
+    "tool-ase",
+    "tool-paraview",
+    "tool-mpi",
+    "tool-cuda"
+  ],
+  "datasets": [
+    "Protein Data Bank starting structures",
+    "MDverse and other MD trajectory repositories",
+    "NIST/TRC thermophysical property data for force-field validation"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-molecular-modeling",
+      "explanation": "Molecular modeling provides structures and setups, while MD adds time evolution and sampling."
+    },
+    {
+      "id": "discipline-computational-statistical-mechanics",
+      "explanation": "Statistical mechanics underpins ensembles and the interpretation of MD averages."
+    },
+    {
+      "id": "discipline-computational-biophysics",
+      "explanation": "Biophysics uses MD to study biomolecular structure, dynamics and mechanics."
+    },
+    {
+      "id": "discipline-computational-materials-science",
+      "explanation": "Materials science uses MD for mechanical, thermal and defect properties."
+    },
+    {
+      "id": "discipline-computational-soft-matter-physics",
+      "explanation": "Soft-matter simulations of polymers and colloids often use coarse-grained MD."
+    },
+    {
+      "id": "discipline-high-performance-computing",
+      "explanation": "Large MD simulations depend on GPU acceleration and parallel computing."
+    }
+  ],
+  "prerequisites": [
+    "Classical mechanics",
+    "Statistical mechanics and thermodynamics",
+    "Numerical integration of ODEs",
+    "Linux, scripting and visualization"
+  ],
+  "prerequisiteIds": [
+    "math-classical-mechanics",
+    "math-statistical-mechanics",
+    "math-ordinary-differential-equations"
+  ],
+  "limitations": [
+    "Accessible timescales (typically nanoseconds to microseconds) are far shorter than many biological and materials processes.",
+    "Accuracy is limited by the force field, which may be poorly parameterized for new chemistries.",
+    "Classical MD cannot describe bond breaking, electronic excitations or nuclear quantum effects without special methods.",
+    "Finite system size and sampling limit statistical precision and introduce artifacts."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Molecular simulation scientist",
+    "Computational biophysicist",
+    "Materials modeling engineer",
+    "Simulation software developer"
+  ],
+  "computationalRequirements": "A 100,000-atom all-atom system runs on the order of hundreds of nanoseconds per day on a modern GPU; ab initio MD is limited to hundreds of atoms and picoseconds on HPC clusters.",
+  "learningResources": [
+    {
+      "title": "Computer Simulation of Liquids",
+      "type": "book",
+      "authors": [
+        "Michael P. Allen",
+        "Dominic J. Tildesley"
+      ]
+    },
+    {
+      "title": "Understanding Molecular Simulation: From Algorithms to Applications",
+      "type": "book",
+      "authors": [
+        "Daan Frenkel",
+        "Berend Smit"
+      ]
+    },
+    {
+      "title": "GROMACS tutorials",
+      "type": "tutorial",
+      "provider": "GROMACS"
+    }
+  ],
+  "references": [
+    {
+      "title": "Computer Simulation of Liquids",
+      "authors": [
+        "Michael P. Allen",
+        "Dominic J. Tildesley"
+      ],
+      "year": 2017,
+      "type": "book",
+      "publisher": "Oxford University Press"
+    },
+    {
+      "title": "Understanding Molecular Simulation: From Algorithms to Applications",
+      "authors": [
+        "Daan Frenkel",
+        "Berend Smit"
+      ],
+      "year": 2002,
+      "type": "book",
+      "publisher": "Academic Press"
+    },
+    {
+      "title": "Computer 'experiments' on classical fluids. I. Thermodynamical properties of Lennard-Jones molecules",
+      "authors": [
+        "Loup Verlet"
+      ],
+      "year": 1967,
+      "type": "article",
+      "venue": "Physical Review",
+      "doi": "10.1103/PhysRev.159.98",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Newton's equations of motion",
+      "latex": "m_i\\frac{d^2\\mathbf{r}_i}{dt^2} = \\mathbf{F}_i = -\\nabla_{\\mathbf{r}_i}U(\\mathbf{r}_1,\\ldots,\\mathbf{r}_N)",
+      "description": "Each atom accelerates according to the force from the gradient of the potential energy.",
+      "variables": [
+        {
+          "symbol": "m_i",
+          "meaning": "mass of atom i"
+        },
+        {
+          "symbol": "\\mathbf{r}_i",
+          "meaning": "position of atom i"
+        },
+        {
+          "symbol": "U",
+          "meaning": "potential energy function"
+        }
+      ]
+    },
+    {
+      "name": "Green–Kubo relation for diffusion",
+      "latex": "D = \\frac{1}{3}\\int_0^{\\infty}\\langle \\mathbf{v}(0)\\cdot\\mathbf{v}(t)\\rangle\\,dt",
+      "description": "Self-diffusion coefficient from the velocity autocorrelation function.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{v}(t)",
+          "meaning": "particle velocity at time t"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-simulation",
+    "engine-numerical",
+    "engine-dynamical-systems",
+    "engine-visualization"
+  ],
+  "keywords": [
+    "MD simulation",
+    "force fields",
+    "GROMACS",
+    "free energy",
+    "enhanced sampling",
+    "trajectories",
+    "biomolecular simulation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

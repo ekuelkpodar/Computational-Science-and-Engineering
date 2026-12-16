@@ -1,0 +1,87 @@
+{
+  "id": "concept-longstaff-schwartz-algorithm",
+  "slug": "longstaff-schwartz-algorithm",
+  "name": "Longstaff–Schwartz algorithm",
+  "aliases": [
+    "least-squares Monte Carlo",
+    "LSM"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-finance",
+    "discipline-computational-financial-engineering"
+  ],
+  "plainDefinition": "A method that lets simulation price options you can exercise early, by using regression to estimate, at each date, whether holding on is worth more than exercising now.",
+  "scientificDefinition": "The least-squares Monte Carlo (LSM) algorithm approximates the continuation value of an American or Bermudan option at each exercise date by regressing realized discounted future cash flows on basis functions of the current state across simulated paths, then applies the resulting exercise rule backward in time to obtain a (low-biased) price estimate.",
+  "purpose": "It extends Monte Carlo, which naturally runs forward in time, to optimal-stopping problems that require backward induction, including multi-asset American options and callable structured products.",
+  "howItWorks": "Simulate paths forward. At the last exercise date the value is the payoff. Step backward: for in-the-money paths, regress the discounted cash flow from continuing on polynomials (or other basis functions) of the state; exercise where immediate payoff exceeds the fitted continuation value and update that path's cash flow. Average discounted cash flows at time zero. Using a fresh set of paths to evaluate the learned rule gives a lower bound; duality methods (Andersen–Broadie) give an upper bound.",
+  "whyItMatters": "It made simulation-based pricing of early-exercise features standard and is reused for exposure simulation in counterparty-risk (XVA) calculations, where future portfolio values must be estimated on each path.",
+  "example": "A Bermudan swaption on several interest-rate factors, impossible to price on a lattice, is valued by simulating a LIBOR market model and regressing continuation values on swap rates at each call date.",
+  "industryIds": [
+    "industry-banking",
+    "industry-insurance"
+  ],
+  "relatedConceptIds": [
+    "concept-monte-carlo-option-pricing",
+    "concept-credit-valuation-adjustment",
+    "concept-bellman-equation"
+  ],
+  "methodIds": [
+    "method-monte-carlo-simulation",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Regression of continuation value",
+    "latex": "\\hat C_{t_k}(x) = \\sum_{j=1}^{M}\\hat\\beta_{k,j}\\,\\psi_j(x), \\qquad \\hat\\beta_k = \\arg\\min_\\beta \\sum_{i}\\Big(Y^{(i)}_{t_k} - \\sum_j \\beta_j\\psi_j(X^{(i)}_{t_k})\\Big)^2",
+    "description": "Continuation value approximated by a least-squares fit of discounted future cash flows Y on basis functions ψ of the state.",
+    "variables": [
+      {
+        "symbol": "\\psi_j",
+        "meaning": "basis functions of the state"
+      },
+      {
+        "symbol": "Y^{(i)}_{t_k}",
+        "meaning": "discounted realized cash flow on path i from continuing"
+      },
+      {
+        "symbol": "\\hat C",
+        "meaning": "estimated continuation value"
+      }
+    ]
+  },
+  "limitations": "Results depend on the choice and number of basis functions; regression error yields a sub-optimal exercise rule (biased low), and in high dimensions basis selection becomes difficult — neural-network regressions are an active alternative.",
+  "references": [
+    {
+      "title": "Valuing American Options by Simulation: A Simple Least-Squares Approach",
+      "authors": [
+        "Francis A. Longstaff",
+        "Eduardo S. Schwartz"
+      ],
+      "type": "article",
+      "year": 2001,
+      "venue": "Review of Financial Studies",
+      "doi": "10.1093/rfs/14.1.113",
+      "peerReviewed": true
+    },
+    {
+      "title": "Monte Carlo Methods in Financial Engineering",
+      "authors": [
+        "Paul Glasserman"
+      ],
+      "type": "book",
+      "year": 2003,
+      "publisher": "Springer",
+      "doi": "10.1007/978-0-387-21617-1"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "American options",
+    "least-squares Monte Carlo",
+    "optimal stopping",
+    "Bermudan"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

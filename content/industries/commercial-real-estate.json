@@ -1,0 +1,158 @@
+{
+  "id": "industry-commercial-real-estate",
+  "number": 12,
+  "slug": "commercial-real-estate",
+  "name": "Commercial real estate",
+  "icon": "Building",
+  "overview": "Commercial real estate acquires, develops, leases and trades offices, retail, industrial and multifamily assets whose value depends on location, lease cash flows, capital markets and increasingly on energy performance and climate exposure. Computation supports it through automated valuation and hedonic pricing models, spatial analysis of accessibility and catchment, cash-flow and Monte Carlo risk models for acquisitions, portfolio optimization across markets, and building-level analytics that forecast operating costs and decarbonization capital needs.",
+  "problems": [
+    "Valuing properties consistently when comparable sales are sparse and heterogeneous",
+    "Forecasting rents, vacancy and absorption by submarket",
+    "Deciding site selection and tenant mix from accessibility and demographic data",
+    "Modeling development feasibility and construction risk",
+    "Allocating capital across assets, sectors and geographies",
+    "Estimating climate exposure and retrofit cost for decarbonization requirements"
+  ],
+  "datasets": [
+    "Transaction and sale-comparable records with property attributes",
+    "Lease abstracts with rent, term, escalation and expiry data",
+    "Submarket rent, vacancy and construction pipeline statistics",
+    "Demographic, employment and mobility data by census geography",
+    "Building energy consumption benchmarking disclosures",
+    "Flood, wildfire and heat hazard maps"
+  ],
+  "models": [
+    "Hedonic regression and gradient-boosted automated valuation models",
+    "Discounted cash flow models with lease-by-lease rollover",
+    "Spatial autoregressive and geographically weighted regression models",
+    "Monte Carlo simulation of rent, exit cap rate and vacancy scenarios",
+    "Mean-variance and risk-parity portfolio allocation models",
+    "Gravity and catchment models for retail trade areas"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-machine-learning",
+    "method-spatial-modeling",
+    "method-monte-carlo-simulation",
+    "method-mathematical-optimization",
+    "method-time-series-modeling"
+  ],
+  "toolIds": [
+    "tool-geopandas",
+    "tool-pysal",
+    "tool-scikit-learn",
+    "tool-statsmodels",
+    "tool-pyportfolioopt",
+    "tool-qgis",
+    "tool-energyplus",
+    "tool-pandas"
+  ],
+  "implementationIdeas": [
+    "Fit a hedonic price model with spatial lag terms on open property transaction data and map residuals",
+    "Build a lease-level discounted cash flow model with Monte Carlo rollover assumptions",
+    "Compute isochrone-based catchment populations for candidate retail sites with OSMnx",
+    "Estimate retrofit payback for a building using EnergyPlus scenarios and local energy prices"
+  ],
+  "researchOpportunities": [
+    "Valuation models that quantify spatial dependence and uncertainty rather than producing point estimates",
+    "Pricing of climate risk and transition risk into property values and insurance terms",
+    "Using mobility and foot-traffic data to forecast retail and office demand shifts",
+    "Portfolio optimization that accounts for illiquidity, lumpy assets and appraisal smoothing"
+  ],
+  "relatedIndustries": [
+    {
+      "id": "industry-construction",
+      "explanation": "Development feasibility depends on construction cost, schedule and risk estimates produced by contractors and cost models."
+    },
+    {
+      "id": "industry-investment-management",
+      "explanation": "Real estate is an asset class in institutional portfolios, valued and allocated with the same risk and return frameworks."
+    },
+    {
+      "id": "industry-urban-development",
+      "explanation": "Zoning, transit investment and neighborhood change shape property values, so urban models inform real estate strategy."
+    },
+    {
+      "id": "industry-insurance",
+      "explanation": "Property insurance pricing and availability respond to the same hazard models that affect asset value and financing."
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-commercial-real-estate-valuation",
+      "title": "Automated property valuation",
+      "disciplineId": "discipline-computational-urban-economics",
+      "explanation": "Property prices reflect bundles of location and building attributes whose implicit prices urban economics estimates, giving defensible valuations where few direct comparables exist.",
+      "description": "Fits hedonic and machine-learning models to transaction data with spatial terms, produces valuations with uncertainty bands and explains each estimate through attribute contributions.",
+      "method": "Hedonic regression with spatial lag terms and gradient-boosted comparables modeling",
+      "methodIds": ["method-statistical-inference", "method-machine-learning", "method-spatial-modeling"],
+      "inputs": ["Transaction prices and dates", "Building attributes and condition", "Location and accessibility features", "Submarket indices"],
+      "outputs": ["Valuation estimates with intervals", "Attribute contribution explanations", "Comparable-sale sets"],
+      "toolIds": ["tool-scikit-learn", "tool-pysal", "tool-statsmodels"]
+    },
+    {
+      "id": "application-commercial-real-estate-site-selection",
+      "title": "Site selection and catchment analysis",
+      "disciplineId": "discipline-computational-geographic-information-science",
+      "explanation": "Whether a location works depends on who can reach it and what competes nearby, questions that geographic information science answers with network distance and spatial interaction models.",
+      "description": "Computes travel-time catchments around candidate sites, estimates reachable demand from demographic data and allocates demand among competing locations with a spatial interaction model.",
+      "method": "Network isochrone computation with gravity-based spatial interaction modeling",
+      "methodIds": ["method-spatial-modeling", "method-network-modeling"],
+      "inputs": ["Street and transit networks", "Candidate site locations", "Demographic and spending data", "Competitor locations"],
+      "outputs": ["Catchment maps and reachable population", "Estimated capture rates", "Ranked candidate sites"],
+      "toolIds": ["tool-osmnx", "tool-geopandas", "tool-qgis"]
+    },
+    {
+      "id": "application-commercial-real-estate-cashflow-risk",
+      "title": "Acquisition cash-flow and risk simulation",
+      "disciplineId": "discipline-computational-risk-management",
+      "explanation": "Returns depend on uncertain rent growth, lease rollover and exit pricing; risk management turns an underwriting spreadsheet into a distribution of outcomes rather than a single case.",
+      "description": "Simulates lease-by-lease rollover, market rent paths, downtime and exit capitalization rates to produce distributions of internal rate of return and downside measures for an acquisition.",
+      "method": "Monte Carlo simulation of lease rollover and discounted cash flow",
+      "methodIds": ["method-monte-carlo-simulation", "method-stochastic-modeling", "method-time-series-modeling"],
+      "inputs": ["Rent roll and lease terms", "Market rent and vacancy assumptions", "Capital expenditure plans", "Financing terms"],
+      "outputs": ["Return distributions", "Downside and break-even metrics", "Sensitivity to key drivers"],
+      "toolIds": ["tool-numpy", "tool-pandas", "tool-arviz"]
+    },
+    {
+      "id": "application-commercial-real-estate-portfolio-allocation",
+      "title": "Portfolio allocation across markets and sectors",
+      "disciplineId": "discipline-computational-portfolio-optimization",
+      "explanation": "Real estate portfolios must balance return, correlation and liquidity across sectors and cities, which portfolio optimization formalizes under the asset class's lumpy, illiquid structure.",
+      "description": "Estimates returns and covariances for market-sector segments, adjusts for appraisal smoothing, and optimizes allocations under leverage, concentration and liquidity constraints.",
+      "method": "Mean-variance and robust optimization with desmoothed return series",
+      "methodIds": ["method-mathematical-optimization", "method-statistical-inference", "method-time-series-modeling"],
+      "inputs": ["Segment return indices", "Transaction and liquidity measures", "Leverage and concentration limits", "Investor return targets"],
+      "outputs": ["Target allocations by segment", "Efficient frontier", "Tracking of actual versus target weights"],
+      "toolIds": ["tool-pyportfolioopt", "tool-cvxpy", "tool-statsmodels"]
+    },
+    {
+      "id": "application-commercial-real-estate-energy-retrofit",
+      "title": "Energy retrofit and decarbonization planning",
+      "disciplineId": "discipline-computational-building-performance",
+      "explanation": "Energy performance standards and tenant demand now affect asset value, and building performance simulation estimates what each retrofit measure would save before capital is committed.",
+      "description": "Calibrates a building energy model to metered consumption, simulates retrofit packages such as envelope upgrades, heat pumps and controls, and ranks them by cost, carbon reduction and payback.",
+      "method": "Calibrated whole-building energy simulation with measure-level cost-benefit analysis",
+      "methodIds": ["method-numerical-methods", "method-mathematical-optimization", "method-uncertainty-quantification"],
+      "inputs": ["Building geometry and systems", "Metered energy consumption", "Weather files", "Measure costs and energy prices"],
+      "outputs": ["Calibrated energy model", "Savings and carbon reduction per measure", "Prioritized retrofit roadmap"],
+      "toolIds": ["tool-energyplus", "tool-ladybug-tools", "tool-pandas"]
+    },
+    {
+      "id": "application-commercial-real-estate-climate-exposure",
+      "title": "Physical climate risk screening of portfolios",
+      "disciplineId": "discipline-climate-risk-modeling",
+      "explanation": "Flood, heat and wildfire exposure vary sharply within a city, so asset-level climate risk modeling is needed to see which properties face rising insurance, downtime and capital costs.",
+      "description": "Overlays asset locations with hazard layers under climate scenarios, estimates damage and business-interruption losses with vulnerability functions, and aggregates exposure across the portfolio.",
+      "method": "Hazard–exposure–vulnerability modeling with scenario-based loss aggregation",
+      "methodIds": ["method-spatial-modeling", "method-monte-carlo-simulation", "method-uncertainty-quantification"],
+      "inputs": ["Asset locations and construction types", "Hazard maps under climate scenarios", "Vulnerability curves", "Asset values and rents"],
+      "outputs": ["Asset-level expected annual loss", "Portfolio exposure concentrations", "Adaptation priority list"],
+      "toolIds": ["tool-geopandas", "tool-rasterio", "tool-xarray"]
+    }
+  ],
+  "keywords": ["property valuation", "site selection", "cash-flow modeling", "portfolio allocation", "climate risk", "retrofit"],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

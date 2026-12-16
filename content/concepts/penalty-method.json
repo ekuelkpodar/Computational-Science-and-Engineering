@@ -1,0 +1,62 @@
+{
+  "id": "concept-penalty-method",
+  "slug": "penalty-method",
+  "name": "Penalty method (contact)",
+  "aliases": [],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-contact-mechanics",
+    "discipline-computational-mechanics"
+  ],
+  "plainDefinition": "A way to stop two simulated bodies from passing through each other by placing very stiff imaginary springs that push back whenever they start to overlap.",
+  "scientificDefinition": "In computational contact mechanics the penalty method enforces the non-penetration constraint approximately by adding an energy term ½ε_N⟨g_N⟩² for negative gap g_N, producing a contact pressure p_N = ε_N⟨−g_N⟩ proportional to penetration with penalty stiffness ε_N; the constraint is satisfied exactly only as ε_N → ∞.",
+  "purpose": "It is the simplest and most widely used way to impose contact in both implicit and explicit finite element codes, because it adds no extra unknowns.",
+  "howItWorks": "At each iteration a contact search finds slave nodes or integration points penetrating master surfaces and computes the normal gap. A force proportional to penetration is applied, and its linearization adds stiffness to the tangent matrix. The penalty parameter is usually scaled with element stiffness and size; too small gives visible interpenetration, too large ill-conditions the system and in explicit codes reduces the stable time step.",
+  "whyItMatters": "Its simplicity makes it the default in explicit crash and drop-test codes, where millions of potential contact pairs must be handled cheaply.",
+  "example": "In a drop test of a phone onto concrete, penalty contact generates restoring forces once the phone's corner nodes penetrate the floor surface by a fraction of a millimeter.",
+  "industryIds": [
+    "industry-automotive",
+    "industry-consumer-goods",
+    "industry-industrial-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-augmented-lagrangian-method",
+    "concept-signorini-conditions",
+    "concept-coulomb-friction",
+    "concept-stiffness-matrix"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Penalty contact pressure",
+    "latex": "p_N=\\varepsilon_N\\,\\langle -g_N\\rangle",
+    "description": "Normal contact pressure proportional to penetration (Macaulay bracket keeps only negative gaps).",
+    "variables": [
+      {
+        "symbol": "p_N",
+        "meaning": "contact pressure"
+      },
+      {
+        "symbol": "\\varepsilon_N",
+        "meaning": "penalty stiffness"
+      },
+      {
+        "symbol": "g_N",
+        "meaning": "normal gap (negative for penetration)"
+      }
+    ]
+  },
+  "limitations": "Constraint satisfaction depends on a user-chosen parameter; penetration affects accuracy of contact pressure, and very high penalties cause ill-conditioning and oscillations.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "contact enforcement",
+    "penetration",
+    "penalty stiffness"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

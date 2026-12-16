@@ -1,0 +1,69 @@
+{
+  "id": "concept-rademacher-complexity",
+  "slug": "rademacher-complexity",
+  "name": "Rademacher complexity",
+  "aliases": [],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-learning-theory",
+    "discipline-scientific-machine-learning"
+  ],
+  "plainDefinition": "A measure of how well a family of functions can fit pure random noise on a given data set; families that fit noise easily are more likely to overfit.",
+  "scientificDefinition": "The empirical Rademacher complexity of a function class F on sample S = (x₁, …, x_m) is R̂_S(F) = E_σ[sup_{f∈F} (1/m) Σ σᵢ f(xᵢ)], where σᵢ are independent uniform ±1 variables; with probability 1 − δ, every f ∈ F with values in [0, 1] satisfies E[f] ≤ Ê_S[f] + 2R_m(F) + √(ln(1/δ)/(2m)).",
+  "purpose": "It gives data-dependent generalization bounds that can be tighter than VC bounds and that apply to real-valued function classes such as kernel machines and norm-bounded neural networks.",
+  "howItWorks": "Randomly assign each training point a +1 or −1 label, find the function in the class that best correlates with these random signs, and average that correlation over many random draws. Contraction lemmas and composition rules then bound the complexity of losses built from simpler classes, e.g. linear predictors with bounded weight norm.",
+  "whyItMatters": "Norm-based Rademacher bounds explain why margin and weight-norm control (regularization) improve generalization, and they are a standard tool in analyses of kernel methods, boosting and deep learning theory.",
+  "example": "For linear predictors x ↦ ⟨w, x⟩ with ‖w‖₂ ≤ B on data with ‖x‖₂ ≤ R, R_m ≤ BR/√m, so doubling the training set shrinks the complexity term by a factor of √2 regardless of input dimension.",
+  "industryIds": [],
+  "relatedConceptIds": [
+    "concept-vc-dimension",
+    "concept-pac-learning",
+    "concept-bias-variance-tradeoff"
+  ],
+  "methodIds": [
+    "method-machine-learning",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Empirical Rademacher complexity",
+    "latex": "\\hat{\\mathfrak{R}}_S(\\mathcal{F}) = \\mathbb{E}_{\\sigma}\\left[\\sup_{f\\in\\mathcal{F}} \\frac{1}{m}\\sum_{i=1}^{m} \\sigma_i f(x_i)\\right]",
+    "description": "Expected maximal correlation between functions in the class and random sign vectors on the sample.",
+    "variables": [
+      {
+        "symbol": "\\sigma_i",
+        "meaning": "independent Rademacher variables taking ±1 with equal probability"
+      },
+      {
+        "symbol": "\\mathcal{F}",
+        "meaning": "function class"
+      },
+      {
+        "symbol": "m",
+        "meaning": "sample size"
+      }
+    ]
+  },
+  "limitations": "Computing the supremum exactly is often intractable, so bounds rely on upper estimates; resulting bounds for large networks are frequently vacuous, and the analysis assumes i.i.d. data.",
+  "references": [
+    {
+      "title": "Rademacher and Gaussian complexities: Risk bounds and structural results",
+      "authors": [
+        "Peter L. Bartlett",
+        "Shahar Mendelson"
+      ],
+      "year": 2002,
+      "type": "article",
+      "venue": "Journal of Machine Learning Research",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "expert",
+  "keywords": [
+    "generalization bounds",
+    "data-dependent complexity",
+    "uniform convergence"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}
