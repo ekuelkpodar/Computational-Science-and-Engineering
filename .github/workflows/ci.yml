@@ -35,7 +35,8 @@ jobs:
     timeout-minutes: 20
     services:
       postgres:
-        image: postgres:16
+        # Official image via the AWS public mirror (avoids Docker Hub pull limits on shared runners).
+        image: public.ecr.aws/docker/library/postgres:16
         env: { POSTGRES_USER: atlas, POSTGRES_PASSWORD: atlas, POSTGRES_DB: atlas }
         ports: ["5432:5432"]
         options: --health-cmd pg_isready --health-interval 5s --health-retries 10
