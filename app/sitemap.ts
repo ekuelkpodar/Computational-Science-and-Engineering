@@ -3,6 +3,8 @@ import { getRepository } from "@/lib/repository";
 import { SITE_URL } from "@/lib/site";
 
 const STATIC = ["", "/atlas", "/categories", "/disciplines", "/concepts", "/methods", "/mathematics", "/industries", "/problems", "/connections", "/graph", "/compare", "/tools", "/learning", "/projects", "/lab", "/resources", "/engines", "/quality", "/about", "/search"];
+export const dynamic = "force-static";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const repo = getRepository();
   const routes: [string, string][] = [["categories", "categories"], ["disciplines", "disciplines"], ["concepts", "concepts"], ["methods", "methods"], ["math", "mathematics"], ["industries", "industries"], ["problems", "problems"], ["tools", "tools"], ["projects", "projects"], ["paths", "learning"], ["principles", "connections"]];

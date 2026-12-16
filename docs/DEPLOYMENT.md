@@ -26,3 +26,28 @@ Use the defaults. The build command (`npm run build`) generates the content itse
 - No secrets are needed in static mode.
 - Content updates mean a rebuild and redeploy, because pages are pre-rendered. In PostgreSQL mode, API data refreshes on reseed. Pre-rendered pages still need a rebuild, or a switch to on-demand rendering.
 - The search index (`/data/search-docs.json`, a few MB) and the graph (`/data/graph.json`) are static files served with caching headers.
+
+## GitHub Pages (static site)
+
+Live site: https://ekuelkpodar.github.io/Computational-Science-and-Engineering/
+
+`.github/workflows/pages.yml` publishes a fully static build on every push to `main`. It runs
+`node scripts/build-pages.mjs`, which:
+
+1. builds the content and the export files (`public/data/exports/`);
+2. sets `app/api` aside, because GitHub Pages cannot run server code, and restores it afterwards;
+3. runs `next build` with `NEXT_OUTPUT=export`, `NEXT_PUBLIC_STATIC_SITE=1` and the repository
+   name as `NEXT_PUBLIC_BASE_PATH`, writing the site to `out/`.
+
+On the static site, search, the problem finder, the knowledge graph, comparisons, the lab, bookmarks
+and progress all run in the browser. The `/api/v1` endpoints are not available; the About page and
+footer link to the downloadable JSON, CSV, JSON-LD, GraphML, Markdown and Turtle files instead.
+Clicking a graph edge points to the endpoint pages for the explanation rather than fetching it.
+Deploy the Docker image if you need the live API.
+
+To try the static build locally:
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/Computational-Science-and-Engineering node scripts/build-pages.mjs
+# then serve a folder containing out/ under the name Computational-Science-and-Engineering
+```

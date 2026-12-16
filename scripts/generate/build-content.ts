@@ -295,6 +295,24 @@ fs.mkdirSync(path.join(ROOT, "public/data"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "generated/kb.json"), JSON.stringify(kb));
 fs.writeFileSync(path.join(ROOT, "public/data/search-docs.json"), JSON.stringify(buildSearchDocs(kb)));
 fs.writeFileSync(path.join(ROOT, "public/data/graph.json"), JSON.stringify(buildCompactGraph(kb)));
+// Compact discipline data for the client-side comparison view (works on static hosts).
+{
+  const nameOf = new Map<string, string>();
+  for (const coll of [categories, concepts, math, methods, industries, tools] as { id: string; name: string }[][]) for (const r of coll) nameOf.set(r.id, r.name);
+  const names: Record<string, string> = {};
+  const compare = disciplines.map((d) => {
+    const ids = [...d.conceptIds, ...d.methodIds, ...d.mathematicalFoundationIds, ...d.industries.map((i) => i.id), ...d.toolIds, d.primaryCategoryId];
+    for (const id of ids) { const n = nameOf.get(id); if (n) names[id] = n; }
+    return {
+      id: d.id, slug: d.slug, name: d.name, summary: d.summary, studies: d.studies, primaryCategoryId: d.primaryCategoryId,
+      inputs: d.inputs, outputs: d.outputs, algorithms: d.algorithms, applications: d.applications,
+      computationalRequirements: d.computationalRequirements, difficulty: d.difficulty, prerequisites: d.prerequisites,
+      careers: d.careers, limitations: d.limitations, conceptIds: d.conceptIds, methodIds: d.methodIds,
+      mathematicalFoundationIds: d.mathematicalFoundationIds, industryIds: d.industries.map((i) => i.id), toolIds: d.toolIds,
+    };
+  });
+  fs.writeFileSync(path.join(ROOT, "public/data/compare.json"), JSON.stringify({ disciplines: compare, names }));
+}
 const stats = computeStatistics(kb);
 fs.writeFileSync(path.join(ROOT, "public/data/kb-stats.json"), JSON.stringify(stats, null, 2));
 console.log(`Knowledge base compiled: ${JSON.stringify(stats.counts)}`);

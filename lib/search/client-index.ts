@@ -3,11 +3,12 @@ import { useEffect, useState } from "react";
 import type MiniSearch from "minisearch";
 import type { SearchDoc } from "./documents";
 import { createIndex } from "./engine";
+import { withBase } from "@/lib/base-path";
 
 let promise: Promise<{ ms: MiniSearch<SearchDoc>; docs: SearchDoc[] }> | null = null;
 /** Lazily fetch the compact documents and build the in-browser index once per session. */
 export function loadSearchIndex() {
-  promise ??= fetch("/data/search-docs.json")
+  promise ??= fetch(withBase("/data/search-docs.json"))
     .then((r) => { if (!r.ok) throw new Error(`search index unavailable (${r.status})`); return r.json(); })
     .then((docs: SearchDoc[]) => ({ ms: createIndex(docs), docs }));
   promise.catch(() => { promise = null; });

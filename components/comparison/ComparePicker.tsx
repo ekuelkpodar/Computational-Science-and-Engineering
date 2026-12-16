@@ -1,16 +1,18 @@
 "use client";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { X, Plus, Save, Check } from "lucide-react";
 import { Button } from "@/components/ui/primitives";
 import { useUserStore } from "@/lib/store/user-store";
 
-export function ComparePicker({ options, selected }: { options: { slug: string; name: string }[]; selected: string[] }) {
+export function ComparePicker({ options }: { options: { slug: string; name: string }[] }) {
   const router = useRouter();
+  const sp = useSearchParams();
   const [q, setQ] = useState("");
   const [saved, setSaved] = useState(false);
   const save = useUserStore((s) => s.saveComparison);
   const nameOf = useMemo(() => new Map(options.map((o) => [o.slug, o.name])), [options]);
+  const selected = (sp.get("d") ?? "").split(",").filter((s) => nameOf.has(s)).slice(0, 4);
   const go = (slugs: string[]) => router.push(slugs.length ? `/compare?d=${slugs.join(",")}` : "/compare");
   const matches = q.length > 1 ? options.filter((o) => o.name.toLowerCase().includes(q.toLowerCase()) && !selected.includes(o.slug)).slice(0, 8) : [];
   return (

@@ -1,5 +1,7 @@
 # Computational Science & Engineering Atlas
 
+**Live site:** https://ekuelkpodar.github.io/Computational-Science-and-Engineering/ (static build on GitHub Pages; see [DEPLOYMENT](docs/DEPLOYMENT.md#github-pages-static-site))
+
 **Explore the computational sciences.** The atlas is an open, structured and searchable map of the computational sciences. For each field it covers what the field studies, the mathematics and methods it relies on, the software it uses, where it is applied, and how it connects to other fields.
 
 Founded by **Ekue Kpodar**. The atlas is the educational and knowledge layer of a wider ecosystem that includes Complexity Atlas, USDE and UNDE. It works entirely on its own. Other projects read its knowledge through a versioned read-only API and downloadable datasets (see [USDE_INTEGRATION](docs/USDE_INTEGRATION.md)).

@@ -8,6 +8,7 @@ import type { CompactGraph } from "@/lib/graph/compact";
 import { Button, Badge } from "@/components/ui/primitives";
 import { TYPE_LABELS, hrefFor } from "@/lib/content/links";
 import { GROUP_STYLES } from "@/lib/ui/groups";
+import { STATIC_SITE, withBase } from "@/lib/base-path";
 import { shortestPath, toGraphML, type GraphIndex, buildGraphIndex } from "@/lib/graph/algorithms";
 
 const TYPE_COLORS: Record<string, string> = {
@@ -54,7 +55,7 @@ export default function GraphExplorer() {
 
   // Load the compact graph lazily.
   useEffect(() => {
-    fetch("/data/graph.json").then((r) => r.json()).then((g: CompactGraph) => { setData(g); setIdx(buildGraphIndex(g)); }).catch((e) => setError(String(e)));
+    fetch(withBase("/data/graph.json")).then((r) => r.json()).then((g: CompactGraph) => { setData(g); setIdx(buildGraphIndex(g)); }).catch((e) => setError(String(e)));
   }, []);
 
   // Compute the visible node set for a view (progressive: capped by degree, "load more" raises the cap).
@@ -161,6 +162,7 @@ export default function GraphExplorer() {
         const ed = e.target;
         const info = { source: ed.data("source"), target: ed.data("target"), rel: ed.data("rel") };
         setEdge(info);
+        if (STATIC_SITE) { setEdge({ ...info, explanation: "Open either endpoint's page to read the explanation of this relationship." }); return; }
         fetch(`/api/v1/relationships?source=${encodeURIComponent(info.source)}&target=${encodeURIComponent(info.target)}&type=${info.rel}`)
           .then((r) => r.json()).then((j) => setEdge({ ...info, explanation: j.data?.[0]?.explanation ?? "No explanation recorded." })).catch(() => undefined);
       });

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { STATIC_SITE, withBase } from "@/lib/base-path";
 import { ALL_NAV } from "./nav";
 
 export function Footer() {
@@ -12,7 +13,7 @@ export function Footer() {
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-sm sm:grid-cols-3">
           {ALL_NAV.map((n) => <Link key={n.href} href={n.href} className="text-fg-muted hover:text-fg">{n.label}</Link>)}
-          <Link href="/api/v1" className="text-fg-muted hover:text-fg">API (v1)</Link>
+          {STATIC_SITE ? <a href={withBase("/data/exports/cse-atlas.json")} className="text-fg-muted hover:text-fg">Download data</a> : <Link href="/api/v1" className="text-fg-muted hover:text-fg">API (v1)</Link>}
           <Link href="/engines" className="text-fg-muted hover:text-fg">Computational engines</Link>
         </nav>
       </div>
