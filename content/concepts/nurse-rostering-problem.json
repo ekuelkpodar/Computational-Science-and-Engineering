@@ -1,0 +1,65 @@
+{
+  "id": "concept-nurse-rostering-problem",
+  "slug": "nurse-rostering-problem",
+  "name": "Nurse rostering problem",
+  "aliases": [
+    "Nurse scheduling problem",
+    "Staff rostering"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-healthcare-operations-research"
+  ],
+  "plainDefinition": "The problem of assigning staff to shifts so that every shift has enough people with the right skills, nobody works illegal or exhausting patterns, and preferences are respected as far as possible.",
+  "scientificDefinition": "A combinatorial optimization problem, generally NP-hard, formulated as an integer program with binary assignment variables over staff, days and shift types, subject to hard constraints (coverage demand per shift and skill, maximum consecutive shifts, minimum rest between shifts, contracted hours, forbidden shift sequences such as night-to-day) and soft constraints (preferences, fairness of weekends and nights) penalized in the objective; solved exactly by branch-and-price or heuristically by metaheuristics.",
+  "purpose": "To produce feasible, legal and acceptable schedules at lower cost than manual rostering while improving coverage and fairness.",
+  "howItWorks": "Demand per shift is forecast; constraints are encoded; column generation treats individual feasible rosters as columns priced by a subproblem, while large-neighborhood search and tabu or genetic metaheuristics handle very large instances; results are reported with constraint-violation and fairness statistics for negotiation with staff.",
+  "whyItMatters": "Rostering determines both labor cost, which dominates health service budgets, and staff retention, which is affected by unpredictable and unfair schedules.",
+  "example": "A monthly roster for a ward balances required nurses per shift against rest rules and requested days off, minimizing weighted preference violations and overtime.",
+  "industryIds": [
+    "industry-hospitals",
+    "industry-healthcare",
+    "industry-logistics"
+  ],
+  "relatedConceptIds": [
+    "concept-discrete-event-simulation-model",
+    "concept-appointment-scheduling-model",
+    "concept-maximal-covering-location-problem"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-constraint-programming",
+    "method-evolutionary-computation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Coverage constraint",
+    "latex": "\\sum_{n \\in N_s} x_{n,d,s} \\ge r_{d,s} \\quad \\forall d, s",
+    "description": "Each day and shift must be covered by at least the required number of qualified staff, while other constraints restrict each individual’s pattern.",
+    "variables": [
+      {
+        "symbol": "x_{n,d,s}",
+        "meaning": "binary: nurse n works shift s on day d"
+      },
+      {
+        "symbol": "r_{d,s}",
+        "meaning": "required staff for shift s on day d"
+      },
+      {
+        "symbol": "N_s",
+        "meaning": "staff qualified for shift s"
+      }
+    ]
+  },
+  "limitations": "Optimal schedules can be rejected if fairness and preference modeling does not match what staff actually value; demand forecasts are uncertain so rosters need slack; last-minute absence means re-rostering, and the problem size makes proven optimality impractical for large departments.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "staff scheduling",
+    "integer programming",
+    "column generation",
+    "shift constraints"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

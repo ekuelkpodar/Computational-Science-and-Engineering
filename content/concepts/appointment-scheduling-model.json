@@ -1,0 +1,73 @@
+{
+  "id": "concept-appointment-scheduling-model",
+  "slug": "appointment-scheduling-model",
+  "name": "Appointment scheduling model",
+  "aliases": [
+    "Outpatient scheduling",
+    "Overbooking model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-healthcare-operations-research"
+  ],
+  "plainDefinition": "Deciding how to space appointments and whether to overbook, trading off patients waiting too long against clinicians sitting idle or running late when people do not turn up.",
+  "scientificDefinition": "Stochastic optimization of appointment times and slot allocation under uncertain service durations and no-show behavior, minimizing a weighted sum of expected patient waiting time, provider idle time and clinic overtime; classical results include dome-shaped optimal interarrival patterns, and formulations extend to open-access scheduling, multi-priority queues and sequencing of patients by variance of service time.",
+  "purpose": "To design clinic templates and booking rules that use expensive clinical capacity efficiently without imposing excessive waits on patients.",
+  "howItWorks": "Service-time distributions and no-show probabilities are estimated, often by patient segment; the schedule is optimized by stochastic programming, dynamic programming or simulation-based search; policies such as modest overbooking of no-show-prone slots and sequencing low-variance patients first are evaluated against the weighted objective and tested by discrete-event simulation.",
+  "whyItMatters": "No-show rates in some outpatient settings are high enough that simple one-patient-per-slot templates waste substantial capacity, while naive overbooking creates long waits and overtime.",
+  "example": "A clinic template that double-books the first slots of a session, where no-show probability is highest, and sequences predictable short visits early reduces both idle time and average waiting compared with uniform spacing.",
+  "industryIds": [
+    "industry-hospitals",
+    "industry-healthcare"
+  ],
+  "relatedConceptIds": [
+    "concept-discrete-event-simulation-model",
+    "concept-mm1-queue",
+    "concept-littles-law",
+    "concept-nurse-rostering-problem"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-stochastic-modeling",
+    "method-discrete-event-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Scheduling objective",
+    "latex": "\\min_{\\mathbf{a}} \\; \\mathbb{E}\\left[c_w \\sum_i W_i + c_s \\sum_j I_j + c_o\\, O\\right]",
+    "description": "Minimize expected weighted patient waiting, provider idle time and overtime over the choice of appointment times.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{a}",
+        "meaning": "vector of scheduled appointment times"
+      },
+      {
+        "symbol": "W_i",
+        "meaning": "waiting time of patient i"
+      },
+      {
+        "symbol": "I_j",
+        "meaning": "idle interval j"
+      },
+      {
+        "symbol": "O",
+        "meaning": "session overtime"
+      },
+      {
+        "symbol": "c_w, c_s, c_o",
+        "meaning": "relative costs of waiting, idling and overtime"
+      }
+    ]
+  },
+  "limitations": "Relative costs of patient waiting versus clinician idle time are value judgments rather than measurements; no-show prediction based on past behavior can systematically disadvantage patients with transport or caregiving barriers, raising equity concerns about overbooking policies targeted at them.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "no-shows",
+    "overbooking",
+    "clinic template",
+    "waiting time"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

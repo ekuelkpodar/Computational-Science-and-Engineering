@@ -1,0 +1,79 @@
+{
+  "id": "concept-discrete-event-simulation-model",
+  "slug": "discrete-event-simulation-model",
+  "name": "Discrete-event simulation model",
+  "aliases": [
+    "DES",
+    "Event-driven simulation"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-healthcare-operations-research",
+    "discipline-healthcare-systems-modeling"
+  ],
+  "plainDefinition": "A simulation that jumps from one event to the next — a patient arriving, a test finishing, a bed freeing — rather than ticking through every minute, which makes it efficient for modeling queues and resource contention.",
+  "scientificDefinition": "A stochastic simulation paradigm in which system state changes only at discrete event times, managed by a time-ordered future-event list; entities (patients, specimens) flow through processes competing for limited resources, with stochastic arrival and service times sampled from fitted distributions, and output analysis handling warm-up bias, replication and confidence intervals for steady-state or terminating simulations.",
+  "purpose": "To evaluate configurations of service systems whose behavior is dominated by variability, queueing and resource contention that analytic queueing formulas cannot capture.",
+  "howItWorks": "Arrival and service distributions are fitted from operational data; the model advances to the next scheduled event, updating queues, resources and statistics; many independent replications quantify uncertainty; scenarios compare staffing levels, layouts, scheduling rules or triage policies with common random numbers to reduce comparison variance.",
+  "whyItMatters": "Average-based capacity calculations systematically understate congestion, because queues are driven by variability as much as by mean load.",
+  "example": "A model of an emergency department with triage, physician assessment, imaging and boarding reveals that adding inpatient beds reduces waiting more than adding physicians when boarding is the true bottleneck.",
+  "industryIds": [
+    "industry-hospitals",
+    "industry-healthcare",
+    "industry-logistics",
+    "industry-public-health"
+  ],
+  "relatedConceptIds": [
+    "concept-mm1-queue",
+    "concept-littles-law",
+    "concept-nurse-rostering-problem",
+    "concept-appointment-scheduling-model",
+    "concept-microsimulation-model"
+  ],
+  "methodIds": [
+    "method-discrete-event-simulation",
+    "method-monte-carlo-simulation",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Next-event time advance",
+    "latex": "t_{k+1} = \\min_{e \\in \\mathcal{E}_k} \\tau_e",
+    "description": "The simulation clock jumps to the earliest scheduled event in the future-event list rather than advancing in fixed increments.",
+    "variables": [
+      {
+        "symbol": "t_k",
+        "meaning": "simulation clock after event k"
+      },
+      {
+        "symbol": "\\mathcal{E}_k",
+        "meaning": "set of scheduled future events"
+      },
+      {
+        "symbol": "\\tau_e",
+        "meaning": "scheduled time of event e"
+      }
+    ]
+  },
+  "limitations": "Results depend on fitted input distributions and on behavioral rules (balking, prioritization, staff response) that are hard to observe; models require validation against historical performance, and non-stationary demand means steady-state analysis can mislead.",
+  "references": [
+    {
+      "title": "Simulation Modeling and Analysis",
+      "authors": [
+        "Averill M. Law"
+      ],
+      "year": 2014,
+      "type": "book",
+      "publisher": "McGraw-Hill"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "queueing simulation",
+    "patient flow",
+    "resource contention",
+    "SimPy"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

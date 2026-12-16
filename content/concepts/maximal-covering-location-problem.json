@@ -1,0 +1,83 @@
+{
+  "id": "concept-maximal-covering-location-problem",
+  "slug": "maximal-covering-location-problem",
+  "name": "Maximal covering location problem",
+  "aliases": [
+    "MCLP",
+    "Coverage location model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-healthcare-operations-research"
+  ],
+  "plainDefinition": "Choosing where to put a limited number of facilities — ambulances, clinics, vaccination sites — so that as many people as possible are within a target travel time.",
+  "scientificDefinition": "An integer program that selects p facility sites from a candidate set to maximize demand covered within a distance or time standard, where a demand node is covered if at least one open facility lies within the standard; related formulations include the p-median model (minimizing average distance), the location set covering problem (minimizing facilities needed for full coverage) and probabilistic models such as the maximum expected covering location problem that account for vehicles being busy.",
+  "purpose": "To make siting and deployment decisions for emergency services and facilities explicit and optimal with respect to access standards.",
+  "howItWorks": "Demand is aggregated to nodes with weights; a travel-time matrix is computed on the road network; the program is solved with branch-and-bound or Lagrangian relaxation; equity-aware variants add constraints on coverage of underserved areas, and probabilistic variants incorporate busy fractions so that coverage reflects real availability.",
+  "whyItMatters": "Emergency response standards are stated as a fraction of calls reached within a time threshold, which maps directly onto coverage objectives.",
+  "example": "Positioning a fixed number of ambulance standby posts to maximize the population reachable within eight minutes, recomputed for daytime and nighttime demand patterns.",
+  "industryIds": [
+    "industry-government",
+    "industry-hospitals",
+    "industry-public-health",
+    "industry-logistics"
+  ],
+  "relatedConceptIds": [
+    "concept-nurse-rostering-problem",
+    "concept-discrete-event-simulation-model",
+    "concept-littles-law"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-spatial-modeling",
+    "method-discrete-event-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Maximal covering formulation",
+    "latex": "\\max \\sum_{i} a_i z_i \\;\\; \\text{s.t.} \\;\\; z_i \\le \\sum_{j \\in N_i} y_j,\\;\\; \\sum_j y_j = p,\\;\\; y_j, z_i \\in \\{0,1\\}",
+    "description": "Maximize covered demand subject to a node counting as covered only if some open facility is within the standard, with exactly p facilities opened.",
+    "variables": [
+      {
+        "symbol": "a_i",
+        "meaning": "demand weight at node i"
+      },
+      {
+        "symbol": "y_j",
+        "meaning": "binary: facility opened at site j"
+      },
+      {
+        "symbol": "z_i",
+        "meaning": "binary: node i covered"
+      },
+      {
+        "symbol": "N_i",
+        "meaning": "sites within the coverage standard of node i"
+      }
+    ]
+  },
+  "limitations": "Aggregating demand to nodes and using average travel times hides variability and congestion; coverage is binary so a location just outside the standard counts the same as one far away; deterministic models ignore that units are often unavailable, which probabilistic variants only partly address.",
+  "references": [
+    {
+      "title": "The maximal covering location problem",
+      "authors": [
+        "Richard Church",
+        "Charles ReVelle"
+      ],
+      "year": 1974,
+      "type": "article",
+      "venue": "Papers of the Regional Science Association",
+      "doi": "10.1007/BF01942293",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "facility location",
+    "ambulance deployment",
+    "coverage standard",
+    "p-median"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}
