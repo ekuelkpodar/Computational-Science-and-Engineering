@@ -23,7 +23,7 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
         <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: "/problems", label: "Problems" }, { label: p.title }]} />
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-3xl">
-            <Badge tone="accent" className="mb-2">{titleCase(p.theme.replace(/-/g, " "))}</Badge>
+            <Badge tone="accent" className="mb-2">{titleCase(p.theme.replace(/-/g, " ")).replace(/^Ai\b/, "AI")}</Badge>
             <h1 className="font-serif text-3xl font-semibold sm:text-4xl">{p.title}</h1>
             <p className="mt-3 text-[16px] leading-relaxed text-fg-muted">{p.description}</p>
             <p className="mt-2 text-xs text-fg-subtle">Also phrased as: {p.synonyms.join(" · ")}</p>

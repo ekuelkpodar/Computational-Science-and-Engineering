@@ -1,0 +1,2179 @@
+[
+  {
+    "id": "problem-detect-network-intrusions",
+    "slug": "detect-network-intrusions",
+    "title": "Detect intrusions in network traffic",
+    "theme": "ai-security-and-information",
+    "description": "Defenders need to notice malicious activity in traffic that is overwhelmingly benign. Intrusion detection combines signature matching, protocol analysis and statistical or machine-learned anomaly detection over flow records, balancing detection against an alert volume analysts can actually triage.",
+    "synonyms": [
+      "How do I detect attacks in network traffic?",
+      "network intrusion detection machine learning",
+      "anomaly detection netflow logs",
+      "base rate fallacy intrusion detection",
+      "signature versus behavioral detection",
+      "security monitoring alert triage"
+    ],
+    "keywords": [
+      "intrusion detection",
+      "network flow analysis",
+      "alert triage",
+      "base rate",
+      "signatures",
+      "behavioral analytics"
+    ],
+    "disciplineIds": [
+      "discipline-computational-cybersecurity",
+      "discipline-computational-anomaly-detection",
+      "discipline-computational-security-science",
+      "discipline-computational-telecommunications",
+      "discipline-computational-infrastructure-resilience"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-statistical-inference",
+      "method-signal-processing",
+      "method-network-modeling",
+      "method-time-series-modeling"
+    ],
+    "approaches": [
+      "Collect and normalize flow records and protocol logs, establishing a per-host and per-service baseline of normal behavior",
+      "Apply signature and protocol-anomaly rules for known attack patterns, which remain the most precise layer",
+      "Add behavioral analytics for beaconing, data staging and lateral movement, tuned per network segment rather than globally",
+      "Evaluate with attention to base rates: report alerts per analyst-hour and precision at the deployed threshold, not only detection rate"
+    ],
+    "algorithms": [
+      "rule and signature matching over protocol events",
+      "flow-based beaconing detection via periodicity analysis",
+      "isolation forest and clustering for host behavior outliers",
+      "sequence models over event logs for lateral movement detection",
+      "graph analysis of authentication and connection structure"
+    ],
+    "inputs": [
+      "Network flow records and protocol logs from sensors",
+      "asset inventory and network segmentation information",
+      "authentication and endpoint telemetry for correlation",
+      "labeled incident history where available",
+      "threat intelligence indicators with provenance"
+    ],
+    "outputs": [
+      "Prioritized alerts with supporting evidence",
+      "host and segment behavioral baselines",
+      "detection rules with coverage mapped to known adversary techniques",
+      "false positive rates at operating thresholds",
+      "investigation timelines reconstructed from correlated events"
+    ],
+    "dataRequirements": "Needs comprehensive sensor coverage with consistent timestamps and an accurate asset inventory; encrypted traffic limits payload inspection, and labeled attack data are scarce and unrepresentative, so evaluation on public intrusion datasets overstates real-world performance.",
+    "toolIds": [
+      "tool-zeek",
+      "tool-wireshark",
+      "tool-pyod",
+      "tool-scikit-learn",
+      "tool-networkx",
+      "tool-duckdb",
+      "tool-pandas"
+    ],
+    "metrics": [
+      "Precision and recall at the deployed threshold",
+      "alerts per analyst-hour and median triage time",
+      "coverage of known adversary techniques",
+      "detection latency from first malicious activity",
+      "false positive rate during normal operational changes"
+    ],
+    "limitations": [
+      "Attacks are extremely rare relative to benign traffic, so even high accuracy produces unworkable false positive volumes",
+      "Public intrusion datasets are old, synthetic and trivially separable, giving misleading performance estimates",
+      "Encryption hides payloads, pushing detection onto metadata that is easier to mimic",
+      "Behavioral baselines drift with legitimate IT change, generating alert floods after migrations",
+      "This is defensive monitoring: findings support incident response under authorized security operations, and testing detections requires explicit authorization"
+    ],
+    "exampleProject": "Using a public labeled flow dataset, build a signature baseline and a behavioral beaconing detector, evaluate both with precision-recall rather than accuracy, then estimate the alert volume each would generate on a realistically imbalanced traffic mix and discuss triage feasibility.",
+    "alternatives": [
+      "Endpoint detection and response telemetry, which sees what network sensors cannot",
+      "Deception technology such as honeypots for high-precision signals",
+      "Rigorous asset management and segmentation, which prevents more incidents than detection catches"
+    ],
+    "industryIds": [
+      "industry-cybersecurity",
+      "industry-telecommunications",
+      "industry-financial-services",
+      "industry-government",
+      "industry-data-centers"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-prioritize-software-vulnerabilities",
+    "slug": "prioritize-software-vulnerabilities",
+    "title": "Prioritize which vulnerabilities to fix first",
+    "theme": "ai-security-and-information",
+    "description": "Organizations receive far more vulnerability findings than they can remediate. Prioritization combines severity scoring, exploit likelihood prediction, asset exposure and reachability analysis to order remediation by actual risk rather than by raw count of findings.",
+    "synonyms": [
+      "Which vulnerabilities should we patch first?",
+      "vulnerability prioritization risk based",
+      "exploit prediction scoring system",
+      "CVSS limitations prioritization",
+      "reachability analysis dependency vulnerabilities",
+      "patch management risk model"
+    ],
+    "keywords": [
+      "vulnerability management",
+      "severity scoring",
+      "exploit prediction",
+      "reachability",
+      "attack surface",
+      "remediation"
+    ],
+    "disciplineIds": [
+      "discipline-computational-cybersecurity",
+      "discipline-computational-risk-science",
+      "discipline-computational-security-science",
+      "discipline-computational-supply-chain-risk",
+      "discipline-algorithm-engineering"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-machine-learning",
+      "method-network-modeling",
+      "method-mathematical-optimization",
+      "method-knowledge-representation"
+    ],
+    "approaches": [
+      "Inventory software and dependencies with a software bill of materials, since unknown components cannot be prioritized",
+      "Combine severity scores with empirical exploitation likelihood rather than treating severity as risk",
+      "Apply reachability and call-path analysis to determine whether vulnerable code is actually invoked in the deployment",
+      "Weight by asset exposure and business impact, and formulate remediation scheduling as a constrained allocation problem"
+    ],
+    "algorithms": [
+      "dependency graph construction from manifests and binaries",
+      "exploit prediction models trained on historical exploitation data",
+      "static call-graph reachability analysis for vulnerable functions",
+      "attack graph construction over host and privilege relationships",
+      "integer programming for remediation scheduling under capacity limits"
+    ],
+    "inputs": [
+      "Software bill of materials and dependency manifests",
+      "vulnerability advisories with affected version ranges",
+      "asset inventory with exposure and criticality attributes",
+      "historical exploitation and threat intelligence data",
+      "remediation capacity and maintenance window constraints"
+    ],
+    "outputs": [
+      "Ranked remediation queues with justification",
+      "reachability findings separating exploitable from merely present vulnerabilities",
+      "attack graphs showing privilege escalation paths",
+      "projected residual risk after a remediation plan",
+      "metrics tracking time to remediate by severity tier"
+    ],
+    "dataRequirements": "Needs an accurate dependency inventory, which most organizations lack for transitive and vendored components, plus version-accurate advisories; reachability analysis requires build and deployment configuration, and dynamic loading and reflection limit what static analysis can conclude.",
+    "toolIds": [
+      "tool-python",
+      "tool-neo4j",
+      "tool-or-tools",
+      "tool-scikit-learn",
+      "tool-duckdb",
+      "tool-pandas",
+      "tool-z3"
+    ],
+    "metrics": [
+      "Proportion of exploited-in-the-wild vulnerabilities ranked in the top tier",
+      "reduction in exploitable attack paths after remediation",
+      "mean time to remediate by tier",
+      "precision of reachability filtering against manual review",
+      "remediation throughput against capacity constraints"
+    ],
+    "limitations": [
+      "Severity scores measure intrinsic characteristics, not exploitation likelihood, and correlate weakly with real incidents",
+      "Advisory version ranges are frequently imprecise, creating both false positives and missed exposure",
+      "Reachability analysis misses dynamic dispatch and configuration-dependent code paths, so negatives are not proof of safety",
+      "Transitive and vendored dependencies are often invisible to package manifests",
+      "This supports defensive patch management within an authorized security program; exploitation testing requires explicit written authorization and scope"
+    ],
+    "exampleProject": "Build a dependency graph for an open-source application, match components against public advisories, apply call-graph reachability to separate reachable from unreachable vulnerable functions, then compare the resulting prioritized list against severity-only ranking using historical exploitation data.",
+    "alternatives": [
+      "Severity-threshold policies, simple but poorly aligned with real risk",
+      "Virtual patching and compensating controls when fixes are unavailable",
+      "Architectural change that removes the component or exposure entirely"
+    ],
+    "industryIds": [
+      "industry-cybersecurity",
+      "industry-software-engineering",
+      "industry-financial-services",
+      "industry-government",
+      "industry-enterprise-technology"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-detect-fraudulent-transactions",
+    "slug": "detect-fraudulent-transactions",
+    "title": "Detect fraudulent transactions",
+    "theme": "ai-security-and-information",
+    "description": "Payment and claims fraud is rare, adversarial and costly both to miss and to flag wrongly. Detection combines supervised models on labeled history, rules for known patterns, graph analysis of linked accounts and threshold setting that accounts for the cost of false declines.",
+    "synonyms": [
+      "How do I detect fraud in payments data?",
+      "fraud detection machine learning imbalanced",
+      "transaction anomaly detection model",
+      "graph analysis fraud rings",
+      "false decline cost threshold fraud",
+      "concept drift adversarial fraud model"
+    ],
+    "keywords": [
+      "fraud detection",
+      "class imbalance",
+      "cost-sensitive learning",
+      "graph analysis",
+      "concept drift",
+      "false declines"
+    ],
+    "disciplineIds": [
+      "discipline-computational-fraud-detection",
+      "discipline-computational-anomaly-detection",
+      "discipline-computational-risk-science",
+      "discipline-statistical-learning",
+      "discipline-computational-insurance-risk"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-statistical-inference",
+      "method-network-modeling",
+      "method-time-series-modeling",
+      "method-game-theory"
+    ],
+    "approaches": [
+      "Engineer features capturing velocity, deviation from the account's own history and device or network linkage",
+      "Train cost-sensitive supervised models on labeled history, with thresholds chosen by expected cost rather than accuracy",
+      "Analyze entity graphs to surface rings sharing devices, addresses or payment instruments",
+      "Monitor for drift continuously, since fraud strategies adapt specifically to deployed defenses"
+    ],
+    "algorithms": [
+      "gradient-boosted trees with cost-sensitive objectives",
+      "graph community detection and shared-attribute linkage analysis",
+      "sequence models over per-account transaction histories",
+      "unsupervised outlier detection for novel fraud types",
+      "online learning and drift detection with delayed labels"
+    ],
+    "inputs": [
+      "Transaction records with timestamps, amounts and counterparties",
+      "device, session and network metadata",
+      "confirmed fraud labels with their confirmation dates",
+      "customer account history and relationships",
+      "cost estimates for false positives and missed fraud"
+    ],
+    "outputs": [
+      "Risk scores per transaction or account with explanations",
+      "identified fraud rings and linked entities",
+      "threshold recommendations tied to expected cost",
+      "drift and performance monitoring reports",
+      "case files supporting human review decisions"
+    ],
+    "dataRequirements": "Needs labeled fraud outcomes with accurate confirmation dates, which arrive with long and variable delay, plus device and linkage metadata; labels reflect only detected fraud, so models trained on them systematically miss what previous defenses never caught.",
+    "toolIds": [
+      "tool-xgboost",
+      "tool-scikit-learn",
+      "tool-networkx",
+      "tool-pyod",
+      "tool-pandas",
+      "tool-duckdb",
+      "tool-neo4j"
+    ],
+    "metrics": [
+      "Precision and recall at the operating threshold",
+      "expected cost per transaction including false declines",
+      "detection rate on novel fraud patterns",
+      "model stability under drift monitoring",
+      "review queue volume relative to analyst capacity"
+    ],
+    "limitations": [
+      "Labels capture only fraud that was eventually detected, biasing training toward previously known patterns",
+      "Label delay means recent performance cannot be measured when it matters most",
+      "Adversaries adapt to deployed rules, so historical performance degrades predictably after deployment",
+      "False declines harm legitimate customers and are often undercounted in model evaluation",
+      "Decisions affecting customers require explainability, human review processes and compliance with applicable financial regulation"
+    ],
+    "exampleProject": "Using a public imbalanced transaction dataset, build velocity and deviation features, train a cost-sensitive gradient-boosted model, choose a threshold by expected cost including false declines, then add graph-based linkage features and measure the improvement in precision at fixed recall.",
+    "alternatives": [
+      "Rule-based systems maintained by fraud analysts, transparent and fast to update",
+      "Step-up authentication to resolve uncertainty rather than decline outright",
+      "Consortium data sharing to see patterns no single institution observes"
+    ],
+    "industryIds": [
+      "industry-financial-services",
+      "industry-banking",
+      "industry-insurance",
+      "industry-retail",
+      "industry-digital-commerce"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-analyze-malware-behavior-safely",
+    "slug": "analyze-malware-behavior-safely",
+    "title": "Analyze malicious software behavior safely",
+    "theme": "ai-security-and-information",
+    "description": "Understanding what a malicious program does is the basis for detection, attribution and recovery. Defensive analysis combines static feature extraction, controlled dynamic execution in instrumented sandboxes and behavioral clustering, performed under strict containment and institutional authorization.",
+    "synonyms": [
+      "How do analysts study malware safely?",
+      "malware analysis sandbox behavior",
+      "static features malware classification",
+      "malware family clustering behavioral",
+      "indicator of compromise extraction",
+      "evasion sandbox detection analysis"
+    ],
+    "keywords": [
+      "malware analysis",
+      "sandboxing",
+      "static analysis",
+      "behavioral clustering",
+      "indicators of compromise",
+      "containment"
+    ],
+    "disciplineIds": [
+      "discipline-computational-cybersecurity",
+      "discipline-computational-digital-forensics",
+      "discipline-computational-security-science",
+      "discipline-computational-anomaly-detection",
+      "discipline-machine-learning"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-statistical-inference",
+      "method-information-theory",
+      "method-knowledge-representation",
+      "method-network-modeling"
+    ],
+    "approaches": [
+      "Work only inside an isolated, monitored analysis environment with no production network access and documented authorization",
+      "Extract static features such as imports, strings, section entropy and structural metadata without execution",
+      "Observe behavior dynamically in an instrumented sandbox, recording system and network activity for a bounded time",
+      "Cluster samples into families by behavioral and structural similarity, and derive detection signatures and indicators for defenders"
+    ],
+    "algorithms": [
+      "static feature extraction from executable headers and sections",
+      "dynamic behavioral tracing of system calls and network activity",
+      "fuzzy hashing and similarity clustering of samples",
+      "n-gram and graph-based classification of samples into families",
+      "indicator extraction and signature generation for detection"
+    ],
+    "inputs": [
+      "Samples obtained from authorized sources with chain of custody",
+      "an isolated analysis environment with monitoring instrumentation",
+      "reference corpora of benign software for comparison",
+      "family labels from reputable sources for evaluation",
+      "institutional authorization and handling policy"
+    ],
+    "outputs": [
+      "Behavioral reports describing observed activity",
+      "family classification with confidence",
+      "indicators of compromise for detection deployment",
+      "detection signatures validated against benign corpora",
+      "documentation supporting incident response and recovery"
+    ],
+    "dataRequirements": "Needs samples handled under institutional authorization with documented containment, plus a benign reference corpus to measure false positives; public family labels disagree substantially, so evaluation must account for label noise, and nothing may be executed outside the isolated environment.",
+    "toolIds": [
+      "tool-wireshark",
+      "tool-zeek",
+      "tool-scikit-learn",
+      "tool-python",
+      "tool-pandas",
+      "tool-networkx"
+    ],
+    "metrics": [
+      "Classification accuracy against curated family labels",
+      "false positive rate on a benign software corpus",
+      "coverage of behaviors observed versus documented capabilities",
+      "signature detection rate on held-out samples of the same family",
+      "proportion of samples that evade the sandbox"
+    ],
+    "limitations": [
+      "Malicious software commonly detects analysis environments and suppresses behavior, so sandbox reports understate capability",
+      "Short observation windows miss delayed and conditionally triggered activity",
+      "Family labels from different vendors disagree, so reported classification accuracy depends on the label source",
+      "Static features are easily altered by packing and obfuscation, degrading classifiers over time",
+      "This work is strictly defensive and requires containment, authorization and handling policies; writing, improving or distributing malicious code is out of scope"
+    ],
+    "exampleProject": "Using a research corpus provided for defensive analysis in an isolated laboratory, extract static structural features, cluster samples by similarity, compare the clusters against published family labels, then measure how many derived indicators also match a benign software corpus.",
+    "alternatives": [
+      "Reverse engineering by expert analysts for high-value samples",
+      "Telemetry-based detection using endpoint behavioral signals rather than sample analysis",
+      "Threat intelligence sharing between organizations to avoid duplicated analysis"
+    ],
+    "industryIds": [
+      "industry-cybersecurity",
+      "industry-government",
+      "industry-financial-services",
+      "industry-enterprise-technology",
+      "industry-software-engineering"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-share-data-while-protecting-privacy",
+    "slug": "share-data-while-protecting-privacy",
+    "title": "Share data without exposing individuals",
+    "theme": "ai-security-and-information",
+    "description": "Research and policy need microdata, but releasing records about people risks re-identification. Privacy-preserving methods range from de-identification and synthetic data to differential privacy and secure computation, each with a measurable trade-off between privacy guarantees and analytical utility.",
+    "synonyms": [
+      "How do I share sensitive data safely?",
+      "differential privacy explained practical",
+      "de-identification re-identification risk",
+      "synthetic data generation privacy utility",
+      "secure multiparty computation analysis",
+      "k-anonymity limitations"
+    ],
+    "keywords": [
+      "differential privacy",
+      "de-identification",
+      "re-identification risk",
+      "synthetic data",
+      "privacy budget",
+      "utility trade-off"
+    ],
+    "disciplineIds": [
+      "discipline-computational-privacy",
+      "discipline-computational-cryptography",
+      "discipline-computational-statistics",
+      "discipline-biomedical-informatics",
+      "discipline-computational-security-science"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-information-theory",
+      "method-monte-carlo-simulation",
+      "method-machine-learning",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Assess re-identification risk empirically against plausible auxiliary data before considering any release",
+      "Use differential privacy with an explicit budget for statistics and model releases, and report the parameters honestly",
+      "Generate synthetic microdata when structure must be shared, measuring both utility and privacy leakage rather than assuming safety",
+      "Use secure enclaves or multiparty computation when data cannot leave their holders at all"
+    ],
+    "algorithms": [
+      "differentially private mechanisms: Laplace, Gaussian and the exponential mechanism",
+      "privacy accounting for composition across queries",
+      "k-anonymity, l-diversity and record linkage risk assessment",
+      "generative models for synthetic microdata with membership inference testing",
+      "secure multiparty computation and homomorphic encryption protocols"
+    ],
+    "inputs": [
+      "The sensitive dataset with documented sensitive attributes",
+      "plausible auxiliary datasets that could be used for linkage",
+      "intended analytical uses and required accuracy",
+      "legal and consent constraints governing the data",
+      "a defined privacy budget or risk threshold"
+    ],
+    "outputs": [
+      "Released statistics, synthetic data or query interfaces with stated privacy guarantees",
+      "re-identification and membership inference risk assessments",
+      "utility evaluation against the intended analyses",
+      "privacy budget accounting records",
+      "documentation of residual risk and permitted uses"
+    ],
+    "dataRequirements": "Needs identification of all quasi-identifiers and realistic auxiliary data for risk assessment, plus a clear statement of intended analyses so utility can be measured; legal basis and consent terms govern what is permissible regardless of what is technically possible.",
+    "toolIds": [
+      "tool-pyca-cryptography",
+      "tool-scikit-learn",
+      "tool-pandas",
+      "tool-pymc",
+      "tool-numpy",
+      "tool-duckdb",
+      "tool-r"
+    ],
+    "metrics": [
+      "Privacy parameters and composed budget for released outputs",
+      "empirical re-identification risk against linkage attacks",
+      "membership inference success rate on synthetic data",
+      "utility loss on benchmark analyses",
+      "accuracy of released statistics against true values"
+    ],
+    "limitations": [
+      "De-identification alone is repeatedly shown to be insufficient against linkage with auxiliary data",
+      "Differential privacy parameters are hard to interpret for non-specialists and are often set by convenience rather than policy",
+      "Synthetic data can leak membership and rare-record information while appearing safe",
+      "Utility loss falls hardest on small subgroups, which are precisely the ones many analyses need",
+      "Privacy is governed by law, consent and institutional review, not only by technical guarantees; releases require appropriate approval"
+    ],
+    "exampleProject": "Take a public microdata extract, measure re-identification risk through linkage on a quasi-identifier set, then produce three releases: a suppressed and generalized version, a differentially private tabulation, and a synthetic dataset, and compare their utility on a benchmark regression alongside a membership inference test.",
+    "alternatives": [
+      "Secure research enclaves where analysts work without data egress",
+      "Aggregate-only publication with suppression rules for small cells",
+      "Federated analysis where only model updates or summary statistics leave each site"
+    ],
+    "industryIds": [
+      "industry-healthcare",
+      "industry-government",
+      "industry-financial-services",
+      "industry-public-health",
+      "industry-cybersecurity"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-verify-cryptographic-protocols",
+    "slug": "verify-cryptographic-protocols",
+    "title": "Verify that a security protocol behaves as intended",
+    "theme": "ai-security-and-information",
+    "description": "Authentication and key exchange protocols fail through logical flaws rather than weak ciphers. Formal verification models a protocol together with an adversary who controls the network, then proves or refutes properties such as secrecy and authentication automatically.",
+    "synonyms": [
+      "How do I prove a security protocol is correct?",
+      "formal verification cryptographic protocol",
+      "symbolic model Dolev-Yao analysis",
+      "protocol model checking authentication secrecy",
+      "computational soundness proof protocol",
+      "TLS handshake formal analysis"
+    ],
+    "keywords": [
+      "protocol verification",
+      "Dolev-Yao adversary",
+      "secrecy",
+      "authentication",
+      "model checking",
+      "formal methods"
+    ],
+    "disciplineIds": [
+      "discipline-computational-cryptography",
+      "discipline-formal-verification",
+      "discipline-automated-reasoning",
+      "discipline-computational-security-science",
+      "discipline-computational-logic"
+    ],
+    "methodIds": [
+      "method-verification-and-validation",
+      "method-constraint-programming",
+      "method-symbolic-computation",
+      "method-knowledge-representation",
+      "method-information-theory"
+    ],
+    "approaches": [
+      "Model the protocol as processes exchanging messages under a symbolic adversary who controls the network",
+      "State security goals precisely as secrecy, agreement and injective authentication properties",
+      "Verify automatically with protocol analyzers, examining counterexample traces when a property fails",
+      "Complement symbolic proofs with computational-model proofs or machine-checked proofs for stronger guarantees"
+    ],
+    "algorithms": [
+      "symbolic protocol analysis under the Dolev-Yao model",
+      "bounded and unbounded model checking of protocol state spaces",
+      "equational reasoning over cryptographic primitives",
+      "game-based computational proofs with sequences of games",
+      "machine-checked proofs in interactive theorem provers"
+    ],
+    "inputs": [
+      "A precise specification of the protocol's message flow",
+      "assumptions about cryptographic primitives and key infrastructure",
+      "the security properties to be proved",
+      "the adversary model, including compromise scenarios",
+      "implementation details if verifying code rather than design"
+    ],
+    "outputs": [
+      "Proofs of the stated properties or counterexample attack traces",
+      "assumptions on which each proof depends",
+      "identified weaknesses with concrete message sequences",
+      "coverage statement of which properties were and were not verified",
+      "recommendations for protocol or implementation changes"
+    ],
+    "dataRequirements": "Needs an unambiguous protocol specification, which real-world documents often are not; modeling choices such as how session identifiers and key compromise are represented strongly affect results, and verifying a design says nothing about the implementation.",
+    "toolIds": [
+      "tool-z3",
+      "tool-tla-plus",
+      "tool-spin",
+      "tool-rocq",
+      "tool-isabelle",
+      "tool-lean",
+      "tool-pyca-cryptography"
+    ],
+    "metrics": [
+      "Which properties are proved and under what adversary model",
+      "completeness of the verification (bounded versus unbounded sessions)",
+      "validity of counterexample traces when weaknesses are found",
+      "verification runtime and state-space size",
+      "coverage of compromise scenarios such as key leakage"
+    ],
+    "limitations": [
+      "Symbolic models idealize cryptography, so proofs do not rule out attacks exploiting implementation details or side channels",
+      "Verifying a protocol design leaves the implementation unverified, and most real failures occur there",
+      "State-space explosion limits unbounded verification, and bounded results can miss weaknesses requiring more sessions",
+      "Modeling choices about what the adversary can compromise determine the result and are easy to make too generously",
+      "This is defensive protocol assurance: identified weaknesses should be reported responsibly to maintainers"
+    ],
+    "exampleProject": "Model a simple authentication protocol with a known flaw in a protocol verification tool, obtain the counterexample trace, apply the standard fix, re-verify to show the property now holds, and document which assumptions the proof depends on.",
+    "alternatives": [
+      "Manual cryptographic proofs by specialists in the computational model",
+      "Implementation testing and fuzzing against protocol state machines",
+      "Formally verified implementations generated from verified specifications"
+    ],
+    "industryIds": [
+      "industry-cybersecurity",
+      "industry-telecommunications",
+      "industry-financial-services",
+      "industry-government",
+      "industry-software-engineering"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-allocate-defensive-resources-strategically",
+    "slug": "allocate-defensive-resources-strategically",
+    "title": "Allocate defensive resources against strategic adversaries",
+    "theme": "ai-security-and-information",
+    "description": "Defenders face opponents who observe defenses and adapt, so uniform or purely risk-ranked protection is exploitable. Security game models compute randomized defensive allocations that account for an adversary's best response, used in patrol scheduling, inspection and monitoring design.",
+    "synonyms": [
+      "How should defenses be allocated against an adaptive adversary?",
+      "Stackelberg security game model",
+      "randomized patrol scheduling optimization",
+      "attacker defender game theory allocation",
+      "inspection scheduling game model",
+      "adversarial risk analysis defense"
+    ],
+    "keywords": [
+      "security games",
+      "Stackelberg equilibrium",
+      "randomized strategies",
+      "best response",
+      "patrol scheduling",
+      "adversarial risk"
+    ],
+    "disciplineIds": [
+      "discipline-computational-game-theory",
+      "discipline-computational-security-science",
+      "discipline-computational-risk-science",
+      "discipline-computational-systems-safety",
+      "discipline-computational-crisis-management"
+    ],
+    "methodIds": [
+      "method-game-theory",
+      "method-mathematical-optimization",
+      "method-monte-carlo-simulation",
+      "method-statistical-inference",
+      "method-network-modeling"
+    ],
+    "approaches": [
+      "Model the interaction as a leader-follower game where the defender commits to a randomized strategy and the adversary best-responds",
+      "Solve for optimal mixed strategies with mathematical programming, exploiting problem structure to stay tractable",
+      "Incorporate uncertainty about adversary preferences through behavioral models or Bayesian types rather than assuming perfect rationality",
+      "Evaluate deployed schedules for operational feasibility, including workload and fairness constraints, not only expected payoff"
+    ],
+    "algorithms": [
+      "Stackelberg equilibrium computation by mixed-integer programming",
+      "column generation and compact representations for large strategy spaces",
+      "quantal response behavioral adversary models",
+      "Bayesian games with uncertain adversary types",
+      "Monte Carlo evaluation of deployed randomized schedules"
+    ],
+    "inputs": [
+      "Targets with values and vulnerability estimates",
+      "defensive resources and their coverage capabilities",
+      "operational constraints: shift lengths, travel times, legal limits",
+      "adversary capability and preference estimates",
+      "historical incident and inspection outcome data"
+    ],
+    "outputs": [
+      "Randomized defensive schedules and coverage probabilities",
+      "expected losses under the defender's strategy",
+      "adversary best responses and residual vulnerabilities",
+      "sensitivity to adversary model assumptions",
+      "operationally feasible deployment plans"
+    ],
+    "dataRequirements": "Needs target valuations and adversary preference estimates, which are judgmental and contested; operational constraints must be gathered from the people implementing schedules, and historical incident data are too sparse in most settings to validate payoff assumptions.",
+    "toolIds": [
+      "tool-or-tools",
+      "tool-gurobi",
+      "tool-pyomo",
+      "tool-cvxpy",
+      "tool-networkx",
+      "tool-numpy",
+      "tool-mesa"
+    ],
+    "metrics": [
+      "Expected defender payoff relative to uniform and risk-ranked baselines",
+      "exploitability of the schedule under best response",
+      "robustness to misspecified adversary preferences",
+      "compliance with operational constraints",
+      "computation time at realistic problem size"
+    ],
+    "limitations": [
+      "Payoff values for targets are judgmental and drive the solution more than any algorithmic choice",
+      "Real adversaries are not perfectly rational, and behavioral models are calibrated on limited data",
+      "Schedules optimal against one adversary model can be badly exploitable against another",
+      "Randomization conflicts with operational routines and may be undermined in practice",
+      "Deployments affecting people require attention to fairness, civil liberties and accountability beyond expected-payoff optimization"
+    ],
+    "exampleProject": "Build a small Stackelberg security game for inspecting facilities with differing values, solve for the optimal randomized coverage, compare its expected loss against uniform and value-proportional allocations, then test how the ranking changes under a quantal response adversary model.",
+    "alternatives": [
+      "Risk-based allocation using consequence and likelihood scoring without strategic modeling",
+      "Simple randomization to deny predictability without optimization",
+      "Hardening and redundancy that reduce consequences regardless of adversary behavior"
+    ],
+    "industryIds": [
+      "industry-government",
+      "industry-cybersecurity",
+      "industry-transportation",
+      "industry-insurance",
+      "industry-maritime-transportation"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-measure-and-improve-model-robustness",
+    "slug": "measure-and-improve-model-robustness",
+    "title": "Measure and improve machine learning robustness",
+    "theme": "ai-security-and-information",
+    "description": "Models that perform well on clean test data can fail under small perturbations, corrupted inputs or shifted distributions. Robustness evaluation quantifies these failure modes and defensive training improves them, usually at some cost in clean accuracy.",
+    "synonyms": [
+      "How do I make a model robust to input perturbations?",
+      "adversarial robustness evaluation",
+      "adversarial training defense evaluation",
+      "corruption robustness benchmark",
+      "certified robustness bounds",
+      "distribution shift robustness testing"
+    ],
+    "keywords": [
+      "robustness",
+      "adversarial examples",
+      "adversarial training",
+      "certified defense",
+      "corruption robustness",
+      "distribution shift"
+    ],
+    "disciplineIds": [
+      "discipline-machine-learning",
+      "discipline-deep-learning",
+      "discipline-computational-security-science",
+      "discipline-statistical-learning",
+      "discipline-computational-learning-theory"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-mathematical-optimization",
+      "method-statistical-inference",
+      "method-uncertainty-quantification",
+      "method-verification-and-validation"
+    ],
+    "approaches": [
+      "Evaluate against strong adaptive attacks rather than weak fixed ones, since most reported defenses fail under adaptive evaluation",
+      "Measure robustness to natural corruptions and realistic shifts, which matter more than worst-case perturbations in most deployments",
+      "Train with adversarial examples or augmentation and report the clean-accuracy cost explicitly",
+      "Use certified methods such as randomized smoothing when a provable guarantee, not an empirical one, is required"
+    ],
+    "algorithms": [
+      "projected gradient descent and ensemble adaptive attack evaluation",
+      "adversarial training with worst-case inner maximization",
+      "randomized smoothing for certified radii",
+      "corruption and perturbation benchmark suites",
+      "interval bound propagation for verified training"
+    ],
+    "inputs": [
+      "The model and its training pipeline",
+      "clean evaluation data plus corrupted and shifted variants",
+      "a threat model specifying perturbation type and budget",
+      "compute budget for adversarial training, which is substantially higher",
+      "deployment context defining which perturbations are realistic"
+    ],
+    "outputs": [
+      "Robust accuracy under specified threat models",
+      "certified robustness radii where applicable",
+      "clean versus robust accuracy trade-off curves",
+      "failure case analysis showing what breaks the model",
+      "recommendations on deployment-appropriate defenses"
+    ],
+    "dataRequirements": "Needs an explicit threat model, because robustness claims are meaningless without one, plus substantially more compute than standard training; evaluation data must include realistic corruptions for the deployment setting rather than only norm-bounded perturbations.",
+    "toolIds": [
+      "tool-pytorch",
+      "tool-jax",
+      "tool-scikit-learn",
+      "tool-monai",
+      "tool-numpy",
+      "tool-cuda",
+      "tool-hugging-face-transformers"
+    ],
+    "metrics": [
+      "Robust accuracy under adaptive attack at a stated perturbation budget",
+      "certified accuracy and average certified radius",
+      "accuracy under corruption benchmarks",
+      "clean accuracy loss from robust training",
+      "performance under natural distribution shift"
+    ],
+    "limitations": [
+      "Most empirical defenses have historically been broken by adaptive attacks, so non-adaptive evaluations are uninformative",
+      "Norm-bounded threat models are mathematically convenient but a poor match for real-world input changes",
+      "Robust training costs substantially more compute and typically reduces clean accuracy",
+      "Certified guarantees apply to narrow perturbation sets and do not cover semantic changes",
+      "Attack techniques here are studied to evaluate and harden defenses within authorized research and testing"
+    ],
+    "exampleProject": "Train an image classifier, evaluate it under a strong adaptive attack and under a corruption benchmark, then retrain with adversarial training and with augmentation, and report the clean and robust accuracy of each alongside the extra compute cost.",
+    "alternatives": [
+      "Input validation, rate limiting and system-level controls that reduce exposure to crafted inputs",
+      "Ensembling and abstention when inputs look anomalous",
+      "Restricting deployment to settings where the input distribution is controlled"
+    ],
+    "industryIds": [
+      "industry-artificial-intelligence",
+      "industry-cybersecurity",
+      "industry-automotive",
+      "industry-healthcare",
+      "industry-financial-services"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-detect-manipulated-media",
+    "slug": "detect-manipulated-media",
+    "title": "Detect manipulated and synthetic media",
+    "theme": "ai-security-and-information",
+    "description": "Images, audio and video can be convincingly fabricated, so provenance and detection matter for journalism, courts and platforms. Detection combines forensic signal analysis, learned classifiers and provenance verification, while acknowledging that detection alone is a losing race against generation.",
+    "synonyms": [
+      "How can I tell if an image or video is fake?",
+      "deepfake detection methods",
+      "image forensics manipulation detection",
+      "synthetic audio detection spoofing",
+      "content provenance verification credentials",
+      "generalization of deepfake detectors"
+    ],
+    "keywords": [
+      "media forensics",
+      "synthetic media",
+      "provenance",
+      "detector generalization",
+      "compression artifacts",
+      "verification"
+    ],
+    "disciplineIds": [
+      "discipline-computational-digital-forensics",
+      "discipline-generative-artificial-intelligence",
+      "discipline-computational-security-science",
+      "discipline-computational-signal-processing",
+      "discipline-computational-perception"
+    ],
+    "methodIds": [
+      "method-signal-processing",
+      "method-machine-learning",
+      "method-statistical-inference",
+      "method-information-theory",
+      "method-verification-and-validation"
+    ],
+    "approaches": [
+      "Check provenance first: signed capture metadata and content credentials are stronger evidence than any detector",
+      "Apply forensic signal analysis for compression inconsistencies, sensor noise patterns and physical implausibilities",
+      "Train learned detectors, but evaluate them on generators and post-processing pipelines unseen during training",
+      "Combine multiple weak signals and report confidence honestly, since binary verdicts on individual files are rarely defensible"
+    ],
+    "algorithms": [
+      "photo response non-uniformity sensor fingerprinting",
+      "error level and compression artifact analysis",
+      "convolutional and transformer classifiers on spatial and frequency features",
+      "audio spoofing countermeasures on spectral and prosodic features",
+      "cryptographic provenance verification of content credentials"
+    ],
+    "inputs": [
+      "The media files with original metadata where available",
+      "reference corpora of authentic and synthetic examples",
+      "generator diversity for evaluation",
+      "capture device information for sensor-based analysis",
+      "chain of custody documentation for evidentiary use"
+    ],
+    "outputs": [
+      "Detection scores with calibrated confidence",
+      "forensic findings on specific inconsistencies",
+      "provenance verification results",
+      "assessment of detector reliability for the specific content type",
+      "documentation suitable for review by non-specialists"
+    ],
+    "dataRequirements": "Needs original files rather than re-encoded social media copies, since recompression destroys most forensic traces; evaluation requires synthetic examples from generators and pipelines not used in training, because detectors generalize poorly across generators.",
+    "toolIds": [
+      "tool-opencv",
+      "tool-librosa",
+      "tool-pytorch",
+      "tool-scikit-image",
+      "tool-hugging-face-transformers",
+      "tool-numpy",
+      "tool-scipy"
+    ],
+    "metrics": [
+      "Detection accuracy on in-distribution versus unseen generators",
+      "performance after social-media recompression and resizing",
+      "calibration of confidence scores",
+      "false positive rate on authentic media",
+      "robustness to adversarial post-processing"
+    ],
+    "limitations": [
+      "Detectors generalize poorly to generators they have not seen, and generation methods change faster than detectors are retrained",
+      "Platform recompression and resizing remove the artifacts most detectors rely on",
+      "False accusations of fabrication cause real harm, so false positive rates on authentic media matter enormously",
+      "Adversaries can post-process specifically to defeat known detectors",
+      "Detection should inform human verification workflows, not automate accusations; evidentiary use requires forensic standards and chain of custody"
+    ],
+    "exampleProject": "Assemble authentic images and synthetic images from several generators, train a detector on a subset of generators, then measure accuracy on the held-out generators and after simulating social-media recompression, and compare against provenance-based verification where content credentials are present.",
+    "alternatives": [
+      "Provenance and content authenticity standards applied at capture time",
+      "Journalistic verification through source checking, geolocation and corroboration",
+      "Platform-level labeling and friction rather than per-file detection"
+    ],
+    "industryIds": [
+      "industry-media-and-entertainment",
+      "industry-social-media",
+      "industry-government",
+      "industry-legal-services",
+      "industry-cybersecurity"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-explain-model-decisions",
+    "slug": "explain-model-decisions",
+    "title": "Explain what a machine learning model is doing",
+    "theme": "ai-security-and-information",
+    "description": "Deployed models must often be explained to users, regulators and the engineers maintaining them. Interpretability methods attribute predictions to features, probe internal representations and build inherently interpretable alternatives, with the caveat that explanations can be plausible without being faithful.",
+    "synonyms": [
+      "How do I explain a model's predictions?",
+      "SHAP LIME feature attribution",
+      "interpretable machine learning methods",
+      "faithfulness of explanations evaluation",
+      "counterfactual explanation generation",
+      "interpretable model versus post hoc explanation"
+    ],
+    "keywords": [
+      "interpretability",
+      "feature attribution",
+      "counterfactual explanation",
+      "faithfulness",
+      "surrogate model",
+      "transparency"
+    ],
+    "disciplineIds": [
+      "discipline-machine-learning",
+      "discipline-statistical-learning",
+      "discipline-computational-epistemology",
+      "discipline-causal-artificial-intelligence",
+      "discipline-biomedical-informatics"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-statistical-inference",
+      "method-information-theory",
+      "method-causal-inference",
+      "method-verification-and-validation"
+    ],
+    "approaches": [
+      "Prefer an inherently interpretable model when its accuracy is competitive, which it often is on tabular data",
+      "Use attribution methods such as Shapley values for local explanations, with a well-chosen background distribution",
+      "Generate counterfactual explanations describing the smallest feasible change that would alter the decision",
+      "Test explanation faithfulness by deletion and perturbation checks rather than assuming the explanation reflects the model"
+    ],
+    "algorithms": [
+      "Shapley additive explanations and integrated gradients",
+      "local surrogate models fitted around individual predictions",
+      "counterfactual and algorithmic recourse generation under feasibility constraints",
+      "concept activation and probing of internal representations",
+      "deletion and insertion faithfulness metrics"
+    ],
+    "inputs": [
+      "The trained model with access to predictions or gradients",
+      "representative background data for attribution baselines",
+      "feature semantics and actionability information",
+      "the audience and purpose of the explanation",
+      "cases with known correct explanations for validation"
+    ],
+    "outputs": [
+      "Local and global explanations of model behavior",
+      "counterfactual recourse suggestions for affected individuals",
+      "faithfulness evaluation results",
+      "identified spurious features and shortcuts",
+      "documentation appropriate for the intended audience"
+    ],
+    "dataRequirements": "Needs a representative background dataset for attribution baselines and feature semantics describing which features a person could actually change; attributions computed with an inappropriate baseline are systematically misleading, and correlated features make attributions non-unique.",
+    "toolIds": [
+      "tool-scikit-learn",
+      "tool-pytorch",
+      "tool-pandas",
+      "tool-dowhy",
+      "tool-statsmodels",
+      "tool-numpy",
+      "tool-matplotlib"
+    ],
+    "metrics": [
+      "Faithfulness measured by deletion and insertion curves",
+      "stability of explanations under small input changes",
+      "agreement across explanation methods",
+      "recovery of known ground-truth attributions on synthetic data",
+      "comprehension and usefulness in user testing"
+    ],
+    "limitations": [
+      "Explanations can be plausible and persuasive while not reflecting what the model actually computes",
+      "Correlated features make attribution inherently ambiguous, and different methods distribute credit differently",
+      "Shapley values depend on the background distribution, a choice that is rarely reported",
+      "Explanations of a model are not explanations of the world: they describe associations, not causes",
+      "Interpretability can create unwarranted confidence and does not by itself establish fairness, safety or regulatory compliance"
+    ],
+    "exampleProject": "Train a gradient-boosted model and an interpretable additive model on the same tabular task, compare their accuracy, compute Shapley attributions for the complex model, evaluate faithfulness with deletion curves, then generate actionable counterfactual recourse and check whether the suggested changes are feasible.",
+    "alternatives": [
+      "Inherently interpretable models such as scoring systems and rule lists",
+      "Causal modeling when the question is what intervention would change the outcome",
+      "Thorough documentation and behavioral testing instead of per-prediction explanation"
+    ],
+    "industryIds": [
+      "industry-healthcare",
+      "industry-financial-services",
+      "industry-insurance",
+      "industry-government",
+      "industry-artificial-intelligence"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-audit-models-for-fairness",
+    "slug": "audit-models-for-fairness",
+    "title": "Audit models for unfair or disparate outcomes",
+    "theme": "ai-security-and-information",
+    "description": "Models trained on historical data can reproduce or amplify disadvantage. Fairness auditing measures outcome differences across groups under several incompatible definitions, traces them to data and design choices, and evaluates mitigations with their accuracy and policy consequences made explicit.",
+    "synonyms": [
+      "How do I check if a model is biased?",
+      "algorithmic fairness metrics audit",
+      "disparate impact measurement model",
+      "fairness accuracy trade-off mitigation",
+      "impossibility of fairness metrics",
+      "subgroup disaggregated evaluation"
+    ],
+    "keywords": [
+      "algorithmic fairness",
+      "disparate impact",
+      "equalized odds",
+      "calibration",
+      "bias mitigation",
+      "disaggregated evaluation"
+    ],
+    "disciplineIds": [
+      "discipline-machine-learning",
+      "discipline-computational-ethics",
+      "discipline-computational-public-policy",
+      "discipline-statistical-learning",
+      "discipline-computational-regulatory-science"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-machine-learning",
+      "method-causal-inference",
+      "method-information-theory"
+    ],
+    "approaches": [
+      "Define the decision context and who can be harmed before choosing any metric, since fairness definitions encode different values",
+      "Measure disaggregated performance and error types across groups and intersections, with uncertainty intervals",
+      "Trace disparities to their sources: label bias, sampling, feature availability and historical policy, rather than treating them as model artifacts",
+      "Evaluate mitigations at pre-processing, in-processing and post-processing stages, reporting accuracy and distributional consequences of each"
+    ],
+    "algorithms": [
+      "demographic parity, equalized odds and calibration-within-groups measurement",
+      "reweighting and resampling pre-processing",
+      "constrained optimization and adversarial debiasing during training",
+      "per-group threshold adjustment as post-processing",
+      "causal fairness analysis with counterfactual definitions"
+    ],
+    "inputs": [
+      "Model predictions and realized outcomes",
+      "group membership attributes, or proxies with documented limitations",
+      "the decision process in which the model is used",
+      "historical policy and label-generation details",
+      "stakeholder input on which harms matter"
+    ],
+    "outputs": [
+      "Disaggregated performance and error reports with intervals",
+      "measured disparities under several fairness definitions",
+      "analysis of disparity sources",
+      "mitigation options with their accuracy and equity trade-offs",
+      "documentation supporting governance review"
+    ],
+    "dataRequirements": "Needs group attributes or defensible proxies, which are often unavailable precisely where they matter, plus realized outcome data rather than only predictions; labels generated by past decisions encode those decisions, so outcome data must be interpreted with that in mind.",
+    "toolIds": [
+      "tool-scikit-learn",
+      "tool-pandas",
+      "tool-statsmodels",
+      "tool-dowhy",
+      "tool-r",
+      "tool-pytorch",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "Disaggregated accuracy, false positive and false negative rates by group",
+      "disparity measures under multiple definitions with confidence intervals",
+      "calibration curves per group",
+      "accuracy cost of each mitigation",
+      "stability of findings across intersectional subgroups"
+    ],
+    "limitations": [
+      "Common fairness criteria are mathematically incompatible, so satisfying one necessarily violates others",
+      "Group attributes are often missing, and proxy inference carries its own error and ethical problems",
+      "Labels reflect past decisions, so measured equality of error rates can encode historical discrimination",
+      "Intersectional subgroups are small, making estimates noisy where scrutiny is most needed",
+      "Technical mitigation does not resolve whether the system should be deployed at all, which is a governance and legal question"
+    ],
+    "exampleProject": "Audit a model built on a public credit or admissions dataset: report disaggregated error rates with intervals, evaluate demographic parity, equalized odds and calibration, show that satisfying them simultaneously is impossible, then apply two mitigations and document the accuracy and distributional consequences of each.",
+    "alternatives": [
+      "Changing the decision process or eligibility rules rather than the model",
+      "Human review with structured criteria for consequential decisions",
+      "Not deploying automated decision-making where disparities cannot be addressed"
+    ],
+    "industryIds": [
+      "industry-financial-services",
+      "industry-healthcare",
+      "industry-government",
+      "industry-education",
+      "industry-insurance"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-evaluate-language-model-behavior",
+    "slug": "evaluate-language-model-behavior",
+    "title": "Evaluate what a language model can and cannot do",
+    "theme": "ai-security-and-information",
+    "description": "Deploying a language model requires knowing how it behaves on the actual task, not on a leaderboard. Evaluation combines task-specific test sets, human and model-assisted grading, contamination checks and adversarial probing, with uncertainty reported rather than single headline numbers.",
+    "synonyms": [
+      "How do I evaluate a language model for my task?",
+      "LLM evaluation benchmark design",
+      "LLM as a judge reliability",
+      "benchmark contamination detection",
+      "red teaming language model behavior",
+      "task specific eval set construction"
+    ],
+    "keywords": [
+      "model evaluation",
+      "benchmark contamination",
+      "human evaluation",
+      "model-assisted grading",
+      "red teaming",
+      "task-specific evals"
+    ],
+    "disciplineIds": [
+      "discipline-generative-artificial-intelligence",
+      "discipline-machine-learning",
+      "discipline-computational-linguistics",
+      "discipline-computational-semantics",
+      "discipline-machine-reasoning"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-machine-learning",
+      "method-information-theory",
+      "method-verification-and-validation",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Build a task-specific evaluation set from real inputs with expert-written references, since public benchmarks rarely match the deployment task",
+      "Use human grading with a rubric and measured inter-rater agreement as the reference, and validate any automated grader against it",
+      "Check for benchmark contamination before trusting public scores, and prefer held-out or freshly constructed items",
+      "Probe adversarially for failure modes including prompt injection, refusal behavior and sensitivity to irrelevant formatting"
+    ],
+    "algorithms": [
+      "rubric-based human evaluation with agreement measurement",
+      "model-assisted grading validated against human labels",
+      "contamination detection by membership and n-gram overlap tests",
+      "paired bootstrap significance testing of score differences",
+      "systematic prompt perturbation and adversarial probing"
+    ],
+    "inputs": [
+      "Representative inputs from the deployment distribution",
+      "expert reference answers or grading rubrics",
+      "multiple human raters for agreement estimation",
+      "model access with controlled decoding settings",
+      "documentation of prompt templates and versions"
+    ],
+    "outputs": [
+      "Task performance estimates with confidence intervals",
+      "error taxonomies describing how the model fails",
+      "agreement statistics between human and automated grading",
+      "contamination assessment for any public benchmark used",
+      "adversarial probing findings and failure examples"
+    ],
+    "dataRequirements": "Needs inputs representative of real deployment and expert reference answers, which are expensive to produce; decoding settings, prompt templates and model versions must be recorded because results are highly sensitive to all three, and multiple raters are needed before agreement can be estimated.",
+    "toolIds": [
+      "tool-hugging-face-transformers",
+      "tool-pytorch",
+      "tool-pandas",
+      "tool-scikit-learn",
+      "tool-duckdb",
+      "tool-jupyter",
+      "tool-python"
+    ],
+    "metrics": [
+      "Task accuracy or rubric scores with confidence intervals",
+      "inter-rater agreement among human graders",
+      "correlation between automated and human grades",
+      "contamination indicators for public benchmarks",
+      "failure rate under adversarial and perturbed prompts"
+    ],
+    "limitations": [
+      "Public benchmark scores are inflated by contamination and by community tuning against them",
+      "Model-assisted graders share biases with the models they grade, including preferences for length and style",
+      "Small changes in prompt wording and formatting shift scores more than many claimed model improvements",
+      "Aggregate scores hide systematic failure modes on subpopulations of inputs",
+      "Evaluations are snapshots of a specific model version and decoding configuration, and do not transfer across updates"
+    ],
+    "exampleProject": "Construct a small task-specific evaluation set with expert references, grade outputs with two human raters and compute agreement, validate a model-assisted grader against those labels, then measure how scores change under three prompt formatting variants and report confidence intervals throughout.",
+    "alternatives": [
+      "Online evaluation with real users and outcome metrics after staged rollout",
+      "Unit-test style behavioral checks on specific required behaviors",
+      "Expert qualitative review for high-stakes applications where scores are insufficient"
+    ],
+    "industryIds": [
+      "industry-artificial-intelligence",
+      "industry-software-engineering",
+      "industry-enterprise-technology",
+      "industry-education",
+      "industry-healthcare"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-ground-answers-in-retrieved-sources",
+    "slug": "ground-answers-in-retrieved-sources",
+    "title": "Ground generated answers in retrieved sources",
+    "theme": "ai-security-and-information",
+    "description": "Generative systems answer confidently whether or not they have supporting evidence. Retrieval-augmented pipelines fetch relevant documents and condition generation on them, with evaluation that checks retrieval quality, citation faithfulness and behavior when the corpus has no answer.",
+    "synonyms": [
+      "How do I make an AI answer from my documents?",
+      "retrieval augmented generation pipeline",
+      "vector search chunking strategy",
+      "citation faithfulness evaluation",
+      "hybrid retrieval lexical and dense",
+      "handling unanswerable questions retrieval"
+    ],
+    "keywords": [
+      "retrieval-augmented generation",
+      "semantic search",
+      "chunking",
+      "citation faithfulness",
+      "hybrid retrieval",
+      "grounding"
+    ],
+    "disciplineIds": [
+      "discipline-information-retrieval",
+      "discipline-generative-artificial-intelligence",
+      "discipline-computational-semantics",
+      "discipline-knowledge-graph-computation",
+      "discipline-computational-knowledge-representation"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-information-theory",
+      "method-knowledge-representation",
+      "method-statistical-inference"
+    ],
+    "approaches": [
+      "Chunk documents by structure rather than fixed length, preserving headings and tables that carry meaning",
+      "Combine lexical and dense retrieval, since each fails on different queries, and rerank the merged candidates",
+      "Condition generation on retrieved passages with explicit citation requirements, and verify each claim against its cited span",
+      "Evaluate retrieval and generation separately, and include unanswerable questions to test whether the system abstains"
+    ],
+    "algorithms": [
+      "BM25 lexical retrieval combined with dense embedding search",
+      "cross-encoder reranking of retrieved candidates",
+      "structure-aware chunking and metadata filtering",
+      "claim-level attribution checking against cited passages",
+      "retrieval evaluation with recall at k and ranking metrics"
+    ],
+    "inputs": [
+      "A document corpus with structure and metadata",
+      "representative user queries, including ones the corpus cannot answer",
+      "relevance judgments for retrieval evaluation",
+      "expert reference answers for generation evaluation",
+      "access control requirements for the corpus"
+    ],
+    "outputs": [
+      "Answers with citations to supporting passages",
+      "retrieval quality metrics per query type",
+      "faithfulness and abstention rates",
+      "error analysis separating retrieval from generation failures",
+      "a corpus coverage assessment identifying gaps"
+    ],
+    "dataRequirements": "Needs a corpus with usable structure and metadata plus relevance judgments for evaluation; without unanswerable queries in the evaluation set, abstention behavior is untested, and access controls must be enforced at retrieval time rather than through instructions in the prompt.",
+    "toolIds": [
+      "tool-hugging-face-transformers",
+      "tool-duckdb",
+      "tool-postgresql",
+      "tool-spacy",
+      "tool-neo4j",
+      "tool-pandas",
+      "tool-python"
+    ],
+    "metrics": [
+      "Retrieval recall at k and reranking gain",
+      "citation faithfulness rate verified against sources",
+      "answer accuracy against expert references",
+      "abstention rate on unanswerable questions",
+      "end-to-end latency and cost per query"
+    ],
+    "limitations": [
+      "Retrieval failures dominate end-to-end errors, and generation quality cannot compensate for missing evidence",
+      "Models can produce fluent answers with citations that do not support the claims made",
+      "Chunking choices determine what can be retrieved at all, and no single chunk size suits every document type",
+      "Corpora go stale, and systems rarely signal when their evidence is outdated",
+      "Access control must be enforced in retrieval: relying on instructions to the model to withhold documents is not a security control"
+    ],
+    "exampleProject": "Build a retrieval pipeline over a technical document corpus with hybrid retrieval and reranking, measure retrieval recall against relevance judgments, evaluate citation faithfulness by checking each claim against its cited span, and report abstention behavior on a set of deliberately unanswerable questions.",
+    "alternatives": [
+      "Curated question-answer knowledge bases maintained by experts",
+      "Structured database querying when the information is tabular and schemas exist",
+      "Full-text search with human reading, which is often sufficient and more transparent"
+    ],
+    "industryIds": [
+      "industry-enterprise-technology",
+      "industry-software-engineering",
+      "industry-legal-services",
+      "industry-healthcare",
+      "industry-education"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-detect-coordinated-inauthentic-behavior",
+    "slug": "detect-coordinated-inauthentic-behavior",
+    "title": "Detect coordinated inauthentic behavior online",
+    "theme": "ai-security-and-information",
+    "description": "Platforms face coordinated networks of accounts that amplify content while appearing independent. Detection analyzes timing synchrony, content similarity and account co-occurrence structure, with careful evidentiary standards because false accusations silence legitimate voices.",
+    "synonyms": [
+      "How are bot networks and coordinated campaigns detected?",
+      "coordinated inauthentic behavior detection",
+      "bot detection social media accounts",
+      "temporal synchrony account coordination",
+      "astroturfing network analysis",
+      "platform integrity investigation methods"
+    ],
+    "keywords": [
+      "coordinated behavior",
+      "account networks",
+      "temporal synchrony",
+      "content similarity",
+      "platform integrity",
+      "amplification"
+    ],
+    "disciplineIds": [
+      "discipline-computational-social-network-analysis",
+      "discipline-computational-security-science",
+      "discipline-computational-anomaly-detection",
+      "discipline-computational-sociology",
+      "discipline-computational-digital-forensics"
+    ],
+    "methodIds": [
+      "method-network-modeling",
+      "method-statistical-inference",
+      "method-machine-learning",
+      "method-time-series-modeling",
+      "method-information-theory"
+    ],
+    "approaches": [
+      "Build co-occurrence networks from shared behavior such as near-simultaneous posting of identical content",
+      "Test observed synchrony against null models that preserve activity rates, because popular content generates coincidental co-posting",
+      "Cluster accounts by behavioral fingerprints rather than content stance, to avoid conflating coordination with agreement",
+      "Require multiple independent signals and human review before any enforcement conclusion"
+    ],
+    "algorithms": [
+      "co-posting network construction with null model edge filtering",
+      "temporal synchrony and burst detection",
+      "text similarity and near-duplicate detection",
+      "community detection on behavioral similarity graphs",
+      "account lifecycle and metadata anomaly analysis"
+    ],
+    "inputs": [
+      "Post and engagement records with precise timestamps",
+      "account metadata including creation dates and profile history",
+      "content text and media for similarity analysis",
+      "platform policy definitions of inauthentic behavior",
+      "disclosed campaign datasets for validation"
+    ],
+    "outputs": [
+      "Candidate coordinated clusters with supporting evidence",
+      "synchrony and similarity statistics against null models",
+      "network diagrams of behavioral co-occurrence",
+      "confidence assessments per cluster",
+      "case documentation for human adjudication"
+    ],
+    "dataRequirements": "Needs timestamped activity data at fine resolution and account metadata, obtained under platform terms and ethical approval; ground truth comes only from platform enforcement disclosures, which are partial and biased toward campaigns that were detected.",
+    "toolIds": [
+      "tool-networkx",
+      "tool-igraph",
+      "tool-graph-tool",
+      "tool-scikit-learn",
+      "tool-spacy",
+      "tool-pandas",
+      "tool-duckdb"
+    ],
+    "metrics": [
+      "Precision of identified clusters against disclosed campaign datasets",
+      "statistical significance of synchrony against activity-preserving nulls",
+      "stability of clusters across time windows and thresholds",
+      "false positive rate on organized but authentic communities",
+      "reviewer agreement on flagged cases"
+    ],
+    "limitations": [
+      "Authentic activism and fan communities coordinate openly and look similar to inauthentic networks by many metrics",
+      "Null models matter enormously: popular content produces coincidental synchrony that naive thresholds flag",
+      "Ground truth exists only for campaigns that were caught, so recall cannot be estimated",
+      "Operators adapt quickly once detection heuristics become known",
+      "Misclassification silences legitimate speech, so findings should inform human review under published policies rather than automated enforcement"
+    ],
+    "exampleProject": "Using a public dataset of disclosed influence operation accounts mixed with ordinary accounts, build a co-posting network, filter edges against an activity-preserving null model, cluster the remaining structure, then measure precision against the disclosed labels and inspect false positives for authentic coordinated communities.",
+    "alternatives": [
+      "Platform-side signals such as registration and infrastructure data, unavailable to outside researchers",
+      "Qualitative investigative research combining open-source evidence",
+      "Transparency reporting and provenance labeling rather than detection-driven removal"
+    ],
+    "industryIds": [
+      "industry-social-media",
+      "industry-government",
+      "industry-media-and-entertainment",
+      "industry-cybersecurity",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-defend-machine-learning-pipelines-from-data-poisoning",
+    "slug": "defend-machine-learning-pipelines-from-data-poisoning",
+    "title": "Defend machine learning pipelines from corrupted data",
+    "theme": "ai-security-and-information",
+    "description": "Models inherit whatever is in their training data, including deliberately corrupted or mislabeled examples contributed by others. Defenses combine provenance control over data sources, statistical screening of contributions and robust training that limits the influence of any small subset.",
+    "synonyms": [
+      "How do I protect training data from tampering?",
+      "data poisoning defense machine learning",
+      "training data provenance supply chain ML",
+      "robust aggregation federated learning defense",
+      "influence functions detect bad training data",
+      "backdoor detection model training"
+    ],
+    "keywords": [
+      "data poisoning",
+      "training data provenance",
+      "robust aggregation",
+      "influence functions",
+      "model supply chain",
+      "backdoor detection"
+    ],
+    "disciplineIds": [
+      "discipline-computational-cybersecurity",
+      "discipline-machine-learning",
+      "discipline-computational-security-science",
+      "discipline-computational-supply-chain-risk",
+      "discipline-statistical-learning"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-statistical-inference",
+      "method-uncertainty-quantification",
+      "method-verification-and-validation",
+      "method-information-theory"
+    ],
+    "approaches": [
+      "Establish provenance for every data source with checksums, signed datasets and documented collection processes",
+      "Screen contributions statistically for label anomalies, distributional outliers and unusual influence on the trained model",
+      "Train with robust aggregation and gradient clipping so that no small subset can dominate the learned parameters",
+      "Test the trained model for backdoor behavior with trigger search and activation analysis before deployment"
+    ],
+    "algorithms": [
+      "influence function and gradient-based identification of harmful training examples",
+      "robust aggregation such as trimmed mean and coordinate-wise median for distributed training",
+      "spectral signature and activation clustering for backdoor detection",
+      "differentially private training as a bounded-influence defense",
+      "dataset checksumming and signed provenance records"
+    ],
+    "inputs": [
+      "Training data with source provenance and collection documentation",
+      "a trusted clean validation set",
+      "the training pipeline and its dependencies",
+      "model artifacts and checkpoints for inspection",
+      "a threat model describing who can contribute data"
+    ],
+    "outputs": [
+      "Provenance records and integrity verification for datasets",
+      "flagged suspicious training examples with evidence",
+      "models trained with bounded-influence procedures",
+      "backdoor test results before deployment",
+      "pipeline hardening recommendations"
+    ],
+    "dataRequirements": "Needs a trusted clean validation set that is itself verified, plus provenance for data sources including scraped and third-party corpora; web-scale datasets cannot be fully inspected, so defenses must assume some corruption rather than aim to eliminate it.",
+    "toolIds": [
+      "tool-pytorch",
+      "tool-scikit-learn",
+      "tool-pandas",
+      "tool-pyca-cryptography",
+      "tool-duckdb",
+      "tool-numpy",
+      "tool-ray"
+    ],
+    "metrics": [
+      "Detection rate for injected corrupted examples at a given contamination level",
+      "clean accuracy cost of robust training",
+      "backdoor trigger detection rate in controlled tests",
+      "coverage of data sources with verified provenance",
+      "influence concentration across training examples"
+    ],
+    "limitations": [
+      "Small, carefully crafted corrupted sets can change model behavior while passing statistical screening",
+      "Backdoor detection methods are evaluated against known trigger types and may miss novel ones",
+      "Web-scale corpora cannot be inspected exhaustively, and their contents change under the collectors' feet",
+      "Robust training reduces accuracy and increases cost, which creates pressure to skip it",
+      "Poisoning techniques are studied here only to build and test defenses within authorized research"
+    ],
+    "exampleProject": "Train a classifier on a dataset into which a small fraction of label-flipped and trigger-patterned examples have been injected in a controlled experiment, measure the resulting clean and backdoor behavior, then evaluate influence-based screening and robust aggregation on how much of the effect each removes and at what accuracy cost.",
+    "alternatives": [
+      "Strict curation and use of only vetted first-party data",
+      "Fine-tuning from trusted base models with small verified datasets",
+      "Output monitoring and behavioral testing in deployment as a compensating control"
+    ],
+    "industryIds": [
+      "industry-artificial-intelligence",
+      "industry-cybersecurity",
+      "industry-software-engineering",
+      "industry-financial-services",
+      "industry-healthcare"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-monitor-industrial-control-systems",
+    "slug": "monitor-industrial-control-systems",
+    "title": "Monitor industrial control systems for anomalies",
+    "theme": "ai-security-and-information",
+    "description": "Plants, grids and water systems run on control networks where availability and safety come first and conventional security tooling can be disruptive. Monitoring uses passive traffic analysis and physics-based consistency checks on process variables to detect faults and interference without interfering with operations.",
+    "synonyms": [
+      "How do I monitor an industrial control network safely?",
+      "ICS OT security monitoring passive",
+      "process anomaly detection SCADA",
+      "physics based intrusion detection control systems",
+      "industrial protocol analysis monitoring",
+      "safety instrumented system monitoring"
+    ],
+    "keywords": [
+      "industrial control systems",
+      "operational technology",
+      "passive monitoring",
+      "process invariants",
+      "protocol analysis",
+      "safety"
+    ],
+    "disciplineIds": [
+      "discipline-computational-cybersecurity",
+      "discipline-computational-infrastructure-resilience",
+      "discipline-computational-cyber-physical-systems",
+      "discipline-computational-safety-engineering",
+      "discipline-computational-anomaly-detection"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-control-theory",
+      "method-statistical-inference",
+      "method-time-series-modeling",
+      "method-digital-twins"
+    ],
+    "approaches": [
+      "Capture traffic passively through taps or mirrors, never active scanning, since probing control devices can disrupt operations",
+      "Build an asset and communication baseline, which in control networks is far more static than in enterprise networks",
+      "Derive physics-based invariants from process models and alarm when measured variables violate conservation or control relationships",
+      "Correlate network and process anomalies, and design alerting around operator workflows and safety procedures"
+    ],
+    "algorithms": [
+      "protocol dissection of industrial protocols for command and value extraction",
+      "process invariant derivation from mass and energy balances",
+      "residual-based detection using state estimators and digital twins",
+      "communication baseline modeling and deviation detection",
+      "time-series anomaly detection on sensor streams"
+    ],
+    "inputs": [
+      "Passively captured control network traffic",
+      "process variable histories from historians",
+      "asset inventory with device roles and firmware versions",
+      "process and control documentation including setpoints and interlocks",
+      "maintenance and operational change records"
+    ],
+    "outputs": [
+      "Asset and communication baselines",
+      "detected anomalies in commands, communications and process behavior",
+      "physics-based invariant violations with context",
+      "prioritized alerts aligned to operational impact",
+      "documentation supporting incident response without disrupting operations"
+    ],
+    "dataRequirements": "Needs passive capture infrastructure and access to historian data, plus process documentation to derive invariants; control environments cannot tolerate active scanning or agents on legacy devices, and maintenance activity must be known or it will appear as interference.",
+    "toolIds": [
+      "tool-zeek",
+      "tool-wireshark",
+      "tool-pyod",
+      "tool-scikit-learn",
+      "tool-pandas",
+      "tool-openmodelica",
+      "tool-duckdb"
+    ],
+    "metrics": [
+      "Detection rate on documented fault and interference scenarios",
+      "false alarm rate during planned maintenance",
+      "coverage of assets and protocols observed",
+      "detection latency relative to process dynamics",
+      "operator-rated actionability of alerts"
+    ],
+    "limitations": [
+      "Legacy devices and proprietary protocols resist inspection, leaving monitoring blind spots",
+      "Physics-based invariants require accurate process models, which are often undocumented after years of modification",
+      "Maintenance and manual operation generate anomalies indistinguishable from interference without operational context",
+      "Safety and availability constraints forbid many conventional security measures, including patching on normal cycles",
+      "Testing detections in production control environments is unsafe: a dedicated testbed and formal authorization are required"
+    ],
+    "exampleProject": "Using a public industrial control system testbed dataset, build a communication baseline and derive physics-based invariants for a water treatment process, evaluate detection of documented anomalous scenarios, and report false alarms generated by normal operational transitions.",
+    "alternatives": [
+      "Network segmentation and unidirectional gateways that prevent rather than detect",
+      "Safety instrumented systems operating independently of the control network",
+      "Operator training and procedural controls for recognizing abnormal process behavior"
+    ],
+    "industryIds": [
+      "industry-electricity",
+      "industry-water-and-wastewater",
+      "industry-oil-and-gas",
+      "industry-industrial-manufacturing",
+      "industry-cybersecurity"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-analyze-digital-forensic-evidence",
+    "slug": "analyze-digital-forensic-evidence",
+    "title": "Analyze digital evidence for investigations",
+    "theme": "ai-security-and-information",
+    "description": "After an incident, investigators must reconstruct what happened from disks, memory, logs and network captures. Forensic analysis builds timelines from artifacts while preserving integrity and chain of custody so that conclusions are defensible and reproducible.",
+    "synonyms": [
+      "How do investigators reconstruct what happened on a computer?",
+      "digital forensics timeline analysis",
+      "memory forensics volatile acquisition",
+      "log correlation incident reconstruction",
+      "chain of custody hashing evidence",
+      "file system artifact analysis"
+    ],
+    "keywords": [
+      "digital forensics",
+      "timeline analysis",
+      "chain of custody",
+      "memory forensics",
+      "artifact correlation",
+      "incident reconstruction"
+    ],
+    "disciplineIds": [
+      "discipline-computational-digital-forensics",
+      "discipline-computational-cybersecurity",
+      "discipline-computational-crisis-management",
+      "discipline-legal-informatics",
+      "discipline-computational-anomaly-detection"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-knowledge-representation",
+      "method-time-series-modeling",
+      "method-process-mining",
+      "method-machine-learning"
+    ],
+    "approaches": [
+      "Acquire evidence in order of volatility, hashing images and documenting custody at every step",
+      "Parse file system, registry, browser and application artifacts into a normalized timeline with source attribution",
+      "Correlate host artifacts with network and cloud logs, reconciling clock skew across sources",
+      "Form and test alternative hypotheses about events, documenting which artifacts support and contradict each"
+    ],
+    "algorithms": [
+      "write-blocked imaging with cryptographic hashing",
+      "super-timeline construction from multi-source artifact parsing",
+      "memory image analysis for processes, connections and injected code",
+      "log normalization and correlation across time sources",
+      "file carving and deleted data recovery"
+    ],
+    "inputs": [
+      "Forensic images of storage and memory with hash verification",
+      "system, application and security logs",
+      "network captures and flow records",
+      "cloud and identity provider audit logs",
+      "documentation of the environment and timekeeping"
+    ],
+    "outputs": [
+      "A reconstructed timeline of events with artifact citations",
+      "identified indicators and affected assets",
+      "hypotheses assessed against evidence",
+      "chain of custody and integrity documentation",
+      "a report readable by technical and non-technical audiences"
+    ],
+    "dataRequirements": "Needs evidence acquired with integrity verification and documented custody, plus log retention long enough to cover the incident window; time synchronization across sources is a recurring problem, and cloud evidence availability depends on retention settings configured before the incident.",
+    "toolIds": [
+      "tool-wireshark",
+      "tool-zeek",
+      "tool-python",
+      "tool-duckdb",
+      "tool-pandas",
+      "tool-networkx",
+      "tool-hdf5"
+    ],
+    "metrics": [
+      "Completeness of the timeline across the incident window",
+      "hash verification success for all evidence items",
+      "consistency of findings across independent artifact sources",
+      "reproducibility of the analysis by a second examiner",
+      "clarity of the report for its intended audience"
+    ],
+    "limitations": [
+      "Anti-forensic techniques such as timestamp manipulation and log clearing remove or falsify artifacts",
+      "Log retention is usually shorter than the dwell time of serious incidents",
+      "Clock skew and time zone handling introduce timeline errors that are easy to overlook",
+      "Absence of an artifact is weak evidence of absence of activity, yet is frequently reported as such",
+      "Evidence handling has legal requirements: analysis must follow authorized process and jurisdictional rules, and conclusions should state their uncertainty"
+    ],
+    "exampleProject": "Using a public forensic challenge image, acquire and hash the evidence, build a super-timeline from file system and application artifacts, correlate it with provided network captures accounting for clock skew, then write a report presenting two competing hypotheses and the evidence bearing on each.",
+    "alternatives": [
+      "Live response triage when systems cannot be taken offline",
+      "Centralized logging and endpoint telemetry that make reconstruction easier before an incident occurs",
+      "Third-party incident response engagement for cases requiring specialist capability"
+    ],
+    "industryIds": [
+      "industry-cybersecurity",
+      "industry-legal-services",
+      "industry-government",
+      "industry-financial-services",
+      "industry-insurance"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-transmit-information-reliably-over-noisy-channels",
+    "slug": "transmit-information-reliably-over-noisy-channels",
+    "title": "Transmit information reliably over noisy channels",
+    "theme": "ai-security-and-information",
+    "description": "Every communication and storage system must recover data despite noise. Information theory bounds what is achievable, and error-correcting codes with their decoders approach those bounds, trading redundancy, latency and computational cost against residual error rate.",
+    "synonyms": [
+      "How do error correcting codes work?",
+      "channel capacity Shannon limit",
+      "LDPC turbo code decoding",
+      "forward error correction design",
+      "bit error rate simulation coding",
+      "erasure coding for storage"
+    ],
+    "keywords": [
+      "information theory",
+      "channel capacity",
+      "error-correcting codes",
+      "belief propagation decoding",
+      "bit error rate",
+      "redundancy"
+    ],
+    "disciplineIds": [
+      "discipline-computational-information-theory",
+      "discipline-computational-telecommunications",
+      "discipline-computational-signal-processing",
+      "discipline-algorithmic-information-theory",
+      "discipline-computational-radio-engineering"
+    ],
+    "methodIds": [
+      "method-information-theory",
+      "method-signal-processing",
+      "method-numerical-methods",
+      "method-monte-carlo-simulation",
+      "method-linear-algebra"
+    ],
+    "approaches": [
+      "Characterize the channel and compute its capacity to know what any coding scheme could achieve",
+      "Select a code family suited to the regime: algebraic codes for bursty storage errors, graph-based codes for near-capacity communication",
+      "Implement iterative decoders such as belief propagation and evaluate them by Monte Carlo over the signal-to-noise range",
+      "Measure the error floor and latency, since practical systems are limited by both rather than by threshold performance alone"
+    ],
+    "algorithms": [
+      "Shannon capacity computation for standard channel models",
+      "low-density parity-check code construction and belief propagation decoding",
+      "Reed-Solomon and BCH algebraic decoding",
+      "turbo codes with iterative maximum a posteriori decoding",
+      "density evolution for threshold analysis of iterative codes"
+    ],
+    "inputs": [
+      "A channel model with noise statistics or measured channel data",
+      "target error rate, latency and throughput requirements",
+      "available bandwidth and power constraints",
+      "code construction parameters including rate and block length",
+      "hardware or computational limits for the decoder"
+    ],
+    "outputs": [
+      "Code designs with rate and block length choices",
+      "simulated bit and block error rate curves",
+      "decoder complexity and latency estimates",
+      "gap to capacity at the operating point",
+      "error floor characterization"
+    ],
+    "dataRequirements": "Needs an accurate channel model, since codes optimized for an additive Gaussian channel can perform poorly under bursty or fading conditions; low target error rates require very long Monte Carlo runs or importance sampling to measure at all.",
+    "toolIds": [
+      "tool-gnu-radio",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-cuda",
+      "tool-matplotlib",
+      "tool-julia"
+    ],
+    "metrics": [
+      "Bit and block error rate versus signal-to-noise ratio",
+      "gap to channel capacity at the target error rate",
+      "error floor level",
+      "decoder iterations and latency",
+      "throughput achieved on target hardware"
+    ],
+    "limitations": [
+      "Real channels deviate from idealized models through fading, interference and bursts, degrading designed performance",
+      "Iterative decoders exhibit error floors that appear only at very low error rates, which are expensive to simulate",
+      "Near-capacity performance usually requires long blocks, which conflicts with low-latency requirements",
+      "Decoder complexity and power consumption often decide the design rather than coding gain",
+      "Error correction protects against noise, not tampering; integrity and authenticity require cryptographic mechanisms"
+    ],
+    "exampleProject": "Implement a low-density parity-check code with belief propagation decoding, simulate bit error rate across signal-to-noise ratios, compare the waterfall threshold against the channel capacity and against an algebraic code of the same rate, and use importance sampling to characterize the error floor.",
+    "alternatives": [
+      "Automatic repeat request protocols when a feedback channel exists",
+      "Simple repetition and parity schemes where latency and simplicity dominate",
+      "Physical-layer improvements such as better antennas or higher transmit power"
+    ],
+    "industryIds": [
+      "industry-telecommunications",
+      "industry-electronics",
+      "industry-space-exploration",
+      "industry-data-centers",
+      "industry-cloud-computing"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-estimate-the-compute-and-energy-footprint-of-ai",
+    "slug": "estimate-the-compute-and-energy-footprint-of-ai",
+    "title": "Estimate the compute and energy cost of AI systems",
+    "theme": "ai-security-and-information",
+    "description": "Training and serving models consumes significant energy and money, and decisions about model size and deployment need those numbers. Estimation combines hardware power measurement, utilization profiling and workload accounting to attribute energy and emissions to specific workloads.",
+    "synonyms": [
+      "How much energy does training a model use?",
+      "AI energy consumption measurement",
+      "carbon footprint machine learning estimation",
+      "GPU power profiling utilization",
+      "inference cost per query estimation",
+      "efficient model serving energy"
+    ],
+    "keywords": [
+      "energy measurement",
+      "carbon accounting",
+      "utilization profiling",
+      "inference cost",
+      "efficiency",
+      "hardware accounting"
+    ],
+    "disciplineIds": [
+      "discipline-high-performance-computing",
+      "discipline-computational-sustainability",
+      "discipline-machine-learning",
+      "discipline-computational-energy-systems",
+      "discipline-distributed-computing"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-digital-twins",
+      "method-mathematical-optimization",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Measure device power directly through hardware counters rather than estimating from theoretical peak consumption",
+      "Profile utilization to attribute energy to specific workloads, accounting for idle and shared infrastructure",
+      "Include data center overhead and, for emissions, the time- and location-specific grid carbon intensity",
+      "Compare efficiency interventions such as quantization, batching and distillation on both quality and energy per request"
+    ],
+    "algorithms": [
+      "hardware power counter sampling and integration over time",
+      "utilization and roofline profiling of training and inference workloads",
+      "marginal versus average grid carbon intensity accounting",
+      "quantization, pruning and distillation for inference efficiency",
+      "batching and scheduling optimization for throughput per watt"
+    ],
+    "inputs": [
+      "Hardware power telemetry and utilization logs",
+      "workload schedules and job accounting records",
+      "data center overhead factors",
+      "grid carbon intensity data by time and location",
+      "model architecture and serving configuration details"
+    ],
+    "outputs": [
+      "Energy per training run and per inference request",
+      "emissions estimates with stated accounting method",
+      "efficiency comparisons across model variants and hardware",
+      "cost attribution by workload and team",
+      "recommendations ranked by energy saved per unit of quality lost"
+    ],
+    "dataRequirements": "Needs hardware-level power telemetry and job accounting that can attribute shared infrastructure, plus grid intensity data at adequate temporal resolution; estimates from chip specifications are usually wrong by a large factor because utilization is far below peak.",
+    "toolIds": [
+      "tool-ray",
+      "tool-dask",
+      "tool-slurm",
+      "tool-cuda",
+      "tool-pandas",
+      "tool-duckdb",
+      "tool-pytorch"
+    ],
+    "metrics": [
+      "Measured energy per training run and per thousand inferences",
+      "accuracy of estimates against metered consumption",
+      "energy efficiency as quality per joule",
+      "utilization levels during training and serving",
+      "emissions estimates with uncertainty from grid intensity data"
+    ],
+    "limitations": [
+      "Published estimates vary widely because accounting boundaries differ: some include manufacturing and cooling, others only device power",
+      "Shared infrastructure makes attribution to individual workloads partly arbitrary",
+      "Grid carbon intensity varies hourly and regionally, so a single average factor can mislead by a wide margin",
+      "Inference at scale often dominates lifetime energy, yet most reporting focuses on training",
+      "Embodied emissions from hardware manufacturing are substantial and usually excluded from reported figures"
+    ],
+    "exampleProject": "Profile the training of a moderate model and a serving workload with hardware power counters, compute energy per training run and per thousand requests, compare against estimates derived from chip specifications, then evaluate how much energy quantization saves at what accuracy cost.",
+    "alternatives": [
+      "Vendor and cloud provider sustainability reporting, which is convenient but low in resolution",
+      "Life-cycle assessment for a full accounting including manufacturing",
+      "Workload reduction through caching, retrieval and smaller task-specific models"
+    ],
+    "industryIds": [
+      "industry-data-centers",
+      "industry-cloud-computing",
+      "industry-artificial-intelligence",
+      "industry-climate-technology",
+      "industry-enterprise-technology"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-find-security-defects-in-source-code",
+    "slug": "find-security-defects-in-source-code",
+    "title": "Find security defects in source code before release",
+    "theme": "ai-security-and-information",
+    "description": "Most vulnerabilities originate in code that was never tested for the inputs an attacker would supply. Static analysis, fuzzing and property-based testing surface memory-safety errors, injection flaws and logic defects during development, where fixes are cheapest.",
+    "synonyms": [
+      "How do I find security bugs in my code?",
+      "static application security testing analysis",
+      "fuzzing coverage guided testing",
+      "memory safety sanitizer testing",
+      "secrets detection in repositories",
+      "secure code review automation"
+    ],
+    "keywords": [
+      "static analysis",
+      "fuzzing",
+      "sanitizers",
+      "taint analysis",
+      "secure development",
+      "false positive rate"
+    ],
+    "disciplineIds": [
+      "discipline-computational-cybersecurity",
+      "discipline-formal-verification",
+      "discipline-algorithm-engineering",
+      "discipline-computational-security-science",
+      "discipline-automated-reasoning"
+    ],
+    "methodIds": [
+      "method-verification-and-validation",
+      "method-constraint-programming",
+      "method-machine-learning",
+      "method-statistical-inference",
+      "method-symbolic-computation"
+    ],
+    "approaches": [
+      "Run static analyzers with taint tracking for injection and data-flow defects, tuning rules to keep false positives manageable",
+      "Fuzz parsers and input-handling code with coverage-guided fuzzers under memory and undefined-behavior sanitizers",
+      "Write property-based tests for invariants that unit tests do not cover, such as round-trip and bounds properties",
+      "Apply formal verification selectively to small critical components where exhaustive guarantees justify the effort"
+    ],
+    "algorithms": [
+      "taint analysis and abstract interpretation in static analyzers",
+      "coverage-guided greybox fuzzing with corpus minimization",
+      "address and undefined behavior sanitizers during testing",
+      "symbolic and concolic execution for path exploration",
+      "property-based test generation with shrinking"
+    ],
+    "inputs": [
+      "Source code with a reproducible build",
+      "seed inputs and format specifications for fuzzing targets",
+      "a threat model identifying untrusted input boundaries",
+      "continuous integration capacity for long-running fuzzing",
+      "triage capacity for analyzer findings"
+    ],
+    "outputs": [
+      "Findings with severity, location and reproducing inputs",
+      "coverage reports showing which code fuzzing reached",
+      "crash deduplication and triage results",
+      "regression tests derived from discovered defects",
+      "trend metrics on defect density and time to fix"
+    ],
+    "dataRequirements": "Needs a reproducible build with sanitizer support and fuzzable entry points, plus seed corpora representative of real inputs; analyzer findings require triage capacity, since unmanaged false positive volume is the usual reason teams abandon these tools.",
+    "toolIds": [
+      "tool-z3",
+      "tool-python",
+      "tool-cpp",
+      "tool-spin",
+      "tool-tla-plus",
+      "tool-duckdb"
+    ],
+    "metrics": [
+      "Coverage achieved by fuzzing targets",
+      "true positive rate of analyzer findings after triage",
+      "defects found per compute hour of fuzzing",
+      "mean time from detection to fix",
+      "regression test coverage of past defects"
+    ],
+    "limitations": [
+      "Static analyzers trade false positives against false negatives, and both rates are high on real codebases",
+      "Fuzzing explores reachable input space, so unreachable harnesses or poor seeds leave whole components untested",
+      "Coverage is a weak proxy: fully covered code can still contain logic and authorization defects",
+      "Formal verification scales only to small components and requires specialist effort",
+      "This is defensive secure development: findings should be fixed and disclosed responsibly, and testing requires authorization on systems you do not own"
+    ],
+    "exampleProject": "Set up coverage-guided fuzzing with sanitizers for a parser in an open-source library, measure coverage growth over compute time, triage any crashes into deduplicated findings with reproducers, then compare the result against what a static analyzer reports on the same code and quantify overlap and false positives.",
+    "alternatives": [
+      "Manual secure code review by experienced engineers for logic and authorization flaws",
+      "Memory-safe languages and architectural changes that eliminate whole defect classes",
+      "Runtime protections and sandboxing as compensating controls"
+    ],
+    "industryIds": [
+      "industry-software-engineering",
+      "industry-cybersecurity",
+      "industry-enterprise-technology",
+      "industry-automotive",
+      "industry-medical-devices"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-classify-harmful-content-at-scale",
+    "slug": "classify-harmful-content-at-scale",
+    "title": "Classify harmful content at scale",
+    "theme": "ai-security-and-information",
+    "description": "Platforms must apply content policies to volumes no review team can read. Classification pipelines combine policy-derived labels, multilingual models and human review queues, with evaluation that treats both over-removal and under-enforcement as measurable harms.",
+    "synonyms": [
+      "How is harmful content detected at scale?",
+      "content moderation classifier evaluation",
+      "policy to label taxonomy moderation",
+      "multilingual content classification low resource",
+      "human in the loop review queue triage",
+      "over removal false positive moderation"
+    ],
+    "keywords": [
+      "content classification",
+      "policy taxonomy",
+      "human review",
+      "multilingual models",
+      "over-removal",
+      "appeals"
+    ],
+    "disciplineIds": [
+      "discipline-computational-semantics",
+      "discipline-machine-learning",
+      "discipline-computational-security-science",
+      "discipline-computational-ethics",
+      "discipline-computational-sociolinguistics"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-statistical-inference",
+      "method-information-theory",
+      "method-knowledge-representation"
+    ],
+    "approaches": [
+      "Translate written policy into an annotation taxonomy with examples and edge cases before any modeling",
+      "Train classifiers on carefully annotated data with measured inter-annotator agreement, per language and content type",
+      "Route uncertain and high-impact cases to human review rather than acting automatically on low-confidence scores",
+      "Evaluate separately for over-removal and under-enforcement, by language and community, and support appeals with logged rationale"
+    ],
+    "algorithms": [
+      "supervised text and multimodal classification with transformer encoders",
+      "annotation guideline development with agreement measurement",
+      "active learning for policy-relevant example selection",
+      "calibration and threshold setting per policy category",
+      "near-duplicate matching for known violating media"
+    ],
+    "inputs": [
+      "Content samples representative of the platform, including rare categories",
+      "annotation guidelines derived from published policy",
+      "multiple annotators per item for agreement estimation",
+      "language and locale metadata",
+      "appeal and reversal outcomes as feedback labels"
+    ],
+    "outputs": [
+      "Category predictions with calibrated confidence",
+      "prioritized human review queues",
+      "performance reports by category, language and community",
+      "over-removal and under-enforcement estimates",
+      "documentation supporting appeals and transparency reporting"
+    ],
+    "dataRequirements": "Needs annotation at scale with documented guidelines and measured agreement, especially across languages where training data are scarce; policy categories are contested and change, so labels must be versioned against the policy text they were derived from.",
+    "toolIds": [
+      "tool-hugging-face-transformers",
+      "tool-pytorch",
+      "tool-spacy",
+      "tool-scikit-learn",
+      "tool-pandas",
+      "tool-duckdb",
+      "tool-opencv"
+    ],
+    "metrics": [
+      "Precision and recall per policy category and language",
+      "inter-annotator agreement on the guidelines",
+      "over-removal rate measured through appeals and audits",
+      "review queue volume against human capacity",
+      "calibration of scores used for automated action"
+    ],
+    "limitations": [
+      "Policy categories are contested and context-dependent, so even expert annotators disagree substantially",
+      "Performance is far worse in lower-resource languages, where moderation capacity is also thinnest",
+      "Context such as reclaimed language, satire and counter-speech is routinely misclassified",
+      "Automated removal without review causes over-enforcement harms that aggregate metrics hide",
+      "These systems affect speech: deployment requires published policies, appeals, human review of consequential decisions and transparency reporting"
+    ],
+    "exampleProject": "Derive an annotation taxonomy from a published platform policy, annotate a sample with two annotators and measure agreement, train a multilingual classifier, then report per-language precision and recall and estimate how much human review capacity a given automated-action threshold would require.",
+    "alternatives": [
+      "Human review with structured guidelines, which remains necessary for contextual decisions",
+      "Community moderation and user-controlled filtering instead of platform-wide classification",
+      "Design changes that reduce amplification rather than classifying content after the fact"
+    ],
+    "industryIds": [
+      "industry-social-media",
+      "industry-media-and-entertainment",
+      "industry-cybersecurity",
+      "industry-government",
+      "industry-enterprise-technology"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  }
+]

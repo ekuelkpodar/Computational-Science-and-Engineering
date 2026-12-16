@@ -25,7 +25,7 @@ export default async function ProblemsPage() {
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {themes.map((t) => (
             <section key={t} aria-labelledby={`th-${t}`} className="rounded-xl border border-border bg-surface p-4">
-              <h3 id={`th-${t}`} className="mb-2 font-semibold">{titleCase(t.replace(/-/g, " "))}</h3>
+              <h3 id={`th-${t}`} className="mb-2 font-semibold">{titleCase(t.replace(/-/g, " ")).replace(/^Ai\b/, "AI")}</h3>
               <ul className="space-y-1 text-sm">{problems.filter((p) => p.theme === t).map((p) => <li key={p.id}><Link href={`/problems/${p.slug}`} className="text-fg-muted hover:text-accent">{p.title}</Link></li>)}</ul>
             </section>
           ))}
