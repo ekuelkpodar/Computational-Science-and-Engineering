@@ -1,0 +1,85 @@
+{
+  "id": "concept-markov-cohort-model",
+  "slug": "markov-cohort-model",
+  "name": "Markov cohort model",
+  "aliases": [
+    "State-transition cohort model",
+    "Health-state transition model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-health-economics",
+    "discipline-computational-population-health"
+  ],
+  "plainDefinition": "A model that moves a hypothetical group of patients between health states — well, ill, dead — in fixed time steps, accumulating costs and health outcomes along the way.",
+  "scientificDefinition": "A discrete-time state-transition model in which a cohort is distributed over mutually exclusive health states and redistributed each cycle by a transition probability matrix, with state-specific costs and utilities accumulated per cycle; the Markov assumption of memorylessness is relaxed by tunnel states or by moving to patient-level simulation when history matters.",
+  "purpose": "To represent chronic disease progression over long horizons in economic evaluation and burden projection.",
+  "howItWorks": "States and cycle length are defined; transition probabilities are derived from trial, registry or literature data, converting rates to probabilities correctly for the chosen cycle length; the cohort trace is computed by repeated matrix multiplication; half-cycle or life-table corrections reduce discretization bias; costs and QALYs are discounted and summed.",
+  "whyItMatters": "Most chronic disease decisions involve lifetime consequences beyond trial follow-up, and cohort models are transparent and fast enough for extensive uncertainty analysis.",
+  "example": "A three-state model of stable disease, progressed disease and death projects lifetime QALYs for two therapies using monthly cycles and published progression hazards.",
+  "industryIds": [
+    "industry-pharmaceuticals",
+    "industry-government",
+    "industry-insurance"
+  ],
+  "relatedConceptIds": [
+    "concept-incremental-cost-effectiveness-ratio",
+    "concept-quality-adjusted-life-year",
+    "concept-discounting",
+    "concept-microsimulation-model",
+    "concept-markov-chain",
+    "concept-sensitivity-analysis"
+  ],
+  "methodIds": [
+    "method-stochastic-modeling",
+    "method-monte-carlo-simulation",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Cohort trace update",
+    "latex": "\\mathbf{z}_{t+1} = \\mathbf{z}_t\\, \\mathbf{P}, \\qquad p_{\\text{cycle}} = 1 - e^{-r\\,\\Delta t}",
+    "description": "The state distribution evolves by multiplication with the transition matrix, where rates must be converted to per-cycle probabilities.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{z}_t",
+        "meaning": "row vector of cohort proportions by state"
+      },
+      {
+        "symbol": "\\mathbf{P}",
+        "meaning": "transition probability matrix"
+      },
+      {
+        "symbol": "r",
+        "meaning": "transition rate"
+      },
+      {
+        "symbol": "\\Delta t",
+        "meaning": "cycle length"
+      }
+    ]
+  },
+  "limitations": "The memoryless assumption is often unrealistic (risk frequently depends on duration in a state), requiring tunnel states that multiply model size; transition probabilities are hard to estimate for rare transitions, and discretization introduces bias if cycles are long.",
+  "references": [
+    {
+      "title": "Decision Modelling for Health Economic Evaluation",
+      "authors": [
+        "Andrew Briggs",
+        "Karl Claxton",
+        "Mark Sculpher"
+      ],
+      "year": 2006,
+      "type": "book",
+      "publisher": "Oxford University Press"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "state transition",
+    "cohort trace",
+    "cycle length",
+    "health economic model"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

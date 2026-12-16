@@ -1,0 +1,81 @@
+{
+  "id": "concept-model-based-geostatistics",
+  "slug": "model-based-geostatistics",
+  "name": "Model-based geostatistics",
+  "aliases": [
+    "Geostatistical prevalence mapping",
+    "Spatial Gaussian process modeling"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-global-health"
+  ],
+  "plainDefinition": "Turning disease measurements taken at a scattered set of surveyed villages into a continuous map of where the disease is common, with honest uncertainty at every point.",
+  "scientificDefinition": "A likelihood- or Bayesian-based framework in which georeferenced outcomes (often binomial counts from survey clusters) are modeled as a generalized linear mixed model with a latent spatially correlated Gaussian process (commonly Matérn covariance) plus covariates, fitted by MCMC or the stochastic-partial-differential-equation approach with integrated nested Laplace approximation, and used to predict the latent surface at unsampled locations.",
+  "purpose": "To produce continuous prevalence or risk surfaces with credible intervals from sparse, clustered survey data.",
+  "howItWorks": "Survey clusters supply numerators, denominators and coordinates; environmental and socioeconomic rasters supply covariates; the spatial random effect captures residual correlation with estimated range and variance; prediction at grid cells yields posterior means and uncertainty, which can be aggregated to administrative units for planning.",
+  "whyItMatters": "Decisions about where to deliver interventions are made at district level, while surveys sample only a few hundred clusters nationally, so interpolation with quantified uncertainty is unavoidable.",
+  "example": "Malaria parasite prevalence surfaces are produced by combining survey cluster results with rainfall, temperature and land-cover covariates and a spatial random field.",
+  "industryIds": [
+    "industry-public-health",
+    "industry-government",
+    "industry-environmental-services"
+  ],
+  "relatedConceptIds": [
+    "concept-kriging",
+    "concept-small-area-estimation",
+    "concept-vectorial-capacity",
+    "concept-gaussian-process"
+  ],
+  "methodIds": [
+    "method-spatial-modeling",
+    "method-statistical-inference",
+    "method-uncertainty-quantification"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Geostatistical binomial model",
+    "latex": "Y_i \\sim \\mathrm{Binomial}(n_i, p_i), \\quad \\operatorname{logit}(p_i) = \\mathbf{x}_i^{\\top}\\boldsymbol{\\beta} + S(\\mathbf{s}_i) + Z_i",
+    "description": "Observed positives at a location follow a binomial distribution whose logit prevalence combines covariates, a spatially correlated Gaussian field and unstructured noise.",
+    "variables": [
+      {
+        "symbol": "Y_i",
+        "meaning": "positives among n_i tested at location s_i"
+      },
+      {
+        "symbol": "S(\\mathbf{s})",
+        "meaning": "spatial Gaussian process"
+      },
+      {
+        "symbol": "Z_i",
+        "meaning": "cluster-level nugget effect"
+      },
+      {
+        "symbol": "\\boldsymbol{\\beta}",
+        "meaning": "covariate coefficients"
+      }
+    ]
+  },
+  "limitations": "Predictions far from sampled locations rest almost entirely on covariates and the assumed covariance structure; preferential sampling of accessible or high-burden areas biases estimates; computational cost grows quickly with data volume unless approximations are used.",
+  "references": [
+    {
+      "title": "Model-based Geostatistics",
+      "authors": [
+        "Peter J. Diggle",
+        "Paulo J. Ribeiro Jr."
+      ],
+      "year": 2007,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "geostatistics",
+    "Matern covariance",
+    "INLA",
+    "prevalence mapping"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

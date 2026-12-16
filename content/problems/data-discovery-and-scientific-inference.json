@@ -1,0 +1,1971 @@
+[
+  {
+    "id": "problem-discover-mathematical-relationships-in-data",
+    "slug": "discover-mathematical-relationships-in-data",
+    "title": "Discover mathematical relationships in data",
+    "theme": "data-discovery-and-scientific-inference",
+    "description": "Sometimes the goal is not prediction but an interpretable formula: how one measured quantity depends on others. Symbolic regression and dimensional analysis search the space of expressions for compact relationships, trading accuracy against complexity and requiring care to avoid formulas that fit noise.",
+    "synonyms": [
+      "How do I find a formula that fits my data?",
+      "symbolic regression equation from data",
+      "interpretable model discovery data",
+      "dimensional analysis scaling law data",
+      "find scaling relationship variables",
+      "Pareto front accuracy complexity symbolic"
+    ],
+    "keywords": [
+      "symbolic regression",
+      "interpretability",
+      "scaling law",
+      "dimensional analysis",
+      "model complexity",
+      "expression search"
+    ],
+    "disciplineIds": [
+      "discipline-automated-scientific-discovery",
+      "discipline-computational-approximation-theory",
+      "discipline-symbolic-computation",
+      "discipline-statistical-learning",
+      "discipline-scientific-machine-learning"
+    ],
+    "methodIds": [
+      "method-symbolic-computation",
+      "method-evolutionary-computation",
+      "method-machine-learning",
+      "method-statistical-inference",
+      "method-mathematical-optimization"
+    ],
+    "approaches": [
+      "Reduce variables to dimensionless groups first with the Buckingham Pi theorem, which shrinks the search space and enforces physical consistency",
+      "Run symbolic regression with genetic programming or sparse regression over a chosen function library",
+      "Examine the accuracy-complexity Pareto front rather than taking the single best-fitting expression",
+      "Validate candidate formulas on held-out data and, where possible, on data from a different regime or experiment"
+    ],
+    "algorithms": [
+      "genetic programming over expression trees",
+      "sparse regression on a library of candidate terms",
+      "Buckingham Pi dimensional reduction",
+      "Pareto front analysis of accuracy versus expression complexity",
+      "bootstrap stability selection of recovered terms"
+    ],
+    "inputs": [
+      "Measurements of the dependent and candidate independent variables",
+      "units and dimensions for each variable",
+      "measurement uncertainty estimates",
+      "a defined function library or operator set",
+      "held-out data from a different regime where possible"
+    ],
+    "outputs": [
+      "Candidate closed-form expressions with fit statistics",
+      "accuracy-complexity Pareto front",
+      "dimensionless groups identified by dimensional analysis",
+      "stability of recovered terms across resamples",
+      "validation performance outside the training regime"
+    ],
+    "dataRequirements": "Needs variables measured over a wide enough range to constrain functional form, with units documented and noise characterized; symbolic regression is extremely sensitive to noise and to correlated predictors, so collinear inputs should be identified before searching.",
+    "toolIds": [
+      "tool-pysr",
+      "tool-sympy",
+      "tool-scikit-learn",
+      "tool-numpy",
+      "tool-pandas",
+      "tool-deap",
+      "tool-matplotlib"
+    ],
+    "metrics": [
+      "Held-out prediction error of candidate expressions",
+      "expression complexity measured in nodes or operators",
+      "stability of recovered terms across bootstrap resamples",
+      "performance on out-of-regime validation data",
+      "comparison against a black-box model's accuracy as an achievable bound"
+    ],
+    "limitations": [
+      "The search space of expressions is enormous, so results depend heavily on the operator library and search budget",
+      "Noisy data readily support overly complex expressions that fit nothing real",
+      "Correlated predictors mean several different formulas fit equally well, and the chosen one may be arbitrary",
+      "Interpretability is not correctness: a compact formula can be a coincidence of the sampled range",
+      "Symbolic regression finds associations, not mechanisms; a recovered formula is a hypothesis for testing"
+    ],
+    "exampleProject": "Generate data from a known physical relationship with added noise, recover it with symbolic regression at several noise levels to find where recovery breaks down, then apply the same pipeline to a real measured dataset and compare the Pareto front against a fitted black-box model.",
+    "alternatives": [
+      "Fitting a physically motivated parametric form chosen from domain theory",
+      "Generalized additive models when interpretable shape rather than a formula suffices",
+      "Black-box machine learning when prediction, not interpretation, is the goal"
+    ],
+    "industryIds": [
+      "industry-scientific-research",
+      "industry-materials-science",
+      "industry-pharmaceuticals",
+      "industry-energy",
+      "industry-education"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-discover-equations-from-data",
+    "slug": "discover-equations-from-data",
+    "title": "Discover governing equations from measured dynamics",
+    "theme": "data-discovery-and-scientific-inference",
+    "description": "Given time series or spatiotemporal measurements of a system, one can try to recover the differential equations that generated them. Sparse identification and related methods fit derivatives against a library of candidate terms, producing interpretable dynamical models whose validity depends critically on derivative estimation and sampling.",
+    "synonyms": [
+      "How do I find the differential equations behind my time series?",
+      "SINDy sparse identification nonlinear dynamics",
+      "data driven discovery of PDEs",
+      "learn governing equations from measurements",
+      "derivative estimation noisy time series",
+      "model discovery dynamical system"
+    ],
+    "keywords": [
+      "governing equations",
+      "sparse identification",
+      "dynamical system",
+      "derivative estimation",
+      "model discovery",
+      "parsimony"
+    ],
+    "disciplineIds": [
+      "discipline-automated-scientific-discovery",
+      "discipline-computational-dynamical-systems",
+      "discipline-scientific-machine-learning",
+      "discipline-computational-inference",
+      "discipline-computational-nonlinear-dynamics"
+    ],
+    "methodIds": [
+      "method-dynamical-systems",
+      "method-machine-learning",
+      "method-statistical-inference",
+      "method-differential-equations",
+      "method-inverse-problems"
+    ],
+    "approaches": [
+      "Estimate derivatives robustly with total-variation regularization or smoothing rather than finite differences on raw noisy data",
+      "Build a library of candidate terms informed by the physics, including polynomial, trigonometric and interaction terms",
+      "Solve for sparse coefficients with sequential thresholded least squares or sparse Bayesian regression",
+      "Validate by integrating the discovered equations forward and comparing trajectories, not just by coefficient fit"
+    ],
+    "algorithms": [
+      "sparse identification of nonlinear dynamics with sequential thresholding",
+      "total variation regularized differentiation",
+      "PDE identification on spatiotemporal data with spatial derivative libraries",
+      "weak-form and integral formulations to avoid explicit differentiation",
+      "Bayesian sparse regression for coefficient uncertainty"
+    ],
+    "inputs": [
+      "Time series or spatiotemporal measurements of state variables",
+      "sampling rate and measurement noise characterization",
+      "candidate term library informed by domain knowledge",
+      "control or forcing inputs if present",
+      "independent trajectories for validation"
+    ],
+    "outputs": [
+      "Discovered differential equations with sparse coefficients",
+      "coefficient uncertainty estimates",
+      "simulated trajectories from the discovered model compared with data",
+      "identification of which library terms were selected and rejected",
+      "assessment of whether all relevant states were measured"
+    ],
+    "dataRequirements": "Needs all dynamically relevant state variables measured at a sampling rate fast relative to the system's timescales; unmeasured states make the recovered equations wrong in uninterpretable ways, and derivative estimation from noisy data is usually the limiting factor.",
+    "toolIds": [
+      "tool-pysindy",
+      "tool-pysr",
+      "tool-scipy",
+      "tool-numpy",
+      "tool-sympy",
+      "tool-torchdiffeq",
+      "tool-matplotlib"
+    ],
+    "metrics": [
+      "Trajectory prediction error when the discovered model is integrated forward",
+      "coefficient recovery accuracy on synthetic systems with known equations",
+      "sparsity level versus prediction accuracy",
+      "stability of selected terms across noise realizations",
+      "performance on trajectories from different initial conditions"
+    ],
+    "limitations": [
+      "Derivative estimation from noisy data is the dominant error source and often dictates which terms are recovered",
+      "Missing state variables produce equations that fit the observed trajectory but have no physical meaning",
+      "The method can only recover terms present in the candidate library, and library choice embeds strong assumptions",
+      "Data from a single trajectory may not excite all dynamics, leaving terms unidentifiable",
+      "Recovered equations may be numerically unstable when integrated even though they fit the measured derivatives well"
+    ],
+    "exampleProject": "Simulate a chaotic system such as the Lorenz equations, add noise, recover the governing equations with sparse identification at several noise levels, document when recovery fails, then apply the same approach to a real measured oscillator and judge the result by forward integration against held-out data.",
+    "alternatives": [
+      "Fitting the parameters of a mechanistic model proposed from theory",
+      "Neural ordinary differential equations when interpretability is not required",
+      "Koopman and dynamic mode decomposition for linear representations of nonlinear dynamics"
+    ],
+    "industryIds": [
+      "industry-scientific-research",
+      "industry-energy",
+      "industry-industrial-manufacturing",
+      "industry-aerospace",
+      "industry-education"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-compare-scientific-hypotheses",
+    "slug": "compare-scientific-hypotheses",
+    "title": "Compare competing scientific hypotheses with data",
+    "theme": "data-discovery-and-scientific-inference",
+    "description": "Science advances by deciding which of several explanations the evidence supports. Model comparison formalizes this with likelihoods, information criteria, Bayes factors and predictive checks, each of which answers a slightly different question and can be misused in characteristic ways.",
+    "synonyms": [
+      "How do I decide which model best explains my data?",
+      "Bayesian model comparison Bayes factor",
+      "AIC BIC model selection explained",
+      "cross validation model comparison science",
+      "posterior predictive check model adequacy",
+      "nested model likelihood ratio test"
+    ],
+    "keywords": [
+      "model comparison",
+      "Bayes factor",
+      "information criteria",
+      "cross-validation",
+      "posterior predictive check",
+      "likelihood ratio"
+    ],
+    "disciplineIds": [
+      "discipline-computational-inference",
+      "discipline-bayesian-computation",
+      "discipline-computational-statistics",
+      "discipline-computational-epistemology",
+      "discipline-statistical-learning"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-monte-carlo-simulation",
+      "method-information-theory",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "State each hypothesis as a generative model with explicit likelihood and priors before looking at comparison statistics",
+      "Compare predictive performance with cross-validation or information criteria when prediction is the question",
+      "Compute Bayes factors or marginal likelihoods when the question is relative evidence, acknowledging prior sensitivity",
+      "Run posterior predictive checks: a model can win a comparison while fitting the data badly in absolute terms"
+    ],
+    "algorithms": [
+      "leave-one-out cross-validation with Pareto-smoothed importance sampling",
+      "Akaike and Bayesian information criteria",
+      "bridge sampling and nested sampling for marginal likelihoods",
+      "posterior predictive checking with test quantities",
+      "likelihood ratio tests for nested models"
+    ],
+    "inputs": [
+      "Data with a clear observation model",
+      "explicit formulations of each competing hypothesis",
+      "priors for parameters in Bayesian comparisons",
+      "held-out data or a cross-validation scheme",
+      "test quantities that would reveal relevant misfit"
+    ],
+    "outputs": [
+      "Relative evidence or predictive performance for each hypothesis",
+      "parameter estimates under each model",
+      "posterior predictive check results",
+      "sensitivity of the comparison to priors and to data subsets",
+      "an explicit statement of what the comparison does and does not establish"
+    ],
+    "dataRequirements": "Needs data that can actually discriminate between the hypotheses, which should be checked by simulating from each model before collecting or analyzing; small samples and models differing only in regions the data do not probe produce comparisons that reflect priors rather than evidence.",
+    "toolIds": [
+      "tool-pymc",
+      "tool-stan",
+      "tool-arviz",
+      "tool-numpyro",
+      "tool-r",
+      "tool-scipy",
+      "tool-statsmodels"
+    ],
+    "metrics": [
+      "Expected log predictive density differences with standard errors",
+      "Bayes factors with sensitivity analysis over priors",
+      "information criteria differences and their uncertainty",
+      "posterior predictive p-values for chosen test quantities",
+      "stability of model ranking under data resampling"
+    ],
+    "limitations": [
+      "Bayes factors can be dominated by prior choices on parameters that the data barely constrain",
+      "Information criteria compare models only as approximations and differ in what they estimate",
+      "Winning a comparison among a set of poor models says nothing about adequacy; absolute fit must be checked",
+      "Cross-validation assumes exchangeability that time series and spatial data violate",
+      "Comparing many models invites selection effects, and the selected model's parameter uncertainty is then understated"
+    ],
+    "exampleProject": "Fit two or three competing mechanistic models to the same experimental dataset, compare them by leave-one-out cross-validation and by Bayes factors, run posterior predictive checks on each, then demonstrate how the Bayes factor ranking changes under a plausible alternative prior.",
+    "alternatives": [
+      "Pre-registered experiments designed to discriminate between hypotheses directly",
+      "Nested model hypothesis testing where models are genuinely nested and assumptions hold",
+      "Model averaging when selecting a single model is not required"
+    ],
+    "industryIds": [
+      "industry-scientific-research",
+      "industry-pharmaceuticals",
+      "industry-education",
+      "industry-government",
+      "industry-healthcare"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-estimate-causal-effects-from-observational-data",
+    "slug": "estimate-causal-effects-from-observational-data",
+    "title": "Estimate causal effects without an experiment",
+    "theme": "data-discovery-and-scientific-inference",
+    "description": "Many important questions cannot be randomized, so causal claims must come from observational data plus assumptions. Causal inference makes those assumptions explicit with graphs and potential outcomes, then estimates effects by adjustment, instruments, differences-in-differences or discontinuities, with sensitivity analysis for what cannot be verified.",
+    "synonyms": [
+      "How do I know if X causes Y without a randomized trial?",
+      "causal inference observational data methods",
+      "propensity score matching adjustment",
+      "instrumental variable estimation",
+      "difference in differences parallel trends",
+      "sensitivity analysis unmeasured confounding"
+    ],
+    "keywords": [
+      "causal inference",
+      "confounding",
+      "propensity score",
+      "instrumental variable",
+      "difference-in-differences",
+      "sensitivity analysis"
+    ],
+    "disciplineIds": [
+      "discipline-computational-causal-inference",
+      "discipline-causal-artificial-intelligence",
+      "discipline-computational-statistics",
+      "discipline-computational-epidemiology",
+      "discipline-computational-econometrics"
+    ],
+    "methodIds": [
+      "method-causal-inference",
+      "method-statistical-inference",
+      "method-machine-learning",
+      "method-uncertainty-quantification",
+      "method-network-modeling"
+    ],
+    "approaches": [
+      "Draw the assumed causal graph and identify which variables must be adjusted for and which must not, such as colliders and mediators",
+      "Estimate effects by matching, weighting or doubly robust methods when conditional ignorability is plausible",
+      "Use instrumental variables, difference-in-differences or regression discontinuity when a credible source of exogenous variation exists",
+      "Quantify how strong unmeasured confounding would need to be to overturn the conclusion"
+    ],
+    "algorithms": [
+      "backdoor and front-door criteria for identification",
+      "propensity score matching, inverse probability weighting and doubly robust estimation",
+      "two-stage least squares instrumental variable estimation",
+      "difference-in-differences and synthetic control methods",
+      "E-value and bias-bound sensitivity analysis"
+    ],
+    "inputs": [
+      "Outcome, treatment and covariate data at the right unit of analysis",
+      "a defensible causal graph with justification for each assumption",
+      "candidate instruments or policy discontinuities",
+      "pre-treatment periods for parallel trends assessment",
+      "measurement quality information for key confounders"
+    ],
+    "outputs": [
+      "Estimated causal effects with confidence intervals",
+      "balance diagnostics after adjustment",
+      "identification assumptions stated explicitly with evidence for each",
+      "sensitivity analysis results",
+      "heterogeneous treatment effect estimates where supported"
+    ],
+    "dataRequirements": "Needs measurement of all confounders implied by the assumed graph, which is rarely achievable and should be stated rather than assumed; pre-treatment data are essential for difference-in-differences credibility, and instrument validity cannot be tested, only argued and probed.",
+    "toolIds": [
+      "tool-dowhy",
+      "tool-econml",
+      "tool-r",
+      "tool-statsmodels",
+      "tool-pymc",
+      "tool-scikit-learn",
+      "tool-pgmpy"
+    ],
+    "metrics": [
+      "Covariate balance after matching or weighting",
+      "placebo and pre-trend tests",
+      "instrument strength (first-stage F statistic)",
+      "E-value or bias bound required to nullify the effect",
+      "robustness across specifications and estimators"
+    ],
+    "limitations": [
+      "Identification rests on assumptions that data cannot verify, so conclusions are conditional on a causal model",
+      "Adjusting for the wrong variables, especially colliders and mediators, introduces bias rather than removing it",
+      "Weak instruments produce badly biased estimates with misleadingly tight intervals",
+      "Parallel trends is routinely asserted on the basis of a short pre-period and may fail precisely when policy responds to trends",
+      "Machine-learning-based estimators improve flexibility but do not weaken the identification assumptions"
+    ],
+    "exampleProject": "Using a public policy dataset, estimate an effect with propensity score weighting, with difference-in-differences including a pre-trend test, and with an instrumental variable if one is available, compare the three estimates, then report the E-value indicating how strong unmeasured confounding would have to be.",
+    "alternatives": [
+      "Randomized controlled trials or field experiments where feasible",
+      "Natural experiments with cleaner identification than general adjustment",
+      "Qualitative and mechanistic evidence on the pathway when effect estimation is not credible"
+    ],
+    "industryIds": [
+      "industry-healthcare",
+      "industry-government",
+      "industry-financial-services",
+      "industry-business-consulting",
+      "industry-public-health"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-quantify-uncertainty-in-model-predictions",
+    "slug": "quantify-uncertainty-in-model-predictions",
+    "title": "Quantify uncertainty in model predictions",
+    "theme": "data-discovery-and-scientific-inference",
+    "description": "A prediction without an honest uncertainty statement cannot support a decision. Uncertainty quantification separates variability in inputs from ignorance about the model, propagates both through to outputs, and tests whether the resulting intervals are calibrated against reality.",
+    "synonyms": [
+      "How confident should I be in my model's predictions?",
+      "uncertainty quantification methods simulation",
+      "aleatory epistemic uncertainty separation",
+      "Monte Carlo uncertainty propagation",
+      "polynomial chaos expansion uncertainty",
+      "prediction interval calibration check"
+    ],
+    "keywords": [
+      "uncertainty quantification",
+      "aleatory uncertainty",
+      "epistemic uncertainty",
+      "uncertainty propagation",
+      "calibration",
+      "sensitivity analysis"
+    ],
+    "disciplineIds": [
+      "discipline-uncertainty-quantification",
+      "discipline-computational-statistics",
+      "discipline-computational-inference",
+      "discipline-scientific-computing",
+      "discipline-computational-experimental-design"
+    ],
+    "methodIds": [
+      "method-uncertainty-quantification",
+      "method-monte-carlo-simulation",
+      "method-statistical-inference",
+      "method-model-reduction",
+      "method-verification-and-validation"
+    ],
+    "approaches": [
+      "Classify each uncertainty source as variability or lack of knowledge, since the two require different treatment and reporting",
+      "Propagate input uncertainty by Monte Carlo sampling, or with polynomial chaos and surrogates when the model is expensive",
+      "Include numerical and model-form uncertainty, not just parametric uncertainty, in the reported interval",
+      "Validate intervals against withheld observations, because a method that produces intervals is not thereby calibrated"
+    ],
+    "algorithms": [
+      "Monte Carlo and quasi-Monte Carlo propagation",
+      "generalized polynomial chaos expansion",
+      "Gaussian process surrogates with uncertainty for expensive models",
+      "Sobol variance decomposition for sensitivity",
+      "conformal prediction for distribution-free interval calibration"
+    ],
+    "inputs": [
+      "A model with identified uncertain inputs and their distributions",
+      "data informing those distributions, including correlations",
+      "numerical convergence information for the model",
+      "observations withheld for interval validation",
+      "a statement of the decision the prediction supports"
+    ],
+    "outputs": [
+      "Predictive distributions rather than point predictions",
+      "uncertainty intervals with stated coverage",
+      "sensitivity indices ranking contributing sources",
+      "decomposition of total uncertainty by source",
+      "calibration diagnostics against observations"
+    ],
+    "dataRequirements": "Needs justified distributions for uncertain inputs, including their correlation structure, and enough model evaluations for stable statistics; when inputs are correlated and treated as independent, propagated uncertainty is wrong in both directions depending on output sensitivity.",
+    "toolIds": [
+      "tool-openturns",
+      "tool-chaospy",
+      "tool-salib",
+      "tool-pymc",
+      "tool-scikit-learn",
+      "tool-numpy",
+      "tool-arviz"
+    ],
+    "metrics": [
+      "Empirical coverage of predictive intervals against withheld data",
+      "convergence of propagated statistics with sample size",
+      "Sobol indices and their confidence intervals",
+      "sharpness of intervals at a given coverage",
+      "proper scoring rules such as the continuous ranked probability score"
+    ],
+    "limitations": [
+      "Model-form uncertainty is usually the largest contributor and the hardest to quantify, so it is often simply omitted",
+      "Input distributions are frequently assumed rather than estimated, and independence assumptions are rarely justified",
+      "Intervals calibrated in-sample routinely fail out-of-sample, especially under distribution shift",
+      "Propagation through expensive models requires surrogates, which add their own unreported error",
+      "Reporting precise uncertainty numbers can create false confidence in the underlying model"
+    ],
+    "exampleProject": "Take a model with several uncertain inputs, propagate uncertainty with Monte Carlo and with polynomial chaos, compare the resulting predictive distributions and compute Sobol indices, then validate the intervals against withheld measurements and report empirical coverage versus nominal.",
+    "alternatives": [
+      "Deterministic worst-case and bounding analysis when distributions are unknown",
+      "Interval and fuzzy methods for deep uncertainty with no probabilistic basis",
+      "Scenario analysis when uncertainty is about structural futures rather than parameters"
+    ],
+    "industryIds": [
+      "industry-aerospace",
+      "industry-energy",
+      "industry-insurance",
+      "industry-government",
+      "industry-pharmaceuticals"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-calibrate-a-model-to-experimental-data",
+    "slug": "calibrate-a-model-to-experimental-data",
+    "title": "Calibrate a model's parameters to experimental data",
+    "theme": "data-discovery-and-scientific-inference",
+    "description": "Mechanistic models contain parameters that are not directly measurable and must be inferred from observations. Calibration poses this as an inverse problem, estimating parameters and their uncertainty while diagnosing which parameters the data can identify at all.",
+    "synonyms": [
+      "How do I fit my simulation to experimental measurements?",
+      "model calibration parameter estimation inverse",
+      "Bayesian calibration of computer models",
+      "identifiability analysis parameters model",
+      "profile likelihood parameter uncertainty",
+      "model discrepancy term calibration"
+    ],
+    "keywords": [
+      "model calibration",
+      "inverse problem",
+      "identifiability",
+      "profile likelihood",
+      "model discrepancy",
+      "parameter estimation"
+    ],
+    "disciplineIds": [
+      "discipline-computational-inference",
+      "discipline-uncertainty-quantification",
+      "discipline-bayesian-computation",
+      "discipline-computational-experimental-design",
+      "discipline-scientific-computing"
+    ],
+    "methodIds": [
+      "method-inverse-problems",
+      "method-statistical-inference",
+      "method-mathematical-optimization",
+      "method-uncertainty-quantification",
+      "method-monte-carlo-simulation"
+    ],
+    "approaches": [
+      "Check structural and practical identifiability before calibrating, so that unidentifiable parameters are fixed or reparameterized",
+      "Estimate parameters by maximum likelihood with profile-likelihood intervals, or by Bayesian posterior sampling",
+      "Include a model discrepancy term when the model is known to be imperfect, otherwise parameters absorb structural error",
+      "Validate on data not used in calibration, and report which predictions remain uncertain despite good fit"
+    ],
+    "algorithms": [
+      "profile likelihood for identifiability and confidence intervals",
+      "Markov chain Monte Carlo and sequential Monte Carlo posterior sampling",
+      "approximate Bayesian computation when likelihoods are intractable",
+      "Gaussian process model discrepancy following Kennedy-O'Hagan calibration",
+      "global optimization and multi-start local optimization for point estimates"
+    ],
+    "inputs": [
+      "Experimental measurements with documented uncertainty",
+      "the forward model with clearly defined parameters",
+      "prior knowledge or plausible ranges for parameters",
+      "experimental conditions matched to model inputs",
+      "independent data for validation"
+    ],
+    "outputs": [
+      "Parameter estimates with uncertainty intervals",
+      "identifiability diagnostics per parameter",
+      "posterior correlations revealing parameter trade-offs",
+      "calibrated model predictions with uncertainty",
+      "estimated model discrepancy where included"
+    ],
+    "dataRequirements": "Needs measurements with quantified uncertainty and experimental conditions recorded precisely enough to reproduce as model inputs; parameters are frequently unidentifiable from the available observables, which should be diagnosed before rather than discovered after extensive computation.",
+    "toolIds": [
+      "tool-pymc",
+      "tool-stan",
+      "tool-openturns",
+      "tool-scipy",
+      "tool-arviz",
+      "tool-numpyro",
+      "tool-optuna"
+    ],
+    "metrics": [
+      "Profile likelihood flatness indicating unidentifiable directions",
+      "posterior credible interval widths and parameter correlations",
+      "fit residual structure against measurement noise",
+      "prediction error on validation experiments",
+      "convergence diagnostics for sampling"
+    ],
+    "limitations": [
+      "Good fit with unidentifiable parameters is common and gives false confidence in the inferred values",
+      "Omitting model discrepancy makes parameters absorb structural error and biases them systematically",
+      "Measurement uncertainty is often undocumented, so the likelihood is misspecified from the start",
+      "Calibrated parameters may lose physical meaning even when they produce accurate predictions",
+      "Validating on data from the same experimental regime overstates predictive capability outside it"
+    ],
+    "exampleProject": "Calibrate a small mechanistic model, such as a two-compartment kinetic model, to published measurements by both profile likelihood and Bayesian sampling, show which parameters are unidentifiable from the available observables, then add a discrepancy term and report how the parameter estimates shift.",
+    "alternatives": [
+      "Direct measurement of parameters in dedicated experiments where possible",
+      "Hierarchical calibration across multiple experiments to share information",
+      "Reparameterization to identifiable combinations when individual parameters cannot be recovered"
+    ],
+    "industryIds": [
+      "industry-pharmaceuticals",
+      "industry-aerospace",
+      "industry-energy",
+      "industry-materials-science",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-design-experiments-efficiently",
+    "slug": "design-experiments-efficiently",
+    "title": "Design experiments to learn the most per run",
+    "theme": "data-discovery-and-scientific-inference",
+    "description": "When each experiment is expensive, which conditions to test matters more than how many. Optimal experimental design and active learning choose settings that maximize expected information about the parameters or models of interest, adapting as results arrive.",
+    "synonyms": [
+      "How do I choose which experiments to run?",
+      "optimal experimental design D-optimal",
+      "active learning experiment selection",
+      "Bayesian experimental design information gain",
+      "design of experiments factorial screening",
+      "sequential design adaptive experiments"
+    ],
+    "keywords": [
+      "experimental design",
+      "D-optimality",
+      "active learning",
+      "expected information gain",
+      "screening design",
+      "sequential design"
+    ],
+    "disciplineIds": [
+      "discipline-computational-experimental-design",
+      "discipline-bayesian-computation",
+      "discipline-automated-scientific-discovery",
+      "discipline-computational-statistics",
+      "discipline-machine-learning"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-statistical-inference",
+      "method-uncertainty-quantification",
+      "method-machine-learning",
+      "method-monte-carlo-simulation"
+    ],
+    "approaches": [
+      "Use factorial and fractional factorial screening designs first to identify which factors matter at all",
+      "Construct model-based optimal designs, such as D- or A-optimal, once a model form is assumed",
+      "Use Bayesian design maximizing expected information gain when prior knowledge and nonlinear models are involved",
+      "Run designs sequentially, updating the model after each batch, while reserving some runs for validation rather than optimization"
+    ],
+    "algorithms": [
+      "D-, A- and I-optimality criteria with exchange algorithms",
+      "expected information gain estimation by nested Monte Carlo",
+      "Bayesian optimization with acquisition functions for optimization-oriented campaigns",
+      "fractional factorial and definitive screening designs",
+      "space-filling designs for surrogate building"
+    ],
+    "inputs": [
+      "Candidate experimental conditions and their feasibility constraints",
+      "a model relating conditions to outcomes, even if approximate",
+      "prior parameter knowledge and uncertainty",
+      "measurement noise characteristics",
+      "cost and time per experiment"
+    ],
+    "outputs": [
+      "A ranked set of experimental conditions to run",
+      "expected reduction in parameter or model uncertainty",
+      "sequential design plans with stopping criteria",
+      "comparison of candidate designs by information criteria",
+      "post-experiment updated parameter estimates"
+    ],
+    "dataRequirements": "Needs a model, however approximate, linking conditions to outcomes, plus realistic noise estimates and cost constraints; optimal designs are optimal for the assumed model, so robustness to model misspecification should be checked before committing a whole campaign.",
+    "toolIds": [
+      "tool-openturns",
+      "tool-optuna",
+      "tool-scikit-learn",
+      "tool-pymc",
+      "tool-r",
+      "tool-salib",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "Expected and realized reduction in parameter uncertainty per experiment",
+      "design efficiency relative to a reference design",
+      "number of experiments to reach a target precision",
+      "predictive accuracy achieved per unit cost",
+      "robustness of the design under alternative model assumptions"
+    ],
+    "limitations": [
+      "Designs optimal for one model can be poor for another, and the model is usually not known in advance",
+      "Expected information gain is expensive to estimate and the estimator itself is biased for small sample sizes",
+      "Sequential designs create dependence that complicates later statistical inference",
+      "Practical constraints such as batch structure and factor-change cost are often ignored in textbook designs",
+      "Optimizing purely for information can leave no runs for model checking, which is how misspecification is caught"
+    ],
+    "exampleProject": "Compare a factorial design, a D-optimal design and a sequential Bayesian design for estimating the parameters of a nonlinear kinetic model under a fixed experiment budget, using simulated experiments, and report the parameter uncertainty achieved by each and how each degrades when the true model differs from the assumed one.",
+    "alternatives": [
+      "Standard factorial and response surface designs from design-of-experiments practice",
+      "Exhaustive screening when experiments are cheap and fast",
+      "Expert-chosen conditions based on domain understanding, which often performs surprisingly well"
+    ],
+    "industryIds": [
+      "industry-pharmaceuticals",
+      "industry-chemicals",
+      "industry-materials-science",
+      "industry-industrial-manufacturing",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-detect-anomalies-in-scientific-data",
+    "slug": "detect-anomalies-in-scientific-data",
+    "title": "Detect anomalies and errors in scientific data",
+    "theme": "data-discovery-and-scientific-inference",
+    "description": "Instruments fail, samples get swapped and rare events hide in large datasets. Anomaly detection distinguishes measurement artifacts from genuine discoveries, using statistical, distance-based and reconstruction-based methods combined with domain checks on what a physically possible value looks like.",
+    "synonyms": [
+      "How do I find outliers and bad data in my dataset?",
+      "anomaly detection methods comparison",
+      "outlier detection high dimensional data",
+      "sensor fault detection time series",
+      "novelty detection rare events science",
+      "data quality control automated checks"
+    ],
+    "keywords": [
+      "anomaly detection",
+      "outlier",
+      "novelty detection",
+      "data quality",
+      "instrument fault",
+      "contamination rate"
+    ],
+    "disciplineIds": [
+      "discipline-computational-anomaly-detection",
+      "discipline-computational-statistics",
+      "discipline-statistical-learning",
+      "discipline-computational-inference",
+      "discipline-environmental-informatics"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-statistical-inference",
+      "method-signal-processing",
+      "method-time-series-modeling",
+      "method-information-theory"
+    ],
+    "approaches": [
+      "Start with physically motivated range, consistency and mass-balance checks before any statistical method",
+      "Apply distance- and density-based detectors for tabular data and reconstruction-based methods for high-dimensional data",
+      "Model temporal and spatial structure explicitly, since context determines whether a value is anomalous",
+      "Triage flagged points by whether they are instrument faults, data handling errors or genuine rare events, each needing different action"
+    ],
+    "algorithms": [
+      "isolation forest and local outlier factor",
+      "robust covariance and Mahalanobis distance methods",
+      "autoencoder reconstruction error and one-class support vector machines",
+      "seasonal decomposition with residual thresholds for time series",
+      "control charts and change-point detection"
+    ],
+    "inputs": [
+      "The dataset with full provenance and instrument metadata",
+      "physically plausible ranges and relationships between variables",
+      "maintenance, calibration and processing logs",
+      "labeled examples of known faults if available",
+      "an estimate of the expected contamination rate"
+    ],
+    "outputs": [
+      "Flagged anomalous records with scores and explanations",
+      "classification of anomalies by probable cause",
+      "cleaned dataset with documented exclusions",
+      "automated quality control rules for future data",
+      "estimates of how much real signal might be removed"
+    ],
+    "dataRequirements": "Needs provenance and instrument metadata to distinguish faults from real variation, plus maintenance logs that explain when something changed; labeled anomalies are usually scarce, so methods must be evaluated by expert review of flagged cases rather than by accuracy alone.",
+    "toolIds": [
+      "tool-pyod",
+      "tool-scikit-learn",
+      "tool-pandas",
+      "tool-sktime",
+      "tool-statsmodels",
+      "tool-numpy",
+      "tool-xarray"
+    ],
+    "metrics": [
+      "Precision of flagged anomalies on expert-reviewed samples",
+      "detection rate on injected synthetic faults",
+      "false positive rate at the operating threshold",
+      "stability of flags across method choices",
+      "amount of genuine variation removed in cleaning"
+    ],
+    "limitations": [
+      "Anomaly is defined relative to a model of normal, so results depend entirely on that model",
+      "Without labels, detector performance cannot be measured directly and must be assessed by expensive expert review",
+      "Aggressive cleaning removes the rare events that are sometimes the scientific point of the dataset",
+      "Gradual instrument drift is not detected by point-anomaly methods but corrupts everything downstream",
+      "Automated quality control rules become stale as instruments and processing pipelines change"
+    ],
+    "exampleProject": "Take a public environmental sensor dataset, implement range and consistency checks plus an isolation forest and a seasonal residual method, inject synthetic faults of several types to measure detection rates, then review the flagged real records and classify them as faults, processing errors or genuine events.",
+    "alternatives": [
+      "Manual expert inspection and plotting, which remains highly effective at small scale",
+      "Redundant instrumentation and cross-sensor comparison",
+      "Physical and mass-balance constraints encoded as hard validation rules"
+    ],
+    "industryIds": [
+      "industry-scientific-research",
+      "industry-environmental-services",
+      "industry-industrial-manufacturing",
+      "industry-data-centers",
+      "industry-weather-forecasting"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-make-research-computationally-reproducible",
+    "slug": "make-research-computationally-reproducible",
+    "title": "Make computational research reproducible",
+    "theme": "data-discovery-and-scientific-inference",
+    "description": "Results that cannot be regenerated cannot be checked or built upon. Reproducible research practice combines version control, pinned environments, workflow managers and provenance tracking so that a figure can be traced to the exact code, data and parameters that produced it.",
+    "synonyms": [
+      "How do I make my analysis reproducible?",
+      "reproducible research workflow tools",
+      "computational provenance tracking",
+      "pinned environment container research code",
+      "workflow manager snakemake nextflow",
+      "reproducibility crisis computational"
+    ],
+    "keywords": [
+      "reproducibility",
+      "provenance",
+      "workflow management",
+      "environment pinning",
+      "version control",
+      "research software"
+    ],
+    "disciplineIds": [
+      "discipline-scientific-computing",
+      "discipline-computational-epistemology",
+      "discipline-high-performance-computing",
+      "discipline-computational-bibliometrics",
+      "discipline-algorithm-engineering"
+    ],
+    "methodIds": [
+      "method-verification-and-validation",
+      "method-knowledge-representation",
+      "method-process-mining",
+      "method-statistical-inference"
+    ],
+    "approaches": [
+      "Put code and analysis configuration under version control, with data referenced by checksum rather than copied around",
+      "Pin the computational environment explicitly with lockfiles or containers so that dependency versions are recoverable",
+      "Express the analysis as a workflow with declared inputs and outputs so it can be re-executed end to end",
+      "Record provenance for every published figure and table, including random seeds and parameter values"
+    ],
+    "algorithms": [
+      "content-addressed data referencing by cryptographic hash",
+      "workflow directed acyclic graph execution with caching",
+      "container and lockfile-based environment capture",
+      "automated testing of analysis code including regression tests on outputs",
+      "provenance capture linking outputs to code versions and inputs"
+    ],
+    "inputs": [
+      "Analysis code and its dependency specification",
+      "raw data with stable identifiers and licenses",
+      "parameter and configuration files",
+      "computational environment details including hardware where relevant",
+      "the target outputs: figures, tables and reported numbers"
+    ],
+    "outputs": [
+      "A re-executable workflow producing the published outputs",
+      "pinned environment specifications",
+      "provenance records mapping outputs to inputs and code versions",
+      "automated tests guarding against silent changes",
+      "an archived, citable release of code and data"
+    ],
+    "dataRequirements": "Needs data that can be referenced stably and legally shared or at least described, plus a complete dependency specification; undocumented manual steps, interactive edits and unpinned package versions are the usual reasons an analysis cannot be re-run even by its author.",
+    "toolIds": [
+      "tool-snakemake",
+      "tool-nextflow",
+      "tool-jupyter",
+      "tool-python",
+      "tool-duckdb",
+      "tool-hdf5",
+      "tool-apache-arrow"
+    ],
+    "metrics": [
+      "Whether a clean-environment re-run reproduces published numbers exactly or within tolerance",
+      "fraction of outputs with complete provenance records",
+      "time for a new user to reproduce results",
+      "test coverage of analysis code",
+      "number of unpinned dependencies"
+    ],
+    "limitations": [
+      "Numerical results can differ across hardware, compilers and library versions even when code is unchanged",
+      "Restricted data cannot be shared, so reproducibility is partial and must be described honestly",
+      "Containers capture software but not the behavior of external services and databases that change over time",
+      "Reproducibility is not correctness: a reproducible analysis can be reproducibly wrong",
+      "Effort spent on infrastructure competes with research time and is rarely rewarded by publication incentives"
+    ],
+    "exampleProject": "Take an existing analysis script, refactor it into a workflow with declared inputs and outputs, pin the environment, add a regression test on one published figure's underlying numbers, then verify that a fresh clone in a clean environment reproduces every figure and report any numerical differences.",
+    "alternatives": [
+      "Detailed methods documentation and code appendices without automated re-execution",
+      "Independent reimplementation by another group as a stronger but costlier check",
+      "Preregistration and data sharing to support replication rather than reproduction"
+    ],
+    "industryIds": [
+      "industry-scientific-research",
+      "industry-education",
+      "industry-software-engineering",
+      "industry-pharmaceuticals",
+      "industry-government"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-synthesize-evidence-from-the-literature",
+    "slug": "synthesize-evidence-from-the-literature",
+    "title": "Find and synthesize evidence across many studies",
+    "theme": "data-discovery-and-scientific-inference",
+    "description": "Individual studies rarely settle a question. Systematic review and meta-analysis combine results across studies, estimating pooled effects and heterogeneity, while bibliometric and text-mining methods help navigate literatures too large to read exhaustively.",
+    "synonyms": [
+      "How do I combine results from many studies?",
+      "meta analysis random effects model",
+      "systematic review screening automation",
+      "publication bias funnel plot test",
+      "evidence synthesis heterogeneity",
+      "literature mapping bibliometric analysis"
+    ],
+    "keywords": [
+      "meta-analysis",
+      "systematic review",
+      "heterogeneity",
+      "publication bias",
+      "effect size",
+      "evidence synthesis"
+    ],
+    "disciplineIds": [
+      "discipline-computational-bibliometrics",
+      "discipline-computational-scientometrics",
+      "discipline-computational-statistics",
+      "discipline-information-retrieval",
+      "discipline-computational-inference"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-machine-learning",
+      "method-information-theory",
+      "method-network-modeling",
+      "method-knowledge-representation"
+    ],
+    "approaches": [
+      "Define inclusion criteria and search strategy in advance, documenting the screening process for transparency",
+      "Extract comparable effect sizes with their variances, converting between measures carefully",
+      "Pool with random-effects models and quantify heterogeneity rather than reporting a single pooled number",
+      "Assess publication bias and small-study effects, and run leave-one-out and subgroup sensitivity analyses"
+    ],
+    "algorithms": [
+      "random-effects meta-analysis with restricted maximum likelihood estimation",
+      "meta-regression on study-level covariates",
+      "funnel plot asymmetry tests and selection models for publication bias",
+      "network meta-analysis for indirect comparisons",
+      "active learning for abstract screening prioritization"
+    ],
+    "inputs": [
+      "Search results from multiple bibliographic databases",
+      "full texts for eligibility assessment",
+      "extracted effect sizes, variances and study characteristics",
+      "risk-of-bias assessments per study",
+      "protocol with pre-specified analysis plan"
+    ],
+    "outputs": [
+      "Pooled effect estimates with confidence and prediction intervals",
+      "heterogeneity statistics and their interpretation",
+      "publication bias assessments",
+      "subgroup and meta-regression findings",
+      "a transparent record of study selection"
+    ],
+    "dataRequirements": "Needs comparable outcome definitions across studies and enough reported statistics to compute effect sizes and variances; selective outcome reporting and missing variances are pervasive, and unpublished results cannot be recovered by any statistical adjustment.",
+    "toolIds": [
+      "tool-r",
+      "tool-pymc",
+      "tool-statsmodels",
+      "tool-spacy",
+      "tool-hugging-face-transformers",
+      "tool-pandas",
+      "tool-scikit-learn"
+    ],
+    "metrics": [
+      "Pooled effect size with confidence and prediction intervals",
+      "heterogeneity measures and between-study variance estimates",
+      "funnel plot asymmetry test results",
+      "screening recall against a hand-checked sample",
+      "robustness of conclusions in leave-one-out analyses"
+    ],
+    "limitations": [
+      "Publication bias means the published record is a biased sample, and corrections rely on untestable assumptions",
+      "Pooling heterogeneous studies can produce an average effect that applies to no real population",
+      "Study quality varies and weighting by precision gives large weight to large but biased studies",
+      "Automated screening tools can miss relevant studies in ways that are hard to detect without manual checks",
+      "Citation-based measures reflect attention and field norms, not reliability of findings"
+    ],
+    "exampleProject": "Reproduce a published meta-analysis from the reported study-level data, compare fixed and random effects estimates, quantify heterogeneity, run a funnel plot asymmetry test and a leave-one-out analysis, then test an automated screening classifier against the original inclusion decisions and report its recall.",
+    "alternatives": [
+      "Narrative and scoping reviews when quantitative pooling is inappropriate",
+      "Individual participant data meta-analysis, which is stronger but far harder to assemble",
+      "Prospective meta-analysis planned across studies before results are known"
+    ],
+    "industryIds": [
+      "industry-scientific-research",
+      "industry-healthcare",
+      "industry-pharmaceuticals",
+      "industry-education",
+      "industry-government"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-make-sense-of-high-dimensional-data",
+    "slug": "make-sense-of-high-dimensional-data",
+    "title": "Make sense of high-dimensional measurements",
+    "theme": "data-discovery-and-scientific-inference",
+    "description": "Modern instruments measure thousands of variables per sample, and intuition fails in such spaces. Dimensionality reduction, manifold learning and topological methods reveal structure, but each imposes assumptions, and the resulting pictures are easy to over-interpret.",
+    "synonyms": [
+      "How do I visualize and interpret high dimensional data?",
+      "dimensionality reduction PCA UMAP comparison",
+      "manifold learning structure discovery",
+      "curse of dimensionality distance concentration",
+      "topological data analysis persistent homology",
+      "clustering high dimensional data pitfalls"
+    ],
+    "keywords": [
+      "dimensionality reduction",
+      "manifold learning",
+      "curse of dimensionality",
+      "persistent homology",
+      "embedding",
+      "structure discovery"
+    ],
+    "disciplineIds": [
+      "discipline-statistical-learning",
+      "discipline-computational-topology",
+      "discipline-computational-statistics",
+      "discipline-computational-inference",
+      "discipline-machine-learning"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-topological-data-analysis",
+      "method-linear-algebra",
+      "method-statistical-inference",
+      "method-information-theory"
+    ],
+    "approaches": [
+      "Begin with linear methods such as principal component analysis, which are interpretable and reveal how much variance structure exists",
+      "Use nonlinear embeddings for exploration, treating them as views rather than measurements of distance",
+      "Apply persistent homology when the question concerns shape features such as loops and connected components",
+      "Validate any discovered structure by resampling, by independent data, and by checking it is not driven by batch variables"
+    ],
+    "algorithms": [
+      "principal component analysis and factor analysis",
+      "UMAP and t-distributed stochastic neighbor embedding",
+      "diffusion maps and spectral embedding",
+      "persistent homology with barcodes and persistence diagrams",
+      "random projection and intrinsic dimension estimation"
+    ],
+    "inputs": [
+      "A sample-by-feature matrix with documented preprocessing",
+      "batch, site and technical covariates",
+      "feature scaling and normalization decisions",
+      "replicate samples to assess reproducibility",
+      "labels or outcomes for external validation if available"
+    ],
+    "outputs": [
+      "Low-dimensional embeddings and loadings",
+      "estimated intrinsic dimension",
+      "identified clusters or trajectories with stability measures",
+      "topological features with persistence",
+      "diagnosis of whether structure reflects biology or batch effects"
+    ],
+    "dataRequirements": "Needs documented preprocessing and complete technical metadata, because scaling choices and batch variables dominate embeddings; replicates are needed to distinguish reproducible structure from noise, and sample sizes must be large relative to the intrinsic dimension for any structure claim.",
+    "toolIds": [
+      "tool-scikit-learn",
+      "tool-giotto-tda",
+      "tool-ripser",
+      "tool-gudhi",
+      "tool-numpy",
+      "tool-plotly",
+      "tool-pandas"
+    ],
+    "metrics": [
+      "Variance explained by leading components",
+      "stability of embeddings and clusters under resampling",
+      "agreement of structure across independent datasets",
+      "persistence of topological features relative to noise",
+      "association of embedding coordinates with technical covariates"
+    ],
+    "limitations": [
+      "Distances concentrate in high dimensions, so neighborhood-based methods can be nearly meaningless without preprocessing",
+      "Nonlinear embeddings distort global distances and cluster sizes, and their layouts are not quantitatively interpretable",
+      "Embedding results change substantially with hyperparameters such as perplexity or neighbor count",
+      "Apparent clusters frequently correspond to batches, sequencing depth or other technical factors",
+      "Persistent homology is sensitive to noise and outliers and requires careful choice of filtration and metric"
+    ],
+    "exampleProject": "Take a high-dimensional biological or sensor dataset, compare principal component analysis against two nonlinear embeddings under several hyperparameter settings, test whether the apparent clusters correlate with technical covariates, then compute persistent homology to check whether the data contain a loop structure that the embeddings suggest.",
+    "alternatives": [
+      "Supervised modeling when a clear outcome exists and structure discovery is not the goal",
+      "Domain-driven feature selection to reduce dimensions by knowledge rather than algorithm",
+      "Designed experiments that vary few factors instead of measuring everything"
+    ],
+    "industryIds": [
+      "industry-biotechnology",
+      "industry-healthcare",
+      "industry-scientific-research",
+      "industry-artificial-intelligence",
+      "industry-materials-science"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-build-a-scientific-knowledge-graph",
+    "slug": "build-a-scientific-knowledge-graph",
+    "title": "Build a knowledge graph of scientific facts",
+    "theme": "data-discovery-and-scientific-inference",
+    "description": "Scientific knowledge is scattered across papers, databases and ontologies with inconsistent terminology. Knowledge graphs integrate entities and relationships under a shared schema, enabling queries, consistency checking and inference across sources that otherwise cannot be combined.",
+    "synonyms": [
+      "How do I build a knowledge graph from scientific data?",
+      "scientific knowledge graph construction",
+      "ontology design for research data",
+      "entity resolution across databases",
+      "SPARQL query biomedical knowledge graph",
+      "linked data FAIR integration"
+    ],
+    "keywords": [
+      "knowledge graph",
+      "ontology",
+      "entity resolution",
+      "RDF",
+      "semantic integration",
+      "reasoning"
+    ],
+    "disciplineIds": [
+      "discipline-knowledge-graph-computation",
+      "discipline-computational-ontology",
+      "discipline-computational-knowledge-representation",
+      "discipline-computational-semantics",
+      "discipline-information-retrieval"
+    ],
+    "methodIds": [
+      "method-knowledge-representation",
+      "method-network-modeling",
+      "method-machine-learning",
+      "method-information-theory",
+      "method-constraint-programming"
+    ],
+    "approaches": [
+      "Define or reuse an ontology with explicit classes, relations and constraints rather than inventing ad hoc predicates",
+      "Map source records onto the schema, resolving entities across databases with identifier crosswalks and similarity matching",
+      "Load into a graph store and expose structured queries, with provenance recorded for every assertion",
+      "Apply reasoning and constraint checking to surface contradictions, and treat them as data quality findings"
+    ],
+    "algorithms": [
+      "ontology engineering with description logic constructs",
+      "entity resolution by blocking and probabilistic record linkage",
+      "RDF and property graph modeling with provenance annotation",
+      "SPARQL and Cypher query processing",
+      "knowledge graph embedding for link prediction"
+    ],
+    "inputs": [
+      "Source databases, literature extractions and curated datasets",
+      "existing ontologies and controlled vocabularies for the domain",
+      "identifier mappings between sources",
+      "provenance metadata for each source",
+      "competency questions the graph must answer"
+    ],
+    "outputs": [
+      "An integrated graph with typed entities and relations",
+      "resolved entity mappings across sources",
+      "query interfaces answering the competency questions",
+      "consistency and constraint violation reports",
+      "provenance for every asserted fact"
+    ],
+    "dataRequirements": "Needs source data with stable identifiers and licenses permitting integration, plus domain ontologies to reuse; identifier ambiguity, especially for genes, chemicals and institutions, is the main technical obstacle, and provenance must be captured at load time rather than reconstructed later.",
+    "toolIds": [
+      "tool-neo4j",
+      "tool-rdflib",
+      "tool-apache-jena",
+      "tool-protege",
+      "tool-owlready2",
+      "tool-sparqlwrapper",
+      "tool-duckdb"
+    ],
+    "metrics": [
+      "Coverage of competency questions answerable by query",
+      "entity resolution precision and recall against a gold standard",
+      "constraint violation counts after loading",
+      "query performance at target scale",
+      "proportion of assertions with complete provenance"
+    ],
+    "limitations": [
+      "Ontology design decisions embed contestable commitments about how a domain is carved up",
+      "Entity resolution errors silently merge or split entities, and the errors propagate into every downstream query",
+      "Literature-extracted assertions carry the extractor's error rate and the publication record's biases",
+      "Graphs become stale as sources update, and incremental synchronization is harder than initial loading",
+      "Reasoning over large graphs is computationally expensive and often disabled in practice, leaving inconsistencies latent"
+    ],
+    "exampleProject": "Integrate two public biomedical datasets into a knowledge graph with a reused ontology, resolve entities across them with identifier mappings and string matching, evaluate resolution against a hand-checked sample, then answer a set of competency questions and report which required reasoning beyond stored facts.",
+    "alternatives": [
+      "Relational data warehouses when the schema is stable and queries are known in advance",
+      "Federated querying across source APIs without materializing a combined graph",
+      "Curated reference databases maintained by domain experts"
+    ],
+    "industryIds": [
+      "industry-scientific-research",
+      "industry-pharmaceuticals",
+      "industry-biotechnology",
+      "industry-enterprise-technology",
+      "industry-government"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-extract-structured-data-from-scientific-text",
+    "slug": "extract-structured-data-from-scientific-text",
+    "title": "Extract structured data from scientific text",
+    "theme": "data-discovery-and-scientific-inference",
+    "description": "Most experimental results remain locked in prose, tables and figures. Information extraction pipelines locate entities, relations and measured values in papers and reports, converting them into databases that support screening, meta-analysis and model training.",
+    "synonyms": [
+      "How do I extract data from papers automatically?",
+      "scientific information extraction NLP",
+      "named entity recognition chemistry biomedical",
+      "relation extraction from literature",
+      "table extraction from PDF papers",
+      "text mining measured values corpus"
+    ],
+    "keywords": [
+      "information extraction",
+      "named entity recognition",
+      "relation extraction",
+      "table parsing",
+      "text mining",
+      "annotation"
+    ],
+    "disciplineIds": [
+      "discipline-computational-semantics",
+      "discipline-information-retrieval",
+      "discipline-cheminformatics",
+      "discipline-biomedical-informatics",
+      "discipline-computational-linguistics"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-knowledge-representation",
+      "method-statistical-inference",
+      "method-information-theory"
+    ],
+    "approaches": [
+      "Build a precise annotation schema and hand-annotate a validation set before building any extraction model",
+      "Recognize entities with domain-adapted models, then extract relations and attach units and conditions to measured values",
+      "Parse tables and supplementary files explicitly, since much quantitative data never appears in body text",
+      "Evaluate end to end against hand-curated records, and report precision and recall separately because their costs differ"
+    ],
+    "algorithms": [
+      "transformer-based sequence labeling for entity recognition",
+      "relation extraction with span-pair classification",
+      "rule-based and learned unit and quantity normalization",
+      "table structure recognition and cell role classification",
+      "entity linking to ontology identifiers"
+    ],
+    "inputs": [
+      "A corpus of full-text documents with figures and supplementary material",
+      "a hand-annotated gold standard subset",
+      "domain ontologies and lexicons for linking",
+      "unit and measurement conventions for the field",
+      "licensing and text-mining permissions for the corpus"
+    ],
+    "outputs": [
+      "Structured records of entities, relations and measured values",
+      "entity links to ontology identifiers",
+      "extraction confidence scores and provenance to source spans",
+      "evaluation reports by entity and relation type",
+      "curation queues for low-confidence extractions"
+    ],
+    "dataRequirements": "Needs legal access to full texts including supplementary files, plus a hand-annotated gold standard of adequate size; publisher restrictions and PDF layout are the main practical obstacles, and inter-annotator agreement must be measured before model performance means anything.",
+    "toolIds": [
+      "tool-spacy",
+      "tool-hugging-face-transformers",
+      "tool-nltk",
+      "tool-rdkit",
+      "tool-pandas",
+      "tool-scikit-learn",
+      "tool-python"
+    ],
+    "metrics": [
+      "Precision, recall and F1 by entity and relation type",
+      "inter-annotator agreement on the gold standard",
+      "end-to-end accuracy against curated database records",
+      "coverage of documents successfully parsed",
+      "curation effort saved relative to manual extraction"
+    ],
+    "limitations": [
+      "Scientific prose is ambiguous about conditions and provenance, so extracted values often lack the context needed to use them",
+      "Models trained on one subfield's writing conventions transfer poorly to another",
+      "Tables and figures hold much of the data and remain hard to parse reliably",
+      "Extraction reproduces the literature's biases, including selective reporting of positive results",
+      "High-confidence extraction errors are worse than missing data because they enter databases unchallenged"
+    ],
+    "exampleProject": "Annotate a sample of papers for a specific measurement type with a documented schema, measure inter-annotator agreement, fine-tune an entity and relation extraction model, then evaluate it against a curated reference database and report where errors come from: recognition, linking, or unit normalization.",
+    "alternatives": [
+      "Manual curation by domain experts, still the standard for high-value databases",
+      "Author-supplied structured data deposition at submission time",
+      "Community annotation platforms combining automated prefill with expert review"
+    ],
+    "industryIds": [
+      "industry-pharmaceuticals",
+      "industry-biotechnology",
+      "industry-scientific-research",
+      "industry-legal-services",
+      "industry-enterprise-technology"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-handle-missing-and-censored-data",
+    "slug": "handle-missing-and-censored-data",
+    "title": "Handle missing and censored measurements",
+    "theme": "data-discovery-and-scientific-inference",
+    "description": "Real datasets have gaps, detection limits and dropouts, and deleting incomplete records usually biases results. Principled handling requires reasoning about why data are missing and using imputation, censored-likelihood or selection models accordingly.",
+    "synonyms": [
+      "What do I do about missing data in my analysis?",
+      "multiple imputation missing data",
+      "missing not at random sensitivity",
+      "left censored data detection limit",
+      "survival analysis censoring methods",
+      "complete case analysis bias"
+    ],
+    "keywords": [
+      "missing data",
+      "multiple imputation",
+      "missing at random",
+      "censoring",
+      "detection limit",
+      "selection bias"
+    ],
+    "disciplineIds": [
+      "discipline-computational-statistics",
+      "discipline-computational-inference",
+      "discipline-bayesian-computation",
+      "discipline-biomedical-informatics",
+      "discipline-computational-epidemiology"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-monte-carlo-simulation",
+      "method-uncertainty-quantification",
+      "method-causal-inference",
+      "method-machine-learning"
+    ],
+    "approaches": [
+      "Diagnose the missingness mechanism by examining patterns and relationships with observed variables, and document what is assumed",
+      "Use multiple imputation with an imputation model at least as rich as the analysis model, then pool with appropriate rules",
+      "For censored measurements, use likelihoods that account for the censoring rather than substituting half the detection limit",
+      "Run sensitivity analyses for data missing not at random, because that assumption cannot be tested from the data"
+    ],
+    "algorithms": [
+      "multiple imputation by chained equations with Rubin's pooling rules",
+      "full information maximum likelihood estimation",
+      "Tobit and censored regression likelihoods",
+      "inverse probability weighting for dropout",
+      "pattern mixture and selection models for sensitivity analysis"
+    ],
+    "inputs": [
+      "Data with explicit missingness indicators rather than silent blanks",
+      "auxiliary variables predictive of missingness and of outcomes",
+      "detection limits and assay characteristics for censored measurements",
+      "dropout and follow-up records for longitudinal data",
+      "documentation of collection procedure"
+    ],
+    "outputs": [
+      "Analysis results adjusted for missingness with correct uncertainty",
+      "imputed datasets and diagnostics of imputation quality",
+      "estimates accounting for censoring",
+      "sensitivity analysis results across missingness assumptions",
+      "a transparent account of how much data were missing and why"
+    ],
+    "dataRequirements": "Needs explicit coding of missingness with reasons where known, and auxiliary variables that predict both missingness and the outcome; substituting zeros or means silently, or dropping incomplete records, is still common practice and biases results in ways that cannot be diagnosed afterward.",
+    "toolIds": [
+      "tool-r",
+      "tool-statsmodels",
+      "tool-pymc",
+      "tool-scikit-learn",
+      "tool-pandas",
+      "tool-stan",
+      "tool-arviz"
+    ],
+    "metrics": [
+      "Comparison of complete-case and imputed estimates",
+      "imputation diagnostics such as predictive mean distributions",
+      "fraction of missing information per parameter",
+      "coverage of intervals in simulation with known mechanisms",
+      "range of estimates across missing-not-at-random sensitivity scenarios"
+    ],
+    "limitations": [
+      "The missing-at-random assumption is untestable from observed data and is frequently false in practice",
+      "Imputation models that omit the analysis model's interactions and nonlinearities bias the results they feed",
+      "Substituting a fixed fraction of the detection limit for censored values distorts both means and variances",
+      "Machine-learning imputation can be accurate on observed values yet still produce biased downstream inference",
+      "Reporting results from imputed data without stating the extent of missingness overstates the evidence"
+    ],
+    "exampleProject": "Take a complete dataset, remove values under several known mechanisms, then compare complete-case analysis, mean substitution and multiple imputation against the known truth, and extend the exercise to a left-censored assay variable comparing substitution with a censored likelihood.",
+    "alternatives": [
+      "Improved data collection and follow-up procedures to prevent missingness",
+      "Design-based weighting when nonresponse structure is known from the sampling frame",
+      "Analyses restricted to variables with complete coverage when imputation cannot be justified"
+    ],
+    "industryIds": [
+      "industry-healthcare",
+      "industry-pharmaceuticals",
+      "industry-insurance",
+      "industry-government",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-assess-whether-a-model-will-generalize",
+    "slug": "assess-whether-a-model-will-generalize",
+    "title": "Assess whether a model will generalize",
+    "theme": "data-discovery-and-scientific-inference",
+    "description": "Models that look excellent in development often fail in deployment because the evaluation leaked information or the data shifted. Rigorous evaluation design, leakage auditing and shift detection establish whether reported performance means anything outside the development set.",
+    "synonyms": [
+      "Why does my model perform worse in production?",
+      "data leakage machine learning evaluation",
+      "distribution shift detection model monitoring",
+      "cross validation pitfalls time series grouping",
+      "external validation predictive model",
+      "overfitting evaluation design"
+    ],
+    "keywords": [
+      "generalization",
+      "data leakage",
+      "distribution shift",
+      "cross-validation design",
+      "external validation",
+      "overfitting"
+    ],
+    "disciplineIds": [
+      "discipline-statistical-learning",
+      "discipline-computational-learning-theory",
+      "discipline-machine-learning",
+      "discipline-computational-inference",
+      "discipline-computational-statistics"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-statistical-inference",
+      "method-uncertainty-quantification",
+      "method-verification-and-validation"
+    ],
+    "approaches": [
+      "Design the evaluation split to match the deployment situation: temporal splits for forecasting, grouped splits for repeated measures on the same subject or site",
+      "Audit features for leakage, including variables recorded after the prediction time and identifiers that encode the outcome",
+      "Validate externally on data from a different site, instrument or period, and report the performance drop honestly",
+      "Monitor for covariate and label shift after deployment, with retraining and rollback criteria defined in advance"
+    ],
+    "algorithms": [
+      "grouped, temporal and blocked cross-validation schemes",
+      "nested cross-validation for honest hyperparameter selection",
+      "leakage detection by feature ablation and timestamp auditing",
+      "population stability index and maximum mean discrepancy for shift detection",
+      "calibration assessment with reliability diagrams"
+    ],
+    "inputs": [
+      "Training and evaluation data with timestamps, group identifiers and site labels",
+      "a precise definition of the prediction time and available features",
+      "external datasets from different sources",
+      "deployment logs and outcome feedback",
+      "target performance requirements for the intended use"
+    ],
+    "outputs": [
+      "Honest performance estimates under deployment-matched splits",
+      "leakage audit findings",
+      "external validation results and the generalization gap",
+      "calibration assessment across subgroups",
+      "a monitoring plan with shift metrics and thresholds"
+    ],
+    "dataRequirements": "Needs timestamps and group identifiers so that splits can respect dependence, plus at least one external dataset for honest validation; leakage frequently arrives through derived features and preprocessing applied before splitting, so the pipeline order must be auditable.",
+    "toolIds": [
+      "tool-scikit-learn",
+      "tool-pandas",
+      "tool-sktime",
+      "tool-statsmodels",
+      "tool-pytorch",
+      "tool-duckdb",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "Gap between internal cross-validation and external validation performance",
+      "calibration slope and intercept on external data",
+      "performance by subgroup and site",
+      "shift metrics over time after deployment",
+      "stability of performance under feature ablation"
+    ],
+    "limitations": [
+      "Random cross-validation leaks information whenever data are temporally, spatially or hierarchically dependent",
+      "Preprocessing fitted before splitting leaks target information in ways that are easy to miss",
+      "Benchmarks saturate as the community tunes against them, so leaderboard performance overstates generality",
+      "External validation sites are rarely representative of all deployment settings",
+      "Monitoring detects shift but not whether the model has become harmful, which needs outcome-level evaluation"
+    ],
+    "exampleProject": "Take a tabular prediction task with timestamps and repeated measures per subject, compare random, grouped and temporal cross-validation estimates on the same model, deliberately introduce a leaking feature to quantify its effect, then validate on a held-out later period and report the full generalization gap.",
+    "alternatives": [
+      "Prospective evaluation on newly collected data, which is the strongest evidence",
+      "Simple baselines and domain heuristics as a sanity bound on claimed gains",
+      "Causal rather than predictive modeling when the deployment changes the data-generating process"
+    ],
+    "industryIds": [
+      "industry-artificial-intelligence",
+      "industry-healthcare",
+      "industry-financial-services",
+      "industry-software-engineering",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-manage-and-share-large-scientific-datasets",
+    "slug": "manage-and-share-large-scientific-datasets",
+    "title": "Manage and share large scientific datasets",
+    "theme": "data-discovery-and-scientific-inference",
+    "description": "Instruments and simulations now produce datasets too large to email and too complex to describe in a readme. Data management combines chunked storage formats, metadata standards, identifiers and access controls so that data remain findable, usable and citable beyond the project that made them.",
+    "synonyms": [
+      "How do I store and share a very large dataset?",
+      "FAIR data management practice",
+      "chunked array storage netCDF HDF5",
+      "data repository persistent identifier DOI",
+      "metadata standard scientific data",
+      "cloud object storage scientific analysis"
+    ],
+    "keywords": [
+      "data management",
+      "FAIR principles",
+      "metadata",
+      "chunked storage",
+      "persistent identifiers",
+      "data citation"
+    ],
+    "disciplineIds": [
+      "discipline-scientific-computing",
+      "discipline-geoinformatics",
+      "discipline-high-performance-computing",
+      "discipline-information-retrieval",
+      "discipline-computational-bibliometrics"
+    ],
+    "methodIds": [
+      "method-knowledge-representation",
+      "method-information-theory",
+      "method-verification-and-validation",
+      "method-process-mining"
+    ],
+    "approaches": [
+      "Choose storage formats with chunking and compression suited to the expected access patterns, not just to file size",
+      "Record metadata against a community standard, including provenance, units, coordinate systems and quality flags",
+      "Assign persistent identifiers and deposit in a repository that guarantees preservation and citation",
+      "Define access controls and licensing up front, especially where human-subject or commercially sensitive data are involved"
+    ],
+    "algorithms": [
+      "chunked, compressed array storage with coordinate metadata",
+      "columnar formats and predicate pushdown for tabular query",
+      "checksum-based integrity verification",
+      "metadata validation against community schemas",
+      "object storage layout and partitioning strategies"
+    ],
+    "inputs": [
+      "The raw and processed data with their structure documented",
+      "a community metadata standard for the domain",
+      "provenance and processing history",
+      "licensing, consent and governance constraints",
+      "expected access patterns from likely users"
+    ],
+    "outputs": [
+      "Archived datasets in appropriate formats with validated metadata",
+      "persistent identifiers and citation information",
+      "access and licensing documentation",
+      "integrity checksums and preservation plan",
+      "example code demonstrating how to read and subset the data"
+    ],
+    "dataRequirements": "Needs decisions about licensing and governance before deposit, especially for human-subject data where consent terms govern sharing; metadata completeness, not storage volume, determines whether a dataset is actually reusable, and retrofitting metadata after a project ends rarely succeeds.",
+    "toolIds": [
+      "tool-hdf5",
+      "tool-netcdf",
+      "tool-apache-arrow",
+      "tool-duckdb",
+      "tool-xarray",
+      "tool-dask",
+      "tool-postgresql"
+    ],
+    "metrics": [
+      "Metadata completeness against the chosen standard",
+      "read performance for representative subsetting queries",
+      "storage volume after compression",
+      "successful independent reuse by another group",
+      "integrity verification pass rate over time"
+    ],
+    "limitations": [
+      "Formats and access libraries change, so today's archive can be awkward to read in a decade",
+      "Chunking optimized for one access pattern performs badly for another, and both cannot be served from one layout",
+      "Metadata standards are incomplete for many domains, and extensions fragment interoperability",
+      "Repository funding is not guaranteed, so persistence claims should be checked rather than assumed",
+      "Sensitive data cannot simply be opened, and de-identification weakens scientific value while never fully eliminating re-identification risk"
+    ],
+    "exampleProject": "Take a multi-dimensional dataset, store it in a chunked array format with complete coordinate and provenance metadata, benchmark read times for two contrasting subsetting patterns under different chunk layouts, then validate the metadata against a community standard and produce a minimal reuse example.",
+    "alternatives": [
+      "Relational databases when the data are tabular and queries are well defined",
+      "Domain repositories that handle formats and metadata for you",
+      "Publishing derived summary products instead of raw data when raw sharing is impossible"
+    ],
+    "industryIds": [
+      "industry-scientific-research",
+      "industry-cloud-computing",
+      "industry-weather-forecasting",
+      "industry-healthcare",
+      "industry-government"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-label-data-efficiently-for-scientific-tasks",
+    "slug": "label-data-efficiently-for-scientific-tasks",
+    "title": "Label scientific data efficiently when expertise is scarce",
+    "theme": "data-discovery-and-scientific-inference",
+    "description": "Supervised methods need labels, but expert annotation of images, spectra and records is slow and costly. Active learning, weak supervision and semi-supervised methods reduce how much expert time is needed, while measuring annotation quality determines how much the labels can be trusted.",
+    "synonyms": [
+      "How do I train a model with few labeled examples?",
+      "active learning label efficiency",
+      "weak supervision labeling functions",
+      "semi supervised learning scientific data",
+      "annotation quality inter rater agreement",
+      "transfer learning limited labels"
+    ],
+    "keywords": [
+      "active learning",
+      "weak supervision",
+      "semi-supervised learning",
+      "annotation quality",
+      "label noise",
+      "transfer learning"
+    ],
+    "disciplineIds": [
+      "discipline-machine-learning",
+      "discipline-statistical-learning",
+      "discipline-computational-learning-theory",
+      "discipline-biomedical-informatics",
+      "discipline-computational-inference"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-statistical-inference",
+      "method-information-theory",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Start from pretrained representations and fine-tune, which often needs an order of magnitude fewer labels than training from scratch",
+      "Use active learning to select the most informative examples for expert annotation, with batch diversity to avoid redundancy",
+      "Combine noisy labeling functions and heuristics with a label model to produce probabilistic training labels",
+      "Quantify annotation quality with repeated labeling and inter-annotator agreement, and model label noise rather than ignoring it"
+    ],
+    "algorithms": [
+      "uncertainty and expected-model-change active learning acquisition",
+      "generative label models over weak supervision sources",
+      "consistency regularization and pseudo-labeling for semi-supervised training",
+      "Dawid-Skene style aggregation of multiple annotators",
+      "fine-tuning pretrained encoders with few-shot adaptation"
+    ],
+    "inputs": [
+      "An unlabeled pool with representative coverage",
+      "a small seed set of expert labels",
+      "heuristics, rules or existing noisy labels for weak supervision",
+      "repeated annotations on a subset for agreement estimation",
+      "domain pretrained models where available"
+    ],
+    "outputs": [
+      "Trained models with performance reported against annotation budget",
+      "prioritized annotation queues",
+      "aggregated probabilistic labels with confidence",
+      "inter-annotator agreement statistics",
+      "learning curves showing accuracy versus labels used"
+    ],
+    "dataRequirements": "Needs an unlabeled pool that covers the deployment distribution and a subset labeled repeatedly to estimate agreement; without agreement estimates, model accuracy cannot be distinguished from label noise, and active learning on a biased pool amplifies that bias.",
+    "toolIds": [
+      "tool-scikit-learn",
+      "tool-pytorch",
+      "tool-hugging-face-transformers",
+      "tool-monai",
+      "tool-pandas",
+      "tool-numpy",
+      "tool-optuna"
+    ],
+    "metrics": [
+      "Accuracy achieved per expert annotation hour",
+      "learning curve slope compared with random sampling",
+      "inter-annotator agreement coefficients",
+      "label model accuracy against gold-standard labels",
+      "performance on a clean held-out test set"
+    ],
+    "limitations": [
+      "Active learning selects unusual examples, producing training sets that are unrepresentative and sometimes harmful",
+      "Weak supervision inherits the biases of its heuristics, which correlate with each other more than their designers expect",
+      "Test sets drawn from the same noisy labeling process cannot reveal systematic label error",
+      "Semi-supervised methods can reinforce early mistakes through confirmation bias in pseudo-labeling",
+      "Annotation by non-experts is cheaper but may not be valid for tasks requiring domain judgement"
+    ],
+    "exampleProject": "On an image or spectrum classification task, compare random sampling, uncertainty-based active learning and weak supervision from heuristic rules at equal annotation budgets, measure accuracy against a cleanly labeled test set, and report the inter-annotator agreement that bounds achievable performance.",
+    "alternatives": [
+      "Full expert annotation when the dataset is small or the stakes are high",
+      "Unsupervised and self-supervised analysis when labels are not strictly required",
+      "Simulation-generated labeled data where the forward model is trustworthy"
+    ],
+    "industryIds": [
+      "industry-healthcare",
+      "industry-biotechnology",
+      "industry-scientific-research",
+      "industry-artificial-intelligence",
+      "industry-environmental-services"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-visualize-complex-scientific-data",
+    "slug": "visualize-complex-scientific-data",
+    "title": "Visualize complex scientific data honestly",
+    "theme": "data-discovery-and-scientific-inference",
+    "description": "Visualization is how most scientific results are read, and poor choices mislead even when the analysis is sound. Effective scientific visualization matches encoding to data type, handles three-dimensional and large data with appropriate rendering, and represents uncertainty rather than hiding it.",
+    "synonyms": [
+      "How should I visualize my simulation results?",
+      "scientific visualization volume rendering",
+      "perceptually uniform colormap choice",
+      "uncertainty visualization techniques",
+      "large data visualization downsampling",
+      "3D field visualization streamlines isosurfaces"
+    ],
+    "keywords": [
+      "scientific visualization",
+      "colormap",
+      "volume rendering",
+      "uncertainty visualization",
+      "visual encoding",
+      "perception"
+    ],
+    "disciplineIds": [
+      "discipline-scientific-computing",
+      "discipline-computational-perception",
+      "discipline-geoinformatics",
+      "discipline-high-performance-computing",
+      "discipline-information-retrieval"
+    ],
+    "methodIds": [
+      "method-scientific-visualization",
+      "method-signal-processing",
+      "method-statistical-inference",
+      "method-computational-geometry"
+    ],
+    "approaches": [
+      "Match the visual encoding to the data type and question: position for comparison, perceptually uniform color for magnitude fields",
+      "Use isosurfaces, streamlines and volume rendering for three-dimensional fields, with transfer functions chosen deliberately",
+      "Represent uncertainty explicitly through ensembles, intervals or glyph encodings rather than plotting means alone",
+      "Handle large data with level-of-detail rendering and in-situ visualization rather than naive downsampling that hides features"
+    ],
+    "algorithms": [
+      "marching cubes isosurface extraction",
+      "ray-cast volume rendering with transfer functions",
+      "perceptually uniform colormap design and evaluation",
+      "line integral convolution and streamline seeding for vector fields",
+      "level-of-detail and in-situ visualization pipelines"
+    ],
+    "inputs": [
+      "Simulation or measurement outputs with grid and coordinate metadata",
+      "the specific comparison or question the figure must support",
+      "uncertainty estimates where available",
+      "audience and medium constraints including colorblind accessibility",
+      "reference values and scales for context"
+    ],
+    "outputs": [
+      "Figures and interactive views supporting the stated question",
+      "animations of time-dependent fields",
+      "uncertainty-aware visual representations",
+      "reproducible figure-generation scripts",
+      "accessible color and annotation choices"
+    ],
+    "dataRequirements": "Needs output with correct grid and coordinate metadata, and uncertainty information if it is to be shown; visualization of large simulation output often requires in-situ processing because writing full-resolution time series to disk is the bottleneck rather than rendering.",
+    "toolIds": [
+      "tool-paraview",
+      "tool-pyvista",
+      "tool-vtk",
+      "tool-matplotlib",
+      "tool-plotly",
+      "tool-d3",
+      "tool-xarray"
+    ],
+    "metrics": [
+      "Whether readers extract the intended comparison in informal testing",
+      "perceptual uniformity of the chosen colormap",
+      "rendering performance at target data size",
+      "accessibility checks for color vision deficiency",
+      "reproducibility of figures from scripts"
+    ],
+    "limitations": [
+      "Rainbow colormaps create false boundaries and hide real gradients, yet remain widespread in published work",
+      "Three-dimensional renderings occlude data and distort quantitative comparison",
+      "Downsampling for display can remove exactly the small-scale features under study",
+      "Averaging across ensemble members produces smooth, confident-looking fields that no member resembles",
+      "Aesthetic appeal and persuasiveness are not evidence, and striking visuals can oversell weak results"
+    ],
+    "exampleProject": "Render a three-dimensional simulation field with isosurfaces and volume rendering, compare a rainbow and a perceptually uniform colormap for the same scalar field, then produce an uncertainty-aware version using an ensemble and discuss what each representation reveals and conceals.",
+    "alternatives": [
+      "Simple, well-labeled two-dimensional plots, which are often clearer than three-dimensional renderings",
+      "Quantitative summary statistics and tables when precise values matter",
+      "Interactive exploration tools when readers need to query the data themselves"
+    ],
+    "industryIds": [
+      "industry-scientific-research",
+      "industry-weather-forecasting",
+      "industry-media-and-entertainment",
+      "industry-education",
+      "industry-aerospace"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-automate-hypothesis-generation-and-testing",
+    "slug": "automate-hypothesis-generation-and-testing",
+    "title": "Automate cycles of hypothesis generation and testing",
+    "theme": "data-discovery-and-scientific-inference",
+    "description": "Closed-loop systems can propose experiments, run them and update models without a human in every iteration. Combining surrogate models, acquisition strategies, automated instrumentation and provenance tracking turns discovery into an optimization loop, with safety and validity checks deciding whether it can be trusted.",
+    "synonyms": [
+      "Can experiments be automated end to end?",
+      "self driving laboratory closed loop discovery",
+      "autonomous experimentation Bayesian optimization",
+      "AI scientist hypothesis generation",
+      "automated materials discovery loop",
+      "robotic laboratory experiment planning"
+    ],
+    "keywords": [
+      "autonomous experimentation",
+      "closed-loop discovery",
+      "Bayesian optimization",
+      "self-driving laboratory",
+      "surrogate model",
+      "provenance"
+    ],
+    "disciplineIds": [
+      "discipline-autonomous-scientific-agents",
+      "discipline-automated-scientific-discovery",
+      "discipline-ai-assisted-simulation",
+      "discipline-computational-experimental-design",
+      "discipline-machine-reasoning"
+    ],
+    "methodIds": [
+      "method-machine-learning",
+      "method-mathematical-optimization",
+      "method-statistical-inference",
+      "method-uncertainty-quantification",
+      "method-knowledge-representation"
+    ],
+    "approaches": [
+      "Define the search space, objectives and hard constraints, including safety limits, before any autonomous operation",
+      "Maintain a probabilistic surrogate over the space and select experiments with acquisition functions balancing exploration and exploitation",
+      "Integrate instrument control and automated analysis so results feed back without manual transcription",
+      "Log full provenance and require human review at defined checkpoints, especially where chemicals, biology or cost risks are involved"
+    ],
+    "algorithms": [
+      "Bayesian optimization with Gaussian process and ensemble surrogates",
+      "multi-objective acquisition functions and Pareto exploration",
+      "batch and asynchronous acquisition for parallel instruments",
+      "automated analysis pipelines with quality gating",
+      "active learning over model space for hypothesis discrimination"
+    ],
+    "inputs": [
+      "A parameterized experimental space with feasibility and safety constraints",
+      "automated instruments with programmatic control and reliable analysis",
+      "prior data or simulations to initialize the surrogate",
+      "objective definitions including cost and risk",
+      "human oversight protocol and stopping criteria"
+    ],
+    "outputs": [
+      "Optimized experimental conditions and discovered candidates",
+      "surrogate models with calibrated uncertainty over the space",
+      "a provenance record of every experiment and decision",
+      "comparison of autonomous and expert-designed campaigns",
+      "reproducible protocols for validated findings"
+    ],
+    "dataRequirements": "Needs instruments with reliable programmatic control and automated characterization whose failure modes are detectable, plus initialization data; automation amplifies systematic error, so quality gating on each measurement matters more than acquisition-function sophistication.",
+    "toolIds": [
+      "tool-optuna",
+      "tool-scikit-learn",
+      "tool-pymc",
+      "tool-snakemake",
+      "tool-ray",
+      "tool-pandas",
+      "tool-nextflow"
+    ],
+    "metrics": [
+      "Objective improvement per experiment compared with expert-designed or random campaigns",
+      "calibration of surrogate uncertainty estimates",
+      "fraction of experiments failing quality gates",
+      "reproducibility of discovered optima on independent repeats",
+      "total cost and time to reach a target performance"
+    ],
+    "limitations": [
+      "Autonomous loops optimize the stated objective, which is rarely the whole scientific goal, and can exploit measurement artifacts",
+      "Surrogate uncertainty is often poorly calibrated, so exploration-exploitation balance is unreliable",
+      "Instrument drift and silent failures propagate into the model and steer the campaign wrongly",
+      "Published success stories are selected, and campaigns that failed are rarely reported",
+      "Automated experimentation involving chemicals, biological material or hazardous conditions requires institutional safety approval, interlocks and human oversight; autonomy is a matter of governance as much as software"
+    ],
+    "exampleProject": "Build a closed-loop optimization on a simulated or inexpensive physical system: initialize a Gaussian process surrogate, run Bayesian optimization with batch acquisition, add a quality gate that rejects bad measurements, then compare the number of experiments needed against a factorial design and report surrogate calibration along the way.",
+    "alternatives": [
+      "Expert-designed sequential experimentation with human decisions at each step",
+      "High-throughput screening of a fixed library without adaptive selection",
+      "Simulation-only optimization followed by a small confirmatory experimental campaign"
+    ],
+    "industryIds": [
+      "industry-pharmaceuticals",
+      "industry-materials-science",
+      "industry-chemicals",
+      "industry-biotechnology",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  }
+]

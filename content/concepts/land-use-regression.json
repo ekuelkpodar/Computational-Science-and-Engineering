@@ -1,0 +1,80 @@
+{
+  "id": "concept-land-use-regression",
+  "slug": "land-use-regression",
+  "name": "Land-use regression",
+  "aliases": [
+    "LUR model",
+    "Land-use regression exposure model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-environmental-health"
+  ],
+  "plainDefinition": "Predicting air pollution at any address by relating measurements from a set of monitors to nearby features such as traffic volume, road length, industry and green space.",
+  "scientificDefinition": "An empirical exposure model in which pollutant concentrations measured at monitoring sites are regressed on geographic predictors computed in buffers of varying radius (road length, traffic intensity, population density, land cover, altitude, port and industrial area), with supervised forward selection enforcing a priori expected effect directions, and validated by leave-one-out or hold-out cross-validation at monitors.",
+  "purpose": "To assign individual-level exposure estimates at residential addresses in epidemiological cohorts at fine spatial resolution.",
+  "howItWorks": "A dedicated monitoring campaign or routine network provides concentrations; GIS predictors are computed in nested buffers; variables are selected to maximize explained variance while keeping physically sensible signs; the model is applied to participant addresses. Hybrid approaches combine land-use predictors with satellite columns and chemical transport model output and fit them with machine learning.",
+  "whyItMatters": "Within-city pollution gradients are steep near roads, and assigning everyone a single city-wide concentration from one monitor would blur exactly the contrasts that epidemiological studies need.",
+  "example": "A nitrogen dioxide land-use regression model built on dozens of monitoring sites explains much of the within-city variation using road length within 100 metres and regional background terms, and is then applied to cohort home addresses.",
+  "industryIds": [
+    "industry-environmental-services",
+    "industry-public-health",
+    "industry-government"
+  ],
+  "relatedConceptIds": [
+    "concept-kriging",
+    "concept-exposure-measurement-error",
+    "concept-distributed-lag-non-linear-model"
+  ],
+  "methodIds": [
+    "method-spatial-modeling",
+    "method-statistical-inference",
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Land-use regression",
+    "latex": "C_i = \\beta_0 + \\sum_{k} \\beta_k X_{ik} + \\varepsilon_i",
+    "description": "Measured concentration at site i is modeled as a linear function of buffer-based geographic predictors.",
+    "variables": [
+      {
+        "symbol": "C_i",
+        "meaning": "measured pollutant concentration at monitor i"
+      },
+      {
+        "symbol": "X_{ik}",
+        "meaning": "geographic predictor k, e.g. road length within a buffer"
+      },
+      {
+        "symbol": "\\beta_k",
+        "meaning": "predictor coefficient"
+      }
+    ]
+  },
+  "limitations": "Models are specific to the city, pollutant and period in which they were built and transfer poorly; cross-validation at monitors overstates accuracy at unmonitored residential locations; they capture spatial but not temporal variation unless combined with time-series adjustment, and they ignore indoor and mobility exposure.",
+  "references": [
+    {
+      "title": "A review and evaluation of intraurban air pollution exposure models",
+      "authors": [
+        "Michael Jerrett",
+        "Altaf Arain",
+        "Pavlos Kanaroglou",
+        "Bernardo Beckerman"
+      ],
+      "year": 2005,
+      "type": "review",
+      "venue": "Journal of Exposure Analysis and Environmental Epidemiology",
+      "doi": "10.1038/sj.jea.7500388",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "air pollution",
+    "GIS buffers",
+    "exposure model",
+    "traffic"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

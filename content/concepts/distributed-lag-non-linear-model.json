@@ -1,0 +1,84 @@
+{
+  "id": "concept-distributed-lag-non-linear-model",
+  "slug": "distributed-lag-non-linear-model",
+  "name": "Distributed lag non-linear model",
+  "aliases": [
+    "DLNM",
+    "Exposure-lag-response model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-environmental-health"
+  ],
+  "plainDefinition": "A model for exposures whose effects are both curved and delayed — like temperature, where very hot or cold days raise deaths not just that day but for days or weeks afterward.",
+  "scientificDefinition": "A regression framework representing the bidimensional exposure–lag–response association with a cross-basis: the tensor product of a basis for the exposure–response shape (splines, thresholds) and a basis for the lag–response shape, included in a time-series Poisson or case-crossover conditional logistic model; it recovers both the overall cumulative association and lag-specific effects, including short-term mortality displacement.",
+  "purpose": "To estimate delayed and non-linear health effects of environmental exposures without imposing a linear or same-day structure.",
+  "howItWorks": "Exposure history over a maximum lag window is encoded in the cross-basis matrix; the model is fitted with control for season, trend and covariates; predictions are summarized as cumulative relative risk over lags and as lag-specific curves at chosen exposure values; the maximum lag must be long enough to capture harvesting effects.",
+  "whyItMatters": "Temperature–mortality relationships are U- or J-shaped with cold effects lasting weeks and heat effects concentrated in days, which same-day linear models badly misrepresent.",
+  "example": "Multi-city analyses using distributed lag non-linear models show heat-attributable mortality concentrated within a few days of exposure while cold-attributable mortality accumulates over several weeks.",
+  "industryIds": [
+    "industry-public-health",
+    "industry-environmental-services",
+    "industry-government",
+    "industry-insurance"
+  ],
+  "relatedConceptIds": [
+    "concept-land-use-regression",
+    "concept-population-attributable-fraction",
+    "concept-exposure-measurement-error"
+  ],
+  "methodIds": [
+    "method-time-series-modeling",
+    "method-statistical-inference",
+    "method-spatial-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Cross-basis in a time-series model",
+    "latex": "\\log \\mathbb{E}[Y_t] = \\alpha + \\sum_{\\ell=0}^{L} f\\!\\cdot\\! w(x_{t-\\ell}, \\ell) + s(t) + \\mathbf{z}_t^{\\top}\\boldsymbol{\\gamma}",
+    "description": "The exposure history enters through a function that is simultaneously flexible in exposure level and lag.",
+    "variables": [
+      {
+        "symbol": "f\\!\\cdot\\! w",
+        "meaning": "cross-basis function of exposure and lag"
+      },
+      {
+        "symbol": "x_{t-\\ell}",
+        "meaning": "exposure at lag ℓ"
+      },
+      {
+        "symbol": "L",
+        "meaning": "maximum lag"
+      },
+      {
+        "symbol": "s(t)",
+        "meaning": "smooth seasonal and trend control"
+      }
+    ]
+  },
+  "limitations": "Results are sensitive to basis choices, degrees of freedom and maximum lag; long lags can confound with seasonal trends; the approach estimates associations, so causal interpretation requires the usual confounding assumptions.",
+  "references": [
+    {
+      "title": "Distributed lag non-linear models",
+      "authors": [
+        "Antonio Gasparrini",
+        "Ben Armstrong",
+        "Michael G. Kenward"
+      ],
+      "year": 2010,
+      "type": "article",
+      "venue": "Statistics in Medicine",
+      "doi": "10.1002/sim.3940",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "temperature and mortality",
+    "lag structure",
+    "cross-basis",
+    "harvesting"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}
