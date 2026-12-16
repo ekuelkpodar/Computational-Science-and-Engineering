@@ -1,0 +1,73 @@
+{
+  "id": "concept-gaussian-markov-random-field",
+  "slug": "gaussian-markov-random-field",
+  "name": "Gaussian Markov random field",
+  "aliases": [
+    "GMRF"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-spatial-statistics",
+    "discipline-bayesian-computation"
+  ],
+  "plainDefinition": "A model for values on a grid or map in which each value depends directly only on its neighbors, which makes very large spatial models fast to compute.",
+  "scientificDefinition": "A Gaussian Markov random field is a multivariate normal vector x ~ N(μ, Q⁻¹) whose precision matrix Q is sparse, with Q_ij = 0 exactly when x_i and x_j are conditionally independent given all other components; the sparsity pattern defines a neighborhood graph.",
+  "purpose": "Sparse precision matrices allow Cholesky factorization, sampling and likelihood evaluation in far less than cubic time, enabling hierarchical models with hundreds of thousands of latent variables.",
+  "howItWorks": "Specify conditional distributions of each node given its neighbors (as in CAR models) or derive Q from an SPDE discretization of a Matérn field on a triangulated mesh. Reorder nodes to reduce fill-in, compute a sparse Cholesky factor, and use it to evaluate log-determinants, sample (solve Lᵀx = z) and compute conditional distributions. GMRFs serve as latent layers in INLA and MCMC.",
+  "whyItMatters": "They are the computational backbone of modern spatial, spatio-temporal and smoothing models, including disease mapping and penalized splines.",
+  "example": "Rainfall over a country is modeled on a mesh of 10,000 triangles; an SPDE-derived GMRF with a sparse precision matrix gives fast Bayesian maps that approximate a continuous Matérn field.",
+  "industryIds": [
+    "industry-public-health",
+    "industry-environmental-services",
+    "industry-weather-forecasting",
+    "industry-agriculture"
+  ],
+  "relatedConceptIds": [
+    "concept-conditional-autoregressive-model",
+    "concept-integrated-nested-laplace-approximation",
+    "concept-gaussian-process",
+    "concept-sparse-matrix"
+  ],
+  "methodIds": [
+    "method-spatial-modeling",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "GMRF density",
+    "latex": "\\pi(\\mathbf{x}) = (2\\pi)^{-n/2} |Q|^{1/2} \\exp\\!\\Big(-\\tfrac12 (\\mathbf{x}-\\boldsymbol\\mu)^{\\top} Q (\\mathbf{x}-\\boldsymbol\\mu)\\Big), \\qquad Q_{ij} = 0 \\iff x_i \\perp\\!\\!\\!\\perp x_j \\mid \\mathbf{x}_{-ij}",
+    "description": "Gaussian density parameterized by a sparse precision matrix whose zeros encode conditional independence.",
+    "variables": [
+      {
+        "symbol": "Q",
+        "meaning": "sparse precision matrix"
+      },
+      {
+        "symbol": "\\boldsymbol\\mu",
+        "meaning": "mean vector"
+      }
+    ]
+  },
+  "limitations": "Choosing neighborhood structures can be ad hoc, intrinsic (improper) GMRFs need constraints, and some covariance structures are only approximately representable with sparse precision.",
+  "references": [
+    {
+      "title": "Gaussian Markov Random Fields: Theory and Applications",
+      "authors": [
+        "Håvard Rue",
+        "Leonhard Held"
+      ],
+      "year": 2005,
+      "type": "book",
+      "publisher": "Chapman & Hall/CRC"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "sparse precision",
+    "conditional independence",
+    "SPDE",
+    "latent Gaussian model"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

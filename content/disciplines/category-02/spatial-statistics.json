@@ -1,0 +1,322 @@
+{
+  "id": "discipline-spatial-statistics",
+  "slug": "spatial-statistics",
+  "name": "Spatial statistics",
+  "aliases": [
+    "Geostatistics",
+    "Spatial data analysis",
+    "Computational spatial statistics"
+  ],
+  "primaryCategoryId": "category-02",
+  "categoryIds": [
+    "category-02"
+  ],
+  "summary": "Spatial statistics develops models and algorithms for data indexed by location — continuous fields, areal units and point patterns — exploiting the fact that nearby observations tend to be similar.",
+  "beginnerExplanation": "Air pollution, disease rates, rainfall, house prices and soil minerals all vary across a map, and places close together usually have similar values. Spatial statistics uses that pattern to fill in gaps between measurement sites, draw smooth maps with uncertainty, detect clusters such as disease hot spots, and test whether events like tree locations or crimes are clumped, random or evenly spread. Because ordinary statistics assumes observations are independent, spatial methods give more accurate predictions and more honest error bars for anything that happens somewhere on a map.",
+  "technicalExplanation": "The field treats three data types. Geostatistical data are realizations of a random field Z(s) observed at locations; dependence is characterized by covariance functions or variograms (Matérn, exponential), and prediction uses kriging — the best linear unbiased predictor — or Gaussian-process regression with likelihood-based or Bayesian parameter estimation. Areal (lattice) data on regions are modeled with conditional and simultaneous autoregressive models and Gaussian Markov random fields with sparse precision matrices, as in the Besag–York–Mollié disease-mapping model; Moran's I and local indicators detect autocorrelation and clusters. Point-pattern data are modeled as spatial point processes — Poisson, Cox (log-Gaussian Cox) and Gibbs processes — summarized by intensity estimates and second-order statistics such as Ripley's K and pair-correlation functions. Computational challenges arise because dense covariance matrices cost O(n³); scalable approaches include the SPDE link between Matérn fields and GMRFs, integrated nested Laplace approximation, nearest-neighbor Gaussian processes, Vecchia approximations, low-rank and tapered covariances, and hierarchical matrices. Spatio-temporal extensions, non-stationary and multivariate covariance models, spatial regression with confounding adjustments, and change-of-support problems complete the toolkit.",
+  "studies": "Statistical models, inference and prediction for spatially referenced data: random fields, areal data and point patterns, along with scalable algorithms for large spatial and spatio-temporal datasets.",
+  "uses": [
+    "Interpolating environmental measurements such as pollution, rainfall or soil properties",
+    "Mapping disease risk and detecting spatial clusters",
+    "Estimating mineral and petroleum resources from drill-hole data",
+    "Analyzing spatial patterns of trees, cells or crime events",
+    "Accounting for spatial correlation in regression and ecological studies"
+  ],
+  "problemsSolved": [
+    "Predicting values at unsampled locations with quantified uncertainty",
+    "Unstable risk estimates in small areas with few cases",
+    "Invalid inference from treating spatially correlated data as independent",
+    "Cubic computational cost of Gaussian process models for large datasets"
+  ],
+  "buildIdeas": [
+    "A kriging map of air-quality sensor readings with prediction standard errors using PyKrige-style ordinary kriging in Python",
+    "A Besag–York–Mollié disease-mapping model of county-level incidence in Stan or PyMC",
+    "A Ripley's K analysis of tree locations from a forest census plot",
+    "A comparison of exact and nearest-neighbor Gaussian processes on a large satellite temperature dataset"
+  ],
+  "inputs": [
+    "Georeferenced observations with coordinates or region identifiers",
+    "Neighborhood or adjacency structure for areal units",
+    "Spatial covariates such as elevation or land cover",
+    "Event locations within an observation window"
+  ],
+  "outputs": [
+    "Prediction maps with uncertainty surfaces",
+    "Estimated covariance or variogram parameters",
+    "Smoothed area-level risk estimates and cluster detections",
+    "Point-process intensity surfaces and interaction summaries"
+  ],
+  "howItWorks": {
+    "inputs": "Data are georeferenced, explored with maps and empirical variograms or autocorrelation statistics.",
+    "model": "A spatial model — random field, Markov random field or point process — is specified, often within a hierarchical Bayesian framework.",
+    "processing": "Parameters and latent fields are estimated by likelihood, MCMC or INLA, using sparse or low-rank approximations for scale.",
+    "outputs": "Predictions, risk maps and uncertainty surfaces are produced and validated by spatial cross-validation."
+  },
+  "conceptIds": [
+    "concept-kriging",
+    "concept-variogram",
+    "concept-spatial-autocorrelation",
+    "concept-ripleys-k-function",
+    "concept-gaussian-process",
+    "concept-gaussian-markov-random-field",
+    "concept-poisson-point-process",
+    "concept-integrated-nested-laplace-approximation",
+    "concept-conditional-autoregressive-model"
+  ],
+  "mathematicalFoundationIds": [
+    "math-statistics",
+    "math-probability-theory",
+    "math-stochastic-processes",
+    "math-bayesian-statistics",
+    "math-linear-algebra"
+  ],
+  "algorithms": [
+    "Ordinary and universal kriging",
+    "Restricted maximum likelihood for covariance parameters",
+    "Integrated nested Laplace approximation",
+    "SPDE mesh-based approximation of Matérn fields",
+    "Nearest-neighbor Gaussian processes and Vecchia approximation",
+    "Kernel intensity estimation and Ripley's K"
+  ],
+  "models": [
+    "Gaussian random fields with Matérn covariance",
+    "Conditional autoregressive and Besag–York–Mollié models",
+    "Log-Gaussian Cox processes",
+    "Spatio-temporal hierarchical models"
+  ],
+  "methodIds": [
+    "method-spatial-modeling",
+    "method-statistical-inference",
+    "method-stochastic-modeling",
+    "method-machine-learning"
+  ],
+  "industries": [
+    {
+      "id": "industry-mining",
+      "explanation": "Geostatistical kriging and simulation estimate ore grades and tonnages from drill-hole samples for resource reporting."
+    },
+    {
+      "id": "industry-public-health",
+      "explanation": "Disease mapping and cluster detection guide surveillance and resource allocation across regions."
+    },
+    {
+      "id": "industry-environmental-services",
+      "explanation": "Pollution and contamination surveys are interpolated to delineate affected areas and design monitoring networks."
+    },
+    {
+      "id": "industry-agriculture",
+      "explanation": "Precision agriculture maps soil properties and yields within fields to vary fertilizer and seeding rates."
+    },
+    {
+      "id": "industry-oil-and-gas",
+      "explanation": "Reservoir properties such as porosity are modeled as spatial random fields conditioned on well data."
+    }
+  ],
+  "applications": [
+    "Air-quality and environmental exposure mapping",
+    "Small-area disease mapping",
+    "Ore-reserve estimation",
+    "Species distribution and ecological pattern analysis",
+    "Real-estate and hedonic price modeling with spatial effects"
+  ],
+  "toolIds": [
+    "tool-r",
+    "tool-geopandas",
+    "tool-pysal",
+    "tool-stan",
+    "tool-pymc",
+    "tool-qgis"
+  ],
+  "datasets": [
+    "Meuse river heavy-metal dataset (R sp/gstat)",
+    "Scottish lip cancer data",
+    "Barro Colorado Island forest census plot",
+    "EPA Air Quality System monitoring data"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-geographic-information-science",
+      "explanation": "GIS supplies spatial data structures, projections and visualization for spatial statistical analysis."
+    },
+    {
+      "id": "discipline-computational-epidemiology",
+      "explanation": "Disease mapping and spatial cluster detection are core spatial epidemiology tools."
+    },
+    {
+      "id": "discipline-bayesian-computation",
+      "explanation": "Hierarchical spatial models are fitted with MCMC and INLA."
+    },
+    {
+      "id": "discipline-computational-time-series-analysis",
+      "explanation": "Spatio-temporal models combine spatial dependence with temporal dynamics."
+    },
+    {
+      "id": "discipline-statistical-learning",
+      "explanation": "Gaussian-process regression links geostatistics with machine learning."
+    }
+  ],
+  "prerequisites": [
+    "Probability and statistics",
+    "Linear regression and linear algebra",
+    "Bayesian inference basics",
+    "Programming in R or Python"
+  ],
+  "prerequisiteIds": [
+    "math-statistics",
+    "math-probability-theory",
+    "discipline-computational-statistics"
+  ],
+  "limitations": [
+    "Stationarity and isotropy assumptions are often violated across large or heterogeneous regions.",
+    "Exact Gaussian-process inference scales cubically with the number of locations, forcing approximations.",
+    "Spatial random effects can be confounded with spatially structured covariates, biasing regression coefficients.",
+    "Results depend on the choice of neighborhood structure, areal units and support (modifiable areal unit problem)."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Geostatistician",
+    "Spatial data scientist",
+    "Environmental statistician",
+    "Spatial epidemiologist"
+  ],
+  "computationalRequirements": "Small and medium datasets run on a laptop; models with hundreds of thousands of locations need sparse-matrix methods, INLA or GPU-accelerated approximate Gaussian processes.",
+  "learningResources": [
+    {
+      "title": "Statistics for Spatial Data",
+      "type": "book",
+      "authors": [
+        "Noel A. C. Cressie"
+      ]
+    },
+    {
+      "title": "Hierarchical Modeling and Analysis for Spatial Data",
+      "type": "book",
+      "authors": [
+        "Sudipto Banerjee",
+        "Bradley P. Carlin",
+        "Alan E. Gelfand"
+      ]
+    },
+    {
+      "title": "Spatial Point Patterns: Methodology and Applications with R",
+      "type": "book",
+      "authors": [
+        "Adrian Baddeley",
+        "Ege Rubak",
+        "Rolf Turner"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Statistics for Spatial Data",
+      "authors": [
+        "Noel A. C. Cressie"
+      ],
+      "year": 1993,
+      "type": "book",
+      "publisher": "Wiley"
+    },
+    {
+      "title": "Approximate Bayesian inference for latent Gaussian models by using integrated nested Laplace approximations",
+      "authors": [
+        "Håvard Rue",
+        "Sara Martino",
+        "Nicolas Chopin"
+      ],
+      "year": 2009,
+      "type": "article",
+      "venue": "Journal of the Royal Statistical Society: Series B",
+      "peerReviewed": true,
+      "doi": "10.1111/j.1467-9868.2008.00700.x"
+    },
+    {
+      "title": "An explicit link between Gaussian fields and Gaussian Markov random fields: the stochastic partial differential equation approach",
+      "authors": [
+        "Finn Lindgren",
+        "Håvard Rue",
+        "Johan Lindström"
+      ],
+      "year": 2011,
+      "type": "article",
+      "venue": "Journal of the Royal Statistical Society: Series B",
+      "peerReviewed": true,
+      "doi": "10.1111/j.1467-9868.2011.00777.x"
+    },
+    {
+      "title": "Spatial interaction and the statistical analysis of lattice systems",
+      "authors": [
+        "Julian Besag"
+      ],
+      "year": 1974,
+      "type": "article",
+      "venue": "Journal of the Royal Statistical Society: Series B",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Matérn covariance function",
+      "latex": "C(h) = \\sigma^2 \\frac{2^{1-\\nu}}{\\Gamma(\\nu)} \\left(\\frac{\\sqrt{2\\nu}\\, h}{\\rho}\\right)^{\\nu} K_\\nu\\!\\left(\\frac{\\sqrt{2\\nu}\\, h}{\\rho}\\right)",
+      "description": "Widely used stationary covariance whose smoothness parameter controls the differentiability of the random field.",
+      "variables": [
+        {
+          "symbol": "h",
+          "meaning": "distance between locations"
+        },
+        {
+          "symbol": "\\sigma^2",
+          "meaning": "marginal variance"
+        },
+        {
+          "symbol": "\\rho",
+          "meaning": "range parameter"
+        },
+        {
+          "symbol": "\\nu",
+          "meaning": "smoothness"
+        },
+        {
+          "symbol": "K_\\nu",
+          "meaning": "modified Bessel function of the second kind"
+        }
+      ]
+    },
+    {
+      "name": "Simple kriging predictor",
+      "latex": "\\hat Z(s_0) = \\mu + \\mathbf{c}_0^{\\top} \\Sigma^{-1} (\\mathbf{z} - \\mu \\mathbf{1}), \\qquad \\sigma_K^2 = C(0) - \\mathbf{c}_0^{\\top} \\Sigma^{-1} \\mathbf{c}_0",
+      "description": "Best linear unbiased prediction at a new site and its kriging variance under known mean and covariance.",
+      "variables": [
+        {
+          "symbol": "\\mathbf{c}_0",
+          "meaning": "covariances between new site and data sites"
+        },
+        {
+          "symbol": "\\Sigma",
+          "meaning": "data covariance matrix"
+        },
+        {
+          "symbol": "\\mathbf{z}",
+          "meaning": "observed values"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-statistical",
+    "engine-pattern-discovery",
+    "engine-visualization",
+    "engine-uncertainty-quantification"
+  ],
+  "keywords": [
+    "geostatistics",
+    "kriging",
+    "point processes",
+    "disease mapping",
+    "Gaussian random fields",
+    "INLA"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

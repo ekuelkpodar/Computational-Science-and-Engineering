@@ -1,0 +1,296 @@
+{
+  "id": "discipline-computational-general-equilibrium",
+  "slug": "computational-general-equilibrium",
+  "name": "Computational general equilibrium",
+  "acronym": "CGE",
+  "aliases": [
+    "Computable general equilibrium modeling",
+    "CGE modeling",
+    "Applied general equilibrium"
+  ],
+  "primaryCategoryId": "category-33",
+  "categoryIds": [
+    "category-33"
+  ],
+  "summary": "Computational general equilibrium builds numerical models of whole economies — all markets, sectors, households and governments at once — calibrated to data to simulate the economy-wide effects of taxes, trade and climate policies.",
+  "beginnerExplanation": "A new tariff on steel affects not only steel makers but car factories that buy steel, workers' wages, consumer prices and government revenue — and all of these feed back on each other. Computational general equilibrium models capture these ripple effects by representing the entire economy: every industry, the households that work and consume, the government and foreign trade, all linked through prices that adjust until every market balances. Fed with detailed national data, the computer finds the new set of prices and quantities after a policy change, showing who gains and who loses.",
+  "technicalExplanation": "CGE models specify nested CES or Cobb–Douglas production and utility functions, factor markets, government taxes and transfers, savings–investment closure, and trade via Armington imperfect substitution and CET export transformation. They are calibrated so that a benchmark social accounting matrix is the base equilibrium: share parameters are computed from SAM flows given externally sourced elasticities. Equilibrium is formulated as a mixed complementarity problem — zero-profit conditions complementary to activity levels, market clearing complementary to prices, income balance complementary to incomes — and solved by the PATH solver (GAMS/MPSGE, GEMPACK's Johansen/Euler methods for linearized percentage-change systems) or Newton methods, historically by Scarf's simplicial algorithm. Walras's law requires a numéraire. Recursive-dynamic and intertemporal (Ramsey) versions track capital accumulation; multi-region models (GTAP) cover global trade; environmental extensions add energy nesting and emissions. Validation uses systematic sensitivity analysis (Gaussian quadrature over elasticities), backcasting and comparison with econometric evidence. Microsimulation links provide household-level distributional detail.",
+  "studies": "Economy-wide equilibrium interactions among sectors, factors, households, government and trade partners, and how policies and shocks reallocate production, prices, incomes and welfare.",
+  "uses": [
+    "Assessing trade agreements and tariff changes",
+    "Evaluating carbon taxes and climate policies",
+    "Analyzing tax reforms and their incidence",
+    "Estimating the economy-wide impacts of infrastructure or energy shocks",
+    "Studying agricultural and food-security policies"
+  ],
+  "problemsSolved": [
+    "Capturing indirect and feedback effects that partial-equilibrium analysis misses",
+    "Ensuring policy simulations respect accounting identities and budget constraints",
+    "Quantifying winners and losers across sectors and households",
+    "Comparing policy alternatives consistently before implementation"
+  ],
+  "buildIdeas": [
+    "Build a small two-sector open-economy CGE in Pyomo or JuMP calibrated to a toy SAM",
+    "Replicate a carbon-tax simulation with energy–capital nesting and run sensitivity over substitution elasticities",
+    "Balance an inconsistent SAM with cross-entropy and RAS and compare results",
+    "Link a CGE model to a microsimulation of household incomes"
+  ],
+  "inputs": [
+    "Social accounting matrices and input–output tables",
+    "Trade-flow and tariff data",
+    "Elasticities of substitution and transformation",
+    "Tax rates and policy scenarios"
+  ],
+  "outputs": [
+    "Counterfactual prices, outputs and trade flows",
+    "Factor returns and household incomes",
+    "Welfare measures (equivalent variation)",
+    "Government revenue and emissions impacts"
+  ],
+  "howItWorks": {
+    "inputs": "A SAM and elasticity estimates describe the benchmark economy.",
+    "model": "Optimizing behavior of producers, households and government plus market-clearing conditions define the equilibrium system.",
+    "processing": "The calibrated model is solved as a mixed complementarity problem for the policy scenario.",
+    "outputs": "Changes relative to the benchmark are reported and tested with sensitivity analysis."
+  },
+  "conceptIds": [
+    "concept-walrasian-equilibrium",
+    "concept-social-accounting-matrix",
+    "concept-armington-elasticity",
+    "concept-mixed-complementarity-problem",
+    "concept-input-output-model",
+    "concept-ppad-complexity-class",
+    "concept-projection-method"
+  ],
+  "mathematicalFoundationIds": [
+    "math-optimization-theory",
+    "math-convex-analysis",
+    "math-numerical-analysis",
+    "math-linear-algebra",
+    "math-game-theory"
+  ],
+  "algorithms": [
+    "PATH mixed-complementarity solver",
+    "Johansen and Euler multistep linearized solution",
+    "Scarf's simplicial algorithm",
+    "RAS and cross-entropy SAM balancing",
+    "Gaussian-quadrature systematic sensitivity analysis"
+  ],
+  "models": [
+    "Static single-country CGE",
+    "GTAP multi-region trade model",
+    "Recursive-dynamic CGE",
+    "Intertemporal Ramsey CGE",
+    "Energy–environment CGE with emissions"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-numerical-methods",
+    "method-uncertainty-quantification",
+    "method-linear-algebra"
+  ],
+  "industries": [
+    {
+      "id": "industry-government",
+      "explanation": "Trade, finance and environment ministries use CGE results to assess agreements, taxes and climate policy."
+    },
+    {
+      "id": "industry-agriculture",
+      "explanation": "Agricultural ministries and international organizations simulate the effects of subsidies and trade barriers on farmers and food prices."
+    },
+    {
+      "id": "industry-energy",
+      "explanation": "Energy agencies model how carbon pricing and fuel shocks propagate through sectors."
+    },
+    {
+      "id": "industry-business-consulting",
+      "explanation": "Consultancies provide CGE-based economic impact assessments for governments and industry groups."
+    }
+  ],
+  "applications": [
+    "Trade-agreement impact assessment",
+    "Carbon-tax and emissions-trading analysis",
+    "Tax-incidence studies",
+    "Energy-price shock analysis",
+    "Development and food-policy analysis"
+  ],
+  "toolIds": [
+    "tool-pyomo",
+    "tool-jump",
+    "tool-ipopt",
+    "tool-julia",
+    "tool-python",
+    "tool-numpy",
+    "tool-pandas",
+    "tool-matlab"
+  ],
+  "datasets": [
+    "GTAP database",
+    "National social accounting matrices",
+    "World Input-Output Database",
+    "UN Comtrade and WTO tariff data"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-economics",
+      "explanation": "Provides equilibrium-computation algorithms on which CGE solution relies."
+    },
+    {
+      "id": "discipline-computational-economic-networks",
+      "explanation": "Input–output linkages in CGE models are economic production networks."
+    },
+    {
+      "id": "discipline-computational-macroeconomics",
+      "explanation": "Dynamic macro models offer stochastic dynamics that static CGE models lack."
+    },
+    {
+      "id": "discipline-computational-energy-economics",
+      "explanation": "Energy–economy CGE models analyze energy and climate policy."
+    },
+    {
+      "id": "discipline-computational-environmental-economics",
+      "explanation": "Environmental extensions of CGE quantify emissions and policy costs."
+    },
+    {
+      "id": "discipline-computational-policy-analysis",
+      "explanation": "CGE results inform regulatory and fiscal policy appraisals."
+    }
+  ],
+  "prerequisites": [
+    "Microeconomic theory of general equilibrium",
+    "National accounts",
+    "Nonlinear optimization and complementarity",
+    "Algebraic modeling languages"
+  ],
+  "prerequisiteIds": [
+    "math-optimization-theory",
+    "discipline-computational-economics"
+  ],
+  "limitations": [
+    "Results depend heavily on elasticities that are often borrowed rather than estimated.",
+    "Benchmark data from one year may not represent the economy's structure.",
+    "Perfect competition and market clearing ignore unemployment and market power unless explicitly added.",
+    "Black-box complexity can hide the drivers of results from policymakers."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "CGE modeler",
+    "Trade economist",
+    "Climate-policy economist",
+    "Development economist"
+  ],
+  "computationalRequirements": "Single-country models solve in seconds; large multi-region dynamic models with many sectors and sensitivity analysis can take hours.",
+  "learningResources": [
+    {
+      "title": "Applying General Equilibrium",
+      "type": "book",
+      "authors": [
+        "John B. Shoven",
+        "John Whalley"
+      ]
+    },
+    {
+      "title": "Global Trade Analysis: Modeling and Applications",
+      "type": "book",
+      "authors": [
+        "Thomas W. Hertel"
+      ]
+    },
+    {
+      "title": "GTAP short courses and documentation",
+      "type": "course",
+      "provider": "Center for Global Trade Analysis, Purdue University"
+    }
+  ],
+  "references": [
+    {
+      "title": "Applying General Equilibrium",
+      "authors": [
+        "John B. Shoven",
+        "John Whalley"
+      ],
+      "type": "book",
+      "year": 1992,
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "The Approximation of Fixed Points of a Continuous Mapping",
+      "authors": [
+        "Herbert Scarf"
+      ],
+      "type": "article",
+      "year": 1967,
+      "venue": "SIAM Journal on Applied Mathematics",
+      "doi": "10.1137/0115116",
+      "peerReviewed": true
+    },
+    {
+      "title": "Global Trade Analysis: Modeling and Applications",
+      "authors": [
+        "Thomas W. Hertel"
+      ],
+      "type": "book",
+      "year": 1997,
+      "publisher": "Cambridge University Press"
+    },
+    {
+      "title": "Economic Equilibrium Modeling with GAMS: An Introduction to GAMS/MCP and GAMS/MPSGE",
+      "authors": [
+        "Thomas F. Rutherford"
+      ],
+      "type": "article",
+      "year": 1999,
+      "venue": "Computational Economics",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Equilibrium as complementarity",
+      "latex": "\\mathbf 0\\le\\mathbf p\\perp -\\mathbf z(\\mathbf p)\\ge\\mathbf 0",
+      "description": "Prices are non-negative, excess demand non-positive, and a good has positive price only if its market clears.",
+      "variables": [
+        {
+          "symbol": "\\mathbf p",
+          "meaning": "prices"
+        },
+        {
+          "symbol": "\\mathbf z",
+          "meaning": "excess demand"
+        }
+      ]
+    },
+    {
+      "name": "CES aggregator",
+      "latex": "Q = \\Big[\\sum_i\\alpha_i X_i^{(\\sigma-1)/\\sigma}\\Big]^{\\sigma/(\\sigma-1)}",
+      "description": "Constant-elasticity-of-substitution aggregation used for production and Armington trade nests.",
+      "variables": [
+        {
+          "symbol": "\\sigma",
+          "meaning": "elasticity of substitution"
+        },
+        {
+          "symbol": "\\alpha_i",
+          "meaning": "share parameters"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-optimization",
+    "engine-numerical",
+    "engine-uncertainty-quantification",
+    "engine-decision-intelligence"
+  ],
+  "keywords": [
+    "CGE",
+    "trade policy",
+    "carbon tax",
+    "social accounting matrix",
+    "GTAP",
+    "complementarity"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,310 @@
+{
+  "id": "discipline-computational-epidemiology",
+  "slug": "computational-epidemiology",
+  "name": "Computational epidemiology",
+  "aliases": [
+    "Mathematical epidemiology",
+    "Infectious disease modeling"
+  ],
+  "primaryCategoryId": "category-17",
+  "categoryIds": [
+    "category-17"
+  ],
+  "summary": "Computational epidemiology builds and fits mathematical and simulation models of how diseases spread through populations in order to forecast outbreaks and evaluate interventions.",
+  "beginnerExplanation": "When an infection appears, the urgent questions are how fast it is spreading, how many people could be affected and what would happen if schools closed or vaccines were rolled out. Computational epidemiology answers them with models. The simplest divides a population into people who can catch the disease, people who have it and people who have recovered, and tracks how those groups change day by day. More detailed models follow millions of simulated individuals with their own households, schools and workplaces. Models are fitted to real case and hospital data, and their uncertainty is reported alongside their projections.",
+  "technicalExplanation": "The canonical framework is the compartmental SIR/SEIR system of ordinary differential equations, extended with age structure (contact matrices from diary studies such as POLYMOD), spatial metapopulations coupled by mobility, waning immunity, vaccination and variant strata. Stochastic formulations — continuous-time Markov chains simulated by the Gillespie algorithm, chain-binomial models and branching processes — matter near the start of outbreaks, where extinction is likely despite R₀ > 1. Network models place transmission on contact graphs, where degree heterogeneity strongly affects thresholds, and agent-based models (FluTE-, EpiSimS- or Covasim-type) represent individuals explicitly. Inference uses likelihood-based and Bayesian methods, including particle filters and sequential Monte Carlo for partially observed Markov processes, approximate Bayesian computation for intractable simulators, and renewal-equation methods (e.g. EpiEstim-style estimation of the time-varying reproduction number from incidence and the generation-interval distribution). Observation models must handle reporting delays, right truncation, under-ascertainment and test sensitivity. Genomic data enter via phylodynamics. Forecast evaluation uses proper scoring rules (weighted interval score, log score) and multi-model ensembles, which usually outperform individual models.",
+  "studies": "The transmission dynamics of infectious diseases in populations — who infects whom, at what rate, with what delays — and how immunity, behavior, mobility and interventions change the course of epidemics.",
+  "uses": [
+    "Estimating the time-varying reproduction number from reported cases",
+    "Short-term forecasting of cases, hospitalizations and deaths",
+    "Scenario projection of vaccination, testing and distancing policies",
+    "Estimating vaccine effectiveness and population immunity",
+    "Reconstructing transmission chains from genomic and contact data"
+  ],
+  "problemsSolved": [
+    "Not knowing whether an outbreak is growing or shrinking in real time",
+    "Choosing between interventions with very different costs and effects",
+    "Reporting delays and under-ascertainment that distort case counts",
+    "Allocating limited vaccine doses across age groups and regions"
+  ],
+  "buildIdeas": [
+    "A deterministic SEIR model with age-structured contact matrices reproducing published contact data patterns",
+    "A stochastic Gillespie simulation showing outbreak extinction probability for small introductions",
+    "A time-varying reproduction number estimator from a public incidence series with an assumed generation-interval distribution"
+  ],
+  "inputs": [
+    "Reported case, hospitalization and death time series",
+    "Serological survey results",
+    "Contact and mobility data",
+    "Vaccination coverage and pathogen genomic sequences"
+  ],
+  "outputs": [
+    "Estimated transmission parameters and reproduction numbers",
+    "Probabilistic forecasts with prediction intervals",
+    "Scenario projections under alternative policies",
+    "Estimates of attack rates and immunity levels"
+  ],
+  "howItWorks": {
+    "inputs": "Surveillance time series, survey, mobility, vaccination and genomic data describe the epidemic and the population.",
+    "model": "Compartmental, network or agent-based transmission models with an explicit observation model represent spread and reporting.",
+    "processing": "Parameters are inferred with likelihood-based, Bayesian or simulation-based methods; models are simulated forward under scenarios with uncertainty propagated.",
+    "outputs": "Outputs are estimates, forecasts and scenario comparisons reported with intervals and assumptions for public health decision-makers."
+  },
+  "conceptIds": [
+    "concept-basic-reproduction-number",
+    "concept-effective-reproduction-number",
+    "concept-seir-model",
+    "concept-generation-interval",
+    "concept-contact-matrix",
+    "concept-herd-immunity-threshold",
+    "concept-sir-model",
+    "concept-epidemic-threshold"
+  ],
+  "mathematicalFoundationIds": [
+    "math-ordinary-differential-equations",
+    "math-stochastic-processes",
+    "math-bayesian-statistics",
+    "math-probability-theory",
+    "math-graph-theory",
+    "math-dynamical-systems-theory"
+  ],
+  "algorithms": [
+    "Gillespie stochastic simulation",
+    "Particle filtering and sequential Monte Carlo",
+    "Approximate Bayesian computation",
+    "Renewal-equation estimation of time-varying reproduction numbers",
+    "Next-generation matrix computation of R₀"
+  ],
+  "models": [
+    "SIR, SEIR and age-structured compartmental models",
+    "Metapopulation models coupled by mobility",
+    "Network and agent-based transmission models",
+    "Branching-process models of introductions"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-stochastic-modeling",
+    "method-agent-based-modeling",
+    "method-statistical-inference",
+    "method-network-modeling",
+    "method-monte-carlo-simulation",
+    "method-uncertainty-quantification"
+  ],
+  "industries": [
+    {
+      "id": "industry-public-health",
+      "explanation": "Agencies use transmission models to set testing, vaccination and distancing policy and to plan for surges."
+    },
+    {
+      "id": "industry-government",
+      "explanation": "National and local governments rely on scenario projections when weighing restrictions and resource deployment."
+    },
+    {
+      "id": "industry-hospitals",
+      "explanation": "Hospital systems use projected admissions to plan staffing, beds and equipment."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Vaccine developers use models to design trials, choose sites and estimate population impact."
+    }
+  ],
+  "applications": [
+    "Real-time reproduction number tracking",
+    "Multi-model epidemic forecast hubs",
+    "Vaccine allocation scenario analysis",
+    "Measles and polio elimination modeling"
+  ],
+  "toolIds": [
+    "tool-epimodel",
+    "tool-r",
+    "tool-stan",
+    "tool-pymc",
+    "tool-networkx",
+    "tool-mesa",
+    "tool-scipy"
+  ],
+  "datasets": [
+    "WHO disease outbreak and surveillance data",
+    "Johns Hopkins CSSE COVID-19 time series",
+    "POLYMOD social contact survey data",
+    "GISAID and Nextstrain pathogen genomic data (registration required)"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-contagion-dynamics",
+      "explanation": "Contagion dynamics studies the general mathematics of spreading processes that epidemiology applies to pathogens."
+    },
+    {
+      "id": "discipline-computational-epidemiological-surveillance",
+      "explanation": "Surveillance supplies the data streams that transmission models are fitted to, and models in turn inform signal interpretation."
+    },
+    {
+      "id": "discipline-computational-population-health",
+      "explanation": "Population health extends the population view from infectious to chronic disease and determinants."
+    },
+    {
+      "id": "discipline-computational-health-policy",
+      "explanation": "Policy analysis translates model scenarios into decisions under political and resource constraints."
+    },
+    {
+      "id": "discipline-bayesian-computation",
+      "explanation": "Fitting partially observed epidemic models depends on Bayesian computational methods."
+    },
+    {
+      "id": "discipline-computational-global-health",
+      "explanation": "Global health applies these models where surveillance data are sparse and interventions are resource-constrained."
+    }
+  ],
+  "prerequisites": [
+    "Ordinary differential equations",
+    "Probability and statistics",
+    "Epidemiological concepts (incidence, prevalence)",
+    "Programming in R or Python"
+  ],
+  "prerequisiteIds": [
+    "math-ordinary-differential-equations",
+    "math-probability-theory",
+    "math-bayesian-statistics"
+  ],
+  "limitations": [
+    "Projections depend on assumptions about future behavior and policy that no model can predict.",
+    "Surveillance data are biased by testing capacity and health-seeking behavior, so observation models carry much of the uncertainty.",
+    "Compartmental models assume homogeneous mixing within strata, which can misstate transmission in heterogeneous populations.",
+    "Long-horizon forecasts have performed poorly; short-horizon ensemble forecasts are substantially more reliable."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Infectious disease modeler",
+    "Epidemiological data scientist",
+    "Public health analyst",
+    "Academic researcher in mathematical epidemiology"
+  ],
+  "computationalRequirements": "Compartmental models run instantly; Bayesian inference and national agent-based simulations need multi-core servers or clusters.",
+  "learningResources": [
+    {
+      "title": "Modeling Infectious Diseases in Humans and Animals",
+      "type": "book",
+      "authors": [
+        "Matt J. Keeling",
+        "Pejman Rohani"
+      ]
+    },
+    {
+      "title": "Epidemic Modelling: An Introduction",
+      "type": "book",
+      "authors": [
+        "Daryl J. Daley",
+        "Joseph Gani"
+      ]
+    },
+    {
+      "title": "Epidemics: Models and Data using R",
+      "type": "book",
+      "authors": [
+        "Ottar N. Bjørnstad"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Modeling Infectious Diseases in Humans and Animals",
+      "authors": [
+        "Matt J. Keeling",
+        "Pejman Rohani"
+      ],
+      "year": 2008,
+      "type": "book",
+      "publisher": "Princeton University Press"
+    },
+    {
+      "title": "A Contribution to the Mathematical Theory of Epidemics",
+      "authors": [
+        "William O. Kermack",
+        "Anderson G. McKendrick"
+      ],
+      "year": 1927,
+      "type": "article",
+      "venue": "Proceedings of the Royal Society A",
+      "doi": "10.1098/rspa.1927.0118",
+      "peerReviewed": true
+    },
+    {
+      "title": "A New Framework and Software to Estimate Time-Varying Reproduction Numbers During Epidemics",
+      "authors": [
+        "Anne Cori",
+        "Neil M. Ferguson",
+        "Christophe Fraser",
+        "Simon Cauchemez"
+      ],
+      "year": 2013,
+      "type": "article",
+      "venue": "American Journal of Epidemiology",
+      "doi": "10.1093/aje/kwt133",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "SEIR model",
+      "latex": "\\frac{dS}{dt} = -\\beta\\frac{SI}{N},\\; \\frac{dE}{dt} = \\beta\\frac{SI}{N} - \\sigma E,\\; \\frac{dI}{dt} = \\sigma E - \\gamma I,\\; \\frac{dR}{dt} = \\gamma I",
+      "description": "Susceptible individuals become exposed at a rate proportional to contact with infectious individuals, become infectious after a latent period and then recover.",
+      "variables": [
+        {
+          "symbol": "S, E, I, R",
+          "meaning": "susceptible, exposed, infectious and recovered counts"
+        },
+        {
+          "symbol": "\\beta",
+          "meaning": "transmission rate"
+        },
+        {
+          "symbol": "\\sigma",
+          "meaning": "rate of progression from exposed to infectious"
+        },
+        {
+          "symbol": "\\gamma",
+          "meaning": "recovery rate"
+        },
+        {
+          "symbol": "N",
+          "meaning": "population size"
+        }
+      ]
+    },
+    {
+      "name": "Renewal equation for incidence",
+      "latex": "I_t = R_t \\sum_{s=1}^{t} I_{t-s}\\, w_s",
+      "description": "Current incidence equals the time-varying reproduction number times past incidence weighted by the generation-interval distribution.",
+      "variables": [
+        {
+          "symbol": "I_t",
+          "meaning": "incidence on day t"
+        },
+        {
+          "symbol": "R_t",
+          "meaning": "time-varying reproduction number"
+        },
+        {
+          "symbol": "w_s",
+          "meaning": "probability mass of the generation interval at lag s"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-propagation",
+    "engine-dynamical-systems",
+    "engine-simulation",
+    "engine-uncertainty-quantification"
+  ],
+  "keywords": [
+    "SEIR",
+    "reproduction number",
+    "outbreak forecasting",
+    "transmission model",
+    "vaccination"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

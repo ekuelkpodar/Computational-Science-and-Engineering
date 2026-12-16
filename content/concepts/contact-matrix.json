@@ -1,0 +1,83 @@
+{
+  "id": "concept-contact-matrix",
+  "slug": "contact-matrix",
+  "name": "Social contact matrix",
+  "aliases": [
+    "Contact mixing matrix",
+    "Who-acquires-infection-from-whom matrix"
+  ],
+  "conceptType": "data-structure",
+  "parentDisciplineIds": [
+    "discipline-computational-epidemiology"
+  ],
+  "plainDefinition": "A table showing how often people of each age group come into contact with people of every other age group, used to make epidemic models reflect real mixing patterns.",
+  "scientificDefinition": "A matrix C whose entry c_ij is the average number of contacts per day that an individual in age group i has with individuals in age group j, estimated from diary surveys (such as POLYMOD) or synthetic reconstruction, subject to the reciprocity constraint c_ij N_i = c_ji N_j; combined with a per-contact transmission probability it defines the next-generation matrix.",
+  "purpose": "To represent age-assortative mixing so that models can capture age-specific attack rates and evaluate age-targeted interventions such as school closure or prioritized vaccination.",
+  "howItWorks": "Survey participants record contacts by age, setting and duration; counts are averaged, adjusted for population age structure and smoothed, often decomposed by setting (home, school, work, other) so that interventions can scale individual components. The dominant eigenvalue of the resulting next-generation matrix gives R₀.",
+  "whyItMatters": "Age mixing is strongly assortative, especially among children, so homogeneous-mixing models badly misestimate who is infected and how interventions work.",
+  "example": "Scaling the school component of a contact matrix to zero represents school closure and shifts the modeled burden toward adult age groups.",
+  "industryIds": [
+    "industry-public-health",
+    "industry-government",
+    "industry-education"
+  ],
+  "relatedConceptIds": [
+    "concept-seir-model",
+    "concept-basic-reproduction-number",
+    "concept-herd-immunity-threshold"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Next-generation matrix from contacts",
+    "latex": "K_{ij} = q\\, c_{ij}\\, \\frac{1}{\\gamma}, \\qquad R_0 = \\rho(K)",
+    "description": "Each entry gives expected secondary infections in group i from an infective in group j; R₀ is the spectral radius of K.",
+    "variables": [
+      {
+        "symbol": "q",
+        "meaning": "transmission probability per contact"
+      },
+      {
+        "symbol": "c_{ij}",
+        "meaning": "contact rate"
+      },
+      {
+        "symbol": "1/\\gamma",
+        "meaning": "mean infectious period"
+      },
+      {
+        "symbol": "\\rho(K)",
+        "meaning": "largest eigenvalue"
+      }
+    ]
+  },
+  "limitations": "Diary surveys cover few countries and are subject to recall and reporting bias; contacts relevant to transmission depend on duration and proximity that surveys measure crudely, and matrices measured before a pandemic may not describe behavior during one.",
+  "references": [
+    {
+      "title": "Social Contacts and Mixing Patterns Relevant to the Spread of Infectious Diseases",
+      "authors": [
+        "Joël Mossong",
+        "Niel Hens",
+        "Mark Jit",
+        "W. John Edmunds"
+      ],
+      "year": 2008,
+      "type": "article",
+      "venue": "PLoS Medicine",
+      "doi": "10.1371/journal.pmed.0050074",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "POLYMOD",
+    "age mixing",
+    "next-generation matrix",
+    "school closure"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

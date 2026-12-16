@@ -1,0 +1,82 @@
+{
+  "id": "concept-seasonal-decomposition",
+  "slug": "seasonal-decomposition",
+  "name": "Seasonal decomposition",
+  "aliases": [
+    "STL decomposition",
+    "Seasonal adjustment"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-time-series-analysis"
+  ],
+  "plainDefinition": "Splitting a time series into a long-term trend, a repeating seasonal pattern and leftover irregular noise, so each can be studied separately.",
+  "scientificDefinition": "Seasonal decomposition expresses a series as X_t = T_t + S_t + R_t (additive) or T_t · S_t · R_t (multiplicative), estimating trend T, seasonal S and remainder R by moving averages (classical), regression-ARIMA filtering (X-13ARIMA-SEATS) or iterated loess smoothing (STL), which allows seasonality to evolve and is robust to outliers.",
+  "purpose": "It enables seasonal adjustment of economic statistics, anomaly detection on remainders, and interpretable forecasting by modeling components separately.",
+  "howItWorks": "In STL, an inner loop alternately smooths cycle-subseries (all Januaries, all Februaries, …) to estimate seasonality and applies loess to the deseasonalized series to estimate trend; an outer loop computes robustness weights to downweight outliers. Parameters control how quickly seasonal and trend components can change. Multiple seasonalities are handled by extensions such as MSTL.",
+  "whyItMatters": "Official unemployment and retail statistics are seasonally adjusted so that genuine changes are not confused with predictable calendar effects.",
+  "example": "Decomposing ten years of monthly retail sales shows a rising trend, a December peak in the seasonal component and a remainder spike during an unusual promotion month.",
+  "industryIds": [
+    "industry-government",
+    "industry-retail",
+    "industry-electricity",
+    "industry-public-health"
+  ],
+  "relatedConceptIds": [
+    "concept-autocorrelation-function",
+    "concept-exponential-smoothing",
+    "concept-arima-model"
+  ],
+  "methodIds": [
+    "method-time-series-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Additive decomposition",
+    "latex": "X_t = T_t + S_t + R_t, \\qquad S_{t+s} \\approx S_t",
+    "description": "Observed series as trend plus seasonal component with period s plus remainder.",
+    "variables": [
+      {
+        "symbol": "T_t",
+        "meaning": "trend-cycle"
+      },
+      {
+        "symbol": "S_t",
+        "meaning": "seasonal component"
+      },
+      {
+        "symbol": "R_t",
+        "meaning": "remainder"
+      },
+      {
+        "symbol": "s",
+        "meaning": "seasonal period"
+      }
+    ]
+  },
+  "limitations": "Results depend on smoothing parameters and the additive/multiplicative choice; end-point estimates are revised as new data arrive, and abrupt changes can be absorbed wrongly into trend or seasonality.",
+  "references": [
+    {
+      "title": "STL: A seasonal-trend decomposition procedure based on loess",
+      "authors": [
+        "Robert B. Cleveland",
+        "William S. Cleveland",
+        "Jean E. McRae",
+        "Irma Terpenning"
+      ],
+      "year": 1990,
+      "type": "article",
+      "venue": "Journal of Official Statistics",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "beginner",
+  "keywords": [
+    "trend",
+    "seasonality",
+    "STL",
+    "X-13"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

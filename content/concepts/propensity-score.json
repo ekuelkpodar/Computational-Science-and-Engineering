@@ -1,0 +1,75 @@
+{
+  "id": "concept-propensity-score",
+  "slug": "propensity-score",
+  "name": "Propensity score",
+  "aliases": [
+    "Propensity score matching",
+    "Inverse probability weighting"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-causal-inference"
+  ],
+  "plainDefinition": "The probability that a person (or unit) receives a treatment given their characteristics, used to compare treated and untreated groups fairly.",
+  "scientificDefinition": "The propensity score is e(x) = P(T = 1 | X = x); Rosenbaum and Rubin showed it is a balancing score — T ⫫ X | e(X) — so that under strong ignorability (Y(0), Y(1) ⫫ T | X and 0 < e(x) < 1), adjusting for e(X) alone suffices to remove confounding by measured covariates.",
+  "purpose": "It reduces high-dimensional covariate adjustment to a single dimension for matching, stratification, weighting and doubly robust estimation of treatment effects.",
+  "howItWorks": "Estimate e(x) by logistic regression or machine learning (gradient boosting, ensembles), check overlap between treated and control score distributions, then match units with similar scores, stratify, or weight by 1/e and 1/(1 − e). Assess covariate balance after adjustment with standardized mean differences; trim or use overlap weights when scores approach 0 or 1.",
+  "whyItMatters": "It is the workhorse of observational studies in medicine, economics and marketing because it makes confounding adjustment transparent and checkable.",
+  "example": "In a study of a cholesterol drug using health records, older patients with heart disease are more likely to be prescribed it; weighting by inverse propensity scores creates a pseudo-population where treated and untreated patients have similar age and risk profiles.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-pharmaceuticals",
+    "industry-digital-commerce",
+    "industry-government"
+  ],
+  "relatedConceptIds": [
+    "concept-confounding-variable",
+    "concept-potential-outcomes-framework",
+    "concept-heterogeneous-treatment-effect",
+    "concept-backdoor-criterion"
+  ],
+  "methodIds": [
+    "method-causal-inference",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Propensity score and balancing property",
+    "latex": "e(x) = P(T = 1 \\mid X = x), \\qquad T \\perp\\!\\!\\!\\perp X \\mid e(X)",
+    "description": "Conditioning on the propensity score balances measured covariates between treated and control units.",
+    "variables": [
+      {
+        "symbol": "T",
+        "meaning": "treatment indicator"
+      },
+      {
+        "symbol": "X",
+        "meaning": "covariates"
+      }
+    ]
+  },
+  "limitations": "It only adjusts for measured confounders, extreme weights from near-zero or near-one scores inflate variance, and misspecified score models leave residual imbalance.",
+  "references": [
+    {
+      "title": "The central role of the propensity score in observational studies for causal effects",
+      "authors": [
+        "Paul R. Rosenbaum",
+        "Donald B. Rubin"
+      ],
+      "year": 1983,
+      "type": "article",
+      "venue": "Biometrika",
+      "peerReviewed": true,
+      "doi": "10.1093/biomet/70.1.41"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "observational studies",
+    "matching",
+    "IPW",
+    "covariate balance"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

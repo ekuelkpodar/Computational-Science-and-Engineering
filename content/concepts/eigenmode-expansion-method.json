@@ -1,0 +1,71 @@
+{
+  "id": "concept-eigenmode-expansion-method",
+  "slug": "eigenmode-expansion-method",
+  "name": "Eigenmode expansion method",
+  "aliases": [
+    "EME",
+    "Mode matching method",
+    "Mode-matching technique"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-photonics",
+    "discipline-computational-electromagnetics"
+  ],
+  "plainDefinition": "A simulation technique for optical devices that describes the light in each slice of a device as a mix of its natural guided patterns (modes), then works out how these patterns convert into each other at every junction.",
+  "scientificDefinition": "The eigenmode expansion (EME) method, also called mode matching, represents fields in each longitudinally invariant section of a structure as a superposition of its local eigenmodes (guided and radiation/box modes), propagates them analytically with e^{−jβz}, and connects sections by enforcing tangential field continuity at interfaces via overlap integrals, yielding scattering matrices that are cascaded to obtain the full device response.",
+  "purpose": "EME is extremely efficient for long devices such as tapers, couplers and multimode interferometers because propagation along invariant sections costs nothing, and length sweeps are nearly free.",
+  "howItWorks": "The device is sliced along the propagation direction; a 2D mode solver computes N modes per cross-section. Interface reflection and transmission matrices follow from mode overlap integrals, and section propagation is diagonal. S-matrices are cascaded with stable (Redheffer star product) recursion, which handles both forward and backward waves. Continuously varying sections are staircase-approximated. Periodic structures exploit repeated cascading, and convergence is checked by increasing mode count.",
+  "whyItMatters": "Silicon photonics designers routinely use EME to optimize spot-size converters and directional couplers that would be too long for efficient FDTD.",
+  "example": "EME analysis of a 500 μm adiabatic taper requires a few dozen cross-section mode solves, and sweeping taper length from 100 to 1000 μm reuses the same modes to map transmission versus length.",
+  "industryIds": [
+    "industry-telecommunications",
+    "industry-semiconductor-manufacturing",
+    "industry-data-centers"
+  ],
+  "relatedConceptIds": [
+    "concept-waveguide-mode",
+    "concept-beam-propagation-method",
+    "concept-effective-index-method",
+    "concept-scattering-parameters"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Modal field expansion in a section",
+    "latex": "\\mathbf{E}(x,y,z) = \\sum_{m=1}^{N} \\left(a_m e^{-j\\beta_m z} + b_m e^{j\\beta_m z}\\right)\\mathbf{E}_m(x,y)",
+    "description": "Fields in each invariant section are sums of forward and backward eigenmodes; amplitudes are linked across interfaces by overlap integrals.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{E}_m",
+        "meaning": "transverse profile of mode m"
+      },
+      {
+        "symbol": "\\beta_m",
+        "meaning": "propagation constant of mode m"
+      },
+      {
+        "symbol": "a_m, b_m",
+        "meaning": "forward and backward amplitudes"
+      },
+      {
+        "symbol": "N",
+        "meaning": "number of retained modes"
+      }
+    ]
+  },
+  "limitations": "Accuracy depends on the number of modes, including radiation modes for lossy or strongly scattering structures; devices without invariant sections need many slices and lose the efficiency advantage.",
+  "references": [],
+  "difficulty": "advanced",
+  "keywords": [
+    "mode matching",
+    "silicon photonics",
+    "scattering matrix",
+    "tapers"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

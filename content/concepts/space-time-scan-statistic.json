@@ -1,0 +1,79 @@
+{
+  "id": "concept-space-time-scan-statistic",
+  "slug": "space-time-scan-statistic",
+  "name": "Space-time scan statistic",
+  "aliases": [
+    "Kulldorff scan statistic",
+    "Spatial scan statistic"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-epidemiological-surveillance",
+    "discipline-computational-population-health"
+  ],
+  "plainDefinition": "A method that slides windows of different sizes and shapes over a map and time period, looking for the area and interval where cases are most unexpectedly concentrated.",
+  "scientificDefinition": "A likelihood-ratio-based cluster detection method in which cylindrical windows (a circular or elliptical spatial base crossed with a time interval) are scanned over all locations and sizes; for each window a Poisson or Bernoulli likelihood ratio comparing observed and expected counts inside versus outside is computed, the maximum is taken as the test statistic, and its significance is assessed by Monte Carlo randomization that accounts for the multiple testing inherent in scanning.",
+  "purpose": "To find disease clusters in space and time without pre-specifying where to look, and to attach a significance level to the most likely cluster.",
+  "howItWorks": "Expected counts are computed from population at risk, adjusted for age, sex and covariates; windows up to a maximum size are enumerated; the maximum likelihood ratio is compared with the distribution obtained by repeatedly simulating case locations under the null; prospective versions run repeatedly over time with recurrence-interval adjustment for sequential testing.",
+  "whyItMatters": "Cluster claims are notoriously prone to post-hoc selection (the Texas sharpshooter problem), and the scan statistic provides a principled way to handle searching over many possible clusters.",
+  "example": "A prospective space–time scan over emergency-department gastrointestinal visits flags an unusual concentration of cases in a group of adjacent postal codes over the past week, triggering an investigation of a possible foodborne outbreak.",
+  "industryIds": [
+    "industry-public-health",
+    "industry-government",
+    "industry-water-and-wastewater"
+  ],
+  "relatedConceptIds": [
+    "concept-cusum-chart",
+    "concept-syndromic-surveillance",
+    "concept-small-area-estimation",
+    "concept-spatial-autocorrelation"
+  ],
+  "methodIds": [
+    "method-spatial-modeling",
+    "method-monte-carlo-simulation",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Poisson scan likelihood ratio",
+    "latex": "\\mathrm{LR}(Z) = \\left(\\frac{n_Z}{\\mu_Z}\\right)^{n_Z}\\left(\\frac{N-n_Z}{N-\\mu_Z}\\right)^{N-n_Z} \\mathbb{1}\\!\\left[\\frac{n_Z}{\\mu_Z} > \\frac{N-n_Z}{N-\\mu_Z}\\right]",
+    "description": "Likelihood ratio for window Z containing n_Z observed and μ_Z expected cases out of N total.",
+    "variables": [
+      {
+        "symbol": "n_Z",
+        "meaning": "observed cases inside the window"
+      },
+      {
+        "symbol": "\\mu_Z",
+        "meaning": "expected cases inside the window"
+      },
+      {
+        "symbol": "N",
+        "meaning": "total observed cases"
+      }
+    ]
+  },
+  "limitations": "Window geometry constrains the shapes of clusters that can be found; results depend on the maximum cluster size parameter; detected clusters are statistical, not causal, and secondary clusters are harder to interpret than the primary one.",
+  "references": [
+    {
+      "title": "A spatial scan statistic",
+      "authors": [
+        "Martin Kulldorff"
+      ],
+      "year": 1997,
+      "type": "article",
+      "venue": "Communications in Statistics - Theory and Methods",
+      "doi": "10.1080/03610929708831995",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "cluster detection",
+    "SaTScan",
+    "Monte Carlo",
+    "disease cluster"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

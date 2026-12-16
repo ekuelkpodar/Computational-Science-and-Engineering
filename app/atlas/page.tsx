@@ -41,7 +41,7 @@ export default async function AtlasPage() {
                         <Badge tone="muted">{c.disciplineIds.length}</Badge>
                       </summary>
                       <div className="border-t border-border px-4 py-3">
-                        <p className="mb-3 text-sm text-fg-muted">{c.definition} <Link className="text-accent hover:underline" href={`/categories/${c.slug}`}>Category page →</Link></p>
+                        <p className="mb-3 text-sm text-fg-muted">{c.definition} <Link className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent" href={`/categories/${c.slug}`}>Category page →</Link></p>
                         <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
                           {c.disciplineIds.map((id) => byId.get(id)).filter(Boolean).map((d) => d && (
                             <li key={d.id}><Link href={`/disciplines/${d.slug}`} className="text-sm hover:text-accent">{d.name}{d.primaryCategoryId !== c.id && <span className="text-xs text-fg-subtle"> (cross-listed)</span>}</Link></li>
@@ -62,7 +62,7 @@ export default async function AtlasPage() {
             <table className="w-full text-sm">
               <thead className="bg-surface-2 text-left text-xs uppercase tracking-wider text-fg-subtle"><tr><th className="px-3 py-2">Source item</th><th className="px-3 py-2">Category</th><th className="px-3 py-2">Resolution</th><th className="px-3 py-2">Canonical record</th><th className="px-3 py-2">Reason</th></tr></thead>
               <tbody className="divide-y divide-border">{nonCanonical.map((m, i) => (
-                <tr key={i}><td className="px-3 py-2">{m.sourceName}</td><td className="px-3 py-2 font-mono text-xs">{m.sourceCategory.replace("category-", "")}</td><td className="px-3 py-2"><Badge tone="muted">{m.resolution}</Badge></td><td className="px-3 py-2 font-mono text-xs"><Link className="text-accent hover:underline" href={m.targetId.startsWith("method-") ? `/methods/${m.targetId.slice(7)}` : m.targetId.startsWith("algorithm-") ? "/methods/monte-carlo-simulation" : `/disciplines/${m.targetId.slice(11)}`}>{m.targetId}</Link></td><td className="px-3 py-2 text-xs text-fg-muted">{m.reason}</td></tr>
+                <tr key={i}><td className="px-3 py-2">{m.sourceName}</td><td className="px-3 py-2 font-mono text-xs">{m.sourceCategory.replace("category-", "")}</td><td className="px-3 py-2"><Badge tone="muted">{m.resolution}</Badge></td><td className="px-3 py-2 font-mono text-xs"><Link className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent" href={m.targetId.startsWith("method-") ? `/methods/${m.targetId.slice(7)}` : m.targetId.startsWith("algorithm-") ? "/methods/monte-carlo-simulation" : `/disciplines/${m.targetId.slice(11)}`}>{m.targetId}</Link></td><td className="px-3 py-2 text-xs text-fg-muted">{m.reason}</td></tr>
               ))}</tbody>
             </table>
           </div>

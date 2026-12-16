@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return p ? { title: p.title, description: p.description.slice(0, 160) } : { title: "Learning path" };
 }
 const Res = ({ items }: { items: { title: string; provider?: string; url?: string; authors?: string[] }[] }) => (
-  <ul className="space-y-1.5 text-sm">{items.map((r) => <li key={r.title} className="text-fg-muted">{r.url ? <a className="text-accent hover:underline" href={r.url} target="_blank" rel="noopener noreferrer">{r.title}</a> : <span className="text-fg">{r.title}</span>}{r.provider ? ` — ${r.provider}` : ""}{r.authors?.length ? ` — ${r.authors.join(", ")}` : ""}</li>)}</ul>
+  <ul className="space-y-1.5 text-sm">{items.map((r) => <li key={r.title} className="text-fg-muted">{r.url ? <a className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent" href={r.url} target="_blank" rel="noopener noreferrer">{r.title}</a> : <span className="text-fg">{r.title}</span>}{r.provider ? ` — ${r.provider}` : ""}{r.authors?.length ? ` — ${r.authors.join(", ")}` : ""}</li>)}</ul>
 );
 export default async function PathPage({ params }: { params: Promise<{ slug: string }> }) {
   const p = await getOr404("paths", (await params).slug);

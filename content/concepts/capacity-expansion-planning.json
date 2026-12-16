@@ -1,0 +1,76 @@
+{
+  "id": "concept-capacity-expansion-planning",
+  "slug": "capacity-expansion-planning",
+  "name": "Capacity expansion planning",
+  "aliases": [
+    "Generation expansion planning",
+    "Capacity expansion model",
+    "Investment planning model"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-energy-systems-optimization",
+    "discipline-computational-energy-systems"
+  ],
+  "plainDefinition": "Using optimization to decide which power plants, storage and transmission lines to build, and when, to meet future demand at the lowest cost while hitting reliability and climate goals.",
+  "scientificDefinition": "Capacity expansion planning solves a long-horizon optimization that co-determines investment decisions (capacities of generation, storage, transmission) and representative operation, minimizing discounted investment plus operating cost subject to energy balance, reliability (reserve margins), policy (emissions caps, renewable targets) and technical constraints.",
+  "purpose": "It informs utility integrated resource plans, national decarbonization strategies and transmission planning.",
+  "howItWorks": "Investment variables are linked to hourly or representative-day operating variables so that the model values flexibility and variability. To keep size tractable, time-series aggregation (clustering to representative days), reduced spatial networks and linear relaxations are used; mixed-integer variables capture lumpy investments. Uncertainty is addressed with scenarios, stochastic programming or modeling-to-generate-alternatives. Decomposition (Benders) separates investment and operation.",
+  "whyItMatters": "It translates policy goals into concrete build plans and cost estimates, and its assumptions shape billions in infrastructure decisions.",
+  "example": "A capacity expansion study of a region with a zero-carbon target finds that combining wind, solar, 4-hour batteries and some firm low-carbon capacity minimizes cost compared with renewables plus long-duration storage alone.",
+  "industryIds": [
+    "industry-electricity",
+    "industry-government",
+    "industry-energy",
+    "industry-renewable-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-unit-commitment",
+    "concept-levelized-cost-of-energy",
+    "concept-load-duration-curve",
+    "concept-sector-coupling"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-uncertainty-quantification",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Investment and operation co-optimization",
+    "latex": "\\min_{K, p} \\sum_{j} c^{\\text{inv}}_j K_j + \\sum_{t} w_t \\sum_j c^{\\text{op}}_j p_{j,t} \\ \\ \\text{s.t.}\\ \\ 0 \\le p_{j,t} \\le \\alpha_{j,t} K_j,\\ \\ \\sum_j p_{j,t} = d_t",
+    "description": "Minimize annualized investment in capacities K plus weighted operating cost over representative periods, with availability factors limiting output.",
+    "variables": [
+      {
+        "symbol": "K_j",
+        "meaning": "installed capacity of technology j"
+      },
+      {
+        "symbol": "p_{j,t}",
+        "meaning": "dispatch in period t"
+      },
+      {
+        "symbol": "c^{\\text{inv}}_j, c^{\\text{op}}_j",
+        "meaning": "annualized investment and operating costs"
+      },
+      {
+        "symbol": "\\alpha_{j,t}",
+        "meaning": "availability or capacity factor"
+      },
+      {
+        "symbol": "w_t",
+        "meaning": "weight of representative period t"
+      }
+    ]
+  },
+  "limitations": "Results are sensitive to temporal aggregation, cost and demand projections and perfect-foresight assumptions; many models underrepresent network constraints, reliability events and real-world deployment barriers.",
+  "difficulty": "advanced",
+  "keywords": [
+    "resource planning",
+    "investment optimization",
+    "representative days",
+    "decarbonization pathways"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

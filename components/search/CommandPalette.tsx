@@ -14,16 +14,16 @@ export function SearchTrigger({ variant = "header" }: { variant?: "header" | "he
   const open = () => window.dispatchEvent(new CustomEvent("atlas:open-search"));
   if (variant === "hero")
     return (
-      <button type="button" onClick={open} data-testid="hero-search" className="group flex w-full items-center gap-3 rounded-xl border border-border-strong bg-surface px-4 py-3.5 text-left shadow-sm transition hover:border-accent">
+      <button type="button" onClick={open} data-testid="hero-search" aria-keyshortcuts="Control+K Meta+K" className="group flex w-full items-center gap-3 rounded-xl border border-border-strong bg-surface px-4 py-3.5 text-left shadow-sm transition hover:border-accent">
         <Search className="h-5 w-5 text-fg-subtle" aria-hidden />
-        <span className="flex-1 text-fg-subtle">Search disciplines, methods, industries, tools or problems...</span>
-        <kbd className="hidden rounded border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-xs text-fg-subtle sm:inline">⌘K</kbd>
+        <span className="flex-1 text-fg-muted">Search disciplines, methods, industries, tools or problems...</span>
+        <kbd aria-hidden className="hidden rounded border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-xs text-fg-muted sm:inline">⌘K</kbd>
       </button>
     );
   return (
-    <button type="button" onClick={open} data-testid="search-button" aria-label="Search the atlas (Ctrl+K)" className="inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-surface-2 px-3 text-sm text-fg-subtle hover:border-border-strong">
-      <Search className="h-4 w-4" aria-hidden /><span className="hidden md:inline">Search</span>
-      <kbd className="hidden rounded border border-border px-1 font-mono text-[10px] md:inline">⌘K</kbd>
+    <button type="button" onClick={open} data-testid="search-button" aria-keyshortcuts="Control+K Meta+K" title="Search the atlas (Ctrl+K / ⌘K)" className="inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-surface-2 px-3 text-sm text-fg-muted hover:border-border-strong">
+      <Search className="h-4 w-4" aria-hidden /><span className="sr-only md:not-sr-only">Search</span>
+      <kbd aria-hidden className="hidden rounded border border-border px-1 font-mono text-[10px] md:inline">⌘K</kbd>
     </button>
   );
 }

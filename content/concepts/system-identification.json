@@ -1,0 +1,85 @@
+{
+  "id": "concept-system-identification",
+  "slug": "system-identification",
+  "name": "System identification",
+  "aliases": [
+    "Data-driven modeling of dynamic systems",
+    "Subspace identification",
+    "Prediction-error method"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-control-engineering",
+    "discipline-computational-signal-processing"
+  ],
+  "plainDefinition": "Building a mathematical model of a machine or process from recorded input and output data, so it can be simulated and controlled.",
+  "scientificDefinition": "System identification is the estimation of dynamic models (transfer functions, ARX/ARMAX/Box–Jenkins, state-space or nonlinear structures) from measured input–output data using prediction-error methods, maximum likelihood, instrumental variables or subspace methods (N4SID, MOESP), together with experiment design, model-order selection and validation.",
+  "purpose": "Accurate models are required for controller design, simulation and digital twins, and are often cheaper and more accurate to obtain from data than from first principles.",
+  "howItWorks": "Experiments excite the system with persistently exciting signals (pseudo-random binary sequences, multisines, chirps). Data are detrended and filtered. Model structures are chosen and parameters estimated by minimizing prediction errors (least squares for ARX, nonlinear optimization for output-error and Box–Jenkins) or by subspace projections that directly yield state-space matrices. Model order is selected by information criteria or cross-validation, and residual whiteness and cross-correlation tests validate models. Nonlinear and grey-box variants estimate physical parameters in known equations.",
+  "whyItMatters": "Most industrial model-predictive controllers are built on identified models, and identification is a routine step in commissioning control systems.",
+  "example": "Applying a PRBS signal to a heating element and fitting an ARX model to temperature readings yields a second-order model with a time constant of about 120 s, used to tune the temperature controller.",
+  "industryIds": [
+    "industry-industrial-manufacturing",
+    "industry-chemicals",
+    "industry-automotive",
+    "industry-aerospace"
+  ],
+  "relatedConceptIds": [
+    "concept-state-space-representation",
+    "concept-transfer-function",
+    "concept-model-predictive-control",
+    "concept-kalman-filter",
+    "concept-sparse-identification-of-nonlinear-dynamics"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-time-series-modeling",
+    "method-control-theory",
+    "method-inverse-problems"
+  ],
+  "mathematicalRepresentation": {
+    "name": "ARX model and least-squares estimate",
+    "latex": "y_t = -\\sum_{i=1}^{n_a} a_i y_{t-i} + \\sum_{j=1}^{n_b} b_j u_{t-j} + e_t = \\boldsymbol{\\varphi}_t^{\\mathsf T}\\boldsymbol{\\theta} + e_t, \\qquad \\hat{\\boldsymbol{\\theta}} = \\left(\\sum_t \\boldsymbol{\\varphi}_t\\boldsymbol{\\varphi}_t^{\\mathsf T}\\right)^{-1}\\sum_t \\boldsymbol{\\varphi}_t y_t",
+    "description": "A linear difference-equation model whose parameters are estimated by least squares from past inputs and outputs.",
+    "variables": [
+      {
+        "symbol": "y_t, u_t",
+        "meaning": "output and input at time t"
+      },
+      {
+        "symbol": "a_i, b_j",
+        "meaning": "model parameters"
+      },
+      {
+        "symbol": "\\boldsymbol{\\varphi}_t",
+        "meaning": "regressor of past outputs and inputs"
+      },
+      {
+        "symbol": "e_t",
+        "meaning": "equation error"
+      }
+    ]
+  },
+  "limitations": "Models are valid only near the excited operating conditions and frequency range; closed-loop data, noise and nonlinearities can bias estimates.",
+  "references": [
+    {
+      "title": "System Identification: Theory for the User",
+      "authors": [
+        "Lennart Ljung"
+      ],
+      "type": "book",
+      "year": 1999,
+      "publisher": "Prentice Hall"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "parameter estimation",
+    "ARX",
+    "subspace methods",
+    "experiment design"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,83 @@
+{
+  "id": "concept-small-area-estimation",
+  "slug": "small-area-estimation",
+  "name": "Small-area estimation",
+  "aliases": [
+    "Model-based small-area estimation",
+    "Local-area estimation"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-population-health",
+    "discipline-computational-global-health"
+  ],
+  "plainDefinition": "Producing reliable health estimates for small places — counties, neighborhoods — where a national survey interviewed too few people to give a trustworthy direct number.",
+  "scientificDefinition": "Estimation of area-level quantities by borrowing strength across areas and from auxiliary data using mixed models: area-level Fay–Herriot models combine noisy direct survey estimates with covariate-based predictions weighted by their relative precision, while unit-level models predict individual responses from covariates and random area effects; spatial priors add smoothing across neighboring areas.",
+  "purpose": "To support local public health decisions with estimates that are more precise than raw survey numbers while remaining anchored to survey data.",
+  "howItWorks": "Direct survey estimates and their design variances are computed per area; a model relates true area values to census or administrative covariates with an area random effect; the estimator is a precision-weighted compromise that shrinks unreliable direct estimates toward the model prediction; results are benchmarked to reliable higher-level totals and validated against areas with large samples.",
+  "whyItMatters": "Health resources are allocated locally, but surveys are powered nationally, so without modeling the places that most need estimates have the least reliable data.",
+  "example": "County-level estimates of diabetes prevalence are produced by combining state survey data with county demographic and socioeconomic covariates and a spatially smoothed random effect.",
+  "industryIds": [
+    "industry-public-health",
+    "industry-government",
+    "industry-insurance"
+  ],
+  "relatedConceptIds": [
+    "concept-age-standardized-rate",
+    "concept-model-based-geostatistics",
+    "concept-kriging",
+    "concept-multilevel-model",
+    "concept-space-time-scan-statistic"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-spatial-modeling",
+    "method-uncertainty-quantification"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Fay–Herriot composite estimator",
+    "latex": "\\hat{\\theta}_i = \\gamma_i\\, y_i + (1-\\gamma_i)\\, \\mathbf{x}_i^{\\top}\\boldsymbol{\\beta}, \\qquad \\gamma_i = \\frac{\\sigma_u^2}{\\sigma_u^2 + \\psi_i}",
+    "description": "A weighted average of the noisy direct estimate and the model prediction, weighting the direct estimate more when its sampling variance is small.",
+    "variables": [
+      {
+        "symbol": "y_i",
+        "meaning": "direct survey estimate for area i"
+      },
+      {
+        "symbol": "\\psi_i",
+        "meaning": "sampling variance of the direct estimate"
+      },
+      {
+        "symbol": "\\sigma_u^2",
+        "meaning": "between-area model variance"
+      },
+      {
+        "symbol": "\\mathbf{x}_i",
+        "meaning": "area covariates"
+      }
+    ]
+  },
+  "limitations": "Estimates depend on covariates being predictive and available for all areas; model misspecification biases small areas most; shrinkage can mask genuine local extremes, and uncertainty intervals understate error if model uncertainty is ignored.",
+  "references": [
+    {
+      "title": "Small Area Estimation",
+      "authors": [
+        "J. N. K. Rao",
+        "Isabel Molina"
+      ],
+      "year": 2015,
+      "type": "book",
+      "publisher": "Wiley"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "Fay-Herriot",
+    "shrinkage",
+    "local estimates",
+    "borrowing strength"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

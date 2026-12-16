@@ -1,0 +1,314 @@
+{
+  "id": "discipline-uncertainty-quantification",
+  "slug": "uncertainty-quantification",
+  "name": "Uncertainty quantification",
+  "acronym": "UQ",
+  "aliases": [
+    "Computational uncertainty quantification",
+    "Predictive uncertainty analysis"
+  ],
+  "primaryCategoryId": "category-02",
+  "categoryIds": [
+    "category-02"
+  ],
+  "summary": "Uncertainty quantification characterizes, propagates and reduces uncertainty in computational models — from uncertain inputs and parameters to model error — so that simulation predictions carry credible error bars.",
+  "beginnerExplanation": "A computer simulation of a bridge, a reactor or the climate depends on numbers nobody knows exactly: material strengths, future emissions, measurement errors. Uncertainty quantification asks how much those unknowns affect the answer. Instead of a single prediction, it produces a range with probabilities — for instance, a 95% chance that a beam's deflection stays below a limit. It also identifies which unknown inputs matter most, so engineers know where better measurements would help. It turns simulations from single guesses into trustworthy decision tools.",
+  "technicalExplanation": "UQ treats model inputs, parameters and structure as uncertain and studies the resulting uncertainty in outputs. It distinguishes aleatoric (inherent variability) from epistemic (lack of knowledge) uncertainty, represented with probability distributions, random fields (often via Karhunen–Loève expansions), intervals or imprecise probabilities. Forward propagation uses Monte Carlo, quasi-Monte Carlo and multilevel/multifidelity Monte Carlo, or spectral methods: polynomial chaos expansions computed by intrusive stochastic Galerkin projection or non-intrusive regression, pseudo-spectral quadrature and sparse grids. Surrogate models — Gaussian process emulators, polynomial chaos, reduced-order models and neural networks — replace expensive simulators. Global sensitivity analysis apportions output variance to inputs via Sobol indices (computable from PCE coefficients or Saltelli sampling) and screening methods (Morris). Inverse UQ calibrates parameters through Bayesian inference, including the Kennedy–O'Hagan framework with an explicit model-discrepancy term, and data assimilation updates states sequentially. Reliability analysis estimates failure probabilities with FORM/SORM, subset simulation and importance sampling. Verification, validation and UQ (VVUQ) combine numerical error estimation and validation metrics for credibility assessment, and optimal experimental design chooses data that most reduce uncertainty.",
+  "studies": "The characterization, propagation, inference and reduction of uncertainties in computational models and their predictions, including sensitivity analysis, surrogate modeling, calibration and reliability.",
+  "uses": [
+    "Putting confidence bounds on engineering simulation predictions for certification",
+    "Identifying which uncertain inputs most influence an output",
+    "Calibrating model parameters against experimental data",
+    "Estimating probabilities of failure for structures and systems",
+    "Building fast surrogates of expensive simulators for many-query analysis"
+  ],
+  "problemsSolved": [
+    "Overconfidence from deterministic simulations that ignore input variability",
+    "Prohibitive cost of running expensive models thousands of times",
+    "Deciding which measurements would most reduce prediction uncertainty",
+    "Separating parameter uncertainty from structural model error"
+  ],
+  "buildIdeas": [
+    "A Monte Carlo and polynomial-chaos comparison for uncertain beam deflection using Chaospy",
+    "A Sobol sensitivity study of a crop or epidemic model with SALib",
+    "A Gaussian-process emulator of a slow simulation with validated predictive intervals",
+    "A Bayesian calibration of a heat-transfer model against noisy temperature measurements"
+  ],
+  "inputs": [
+    "Computational model or simulator",
+    "Probability distributions or bounds for uncertain inputs",
+    "Experimental or observational data for calibration",
+    "Quantities of interest and failure criteria"
+  ],
+  "outputs": [
+    "Output distributions, moments and prediction intervals",
+    "Sensitivity indices ranking input importance",
+    "Calibrated parameter posteriors and discrepancy estimates",
+    "Failure probabilities and reliability indices"
+  ],
+  "howItWorks": {
+    "inputs": "Uncertain inputs are characterized from data or expert judgment as distributions, random fields or intervals.",
+    "model": "Probability theory and the model define how input uncertainty maps to output uncertainty.",
+    "processing": "Sampling, spectral expansions or surrogates propagate uncertainty; sensitivity analysis and Bayesian calibration attribute and reduce it.",
+    "outputs": "Results are expressed as probabilistic predictions and sensitivity rankings that inform decisions and further data collection."
+  },
+  "conceptIds": [
+    "concept-polynomial-chaos-expansion",
+    "concept-aleatoric-uncertainty",
+    "concept-epistemic-uncertainty",
+    "concept-model-discrepancy",
+    "concept-sobol-sensitivity-index",
+    "concept-latin-hypercube-sampling",
+    "concept-surrogate-model",
+    "concept-gaussian-process",
+    "concept-multilevel-monte-carlo-method"
+  ],
+  "mathematicalFoundationIds": [
+    "math-probability-theory",
+    "math-statistics",
+    "math-bayesian-statistics",
+    "math-functional-analysis",
+    "math-partial-differential-equations",
+    "math-stochastic-processes"
+  ],
+  "algorithms": [
+    "Monte Carlo and Latin hypercube sampling",
+    "Polynomial chaos expansion (regression and spectral projection)",
+    "Stochastic Galerkin method",
+    "Sparse-grid stochastic collocation",
+    "Sobol/Saltelli sensitivity estimators",
+    "FORM/SORM and subset simulation",
+    "Kennedy–O'Hagan Bayesian calibration"
+  ],
+  "models": [
+    "Random variables and random fields (Karhunen–Loève)",
+    "Gaussian process emulators",
+    "Polynomial chaos surrogates",
+    "Multifidelity model hierarchies"
+  ],
+  "methodIds": [
+    "method-uncertainty-quantification",
+    "method-monte-carlo-simulation",
+    "method-inverse-problems",
+    "method-verification-and-validation",
+    "method-model-reduction",
+    "method-data-assimilation"
+  ],
+  "industries": [
+    {
+      "id": "industry-aerospace",
+      "explanation": "Certification and design margins require quantifying how manufacturing variability and model error affect loads, performance and life."
+    },
+    {
+      "id": "industry-energy",
+      "explanation": "Nuclear safety, reservoir forecasting and wind-farm yield assessments report probabilistic predictions and sensitivities to regulators and investors."
+    },
+    {
+      "id": "industry-civil-engineering",
+      "explanation": "Reliability analysis estimates failure probabilities of structures under uncertain loads and material properties."
+    },
+    {
+      "id": "industry-climate-technology",
+      "explanation": "Climate projections and carbon-removal assessments must propagate parameter and scenario uncertainty to policy-relevant ranges."
+    },
+    {
+      "id": "industry-medical-devices",
+      "explanation": "Regulatory credibility frameworks for computational models of devices require verification, validation and uncertainty quantification."
+    }
+  ],
+  "applications": [
+    "Probabilistic design and certification of aircraft components",
+    "Reliability analysis of structures and infrastructure",
+    "Calibration and uncertainty of climate and hydrology models",
+    "Credibility assessment of medical device simulations",
+    "Risk-informed decisions in energy and nuclear engineering"
+  ],
+  "toolIds": [
+    "tool-chaospy",
+    "tool-openturns",
+    "tool-salib",
+    "tool-pymc",
+    "tool-scikit-learn",
+    "tool-numpy"
+  ],
+  "datasets": [
+    "Ishigami and Sobol g-function sensitivity benchmarks",
+    "Borehole and other UQ test functions (e.g. the Virtual Library of Simulation Experiments)",
+    "Sandia validation challenge problems"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-stochastic-simulation",
+      "explanation": "Monte Carlo propagation relies on efficient random sampling and variance reduction."
+    },
+    {
+      "id": "discipline-bayesian-computation",
+      "explanation": "Inverse UQ and calibration are performed with Bayesian posterior computation."
+    },
+    {
+      "id": "discipline-scientific-computing",
+      "explanation": "UQ wraps around large simulation codes and must account for their numerical error and cost."
+    },
+    {
+      "id": "discipline-computational-experimental-design",
+      "explanation": "Design of computer experiments selects simulation runs and physical tests that best reduce uncertainty."
+    },
+    {
+      "id": "discipline-statistical-learning",
+      "explanation": "Surrogates such as Gaussian processes and neural networks come from statistical learning."
+    }
+  ],
+  "prerequisites": [
+    "Probability and statistics",
+    "Numerical methods and differential equations",
+    "Linear algebra",
+    "Programming in Python or MATLAB"
+  ],
+  "prerequisiteIds": [
+    "math-probability-theory",
+    "math-statistics",
+    "discipline-numerical-analysis"
+  ],
+  "limitations": [
+    "Input distributions are often poorly known, so UQ results can be dominated by subjective modeling choices.",
+    "Spectral and surrogate methods suffer from the curse of dimensionality with many uncertain inputs.",
+    "Model-form (structural) error is hard to quantify and may be confounded with parameter uncertainty.",
+    "Expensive simulators limit the number of runs, making tail probabilities and validation difficult."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Uncertainty quantification engineer",
+    "Reliability engineer",
+    "Computational scientist",
+    "Model credibility specialist"
+  ],
+  "computationalRequirements": "Varies with the simulator: cheap models allow millions of samples on a laptop, while expensive PDE models need surrogates, multifidelity methods and HPC ensembles.",
+  "learningResources": [
+    {
+      "title": "Uncertainty Quantification: Theory, Implementation, and Applications",
+      "type": "book",
+      "authors": [
+        "Ralph C. Smith"
+      ]
+    },
+    {
+      "title": "Introduction to Uncertainty Quantification",
+      "type": "book",
+      "authors": [
+        "T. J. Sullivan"
+      ]
+    },
+    {
+      "title": "OpenTURNS documentation",
+      "type": "documentation",
+      "provider": "OpenTURNS consortium"
+    }
+  ],
+  "references": [
+    {
+      "title": "Uncertainty Quantification: Theory, Implementation, and Applications",
+      "authors": [
+        "Ralph C. Smith"
+      ],
+      "year": 2014,
+      "type": "book",
+      "publisher": "SIAM"
+    },
+    {
+      "title": "Bayesian calibration of computer models",
+      "authors": [
+        "Marc C. Kennedy",
+        "Anthony O'Hagan"
+      ],
+      "year": 2001,
+      "type": "article",
+      "venue": "Journal of the Royal Statistical Society: Series B",
+      "peerReviewed": true,
+      "doi": "10.1111/1467-9868.00294"
+    },
+    {
+      "title": "The Wiener–Askey polynomial chaos for stochastic differential equations",
+      "authors": [
+        "Dongbin Xiu",
+        "George Em Karniadakis"
+      ],
+      "year": 2002,
+      "type": "article",
+      "venue": "SIAM Journal on Scientific Computing",
+      "peerReviewed": true,
+      "doi": "10.1137/S1064827501387826"
+    },
+    {
+      "title": "Global sensitivity indices for nonlinear mathematical models and their Monte Carlo estimates",
+      "authors": [
+        "I. M. Sobol′"
+      ],
+      "year": 2001,
+      "type": "article",
+      "venue": "Mathematics and Computers in Simulation",
+      "peerReviewed": true,
+      "doi": "10.1016/S0378-4754(00)00270-6"
+    }
+  ],
+  "equations": [
+    {
+      "name": "Forward uncertainty propagation",
+      "latex": "\\mathbb{E}[Q] = \\int Q\\big(u(\\boldsymbol\\xi)\\big)\\, \\rho(\\boldsymbol\\xi)\\, d\\boldsymbol\\xi, \\qquad \\mathrm{Var}[Q] = \\mathbb{E}[Q^2] - \\mathbb{E}[Q]^2",
+      "description": "Moments of a quantity of interest are integrals over the distribution of uncertain inputs, computed by sampling, quadrature or surrogates.",
+      "variables": [
+        {
+          "symbol": "\\boldsymbol\\xi",
+          "meaning": "uncertain input vector"
+        },
+        {
+          "symbol": "\\rho",
+          "meaning": "input probability density"
+        },
+        {
+          "symbol": "Q",
+          "meaning": "quantity of interest computed from model solution u"
+        }
+      ]
+    },
+    {
+      "name": "Kennedy–O'Hagan calibration model",
+      "latex": "y(x) = \\eta(x, \\theta) + \\delta(x) + \\varepsilon",
+      "description": "Observations equal the simulator output at calibrated parameters plus a model-discrepancy function and measurement noise.",
+      "variables": [
+        {
+          "symbol": "\\eta",
+          "meaning": "simulator"
+        },
+        {
+          "symbol": "\\theta",
+          "meaning": "calibration parameters"
+        },
+        {
+          "symbol": "\\delta",
+          "meaning": "model discrepancy"
+        },
+        {
+          "symbol": "\\varepsilon",
+          "meaning": "observation error"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-uncertainty-quantification",
+    "engine-simulation",
+    "engine-model-validation",
+    "engine-statistical"
+  ],
+  "keywords": [
+    "UQ",
+    "sensitivity analysis",
+    "polynomial chaos",
+    "surrogate model",
+    "calibration",
+    "reliability"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

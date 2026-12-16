@@ -1,0 +1,262 @@
+{
+  "id": "discipline-public-health-informatics",
+  "slug": "public-health-informatics",
+  "name": "Public health informatics",
+  "aliases": [
+    "Population health informatics",
+    "Public health data systems"
+  ],
+  "primaryCategoryId": "category-17",
+  "categoryIds": [
+    "category-17"
+  ],
+  "summary": "Public health informatics designs the data standards, reporting pipelines, registries and analytic infrastructure that let public health agencies collect, link and act on population health data.",
+  "beginnerExplanation": "A public health agency needs to know, quickly and reliably, what laboratories are finding, who has been vaccinated, how many people died of what, and which cases are linked. Public health informatics builds and maintains those systems: the electronic messages laboratories send when they find a reportable infection, the immunization registries that follow people across clinics, the vital-records systems that register births and deaths, the case management tools used during outbreaks, and the dashboards that display the results. It also handles the privacy rules and data-sharing agreements that govern this work.",
+  "technicalExplanation": "The field implements interoperability standards for population-level data flows: HL7 v2 ELR messages and FHIR-based electronic case reporting for notifiable conditions, LOINC-coded laboratory results, SNOMED CT-coded conditions, HL7 immunization messaging for registries, and the WHO International Classification of Diseases for mortality coding, with automated cause-of-death coding systems. Core engineering tasks are deduplication and master person indexing across systems, probabilistic record linkage between case, laboratory, vaccination and mortality files, data-quality monitoring (completeness, timeliness, validity), and ETL into analysis-ready warehouses. Jurisdictional architecture matters: data flow from providers to local and state agencies and then to national systems under legal authorities that constrain what may be shared, which drives interest in federated queries and privacy-preserving linkage with Bloom-filter encodings. Analytic infrastructure supports surveillance algorithms, registry-based studies, and public dashboards whose design affects interpretation. Evaluation covers system attributes defined in surveillance-system guidelines — simplicity, flexibility, acceptability, timeliness, representativeness — not only technical performance.",
+  "studies": "The information systems, standards, data flows and governance through which population health data are captured, linked, protected, analyzed and communicated.",
+  "uses": [
+    "Implementing electronic laboratory and case reporting",
+    "Operating immunization and disease registries",
+    "Linking case, vaccination, hospitalization and death records",
+    "Building public dashboards and data releases",
+    "Assessing and improving data quality and timeliness"
+  ],
+  "problemsSolved": [
+    "Manual, slow and incomplete reporting of notifiable conditions",
+    "Duplicate and fragmented records across providers and jurisdictions",
+    "Legal and technical barriers to sharing data between agencies",
+    "Dashboards that mislead because of delays and denominator problems"
+  ],
+  "buildIdeas": [
+    "A parser and validator for sample HL7 v2 laboratory result messages mapping tests to LOINC codes",
+    "A deduplication and master-person-index prototype on synthetic case records",
+    "A data-quality dashboard tracking completeness and reporting timeliness by source"
+  ],
+  "inputs": [
+    "Electronic laboratory and case reports",
+    "Immunization and vital records",
+    "Provider and facility directories",
+    "Standard terminologies and value sets"
+  ],
+  "outputs": [
+    "Standardized, deduplicated case and vaccination records",
+    "Linked longitudinal population datasets",
+    "Data-quality and timeliness metrics",
+    "Dashboards, data releases and automated reports"
+  ],
+  "howItWorks": {
+    "inputs": "Reports and records arrive from laboratories, providers, registries and vital-records offices in varied formats and codes.",
+    "model": "Information models, terminologies and messaging standards define how facts are represented and transmitted between jurisdictions.",
+    "processing": "Messages are validated and mapped, records deduplicated and linked, data quality monitored and datasets loaded into analytic stores under access controls.",
+    "outputs": "Clean, linked data feed surveillance algorithms, investigations, registries, dashboards and statutory reporting."
+  },
+  "conceptIds": [
+    "concept-hl7-fhir",
+    "concept-record-linkage",
+    "concept-de-identification",
+    "concept-syndromic-surveillance",
+    "concept-electronic-health-record",
+    "concept-biomedical-ontology"
+  ],
+  "mathematicalFoundationIds": [
+    "math-probability-theory",
+    "math-statistics",
+    "math-discrete-mathematics",
+    "math-mathematical-logic",
+    "math-information-theory"
+  ],
+  "algorithms": [
+    "Probabilistic record linkage with blocking",
+    "Deterministic deduplication and master person indexing",
+    "Message validation against conformance profiles",
+    "Automated ICD cause-of-death coding",
+    "Privacy-preserving linkage with Bloom filter encodings"
+  ],
+  "models": [
+    "HL7 v2 and FHIR message and resource models",
+    "Registry and case-management data models",
+    "Master person index models",
+    "Data-quality assessment frameworks"
+  ],
+  "methodIds": [
+    "method-knowledge-representation",
+    "method-statistical-inference",
+    "method-process-mining",
+    "method-verification-and-validation"
+  ],
+  "industries": [
+    {
+      "id": "industry-public-health",
+      "explanation": "Agencies cannot perform surveillance, investigation or program management without working data systems."
+    },
+    {
+      "id": "industry-government",
+      "explanation": "Statutory reporting, vital registration and emergency response depend on this infrastructure."
+    },
+    {
+      "id": "industry-hospitals",
+      "explanation": "Providers must send reportable conditions and immunization records to agencies through these interfaces."
+    },
+    {
+      "id": "industry-software-engineering",
+      "explanation": "Vendors build and maintain registry, case-management and reporting systems to published standards."
+    },
+    {
+      "id": "industry-telecommunications",
+      "explanation": "Data exchange networks and health information exchanges carry population health reporting traffic."
+    }
+  ],
+  "applications": [
+    "Electronic case reporting for notifiable diseases",
+    "Immunization information systems",
+    "Vital statistics and mortality coding systems",
+    "Outbreak case management platforms"
+  ],
+  "toolIds": [
+    "tool-postgresql",
+    "tool-duckdb",
+    "tool-python",
+    "tool-r",
+    "tool-apache-spark",
+    "tool-neo4j",
+    "tool-hdf5"
+  ],
+  "datasets": [
+    "National notifiable disease surveillance system data",
+    "Immunization registry aggregate reports",
+    "Vital statistics mortality files",
+    "Synthea synthetic patient data for testing"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-biomedical-informatics",
+      "explanation": "Public health informatics shares standards and methods with clinical informatics but operates at jurisdictional and population scale."
+    },
+    {
+      "id": "discipline-computational-epidemiological-surveillance",
+      "explanation": "Surveillance analytics depend entirely on the data pipelines built here."
+    },
+    {
+      "id": "discipline-computational-health-services-research",
+      "explanation": "Linked administrative data assembled by informatics enable health services studies."
+    },
+    {
+      "id": "discipline-computational-privacy",
+      "explanation": "Legal and technical privacy protection governs what population data can be linked and released."
+    },
+    {
+      "id": "discipline-knowledge-graph-computation",
+      "explanation": "Integrating heterogeneous public health data sources benefits from graph-based representations."
+    },
+    {
+      "id": "discipline-computational-global-health",
+      "explanation": "Strengthening health information systems is a central global health investment."
+    }
+  ],
+  "prerequisites": [
+    "Databases and data engineering",
+    "Public health practice fundamentals",
+    "Standards and terminology basics",
+    "Programming"
+  ],
+  "prerequisiteIds": [
+    "math-probability-theory",
+    "discipline-biomedical-informatics"
+  ],
+  "limitations": [
+    "Jurisdictional fragmentation means national pictures are assembled from heterogeneous local systems with differing definitions.",
+    "Legacy systems and limited agency budgets constrain modernization for years at a time.",
+    "Linkage and deduplication errors propagate silently into every downstream analysis.",
+    "Data suppression rules for small cells protect privacy but limit analysis of small populations."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Public health informaticist",
+    "Health data engineer",
+    "Surveillance systems analyst",
+    "Interoperability specialist"
+  ],
+  "computationalRequirements": "Production reporting pipelines need reliable servers and databases rather than heavy computation; linkage across large files is memory-intensive.",
+  "learningResources": [
+    {
+      "title": "Public Health Informatics and Information Systems",
+      "type": "book",
+      "authors": [
+        "J. A. Magnuson",
+        "Brian E. Dixon"
+      ]
+    },
+    {
+      "title": "HL7 FHIR specification",
+      "type": "documentation",
+      "provider": "HL7 International",
+      "url": "https://www.hl7.org/fhir/"
+    },
+    {
+      "title": "Updated guidelines for evaluating public health surveillance systems",
+      "type": "documentation",
+      "provider": "US Centers for Disease Control and Prevention"
+    }
+  ],
+  "references": [
+    {
+      "title": "Public Health Informatics and Information Systems",
+      "authors": [
+        "J. A. Magnuson",
+        "Brian E. Dixon"
+      ],
+      "year": 2020,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "A Theory for Record Linkage",
+      "authors": [
+        "Ivan P. Fellegi",
+        "Alan B. Sunter"
+      ],
+      "year": 1969,
+      "type": "article",
+      "venue": "Journal of the American Statistical Association",
+      "doi": "10.1080/01621459.1969.10501049",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Reporting timeliness distribution",
+      "latex": "F(d) = P(T_{\\text{report}} - T_{\\text{onset}} \\le d)",
+      "description": "The cumulative distribution of reporting delay, estimated from matched onset and report dates, is the basic quality metric of a reporting system and the input to nowcasting.",
+      "variables": [
+        {
+          "symbol": "T_{\\text{onset}}",
+          "meaning": "date of symptom onset or specimen collection"
+        },
+        {
+          "symbol": "T_{\\text{report}}",
+          "meaning": "date the case is received by the agency"
+        },
+        {
+          "symbol": "d",
+          "meaning": "delay in days"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-knowledge-representation",
+    "engine-ontology",
+    "engine-statistical",
+    "engine-visualization"
+  ],
+  "keywords": [
+    "electronic case reporting",
+    "registries",
+    "vital statistics",
+    "interoperability",
+    "data quality"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

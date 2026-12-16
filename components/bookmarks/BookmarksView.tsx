@@ -69,7 +69,7 @@ export function BookmarksView() {
       </section>
       <section aria-labelledby="prog">
         <SectionHeading id="prog" title="Learning progress" />
-        {!Object.keys(progress).length ? <EmptyState title="No learning paths started">Choose a <Link href="/learning" className="text-accent hover:underline">learning path</Link> and tick off steps as you complete them.</EmptyState> : (
+        {!Object.keys(progress).length ? <EmptyState title="No learning paths started">Choose a <Link href="/learning" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">learning path</Link> and tick off steps as you complete them.</EmptyState> : (
           <div className="grid gap-3 md:grid-cols-2">{Object.entries(progress).map(([pathId, p]) => (
             <Card key={pathId} className="p-4">
               <Link href={`/learning/${pathId.replace(/^path-/, "")}`} className="font-medium text-fg hover:text-accent">{pathId.replace(/^path-/, "").replace(/-/g, " ")}</Link>

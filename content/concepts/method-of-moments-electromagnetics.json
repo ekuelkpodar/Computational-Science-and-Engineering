@@ -1,0 +1,100 @@
+{
+  "id": "concept-method-of-moments-electromagnetics",
+  "slug": "method-of-moments-electromagnetics",
+  "name": "Method of moments (electromagnetics)",
+  "aliases": [
+    "MoM",
+    "Boundary element method for electromagnetics",
+    "Integral equation method"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-electromagnetics",
+    "discipline-computational-microwave-engineering",
+    "discipline-computational-radio-engineering"
+  ],
+  "plainDefinition": "A computer method for antennas and scattering that solves for the electric currents flowing on metal surfaces or wires, from which radiation and scattered fields everywhere can be computed.",
+  "scientificDefinition": "The method of moments (MoM) in electromagnetics discretizes surface or volume integral equations (EFIE, MFIE, CFIE) by expanding unknown currents in basis functions such as Rao–Wilton–Glisson (RWG) functions and testing with weighting functions, producing a dense linear system Z I = V whose impedance matrix entries involve the free-space Green's function.",
+  "purpose": "Because only surfaces are discretized and radiation conditions are satisfied exactly, MoM is the method of choice for antennas, radar cross-section and open-region scattering by metallic objects.",
+  "howItWorks": "The structure is meshed (wire segments or triangles), basis and testing functions are chosen, and singular integrals of the Green's function are evaluated with singularity extraction. Dense systems with N unknowns cost O(N²) memory and O(N³) direct solution, so large problems use iterative solvers accelerated by the multilevel fast multipole algorithm or adaptive cross approximation, reducing cost to near O(N log N). The CFIE avoids interior resonances for closed bodies. Postprocessing computes input impedance, radiation patterns and RCS.",
+  "whyItMatters": "Wire-antenna codes such as NEC and surface MoM solvers in commercial tools underpin much antenna and scattering design.",
+  "example": "A dipole antenna modeled with 50 wire segments in MoM yields an input impedance close to 73 + j42 Ω at half-wave length, matching classical theory.",
+  "industryIds": [
+    "industry-telecommunications",
+    "industry-aerospace",
+    "industry-automotive",
+    "industry-electronics"
+  ],
+  "relatedConceptIds": [
+    "concept-maxwells-equations",
+    "concept-fast-multipole-method",
+    "concept-boundary-element-method",
+    "concept-radar-cross-section"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Electric field integral equation and MoM system",
+    "latex": "\\hat{n}\\times \\mathbf{E}^{inc} = \\hat{n}\\times\\left[ j\\omega\\mu \\int_S \\mathbf{J}(\\mathbf{r}')\\,G(\\mathbf{r},\\mathbf{r}')\\,dS' - \\frac{1}{j\\omega\\varepsilon}\\nabla\\int_S \\nabla'\\cdot\\mathbf{J}\\,G\\,dS' \\right], \\quad \\mathbf{Z}\\mathbf{I} = \\mathbf{V}",
+    "description": "The tangential incident field on a conductor is canceled by the scattered field of the induced current; discretization gives a dense linear system.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{J}",
+        "meaning": "induced surface current"
+      },
+      {
+        "symbol": "G",
+        "meaning": "free-space Green's function e^{-jkR}/(4πR)"
+      },
+      {
+        "symbol": "\\mathbf{Z}",
+        "meaning": "impedance matrix"
+      },
+      {
+        "symbol": "\\mathbf{I}",
+        "meaning": "basis-function coefficients"
+      },
+      {
+        "symbol": "\\mathbf{V}",
+        "meaning": "excitation vector"
+      }
+    ]
+  },
+  "limitations": "Dense matrices limit size without fast algorithms, and complex inhomogeneous materials are handled less efficiently than with finite elements or FDTD.",
+  "references": [
+    {
+      "title": "Field Computation by Moment Methods",
+      "authors": [
+        "Roger F. Harrington"
+      ],
+      "type": "book",
+      "year": 1968,
+      "publisher": "Macmillan"
+    },
+    {
+      "title": "Electromagnetic scattering by surfaces of arbitrary shape",
+      "authors": [
+        "S. M. Rao",
+        "D. R. Wilton",
+        "A. W. Glisson"
+      ],
+      "year": 1982,
+      "type": "article",
+      "venue": "IEEE Transactions on Antennas and Propagation",
+      "peerReviewed": true,
+      "doi": "10.1109/TAP.1982.1142818"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "integral equations",
+    "RWG basis functions",
+    "antenna simulation",
+    "scattering"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,67 @@
+{
+  "id": "concept-effective-index-method",
+  "slug": "effective-index-method",
+  "name": "Effective index method",
+  "aliases": [
+    "EIM",
+    "Effective index approximation"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-photonics"
+  ],
+  "plainDefinition": "A quick approximation that simplifies a three-dimensional optical waveguide into a simpler two-dimensional one by replacing the vertical layer structure with a single averaged refractive index.",
+  "scientificDefinition": "The effective index method (EIM) approximates the modes of a 3D (2D cross-section) dielectric waveguide by successive 1D slab-waveguide problems: the vertical slab is solved at each lateral region to obtain local effective indices, and the resulting lateral index profile is then solved as another slab problem with the appropriate polarization, yielding an approximate propagation constant and mode shape.",
+  "purpose": "It allows rapid design and dimension sweeps of integrated optical waveguides and reduces 3D device simulations to 2D, greatly saving computation.",
+  "howItWorks": "For a rib or strip waveguide, the vertical stack under the rib and in the slab regions is solved with the transfer-matrix or analytical slab dispersion relation for TE or TM polarization to obtain n_eff,1 and n_eff,2. The lateral problem uses these effective indices with the orthogonal polarization's boundary conditions. Variational (weighted-index) refinements improve accuracy, and the reduced 2D model is used in 2D FDTD or BPM simulations of devices such as ring resonators and couplers.",
+  "whyItMatters": "EIM is a standard first step in photonic integrated circuit design before full-vector mode solving.",
+  "example": "For a 220 nm thick, 500 nm wide silicon strip waveguide at 1550 nm, EIM gives an effective index of roughly 2.4 for the fundamental TE-like mode, within a few percent of a full-vector solver.",
+  "industryIds": [
+    "industry-telecommunications",
+    "industry-semiconductor-manufacturing",
+    "industry-data-centers"
+  ],
+  "relatedConceptIds": [
+    "concept-waveguide-mode",
+    "concept-beam-propagation-method",
+    "concept-eigenmode-expansion-method"
+  ],
+  "methodIds": [
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Symmetric slab TE dispersion relation",
+    "latex": "\\tan\\!\\left(\\frac{\\kappa d}{2}\\right) = \\frac{\\gamma}{\\kappa}, \\qquad \\kappa = k_0\\sqrt{n_1^2 - n_{eff}^2}, \\; \\gamma = k_0\\sqrt{n_{eff}^2 - n_2^2}",
+    "description": "Even TE modes of a symmetric slab; the method applies such slab solutions successively in each direction.",
+    "variables": [
+      {
+        "symbol": "d",
+        "meaning": "core thickness"
+      },
+      {
+        "symbol": "n_1, n_2",
+        "meaning": "core and cladding refractive indices"
+      },
+      {
+        "symbol": "n_{eff}",
+        "meaning": "effective index"
+      },
+      {
+        "symbol": "k_0",
+        "meaning": "free-space wavenumber"
+      }
+    ]
+  },
+  "limitations": "Accuracy degrades for high-index-contrast, near-cutoff or strongly hybrid modes, and it cannot capture polarization coupling or radiation losses.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "integrated optics",
+    "slab waveguide",
+    "mode approximation",
+    "silicon photonics"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

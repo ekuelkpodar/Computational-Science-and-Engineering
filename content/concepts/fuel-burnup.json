@@ -1,0 +1,73 @@
+{
+  "id": "concept-fuel-burnup",
+  "slug": "fuel-burnup",
+  "name": "Fuel burnup and depletion",
+  "aliases": [
+    "Burnup",
+    "Bateman depletion equations",
+    "Fuel depletion"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-nuclear-energy-engineering"
+  ],
+  "plainDefinition": "How much energy has been extracted from nuclear fuel, and how its mix of atoms changes as uranium is split and new elements are created inside the reactor.",
+  "scientificDefinition": "Burnup is the energy released per unit initial heavy-metal mass (e.g. MWd/kgHM); depletion calculations track nuclide densities N_i over irradiation by solving the Bateman equations dN/dt = A(φ) N, a large stiff linear ODE system describing transmutation by neutron capture and fission and radioactive decay.",
+  "purpose": "It predicts changing reactivity, power distribution and isotopic inventory over the fuel cycle, and the decay heat, radiotoxicity and criticality of spent fuel.",
+  "howItWorks": "Transport calculations give reaction rates for the current composition; the burnup matrix A is assembled from cross sections, flux and decay data; the system is solved over a time step with matrix-exponential methods such as the Chebyshev rational approximation method; compositions are updated and transport is recomputed, often with predictor–corrector coupling. Fission products such as xenon-135 and samarium-149 significantly affect reactivity.",
+  "whyItMatters": "Reload designs, cycle length, spent-fuel storage and repository planning all depend on accurate depletion predictions.",
+  "example": "As burnup increases, uranium-235 depletes while plutonium-239 builds up and fission products accumulate, so k_eff falls over the cycle and soluble boron must be reduced to stay critical.",
+  "industryIds": [
+    "industry-energy",
+    "industry-government",
+    "industry-environmental-services"
+  ],
+  "relatedConceptIds": [
+    "concept-effective-multiplication-factor",
+    "concept-neutron-transport-equation",
+    "concept-point-reactor-kinetics"
+  ],
+  "methodIds": [
+    "method-differential-equations",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Bateman depletion equations",
+    "latex": "\\frac{dN_i}{dt} = \\sum_{j}\\left(\\gamma_{j\\to i}\\,\\sigma_{f,j}\\phi + \\sigma_{c,j\\to i}\\,\\phi + \\lambda_{j\\to i}\\right)N_j - \\left(\\sigma_{a,i}\\phi + \\lambda_i\\right)N_i",
+    "description": "Each nuclide is produced by fission yields, capture and decay of other nuclides and removed by absorption and its own decay.",
+    "variables": [
+      {
+        "symbol": "N_i",
+        "meaning": "number density of nuclide i"
+      },
+      {
+        "symbol": "\\phi",
+        "meaning": "neutron flux"
+      },
+      {
+        "symbol": "\\sigma_{f}, \\sigma_{c}, \\sigma_{a}",
+        "meaning": "fission, capture and absorption cross sections"
+      },
+      {
+        "symbol": "\\gamma_{j\\to i}",
+        "meaning": "fission yield of i from j"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "decay constants"
+      }
+    ]
+  },
+  "limitations": "Results depend on nuclear data accuracy, time-step coupling errors and spatial self-shielding treatment; validating predicted inventories requires destructive assays of spent fuel, which are limited.",
+  "difficulty": "advanced",
+  "keywords": [
+    "depletion",
+    "transmutation",
+    "spent fuel",
+    "isotopic inventory",
+    "decay heat"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

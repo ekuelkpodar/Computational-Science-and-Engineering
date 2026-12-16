@@ -1,0 +1,65 @@
+{
+  "id": "concept-economic-dispatch",
+  "slug": "economic-dispatch",
+  "name": "Economic dispatch",
+  "aliases": [
+    "ED",
+    "Optimal generation dispatch"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-energy-systems-optimization"
+  ],
+  "plainDefinition": "Choosing how much each running power plant should produce, minute by minute, so that demand is met at the lowest total cost.",
+  "scientificDefinition": "Economic dispatch allocates output among committed units to minimize total generation cost subject to power balance and unit limits; with convex costs its optimality conditions equate incremental costs of all unconstrained units to the system marginal price λ (equal incremental cost criterion).",
+  "purpose": "It sets real-time generation levels and market prices once commitment decisions are fixed.",
+  "howItWorks": "For quadratic cost curves C_g(p) = a_g + b_g p + c_g p², the Lagrangian condition dC_g/dp_g = λ is solved together with Σ p_g = D, with units at limits fixed. Classical lambda-iteration adjusts λ until balance holds; modern implementations solve linear or quadratic programs including ramping, reserves, losses and network constraints (security-constrained economic dispatch) every few minutes.",
+  "whyItMatters": "It is the operational core of power system and market operations; its dual price λ is the marginal cost of electricity.",
+  "example": "Two units with marginal costs 20 + 0.02p and 25 + 0.01p serving 600 MW are dispatched where both marginal costs are equal, yielding about 367 MW and 233 MW at a price of about 27.3 per MWh.",
+  "industryIds": [
+    "industry-electricity",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-unit-commitment",
+    "concept-merit-order-effect",
+    "concept-locational-marginal-price"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Equal incremental cost condition",
+    "latex": "\\min \\sum_g C_g(p_g) \\ \\text{s.t.}\\ \\sum_g p_g = D \\;\\;\\Rightarrow\\;\\; \\frac{dC_g}{dp_g} = \\lambda \\ \\ \\forall g \\text{ not at limits}",
+    "description": "At the optimum, all units not at their limits operate at equal marginal cost equal to the system price.",
+    "variables": [
+      {
+        "symbol": "C_g",
+        "meaning": "cost function of unit g"
+      },
+      {
+        "symbol": "p_g",
+        "meaning": "output of unit g"
+      },
+      {
+        "symbol": "D",
+        "meaning": "demand"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "system marginal price (Lagrange multiplier)"
+      }
+    ]
+  },
+  "limitations": "Classical ED ignores commitment, network constraints and uncertainty; real cost curves can be nonconvex with valve-point effects and prohibited zones.",
+  "difficulty": "beginner",
+  "keywords": [
+    "dispatch",
+    "marginal cost",
+    "lambda iteration",
+    "real-time market"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

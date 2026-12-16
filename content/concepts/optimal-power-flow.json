@@ -1,0 +1,84 @@
+{
+  "id": "concept-optimal-power-flow",
+  "slug": "optimal-power-flow",
+  "name": "Optimal power flow",
+  "aliases": [
+    "OPF",
+    "AC optimal power flow",
+    "ACOPF"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-energy-systems-optimization",
+    "discipline-computational-electrical-grid-modeling"
+  ],
+  "plainDefinition": "Finding the cheapest way to run a power grid while respecting the physics of electricity flow and the limits of every line and voltage.",
+  "scientificDefinition": "Optimal power flow minimizes an objective (typically generation cost) over generator outputs, voltages and other controls subject to the AC power-flow equations, generator capability, voltage magnitude bounds and branch flow limits; the AC formulation is a nonconvex nonlinear program, often approximated by DC-OPF or convex relaxations (SOCP, SDP, QC).",
+  "purpose": "It determines physically feasible, cost-efficient operating points and nodal prices for system operation, markets and planning.",
+  "howItWorks": "AC-OPF is solved with interior-point NLP solvers (e.g. Ipopt) from good initial points; local optima are possible. DC-OPF linearizes the network for robust LP solution. Convex relaxations provide lower bounds and sometimes exact solutions. Security-constrained OPF adds post-contingency constraints. Dual variables yield locational marginal prices.",
+  "whyItMatters": "OPF links physics and economics; better OPF algorithms can reduce costs and enable more renewable integration within existing network limits.",
+  "example": "On a congested test system, AC-OPF redispatches a cheap remote generator downward and a local generator upward to keep a line within its thermal limit, raising cost slightly but avoiding a violation.",
+  "industryIds": [
+    "industry-electricity",
+    "industry-renewable-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-power-flow-equations",
+    "concept-dc-power-flow",
+    "concept-locational-marginal-price",
+    "concept-economic-dispatch"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-network-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "AC optimal power flow",
+    "latex": "\\min_{p, q, V} \\sum_g C_g(p_g) \\ \\ \\text{s.t.}\\ \\ S_i^{\\text{gen}} - S_i^{\\text{load}} = V_i \\sum_k Y_{ik}^{*}V_k^{*},\\ \\ \\underline{V}_i \\le |V_i| \\le \\overline{V}_i,\\ \\ |S_{ik}| \\le \\overline{S}_{ik}",
+    "description": "Minimize generation cost subject to nodal complex power balance, voltage bounds and branch apparent-power limits.",
+    "variables": [
+      {
+        "symbol": "C_g",
+        "meaning": "generator cost function"
+      },
+      {
+        "symbol": "V_i",
+        "meaning": "complex bus voltage"
+      },
+      {
+        "symbol": "Y_{ik}",
+        "meaning": "bus admittance matrix element"
+      },
+      {
+        "symbol": "S_{ik}",
+        "meaning": "apparent power flow on branch ik"
+      }
+    ]
+  },
+  "limitations": "Nonconvexity means no guarantee of global optimality; solutions are sensitive to data quality, and full AC-SCOPF at real-time scale remains computationally challenging.",
+  "references": [
+    {
+      "title": "MATPOWER: Steady-state operations, planning, and analysis tools for power systems research and education",
+      "authors": [
+        "Ray D. Zimmerman",
+        "Carlos E. Murillo-Sánchez",
+        "Robert J. Thomas"
+      ],
+      "year": 2011,
+      "type": "article",
+      "venue": "IEEE Transactions on Power Systems",
+      "doi": "10.1109/TPWRS.2010.2051168",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "ACOPF",
+    "nonconvex optimization",
+    "convex relaxation",
+    "nodal prices"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

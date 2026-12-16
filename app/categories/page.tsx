@@ -20,7 +20,7 @@ export default async function CategoriesPage() {
           return (
             <section key={g.id} aria-labelledby={`${g.id}-h`}>
               <h2 id={`${g.id}-h`} className="mb-3 flex items-center gap-2 font-serif text-xl font-semibold"><span className={cn("h-2.5 w-2.5 rounded-full", st.dot)} aria-hidden />{g.name}</h2>
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="category-grid">
                 {categories.filter((c) => c.groupId === g.id).map((c) => (
                   <Card key={c.id} className="p-4">
                     <div className="flex items-center gap-2"><Icon name={c.icon} className={cn("h-4 w-4", st.text)} /><span className="font-mono text-xs text-fg-subtle">{String(c.number).padStart(2, "0")}</span></div>

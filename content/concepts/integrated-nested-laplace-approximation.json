@@ -1,0 +1,77 @@
+{
+  "id": "concept-integrated-nested-laplace-approximation",
+  "slug": "integrated-nested-laplace-approximation",
+  "name": "Integrated nested Laplace approximation",
+  "aliases": [
+    "INLA",
+    "R-INLA"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-bayesian-computation",
+    "discipline-spatial-statistics"
+  ],
+  "plainDefinition": "A fast way to fit large Bayesian models — especially spatial and time-series models — by using clever approximations instead of slow random sampling.",
+  "scientificDefinition": "INLA computes accurate deterministic approximations of posterior marginals in latent Gaussian models y | x, θ ~ π(y | x, θ), x | θ ~ GMRF(Q(θ)), with a low-dimensional hyperparameter θ: it approximates π(θ | y) via a Laplace approximation, approximates each π(x_i | θ, y) by Gaussian, simplified or full Laplace approximations, and integrates numerically over θ.",
+  "purpose": "It provides Bayesian inference for hierarchical spatial, spatio-temporal, survival and additive models in seconds to minutes, where MCMC might take hours.",
+  "howItWorks": "Find the mode of π(θ | y) and explore it on a grid or central composite design; at each θ, use Newton iterations with sparse Cholesky factorizations of the GMRF precision to obtain the Gaussian approximation of the latent field; refine latent marginals with Laplace corrections; combine them with numerical integration weights over θ. The R-INLA package implements this with the SPDE approach for continuous spatial fields.",
+  "whyItMatters": "It made complex Bayesian spatial modeling routine in epidemiology, ecology and environmental science.",
+  "example": "A model of malaria prevalence across thousands of survey clusters, with a Matérn spatial field and covariates, is fitted with INLA in minutes, giving posterior maps of prevalence and exceedance probabilities.",
+  "industryIds": [
+    "industry-public-health",
+    "industry-environmental-services",
+    "industry-scientific-research",
+    "industry-agriculture"
+  ],
+  "relatedConceptIds": [
+    "concept-laplace-approximation",
+    "concept-gaussian-markov-random-field",
+    "concept-markov-chain-monte-carlo",
+    "concept-conditional-autoregressive-model"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-spatial-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "INLA posterior marginal",
+    "latex": "\\tilde\\pi(x_i \\mid \\mathbf{y}) = \\sum_{k} \\tilde\\pi(x_i \\mid \\boldsymbol\\theta_k, \\mathbf{y})\\, \\tilde\\pi(\\boldsymbol\\theta_k \\mid \\mathbf{y})\\, \\Delta_k",
+    "description": "Latent marginals are obtained by numerically integrating conditional Laplace approximations over hyperparameter grid points.",
+    "variables": [
+      {
+        "symbol": "\\boldsymbol\\theta_k",
+        "meaning": "hyperparameter integration points"
+      },
+      {
+        "symbol": "\\Delta_k",
+        "meaning": "integration weights"
+      }
+    ]
+  },
+  "limitations": "It applies only to latent Gaussian models with few hyperparameters, and approximations can be inaccurate for highly non-Gaussian likelihoods with little data per latent variable.",
+  "references": [
+    {
+      "title": "Approximate Bayesian inference for latent Gaussian models by using integrated nested Laplace approximations",
+      "authors": [
+        "Håvard Rue",
+        "Sara Martino",
+        "Nicolas Chopin"
+      ],
+      "year": 2009,
+      "type": "article",
+      "venue": "Journal of the Royal Statistical Society: Series B",
+      "peerReviewed": true,
+      "doi": "10.1111/j.1467-9868.2008.00700.x"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "latent Gaussian model",
+    "Laplace approximation",
+    "Bayesian spatial",
+    "deterministic inference"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

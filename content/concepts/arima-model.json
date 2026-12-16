@@ -1,0 +1,80 @@
+{
+  "id": "concept-arima-model",
+  "slug": "arima-model",
+  "name": "ARIMA model",
+  "aliases": [
+    "Box–Jenkins model",
+    "SARIMA"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-time-series-analysis"
+  ],
+  "plainDefinition": "A classic forecasting model that predicts the next value from a combination of recent values and recent prediction errors, after removing trends by differencing.",
+  "scientificDefinition": "An ARIMA(p, d, q) model states that the d-times differenced series ∇ᵈX_t follows a stationary ARMA(p, q) process φ(B)∇ᵈX_t = θ(B)ε_t with lag-operator polynomials φ and θ and white-noise innovations; seasonal SARIMA adds polynomials in B^s for period s.",
+  "purpose": "ARIMA models provide interpretable, well-understood forecasts with prediction intervals for univariate series in economics, operations and engineering.",
+  "howItWorks": "Following Box–Jenkins: difference until stationary (guided by unit-root tests), identify p and q from ACF/PACF or information criteria, estimate parameters by maximum likelihood via the Kalman filter on a state-space form, check residuals for white noise, and forecast recursively. Automated procedures (auto.arima) search orders by AICc.",
+  "whyItMatters": "They remain a strong baseline and a building block of forecasting systems, and their structure connects to state-space and spectral theory.",
+  "example": "The classic airline passenger series is modeled by a seasonal ARIMA(0,1,1)(0,1,1)₁₂ on log data — the 'airline model' — which captures growth and yearly seasonality with just two parameters.",
+  "industryIds": [
+    "industry-retail",
+    "industry-electricity",
+    "industry-financial-services",
+    "industry-government"
+  ],
+  "relatedConceptIds": [
+    "concept-autocorrelation-function",
+    "concept-stationary-process",
+    "concept-exponential-smoothing",
+    "concept-kalman-filter",
+    "concept-state-space-representation"
+  ],
+  "methodIds": [
+    "method-time-series-modeling",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "ARIMA in lag-operator form",
+    "latex": "\\Big(1 - \\sum_{i=1}^{p}\\phi_i B^i\\Big)(1 - B)^{d} X_t = \\Big(1 + \\sum_{j=1}^{q}\\theta_j B^j\\Big)\\varepsilon_t",
+    "description": "Autoregressive and moving-average polynomials applied to the d-times differenced series.",
+    "variables": [
+      {
+        "symbol": "B",
+        "meaning": "backshift operator, BX_t = X_{t−1}"
+      },
+      {
+        "symbol": "d",
+        "meaning": "differencing order"
+      },
+      {
+        "symbol": "\\varepsilon_t",
+        "meaning": "white noise"
+      }
+    ]
+  },
+  "limitations": "ARIMA is linear and univariate, assumes constant parameters and Gaussian-like errors, handles multiple or changing seasonalities poorly, and can produce unrealistic long-horizon forecasts.",
+  "references": [
+    {
+      "title": "Time Series Analysis: Forecasting and Control",
+      "authors": [
+        "George E. P. Box",
+        "Gwilym M. Jenkins",
+        "Gregory C. Reinsel",
+        "Greta M. Ljung"
+      ],
+      "year": 2015,
+      "type": "book",
+      "publisher": "Wiley"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "forecasting",
+    "differencing",
+    "Box–Jenkins",
+    "autoregressive"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

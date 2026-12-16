@@ -6,7 +6,7 @@ import { PageHeader, Container, Card } from "@/components/ui/primitives";
 export const metadata: Metadata = { title: "About", description: "Mission, methodology, verification policy and ecosystem role of the Computational Science & Engineering Atlas." };
 export default async function AboutPage() {
   const s = await getRepository().statistics();
-  const prose = "space-y-4 text-base leading-relaxed text-fg-muted [&_h2]:mt-10 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-fg [&_a]:text-accent [&_a:hover]:underline";
+  const prose = "space-y-4 text-base leading-relaxed text-fg-muted [&_h2]:mt-10 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-fg [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-2";
   return (
     <>
       <PageHeader eyebrow="About" title="About the CSE Atlas" description="An open, structured map of the computational sciences: what each field studies, how it computes, where it is used and how its fields connect." />
@@ -26,7 +26,7 @@ export default async function AboutPage() {
           <p>The atlas targets WCAG 2.2 AA. Every feature works from the keyboard, the interface respects reduced-motion settings, the knowledge graph has a list alternative, and the dark and light themes both meet contrast requirements.</p>
         </article>
         <aside className="space-y-3">
-          <Card className="p-4 text-sm"><h2 className="font-semibold text-fg">For developers</h2><ul className="mt-2 space-y-1 text-fg-muted"><li><Link className="text-accent hover:underline" href="/api/v1">API index &amp; OpenAPI</Link></li><li><Link className="text-accent hover:underline" href="/api/v1/export?format=jsonld">JSON-LD export</Link></li><li><Link className="text-accent hover:underline" href="/api/v1/export?format=graphml">GraphML export</Link></li></ul></Card>
+          <Card className="p-4 text-sm"><h2 className="font-semibold text-fg">For developers</h2><ul className="mt-2 space-y-1 text-fg-muted"><li><Link className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent" href="/api/v1">API index &amp; OpenAPI</Link></li><li><Link className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent" href="/api/v1/export?format=jsonld">JSON-LD export</Link></li><li><Link className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent" href="/api/v1/export?format=graphml">GraphML export</Link></li></ul></Card>
           <Card className="p-4 text-sm"><h2 className="font-semibold text-fg">Data mode</h2><p className="mt-1 text-fg-muted">This deployment runs in <strong className="text-fg">{getRepository().mode}</strong> mode.</p></Card>
         </aside>
       </Container>

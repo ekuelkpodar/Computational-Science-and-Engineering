@@ -57,7 +57,7 @@ export default async function QualityPage() {
           <SectionHeading id="gaps" title={`Discipline records below target (${q.disciplineGaps.length})`} description="Checks for length targets, concept and industry minimums, equations and references. These are review prompts. They do not mean the record is wrong." />
           {q.disciplineGaps.length === 0 ? <p className="text-sm text-fg-muted">All discipline records meet the automated targets.</p> : (
             <details className="rounded-lg border border-border bg-surface p-3"><summary className="cursor-pointer text-sm font-medium">Show {q.disciplineGaps.length} records</summary>
-              <ul className="mt-3 space-y-1 text-sm">{q.disciplineGaps.map((g) => <li key={g.id}><Link href={`/disciplines/${g.slug}`} className="text-accent hover:underline">{g.name}</Link> <span className="text-fg-muted">— {g.gaps.join("; ")}</span></li>)}</ul>
+              <ul className="mt-3 space-y-1 text-sm">{q.disciplineGaps.map((g) => <li key={g.id}><Link href={`/disciplines/${g.slug}`} className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">{g.name}</Link> <span className="text-fg-muted">— {g.gaps.join("; ")}</span></li>)}</ul>
             </details>
           )}
         </section>

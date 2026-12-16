@@ -1,0 +1,72 @@
+{
+  "id": "concept-scattering-parameters",
+  "slug": "scattering-parameters",
+  "name": "Scattering parameters",
+  "aliases": [
+    "S-parameters",
+    "Scattering matrix"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-microwave-engineering",
+    "discipline-computational-radio-engineering"
+  ],
+  "plainDefinition": "Numbers that describe how a high-frequency circuit or component reflects and passes signals at each of its connections, measured as ratios of outgoing to incoming waves.",
+  "scientificDefinition": "Scattering parameters (S-parameters) relate incident wave amplitudes a_j to reflected/transmitted wave amplitudes b_i at the ports of a linear network, b = S a, with power waves normalized to reference impedances (typically 50 Ω); S_ii are reflection coefficients and S_ij (i ≠ j) are transmission coefficients, all frequency dependent and complex.",
+  "purpose": "S-parameters are the natural language of RF and microwave design because they can be measured with vector network analyzers at high frequencies, where voltages and currents are hard to define and open/short conditions are impractical.",
+  "howItWorks": "Full-wave solvers (FEM, FDTD, MoM) compute S-parameters by exciting each port with modal fields and extracting reflected and transmitted modal amplitudes; circuit simulators cascade them or convert to Z, Y or ABCD parameters. Passivity, reciprocity (S = Sᵀ) and causality checks are applied, and rational fitting (vector fitting) builds broadband macromodels for time-domain simulation. Return loss (−20 log|S11|) and insertion loss (−20 log|S21|) summarize performance.",
+  "whyItMatters": "Every filter, amplifier, interconnect and antenna feed is specified and verified through S-parameters, and Touchstone files are the standard data exchange format.",
+  "example": "A filter with |S21| = −0.5 dB in its passband and |S11| = −20 dB transmits about 89% of incident power while reflecting only 1%.",
+  "industryIds": [
+    "industry-telecommunications",
+    "industry-electronics",
+    "industry-semiconductor-manufacturing",
+    "industry-aerospace"
+  ],
+  "relatedConceptIds": [
+    "concept-impedance-matching",
+    "concept-telegraphers-equations",
+    "concept-noise-figure",
+    "concept-waveguide-mode"
+  ],
+  "methodIds": [
+    "method-linear-algebra",
+    "method-numerical-methods",
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "S-parameter definition for a two-port",
+    "latex": "\\begin{pmatrix} b_1 \\\\ b_2 \\end{pmatrix} = \\begin{pmatrix} S_{11} & S_{12} \\\\ S_{21} & S_{22} \\end{pmatrix}\\begin{pmatrix} a_1 \\\\ a_2 \\end{pmatrix}, \\qquad a_i = \\frac{V_i + Z_0 I_i}{2\\sqrt{Z_0}}, \\; b_i = \\frac{V_i - Z_0 I_i}{2\\sqrt{Z_0}}",
+    "description": "Outgoing waves are linear combinations of incoming waves; waves are defined from port voltages and currents with reference impedance Z_0.",
+    "variables": [
+      {
+        "symbol": "a_i, b_i",
+        "meaning": "incident and outgoing wave amplitudes at port i"
+      },
+      {
+        "symbol": "S_{ij}",
+        "meaning": "scattering parameters"
+      },
+      {
+        "symbol": "V_i, I_i",
+        "meaning": "port voltage and current"
+      },
+      {
+        "symbol": "Z_0",
+        "meaning": "reference impedance"
+      }
+    ]
+  },
+  "limitations": "S-parameters describe linear (small-signal) behavior; nonlinear devices need large-signal models such as X-parameters or harmonic balance.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "network analyzer",
+    "return loss",
+    "insertion loss",
+    "Touchstone"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,1973 @@
+[
+  {
+    "id": "problem-simulate-airflow",
+    "slug": "simulate-airflow",
+    "title": "Simulate airflow around an object",
+    "theme": "engineering-design-and-simulation",
+    "description": "Drag on a vehicle, wind loads on a building and ventilation in a room all depend on how air moves around and through geometry. Computational fluid dynamics discretizes the Navier-Stokes equations on a mesh and models turbulence, producing velocity, pressure and force fields where wind tunnel testing is slow or impossible.",
+    "synonyms": [
+      "How do I simulate airflow around a building?",
+      "CFD simulation external aerodynamics",
+      "wind load simulation on a structure",
+      "turbulence model selection RANS LES",
+      "drag coefficient computation simulation",
+      "ventilation airflow simulation room"
+    ],
+    "keywords": [
+      "computational fluid dynamics",
+      "Navier-Stokes",
+      "turbulence model",
+      "boundary layer",
+      "mesh convergence",
+      "drag coefficient"
+    ],
+    "disciplineIds": [
+      "discipline-computational-fluid-dynamics",
+      "discipline-computational-aerodynamics",
+      "discipline-computational-wind-engineering",
+      "discipline-computational-building-science",
+      "discipline-computational-heat-transfer"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-numerical-methods",
+      "method-multiphysics-modeling",
+      "method-uncertainty-quantification",
+      "method-verification-and-validation"
+    ],
+    "approaches": [
+      "Generate a mesh with boundary-layer refinement sized to the chosen wall treatment, and verify mesh quality metrics before solving",
+      "Solve Reynolds-averaged Navier-Stokes with a two-equation turbulence model for steady forces, which is the standard engineering workhorse",
+      "Use large eddy or detached eddy simulation when separation, unsteady wake loads or acoustic sources matter",
+      "Demonstrate grid and iterative convergence and validate against wind tunnel or field measurements before trusting the numbers"
+    ],
+    "algorithms": [
+      "finite-volume SIMPLE and PISO pressure-velocity coupling",
+      "k-omega SST and k-epsilon turbulence closures with wall functions",
+      "large eddy simulation with subgrid-scale models",
+      "immersed boundary and overset meshing for complex geometry",
+      "Richardson extrapolation and grid convergence index computation"
+    ],
+    "inputs": [
+      "Clean watertight geometry of the object and surrounding domain",
+      "inflow conditions: velocity profile, turbulence intensity and length scale",
+      "fluid properties and operating conditions",
+      "surface roughness and wall treatment choices",
+      "measured reference data for validation"
+    ],
+    "outputs": [
+      "Velocity and pressure fields across the domain",
+      "forces and moments, including drag and lift coefficients",
+      "surface pressure distributions and wind load coefficients",
+      "separation points, recirculation and wake structure",
+      "grid convergence and validation reports"
+    ],
+    "dataRequirements": "Needs watertight geometry and physically correct inflow conditions including the atmospheric boundary layer profile for buildings; mesh resolution near walls must match the turbulence wall treatment, and at least one measured case is needed to validate before results inform design decisions.",
+    "toolIds": [
+      "tool-openfoam",
+      "tool-su2",
+      "tool-gmsh",
+      "tool-paraview",
+      "tool-pyvista",
+      "tool-comsol-multiphysics",
+      "tool-ansys"
+    ],
+    "metrics": [
+      "Grid convergence index on forces and key pressures",
+      "residual convergence levels and iteration history",
+      "comparison of drag and pressure coefficients with experiment",
+      "y-plus distribution consistency with the wall model",
+      "sensitivity of results to turbulence model choice"
+    ],
+    "limitations": [
+      "Turbulence models are calibrated approximations; separated and reattaching flows are predicted with large and known errors",
+      "Wall treatment errors from mismatched near-wall resolution corrupt forces even when the solution looks converged",
+      "Steady simulations of inherently unsteady wakes give an average that may not exist physically",
+      "Geometry simplification such as removing gaps and details can change separation behavior substantially",
+      "A converged solution is not a correct one: validation against measurement is a separate and necessary step"
+    ],
+    "exampleProject": "Simulate flow around a standard bluff body benchmark such as the Ahmed body or a square cylinder at three mesh refinements, compute the grid convergence index for drag, then compare the predicted drag coefficient and separation pattern with published wind tunnel data under two turbulence models.",
+    "alternatives": [
+      "Wind tunnel and full-scale measurement, which remain the validation reference",
+      "Potential flow and panel methods for attached, high-Reynolds-number cases",
+      "Machine-learning surrogates trained on simulation libraries for rapid design-space exploration"
+    ],
+    "industryIds": [
+      "industry-automotive",
+      "industry-aerospace",
+      "industry-architecture",
+      "industry-construction",
+      "industry-industrial-manufacturing"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-analyze-structural-stress",
+    "slug": "analyze-structural-stress",
+    "title": "Analyze stress and deformation in a structure",
+    "theme": "engineering-design-and-simulation",
+    "description": "Before a bracket, bridge or pressure vessel is built, engineers need to know where it is highly stressed and whether it will deform too much. Finite element analysis solves the equations of solid mechanics on a mesh, handling material nonlinearity, contact and large deformation when required.",
+    "synonyms": [
+      "How do I calculate stress in a part?",
+      "finite element analysis stress simulation",
+      "FEA mesh convergence stress singularity",
+      "nonlinear material plasticity simulation",
+      "contact analysis finite element",
+      "deflection analysis structural component"
+    ],
+    "keywords": [
+      "finite element analysis",
+      "stress concentration",
+      "mesh convergence",
+      "plasticity",
+      "contact mechanics",
+      "deflection"
+    ],
+    "disciplineIds": [
+      "discipline-computational-structural-mechanics",
+      "discipline-computational-solid-mechanics",
+      "discipline-computational-mechanics",
+      "discipline-computational-plasticity",
+      "discipline-computational-structural-engineering"
+    ],
+    "methodIds": [
+      "method-numerical-methods",
+      "method-linear-algebra",
+      "method-differential-equations",
+      "method-verification-and-validation",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Build a mesh with element types suited to the geometry, using refinement where gradients are steep and avoiding distorted elements",
+      "Apply boundary conditions and loads that represent the real support and load paths rather than idealized constraints",
+      "Use nonlinear material models and large-deformation formulations when stresses exceed yield or deflections are large",
+      "Verify by mesh convergence on a physically meaningful quantity, and validate against test data or analytical solutions"
+    ],
+    "algorithms": [
+      "linear and nonlinear finite element solvers with Newton-Raphson iteration",
+      "isoparametric element formulations with reduced integration and hourglass control",
+      "return-mapping algorithms for elasto-plastic constitutive integration",
+      "penalty and augmented Lagrangian contact enforcement",
+      "submodeling for local refinement of critical regions"
+    ],
+    "inputs": [
+      "Geometry, ideally defeatured appropriately for analysis",
+      "material properties including nonlinear stress-strain data",
+      "loads, pressures and thermal fields",
+      "boundary conditions representing supports and interfaces",
+      "experimental strain or deflection data for validation"
+    ],
+    "outputs": [
+      "Stress, strain and displacement fields",
+      "reaction forces at supports",
+      "safety factors against yield and buckling",
+      "contact pressures and gap status",
+      "mesh convergence and verification evidence"
+    ],
+    "dataRequirements": "Needs material data in the deformation regime of interest, including nonlinear curves for plastic analysis, plus realistic load and boundary condition definitions; measured strains or deflections from a prototype are needed for validation, and geometry defeaturing decisions should be documented.",
+    "toolIds": [
+      "tool-calculix",
+      "tool-code-aster",
+      "tool-fenicsx",
+      "tool-gmsh",
+      "tool-abaqus",
+      "tool-ansys",
+      "tool-paraview"
+    ],
+    "metrics": [
+      "Mesh convergence of peak stress and deflection",
+      "comparison with analytical solutions for simplified cases",
+      "agreement with measured strain gauge or digital image correlation data",
+      "equilibrium and reaction force checks",
+      "element quality metrics across the mesh"
+    ],
+    "limitations": [
+      "Stresses at reentrant corners are singular: refining the mesh makes them diverge rather than converge, misleading the unwary",
+      "Boundary conditions are the most common source of serious error, and perfectly rigid supports rarely exist",
+      "Material data are often taken from handbooks rather than the actual batch and processing condition",
+      "Residual stresses from manufacturing are usually ignored but can be a large fraction of yield",
+      "Passing a linear static check says nothing about fatigue, buckling or dynamic response, which need separate analyses"
+    ],
+    "exampleProject": "Model a plate with a central hole under tension, compare the computed stress concentration factor against the classical analytical solution across three mesh refinements, then extend to elasto-plastic material behavior and report how the stress distribution redistributes after local yielding.",
+    "alternatives": [
+      "Analytical and handbook formulas for standard geometries and load cases",
+      "Experimental testing with strain gauges or digital image correlation",
+      "Reduced-order beam, plate and shell theories where the geometry justifies them"
+    ],
+    "industryIds": [
+      "industry-civil-engineering",
+      "industry-automotive",
+      "industry-aerospace",
+      "industry-industrial-manufacturing",
+      "industry-construction"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-optimize-component-shape-and-topology",
+    "slug": "optimize-component-shape-and-topology",
+    "title": "Optimize the shape and layout of a component",
+    "theme": "engineering-design-and-simulation",
+    "description": "Rather than analyzing a design someone drew, optimization computes where material should go. Topology and shape optimization couple finite element analysis to gradient-based or evolutionary search, minimizing mass or compliance subject to stress, stiffness and manufacturing constraints.",
+    "synonyms": [
+      "How do I design the lightest part that carries a load?",
+      "topology optimization finite element",
+      "SIMP method density optimization",
+      "shape optimization adjoint sensitivity",
+      "lightweighting structural design optimization",
+      "generative structural design constraints"
+    ],
+    "keywords": [
+      "topology optimization",
+      "compliance minimization",
+      "adjoint sensitivity",
+      "manufacturing constraints",
+      "lightweighting",
+      "design space"
+    ],
+    "disciplineIds": [
+      "discipline-computational-design",
+      "discipline-computational-structural-mechanics",
+      "discipline-computational-systems-optimization",
+      "discipline-computational-generative-design",
+      "discipline-computational-mechanics"
+    ],
+    "methodIds": [
+      "method-mathematical-optimization",
+      "method-numerical-methods",
+      "method-evolutionary-computation",
+      "method-model-reduction",
+      "method-multiphysics-modeling"
+    ],
+    "approaches": [
+      "Formulate the problem with a clear objective and constraints, typically minimizing compliance subject to a volume fraction",
+      "Use density-based methods with penalization and filtering to avoid checkerboarding and mesh dependence",
+      "Compute sensitivities by the adjoint method so that cost is independent of the number of design variables",
+      "Impose manufacturing constraints such as minimum member size, overhang angle or symmetry from the outset rather than post-processing"
+    ],
+    "algorithms": [
+      "solid isotropic material with penalization (SIMP)",
+      "level-set topology optimization",
+      "adjoint-based sensitivity analysis",
+      "method of moving asymptotes and optimality criteria updates",
+      "density filtering and projection for length-scale control"
+    ],
+    "inputs": [
+      "Design domain geometry with non-design regions",
+      "load cases and boundary conditions, including all relevant combinations",
+      "material properties and allowable stresses",
+      "target volume fraction or mass budget",
+      "manufacturing constraints for the intended process"
+    ],
+    "outputs": [
+      "Optimized material layout and resulting geometry",
+      "compliance, mass and stress of the optimized design",
+      "sensitivity fields showing which regions matter",
+      "comparison of designs across load cases and constraints",
+      "a manufacturable interpretation of the raw optimization result"
+    ],
+    "dataRequirements": "Needs all significant load cases defined up front, since optimizing for one load case produces designs that fail under others; manufacturing process constraints and the finite element setup must be fixed before optimization, as results are strongly conditioned on both.",
+    "toolIds": [
+      "tool-fenicsx",
+      "tool-calculix",
+      "tool-pyomo",
+      "tool-ipopt",
+      "tool-gmsh",
+      "tool-paraview",
+      "tool-optuna"
+    ],
+    "metrics": [
+      "Objective improvement over the baseline design",
+      "constraint satisfaction, including stress limits",
+      "mesh independence of the optimized topology",
+      "verification analysis of the interpreted geometry",
+      "experimental validation of a prototype where available"
+    ],
+    "limitations": [
+      "Compliance minimization produces stiff structures that are not necessarily strong, so stress constraints must be added explicitly",
+      "Results depend on the design domain, load cases and filter radius chosen, which are modeling decisions rather than outputs",
+      "Raw density fields need interpretation into manufacturable geometry, and the interpretation changes performance",
+      "Single-load-case optima are often fragile to load variation and misuse",
+      "Fatigue, buckling and dynamic performance of the optimized design require separate verification"
+    ],
+    "exampleProject": "Optimize a cantilever bracket for minimum compliance at 30 percent volume fraction with a density-based method, study how the result changes with filter radius, then interpret the topology into smooth geometry and verify the stresses in a conventional finite element analysis under the original and a secondary load case.",
+    "alternatives": [
+      "Parametric size and shape optimization over a fixed topology, which is simpler to manufacture",
+      "Design-of-experiments plus surrogate optimization when gradients are unavailable",
+      "Engineering judgement with established design rules for standard components"
+    ],
+    "industryIds": [
+      "industry-aerospace",
+      "industry-automotive",
+      "industry-industrial-manufacturing",
+      "industry-robotics",
+      "industry-medical-devices"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-simulate-crash-and-impact",
+    "slug": "simulate-crash-and-impact",
+    "title": "Simulate crash and impact events",
+    "theme": "engineering-design-and-simulation",
+    "description": "Vehicle crashworthiness, drop tests and bird strike involve large deformation, material failure and contact within milliseconds. Explicit dynamic finite element analysis integrates the equations of motion with small time steps, using rate-dependent material and failure models validated against physical tests.",
+    "synonyms": [
+      "How do I simulate a car crash?",
+      "explicit finite element crash simulation",
+      "impact analysis drop test simulation",
+      "material failure model high strain rate",
+      "contact algorithm explicit dynamics",
+      "crashworthiness energy absorption analysis"
+    ],
+    "keywords": [
+      "explicit dynamics",
+      "crashworthiness",
+      "strain rate dependence",
+      "material failure",
+      "contact algorithm",
+      "energy absorption"
+    ],
+    "disciplineIds": [
+      "discipline-computational-solid-mechanics",
+      "discipline-computational-fracture-mechanics",
+      "discipline-computational-contact-mechanics",
+      "discipline-computational-plasticity",
+      "discipline-computational-mechanics"
+    ],
+    "methodIds": [
+      "method-numerical-methods",
+      "method-differential-equations",
+      "method-verification-and-validation",
+      "method-uncertainty-quantification",
+      "method-multiphysics-modeling"
+    ],
+    "approaches": [
+      "Use explicit central-difference time integration with a stable time step governed by the smallest element and wave speed",
+      "Model materials with rate-dependent plasticity and calibrated damage and failure criteria, not just a yield stress",
+      "Handle contact with penalty or kinematic algorithms, checking energy balance and hourglass energy throughout",
+      "Correlate against physical test data channel by channel, not just on peak values"
+    ],
+    "algorithms": [
+      "explicit central difference integration with subcycling",
+      "Johnson-Cook and tabulated rate-dependent plasticity models",
+      "element erosion and continuum damage mechanics failure",
+      "penalty-based contact with automatic surface detection",
+      "mass scaling with controlled added-mass fraction"
+    ],
+    "inputs": [
+      "Component and assembly geometry with joints, welds and fasteners",
+      "rate-dependent material characterization data",
+      "impact conditions: velocity, orientation, boundary constraints",
+      "physical test data: accelerations, forces, deformation measurements",
+      "failure criteria calibrated at the relevant element size"
+    ],
+    "outputs": [
+      "Deformation histories and final deformed shapes",
+      "acceleration, force and intrusion time histories",
+      "energy absorption breakdown by component",
+      "failure and rupture locations",
+      "correlation metrics against physical tests"
+    ],
+    "dataRequirements": "Needs rate-dependent material data and failure parameters calibrated at the same element size used in the model, plus instrumented physical tests for correlation; joints, welds and adhesives often govern the result and require their own characterization.",
+    "toolIds": [
+      "tool-abaqus",
+      "tool-ansys",
+      "tool-calculix",
+      "tool-gmsh",
+      "tool-paraview",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "Energy balance including hourglass and contact energy fractions",
+      "correlation scores such as curve-matching indices against test channels",
+      "peak acceleration and intrusion error versus test",
+      "mass scaling added-mass percentage",
+      "repeatability across mesh refinements"
+    ],
+    "limitations": [
+      "Failure models are strongly mesh-size dependent, so parameters calibrated on one mesh do not transfer to another",
+      "Element erosion removes mass and energy non-physically and can mask or create failure modes",
+      "Mass scaling used to speed the run can distort inertial response if applied carelessly",
+      "Spot welds, adhesives and joints are modeled with simplified connectors that often control the real failure",
+      "Simulation correlates to specific tested configurations; extrapolating to new impact angles or occupants is not validated by that correlation"
+    ],
+    "exampleProject": "Simulate an axial crush of a thin-walled tube, compare the predicted force-displacement curve and fold pattern against published experimental results, then study how peak force and absorbed energy change with mesh size and with the amount of mass scaling applied.",
+    "alternatives": [
+      "Physical crash and drop testing, which remains the certification basis",
+      "Lumped-mass and simplified beam models for early concept studies",
+      "Analytical crush models for thin-walled sections in preliminary design"
+    ],
+    "industryIds": [
+      "industry-automotive",
+      "industry-aerospace",
+      "industry-consumer-goods",
+      "industry-medical-devices",
+      "industry-industrial-manufacturing"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-predict-fatigue-life-and-crack-growth",
+    "slug": "predict-fatigue-life-and-crack-growth",
+    "title": "Predict fatigue life and crack growth",
+    "theme": "engineering-design-and-simulation",
+    "description": "Most mechanical failures come from repeated loading rather than a single overload. Stress-life, strain-life and fracture mechanics approaches combine load histories with material data to estimate cycles to crack initiation and the rate at which a detected crack will grow to critical size.",
+    "synonyms": [
+      "How long will a part last under cyclic loading?",
+      "fatigue life prediction SN curve",
+      "crack growth Paris law simulation",
+      "rainflow counting load history",
+      "damage tolerance analysis inspection interval",
+      "strain life low cycle fatigue"
+    ],
+    "keywords": [
+      "fatigue",
+      "rainflow counting",
+      "Paris law",
+      "stress intensity factor",
+      "damage accumulation",
+      "damage tolerance"
+    ],
+    "disciplineIds": [
+      "discipline-computational-fracture-mechanics",
+      "discipline-computational-structural-reliability",
+      "discipline-computational-reliability-engineering",
+      "discipline-computational-solid-mechanics",
+      "discipline-computational-materials-mechanics"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-numerical-methods",
+      "method-stochastic-modeling",
+      "method-uncertainty-quantification",
+      "method-differential-equations"
+    ],
+    "approaches": [
+      "Reduce measured or simulated load histories to cycle counts with rainflow counting, preserving mean stress information",
+      "Estimate initiation life with stress-life or strain-life curves, applying mean stress corrections and surface and size factors",
+      "Compute stress intensity factors for detected or assumed cracks and integrate a crack growth law to critical size",
+      "Treat scatter statistically: fatigue data vary by an order of magnitude in life, so design to a probability, not a mean"
+    ],
+    "algorithms": [
+      "rainflow cycle counting",
+      "Palmgren-Miner linear damage accumulation",
+      "Basquin and Coffin-Manson life relations with Morrow or Smith-Watson-Topper mean stress corrections",
+      "Paris-Erdogan crack growth integration with retardation models",
+      "extended finite element and weight function methods for stress intensity factors"
+    ],
+    "inputs": [
+      "Load history or stress time series from measurement or simulation",
+      "material fatigue data: stress-life curves, crack growth rates, fracture toughness",
+      "geometry and stress concentration details",
+      "surface finish, residual stress and environment information",
+      "inspection capability data for damage tolerance assessment"
+    ],
+    "outputs": [
+      "Predicted cycles to crack initiation with scatter bands",
+      "crack growth curves and remaining life after detection",
+      "critical crack size and residual strength",
+      "recommended inspection intervals",
+      "sensitivity of life to load spectrum and material assumptions"
+    ],
+    "dataRequirements": "Needs a representative load spectrum including rare high-load events, material fatigue data for the actual processing condition, and residual stress information; fatigue life is dominated by surface condition and residual stress, which are frequently unmeasured, and data scatter means single-point predictions are misleading.",
+    "toolIds": [
+      "tool-calculix",
+      "tool-abaqus",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-pandas",
+      "tool-statsmodels"
+    ],
+    "metrics": [
+      "Predicted versus tested life ratio across specimens",
+      "scatter factor between characteristic and mean life",
+      "crack growth rate agreement with measured da/dN data",
+      "conservatism of predicted inspection intervals",
+      "sensitivity of life to mean-stress correction choice"
+    ],
+    "limitations": [
+      "Linear damage accumulation ignores load sequence effects, which can change life by factors of several",
+      "Fatigue data scatter spans an order of magnitude, so any deterministic life prediction is an illusion of precision",
+      "Residual stresses from manufacturing can dominate life and are rarely characterized",
+      "Crack growth laws are calibrated in constant-amplitude tests but applied to variable-amplitude service loads",
+      "Environmental effects such as corrosion fatigue and fretting are poorly captured by standard models"
+    ],
+    "exampleProject": "Take a measured strain history from a public structural monitoring dataset, apply rainflow counting, estimate initiation life with a strain-life approach including mean stress correction, then perform a damage tolerance calculation for an assumed initial flaw and derive an inspection interval with a stated detection probability.",
+    "alternatives": [
+      "Full-scale fatigue testing, which remains the certification basis in aerospace and rail",
+      "Probabilistic fatigue models that propagate material and load scatter explicitly",
+      "Structural health monitoring with condition-based rather than interval-based maintenance"
+    ],
+    "industryIds": [
+      "industry-aerospace",
+      "industry-rail-transportation",
+      "industry-automotive",
+      "industry-civil-engineering",
+      "industry-energy"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-manage-heat-in-electronic-devices",
+    "slug": "manage-heat-in-electronic-devices",
+    "title": "Manage heat in devices and equipment",
+    "theme": "engineering-design-and-simulation",
+    "description": "Chips, battery packs and power electronics fail when heat cannot escape. Conjugate heat transfer simulation couples conduction in solids to convection in fluids and radiation, predicting junction temperatures and guiding heatsink, airflow and material choices.",
+    "synonyms": [
+      "How do I keep a chip from overheating?",
+      "thermal simulation electronics cooling",
+      "conjugate heat transfer simulation",
+      "heatsink design thermal resistance",
+      "junction temperature prediction model",
+      "thermal management battery pack simulation"
+    ],
+    "keywords": [
+      "heat transfer",
+      "conjugate heat transfer",
+      "thermal resistance",
+      "junction temperature",
+      "natural convection",
+      "thermal interface"
+    ],
+    "disciplineIds": [
+      "discipline-computational-heat-transfer",
+      "discipline-computational-thermomechanics",
+      "discipline-computational-electronics",
+      "discipline-computational-fluid-dynamics",
+      "discipline-computational-energy-systems"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-numerical-methods",
+      "method-multiphysics-modeling",
+      "method-mathematical-optimization",
+      "method-verification-and-validation"
+    ],
+    "approaches": [
+      "Build a thermal resistance network for fast first-order estimates and sanity checks on any detailed model",
+      "Solve conjugate heat transfer with conduction in the solid coupled to the fluid flow, including radiation where surfaces are hot",
+      "Represent contact and thermal interface materials explicitly, since interface resistance often dominates",
+      "Validate against thermocouple or infrared measurements on hardware before relying on predicted junction temperatures"
+    ],
+    "algorithms": [
+      "finite-volume conjugate heat transfer solvers",
+      "thermal resistance network (compact model) analysis",
+      "surface-to-surface radiation view factor computation",
+      "transient thermal analysis with time-varying power profiles",
+      "design optimization of fin geometry and airflow paths"
+    ],
+    "inputs": [
+      "Device geometry including board, package and enclosure",
+      "power dissipation maps and duty cycles",
+      "material thermal conductivities including anisotropic board properties",
+      "interface material properties and contact conditions",
+      "measured temperatures for validation"
+    ],
+    "outputs": [
+      "Temperature fields in solids and fluid",
+      "junction and hotspot temperatures",
+      "heat flow paths and resistance breakdown",
+      "airflow rates and pressure drops for forced convection",
+      "design comparisons for heatsinks and layouts"
+    ],
+    "dataRequirements": "Needs accurate power dissipation per component with duty cycle, anisotropic board and package conductivities, and interface material properties; interface resistance and board in-plane conduction are usually the largest uncertainties, and measured temperatures are essential to calibrate them.",
+    "toolIds": [
+      "tool-openfoam",
+      "tool-elmer-fem",
+      "tool-comsol-multiphysics",
+      "tool-fenicsx",
+      "tool-paraview",
+      "tool-ansys",
+      "tool-gmsh"
+    ],
+    "metrics": [
+      "Predicted versus measured temperatures at instrumented points",
+      "mesh convergence of hotspot temperature",
+      "energy balance closure between dissipated power and removed heat",
+      "sensitivity of junction temperature to interface resistance",
+      "agreement between compact model and detailed simulation"
+    ],
+    "limitations": [
+      "Thermal interface resistance varies with assembly pressure and aging and is rarely known to better than a factor of two",
+      "Natural convection is sensitive to orientation and enclosure details that are often simplified away",
+      "Power maps supplied by component vendors are averages and may not reflect transient hotspots",
+      "Anisotropic conductivity of circuit boards is frequently approximated with isotropic values, biasing spreading predictions",
+      "Steady-state analysis misses transient peaks that actually damage devices under bursty workloads"
+    ],
+    "exampleProject": "Model a finned heatsink on a power device with conjugate heat transfer, compare the predicted case temperature against a thermal resistance network estimate and against measurements from a published or in-house test, then study how predicted junction temperature varies with assumed interface resistance.",
+    "alternatives": [
+      "Compact thermal models and resistance networks for rapid design iteration",
+      "Experimental thermal characterization with infrared imaging and thermocouples",
+      "Machine-learned surrogates for layout optimization once a validated model exists"
+    ],
+    "industryIds": [
+      "industry-electronics",
+      "industry-semiconductor-manufacturing",
+      "industry-data-centers",
+      "industry-automotive",
+      "industry-medical-devices"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-model-vibration-and-noise",
+    "slug": "model-vibration-and-noise",
+    "title": "Model vibration and radiated noise",
+    "theme": "engineering-design-and-simulation",
+    "description": "Machines and vehicles vibrate, and that vibration radiates sound and causes fatigue. Modal analysis, frequency response and acoustic simulation identify resonances, transmission paths and radiated sound power, guiding stiffening, damping and isolation decisions.",
+    "synonyms": [
+      "How do I find and fix a resonance problem?",
+      "modal analysis natural frequency simulation",
+      "vibroacoustic simulation radiated noise",
+      "frequency response function structural dynamics",
+      "transfer path analysis NVH",
+      "damping treatment design simulation"
+    ],
+    "keywords": [
+      "modal analysis",
+      "natural frequency",
+      "frequency response",
+      "vibroacoustics",
+      "damping",
+      "transfer path"
+    ],
+    "disciplineIds": [
+      "discipline-computational-vibration-analysis",
+      "discipline-computational-acoustics",
+      "discipline-computational-structural-mechanics",
+      "discipline-computational-aeroacoustics",
+      "discipline-computational-mechanics"
+    ],
+    "methodIds": [
+      "method-numerical-methods",
+      "method-linear-algebra",
+      "method-signal-processing",
+      "method-differential-equations",
+      "method-model-reduction"
+    ],
+    "approaches": [
+      "Extract natural frequencies and mode shapes with eigenvalue analysis, correlating them against measured modal tests",
+      "Compute frequency response functions under harmonic excitation, including realistic damping models",
+      "Couple structural vibration to the acoustic field with finite or boundary element methods to predict radiated sound",
+      "Use statistical energy analysis at high frequencies where modal density makes deterministic methods impractical"
+    ],
+    "algorithms": [
+      "Lanczos and subspace iteration eigensolvers for large models",
+      "modal superposition and direct frequency response analysis",
+      "boundary element and infinite element acoustic radiation solvers",
+      "statistical energy analysis for high-frequency response",
+      "modal assurance criterion for test-model correlation"
+    ],
+    "inputs": [
+      "Structural geometry, mass distribution and joint stiffness",
+      "material properties including damping estimates",
+      "excitation spectra or force inputs",
+      "acoustic domain definition and boundary impedance",
+      "measured modal and sound pressure data for correlation"
+    ],
+    "outputs": [
+      "Natural frequencies and mode shapes",
+      "frequency response functions at points of interest",
+      "radiated sound power and directivity",
+      "identified transmission paths and their contributions",
+      "predicted effect of stiffening, mass or damping changes"
+    ],
+    "dataRequirements": "Needs reliable joint and boundary stiffness, which usually must be tuned against measured modal data, plus damping values that are rarely available from first principles; acoustic predictions additionally require surface velocity accuracy, so structural model correlation is a prerequisite.",
+    "toolIds": [
+      "tool-calculix",
+      "tool-code-aster",
+      "tool-elmer-fem",
+      "tool-comsol-multiphysics",
+      "tool-paraview",
+      "tool-scipy",
+      "tool-librosa"
+    ],
+    "metrics": [
+      "Frequency error of predicted modes against modal test",
+      "modal assurance criterion values for mode pairing",
+      "frequency response amplitude agreement in decibels",
+      "sound power level error against measurement",
+      "convergence of modal truncation"
+    ],
+    "limitations": [
+      "Damping is the least predictable parameter and usually must be measured rather than computed",
+      "Joint and bolted connection stiffness dominates low-frequency modes and is hard to model from geometry alone",
+      "Deterministic methods break down above the first few dozen modes, where small changes scatter results",
+      "Manufacturing variation shifts resonances enough to invalidate narrow-band predictions across a production run",
+      "Acoustic predictions inherit all structural model error, amplified by the squared velocity dependence of radiated power"
+    ],
+    "exampleProject": "Build a finite element model of a simple plate structure, compute its first ten modes, compare them against a measured or published modal test with the modal assurance criterion, then predict the radiated sound power under harmonic excitation and evaluate how adding a constrained-layer damping treatment changes it.",
+    "alternatives": [
+      "Experimental modal testing with impact hammers and shakers",
+      "Statistical energy analysis for high-frequency and broadband problems",
+      "Operational deflection shape measurement on running machines"
+    ],
+    "industryIds": [
+      "industry-automotive",
+      "industry-aerospace",
+      "industry-industrial-manufacturing",
+      "industry-rail-transportation",
+      "industry-construction"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-design-control-systems-for-machines",
+    "slug": "design-control-systems-for-machines",
+    "title": "Design control systems for machines",
+    "theme": "engineering-design-and-simulation",
+    "description": "Keeping a motor at speed, a drone level or a reactor at temperature requires feedback that is stable, fast enough and robust to disturbance and model error. Control design identifies plant models, synthesizes controllers and verifies performance in simulation before hardware deployment.",
+    "synonyms": [
+      "How do I design a controller for a machine?",
+      "PID tuning control design simulation",
+      "state space controller design pole placement",
+      "model predictive control implementation",
+      "system identification plant model",
+      "robust control uncertainty margin"
+    ],
+    "keywords": [
+      "feedback control",
+      "PID",
+      "state space",
+      "model predictive control",
+      "stability margin",
+      "system identification"
+    ],
+    "disciplineIds": [
+      "discipline-computational-control-engineering",
+      "discipline-computational-control-theory",
+      "discipline-computational-mechatronics",
+      "discipline-computational-systems-engineering",
+      "discipline-computational-cyber-physical-systems"
+    ],
+    "methodIds": [
+      "method-control-theory",
+      "method-differential-equations",
+      "method-mathematical-optimization",
+      "method-statistical-inference",
+      "method-signal-processing"
+    ],
+    "approaches": [
+      "Identify a plant model from step, frequency sweep or pseudo-random excitation data, and validate it on withheld experiments",
+      "Design classical PID or lead-lag compensators when the plant is simple, checking gain and phase margins",
+      "Use state-space methods such as linear quadratic regulators with observers for multivariable plants",
+      "Apply model predictive control when constraints on inputs and states must be respected explicitly, and verify computation fits the sample period"
+    ],
+    "algorithms": [
+      "Ziegler-Nichols and loop-shaping PID tuning",
+      "pole placement and linear quadratic regulator synthesis",
+      "Kalman filtering and Luenberger observers for state estimation",
+      "model predictive control with quadratic programming solved each step",
+      "H-infinity synthesis and structured singular value robustness analysis"
+    ],
+    "inputs": [
+      "Plant input-output experiment data for identification",
+      "performance requirements: bandwidth, overshoot, steady-state error",
+      "actuator and sensor limits, delays and noise characteristics",
+      "disturbance models and operating envelope",
+      "safety constraints and failure modes"
+    ],
+    "outputs": [
+      "Controller structure and tuned gains",
+      "closed-loop stability margins and frequency response",
+      "simulated and measured step and disturbance responses",
+      "constraint satisfaction under the operating envelope",
+      "robustness assessment against model uncertainty"
+    ],
+    "dataRequirements": "Needs identification experiments that excite the relevant frequency range without violating operating limits, plus accurate characterization of delays, sampling rates and actuator saturation; unmodeled delay is the most common cause of controllers that work in simulation and oscillate on hardware.",
+    "toolIds": [
+      "tool-casadi",
+      "tool-ipopt",
+      "tool-matlab",
+      "tool-openmodelica",
+      "tool-scipy",
+      "tool-drake",
+      "tool-ros-2"
+    ],
+    "metrics": [
+      "Gain and phase margins",
+      "settling time, overshoot and steady-state error",
+      "disturbance rejection and tracking error metrics",
+      "constraint violation frequency under simulation",
+      "controller computation time relative to the sample period"
+    ],
+    "limitations": [
+      "Models identified around one operating point degrade elsewhere, and real plants are nonlinear",
+      "Actuator saturation and integrator windup cause behavior no linear analysis predicts",
+      "Time delays from communication and computation destabilize loops and are often discovered only on hardware",
+      "Sensor noise amplification limits achievable derivative action and bandwidth",
+      "Simulation validation does not cover fault conditions; safety interlocks remain a separate engineering requirement"
+    ],
+    "exampleProject": "Identify a second-order plus dead-time model of a thermal or motor plant from step response data, design a PID controller to a specified margin, simulate the closed loop with actuator saturation and sensor noise, then compare against a model predictive controller that respects an input constraint explicitly.",
+    "alternatives": [
+      "Manual tuning with field experience, still widespread in process industries",
+      "Reinforcement learning controllers when models are unavailable but simulators are",
+      "Gain-scheduled linear controllers across operating points as a pragmatic nonlinear approach"
+    ],
+    "industryIds": [
+      "industry-robotics",
+      "industry-industrial-manufacturing",
+      "industry-automotive",
+      "industry-aerospace",
+      "industry-electricity"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-plan-robot-motion-and-grasping",
+    "slug": "plan-robot-motion-and-grasping",
+    "title": "Plan robot motion and grasping",
+    "theme": "engineering-design-and-simulation",
+    "description": "A robot arm or mobile platform must find collision-free paths and stable grasps in cluttered, partly unknown environments. Sampling-based planners, trajectory optimization and grasp synthesis compute candidate motions, which are then checked against kinematic, dynamic and safety constraints.",
+    "synonyms": [
+      "How does a robot plan how to move?",
+      "motion planning RRT algorithm",
+      "trajectory optimization manipulator",
+      "grasp planning point cloud",
+      "collision checking configuration space",
+      "inverse kinematics redundant manipulator"
+    ],
+    "keywords": [
+      "motion planning",
+      "configuration space",
+      "sampling-based planner",
+      "trajectory optimization",
+      "grasp synthesis",
+      "collision checking"
+    ],
+    "disciplineIds": [
+      "discipline-computational-motion-planning",
+      "discipline-computational-robotics",
+      "discipline-computational-kinematics",
+      "discipline-computational-robot-dynamics",
+      "discipline-computational-autonomous-systems"
+    ],
+    "methodIds": [
+      "method-computational-geometry",
+      "method-mathematical-optimization",
+      "method-control-theory",
+      "method-machine-learning",
+      "method-monte-carlo-simulation"
+    ],
+    "approaches": [
+      "Represent the problem in configuration space and search with sampling-based planners for high-dimensional arms",
+      "Smooth and optimize candidate paths into dynamically feasible trajectories respecting torque and velocity limits",
+      "Synthesize grasps from object geometry or point clouds, scoring them by force closure and reachability",
+      "Validate in simulation with realistic contact physics and sensor noise, then test on hardware with conservative limits"
+    ],
+    "algorithms": [
+      "rapidly exploring random trees and probabilistic roadmaps with informed sampling",
+      "trajectory optimization by sequential convex programming and covariant gradient methods",
+      "antipodal and force-closure grasp scoring",
+      "numerical inverse kinematics with nullspace projection for redundancy",
+      "bounding-volume hierarchy collision detection"
+    ],
+    "inputs": [
+      "Robot kinematic and dynamic model with joint limits",
+      "environment geometry or sensor-derived point clouds",
+      "object models or segmented perception output",
+      "task specification: start, goal, constraints",
+      "sensor noise and calibration characteristics"
+    ],
+    "outputs": [
+      "Collision-free joint trajectories",
+      "ranked grasp poses with quality scores",
+      "time-parameterized motions within actuator limits",
+      "feasibility reports and failure explanations",
+      "simulation traces for validation before hardware execution"
+    ],
+    "dataRequirements": "Needs an accurate kinematic model and calibrated camera-to-robot transform, plus environment geometry at sufficient resolution; perception error and calibration offsets usually exceed planner accuracy, so grasp success depends more on calibration than on planner choice.",
+    "toolIds": [
+      "tool-moveit",
+      "tool-ros-2",
+      "tool-drake",
+      "tool-mujoco",
+      "tool-pybullet",
+      "tool-gazebo",
+      "tool-opencv"
+    ],
+    "metrics": [
+      "Planning success rate and computation time",
+      "path length and smoothness measures",
+      "grasp success rate in simulation and on hardware",
+      "clearance margin to obstacles",
+      "sim-to-real performance gap"
+    ],
+    "limitations": [
+      "Sampling-based planners are probabilistically complete but give no useful time bound in cluttered scenes",
+      "Simulated contact physics differs from reality, so grasp success transfers imperfectly",
+      "Perception errors and calibration drift dominate real failure rates, not planning quality",
+      "Dynamic environments invalidate plans during execution, requiring replanning architectures",
+      "Safety around people is a certification matter governed by standards, not something a planner alone establishes"
+    ],
+    "exampleProject": "Set up a simulated pick-and-place task with a manipulator in a cluttered scene, compare a sampling-based planner against trajectory optimization on success rate and planning time, then add realistic sensor noise to the object pose and measure how grasp success degrades.",
+    "alternatives": [
+      "Teach-and-repeat programming for repetitive, structured industrial tasks",
+      "Learned visuomotor policies trained in simulation with domain randomization",
+      "Human teleoperation and shared autonomy for unstructured environments"
+    ],
+    "industryIds": [
+      "industry-robotics",
+      "industry-industrial-manufacturing",
+      "industry-logistics",
+      "industry-healthcare",
+      "industry-agriculture"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-localize-and-map-with-robot-sensors",
+    "slug": "localize-and-map-with-robot-sensors",
+    "title": "Localize a robot and map its surroundings",
+    "theme": "engineering-design-and-simulation",
+    "description": "A robot that does not know where it is cannot act reliably, and in new environments it must build a map while localizing in it. Simultaneous localization and mapping fuses lidar, camera and inertial data into a consistent estimate of trajectory and map, with loop closure correcting accumulated drift.",
+    "synonyms": [
+      "How does a robot know where it is?",
+      "SLAM algorithm lidar visual",
+      "pose graph optimization loop closure",
+      "visual inertial odometry estimation",
+      "particle filter localization map",
+      "sensor fusion robot navigation"
+    ],
+    "keywords": [
+      "SLAM",
+      "odometry",
+      "loop closure",
+      "pose graph",
+      "sensor fusion",
+      "drift"
+    ],
+    "disciplineIds": [
+      "discipline-computational-navigation",
+      "discipline-computational-sensor-fusion",
+      "discipline-computational-robotics",
+      "discipline-computational-autonomous-systems",
+      "discipline-computational-perception"
+    ],
+    "methodIds": [
+      "method-statistical-inference",
+      "method-mathematical-optimization",
+      "method-signal-processing",
+      "method-computational-geometry",
+      "method-machine-learning"
+    ],
+    "approaches": [
+      "Estimate incremental motion from lidar scan matching or visual feature tracking fused with inertial measurements",
+      "Maintain a factor graph of poses and landmarks, optimizing it by nonlinear least squares as new constraints arrive",
+      "Detect loop closures by place recognition and add them as constraints, with outlier rejection to survive false matches",
+      "Localize against a prior map with particle or Kalman filters when the map already exists"
+    ],
+    "algorithms": [
+      "iterative closest point and normal distributions transform scan matching",
+      "visual-inertial odometry with tightly coupled preintegration",
+      "pose graph optimization with robust kernels",
+      "bag-of-words and learned descriptors for place recognition",
+      "particle filter Monte Carlo localization"
+    ],
+    "inputs": [
+      "Lidar scans, camera images or depth data with timestamps",
+      "inertial measurement unit readings and wheel odometry",
+      "extrinsic calibration between sensors",
+      "ground truth trajectory for evaluation where available",
+      "environment characteristics such as dynamic objects and feature density"
+    ],
+    "outputs": [
+      "Estimated robot trajectory with uncertainty",
+      "a consistent map: occupancy grid, point cloud or landmark set",
+      "loop closure constraints and residuals",
+      "localization accuracy and failure diagnostics",
+      "calibration parameter estimates"
+    ],
+    "dataRequirements": "Needs time-synchronized multi-sensor data with accurate extrinsic calibration; timestamp misalignment of even a few milliseconds degrades visual-inertial estimates badly, and ground truth from motion capture or survey-grade positioning is needed to quantify accuracy honestly.",
+    "toolIds": [
+      "tool-ros-2",
+      "tool-opencv",
+      "tool-gazebo",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-pyvista",
+      "tool-carla"
+    ],
+    "metrics": [
+      "Absolute trajectory error and relative pose error against ground truth",
+      "loop closure precision and recall",
+      "map consistency measures after optimization",
+      "drift rate per distance travelled",
+      "runtime per frame relative to sensor rate"
+    ],
+    "limitations": [
+      "Featureless corridors, glass and repetitive structures break both visual and lidar matching",
+      "Accumulated drift is unavoidable without loop closure, and false loop closures corrupt the whole map",
+      "Dynamic objects violate the static-world assumption underlying most formulations",
+      "Calibration and time synchronization errors masquerade as sensor noise and bias the estimate systematically",
+      "Benchmarks are recorded in specific environments, so reported accuracy transfers poorly to new conditions"
+    ],
+    "exampleProject": "Run a lidar-inertial and a visual-inertial pipeline on a public robotics dataset with ground truth, compute absolute trajectory error for both, then disable loop closure and quantify the resulting drift rate over the same sequence.",
+    "alternatives": [
+      "Infrastructure-based localization with fiducial markers or ultra-wideband beacons",
+      "Global navigation satellite positioning fused with inertial data in outdoor settings",
+      "Pre-surveyed maps with localization only, avoiding the mapping problem entirely"
+    ],
+    "industryIds": [
+      "industry-robotics",
+      "industry-logistics",
+      "industry-automotive",
+      "industry-transportation",
+      "industry-industrial-manufacturing"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-simulate-mechanisms-and-multibody-systems",
+    "slug": "simulate-mechanisms-and-multibody-systems",
+    "title": "Simulate linkages and multibody systems",
+    "theme": "engineering-design-and-simulation",
+    "description": "Suspensions, landing gear and machine linkages are assemblies of bodies connected by joints, and their motion follows from constraints, inertia and contact. Multibody dynamics formulates and integrates the constrained equations of motion to predict trajectories, joint loads and stability.",
+    "synonyms": [
+      "How do I simulate a linkage or suspension?",
+      "multibody dynamics simulation joints",
+      "constrained equations of motion DAE",
+      "kinematic analysis mechanism simulation",
+      "flexible multibody dynamics",
+      "joint force computation mechanism"
+    ],
+    "keywords": [
+      "multibody dynamics",
+      "kinematic constraints",
+      "differential-algebraic equations",
+      "joint reaction forces",
+      "flexible bodies",
+      "mechanism analysis"
+    ],
+    "disciplineIds": [
+      "discipline-computational-multibody-dynamics",
+      "discipline-computational-kinematics",
+      "discipline-computational-mechanics",
+      "discipline-computational-robot-dynamics",
+      "discipline-computational-mechatronics"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-numerical-methods",
+      "method-linear-algebra",
+      "method-control-theory",
+      "method-verification-and-validation"
+    ],
+    "approaches": [
+      "Formulate the system with minimal or redundant coordinates, choosing based on topology and whether closed loops exist",
+      "Integrate the resulting differential-algebraic equations with index-reduction and constraint stabilization",
+      "Add flexible bodies through modal reduction when structural compliance affects the dynamics",
+      "Verify against energy conservation in the conservative case and validate joint loads against measurement"
+    ],
+    "algorithms": [
+      "recursive Newton-Euler and articulated-body algorithms",
+      "augmented Lagrangian and penalty constraint formulations",
+      "index reduction with Baumgarte or projection stabilization",
+      "component mode synthesis for flexible bodies",
+      "event detection for contact and backlash"
+    ],
+    "inputs": [
+      "Body masses, inertias and geometry",
+      "joint topology, types and limits",
+      "applied forces, springs, dampers and actuator inputs",
+      "contact and friction parameters where applicable",
+      "measured motion or load data for validation"
+    ],
+    "outputs": [
+      "Positions, velocities and accelerations of all bodies",
+      "joint reaction forces and torques",
+      "actuator force and power requirements",
+      "stability and natural frequency information",
+      "animations and envelopes for packaging checks"
+    ],
+    "dataRequirements": "Needs accurate mass and inertia properties, joint friction characterization and compliance estimates for bushings and mounts; rigid-joint idealizations often misstate load distribution in redundantly constrained mechanisms, and measured loads are needed to confirm the model.",
+    "toolIds": [
+      "tool-drake",
+      "tool-mujoco",
+      "tool-pybullet",
+      "tool-openmodelica",
+      "tool-modelica",
+      "tool-casadi",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "Energy conservation error in conservative simulations",
+      "constraint violation drift over the simulation",
+      "agreement of predicted and measured joint loads",
+      "time-step sensitivity of results",
+      "comparison with analytical solutions for simple mechanisms"
+    ],
+    "limitations": [
+      "Redundant constraints make joint reaction forces indeterminate without modeling compliance",
+      "Friction and backlash in real joints are poorly characterized and strongly affect predicted behavior",
+      "Stiff spring-damper elements force small time steps and can make integration unstable",
+      "Rigid-body assumptions break down when structural compliance is comparable to joint motion",
+      "Contact models with discontinuous events cause integrator difficulties and non-repeatable results if poorly tuned"
+    ],
+    "exampleProject": "Model a double-wishbone suspension as a multibody system, verify the kinematics against measured camber and toe curves through the travel range, then add bushing compliance and compare how predicted joint loads change relative to the rigid-joint model.",
+    "alternatives": [
+      "Analytical kinematic analysis for planar and simple spatial mechanisms",
+      "Full finite element analysis when stress rather than motion is the question",
+      "Physical prototyping and instrumented rig testing"
+    ],
+    "industryIds": [
+      "industry-automotive",
+      "industry-aerospace",
+      "industry-robotics",
+      "industry-industrial-manufacturing",
+      "industry-rail-transportation"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-verify-integrated-circuit-designs",
+    "slug": "verify-integrated-circuit-designs",
+    "title": "Verify that an integrated circuit design works",
+    "theme": "engineering-design-and-simulation",
+    "description": "A chip cannot be patched after fabrication, so designs are verified extensively before tape-out. Simulation, static timing analysis, formal equivalence checking and physical verification together confirm that the implemented design is functionally correct, meets timing and is manufacturable.",
+    "synonyms": [
+      "How are chips verified before manufacturing?",
+      "static timing analysis explained",
+      "formal equivalence checking RTL netlist",
+      "SPICE circuit simulation verification",
+      "design rule checking physical verification",
+      "constrained random verification coverage"
+    ],
+    "keywords": [
+      "electronic design automation",
+      "static timing analysis",
+      "formal verification",
+      "circuit simulation",
+      "design rule checking",
+      "functional coverage"
+    ],
+    "disciplineIds": [
+      "discipline-electronic-design-automation",
+      "discipline-computational-circuit-analysis",
+      "discipline-computational-microelectronics",
+      "discipline-formal-verification",
+      "discipline-computational-semiconductor-engineering"
+    ],
+    "methodIds": [
+      "method-verification-and-validation",
+      "method-constraint-programming",
+      "method-numerical-methods",
+      "method-symbolic-computation",
+      "method-statistical-inference"
+    ],
+    "approaches": [
+      "Simulate the register-transfer design against a testbench with constrained random stimulus and measure functional coverage",
+      "Prove equivalence between the register-transfer description and the synthesized netlist with formal methods",
+      "Analyze timing statically across process, voltage and temperature corners rather than relying on dynamic simulation",
+      "Run physical verification: design rule checks, layout-versus-schematic and parasitic extraction with post-layout simulation"
+    ],
+    "algorithms": [
+      "constrained random stimulus generation with coverage-driven closure",
+      "binary decision diagram and satisfiability-based equivalence checking",
+      "static timing analysis with path-based and graph-based delay computation",
+      "SPICE-level transient and noise analysis with device models",
+      "design rule checking and layout-versus-schematic comparison"
+    ],
+    "inputs": [
+      "Register-transfer level design description and specification",
+      "technology libraries with timing and power characterization",
+      "design constraints: clocks, false paths, multicycle paths",
+      "process design kit with device models and layout rules",
+      "testbench and verification plan with coverage goals"
+    ],
+    "outputs": [
+      "Functional verification results and coverage reports",
+      "timing reports with slack per path and corner",
+      "equivalence checking proofs or counterexamples",
+      "physical verification clean reports or violation lists",
+      "power and signal integrity analysis results"
+    ],
+    "dataRequirements": "Needs a characterized technology library and process design kit for the target node, together with a complete constraint set; missing or wrong timing constraints are a leading cause of silicon failures, and post-layout verification requires extracted parasitics rather than schematic-level estimates.",
+    "toolIds": [
+      "tool-ngspice",
+      "tool-openroad",
+      "tool-kicad",
+      "tool-z3",
+      "tool-spin",
+      "tool-python"
+    ],
+    "metrics": [
+      "Functional and code coverage percentage",
+      "worst negative slack and total negative slack across corners",
+      "number of design rule and layout-versus-schematic violations",
+      "formal proof completion versus bounded results",
+      "simulation versus silicon correlation for characterized blocks"
+    ],
+    "limitations": [
+      "Simulation coverage can never be exhaustive, so verification is about reducing risk, not proving correctness",
+      "Static timing depends entirely on correct constraints; a missing exception hides real violations or creates false ones",
+      "Library characterization is itself an approximation, and corner models may not bound real process variation",
+      "Formal methods face state-space explosion and often complete only bounded proofs on large blocks",
+      "Analog and mixed-signal blocks resist the automation available for digital logic and remain simulation-bound"
+    ],
+    "exampleProject": "Take a small open-source processor core, build a constrained random testbench and drive functional coverage to a target, run synthesis and static timing analysis with a public technology library, then perform formal equivalence checking between the register-transfer description and the synthesized netlist and interpret any counterexample.",
+    "alternatives": [
+      "Emulation and field-programmable gate array prototyping for system-level validation at speed",
+      "Post-silicon validation and debug using on-chip instrumentation",
+      "Formal property verification of critical blocks instead of broad simulation"
+    ],
+    "industryIds": [
+      "industry-semiconductor-manufacturing",
+      "industry-electronics",
+      "industry-software-engineering",
+      "industry-telecommunications",
+      "industry-enterprise-technology"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-simulate-antennas-and-electromagnetic-compatibility",
+    "slug": "simulate-antennas-and-electromagnetic-compatibility",
+    "title": "Simulate antennas and electromagnetic interference",
+    "theme": "engineering-design-and-simulation",
+    "description": "Radios must radiate efficiently and equipment must neither emit nor succumb to interference. Full-wave electromagnetic solvers compute radiation patterns, impedance and coupling between traces, cables and enclosures, supporting antenna design and compliance work before expensive chamber testing.",
+    "synonyms": [
+      "How do I simulate an antenna?",
+      "antenna radiation pattern simulation",
+      "method of moments electromagnetic solver",
+      "EMC emissions simulation PCB",
+      "shielding effectiveness enclosure simulation",
+      "S-parameter simulation RF structure"
+    ],
+    "keywords": [
+      "antenna design",
+      "radiation pattern",
+      "method of moments",
+      "electromagnetic compatibility",
+      "shielding effectiveness",
+      "S-parameters"
+    ],
+    "disciplineIds": [
+      "discipline-computational-electromagnetics",
+      "discipline-computational-radio-engineering",
+      "discipline-computational-microwave-engineering",
+      "discipline-computational-electrical-engineering",
+      "discipline-computational-electronics"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-numerical-methods",
+      "method-linear-algebra",
+      "method-signal-processing",
+      "method-model-reduction"
+    ],
+    "approaches": [
+      "Choose the solver by problem type: method of moments for wire and surface radiators, finite element or finite-difference time-domain for volumetric and dielectric-heavy structures",
+      "Model feeds, grounds and cable connections accurately, since these usually dominate radiation in compatibility problems",
+      "Compute scattering parameters, input impedance and far-field patterns, checking convergence in mesh and domain truncation",
+      "Compare against chamber measurements and standard test setups before claiming compliance margins"
+    ],
+    "algorithms": [
+      "method of moments with Rao-Wilton-Glisson basis functions",
+      "finite-difference time-domain with perfectly matched layers",
+      "finite element frequency-domain solvers with adaptive meshing",
+      "transmission line and cable harness coupling models",
+      "near-field to far-field transformation"
+    ],
+    "inputs": [
+      "Geometry of the radiator, board or enclosure with material properties",
+      "excitation definition: port, plane wave or current source",
+      "frequency range and resolution",
+      "cable and harness routing for compatibility problems",
+      "measured patterns or emissions for validation"
+    ],
+    "outputs": [
+      "Radiation patterns, gain and efficiency",
+      "input impedance and scattering parameters",
+      "field distributions and current densities",
+      "coupling and shielding effectiveness estimates",
+      "predicted emissions compared against limit lines"
+    ],
+    "dataRequirements": "Needs accurate material properties including dielectric losses at the frequencies of interest and realistic modeling of cables and grounds; the radiating structure in compatibility problems is often a cable rather than the board, so simplified models that omit harnesses are of little value.",
+    "toolIds": [
+      "tool-comsol-multiphysics",
+      "tool-fenicsx",
+      "tool-kicad",
+      "tool-ngspice",
+      "tool-numpy",
+      "tool-scipy",
+      "tool-paraview"
+    ],
+    "metrics": [
+      "Agreement of simulated and measured scattering parameters in decibels",
+      "pattern correlation and gain error against chamber data",
+      "convergence with mesh density and domain truncation distance",
+      "predicted emission margin versus measured",
+      "reciprocity and energy conservation checks"
+    ],
+    "limitations": [
+      "Compatibility problems are dominated by cables and enclosure seams, which are hard to model and often unknown at design time",
+      "Material dielectric and loss properties at high frequency are frequently estimated rather than measured",
+      "Electrically large problems are expensive, forcing approximations that affect accuracy exactly where resonances occur",
+      "Simulation of emissions assumes a defined source spectrum, but real switching noise is layout and firmware dependent",
+      "Compliance is determined by accredited measurement; simulation guides design but cannot substitute for the test"
+    ],
+    "exampleProject": "Simulate a microstrip patch antenna, compare simulated and measured return loss and radiation pattern from published data, verify convergence with mesh refinement, then add a connected cable to the model and quantify how much the predicted pattern and resonance change.",
+    "alternatives": [
+      "Closed-form antenna theory and design equations for canonical elements",
+      "Anechoic chamber and pre-compliance measurement with spectrum analyzers",
+      "Circuit-level models with lumped equivalents for narrowband behavior"
+    ],
+    "industryIds": [
+      "industry-telecommunications",
+      "industry-electronics",
+      "industry-aerospace",
+      "industry-automotive",
+      "industry-medical-devices"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-build-a-digital-twin-of-a-machine",
+    "slug": "build-a-digital-twin-of-a-machine",
+    "title": "Build a digital twin of a machine",
+    "theme": "engineering-design-and-simulation",
+    "description": "A digital twin is a model kept in step with a specific physical asset by its sensor stream, used to estimate unmeasured states, detect degradation and test interventions. Building one requires a validated physics or hybrid model, a data pipeline, state estimation and a plan for keeping the model calibrated.",
+    "synonyms": [
+      "What is a digital twin and how do I build one?",
+      "digital twin architecture industrial equipment",
+      "model updating from sensor data",
+      "hybrid physics machine learning twin",
+      "virtual sensor state estimation machine",
+      "predictive maintenance digital twin"
+    ],
+    "keywords": [
+      "digital twin",
+      "state estimation",
+      "model updating",
+      "virtual sensor",
+      "condition monitoring",
+      "hybrid modeling"
+    ],
+    "disciplineIds": [
+      "discipline-digital-twin-engineering",
+      "discipline-computational-cyber-physical-systems",
+      "discipline-computational-systems-engineering",
+      "discipline-computational-maintenance-engineering",
+      "discipline-computational-control-engineering"
+    ],
+    "methodIds": [
+      "method-digital-twins",
+      "method-data-assimilation",
+      "method-machine-learning",
+      "method-model-reduction",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Start from a validated physics model of the asset and reduce it until it can run at the required update rate",
+      "Build the data pipeline: time-synchronized sensor ingestion, quality checks and unit handling",
+      "Estimate unmeasured states and drifting parameters with Kalman-family filters or Bayesian updating",
+      "Define the maintenance loop: how the twin is recalibrated, revalidated and retired as the asset changes"
+    ],
+    "algorithms": [
+      "reduced-order modeling by proper orthogonal decomposition",
+      "extended and unscented Kalman filtering for joint state and parameter estimation",
+      "Gaussian process and neural surrogates for residual modeling",
+      "Bayesian model updating from operational data",
+      "anomaly detection on model-measurement residuals"
+    ],
+    "inputs": [
+      "Validated physics model of the asset",
+      "time-synchronized sensor streams with calibration records",
+      "operating logs: load, setpoints, maintenance events",
+      "design and as-built documentation",
+      "historical failure and inspection records"
+    ],
+    "outputs": [
+      "Continuously updated state and parameter estimates",
+      "virtual sensor outputs for unmeasured quantities",
+      "degradation indicators and remaining-life estimates",
+      "what-if simulation results for proposed interventions",
+      "residual-based anomaly alerts"
+    ],
+    "dataRequirements": "Needs reliable, time-synchronized telemetry with documented sensor calibration, maintenance event logs, and a physics model already validated against commissioning data; without maintenance records, parameter drift cannot be distinguished from genuine degradation.",
+    "toolIds": [
+      "tool-pymor",
+      "tool-openmodelica",
+      "tool-modelica",
+      "tool-ros-2",
+      "tool-pytorch",
+      "tool-duckdb",
+      "tool-scipy"
+    ],
+    "metrics": [
+      "Prediction error of the twin against withheld sensor channels",
+      "lead time of degradation detection before failure or inspection finding",
+      "false alarm rate of residual-based anomaly detection",
+      "update latency relative to the required control or decision cycle",
+      "calibration stability over months of operation"
+    ],
+    "limitations": [
+      "Sensor drift and failures look exactly like asset degradation unless sensor health is tracked separately",
+      "Models calibrated during commissioning become invalid after repairs and modifications",
+      "Reduced-order models lose fidelity exactly in off-design conditions where failures occur",
+      "Labeled failure data are scarce, so remaining-life models are weakly validated",
+      "A twin's value depends on a maintenance process that will act on it; without that, it is an expensive dashboard"
+    ],
+    "exampleProject": "Build a twin of a pump or motor test rig: validate a lumped physics model against commissioning data, ingest live sensor data, use an unscented Kalman filter to track an efficiency parameter, and demonstrate detection of an induced fault through residual monitoring with a quantified false alarm rate.",
+    "alternatives": [
+      "Condition monitoring with threshold alarms and spectral analysis, which is simpler and well proven",
+      "Purely data-driven predictive maintenance models where physics is unavailable",
+      "Scheduled preventive maintenance when instrumentation cannot be justified"
+    ],
+    "industryIds": [
+      "industry-industrial-manufacturing",
+      "industry-energy",
+      "industry-aerospace",
+      "industry-rail-transportation",
+      "industry-robotics"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-verify-system-requirements-with-models",
+    "slug": "verify-system-requirements-with-models",
+    "title": "Verify system requirements with models",
+    "theme": "engineering-design-and-simulation",
+    "description": "Complex systems fail at interfaces and in requirements no one checked. Model-based systems engineering captures requirements, architecture and behavior in linked models, enabling consistency checks, traceability and simulation-based verification long before integration.",
+    "synonyms": [
+      "How do I check that a system design meets its requirements?",
+      "model based systems engineering SysML",
+      "requirements traceability verification model",
+      "system architecture simulation verification",
+      "interface consistency checking system model",
+      "functional allocation architecture analysis"
+    ],
+    "keywords": [
+      "model-based systems engineering",
+      "requirements traceability",
+      "system architecture",
+      "interface control",
+      "verification planning",
+      "SysML"
+    ],
+    "disciplineIds": [
+      "discipline-model-based-systems-engineering",
+      "discipline-computational-systems-engineering",
+      "discipline-computational-systems-architecture",
+      "discipline-computational-systems-integration",
+      "discipline-computational-decision-engineering"
+    ],
+    "methodIds": [
+      "method-knowledge-representation",
+      "method-verification-and-validation",
+      "method-constraint-programming",
+      "method-discrete-event-simulation",
+      "method-digital-twins"
+    ],
+    "approaches": [
+      "Capture requirements, functions, logical and physical architecture in a linked model with explicit allocation relationships",
+      "Run automated consistency and completeness checks: unallocated requirements, dangling interfaces, orphan functions",
+      "Simulate behavioral models such as state machines and activity flows to test scenarios against requirements",
+      "Generate the verification matrix from the model so that every requirement has a defined verification method and evidence"
+    ],
+    "algorithms": [
+      "graph queries over the system model for traceability and coverage analysis",
+      "state machine and activity diagram execution",
+      "discrete-event simulation of operational scenarios",
+      "constraint propagation over parametric models for budgets",
+      "formal model checking of safety-critical state logic"
+    ],
+    "inputs": [
+      "Stakeholder needs and derived requirements",
+      "architecture definitions: functions, components, interfaces",
+      "behavioral specifications: state machines, sequences, scenarios",
+      "budgets and parametric constraints such as mass, power and latency",
+      "verification methods and acceptance criteria"
+    ],
+    "outputs": [
+      "Traceability matrices from needs to requirements to verification",
+      "consistency and completeness check reports",
+      "simulated scenario results against requirements",
+      "interface control documentation generated from the model",
+      "budget rollups and margin reports"
+    ],
+    "dataRequirements": "Needs requirements written to be verifiable, an agreed modeling language and conventions, and discipline in keeping the model synchronized with design changes; models that drift from the real design actively mislead, so configuration control matters more than modeling tool choice.",
+    "toolIds": [
+      "tool-sysml",
+      "tool-eclipse-capella",
+      "tool-cameo-systems-modeler",
+      "tool-openmodelica",
+      "tool-neo4j",
+      "tool-python"
+    ],
+    "metrics": [
+      "Percentage of requirements allocated and traced to verification",
+      "number of consistency violations found per review cycle",
+      "scenario coverage of operational use cases",
+      "defects found at model review versus at integration",
+      "model-to-design synchronization lag"
+    ],
+    "limitations": [
+      "Models can become elaborate without being useful: diagram completeness is not system understanding",
+      "Keeping the model consistent with evolving design requires effort that projects routinely underfund",
+      "Executable behavior models capture logic but rarely the physics that causes integration failures",
+      "Traceability shows coverage, not correctness: a traced requirement can still be the wrong requirement",
+      "Tool interoperability is poor, and exchange between modeling environments loses semantics"
+    ],
+    "exampleProject": "Model a small autonomous system in a systems modeling environment: capture a dozen requirements, allocate them to functions and components, execute a state machine for the main operational scenario, then generate a traceability matrix and identify which requirements lack a verification method.",
+    "alternatives": [
+      "Document-based requirements management with manual traceability matrices",
+      "Formal methods applied narrowly to safety-critical logic",
+      "Prototype-driven development with early integration testing in place of extensive upfront modeling"
+    ],
+    "industryIds": [
+      "industry-aerospace",
+      "industry-space-exploration",
+      "industry-automotive",
+      "industry-government",
+      "industry-robotics"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-build-surrogate-models-for-expensive-simulations",
+    "slug": "build-surrogate-models-for-expensive-simulations",
+    "title": "Replace expensive simulations with fast surrogates",
+    "theme": "engineering-design-and-simulation",
+    "description": "Design studies, optimization and uncertainty quantification need thousands of evaluations, while one high-fidelity simulation may take hours. Surrogate models trained on a designed set of simulation runs approximate the input-output map, with accuracy and valid range established by held-out testing.",
+    "synonyms": [
+      "How do I speed up expensive simulations?",
+      "surrogate model design of experiments",
+      "Gaussian process emulator simulation",
+      "reduced order model projection POD",
+      "neural operator surrogate PDE",
+      "multi-fidelity surrogate modeling"
+    ],
+    "keywords": [
+      "surrogate model",
+      "design of experiments",
+      "Gaussian process",
+      "reduced-order model",
+      "multi-fidelity",
+      "emulator"
+    ],
+    "disciplineIds": [
+      "discipline-computational-systems-optimization",
+      "discipline-scientific-machine-learning",
+      "discipline-uncertainty-quantification",
+      "discipline-ai-assisted-simulation",
+      "discipline-computational-approximation-theory"
+    ],
+    "methodIds": [
+      "method-model-reduction",
+      "method-machine-learning",
+      "method-uncertainty-quantification",
+      "method-mathematical-optimization",
+      "method-statistical-inference"
+    ],
+    "approaches": [
+      "Choose a space-filling design of experiments over the input space, respecting any physical constraints between inputs",
+      "Fit Gaussian process or polynomial chaos surrogates for smooth, low-dimensional problems, with built-in uncertainty estimates",
+      "Build projection-based reduced-order models when the governing equations are available and structure can be exploited",
+      "Use neural operators or deep surrogates for high-dimensional field outputs, and always report performance on held-out designs"
+    ],
+    "algorithms": [
+      "Latin hypercube and Sobol sequence experimental designs",
+      "Gaussian process regression with anisotropic kernels",
+      "polynomial chaos expansion for uncertainty propagation",
+      "proper orthogonal decomposition with Galerkin or DEIM projection",
+      "Fourier neural operators and physics-informed network surrogates"
+    ],
+    "inputs": [
+      "A parameterized simulation that can be run in batch",
+      "input parameter ranges and constraints",
+      "outputs of interest, scalar or field",
+      "a budget for training simulations",
+      "validation runs held out from training"
+    ],
+    "outputs": [
+      "A fast surrogate predicting outputs from inputs",
+      "prediction uncertainty estimates",
+      "sensitivity indices identifying influential inputs",
+      "optimization or uncertainty-quantification results obtained through the surrogate",
+      "a stated validity domain for the surrogate"
+    ],
+    "dataRequirements": "Needs a simulation that runs reliably and non-interactively across the whole input range, which is often the hardest part, plus enough runs to cover the input dimension; sample requirements grow quickly with dimension, so screening to reduce inputs usually comes first.",
+    "toolIds": [
+      "tool-pymor",
+      "tool-openturns",
+      "tool-chaospy",
+      "tool-salib",
+      "tool-scikit-learn",
+      "tool-neuraloperator",
+      "tool-optuna"
+    ],
+    "metrics": [
+      "Cross-validated and held-out prediction error",
+      "calibration of predicted uncertainty intervals",
+      "speedup factor relative to the full simulation",
+      "accuracy of surrogate-based optimum when verified by full simulation",
+      "convergence of error with training set size"
+    ],
+    "limitations": [
+      "Surrogates are only valid inside the sampled domain and fail silently outside it, often where optima lie",
+      "Sample requirements grow rapidly with input dimension, making brute-force sampling infeasible above a few dozen inputs",
+      "Smooth surrogates miss discontinuities such as flow separation, regime change or buckling",
+      "Training data inherit every error of the underlying simulation, which the surrogate then reproduces confidently",
+      "Reported speedups often ignore the cost of generating training data, which can exceed the study it serves"
+    ],
+    "exampleProject": "Take a moderately expensive simulation such as a parameterized heat transfer or structural case, generate a Latin hypercube design, fit a Gaussian process surrogate, evaluate held-out error and uncertainty calibration, then run a surrogate-based optimization and verify the proposed optimum with a full simulation.",
+    "alternatives": [
+      "Direct optimization on the full simulation when evaluations are affordable",
+      "Adjoint-based gradients for high-dimensional design problems with few outputs",
+      "Multi-fidelity approaches that combine many cheap and few expensive runs"
+    ],
+    "industryIds": [
+      "industry-aerospace",
+      "industry-automotive",
+      "industry-industrial-manufacturing",
+      "industry-energy",
+      "industry-scientific-research"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-simulate-building-performance",
+    "slug": "simulate-building-performance",
+    "title": "Simulate building energy use and comfort",
+    "theme": "engineering-design-and-simulation",
+    "description": "How much energy a building uses and whether occupants are comfortable depends on envelope, systems, weather and behavior. Building performance simulation couples thermal zone models to system models and weather files, supporting design decisions on glazing, insulation, shading and controls.",
+    "synonyms": [
+      "How do I simulate a building's energy use?",
+      "building energy modeling EnergyPlus",
+      "thermal comfort simulation occupants",
+      "daylighting simulation glare analysis",
+      "building envelope optimization simulation",
+      "performance gap building simulation measured"
+    ],
+    "keywords": [
+      "building energy model",
+      "thermal zone",
+      "thermal comfort",
+      "daylighting",
+      "performance gap",
+      "weather file"
+    ],
+    "disciplineIds": [
+      "discipline-computational-building-performance",
+      "discipline-computational-environmental-design",
+      "discipline-computational-architecture",
+      "discipline-computational-heat-transfer",
+      "discipline-building-information-modeling"
+    ],
+    "methodIds": [
+      "method-differential-equations",
+      "method-numerical-methods",
+      "method-mathematical-optimization",
+      "method-statistical-inference",
+      "method-uncertainty-quantification"
+    ],
+    "approaches": [
+      "Build a zone-based thermal model with construction assemblies, internal gains and infiltration, driven by a representative weather file",
+      "Couple heating, ventilation and air conditioning system models with realistic control strategies rather than ideal loads",
+      "Simulate daylight and glare separately with ray-tracing methods, then feed lighting control behavior back into the energy model",
+      "Calibrate against metered energy use where the building exists, and run parametric or optimization studies for design variants"
+    ],
+    "algorithms": [
+      "heat balance and conduction transfer function zone models",
+      "airflow network modeling for infiltration and natural ventilation",
+      "backward ray tracing for daylight and glare metrics",
+      "predicted mean vote and adaptive comfort models",
+      "parametric and genetic-algorithm design optimization"
+    ],
+    "inputs": [
+      "Building geometry, zoning and construction assemblies",
+      "weather data for the location, typical or actual year",
+      "occupancy, lighting and equipment schedules",
+      "system specifications and control sequences",
+      "metered energy and indoor condition data for calibration"
+    ],
+    "outputs": [
+      "Annual and hourly energy use by end use",
+      "peak loads for equipment sizing",
+      "thermal comfort metrics and unmet hours",
+      "daylight availability and glare metrics",
+      "comparison of design alternatives and payback estimates"
+    ],
+    "dataRequirements": "Needs construction assembly details, realistic occupancy and equipment schedules, and location-specific weather data; occupant behavior and actual infiltration are the dominant uncertainties, so calibration against metered data is essential before predicting savings from a retrofit.",
+    "toolIds": [
+      "tool-energyplus",
+      "tool-ladybug-tools",
+      "tool-autodesk-revit",
+      "tool-ifcopenshell",
+      "tool-rhino-and-grasshopper",
+      "tool-openmodelica",
+      "tool-pandas"
+    ],
+    "metrics": [
+      "Calibration error against metered energy (normalized mean bias and coefficient of variation)",
+      "unmet load hours and comfort metric compliance",
+      "sensitivity of results to schedules and infiltration",
+      "peak load prediction error",
+      "daylight metric agreement with measurement"
+    ],
+    "limitations": [
+      "The performance gap between simulated and measured energy use is routinely large, mostly from occupant behavior and construction quality",
+      "Typical meteorological year files do not represent extreme years, which drive comfort failures and peak loads",
+      "Schedules are assumed and rarely verified, yet they dominate predicted consumption",
+      "Infiltration rates are seldom measured and are often chosen to make calibration work",
+      "Compliance-oriented modeling uses standardized assumptions and should not be read as a prediction of actual energy use"
+    ],
+    "exampleProject": "Model a small office building with a public weather file, simulate annual energy use and comfort, then run a parametric study over glazing ratio, insulation level and shading depth, reporting energy and unmet-hour trade-offs and the sensitivity of the ranking to assumed occupancy schedules.",
+    "alternatives": [
+      "Simplified degree-day and normative calculation methods for early design",
+      "Measurement and verification using metered data and regression models",
+      "Machine-learning load prediction from metering when design detail is unavailable"
+    ],
+    "industryIds": [
+      "industry-architecture",
+      "industry-construction",
+      "industry-commercial-real-estate",
+      "industry-urban-development",
+      "industry-electricity"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-generate-design-geometry-computationally",
+    "slug": "generate-design-geometry-computationally",
+    "title": "Generate design geometry computationally",
+    "theme": "engineering-design-and-simulation",
+    "description": "Architects and engineers increasingly define designs as programs rather than drawings, letting geometry be generated and varied by rule. Parametric modeling, computational geometry and constraint solving produce families of designs that can be analyzed, optimized and rationalized for fabrication.",
+    "synonyms": [
+      "How do I generate designs with code?",
+      "parametric design modeling geometry",
+      "computational architectural geometry rationalization",
+      "generative design algorithm geometry",
+      "mesh subdivision panelization fabrication",
+      "constraint based geometric modeling"
+    ],
+    "keywords": [
+      "parametric design",
+      "computational geometry",
+      "generative design",
+      "rationalization",
+      "panelization",
+      "form finding"
+    ],
+    "disciplineIds": [
+      "discipline-computational-architectural-geometry",
+      "discipline-computational-generative-design",
+      "discipline-computational-design",
+      "discipline-computational-geometry",
+      "discipline-computational-spatial-design"
+    ],
+    "methodIds": [
+      "method-computational-geometry",
+      "method-mathematical-optimization",
+      "method-evolutionary-computation",
+      "method-constraint-programming",
+      "method-scientific-visualization"
+    ],
+    "approaches": [
+      "Define geometry as a parametric program with explicit design variables and dependency structure",
+      "Use form-finding methods such as dynamic relaxation or force density for structures where shape follows equilibrium",
+      "Rationalize freeform surfaces into fabricable panels with planarity, curvature and repetition constraints",
+      "Couple generation to analysis so that structural, environmental and cost objectives can drive exploration"
+    ],
+    "algorithms": [
+      "NURBS and subdivision surface modeling",
+      "dynamic relaxation and force density form finding",
+      "planar quadrilateral remeshing and developable surface approximation",
+      "multi-objective evolutionary optimization over design parameters",
+      "constraint solving for geometric relationships"
+    ],
+    "inputs": [
+      "Design intent: site constraints, program, aesthetic rules",
+      "performance objectives such as structural efficiency, daylight or cost",
+      "fabrication constraints: panel size, curvature limits, material formats",
+      "structural and environmental analysis models",
+      "tolerance and assembly requirements"
+    ],
+    "outputs": [
+      "Parametric geometry families and chosen variants",
+      "rationalized fabrication geometry with panel schedules",
+      "performance metrics for each variant",
+      "trade-off fronts across competing objectives",
+      "documentation linking parameters to fabricated elements"
+    ],
+    "dataRequirements": "Needs explicit fabrication constraints from the intended manufacturing process and performance models fast enough to evaluate inside the generation loop; without curvature and panel-size limits, generated geometry is often unbuildable, and without cost models the optimization ignores what decides projects.",
+    "toolIds": [
+      "tool-rhino-and-grasshopper",
+      "tool-gmsh",
+      "tool-pyvista",
+      "tool-ifcopenshell",
+      "tool-autodesk-revit",
+      "tool-pymoo",
+      "tool-numpy"
+    ],
+    "metrics": [
+      "Deviation of rationalized panels from the design surface",
+      "fraction of panels meeting planarity and size constraints",
+      "objective values across the generated population",
+      "panel repetition count and resulting cost proxy",
+      "robustness of the parametric model to parameter changes"
+    ],
+    "limitations": [
+      "Parametric models become brittle as they grow, failing or producing invalid geometry outside narrow parameter ranges",
+      "Generated variety is not design quality: large populations can all be mediocre in the same way",
+      "Fabrication constraints are often applied after generation, requiring costly redesign",
+      "Fast analysis proxies used inside the loop may rank designs differently from proper analysis",
+      "Aesthetic and contextual judgement is not encoded in objectives and remains a human responsibility"
+    ],
+    "exampleProject": "Build a parametric model of a gridshell roof, apply dynamic relaxation form finding under self-weight, rationalize the resulting surface into planar quadrilateral panels, and report the panel planarity deviation and repetition count alongside the structural utilization of the members.",
+    "alternatives": [
+      "Conventional computer-aided design modeling with manual variant creation",
+      "Topology optimization when material layout rather than parametric shape is the question",
+      "Physical form finding with hanging models and soap films, still used for intuition"
+    ],
+    "industryIds": [
+      "industry-architecture",
+      "industry-construction",
+      "industry-civil-engineering",
+      "industry-industrial-manufacturing",
+      "industry-urban-development"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  },
+  {
+    "id": "problem-establish-whether-a-simulation-can-be-trusted",
+    "slug": "establish-whether-a-simulation-can-be-trusted",
+    "title": "Establish whether a simulation can be trusted",
+    "theme": "engineering-design-and-simulation",
+    "description": "A simulation that runs and produces plausible pictures may still be wrong. Verification confirms the equations are solved correctly, validation confirms the right equations were solved, and uncertainty quantification states how much confidence the result supports for the intended decision.",
+    "synonyms": [
+      "How do I know if my simulation results are correct?",
+      "verification and validation simulation",
+      "mesh convergence grid convergence index",
+      "method of manufactured solutions verification",
+      "validation against experiment uncertainty",
+      "credibility assessment computational model"
+    ],
+    "keywords": [
+      "verification and validation",
+      "grid convergence",
+      "manufactured solutions",
+      "validation metric",
+      "uncertainty quantification",
+      "model credibility"
+    ],
+    "disciplineIds": [
+      "discipline-computational-systems-engineering",
+      "discipline-uncertainty-quantification",
+      "discipline-scientific-computing",
+      "discipline-computational-mechanics",
+      "discipline-numerical-analysis"
+    ],
+    "methodIds": [
+      "method-verification-and-validation",
+      "method-uncertainty-quantification",
+      "method-numerical-methods",
+      "method-statistical-inference",
+      "method-monte-carlo-simulation"
+    ],
+    "approaches": [
+      "Verify the code with the method of manufactured solutions to confirm the implemented order of accuracy",
+      "Verify the calculation through systematic grid and time-step refinement, reporting a grid convergence index rather than one fine run",
+      "Validate against experiments with quantified experimental uncertainty, comparing with a stated validation metric",
+      "Separate and report aleatory and epistemic uncertainty, and state the domain over which the model has been validated"
+    ],
+    "algorithms": [
+      "method of manufactured solutions for code verification",
+      "Richardson extrapolation and grid convergence index",
+      "Monte Carlo and polynomial chaos uncertainty propagation",
+      "Sobol variance-based sensitivity analysis",
+      "validation metrics comparing distributions rather than means"
+    ],
+    "inputs": [
+      "The simulation code and its documented governing equations",
+      "a refinement sequence of meshes and time steps",
+      "experimental data with quantified measurement uncertainty",
+      "input uncertainty characterizations for parameters and boundary conditions",
+      "a statement of the intended use and required accuracy"
+    ],
+    "outputs": [
+      "Order-of-accuracy verification results",
+      "numerical uncertainty estimates for the quantities of interest",
+      "validation comparisons with uncertainty bands on both sides",
+      "sensitivity rankings of input parameters",
+      "a credibility assessment scoped to the intended use"
+    ],
+    "dataRequirements": "Needs experimental data with documented measurement uncertainty, including boundary condition measurements, and enough compute for a refinement sequence; validation experiments designed specifically for the model are far more informative than reusing data gathered for other purposes.",
+    "toolIds": [
+      "tool-openturns",
+      "tool-salib",
+      "tool-chaospy",
+      "tool-optuna",
+      "tool-numpy",
+      "tool-paraview"
+    ],
+    "metrics": [
+      "Observed order of accuracy versus formal order",
+      "grid convergence index on quantities of interest",
+      "validation metric values relative to accuracy requirements",
+      "ratio of numerical to model-form uncertainty",
+      "coverage of validation domain relative to intended use"
+    ],
+    "limitations": [
+      "Model-form error is the hardest component to quantify and is routinely omitted from reported uncertainty",
+      "Validation only establishes credibility within the tested conditions, yet results are habitually extrapolated beyond them",
+      "Experimental uncertainty is often unreported, making agreement or disagreement uninterpretable",
+      "Calibrating parameters to the same data later used for validation produces circular confidence",
+      "Formal verification and validation effort competes with analysis effort, and is often cut when schedules tighten"
+    ],
+    "exampleProject": "Apply the method of manufactured solutions to a diffusion solver to confirm its order of accuracy, then run a grid refinement study on a physical case, compute the grid convergence index, propagate input uncertainty with polynomial chaos, and present a validation comparison against published experimental data with uncertainty bands on both.",
+    "alternatives": [
+      "Code-to-code comparison with an independently developed solver when experiments are unavailable",
+      "Benchmark problem suites with established reference solutions",
+      "Expert review and structured credibility assessment frameworks for decisions where quantification is impossible"
+    ],
+    "industryIds": [
+      "industry-aerospace",
+      "industry-energy",
+      "industry-automotive",
+      "industry-medical-devices",
+      "industry-government"
+    ],
+    "verificationStatus": "pending_review",
+    "lastReviewed": "2026-12-16",
+    "contentVersion": 1
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "id": "concept-analytical-placement",
+  "slug": "analytical-placement",
+  "name": "Analytical placement",
+  "aliases": [
+    "Global placement",
+    "Electrostatics-based placement",
+    "Quadratic placement"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-electronic-design-automation"
+  ],
+  "plainDefinition": "A method for deciding where to put millions of logic cells on a chip by treating the layout as a smooth optimization problem — pulling connected cells together while pushing crowded cells apart.",
+  "scientificDefinition": "Analytical placement formulates standard-cell placement as continuous optimization: minimize a smooth approximation of total half-perimeter wirelength (quadratic, log-sum-exp or weighted-average models) subject to a density constraint enforced by penalties or electrostatic analogies (as in ePlace/RePlAce, where cell density is treated as charge and a Poisson equation solved by FFT gives spreading forces), followed by legalization onto rows and detailed placement.",
+  "purpose": "Placement largely determines wire lengths, timing, congestion and power, and analytical methods scale to designs with tens of millions of cells.",
+  "howItWorks": "Cells are initially placed by solving a sparse quadratic program for wirelength. A nonlinear optimizer (Nesterov's accelerated gradient) then minimizes wirelength plus λ times density energy, gradually increasing λ until overlap is small. Timing-driven variants weight critical nets; routability-driven variants inflate cells in congested regions. Legalization snaps cells to sites with minimal displacement, and detailed placement swaps and shifts cells locally. GPU-accelerated implementations (e.g. DREAMPlace) borrow deep-learning toolkits for speed.",
+  "whyItMatters": "Modern commercial and open-source placers are analytical, and placement quality strongly affects whether timing closure is achievable.",
+  "example": "On a million-cell block, a GPU-accelerated analytical placer can reach global placement in minutes with wirelength comparable to CPU placers that take far longer.",
+  "industryIds": [
+    "industry-semiconductor-manufacturing",
+    "industry-electronics"
+  ],
+  "relatedConceptIds": [
+    "concept-static-timing-analysis",
+    "concept-maze-routing",
+    "concept-fast-fourier-transform",
+    "concept-simulated-annealing"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-computational-geometry",
+    "method-numerical-methods"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Penalty formulation of global placement",
+    "latex": "\\min_{\\mathbf{x},\\mathbf{y}} \\; \\sum_{e \\in E} W_e(\\mathbf{x},\\mathbf{y}) + \\lambda\\, D(\\mathbf{x},\\mathbf{y})",
+    "description": "Minimize smoothed wirelength over nets plus a weighted density penalty that spreads cells.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{x},\\mathbf{y}",
+        "meaning": "cell coordinates"
+      },
+      {
+        "symbol": "W_e",
+        "meaning": "smooth wirelength model of net e"
+      },
+      {
+        "symbol": "D",
+        "meaning": "density penalty (e.g. electrostatic energy)"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "penalty weight increased during optimization"
+      }
+    ]
+  },
+  "limitations": "Smooth wirelength and density models only approximate routed wirelength and congestion, and legalization can disturb optimized solutions, especially with mixed-size macros.",
+  "references": [
+    {
+      "title": "ePlace: Electrostatics-based placement using fast Fourier transform and Nesterov's method",
+      "authors": [
+        "Jingwei Lu",
+        "Pengwen Chen",
+        "Chin-Chih Chang",
+        "Lu Sha",
+        "Dennis Jen-Hsin Huang",
+        "Chin-Chi Teng",
+        "Chung-Kuan Cheng"
+      ],
+      "year": 2015,
+      "type": "article",
+      "venue": "ACM Transactions on Design Automation of Electronic Systems",
+      "peerReviewed": true,
+      "doi": "10.1145/2699873"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "VLSI placement",
+    "wirelength",
+    "density",
+    "physical design"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

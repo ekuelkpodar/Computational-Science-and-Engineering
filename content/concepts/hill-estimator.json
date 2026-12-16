@@ -1,0 +1,72 @@
+{
+  "id": "concept-hill-estimator",
+  "slug": "hill-estimator",
+  "name": "Hill estimator",
+  "aliases": [
+    "Hill tail-index estimator",
+    "Hill plot"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-extreme-value-modeling"
+  ],
+  "plainDefinition": "A simple formula that uses the largest values in a dataset to estimate how heavy its tail is — that is, how likely really extreme values are.",
+  "scientificDefinition": "For a sample with order statistics X₍₁₎ ≤ … ≤ X₍ₙ₎ from a distribution with regularly varying tail P(X > x) = x^{−α}L(x), the Hill estimator of the extreme value index ξ = 1/α based on the k largest observations is ξ̂ = (1/k) Σᵢ₌₁ᵏ log X₍ₙ₋ᵢ₊₁₎ − log X₍ₙ₋ₖ₎; it is consistent when k → ∞ and k/n → 0.",
+  "purpose": "It gives a quick, widely used estimate of tail heaviness for financial returns, insurance losses, file sizes and network traffic.",
+  "howItWorks": "Sort the data, compute ξ̂ for a range of k, and plot against k (Hill plot); choose k from a region where the estimate is stable, balancing variance (small k) against bias (large k). Bias-corrected versions and automatic choices of k improve reliability.",
+  "whyItMatters": "Tail heaviness determines whether moments exist and how fast risks scale, so its estimate shapes capital requirements and design margins.",
+  "example": "Applying the Hill estimator to the largest 5% of absolute daily stock returns typically gives ξ̂ between about 0.2 and 0.5, meaning tails decay like a power law with α between 2 and 5.",
+  "industryIds": [
+    "industry-financial-services",
+    "industry-insurance",
+    "industry-telecommunications",
+    "industry-banking"
+  ],
+  "relatedConceptIds": [
+    "concept-heavy-tailed-distribution",
+    "concept-generalized-pareto-distribution",
+    "concept-extreme-value-theory"
+  ],
+  "methodIds": [
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Hill estimator",
+    "latex": "\\hat\\xi_{k,n} = \\frac{1}{k} \\sum_{i=1}^{k} \\log X_{(n-i+1)} - \\log X_{(n-k)}",
+    "description": "Average log-excess of the k largest order statistics over the (k+1)-th largest.",
+    "variables": [
+      {
+        "symbol": "X_{(j)}",
+        "meaning": "j-th order statistic"
+      },
+      {
+        "symbol": "k",
+        "meaning": "number of upper order statistics used"
+      }
+    ]
+  },
+  "limitations": "It is valid only for heavy (Pareto-type) tails, is sensitive to the choice of k, and can be badly biased when the slowly varying function is far from constant or data are dependent.",
+  "references": [
+    {
+      "title": "A simple general approach to inference about the tail of a distribution",
+      "authors": [
+        "Bruce M. Hill"
+      ],
+      "year": 1975,
+      "type": "article",
+      "venue": "The Annals of Statistics",
+      "peerReviewed": true,
+      "doi": "10.1214/aos/1176343247"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "tail index",
+    "power law",
+    "order statistics",
+    "heavy tails"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

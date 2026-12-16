@@ -1,0 +1,64 @@
+{
+  "id": "concept-cusum-chart",
+  "slug": "cusum-chart",
+  "name": "CUSUM chart",
+  "aliases": [
+    "Cumulative sum control chart"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-epidemiological-surveillance"
+  ],
+  "plainDefinition": "A monitoring method that adds up small excesses over what is expected, so that a persistent small increase triggers an alarm even when no single day looks unusual.",
+  "scientificDefinition": "A sequential change-detection procedure that accumulates standardized deviations above a reference value k and signals when the cumulative sum exceeds a decision interval h; it is the sequential-probability-ratio-test-optimal detector for a specified shift size, with performance characterized by average run length under in-control and out-of-control conditions.",
+  "purpose": "To detect small, sustained shifts in disease counts, infection rates or surgical outcomes faster than threshold rules on single observations.",
+  "howItWorks": "An expected level is modeled (e.g. by regression with seasonality); each new observation contributes its standardized excess above k to a running sum truncated at zero; crossing h raises an alarm and the chart is reset. The parameters k and h are chosen to balance detection delay against false-alarm rate, often by simulating average run lengths.",
+  "whyItMatters": "Many public health and clinical signals are small but persistent shifts rather than dramatic spikes, which single-point thresholds detect late or not at all.",
+  "example": "Risk-adjusted CUSUM charts are used to monitor surgical mortality, signaling when outcomes drift above expected performance over a run of cases.",
+  "industryIds": [
+    "industry-public-health",
+    "industry-hospitals",
+    "industry-government"
+  ],
+  "relatedConceptIds": [
+    "concept-space-time-scan-statistic",
+    "concept-reporting-delay-nowcasting",
+    "concept-syndromic-surveillance"
+  ],
+  "methodIds": [
+    "method-time-series-modeling",
+    "method-statistical-inference",
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "One-sided CUSUM",
+    "latex": "C_t = \\max\\left(0,\\, C_{t-1} + z_t - k\\right), \\quad \\text{signal if } C_t > h",
+    "description": "Running sum of standardized excesses above allowance k; the chart signals when it exceeds the decision interval h.",
+    "variables": [
+      {
+        "symbol": "z_t",
+        "meaning": "standardized deviation of the observation from expectation"
+      },
+      {
+        "symbol": "k",
+        "meaning": "allowance, typically half the shift to be detected"
+      },
+      {
+        "symbol": "h",
+        "meaning": "decision interval"
+      }
+    ]
+  },
+  "limitations": "Requires a correctly specified baseline; seasonal or trend misspecification produces persistent false alarms. Monitoring many series simultaneously multiplies false alarms, and after an alarm the baseline may need to be re-estimated excluding outbreak periods.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "change detection",
+    "control chart",
+    "average run length",
+    "outbreak detection"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

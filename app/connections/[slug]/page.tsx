@@ -42,7 +42,7 @@ export default async function PrinciplePage({ params }: { params: Promise<{ slug
               <tbody className="divide-y divide-border align-top">
                 {p.applications.map((a) => (
                   <tr key={a.domain + a.title}>
-                    <th scope="row" className="px-3 py-3 text-left font-medium"><span className="block">{a.domain}</span><span className="block text-xs font-normal text-fg-muted">{a.title}</span>{a.disciplineId && dmap.get(a.disciplineId) && <Link href={dmap.get(a.disciplineId)!.href} className="mt-1 block text-xs font-normal text-accent hover:underline">{dmap.get(a.disciplineId)!.name}</Link>}</th>
+                    <th scope="row" className="px-3 py-3 text-left font-medium"><span className="block">{a.domain}</span><span className="block text-xs font-normal text-fg-muted">{a.title}</span>{a.disciplineId && dmap.get(a.disciplineId) && <Link href={dmap.get(a.disciplineId)!.href} className="mt-1 block text-xs font-normal text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">{dmap.get(a.disciplineId)!.name}</Link>}</th>
                     {ROWS.map(([k]) => <td key={k} className={`px-3 py-3 ${k === "analogyBreaksDown" ? "bg-amber-50/60 text-fg dark:bg-amber-950/20" : "text-fg-muted"}`}>{a[k]}</td>)}
                   </tr>
                 ))}

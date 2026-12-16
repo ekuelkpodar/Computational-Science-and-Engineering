@@ -1,0 +1,79 @@
+{
+  "id": "concept-locational-marginal-price",
+  "slug": "locational-marginal-price",
+  "name": "Locational marginal price",
+  "aliases": [
+    "LMP",
+    "Nodal price"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-energy-economics",
+    "discipline-computational-energy-systems-optimization"
+  ],
+  "plainDefinition": "The price of electricity at a specific point in the grid — the cost of delivering one more unit of power there, which rises where transmission lines are congested.",
+  "scientificDefinition": "The locational marginal price at bus i is the marginal change in optimal system cost from an additional unit of demand at i, obtained as the dual variable of the nodal power balance constraint in an optimal power flow; in DC-OPF it decomposes into an energy component, a congestion component (PTDF-weighted line shadow prices) and, with losses, a loss component.",
+  "purpose": "It provides efficient spot prices that signal where generation, storage and transmission are most valuable and is the pricing basis of several large electricity markets.",
+  "howItWorks": "The market operator solves a security-constrained economic dispatch or OPF. When no line is congested, all LMPs equal the system marginal energy price (plus losses). When a line limit binds, its shadow price μ is nonzero and LMPs diverge: buses whose injections relieve the constraint get lower prices, and those that aggravate it get higher prices. Prices are read from the solver's dual solution.",
+  "whyItMatters": "LMP differences fund financial transmission rights, guide siting of new plants and storage and reveal network bottlenecks.",
+  "example": "If a transmission line into a city is at its limit, the LMP inside the city rises to the cost of the local peaking plant while prices outside stay low, signaling the value of local storage.",
+  "industryIds": [
+    "industry-electricity",
+    "industry-financial-services",
+    "industry-renewable-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-dc-power-flow",
+    "concept-optimal-power-flow",
+    "concept-economic-dispatch",
+    "concept-merit-order-effect"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-network-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "DC-OPF LMP decomposition",
+    "latex": "\\mathrm{LMP}_i = \\lambda - \\sum_{\\ell} \\mathrm{PTDF}_{\\ell,i}\\,\\mu_\\ell",
+    "description": "Nodal price equals the reference energy price adjusted by congestion shadow prices weighted by each bus's effect on congested lines (losses neglected).",
+    "variables": [
+      {
+        "symbol": "\\lambda",
+        "meaning": "energy price at the reference bus"
+      },
+      {
+        "symbol": "\\mathrm{PTDF}_{\\ell,i}",
+        "meaning": "power transfer distribution factor of bus i on line ℓ"
+      },
+      {
+        "symbol": "\\mu_\\ell",
+        "meaning": "shadow price of line ℓ flow limit"
+      }
+    ]
+  },
+  "limitations": "With nonconvexities such as start-up costs and integer commitment, marginal prices may not support the optimal schedule, requiring uplift payments; DC approximations ignore voltage and reactive constraints.",
+  "references": [
+    {
+      "title": "Spot Pricing of Electricity",
+      "authors": [
+        "Fred C. Schweppe",
+        "Michael C. Caramanis",
+        "Richard D. Tabors",
+        "Roger E. Bohn"
+      ],
+      "year": 1988,
+      "type": "book",
+      "publisher": "Kluwer Academic Publishers"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "nodal pricing",
+    "congestion",
+    "shadow price",
+    "market design"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

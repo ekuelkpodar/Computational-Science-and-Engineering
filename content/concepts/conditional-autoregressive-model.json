@@ -1,0 +1,78 @@
+{
+  "id": "concept-conditional-autoregressive-model",
+  "slug": "conditional-autoregressive-model",
+  "name": "Conditional autoregressive model",
+  "aliases": [
+    "CAR model",
+    "Intrinsic CAR",
+    "Besag–York–Mollié model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-spatial-statistics"
+  ],
+  "plainDefinition": "A model for data on map regions, such as counties, in which each region's value is pulled toward the average of its neighboring regions.",
+  "scientificDefinition": "A conditional autoregressive (CAR) model specifies the full conditionals x_i | x_{−i} ~ N(Σ_j b_ij x_j, τ_i²); with b_ij = ρ w_ij / w_i+ and τ_i² = σ²/w_i+ for adjacency weights w_ij, it defines a GMRF with precision Q = σ⁻²(D_w − ρW), and the intrinsic CAR (ρ = 1) is an improper smoothing prior.",
+  "purpose": "CAR priors borrow strength from neighboring areas to stabilize estimates in small populations, as in disease mapping and small-area estimation.",
+  "howItWorks": "Build an adjacency matrix from shared borders or distance, choose a proper or intrinsic CAR, and use it as a random effect in a generalized linear model; the Besag–York–Mollié model adds an unstructured effect alongside the ICAR, and the BYM2 reparameterization makes priors interpretable. Fit with MCMC (Stan, NIMBLE) or INLA, imposing a sum-to-zero constraint for intrinsic models.",
+  "whyItMatters": "It is the standard tool for producing reliable maps of rates when many areas have small counts.",
+  "example": "Lip cancer counts in 56 Scottish districts are modeled with a BYM model; districts with few expected cases are smoothed toward their neighbors, revealing a coherent geographic pattern.",
+  "industryIds": [
+    "industry-public-health",
+    "industry-government",
+    "industry-insurance",
+    "industry-commercial-real-estate"
+  ],
+  "relatedConceptIds": [
+    "concept-gaussian-markov-random-field",
+    "concept-spatial-autocorrelation",
+    "concept-integrated-nested-laplace-approximation",
+    "concept-conjugate-prior"
+  ],
+  "methodIds": [
+    "method-spatial-modeling",
+    "method-statistical-inference"
+  ],
+  "mathematicalRepresentation": {
+    "name": "CAR full conditional",
+    "latex": "x_i \\mid \\mathbf{x}_{-i} \\sim \\mathcal{N}\\!\\left(\\rho \\frac{\\sum_{j} w_{ij} x_j}{w_{i+}},\\ \\frac{\\sigma^2}{w_{i+}}\\right)",
+    "description": "Each area's value is normal around a weighted neighbor average, with variance shrinking as the number of neighbors grows.",
+    "variables": [
+      {
+        "symbol": "w_{ij}",
+        "meaning": "adjacency weights"
+      },
+      {
+        "symbol": "w_{i+}",
+        "meaning": "sum of weights for area i"
+      },
+      {
+        "symbol": "\\rho",
+        "meaning": "spatial dependence parameter"
+      }
+    ]
+  },
+  "limitations": "Results depend on the adjacency definition, islands and disconnected regions need special handling, and the proper CAR's ρ often must be near 1 to produce meaningful smoothing.",
+  "references": [
+    {
+      "title": "Spatial interaction and the statistical analysis of lattice systems",
+      "authors": [
+        "Julian Besag"
+      ],
+      "year": 1974,
+      "type": "article",
+      "venue": "Journal of the Royal Statistical Society: Series B",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "disease mapping",
+    "areal data",
+    "small-area estimation",
+    "BYM"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

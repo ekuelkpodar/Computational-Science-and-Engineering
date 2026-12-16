@@ -54,10 +54,10 @@ export default async function HomePage() {
           </div>
           <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4 lg:grid-cols-8" data-testid="live-stats">
             {statTiles.map((s) => (
-              <Link key={s.label} href={s.href} className="bg-surface px-4 py-3 hover:bg-surface-2">
-                <dt className="text-xs text-fg-subtle">{s.label}</dt>
+              <div key={s.label} className="relative bg-surface px-4 py-3 hover:bg-surface-2">
+                <dt className="text-xs text-fg-subtle"><Link href={s.href} className="after:absolute after:inset-0">{s.label}</Link></dt>
                 <dd className="font-mono text-2xl font-semibold tabular-nums text-fg">{s.value.toLocaleString("en-US")}</dd>
-              </Link>
+              </div>
             ))}
           </dl>
           <p className="mt-2 text-xs text-fg-subtle">Counts are computed from the knowledge base at build time ({new Date(stats.generatedAt).toISOString().slice(0, 10)}).</p>
@@ -101,7 +101,7 @@ export default async function HomePage() {
                   {cat.applications.length > 0 && <p className="mt-2 line-clamp-1 text-xs text-fg-subtle">e.g. {cat.applications.slice(0, 2).join("; ")}</p>}
                   <div className="mt-auto flex items-center justify-between pt-3 text-xs text-fg-subtle">
                     <span>{cat.disciplineIds.length} disciplines · {cat.conceptCount} concepts</span>
-                    <Link href={`/categories/${cat.slug}`} className="font-medium text-accent hover:underline" aria-label={`Explore ${cat.name}`}>Explore →</Link>
+                    <Link href={`/categories/${cat.slug}`} className="font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent" aria-label={`Explore ${cat.name}`}>Explore →</Link>
                   </div>
                 </Card>
               );

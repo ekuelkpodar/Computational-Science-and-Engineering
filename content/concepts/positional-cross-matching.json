@@ -1,0 +1,72 @@
+{
+  "id": "concept-positional-cross-matching",
+  "slug": "positional-cross-matching",
+  "name": "Positional cross-matching",
+  "aliases": [
+    "Catalog cross-identification",
+    "Cross-match"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-astroinformatics"
+  ],
+  "plainDefinition": "Figuring out which object in one sky catalog is the same as an object in another catalog, by comparing their positions while accounting for measurement errors.",
+  "scientificDefinition": "Positional cross-matching associates sources between catalogs using angular proximity weighted by astrometric uncertainties; simple nearest-neighbor matching within a radius is generalized by probabilistic methods computing Bayes factors or posterior match probabilities that combine positional likelihoods, source densities and priors (including proper motion and photometric information), efficiently implemented with spatial indices such as HEALPix, HTM or k-d trees.",
+  "purpose": "It builds multiwavelength and multi-epoch catalogs, essential for classification and science across surveys.",
+  "howItWorks": "Index both catalogs spatially; for each source, query candidates within a search radius; compute angular separations (propagating proper motions to a common epoch); evaluate match likelihoods versus chance alignments; resolve many-to-many ambiguities and assign probabilities.",
+  "whyItMatters": "Almost every multiwavelength astronomy study relies on cross-matching, from identifying X-ray counterparts to linking Gaia with spectroscopic surveys.",
+  "example": "Matching a radio survey with 5-arcsecond errors to a dense optical catalog yields multiple candidates per source; a Bayesian method assigns each a probability rather than picking the nearest.",
+  "industryIds": [
+    "industry-scientific-research"
+  ],
+  "relatedConceptIds": [
+    "concept-healpix-tessellation",
+    "concept-astrometric-calibration",
+    "concept-photometric-redshift",
+    "concept-kd-tree"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-computational-geometry"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Bayes factor for two-catalog match",
+    "latex": "B = \\frac{2}{\\sigma_1^2+\\sigma_2^2}\\exp\\!\\left(-\\frac{\\psi^2}{2(\\sigma_1^2+\\sigma_2^2)}\\right)",
+    "description": "Evidence for a common source given angular separation ψ and positional uncertainties (radians).",
+    "variables": [
+      {
+        "symbol": "\\psi",
+        "meaning": "angular separation"
+      },
+      {
+        "symbol": "\\sigma_1, \\sigma_2",
+        "meaning": "positional uncertainties"
+      }
+    ]
+  },
+  "limitations": "Crowded fields, very different resolutions and moving sources create ambiguities; incorrect uncertainty estimates bias match probabilities.",
+  "references": [
+    {
+      "title": "Probabilistic Cross-Identification of Astronomical Sources",
+      "authors": [
+        "Tamás Budavári",
+        "Alexander S. Szalay"
+      ],
+      "year": 2008,
+      "type": "article",
+      "venue": "The Astrophysical Journal",
+      "doi": "10.1086/587156",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "catalogs",
+    "astrometry",
+    "multiwavelength",
+    "Bayesian association"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,70 @@
+{
+  "id": "concept-fir-filter",
+  "slug": "fir-filter",
+  "name": "Finite impulse response filter",
+  "aliases": [
+    "FIR filter",
+    "Transversal filter",
+    "Tapped delay-line filter"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-signal-processing"
+  ],
+  "plainDefinition": "A digital filter that computes each output sample as a weighted average of the most recent input samples, used to keep some frequencies and remove others without ever becoming unstable.",
+  "scientificDefinition": "A finite impulse response (FIR) filter is a discrete-time LTI system whose output is a finite convolution y[n] = Σ_{k=0}^{M} h[k] x[n−k] with no feedback, giving a transfer function that is a polynomial in z⁻¹ with all poles at the origin; with symmetric or antisymmetric coefficients it has exactly linear phase.",
+  "purpose": "FIR filters are inherently stable, can provide exactly linear phase (no waveform distortion), and are easy to implement in parallel hardware, making them the default choice in communications, audio and instrumentation.",
+  "howItWorks": "Coefficients are designed by windowing the ideal impulse response (Hamming, Kaiser windows), by frequency sampling, by least squares, or optimally in the minimax sense with the Parks–McClellan (Remez exchange) algorithm, which yields equiripple responses for given passband and stopband specifications. Implementation uses direct-form tapped delay lines, polyphase structures for multirate systems, or FFT-based fast convolution for long filters; coefficient quantization effects are analyzed for fixed-point hardware.",
+  "whyItMatters": "Channel filters in digital radios, anti-aliasing decimators and audio crossovers are typically FIR filters.",
+  "example": "A 101-tap Parks–McClellan low-pass filter with a 1 kHz passband edge and 1.2 kHz stopband edge at 8 kHz sampling achieves tens of decibels of stopband attenuation while preserving the waveform shape of in-band signals.",
+  "industryIds": [
+    "industry-telecommunications",
+    "industry-electronics",
+    "industry-media-and-entertainment",
+    "industry-medical-devices"
+  ],
+  "relatedConceptIds": [
+    "concept-z-transform",
+    "concept-fast-fourier-transform",
+    "concept-nyquist-shannon-sampling-theorem"
+  ],
+  "methodIds": [
+    "method-signal-processing",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "FIR filter output and frequency response",
+    "latex": "y[n] = \\sum_{k=0}^{M} h[k]\\, x[n-k], \\qquad H(e^{j\\omega}) = \\sum_{k=0}^{M} h[k]\\, e^{-j\\omega k}",
+    "description": "Convolution of the input with a finite set of coefficients and the corresponding frequency response.",
+    "variables": [
+      {
+        "symbol": "h[k]",
+        "meaning": "filter coefficients (impulse response)"
+      },
+      {
+        "symbol": "M",
+        "meaning": "filter order"
+      },
+      {
+        "symbol": "x[n], y[n]",
+        "meaning": "input and output sequences"
+      },
+      {
+        "symbol": "\\omega",
+        "meaning": "normalized angular frequency"
+      }
+    ]
+  },
+  "limitations": "Sharp transitions require many taps, increasing delay and computation compared with IIR filters of similar selectivity.",
+  "references": [],
+  "difficulty": "beginner",
+  "keywords": [
+    "digital filter",
+    "linear phase",
+    "Parks-McClellan",
+    "convolution"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,77 @@
+{
+  "id": "concept-equalized-odds",
+  "slug": "equalized-odds",
+  "name": "Equalized odds",
+  "aliases": [
+    "Separation criterion",
+    "Equal opportunity (TPR parity)"
+  ],
+  "conceptType": "principle",
+  "parentDisciplineIds": [
+    "discipline-computational-ethics"
+  ],
+  "plainDefinition": "A fairness rule saying a prediction system should make mistakes at the same rates for different groups — catching true cases equally often and raising false alarms equally often.",
+  "scientificDefinition": "Equalized odds requires the prediction Ŷ to be conditionally independent of the protected attribute A given the true label Y, so true-positive and false-positive rates are equal across groups; equal opportunity is the relaxation requiring only equal true-positive rates. It can be achieved by post-processing with group-specific randomized thresholds derived from ROC curves.",
+  "purpose": "To ensure that the burdens of errors are shared equally across groups when ground-truth outcomes are available.",
+  "howItWorks": "Compute TPR and FPR per group from a labeled test set. If they differ, choose per-group thresholds (possibly randomized) at the intersection of the groups' achievable ROC regions, or train with a penalty on the differences.",
+  "whyItMatters": "It was central to debates about recidivism risk tools and is widely used in fairness audits where false positives and negatives have serious consequences.",
+  "example": "A disease-screening model has 90% sensitivity for one group and 75% for another; equal opportunity would require raising sensitivity for the second group, for example by lowering its threshold.",
+  "industryIds": [
+    "industry-healthcare",
+    "industry-government",
+    "industry-banking"
+  ],
+  "relatedConceptIds": [
+    "concept-demographic-parity",
+    "concept-fairness-impossibility-theorem",
+    "concept-receiver-operating-characteristic-curve"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Equalized odds",
+    "latex": "P(\\hat{Y}=1 \\mid Y=y, A=a) = P(\\hat{Y}=1 \\mid Y=y, A=b), \\quad y\\in\\{0,1\\}",
+    "description": "Equal true-positive (y = 1) and false-positive (y = 0) rates across groups.",
+    "variables": [
+      {
+        "symbol": "Y",
+        "meaning": "true outcome"
+      },
+      {
+        "symbol": "\\hat{Y}",
+        "meaning": "prediction"
+      },
+      {
+        "symbol": "A",
+        "meaning": "protected attribute"
+      }
+    ]
+  },
+  "limitations": "Depends on labels that may themselves be biased; post-processing can reduce accuracy and requires group membership at decision time; conflicts with calibration when base rates differ.",
+  "references": [
+    {
+      "title": "Equality of opportunity in supervised learning",
+      "authors": [
+        "Moritz Hardt",
+        "Eric Price",
+        "Nathan Srebro"
+      ],
+      "year": 2016,
+      "type": "article",
+      "venue": "Advances in Neural Information Processing Systems 29",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "fairness",
+    "error rates",
+    "equal opportunity",
+    "post-processing"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

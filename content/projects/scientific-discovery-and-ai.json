@@ -1,0 +1,364 @@
+[
+  {
+    "id": "project-equation-discovery-symbolic-regression",
+    "slug": "equation-discovery-symbolic-regression",
+    "title": "Equation Discovery with Symbolic Regression",
+    "description": "Generate noisy data from systems whose laws are known — a damped oscillator, Kepler's third law and the logistic growth model — then try to recover the governing equations automatically with sparse regression (SINDy) and genetic-programming symbolic regression, and measure when each approach succeeds or fails.",
+    "problemStatement": "Can an algorithm rediscover a compact, interpretable equation from measurements alone, and how much noise, missing data or library mis-specification can it tolerate before it returns the wrong law?",
+    "learningOutcomes": [
+      "Explain the difference between sparse regression over a candidate-function library and free-form genetic-programming symbolic regression",
+      "Estimate time derivatives from noisy data with finite differences, smoothing splines and total-variation regularization",
+      "Use a Pareto front of accuracy versus expression complexity to choose among candidate equations",
+      "Validate a discovered equation by forward simulation on held-out initial conditions rather than by fit error alone",
+      "Recognise identifiability limits: when different equations explain the same data equally well"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": ["discipline-automated-scientific-discovery", "discipline-scientific-machine-learning", "discipline-computational-dynamical-systems"],
+    "methodIds": ["method-scientific-machine-learning", "method-symbolic-computation", "method-evolutionary-computation", "method-dynamical-systems"],
+    "mathPrerequisiteIds": ["math-ordinary-differential-equations", "math-linear-algebra", "math-optimization-theory"],
+    "toolIds": ["tool-pysindy", "tool-pysr", "tool-numpy", "tool-scipy", "tool-sympy", "tool-matplotlib"],
+    "datasets": [
+      "Synthetic trajectories of a damped harmonic oscillator and the logistic growth equation generated with scipy.integrate.solve_ivp, with added Gaussian noise at several levels",
+      "Planetary orbital periods and semi-major axes from a public almanac or the NASA Planetary Fact Sheet for a Kepler's-third-law test"
+    ],
+    "steps": [
+      "Simulate each reference system for several initial conditions and add measurement noise at 0%, 1%, 5% and 10% of signal standard deviation",
+      "Estimate derivatives with plain finite differences and with a smoothed or total-variation-regularized method, and compare their error against the true derivative",
+      "Fit PySINDy with a polynomial library and sequentially thresholded least squares; sweep the sparsity threshold and record the recovered terms",
+      "Run PySR on the same data with a limited operator set and inspect the accuracy–complexity Pareto front",
+      "Simplify candidate expressions with SymPy and compare them term by term with the true equations",
+      "Simulate the discovered models forward from unseen initial conditions and compute trajectory error over time",
+      "Repeat with a deliberately incomplete library (missing the needed term) to see how each method fails"
+    ],
+    "expectedResults": "At low noise both methods should recover the exact functional forms with coefficients close to the true values. As noise grows, derivative estimation becomes the bottleneck: sparse regression starts adding spurious terms and genetic programming returns longer or approximate expressions, and forward-simulation error exposes models that fit well locally but are qualitatively wrong.",
+    "metrics": [
+      "Exact structural recovery (correct set of terms) per noise level",
+      "Relative coefficient error",
+      "Expression complexity of the selected model",
+      "Forward-simulation error on held-out initial conditions"
+    ],
+    "extensions": [
+      "Apply weak-form SINDy, which avoids explicit derivatives, and compare its noise robustness",
+      "Discover a partial differential equation such as the heat or Burgers equation from simulated field data",
+      "Add dimensional-analysis constraints so that only unit-consistent expressions are allowed",
+      "Try the methods on a real dataset, such as lynx–hare pelt records, and discuss why recovery is much harder"
+    ],
+    "industryRelevance": "Interpretable data-driven models are used for system identification in control engineering, reduced models of chemical kinetics and fluid flows, and fault diagnosis, where an explicit equation is easier to verify and certify than a black-box predictor.",
+    "industryIds": ["industry-scientific-research", "industry-chemicals", "industry-aerospace", "industry-artificial-intelligence"],
+    "effort": "15–25 hours",
+    "keywords": ["symbolic regression", "SINDy", "equation discovery", "sparse regression", "genetic programming", "interpretable machine learning"]
+  },
+  {
+    "id": "project-physics-informed-neural-network-heat-equation",
+    "slug": "physics-informed-neural-network-heat-equation",
+    "title": "Physics-Informed Neural Network for the Heat Equation",
+    "description": "Train a neural network that satisfies the one-dimensional heat equation by penalizing the PDE residual, boundary conditions and initial condition, then compare it with a finite-difference solver for accuracy, cost and behaviour on an inverse problem that estimates the unknown diffusivity.",
+    "problemStatement": "When does embedding a governing equation into a neural network's loss produce a useful solver or parameter estimator, and how does it compare with a classical numerical method on a problem where the exact answer is known?",
+    "learningOutcomes": [
+      "Formulate a PINN loss from a PDE, its boundary conditions and its initial condition",
+      "Use automatic differentiation to compute spatial and temporal derivatives of a network output",
+      "Compare PINN accuracy and training cost with an explicit or Crank–Nicolson finite-difference scheme",
+      "Solve an inverse problem by treating a physical parameter as trainable",
+      "Diagnose common PINN failure modes such as loss-term imbalance and spectral bias"
+    ],
+    "difficulty": "advanced",
+    "disciplineIds": ["discipline-physics-informed-machine-learning", "discipline-scientific-machine-learning"],
+    "methodIds": ["method-scientific-machine-learning", "method-differential-equations", "method-inverse-problems", "method-numerical-methods"],
+    "mathPrerequisiteIds": ["math-partial-differential-equations", "math-multivariable-calculus", "math-numerical-analysis"],
+    "toolIds": ["tool-pytorch", "tool-deepxde", "tool-numpy", "tool-matplotlib"],
+    "datasets": [
+      "Analytic separable solution of the 1-D heat equation with Dirichlet boundaries, sampled on a space–time grid",
+      "Sparse noisy observations drawn from the analytic solution for the inverse diffusivity problem"
+    ],
+    "steps": [
+      "Write the analytic solution and a Crank–Nicolson reference solver for u_t = α u_xx on [0,1] with fixed boundaries",
+      "Build a fully connected network u_θ(x,t) and compute the residual u_t − α u_xx with automatic differentiation",
+      "Train on collocation points with weighted residual, boundary and initial-condition losses; record each loss term",
+      "Measure relative L2 error against the analytic solution and compare wall-clock time with the finite-difference solver",
+      "Make α trainable, fit it from 50 noisy interior observations, and report the estimate with its error",
+      "Repeat with a higher-frequency initial condition to observe spectral bias and test Fourier-feature inputs or adaptive loss weights"
+    ],
+    "expectedResults": "The PINN reaches a relative error of roughly 1e-3 to 1e-2 on the smooth problem, but far more slowly than the finite-difference solver. It is competitive mainly on the inverse problem, where it recovers α from sparse noisy data in a single training run. High-frequency solutions train poorly without remedies.",
+    "metrics": ["Relative L2 error versus the analytic solution", "Training time versus solver time", "Error in the recovered diffusivity", "Loss-term balance during training"],
+    "extensions": [
+      "Extend to the 2-D heat equation or to Burgers' equation with a shock",
+      "Compare with a Fourier neural operator trained over a family of initial conditions",
+      "Quantify uncertainty in the inferred α with an ensemble or Bayesian last layer"
+    ],
+    "industryRelevance": "Physics-informed models are explored for thermal management of electronics, estimating material properties from sensor data and fast surrogates in engineering design, where respecting conservation laws matters more than raw fit.",
+    "industryIds": ["industry-electronics", "industry-energy", "industry-industrial-manufacturing", "industry-scientific-research"],
+    "effort": "20–30 hours",
+    "keywords": ["PINN", "physics-informed neural networks", "heat equation", "inverse problem", "automatic differentiation"]
+  },
+  {
+    "id": "project-bayesian-optimization-virtual-experiments",
+    "slug": "bayesian-optimization-virtual-experiments",
+    "title": "Bayesian Optimization of Virtual Experiments",
+    "description": "Treat an expensive simulator as a black-box laboratory and use Gaussian-process Bayesian optimization to find the best experimental settings in as few runs as possible, comparing it with grid search and random search under the same budget.",
+    "problemStatement": "When each experiment is slow or costly, how should the next experiment be chosen so that the optimum is found with the fewest trials, and how confident can we be in the result?",
+    "learningOutcomes": [
+      "Fit a Gaussian-process surrogate and interpret its posterior mean and variance",
+      "Compare expected improvement, upper confidence bound and probability of improvement acquisition functions",
+      "Explain the exploration–exploitation trade-off in sequential experimental design",
+      "Evaluate optimizers fairly with repeated runs, fixed budgets and regret curves"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": ["discipline-computational-experimental-design", "discipline-bayesian-computation", "discipline-automated-scientific-discovery"],
+    "methodIds": ["method-mathematical-optimization", "method-statistical-inference", "method-uncertainty-quantification"],
+    "mathPrerequisiteIds": ["math-bayesian-statistics", "math-probability-theory", "math-linear-algebra"],
+    "toolIds": ["tool-scikit-learn", "tool-optuna", "tool-numpy", "tool-matplotlib"],
+    "datasets": [
+      "A virtual experiment: a reaction-yield function of temperature, concentration and time built from Arrhenius kinetics with added noise",
+      "Standard optimization test functions (Branin, Hartmann-6) for benchmarking"
+    ],
+    "steps": [
+      "Implement the noisy virtual experiment and decide a budget of 30 evaluations",
+      "Run grid search and random search as baselines and record the best value found after each evaluation",
+      "Implement GP-based Bayesian optimization with an RBF or Matérn kernel and expected improvement",
+      "Repeat every method over 20 random seeds and plot median simple regret with interquartile bands",
+      "Visualize the GP posterior and acquisition function after 5, 10 and 20 evaluations",
+      "Compare with Optuna's TPE sampler as a non-GP sequential method"
+    ],
+    "expectedResults": "Bayesian optimization should reach near-optimal settings in a fraction of the evaluations grid search needs, with the advantage growing with dimension. The posterior plots show it first exploring uncertain regions and then concentrating evaluations near the optimum.",
+    "metrics": ["Simple regret versus number of evaluations", "Evaluations needed to reach 95% of the optimum", "Variance across seeds"],
+    "extensions": [
+      "Add batch acquisition to run several experiments in parallel",
+      "Handle a safety constraint (for example a maximum temperature) with a constrained acquisition function",
+      "Optimize two competing objectives and recover a Pareto front"
+    ],
+    "industryRelevance": "Sequential Bayesian design is used in self-driving laboratories, formulation development, process tuning and hyperparameter optimization, anywhere experiments or simulations are expensive.",
+    "industryIds": ["industry-chemicals", "industry-pharmaceuticals", "industry-materials-science", "industry-artificial-intelligence"],
+    "effort": "12–18 hours",
+    "keywords": ["Bayesian optimization", "Gaussian process", "experimental design", "active learning", "expected improvement"]
+  },
+  {
+    "id": "project-materials-property-prediction",
+    "slug": "materials-property-prediction",
+    "title": "Materials Property Prediction from Composition",
+    "description": "Build a machine-learning model that predicts a materials property, such as formation energy or band gap, from chemical composition alone using physically motivated descriptors, and test whether it generalizes to chemistries it has not seen.",
+    "problemStatement": "Can simple composition-based descriptors predict expensive-to-compute materials properties well enough to screen candidates, and how misleading is a random train/test split compared with a split by chemical family?",
+    "learningOutcomes": [
+      "Construct composition descriptors from elemental properties with matminer",
+      "Train and tune gradient-boosted trees and compare them with a linear baseline",
+      "Evaluate extrapolation with grouped cross-validation by chemical system",
+      "Interpret feature importance and partial dependence in physical terms"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": ["discipline-materials-informatics", "discipline-computational-materials-discovery", "discipline-machine-learning"],
+    "methodIds": ["method-machine-learning", "method-statistical-inference"],
+    "mathPrerequisiteIds": ["math-statistics", "math-linear-algebra"],
+    "toolIds": ["tool-matminer", "tool-pymatgen", "tool-scikit-learn", "tool-xgboost", "tool-pandas"],
+    "datasets": [
+      "Benchmark datasets distributed with matminer, such as the Matbench formation-energy or band-gap tasks, derived from density-functional-theory calculations"
+    ],
+    "steps": [
+      "Load a Matbench composition task with matminer and inspect the target distribution",
+      "Featurize compositions with Magpie-style elemental statistics",
+      "Train a ridge-regression baseline and a gradient-boosted model with 5-fold cross-validation",
+      "Repeat evaluation with grouped folds that hold out whole chemical systems and compare errors",
+      "Inspect feature importances and relate the top descriptors to known chemistry",
+      "Rank a set of hypothetical compositions and discuss how a DFT follow-up would validate the shortlist"
+    ],
+    "expectedResults": "Gradient boosting clearly beats the linear baseline on random splits, but error rises noticeably on grouped splits, showing that random splits overstate performance for discovering genuinely new materials.",
+    "metrics": ["Mean absolute error (random vs grouped split)", "R²", "Top-k hit rate for the best candidates"],
+    "extensions": [
+      "Use structure-aware graph neural networks when crystal structures are available",
+      "Add uncertainty estimates and use them to prioritize which candidates to compute next",
+      "Compare with the published Matbench leaderboard while respecting its evaluation protocol"
+    ],
+    "industryRelevance": "Materials-informatics screening shortens the search for battery electrodes, catalysts, alloys and semiconductors by deciding which few candidates deserve expensive simulation or synthesis.",
+    "industryIds": ["industry-materials-science", "industry-energy", "industry-semiconductor-manufacturing", "industry-chemicals"],
+    "effort": "12–20 hours",
+    "keywords": ["materials informatics", "matminer", "formation energy", "band gap", "machine learning"]
+  },
+  {
+    "id": "project-causal-discovery-observational-data",
+    "slug": "causal-discovery-observational-data",
+    "title": "Causal Effect Estimation from Observational Data",
+    "description": "Simulate data from a known causal graph with confounding, then estimate a treatment effect with naive regression, propensity-score weighting and the DoWhy workflow, showing how and why the naive estimate is biased and checking estimates with refutation tests.",
+    "problemStatement": "Without a randomized experiment, how can we estimate the effect of an intervention, and how can we tell whether the assumptions behind the estimate are believable?",
+    "learningOutcomes": [
+      "Encode causal assumptions as a directed acyclic graph and identify a valid adjustment set",
+      "Explain confounding, colliders and why adjusting for the wrong variable creates bias",
+      "Estimate average treatment effects with regression adjustment and inverse propensity weighting",
+      "Use placebo, random-common-cause and data-subset refuters to stress-test an estimate"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": ["discipline-computational-causal-inference", "discipline-causal-artificial-intelligence"],
+    "methodIds": ["method-causal-inference", "method-statistical-inference"],
+    "mathPrerequisiteIds": ["math-probability-theory", "math-statistics", "math-graph-theory"],
+    "toolIds": ["tool-dowhy", "tool-econml", "tool-statsmodels", "tool-pandas", "tool-networkx"],
+    "datasets": ["Synthetic data generated from a structural causal model with a known true treatment effect, including a confounder and a collider"],
+    "steps": [
+      "Specify a structural causal model with treatment, outcome, confounder, mediator and collider, and simulate 10,000 samples",
+      "Estimate the effect with a naive difference in means and with regression on all variables, including the collider",
+      "Build the causal graph in DoWhy, identify the backdoor adjustment set and estimate the effect with linear regression and propensity weighting",
+      "Run refutation tests and record how each estimate responds",
+      "Vary confounding strength and plot bias of each estimator against the known truth",
+      "Estimate heterogeneous effects with an EconML learner and compare with the simulated ground truth"
+    ],
+    "expectedResults": "The naive and kitchen-sink regressions are biased, the latter because of collider adjustment, while backdoor-adjusted estimators recover the true effect within sampling error. Refuters pass for correct models and flag deliberately mis-specified ones.",
+    "metrics": ["Bias and RMSE versus the true effect", "Confidence-interval coverage", "Refutation-test outcomes"],
+    "extensions": [
+      "Try constraint-based causal discovery to learn the graph from data and compare it with the true graph",
+      "Add an unobserved confounder and use an instrumental variable",
+      "Apply the workflow to a public observational dataset and document every assumption"
+    ],
+    "industryRelevance": "Causal estimation underpins policy evaluation, marketing attribution, clinical evidence from health records and root-cause analysis, where acting on correlations alone leads to wrong decisions.",
+    "industryIds": ["industry-healthcare", "industry-government", "industry-retail", "industry-public-health"],
+    "effort": "10–16 hours",
+    "keywords": ["causal inference", "DoWhy", "confounding", "propensity score", "treatment effect"]
+  },
+  {
+    "id": "project-knowledge-graph-scientific-literature",
+    "slug": "knowledge-graph-scientific-literature",
+    "title": "Knowledge Graph of a Scientific Field",
+    "description": "Build a small knowledge graph linking papers, methods, datasets and concepts for one research topic from open bibliographic metadata, query it with SPARQL or Cypher, and use graph analytics to find bridging concepts and under-explored method–problem combinations.",
+    "problemStatement": "How can scattered literature be turned into a queryable structure that reveals which methods are applied to which problems, and where the gaps are?",
+    "learningOutcomes": [
+      "Design a simple ontology of entity and relationship types for a research domain",
+      "Extract entities from titles and abstracts with rule-based matching and a curated vocabulary",
+      "Store and query linked data with RDF and SPARQL or a property graph",
+      "Use centrality and link-prediction heuristics to propose new connections, and judge them critically"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": ["discipline-knowledge-graph-computation", "discipline-computational-knowledge-representation", "discipline-automated-scientific-discovery"],
+    "methodIds": ["method-knowledge-representation", "method-network-modeling"],
+    "mathPrerequisiteIds": ["math-graph-theory", "math-discrete-mathematics"],
+    "toolIds": ["tool-rdflib", "tool-networkx", "tool-spacy", "tool-pandas"],
+    "datasets": ["Open bibliographic metadata (titles, abstracts, references) for one topic retrieved from an open scholarly index such as OpenAlex or Crossref, within their terms of use"],
+    "steps": [
+      "Choose a focused topic and retrieve a few hundred works with titles, abstracts and references",
+      "Define classes (Paper, Method, Dataset, Concept) and relations (uses, evaluatesOn, cites, about)",
+      "Build a controlled vocabulary of methods and datasets and tag abstracts with spaCy phrase matching",
+      "Load triples into rdflib and write SPARQL queries such as 'methods never evaluated on dataset X'",
+      "Project to a method–concept graph, compute betweenness centrality and list bridging concepts",
+      "Score unseen method–problem pairs with common-neighbour or Adamic–Adar heuristics and manually review the top suggestions"
+    ],
+    "expectedResults": "A graph of a few thousand triples that answers structured questions keyword search cannot. Some link predictions point to plausible research directions, but many reflect vocabulary gaps or extraction errors, which shows the importance of curation.",
+    "metrics": ["Precision of entity tagging on a hand-labelled sample", "Number of answerable competency questions", "Share of top-20 predicted links judged plausible"],
+    "extensions": [
+      "Align the vocabulary with an existing ontology and publish the graph as JSON-LD",
+      "Add temporal analysis of when methods entered the field",
+      "Compare rule-based extraction with a transformer-based named-entity recognizer"
+    ],
+    "industryRelevance": "Organizations use knowledge graphs for research intelligence, drug-target evidence integration, patent landscaping and enterprise search, where linking entities across sources creates value.",
+    "industryIds": ["industry-scientific-research", "industry-pharmaceuticals", "industry-enterprise-technology", "industry-legal-services"],
+    "effort": "15–25 hours",
+    "keywords": ["knowledge graph", "RDF", "SPARQL", "literature mining", "link prediction"]
+  },
+  {
+    "id": "project-uncertainty-quantification-epidemic-model",
+    "slug": "uncertainty-quantification-epidemic-model",
+    "title": "Uncertainty Quantification and Sensitivity Analysis of a Simulation Model",
+    "description": "Propagate parameter uncertainty through an SIR-type compartmental model with Monte Carlo sampling, rank parameters with Sobol sensitivity indices, and calibrate the model to synthetic observations with Bayesian inference, reporting predictions as distributions instead of single curves.",
+    "problemStatement": "Model parameters are never known exactly. Which uncertain inputs drive the uncertainty in a model's predictions, and how wide should the prediction bands honestly be?",
+    "learningOutcomes": [
+      "Propagate input distributions through a deterministic model with Monte Carlo and quasi-Monte Carlo sampling",
+      "Compute and interpret first-order and total Sobol indices",
+      "Calibrate parameters with MCMC and check convergence diagnostics",
+      "Communicate predictive uncertainty with credible intervals"
+    ],
+    "difficulty": "intermediate",
+    "disciplineIds": ["discipline-uncertainty-quantification", "discipline-bayesian-computation"],
+    "methodIds": ["method-uncertainty-quantification", "method-monte-carlo-simulation", "method-differential-equations", "method-statistical-inference"],
+    "mathPrerequisiteIds": ["math-ordinary-differential-equations", "math-probability-theory", "math-bayesian-statistics"],
+    "toolIds": ["tool-salib", "tool-pymc", "tool-arviz", "tool-scipy", "tool-numpy"],
+    "datasets": ["Synthetic incidence counts generated from an SIR model with known parameters and Poisson observation noise"],
+    "steps": [
+      "Implement an SIR model and choose plausible prior ranges for transmission rate, recovery rate and initial infections",
+      "Sample 10,000 parameter sets and plot the resulting spread of epidemic peak size and timing",
+      "Compute Sobol indices for peak size and peak time with SALib's Saltelli sampler",
+      "Generate synthetic noisy observations from known parameters and fit the model with PyMC",
+      "Check R-hat, effective sample size and posterior predictive checks with ArviZ",
+      "Compare the posterior predictive band with the prior band and with the true trajectory"
+    ],
+    "expectedResults": "The transmission-to-recovery ratio dominates the variance of peak size. Calibration to early data narrows the parameter posterior and the predictive band, which should contain the true trajectory at roughly the nominal rate.",
+    "metrics": ["Sobol first-order and total indices", "Posterior coverage of true parameters", "Width and coverage of predictive intervals", "R-hat and effective sample size"],
+    "extensions": [
+      "Replace the ODE with a stochastic agent-based version and compare uncertainty sources",
+      "Build a Gaussian-process emulator to make sensitivity analysis cheaper",
+      "Explore how forecast skill depends on how early in the outbreak calibration happens"
+    ],
+    "industryRelevance": "Uncertainty quantification is required in engineering certification, climate projections, public-health planning and financial risk, where decisions depend on ranges of outcomes rather than a single forecast.",
+    "industryIds": ["industry-public-health", "industry-insurance", "industry-aerospace", "industry-climate-technology"],
+    "effort": "12–18 hours",
+    "keywords": ["uncertainty quantification", "Sobol indices", "sensitivity analysis", "MCMC", "SIR model"]
+  },
+  {
+    "id": "project-neural-operator-surrogate-flow",
+    "slug": "neural-operator-surrogate-flow",
+    "title": "Neural-Operator Surrogate for a Parametric PDE",
+    "description": "Generate a training set by solving a parametric PDE (Darcy flow or the 1-D Burgers equation) many times with a classical solver, train a Fourier neural operator to map inputs to solutions, and assess its speed-up, accuracy and failure modes outside the training distribution.",
+    "problemStatement": "Can a learned surrogate replace thousands of expensive PDE solves in design or uncertainty studies, and how do we know when its predictions can no longer be trusted?",
+    "learningOutcomes": [
+      "Generate a reproducible simulation dataset across a parameter distribution",
+      "Explain how Fourier neural operators learn mappings between function spaces",
+      "Benchmark a surrogate's accuracy and speed against the reference solver",
+      "Detect out-of-distribution degradation and discuss guard-rails for surrogate use"
+    ],
+    "difficulty": "advanced",
+    "disciplineIds": ["discipline-scientific-machine-learning", "discipline-physics-informed-machine-learning"],
+    "methodIds": ["method-scientific-machine-learning", "method-model-reduction", "method-numerical-methods"],
+    "mathPrerequisiteIds": ["math-partial-differential-equations", "math-fourier-analysis", "math-functional-analysis"],
+    "toolIds": ["tool-neuraloperator", "tool-pytorch", "tool-numpy", "tool-scipy"],
+    "datasets": ["Synthetic solutions of the 1-D viscous Burgers equation or 2-D Darcy flow generated by a spectral or finite-difference solver over random initial conditions or permeability fields"],
+    "steps": [
+      "Write or adapt a reference solver and verify it against a known solution or a convergence test",
+      "Sample 1,000–2,000 random inputs from a Gaussian random field and store input–solution pairs",
+      "Train an FNO, monitoring relative L2 error on a validation split",
+      "Compare inference time per sample with the reference solver, including the one-off training cost",
+      "Test on inputs from a shifted distribution (rougher fields, higher Reynolds number) and on a finer grid",
+      "Use the surrogate in a Monte Carlo uncertainty study and compare statistics with a smaller reference-solver study"
+    ],
+    "expectedResults": "The surrogate reaches a few percent relative error in distribution while being orders of magnitude faster per evaluation. Error rises sharply on shifted inputs, which is why surrogates need validation checks before deployment.",
+    "metrics": ["Relative L2 error (in- and out-of-distribution)", "Speed-up per evaluation", "Break-even number of evaluations including training", "Error in Monte Carlo statistics"],
+    "extensions": [
+      "Add a physics-residual term to the loss and measure its effect on out-of-distribution error",
+      "Compare with a reduced-order model built from proper orthogonal decomposition",
+      "Use an ensemble to flag inputs where the surrogate is uncertain"
+    ],
+    "industryRelevance": "Learned surrogates accelerate design-space exploration in aerospace and automotive engineering, reservoir and groundwater modelling, and weather and climate emulation, provided their range of validity is respected.",
+    "industryIds": ["industry-aerospace", "industry-oil-and-gas", "industry-weather-forecasting", "industry-automotive"],
+    "effort": "25–40 hours",
+    "keywords": ["neural operator", "FNO", "surrogate model", "Burgers equation", "Darcy flow"]
+  },
+  {
+    "id": "project-automated-theorem-proving-introduction",
+    "slug": "automated-theorem-proving-introduction",
+    "title": "Machine-Checked Proofs and Automated Reasoning",
+    "description": "Formalize a handful of elementary results in a proof assistant, use an SMT solver to verify properties of small programs automatically, and compare what interactive proof, automated solving and testing each guarantee.",
+    "problemStatement": "How can a computer establish with certainty that a mathematical statement or a piece of software is correct, and where does full automation stop and human guidance become necessary?",
+    "learningOutcomes": [
+      "Write simple definitions, lemmas and proofs by induction in a proof assistant",
+      "Encode program properties as SMT queries and interpret counterexamples",
+      "Distinguish proof, bounded model checking and testing in terms of what they guarantee",
+      "Explain the role of decidability and complexity limits in automated reasoning"
+    ],
+    "difficulty": "advanced",
+    "disciplineIds": ["discipline-automated-theorem-proving", "discipline-automated-reasoning"],
+    "methodIds": ["method-symbolic-computation", "method-verification-and-validation", "method-constraint-programming"],
+    "mathPrerequisiteIds": ["math-mathematical-logic", "math-discrete-mathematics", "math-computability-theory"],
+    "toolIds": ["tool-lean", "tool-z3", "tool-python"],
+    "datasets": ["No external data: the objects of study are small theorems (sums of integers, list reversal) and short programs written for the project"],
+    "steps": [
+      "Install Lean and work through defining natural-number addition and proving commutativity by induction",
+      "Prove a property of lists such as reverse(reverse(l)) = l",
+      "Encode a small integer function (for example absolute value or binary search midpoint) in Z3 and prove or refute overflow-freedom",
+      "Introduce a deliberate bug and inspect the counterexample Z3 returns",
+      "Compare with property-based tests on the same function and discuss which bugs each approach can miss",
+      "Write a short reflection on the effort required for each guarantee"
+    ],
+    "expectedResults": "Small proofs are completed with guidance from the proof assistant's tactics. Z3 proves simple properties instantly and returns concrete counterexamples for buggy versions, showing how much stronger a proof is than tests, and how much more effort it takes.",
+    "metrics": ["Number of lemmas proved", "Proof length and tactic count", "Counterexamples found for seeded bugs", "Time spent per guarantee"],
+    "extensions": [
+      "Verify a sorting algorithm's correctness and permutation property",
+      "Model a concurrent protocol in TLA+ and model-check it",
+      "Explore how language-model assistants suggest proof steps, and why the checker still decides correctness"
+    ],
+    "industryRelevance": "Formal verification is used for processor designs, cryptographic libraries, aerospace control software and smart contracts, where testing alone cannot rule out costly or dangerous bugs.",
+    "industryIds": ["industry-semiconductor-manufacturing", "industry-cybersecurity", "industry-aerospace", "industry-software-engineering"],
+    "effort": "20–30 hours",
+    "keywords": ["theorem proving", "Lean", "Z3", "SMT", "formal verification"]
+  }
+]

@@ -8,8 +8,8 @@ export function ReferenceItem({ r }: { r: ReferenceRecord }) {
       <span className="text-fg">{r.authors.length ? `${r.authors.slice(0, 4).join(", ")}${r.authors.length > 4 ? " et al." : ""}` : ""}{r.year ? ` (${r.year}). ` : r.authors.length ? ". " : ""}</span>
       <cite className="font-medium not-italic text-fg">{r.title}</cite>
       {(r.venue || r.publisher) && <span className="text-fg-muted">. {r.venue ?? r.publisher}</span>}
-      {r.doi && <> · <a className="text-accent hover:underline" href={`https://doi.org/${r.doi}`} rel="noopener noreferrer" target="_blank">doi:{r.doi}</a></>}
-      {!r.doi && r.url && <> · <a className="text-accent hover:underline" href={r.url} rel="noopener noreferrer" target="_blank">link</a></>}
+      {r.doi && <> · <a className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent" href={`https://doi.org/${r.doi}`} rel="noopener noreferrer" target="_blank">doi:{r.doi}</a></>}
+      {!r.doi && r.url && <> · <a className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent" href={r.url} rel="noopener noreferrer" target="_blank">link</a></>}
       <span className="ml-2 inline-flex flex-wrap gap-1 align-middle">
         <Badge tone="muted">{r.type}{r.peerReviewed ? " · peer-reviewed" : ""}</Badge>
         {v.status === "verified" && <Badge tone="success" title={`Matched in Crossref${v.matchedDoi ? ` (${v.matchedDoi})` : ""}`}>existence verified</Badge>}

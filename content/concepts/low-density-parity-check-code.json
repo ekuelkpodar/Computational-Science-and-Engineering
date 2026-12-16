@@ -1,0 +1,77 @@
+{
+  "id": "concept-low-density-parity-check-code",
+  "slug": "low-density-parity-check-code",
+  "name": "Low-density parity-check code",
+  "aliases": [
+    "LDPC code",
+    "Gallager code"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-telecommunications"
+  ],
+  "plainDefinition": "A powerful error-correcting code in which each extra check bit watches only a few data bits; a receiver repeatedly passes guesses between bits and checks until the corrupted message is repaired.",
+  "scientificDefinition": "A low-density parity-check (LDPC) code is a linear block code defined by a sparse parity-check matrix H (codewords satisfy Hc = 0), represented by a bipartite Tanner graph of variable and check nodes; it is decoded by iterative message passing (belief propagation or its min-sum approximations), and well-designed irregular or protograph LDPC codes perform within a fraction of a decibel of the Shannon limit on long blocks.",
+  "purpose": "LDPC codes provide near-capacity error correction with parallel, hardware-friendly decoders and are used in 5G data channels, Wi-Fi, DVB-S2, 10GBASE-T Ethernet and storage devices.",
+  "howItWorks": "Received channel outputs are converted to log-likelihood ratios. In each iteration, variable nodes send messages to connected check nodes, check nodes compute updates using tanh rules (or min-sum approximations), and variable nodes combine incoming messages; decoding stops when a valid codeword is found or after a maximum number of iterations. Code design uses density evolution and EXIT charts to optimize degree distributions, and quasi-cyclic structures enable efficient encoders and decoders. Monte Carlo simulation characterizes waterfall and error-floor regions.",
+  "whyItMatters": "Originally proposed by Gallager in 1962 and rediscovered in the 1990s, LDPC codes are a cornerstone of modern high-throughput communication.",
+  "example": "A rate-1/2 LDPC code with a block length of several thousand bits reaches a bit error rate of 10⁻⁵ at an Eb/N0 within about 1 dB of the binary-input capacity limit in AWGN.",
+  "industryIds": [
+    "industry-telecommunications",
+    "industry-electronics",
+    "industry-space-exploration",
+    "industry-data-centers"
+  ],
+  "relatedConceptIds": [
+    "concept-channel-capacity",
+    "concept-bit-error-rate"
+  ],
+  "methodIds": [
+    "method-information-theory",
+    "method-signal-processing",
+    "method-monte-carlo-simulation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Min-sum check-node update",
+    "latex": "L_{c \\to v} = \\prod_{v' \\in N(c)\\setminus v} \\mathrm{sign}(L_{v' \\to c}) \\cdot \\min_{v' \\in N(c)\\setminus v} |L_{v' \\to c}|",
+    "description": "Approximation of the belief-propagation check-node message using signs and the minimum magnitude of incoming log-likelihood ratios.",
+    "variables": [
+      {
+        "symbol": "L_{c \\to v}",
+        "meaning": "message from check node c to variable node v"
+      },
+      {
+        "symbol": "L_{v' \\to c}",
+        "meaning": "messages from other variable nodes"
+      },
+      {
+        "symbol": "N(c)",
+        "meaning": "variable nodes connected to check c"
+      }
+    ]
+  },
+  "limitations": "Short block lengths lose much of the performance advantage, error floors from trapping sets can appear at low error rates, and iterative decoding has variable latency.",
+  "references": [
+    {
+      "title": "Low-density parity-check codes",
+      "authors": [
+        "Robert G. Gallager"
+      ],
+      "year": 1962,
+      "type": "article",
+      "venue": "IRE Transactions on Information Theory",
+      "peerReviewed": true,
+      "doi": "10.1109/TIT.1962.1057683"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "error correction",
+    "belief propagation",
+    "Tanner graph",
+    "channel coding"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

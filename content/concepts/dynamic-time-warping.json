@@ -1,0 +1,81 @@
+{
+  "id": "concept-dynamic-time-warping",
+  "slug": "dynamic-time-warping",
+  "name": "Dynamic time warping",
+  "aliases": [
+    "DTW"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-musicology"
+  ],
+  "plainDefinition": "A method for lining up two sequences that unfold at different speeds — such as two performances of the same piece — by stretching and compressing time to match them best.",
+  "scientificDefinition": "Dynamic time warping computes an optimal monotonic alignment between two sequences under a local distance, by dynamic programming over an accumulated cost matrix with step constraints, yielding the warping path and the DTW distance in O(NM) time; constrained and multiscale variants reduce cost.",
+  "purpose": "To align or compare time series with nonlinear timing differences, as in music synchronization, speech recognition and gesture matching.",
+  "howItWorks": "Build a cost matrix of distances between every frame of sequence A and every frame of B. Fill an accumulated cost matrix where each cell adds its cost to the minimum of its allowed predecessors; backtrack from the end to obtain the path.",
+  "whyItMatters": "It allows score-to-audio alignment and comparison of performances, enabling studies of expressive timing at scale.",
+  "example": "Aligning chroma sequences of two recordings of a Chopin nocturne reveals where one pianist slows down relative to the other.",
+  "industryIds": [
+    "industry-media-and-entertainment",
+    "industry-healthcare",
+    "industry-industrial-manufacturing"
+  ],
+  "relatedConceptIds": [
+    "concept-chroma-feature",
+    "concept-hidden-markov-model"
+  ],
+  "methodIds": [
+    "method-signal-processing",
+    "method-time-series-modeling",
+    "method-mathematical-optimization"
+  ],
+  "mathematicalRepresentation": {
+    "name": "DTW recursion",
+    "latex": "D(i,j) = c(a_i, b_j) + \\min\\{D(i-1,j),\\ D(i,j-1),\\ D(i-1,j-1)\\}",
+    "description": "Accumulated alignment cost with the standard step set.",
+    "variables": [
+      {
+        "symbol": "c(a_i, b_j)",
+        "meaning": "local distance between frames"
+      },
+      {
+        "symbol": "D(i,j)",
+        "meaning": "minimal accumulated cost aligning prefixes"
+      }
+    ]
+  },
+  "limitations": "Quadratic cost for long sequences; not a true metric; can produce pathological alignments without constraints; sensitive to feature choice.",
+  "references": [
+    {
+      "title": "Dynamic programming algorithm optimization for spoken word recognition",
+      "authors": [
+        "Hiroaki Sakoe",
+        "Seibi Chiba"
+      ],
+      "year": 1978,
+      "type": "article",
+      "venue": "IEEE Transactions on Acoustics, Speech, and Signal Processing",
+      "doi": "10.1109/TASSP.1978.1163055",
+      "peerReviewed": true
+    },
+    {
+      "title": "Fundamentals of Music Processing",
+      "authors": [
+        "Meinard Müller"
+      ],
+      "year": 2015,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "sequence alignment",
+    "time series",
+    "music synchronization",
+    "dynamic programming"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

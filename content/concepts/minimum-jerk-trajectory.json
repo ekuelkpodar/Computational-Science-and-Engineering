@@ -1,0 +1,76 @@
+{
+  "id": "concept-minimum-jerk-trajectory",
+  "slug": "minimum-jerk-trajectory",
+  "name": "Minimum-jerk trajectory",
+  "aliases": [
+    "Minimum-jerk model"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-computational-motor-control"
+  ],
+  "plainDefinition": "A prediction of the smooth path the hand takes when reaching: the path that changes acceleration as gently as possible, giving a straight line with a bell-shaped speed profile.",
+  "scientificDefinition": "The minimum-jerk model states that point-to-point arm movements minimize the integrated squared jerk (third time derivative of position) of the hand over the movement duration; with zero velocity and acceleration at the start and end, the solution is a fifth-order polynomial in normalized time, giving straight paths and symmetric bell-shaped velocity profiles.",
+  "purpose": "It provides a simple kinematic benchmark for human movement and a widely used trajectory generator in robotics and animation.",
+  "howItWorks": "Using calculus of variations, minimizing jerk with fixed endpoints and boundary conditions yields the trajectory x(t) = x0 + (xf − x0)(10τ³ − 15τ⁴ + 6τ⁵), where τ = t/T. Peak speed occurs at mid-movement and equals 1.875 times the average speed. Via-point versions produce curved paths through intermediate targets.",
+  "whyItMatters": "It captured the smoothness of natural reaching with a single principle and inspired later optimization-based theories of motor control.",
+  "example": "For a 30 cm reach lasting 0.6 s, the minimum-jerk model predicts a peak hand speed of about 0.94 m/s at 0.3 s.",
+  "industryIds": [
+    "industry-robotics",
+    "industry-medical-devices",
+    "industry-media-and-entertainment"
+  ],
+  "relatedConceptIds": [
+    "concept-optimal-feedback-control",
+    "concept-fitts-law",
+    "concept-markerless-pose-estimation"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-control-theory"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Minimum-jerk solution",
+    "latex": "x(t) = x_0 + (x_f - x_0)\\left(10\\tau^3 - 15\\tau^4 + 6\\tau^5\\right), \\quad \\tau = \\frac{t}{T}, \\qquad \\text{minimizes } \\int_0^T \\left(\\frac{d^3x}{dt^3}\\right)^2 dt",
+    "description": "Position over a movement of duration T from x0 to xf with zero boundary velocity and acceleration.",
+    "variables": [
+      {
+        "symbol": "x_0, x_f",
+        "meaning": "start and end positions"
+      },
+      {
+        "symbol": "T",
+        "meaning": "movement duration"
+      },
+      {
+        "symbol": "\\tau",
+        "meaning": "normalized time"
+      }
+    ]
+  },
+  "limitations": "It is purely kinematic: it ignores arm dynamics, noise and feedback, and cannot explain variability or speed–accuracy trade-offs.",
+  "references": [
+    {
+      "title": "The coordination of arm movements: an experimentally confirmed mathematical model",
+      "authors": [
+        "Tamar Flash",
+        "Neville Hogan"
+      ],
+      "type": "article",
+      "year": 1985,
+      "venue": "Journal of Neuroscience",
+      "doi": "10.1523/JNEUROSCI.05-07-01688.1985",
+      "peerReviewed": true
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "reaching",
+    "smoothness",
+    "trajectory planning",
+    "kinematics"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

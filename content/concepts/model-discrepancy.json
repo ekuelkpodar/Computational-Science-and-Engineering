@@ -1,0 +1,81 @@
+{
+  "id": "concept-model-discrepancy",
+  "slug": "model-discrepancy",
+  "name": "Model discrepancy",
+  "aliases": [
+    "Model-form error",
+    "Structural model error",
+    "Model inadequacy"
+  ],
+  "conceptType": "concept",
+  "parentDisciplineIds": [
+    "discipline-uncertainty-quantification",
+    "discipline-computational-inference"
+  ],
+  "plainDefinition": "The systematic difference between what a simulation predicts and what really happens, even when the simulation's settings are chosen as well as possible.",
+  "scientificDefinition": "Model discrepancy (model-form or structural error) is the function δ(x) = ζ(x) − η(x, θ*) representing the difference between the true process ζ and the simulator η at its best-fitting parameters θ*; in the Kennedy–O'Hagan framework it is modeled as a Gaussian process and inferred jointly with the calibration parameters.",
+  "purpose": "Including it prevents calibration from distorting parameters to compensate for missing physics and yields more honest predictive uncertainty.",
+  "howItWorks": "Write observations as y = η(x, θ) + δ(x) + ε, place a Gaussian process prior on δ and priors on θ, and infer both from data, often using a GP emulator for η. Informative priors or physical constraints on δ mitigate confounding between θ and δ. Predictions include discrepancy uncertainty, which grows away from observed conditions.",
+  "whyItMatters": "Every model is imperfect; acknowledging discrepancy is essential for credible prediction and for interpreting calibrated parameters physically.",
+  "example": "A building energy model consistently underpredicts winter heating demand because it neglects air infiltration; a discrepancy term captures this bias instead of forcing an unrealistic insulation value.",
+  "industryIds": [
+    "industry-energy",
+    "industry-aerospace",
+    "industry-climate-technology",
+    "industry-civil-engineering"
+  ],
+  "relatedConceptIds": [
+    "concept-epistemic-uncertainty",
+    "concept-gaussian-process",
+    "concept-surrogate-model",
+    "concept-bayesian-model-updating"
+  ],
+  "methodIds": [
+    "method-uncertainty-quantification",
+    "method-inverse-problems"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Calibration with discrepancy",
+    "latex": "y_i = \\eta(x_i, \\theta) + \\delta(x_i) + \\varepsilon_i, \\qquad \\delta \\sim \\mathcal{GP}(m, k)",
+    "description": "Observations decompose into simulator output, a Gaussian-process discrepancy and measurement error.",
+    "variables": [
+      {
+        "symbol": "\\eta",
+        "meaning": "simulator"
+      },
+      {
+        "symbol": "\\delta",
+        "meaning": "discrepancy function"
+      },
+      {
+        "symbol": "\\varepsilon_i",
+        "meaning": "observation noise"
+      }
+    ]
+  },
+  "limitations": "Discrepancy and calibration parameters are often not separately identifiable, so results depend on priors; extrapolating discrepancy beyond observed conditions is highly uncertain.",
+  "references": [
+    {
+      "title": "Bayesian calibration of computer models",
+      "authors": [
+        "Marc C. Kennedy",
+        "Anthony O'Hagan"
+      ],
+      "year": 2001,
+      "type": "article",
+      "venue": "Journal of the Royal Statistical Society: Series B",
+      "peerReviewed": true,
+      "doi": "10.1111/1467-9868.00294"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "calibration",
+    "Kennedy–O'Hagan",
+    "model error",
+    "Gaussian process"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

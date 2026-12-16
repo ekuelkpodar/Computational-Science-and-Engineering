@@ -121,7 +121,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
                     <thead><tr><th className="sr-only">Discipline</th>{ds.map((d) => <th key={d.id} className="px-2 py-1 text-left text-xs font-medium text-fg-muted">{d.name}</th>)}</tr></thead>
                     <tbody>{ds.map((a) => (
                       <tr key={a.id}><th scope="row" className="px-2 py-1 text-left text-xs font-medium text-fg-muted">{a.name}</th>
-                        {ds.map((b) => { const j = jaccard(a, b); return <td key={b.id} className="px-2 py-1"><span className="inline-block w-full rounded px-2 py-1 text-center font-mono text-xs" style={{ background: `color-mix(in oklab, var(--accent) ${Math.round(j * 85)}%, transparent)` }}>{j.toFixed(2)}</span></td>; })}</tr>
+                        {ds.map((b) => { const j = jaccard(a, b); return <td key={b.id} className="px-2 py-1"><span className={`inline-block w-full rounded px-2 py-1 text-center font-mono text-xs ${j > 0.45 ? "text-accent-fg" : "text-fg"}`} style={{ background: `color-mix(in oklab, var(--accent) ${Math.round(j * 85)}%, transparent)` }}>{j.toFixed(2)}</span></td>; })}</tr>
                     ))}</tbody>
                   </table>
                 </div>

@@ -1,0 +1,90 @@
+{
+  "id": "concept-nedelec-edge-element",
+  "slug": "nedelec-edge-element",
+  "name": "Nédélec edge element",
+  "aliases": [
+    "Edge element",
+    "Whitney element",
+    "H(curl)-conforming element"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-electromagnetics",
+    "discipline-computational-microwave-engineering"
+  ],
+  "plainDefinition": "A special kind of finite element for electromagnetic simulation whose unknowns live on the edges of the mesh rather than its corners, which keeps computed fields physically correct at material boundaries.",
+  "scientificDefinition": "Nédélec (edge) elements are H(curl)-conforming finite elements whose degrees of freedom are tangential field moments along mesh edges (and, for higher orders, faces and interiors); they enforce tangential continuity while allowing normal discontinuity across material interfaces, reproduce the discrete de Rham complex, and thereby avoid the spurious modes and incorrect singular behavior produced by nodal (Lagrange) elements for Maxwell's equations.",
+  "purpose": "Edge elements are the foundation of reliable finite element solvers for the vector wave equation, eddy currents and waveguide mode problems.",
+  "howItWorks": "Each tetrahedron's lowest-order (Whitney) basis functions are w_ij = λ_i∇λ_j − λ_j∇λ_i for edge (i,j), with consistent global edge orientation. Assembling the curl–curl and mass matrices yields sparse systems for the time-harmonic vector wave equation, which are indefinite and are solved with direct solvers or preconditioned iterative methods (auxiliary-space or multigrid preconditioners exploiting the de Rham complex). Higher-order hierarchical edge elements and curved geometry improve accuracy, and absorbing boundaries or PMLs truncate open regions.",
+  "whyItMatters": "Commercial high-frequency FEM solvers and low-frequency eddy-current codes rely on edge elements to produce trustworthy fields.",
+  "example": "Computing resonant modes of a cavity with nodal elements produces many nonphysical eigenvalues, whereas edge elements give a clean spectrum with only the physical modes plus an identifiable null space of gradient fields.",
+  "industryIds": [
+    "industry-telecommunications",
+    "industry-electronics",
+    "industry-electricity",
+    "industry-aerospace"
+  ],
+  "relatedConceptIds": [
+    "concept-finite-element-method",
+    "concept-maxwells-equations",
+    "concept-waveguide-mode",
+    "concept-perfectly-matched-layer",
+    "concept-magnetic-vector-potential"
+  ],
+  "methodIds": [
+    "method-numerical-methods",
+    "method-linear-algebra",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Vector wave equation weak form and Whitney edge basis",
+    "latex": "\\int_\\Omega \\left(\\mu_r^{-1}\\nabla\\times\\mathbf{E}\\cdot\\nabla\\times\\mathbf{v} - k_0^2 \\varepsilon_r\\,\\mathbf{E}\\cdot\\mathbf{v}\\right) d\\Omega = -jk_0 Z_0\\int_\\Omega \\mathbf{J}\\cdot\\mathbf{v}\\, d\\Omega, \\qquad \\mathbf{w}_{ij} = \\lambda_i\\nabla\\lambda_j - \\lambda_j\\nabla\\lambda_i",
+    "description": "Galerkin weak form of the time-harmonic vector wave equation discretized with lowest-order edge basis functions built from barycentric coordinates.",
+    "variables": [
+      {
+        "symbol": "\\mathbf{E}",
+        "meaning": "electric field"
+      },
+      {
+        "symbol": "\\mathbf{v}",
+        "meaning": "test function in H(curl)"
+      },
+      {
+        "symbol": "\\mu_r, \\varepsilon_r",
+        "meaning": "relative permeability and permittivity"
+      },
+      {
+        "symbol": "k_0, Z_0",
+        "meaning": "free-space wavenumber and impedance"
+      },
+      {
+        "symbol": "\\lambda_i",
+        "meaning": "barycentric coordinate of vertex i"
+      }
+    ]
+  },
+  "limitations": "Resulting systems are indefinite and hard to solve iteratively at high frequency, and mesh generation for complex geometry with fine features remains costly.",
+  "references": [
+    {
+      "title": "Mixed finite elements in R3",
+      "authors": [
+        "Jean-Claude Nédélec"
+      ],
+      "year": 1980,
+      "type": "article",
+      "venue": "Numerische Mathematik",
+      "peerReviewed": true,
+      "doi": "10.1007/BF01396415"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "finite elements",
+    "vector wave equation",
+    "spurious modes",
+    "de Rham complex"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

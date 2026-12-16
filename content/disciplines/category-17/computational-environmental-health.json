@@ -1,0 +1,287 @@
+{
+  "id": "discipline-computational-environmental-health",
+  "slug": "computational-environmental-health",
+  "name": "Computational environmental health",
+  "aliases": [
+    "Environmental epidemiology computation",
+    "Exposure science modeling"
+  ],
+  "primaryCategoryId": "category-17",
+  "categoryIds": [
+    "category-17"
+  ],
+  "summary": "Computational environmental health estimates human exposure to pollutants, heat and other environmental hazards and quantifies the resulting health effects using spatial, time-series and dose–response models.",
+  "beginnerExplanation": "Air pollution, heat waves, contaminated water, noise and chemicals in consumer products all affect health, but measuring what each person is exposed to is hard: monitors are few and people move around. Computational environmental health estimates exposure by combining monitor readings, satellite observations, traffic and land-use maps and atmospheric models to predict pollution levels everywhere, then links those estimates to health records to estimate how many hospital visits or deaths are attributable to each hazard. Those estimates support regulations and warnings, and they must be explicit about how exposure estimation error affects conclusions.",
+  "technicalExplanation": "Exposure assessment uses land-use regression, kriging and hybrid models blending chemical-transport model output (e.g. CMAQ or WRF-Chem), satellite aerosol optical depth and ground monitors through machine learning or Bayesian downscaling, validated by cross-validation at withheld monitors. Personal exposure adds time–activity patterns and indoor infiltration models. Health-effect estimation uses time-series and case-crossover designs with Poisson or conditional logistic regression for short-term effects, incorporating distributed lag non-linear models to represent delayed and non-linear temperature or pollutant effects with harvesting; long-term effects use cohort survival models with spatial confounding adjustment. Attributable burden is computed by combining concentration–response functions with counterfactual exposure scenarios. Toxicological inputs include benchmark dose modeling and physiologically based pharmacokinetic models for internal dose, and high-throughput screening data for chemical prioritization. Central methodological problems are exposure measurement error (classical versus Berkson), spatial confounding, unmeasured individual-level confounders in ecological designs, and the environmental-justice dimension of exposure disparities.",
+  "studies": "Environmental hazards — air and water pollutants, heat, noise, chemicals — how people are exposed to them in space and time, and how those exposures affect disease and mortality.",
+  "uses": [
+    "Predicting fine-particulate concentrations at residential addresses",
+    "Estimating mortality and hospitalization attributable to pollution or heat",
+    "Modeling temperature–mortality relationships with lag structures",
+    "Assessing exposure disparities between communities",
+    "Supporting health-impact assessment of environmental regulations"
+  ],
+  "problemsSolved": [
+    "Sparse monitoring networks that cannot resolve local exposure",
+    "Separating pollution effects from weather, season and socioeconomic confounders",
+    "Quantifying delayed effects of heat and cold on mortality",
+    "Prioritizing thousands of chemicals with little toxicological data"
+  ],
+  "buildIdeas": [
+    "A land-use regression model predicting nitrogen dioxide from traffic and land-cover covariates with spatial cross-validation",
+    "A distributed lag non-linear model of temperature and daily deaths on a public city time series",
+    "An attributable-burden calculation combining a concentration–response function with a counterfactual scenario"
+  ],
+  "inputs": [
+    "Ground monitor measurements of pollutants",
+    "Satellite and chemical-transport model fields",
+    "Land use, traffic and meteorological data",
+    "Health outcome counts and cohort records"
+  ],
+  "outputs": [
+    "Exposure surfaces and individual exposure assignments",
+    "Concentration–response and lag-response estimates",
+    "Attributable deaths, hospitalizations and burden",
+    "Exposure disparity metrics"
+  ],
+  "howItWorks": {
+    "inputs": "Monitors, satellites, transport-model output, land-use layers and health records are assembled on common spatial and temporal grids.",
+    "model": "Spatial exposure models, time-series and case-crossover health models and distributed lag structures represent exposure and its effects.",
+    "processing": "Exposure models are fitted and validated at withheld monitors, exposures assigned to subjects or areas, and health associations estimated with confounder control and measurement-error analysis.",
+    "outputs": "Results are reported as risk estimates, attributable burdens and disparity analyses used in regulation and public communication."
+  },
+  "conceptIds": [
+    "concept-land-use-regression",
+    "concept-distributed-lag-non-linear-model",
+    "concept-exposure-measurement-error",
+    "concept-population-attributable-fraction",
+    "concept-kriging",
+    "concept-social-determinants-of-health"
+  ],
+  "mathematicalFoundationIds": [
+    "math-statistics",
+    "math-bayesian-statistics",
+    "math-partial-differential-equations",
+    "math-probability-theory",
+    "math-optimization-theory"
+  ],
+  "algorithms": [
+    "Land-use regression with variable selection",
+    "Universal kriging and Bayesian spatial downscaling",
+    "Gradient-boosted and random-forest exposure prediction",
+    "Distributed lag non-linear model fitting",
+    "Case-crossover conditional logistic regression"
+  ],
+  "models": [
+    "Hybrid satellite–monitor exposure models",
+    "Chemical transport models",
+    "Concentration–response functions",
+    "Physiologically based pharmacokinetic models for internal dose"
+  ],
+  "methodIds": [
+    "method-spatial-modeling",
+    "method-statistical-inference",
+    "method-causal-inference",
+    "method-time-series-modeling",
+    "method-machine-learning"
+  ],
+  "industries": [
+    {
+      "id": "industry-environmental-services",
+      "explanation": "Consultancies and agencies quantify exposures and health risks for regulatory and permitting purposes."
+    },
+    {
+      "id": "industry-government",
+      "explanation": "Regulators need health-impact estimates to set and justify air-quality and chemical standards."
+    },
+    {
+      "id": "industry-public-health",
+      "explanation": "Health departments issue heat and air-quality warnings based on exposure forecasts and risk models."
+    },
+    {
+      "id": "industry-water-and-wastewater",
+      "explanation": "Drinking-water contaminant exposure assessment informs treatment and monitoring requirements."
+    },
+    {
+      "id": "industry-insurance",
+      "explanation": "Insurers assess climate- and pollution-related health risk in their portfolios."
+    }
+  ],
+  "applications": [
+    "Air-quality health-impact assessment",
+    "Heat-wave mortality modeling and early-warning systems",
+    "Residential exposure assignment in cohort studies",
+    "Environmental justice exposure disparity analysis"
+  ],
+  "toolIds": [
+    "tool-r",
+    "tool-geopandas",
+    "tool-rasterio",
+    "tool-google-earth-engine",
+    "tool-scikit-learn",
+    "tool-wrf",
+    "tool-qgis"
+  ],
+  "datasets": [
+    "US EPA Air Quality System monitoring data",
+    "NASA MODIS and MAIAC aerosol products",
+    "Copernicus Atmosphere Monitoring Service reanalysis",
+    "National mortality and hospitalization records (restricted access)"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-environmental-modeling",
+      "explanation": "Environmental models of air, water and climate supply the exposure fields used here."
+    },
+    {
+      "id": "discipline-computational-pollution-modeling",
+      "explanation": "Pollution transport modeling produces the concentration estimates that exposure assessment relies on."
+    },
+    {
+      "id": "discipline-computational-population-health",
+      "explanation": "Attributable burden from environmental exposures feeds population health burden estimates."
+    },
+    {
+      "id": "discipline-computational-environmental-toxicology",
+      "explanation": "Toxicology provides dose–response relationships for chemicals lacking epidemiological data."
+    },
+    {
+      "id": "discipline-computational-social-epidemiology",
+      "explanation": "Exposure disparities are shaped by the social and spatial processes social epidemiology studies."
+    },
+    {
+      "id": "discipline-climate-risk-modeling",
+      "explanation": "Climate projections drive future heat and air-quality health risk assessments."
+    }
+  ],
+  "prerequisites": [
+    "Regression and epidemiological study design",
+    "Spatial statistics and GIS",
+    "Basic atmospheric science",
+    "R or Python"
+  ],
+  "prerequisiteIds": [
+    "math-statistics",
+    "discipline-spatial-statistics"
+  ],
+  "limitations": [
+    "Exposure estimates carry error that attenuates or distorts health-effect estimates in ways that depend on error structure.",
+    "Spatial confounding between pollution and socioeconomic conditions is difficult to fully resolve with observational data.",
+    "Concentration–response functions from one population may not transport to different exposure ranges and compositions.",
+    "Health records are often available only as aggregated areal counts, limiting individual-level inference."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Environmental epidemiologist",
+    "Exposure scientist",
+    "Air-quality data scientist",
+    "Risk assessor"
+  ],
+  "computationalRequirements": "Exposure models over national grids require substantial memory and compute; chemical transport modeling needs HPC.",
+  "learningResources": [
+    {
+      "title": "Statistical Methods in Environmental Epidemiology",
+      "type": "book",
+      "authors": [
+        "Duncan C. Thomas"
+      ]
+    },
+    {
+      "title": "Exposure Analysis",
+      "type": "book",
+      "authors": [
+        "Wayne R. Ott",
+        "Anne C. Steinemann",
+        "Lance A. Wallace"
+      ]
+    },
+    {
+      "title": "dlnm R package documentation",
+      "type": "documentation",
+      "provider": "CRAN"
+    }
+  ],
+  "references": [
+    {
+      "title": "Statistical Methods in Environmental Epidemiology",
+      "authors": [
+        "Duncan C. Thomas"
+      ],
+      "year": 2009,
+      "type": "book",
+      "publisher": "Oxford University Press"
+    },
+    {
+      "title": "Distributed lag non-linear models",
+      "authors": [
+        "Antonio Gasparrini",
+        "Ben Armstrong",
+        "Michael G. Kenward"
+      ],
+      "year": 2010,
+      "type": "article",
+      "venue": "Statistics in Medicine",
+      "doi": "10.1002/sim.3940",
+      "peerReviewed": true
+    },
+    {
+      "title": "A review and evaluation of intraurban air pollution exposure models",
+      "authors": [
+        "Michael Jerrett",
+        "Altaf Arain",
+        "Pavlos Kanaroglou",
+        "Bernardo Beckerman"
+      ],
+      "year": 2005,
+      "type": "review",
+      "venue": "Journal of Exposure Analysis and Environmental Epidemiology",
+      "doi": "10.1038/sj.jea.7500388",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Time-series Poisson model with lagged exposure",
+      "latex": "\\log \\mathbb{E}[Y_t] = \\alpha + \\sum_{\\ell=0}^{L} \\beta_\\ell x_{t-\\ell} + s(t) + \\mathbf{z}_t^{\\top}\\boldsymbol{\\gamma}",
+      "description": "Daily counts are modeled as a function of exposure at several lags, a smooth function of time for season and trend, and other covariates such as temperature and day of week.",
+      "variables": [
+        {
+          "symbol": "Y_t",
+          "meaning": "daily health event count"
+        },
+        {
+          "symbol": "x_{t-\\ell}",
+          "meaning": "exposure at lag ℓ"
+        },
+        {
+          "symbol": "\\beta_\\ell",
+          "meaning": "log relative risk per unit exposure at lag ℓ"
+        },
+        {
+          "symbol": "s(t)",
+          "meaning": "smooth time trend"
+        },
+        {
+          "symbol": "\\mathbf{z}_t",
+          "meaning": "other covariates"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-statistical",
+    "engine-causal-inference",
+    "engine-simulation",
+    "engine-uncertainty-quantification"
+  ],
+  "keywords": [
+    "air pollution",
+    "exposure assessment",
+    "heat and health",
+    "land-use regression",
+    "attributable burden"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

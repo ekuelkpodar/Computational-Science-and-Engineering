@@ -1,0 +1,77 @@
+{
+  "id": "concept-poisson-point-process",
+  "slug": "poisson-point-process",
+  "name": "Poisson point process",
+  "aliases": [
+    "Complete spatial randomness",
+    "CSR",
+    "Poisson process"
+  ],
+  "conceptType": "model",
+  "parentDisciplineIds": [
+    "discipline-spatial-statistics",
+    "discipline-computational-probability",
+    "discipline-stochastic-simulation"
+  ],
+  "plainDefinition": "A model of events scattered at random in space or time, where the number of events in any region follows a Poisson distribution and different regions do not influence each other.",
+  "scientificDefinition": "A Poisson point process with intensity λ(s) on a domain D is a random countable set such that the count N(A) in any bounded region A is Poisson with mean Λ(A) = ∫_A λ(s) ds, and counts in disjoint regions are independent; it is homogeneous when λ is constant (complete spatial randomness).",
+  "purpose": "It is the reference model of complete randomness against which clustering and regularity are tested, and the building block of Cox, cluster and marked point processes.",
+  "howItWorks": "Simulate a homogeneous process by drawing N ~ Poisson(λ|D|) and placing N points uniformly; simulate inhomogeneous processes by thinning (keep each point with probability λ(s)/λ_max). Fit an inhomogeneous intensity by maximizing the log-likelihood Σ log λ(x_i) − ∫ λ(s) ds, often as a log-linear model in covariates using quadrature schemes (Berman–Turner). Compare observed summary statistics with Poisson envelopes.",
+  "whyItMatters": "It underlies models of earthquakes, tree locations, photon counts, insurance claims and network traffic, and its simulation algorithms are used throughout stochastic modeling.",
+  "example": "Locations of a tree species in a 50-hectare plot are compared with simulations of a homogeneous Poisson process; the observed Ripley's K exceeds the simulation envelope at short distances, indicating clustering.",
+  "industryIds": [
+    "industry-insurance",
+    "industry-telecommunications",
+    "industry-scientific-research",
+    "industry-environmental-services"
+  ],
+  "relatedConceptIds": [
+    "concept-ripleys-k-function",
+    "concept-gillespie-algorithm",
+    "concept-kernel-density-estimation",
+    "concept-integrated-nested-laplace-approximation"
+  ],
+  "methodIds": [
+    "method-spatial-modeling",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Counts and likelihood of a Poisson process",
+    "latex": "N(A) \\sim \\mathrm{Poisson}\\Big(\\int_A \\lambda(s)\\, ds\\Big), \\qquad \\ell(\\lambda) = \\sum_{i=1}^{n} \\log \\lambda(x_i) - \\int_D \\lambda(s)\\, ds",
+    "description": "Poisson-distributed counts and the log-likelihood of an observed pattern x₁, …, xₙ in window D.",
+    "variables": [
+      {
+        "symbol": "\\lambda(s)",
+        "meaning": "intensity function"
+      },
+      {
+        "symbol": "D",
+        "meaning": "observation window"
+      }
+    ]
+  },
+  "limitations": "Real patterns usually show clustering or inhibition between points that a Poisson process cannot capture; edge effects and unobserved covariates complicate inference.",
+  "references": [
+    {
+      "title": "Spatial Point Patterns: Methodology and Applications with R",
+      "authors": [
+        "Adrian Baddeley",
+        "Ege Rubak",
+        "Rolf Turner"
+      ],
+      "year": 2015,
+      "type": "book",
+      "publisher": "Chapman & Hall/CRC"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "point pattern",
+    "intensity",
+    "thinning",
+    "events"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

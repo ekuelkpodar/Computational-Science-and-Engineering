@@ -1,0 +1,75 @@
+{
+  "id": "concept-integrator-windup",
+  "slug": "integrator-windup",
+  "name": "Integrator windup",
+  "aliases": [
+    "Reset windup",
+    "Integral windup",
+    "Anti-windup"
+  ],
+  "conceptType": "phenomenon",
+  "parentDisciplineIds": [
+    "discipline-computational-control-engineering"
+  ],
+  "plainDefinition": "A problem in controllers with integral action: when an actuator such as a valve or motor hits its limit, the controller keeps accumulating error, causing large overshoots and slow recovery once the limit is released.",
+  "scientificDefinition": "Integrator windup occurs when a controller containing integral action continues integrating the tracking error while the actuator is saturated, so the integrator state grows far beyond values consistent with the achievable input; anti-windup schemes (conditional integration, back-calculation/tracking, observer-based or modern LMI-based designs) limit or correct the integrator state during saturation.",
+  "purpose": "Virtually all real actuators saturate, and unhandled windup is a common cause of overshoot, oscillation and poor performance in industrial PID loops.",
+  "howItWorks": "In simulation, the actuator is modeled with saturation and rate limits, and the closed loop is simulated for large setpoint changes or disturbances. Back-calculation feeds the difference between the saturated and unsaturated controller output back to the integrator through a gain 1/T_t, so the integrator tracks the achievable input. Conditional integration stops integrating when saturated and the error would push further into saturation. Model-predictive control handles constraints explicitly and avoids windup by design.",
+  "whyItMatters": "Anti-windup is a standard feature of industrial PID implementations and an important check in control-system simulation.",
+  "example": "A heating loop whose valve saturates at 100% during a large setpoint step overshoots by 15 °C without anti-windup but only by 2 °C with back-calculation.",
+  "industryIds": [
+    "industry-industrial-manufacturing",
+    "industry-chemicals",
+    "industry-automotive",
+    "industry-robotics"
+  ],
+  "relatedConceptIds": [
+    "concept-pid-controller",
+    "concept-model-predictive-control",
+    "concept-gain-and-phase-margins"
+  ],
+  "methodIds": [
+    "method-control-theory",
+    "method-dynamical-systems",
+    "method-differential-equations"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Back-calculation anti-windup",
+    "latex": "\\frac{dI}{dt} = \\frac{K}{T_i} e(t) + \\frac{1}{T_t}\\left(\\mathrm{sat}(v) - v\\right), \\qquad v = K e + I + D",
+    "description": "The integrator is driven back toward consistency with the saturated actuator output.",
+    "variables": [
+      {
+        "symbol": "I",
+        "meaning": "integrator state"
+      },
+      {
+        "symbol": "e",
+        "meaning": "control error"
+      },
+      {
+        "symbol": "K, T_i",
+        "meaning": "proportional gain and integral time"
+      },
+      {
+        "symbol": "T_t",
+        "meaning": "tracking time constant"
+      },
+      {
+        "symbol": "v",
+        "meaning": "unsaturated controller output"
+      }
+    ]
+  },
+  "limitations": "Anti-windup schemes need tuning and do not guarantee stability for all saturation levels in general; severe saturation still limits achievable performance.",
+  "references": [],
+  "difficulty": "beginner",
+  "keywords": [
+    "actuator saturation",
+    "PID",
+    "anti-windup",
+    "back-calculation"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

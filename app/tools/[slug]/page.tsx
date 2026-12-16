@@ -41,7 +41,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             <div><dt className="text-xs uppercase text-fg-subtle">Domain</dt><dd>{t.domain}</dd></div>
             <div><dt className="text-xs uppercase text-fg-subtle">Maintenance</dt><dd>{t.maintenance}</dd></div>
           </dl>
-          {links.length > 0 && <Section title="Official links"><ul className="flex flex-wrap gap-3">{links.map(([l, u]) => <li key={l}><a href={u} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm text-accent hover:underline">{l}<ExternalLink className="h-3 w-3" aria-hidden /></a></li>)}</ul></Section>}
+          {links.length > 0 && <Section title="Official links"><ul className="flex flex-wrap gap-3">{links.map(([l, u]) => <li key={l}><a href={u} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">{l}<ExternalLink className="h-3 w-3" aria-hidden /></a></li>)}</ul></Section>}
           <Section title="Applicable disciplines"><EntityChips items={disciplines} /></Section>
           {t.verificationNotes && <p className="text-xs text-fg-subtle">Verification: {t.verificationNotes}</p>}
         </div>

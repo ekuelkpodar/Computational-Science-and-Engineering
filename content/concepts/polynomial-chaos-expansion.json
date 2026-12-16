@@ -1,0 +1,77 @@
+{
+  "id": "concept-polynomial-chaos-expansion",
+  "slug": "polynomial-chaos-expansion",
+  "name": "Polynomial chaos expansion",
+  "aliases": [
+    "PCE",
+    "Generalized polynomial chaos"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-uncertainty-quantification"
+  ],
+  "plainDefinition": "A way of writing a simulation's uncertain output as a sum of special polynomials of the random inputs, so that its mean, spread and sensitivities can be read off almost for free.",
+  "scientificDefinition": "A polynomial chaos expansion represents a square-integrable random output as Q(ξ) ≈ Σ_{α∈A} c_α Ψ_α(ξ), where Ψ_α are multivariate polynomials orthonormal with respect to the input distribution (Hermite for Gaussian, Legendre for uniform, per the Wiener–Askey scheme); coefficients are obtained by Galerkin projection, quadrature or regression.",
+  "purpose": "It provides a cheap surrogate of an expensive model from which moments, distributions and Sobol sensitivity indices follow analytically.",
+  "howItWorks": "Choose orthogonal polynomials matching each input distribution and a truncated index set (total degree or hyperbolic). Run the model at quadrature nodes, sparse-grid points or random/LHS samples, then compute coefficients by projection or least squares — sparse regression (lasso, LARS) handles many inputs. The mean is c₀, the variance is Σ_{α≠0} c_α², and Sobol indices are sums of squared coefficients for the relevant inputs.",
+  "whyItMatters": "For smooth input–output relationships it converges much faster than Monte Carlo, often requiring tens to hundreds of model runs instead of thousands.",
+  "example": "An uncertain Young's modulus and load in a beam model are represented with a degree-4 Legendre–Hermite PCE built from 50 simulations, giving the deflection's mean, variance and sensitivity to each input.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-energy",
+    "industry-civil-engineering"
+  ],
+  "relatedConceptIds": [
+    "concept-sobol-sensitivity-index",
+    "concept-surrogate-model",
+    "concept-gaussian-quadrature",
+    "concept-latin-hypercube-sampling"
+  ],
+  "methodIds": [
+    "method-uncertainty-quantification"
+  ],
+  "mathematicalRepresentation": {
+    "name": "PCE and moments",
+    "latex": "Q(\\boldsymbol\\xi) \\approx \\sum_{\\alpha \\in \\mathcal{A}} c_\\alpha \\Psi_\\alpha(\\boldsymbol\\xi), \\qquad \\mathbb{E}[Q] = c_0,\\ \\ \\mathrm{Var}[Q] = \\sum_{\\alpha \\ne 0} c_\\alpha^2",
+    "description": "Orthonormal polynomial expansion; statistics follow directly from coefficients.",
+    "variables": [
+      {
+        "symbol": "\\Psi_\\alpha",
+        "meaning": "orthonormal multivariate polynomials"
+      },
+      {
+        "symbol": "c_\\alpha",
+        "meaning": "expansion coefficients"
+      },
+      {
+        "symbol": "\\mathcal{A}",
+        "meaning": "multi-index set"
+      }
+    ]
+  },
+  "limitations": "The number of terms grows combinatorially with dimension and degree; accuracy is poor for discontinuous or highly nonlinear responses, and dependent inputs require transformations.",
+  "references": [
+    {
+      "title": "The Wiener–Askey polynomial chaos for stochastic differential equations",
+      "authors": [
+        "Dongbin Xiu",
+        "George Em Karniadakis"
+      ],
+      "year": 2002,
+      "type": "article",
+      "venue": "SIAM Journal on Scientific Computing",
+      "peerReviewed": true,
+      "doi": "10.1137/S1064827501387826"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "spectral UQ",
+    "surrogate",
+    "orthogonal polynomials",
+    "stochastic Galerkin"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

@@ -1,0 +1,91 @@
+{
+  "id": "concept-photonic-inverse-design",
+  "slug": "photonic-inverse-design",
+  "name": "Photonic inverse design",
+  "aliases": [
+    "Inverse design",
+    "Topology optimization in photonics",
+    "Adjoint optimization"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-photonics",
+    "discipline-computational-electromagnetics"
+  ],
+  "plainDefinition": "Letting a computer invent the shape of an optical device: you specify what the device should do with light, and an optimization algorithm adjusts the material layout until the simulated device performs that function.",
+  "scientificDefinition": "Photonic inverse design is the computational optimization of a device's permittivity distribution (density-based topology optimization, level-set boundaries or parametrized shapes) to maximize a figure of merit computed from electromagnetic simulations, using adjoint sensitivity analysis to obtain gradients with respect to all design variables from one forward and one adjoint solve, plus filtering, projection and constraints to enforce fabricability.",
+  "purpose": "It produces compact, high-performance devices — splitters, mode converters, wavelength demultiplexers, metasurfaces — with footprints and functionalities beyond intuitive designs.",
+  "howItWorks": "The design region is discretized into pixels or voxels with continuous densities between two materials. FDTD or FDFD simulations evaluate objectives such as modal transmission at target wavelengths. The adjoint method yields gradients by combining forward and adjoint fields, and gradient-based optimizers (L-BFGS, MMA, Adam) update the design. Density filters and projection with increasing steepness drive designs to binary, manufacturable layouts with minimum feature sizes; robustness to fabrication variations is included through multi-corner (eroded/dilated) optimization. Differentiable solvers and neural surrogates accelerate the process.",
+  "whyItMatters": "Inverse-designed components have been fabricated in commercial silicon photonics processes, and the approach is spreading to metasurface optics and nonlinear devices.",
+  "example": "An inverse-designed wavelength demultiplexer occupying only a few square micrometers routes 1300 nm and 1550 nm light to different output waveguides, a function that conventional designs achieve in much larger footprints.",
+  "industryIds": [
+    "industry-telecommunications",
+    "industry-semiconductor-manufacturing",
+    "industry-data-centers",
+    "industry-quantum-technology"
+  ],
+  "relatedConceptIds": [
+    "concept-adjoint-state-method",
+    "concept-level-set-method",
+    "concept-yee-lattice",
+    "concept-photonic-crystal"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-inverse-problems",
+    "method-numerical-methods",
+    "method-scientific-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Adjoint gradient for permittivity optimization",
+    "latex": "\\max_{\\varepsilon(\\mathbf{r})} F(\\mathbf{E}), \\quad \\frac{\\partial F}{\\partial \\varepsilon(\\mathbf{r})} = \\mathrm{Re}\\left\\{ \\omega^2 \\mu_0\\, \\mathbf{E}(\\mathbf{r}) \\cdot \\mathbf{E}^{adj}(\\mathbf{r}) \\right\\}",
+    "description": "Up to a sign convention, the sensitivity of the objective to local permittivity is given by the product of forward and adjoint fields.",
+    "variables": [
+      {
+        "symbol": "F",
+        "meaning": "figure of merit"
+      },
+      {
+        "symbol": "\\varepsilon(\\mathbf{r})",
+        "meaning": "permittivity distribution"
+      },
+      {
+        "symbol": "\\mathbf{E}",
+        "meaning": "forward field"
+      },
+      {
+        "symbol": "\\mathbf{E}^{adj}",
+        "meaning": "adjoint field driven by ∂F/∂E"
+      }
+    ]
+  },
+  "limitations": "Optimization is nonconvex and converges to local optima, designs may be sensitive to fabrication errors, and 3D large-area optimization remains computationally expensive.",
+  "references": [
+    {
+      "title": "Inverse design in nanophotonics",
+      "authors": [
+        "Sean Molesky",
+        "Zin Lin",
+        "Alexander Y. Piggott",
+        "Weiliang Jin",
+        "Jelena Vučković",
+        "Alejandro W. Rodriguez"
+      ],
+      "year": 2018,
+      "type": "article",
+      "venue": "Nature Photonics",
+      "peerReviewed": true,
+      "doi": "10.1038/s41566-018-0246-9"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "topology optimization",
+    "adjoint method",
+    "nanophotonics",
+    "silicon photonics"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

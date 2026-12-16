@@ -1,0 +1,62 @@
+{
+  "id": "concept-autocorrelation-function",
+  "slug": "autocorrelation-function",
+  "name": "Autocorrelation function",
+  "aliases": [
+    "ACF",
+    "Serial correlation"
+  ],
+  "conceptType": "quantity",
+  "parentDisciplineIds": [
+    "discipline-computational-time-series-analysis",
+    "discipline-spatial-statistics"
+  ],
+  "plainDefinition": "A measure of how similar a series is to a shifted copy of itself, showing how strongly today's value relates to values one, two or more steps earlier.",
+  "scientificDefinition": "For a weakly stationary process, the autocorrelation function is ρ(k) = γ(k)/γ(0) with autocovariance γ(k) = Cov(X_t, X_{t+k}); the sample ACF estimates it, and the partial autocorrelation function measures correlation at lag k after removing intermediate lags. By the Wiener–Khinchin theorem, the autocovariance is the Fourier transform of the spectral density.",
+  "purpose": "ACF and PACF plots guide ARIMA model identification, check residuals for remaining structure and reveal seasonality and memory.",
+  "howItWorks": "Compute sample autocorrelations for lags up to a chosen maximum (efficiently via FFT), plot them with approximate confidence bands ±1.96/√n, and inspect patterns: slowly decaying ACF suggests nonstationarity or long memory, a PACF cutting off after lag p suggests AR(p), an ACF cutting off after lag q suggests MA(q). Ljung–Box tests aggregate residual autocorrelations.",
+  "whyItMatters": "Ignoring autocorrelation makes standard errors too small and tests too optimistic, so measuring it is a prerequisite for valid inference on temporal data.",
+  "example": "Hourly electricity demand shows strong autocorrelation at lag 24 and lag 168, revealing daily and weekly cycles that a forecasting model must capture.",
+  "industryIds": [
+    "industry-electricity",
+    "industry-financial-services",
+    "industry-weather-forecasting"
+  ],
+  "relatedConceptIds": [
+    "concept-arima-model",
+    "concept-spectral-density",
+    "concept-stationary-process",
+    "concept-spatial-autocorrelation"
+  ],
+  "methodIds": [
+    "method-time-series-modeling",
+    "method-signal-processing"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Autocorrelation at lag k",
+    "latex": "\\rho(k) = \\frac{\\mathrm{Cov}(X_t, X_{t+k})}{\\mathrm{Var}(X_t)}",
+    "description": "Normalized autocovariance of a stationary process as a function of lag.",
+    "variables": [
+      {
+        "symbol": "k",
+        "meaning": "lag"
+      },
+      {
+        "symbol": "X_t",
+        "meaning": "process value at time t"
+      }
+    ]
+  },
+  "limitations": "Sample ACFs are noisy and biased for short series, and assume stationarity; trends and seasonality must be removed first, and ACF captures only linear dependence.",
+  "references": [],
+  "difficulty": "beginner",
+  "keywords": [
+    "autocovariance",
+    "lag",
+    "PACF",
+    "correlogram"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

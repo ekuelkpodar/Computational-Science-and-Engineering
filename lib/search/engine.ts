@@ -6,7 +6,7 @@ import { expandQuery, STOPWORDS } from "./synonyms";
 export function createIndex(docs: SearchDoc[]) {
   const ms = new MiniSearch<SearchDoc>({
     fields: ["n", "a", "k", "s", "x"],
-    storeFields: ["id", "t", "n", "s", "u", "f"],
+    storeFields: ["id", "t", "n", "s", "u", "f", "a"],
     processTerm: (term) => {
       const t = term.toLowerCase();
       return STOPWORDS.has(t) ? null : t;
@@ -31,10 +31,13 @@ export function runSearch(ms: MiniSearch<SearchDoc>, q: string, opts: { types?: 
       else scores.set(r.id as string, { ...r, score: r.score * 0.35 });
     }
   }
-  let hits = [...scores.values()].map((r) => ({ id: r.id as string, t: r.t, n: r.n, s: r.s, u: r.u, f: r.f, score: r.score, terms: r.terms })) as Hit[];
+  let hits = [...scores.values()].map((r) => ({ id: r.id as string, t: r.t, n: r.n, s: r.s, u: r.u, f: r.f, a: r.a, score: r.score, terms: r.terms })) as Hit[];
   // Exact name / acronym matches first.
   const ql = q.trim().toLowerCase();
-  for (const h of hits) if (h.n.toLowerCase() === ql) h.score *= 3;
+  for (const h of hits) {
+    const aliases = ((h as Hit & { a?: string }).a ?? "").toLowerCase().split("|").map((x) => x.trim());
+    if (h.n.toLowerCase() === ql || (ql.length > 1 && aliases.includes(ql))) h.score *= 3;
+  }
   if (opts.types?.length) hits = hits.filter((h) => opts.types!.includes(h.t));
   if (opts.facets) {
     for (const [k, v] of Object.entries(opts.facets)) {

@@ -1,0 +1,69 @@
+{
+  "id": "concept-reporting-delay-nowcasting",
+  "slug": "reporting-delay-nowcasting",
+  "name": "Reporting delay nowcasting",
+  "aliases": [
+    "Right-truncation adjustment",
+    "Backcasting of incidence"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-epidemiological-surveillance",
+    "discipline-computational-epidemiology"
+  ],
+  "plainDefinition": "Estimating how many cases have really occurred in the last few days, given that reports keep trickling in for weeks and recent days always look artificially low.",
+  "scientificDefinition": "Estimation of the eventual total counts for recent time points from a partially observed reporting triangle, by modeling the delay distribution between event and report (often with Bayesian hierarchical, survival or Dirichlet-multinomial models, allowing time-varying and weekday-dependent delays) and inflating observed counts by the estimated reporting probability.",
+  "purpose": "To give decision-makers an undistorted view of the current epidemic trajectory and to avoid spurious apparent declines at the data edge.",
+  "howItWorks": "Historical event-date and report-date pairs populate a triangle whose rows are event dates and columns delays; the delay distribution is estimated from completed rows; recent rows are completed by predicting unreported counts with credible intervals. Estimates are revised as data accumulate, and the delay distribution itself can shift during surges.",
+  "whyItMatters": "Raw recent counts always decline because of incomplete reporting, and mistaking this artifact for a real downturn has repeatedly misled epidemic assessments.",
+  "example": "An apparent 40% drop in cases over the past five days disappears once nowcasting accounts for reports that have not yet arrived for those days.",
+  "industryIds": [
+    "industry-public-health",
+    "industry-government"
+  ],
+  "relatedConceptIds": [
+    "concept-effective-reproduction-number",
+    "concept-cusum-chart",
+    "concept-nowcasting",
+    "concept-syndromic-surveillance"
+  ],
+  "methodIds": [
+    "method-statistical-inference",
+    "method-time-series-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Expected reported count",
+    "latex": "\\mathbb{E}[n_{t,d}] = \\lambda_t\\, p_d, \\qquad \\hat{N}_t = \\frac{\\sum_{d \\le D_t} n_{t,d}}{\\sum_{d \\le D_t} p_d}",
+    "description": "Counts reported at delay d from event date t are the eventual total times the delay probability; observed partial counts are inflated by the cumulated reporting probability.",
+    "variables": [
+      {
+        "symbol": "n_{t,d}",
+        "meaning": "cases with event date t reported after delay d"
+      },
+      {
+        "symbol": "\\lambda_t",
+        "meaning": "eventual total for date t"
+      },
+      {
+        "symbol": "p_d",
+        "meaning": "probability of delay d"
+      },
+      {
+        "symbol": "D_t",
+        "meaning": "delay observed so far for date t"
+      }
+    ]
+  },
+  "limitations": "Assumes the delay distribution is stable or its changes are modeled; during surges laboratories and agencies slow down, which breaks that assumption exactly when nowcasts matter most, and uncertainty grows sharply for the most recent days.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "reporting triangle",
+    "right truncation",
+    "real-time estimation",
+    "data revision"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

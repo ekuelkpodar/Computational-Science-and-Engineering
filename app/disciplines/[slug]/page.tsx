@@ -88,7 +88,7 @@ export default async function DisciplinePage({ params }: { params: Promise<{ slu
           </div>
           <Section title="How to begin learning">
             <ul className="space-y-1.5 text-sm">{d.learningResources.map((r) => (
-              <li key={r.title} className="text-fg-muted"><Badge tone="muted" className="mr-2">{r.type}</Badge>{r.url ? <a href={r.url} className="text-accent hover:underline" target="_blank" rel="noopener noreferrer">{r.title}</a> : <span className="text-fg">{r.title}</span>}{r.authors?.length ? ` — ${r.authors.join(", ")}` : ""}{r.provider ? ` · ${r.provider}` : ""}</li>
+              <li key={r.title} className="text-fg-muted"><Badge tone="muted" className="mr-2">{r.type}</Badge>{r.url ? <a href={r.url} className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent" target="_blank" rel="noopener noreferrer">{r.title}</a> : <span className="text-fg">{r.title}</span>}{r.authors?.length ? ` — ${r.authors.join(", ")}` : ""}{r.provider ? ` · ${r.provider}` : ""}</li>
             ))}</ul>
           </Section>
         </div>
@@ -106,7 +106,7 @@ export default async function DisciplinePage({ params }: { params: Promise<{ slu
               <div className="mt-3 space-y-2 border-t border-border pt-3 text-sm text-fg-muted">
                 <p><strong className="text-fg">Why it matters:</strong> {c.whyItMatters}</p>
                 <p><strong className="text-fg">Example:</strong> {c.example}</p>
-                <Link href={`/concepts/${c.slug}`} className="inline-block text-accent hover:underline">Open concept page →</Link>
+                <Link href={`/concepts/${c.slug}`} className="inline-block text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">Open concept page →</Link>
               </div>
             </details>
           ))}
@@ -187,7 +187,7 @@ export default async function DisciplinePage({ params }: { params: Promise<{ slu
         <div className="space-y-6">
           <ul className="grid gap-3 md:grid-cols-2">{related.map((r) => (
             <li key={r.id} className="rounded-xl border border-border bg-surface p-4"><Link href={r.href} className="font-medium hover:text-accent">{r.name}</Link><p className="mt-1 text-sm text-fg-muted">{relExpl.get(r.id)}</p>
-              <Link href={`/compare?d=${d.slug},${r.href.split("/").pop()}`} className="mt-2 inline-block text-xs text-accent hover:underline">Compare side by side →</Link></li>
+              <Link href={`/compare?d=${d.slug},${r.href.split("/").pop()}`} className="mt-2 inline-block text-xs text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">Compare side by side →</Link></li>
           ))}</ul>
           <Section title="Also listed in categories"><EntityChips items={categories} /></Section>
           {principles.length > 0 && <Section title="Universal principles in this field"><EntityChips items={principles} /></Section>}

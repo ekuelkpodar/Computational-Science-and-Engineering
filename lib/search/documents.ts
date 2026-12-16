@@ -25,7 +25,7 @@ export function buildSearchDocs(kb: KnowledgeBase): SearchDoc[] {
   for (const c of kb.categories) docs.push({ id: c.id, t: "category", n: c.name, s: clip(c.definition), a: "", k: c.keywords.join(" "), x: c.applications.join(" "), u: hrefFor(c.id), f: { g: c.groupId, c: c.id, m: c.methodIds, i: c.industryIds } });
   for (const d of kb.disciplines)
     docs.push({
-      id: d.id, t: "discipline", n: d.name, s: clip(d.summary), a: [d.acronym, ...d.aliases].filter(Boolean).join(" "), k: d.keywords.join(" "),
+      id: d.id, t: "discipline", n: d.name, s: clip(d.summary), a: [d.acronym, ...d.aliases].filter(Boolean).join(" | "), k: d.keywords.join(" "),
       x: [...d.uses, ...d.problemsSolved, ...d.algorithms, ...d.equations.map((e) => e.name)].join(" "), u: hrefFor(d.id),
       f: { g: d.groupId, c: d.primaryCategoryId, i: d.industries.map((i) => i.id), d: d.difficulty, m: d.methodIds, mt: d.mathematicalFoundationIds, at: "discipline" },
     });

@@ -1,0 +1,68 @@
+{
+  "id": "concept-chroma-feature",
+  "slug": "chroma-feature",
+  "name": "Chroma feature",
+  "aliases": [
+    "Chromagram",
+    "Pitch class profile"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-musicology"
+  ],
+  "plainDefinition": "A summary of a moment of music showing how much of each of the 12 musical notes (C, C#, D, … B) is sounding, ignoring which octave they are in.",
+  "scientificDefinition": "Chroma features project a time–frequency representation of audio onto 12 pitch classes by summing spectral energy at frequencies whose pitches differ by octaves, yielding a 12-dimensional vector per frame that is robust to timbre and largely captures harmony; variants include CQT-based, normalized and deep-learned chroma.",
+  "purpose": "To represent harmonic and melodic content of recorded music for tasks such as chord recognition, key estimation, cover-song detection and audio-to-score alignment.",
+  "howItWorks": "Compute a short-time Fourier or constant-Q transform; map each frequency bin to a pitch via its log-frequency, then fold all octaves of the same pitch class together; normalize per frame. The sequence of vectors forms a chromagram.",
+  "whyItMatters": "It is one of the most widely used mid-level features in music information retrieval because it bridges audio signals and music-theoretic concepts.",
+  "example": "A C-major chord produces high chroma values at C, E and G regardless of whether it is played on piano or guitar.",
+  "industryIds": [
+    "industry-media-and-entertainment"
+  ],
+  "relatedConceptIds": [
+    "concept-short-time-fourier-transform",
+    "concept-pitch-class-set",
+    "concept-dynamic-time-warping"
+  ],
+  "methodIds": [
+    "method-signal-processing",
+    "method-machine-learning"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Chroma projection",
+    "latex": "C(t, c) = \\sum_{k:\\, p(k) \\bmod 12 = c} |X(t, k)|^2, \\quad p(k) = 69 + 12 \\log_2\\!\\frac{f_k}{440\\,\\text{Hz}}",
+    "description": "Energy of all frequency bins k whose MIDI pitch p(k) falls into pitch class c at frame t.",
+    "variables": [
+      {
+        "symbol": "X(t,k)",
+        "meaning": "time–frequency transform"
+      },
+      {
+        "symbol": "c",
+        "meaning": "pitch class 0–11"
+      }
+    ]
+  },
+  "limitations": "Discards octave and timbre information; harmonics leak energy into other pitch classes; tuning deviations require compensation.",
+  "references": [
+    {
+      "title": "Fundamentals of Music Processing",
+      "authors": [
+        "Meinard Müller"
+      ],
+      "year": 2015,
+      "type": "book",
+      "publisher": "Springer"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "music information retrieval",
+    "harmony",
+    "chromagram",
+    "audio features"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

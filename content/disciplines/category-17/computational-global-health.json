@@ -1,0 +1,279 @@
+{
+  "id": "discipline-computational-global-health",
+  "slug": "computational-global-health",
+  "name": "Computational global health",
+  "aliases": [
+    "Global health modeling",
+    "International health analytics"
+  ],
+  "primaryCategoryId": "category-17",
+  "categoryIds": [
+    "category-17"
+  ],
+  "summary": "Computational global health models disease burden, intervention impact and health-system capacity in low- and middle-income settings where data are sparse and resources are tightly constrained.",
+  "beginnerExplanation": "Many of the world’s biggest health problems — malaria, tuberculosis, HIV, child malnutrition, lack of vaccination — are concentrated in countries where health records are incomplete and budgets are small. Computational global health works with whatever data exist: household surveys, satellite images, sparse case reports, and sometimes mobile-phone movement data. It estimates how many people are affected and where, predicts what would happen if bed nets or vaccines were distributed more widely, and helps funders decide how to spend limited money for the greatest health gain. Honesty about uncertainty is essential, because decisions rest on estimates rather than counts.",
+  "technicalExplanation": "Burden estimation relies on model-based geostatistics: household survey clusters with GPS coordinates are combined with environmental and socioeconomic covariates through Gaussian-process or stochastic-partial-differential-equation spatial models (fitted with INLA or MCMC) to produce continuous prevalence surfaces with uncertainty, as used in malaria and child-mortality mapping. Transmission models for malaria (e.g. Ross–Macdonald and its descendants, with vectorial capacity and entomological inoculation rate), tuberculosis (with latency and treatment compartments) and HIV (with risk-group structure and treatment cascades) are calibrated to surveys and program data. Intervention impact and cost-effectiveness combine these with coverage data and unit costs, often through league tables and mathematical programming for resource allocation under budget constraints. Verbal autopsy algorithms assign causes of death where vital registration is incomplete. Mobile-phone call-detail records and satellite-derived settlement layers support mobility and denominator estimation. Methodological concerns include sparse and biased data, reliance on covariates that may not transport, and the governance and equity questions raised by externally produced estimates for sovereign health systems.",
+  "studies": "Disease burden, transmission and intervention impact in resource-limited settings, including spatial estimation from surveys, program evaluation and allocation of constrained health budgets.",
+  "uses": [
+    "Mapping malaria, HIV or child-mortality prevalence from georeferenced surveys",
+    "Modeling impact of bed nets, mass drug administration or vaccination campaigns",
+    "Allocating donor funds across diseases and districts under budget limits",
+    "Estimating causes of death from verbal autopsy interviews",
+    "Estimating populations and access from satellite and mobility data"
+  ],
+  "problemsSolved": [
+    "Absent or incomplete vital registration and surveillance",
+    "Uncertainty about where unserved populations live",
+    "Choosing among interventions with very different costs per life saved",
+    "Measuring coverage and impact of campaigns without routine data systems"
+  ],
+  "buildIdeas": [
+    "A model-based geostatistical prevalence map from public DHS cluster data with environmental covariates",
+    "A Ross–Macdonald malaria transmission model exploring the effect of bed-net coverage on the reproduction number",
+    "A knapsack-style allocation model distributing a fixed budget across interventions by cost per DALY averted"
+  ],
+  "inputs": [
+    "Household survey data with cluster coordinates",
+    "Routine program and campaign coverage data",
+    "Satellite-derived environmental and settlement layers",
+    "Unit cost data and verbal autopsy interviews"
+  ],
+  "outputs": [
+    "Prevalence and incidence surfaces with uncertainty",
+    "Projected intervention impact",
+    "Optimized allocation plans",
+    "Cause-of-death distributions"
+  ],
+  "howItWorks": {
+    "inputs": "Surveys, program records, satellite layers and cost data are assembled for data-sparse settings.",
+    "model": "Spatial Gaussian-process models, vector-borne and chronic-infection transmission models and constrained allocation models represent burden and intervention effects.",
+    "processing": "Spatial models are fitted with Bayesian methods, transmission models calibrated to surveys and programs, and allocation problems solved under budget constraints.",
+    "outputs": "Outputs are maps, impact projections and prioritized plans with explicit uncertainty for ministries and funders."
+  },
+  "conceptIds": [
+    "concept-model-based-geostatistics",
+    "concept-vectorial-capacity",
+    "concept-disability-adjusted-life-year",
+    "concept-verbal-autopsy",
+    "concept-kriging",
+    "concept-incremental-cost-effectiveness-ratio"
+  ],
+  "mathematicalFoundationIds": [
+    "math-bayesian-statistics",
+    "math-statistics",
+    "math-ordinary-differential-equations",
+    "math-optimization-theory",
+    "math-probability-theory"
+  ],
+  "algorithms": [
+    "Integrated nested Laplace approximation (INLA) for spatial models",
+    "Stochastic partial differential equation approach to Gaussian fields",
+    "Markov chain Monte Carlo calibration of transmission models",
+    "Integer programming for budget allocation",
+    "Probabilistic cause-of-death assignment from verbal autopsy symptoms"
+  ],
+  "models": [
+    "Model-based geostatistical prevalence models",
+    "Ross–Macdonald and extended malaria models",
+    "Tuberculosis and HIV compartmental models with care cascades",
+    "Resource-allocation optimization models"
+  ],
+  "methodIds": [
+    "method-spatial-modeling",
+    "method-statistical-inference",
+    "method-differential-equations",
+    "method-mathematical-optimization",
+    "method-uncertainty-quantification"
+  ],
+  "industries": [
+    {
+      "id": "industry-public-health",
+      "explanation": "National programs use maps and projections to target campaigns where they will avert most disease."
+    },
+    {
+      "id": "industry-government",
+      "explanation": "Ministries of health plan budgets and donor negotiations using modeled burden estimates."
+    },
+    {
+      "id": "industry-environmental-services",
+      "explanation": "Water, sanitation and vector-control programs are designed around environmental determinants of disease."
+    },
+    {
+      "id": "industry-pharmaceuticals",
+      "explanation": "Product-development partnerships use burden and impact models to prioritize candidate vaccines and drugs."
+    }
+  ],
+  "applications": [
+    "Malaria prevalence mapping and bed-net targeting",
+    "Tuberculosis case-finding strategy modeling",
+    "HIV treatment-cascade projections",
+    "Vaccination campaign microplanning"
+  ],
+  "toolIds": [
+    "tool-r",
+    "tool-stan",
+    "tool-geopandas",
+    "tool-rasterio",
+    "tool-google-earth-engine",
+    "tool-qgis",
+    "tool-or-tools"
+  ],
+  "datasets": [
+    "Demographic and Health Surveys (DHS) program data",
+    "Malaria Atlas Project data",
+    "WHO Global Health Observatory",
+    "WorldPop gridded population datasets"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-epidemiology",
+      "explanation": "Transmission models used in global health come from mathematical epidemiology."
+    },
+    {
+      "id": "discipline-computational-population-health",
+      "explanation": "Both estimate burden, but global health works with sparser data and tighter budget constraints."
+    },
+    {
+      "id": "discipline-computational-health-economics",
+      "explanation": "Allocation decisions rest on cost-effectiveness comparisons across interventions."
+    },
+    {
+      "id": "discipline-spatial-statistics",
+      "explanation": "Model-based geostatistics is the statistical backbone of prevalence mapping."
+    },
+    {
+      "id": "discipline-computational-remote-sensing",
+      "explanation": "Satellite imagery supplies environmental covariates and settlement maps used as model inputs."
+    },
+    {
+      "id": "discipline-computational-environmental-health",
+      "explanation": "Water, sanitation and air pollution exposures drive much of the burden studied here."
+    }
+  ],
+  "prerequisites": [
+    "Bayesian statistics",
+    "Spatial analysis and GIS",
+    "Epidemiology of major infectious diseases",
+    "R or Python"
+  ],
+  "prerequisiteIds": [
+    "math-bayesian-statistics",
+    "discipline-spatial-statistics"
+  ],
+  "limitations": [
+    "Estimates depend on covariates and model structure, and can differ substantially between modeling groups for the same country.",
+    "Surveys are infrequent and may miss mobile, conflict-affected or nomadic populations entirely.",
+    "Unit cost data are scarce and poorly transportable between settings.",
+    "Externally produced estimates can conflict with national data systems, creating governance and trust problems."
+  ],
+  "difficulty": "advanced",
+  "careers": [
+    "Global health modeler",
+    "Spatial epidemiologist",
+    "Monitoring and evaluation analyst",
+    "Health economist in international organizations"
+  ],
+  "computationalRequirements": "Spatial Bayesian models over national grids need substantial memory and hours of compute; transmission models are cheaper but calibration is iterative.",
+  "learningResources": [
+    {
+      "title": "Model-based Geostatistics",
+      "type": "book",
+      "authors": [
+        "Peter J. Diggle",
+        "Paulo J. Ribeiro Jr."
+      ]
+    },
+    {
+      "title": "The R-INLA project documentation",
+      "type": "documentation",
+      "provider": "R-INLA"
+    },
+    {
+      "title": "Disease Control Priorities",
+      "type": "website",
+      "provider": "Disease Control Priorities Network"
+    }
+  ],
+  "references": [
+    {
+      "title": "Model-based Geostatistics",
+      "authors": [
+        "Peter J. Diggle",
+        "Paulo J. Ribeiro Jr."
+      ],
+      "year": 2007,
+      "type": "book",
+      "publisher": "Springer"
+    },
+    {
+      "title": "The global distribution of clinical episodes of Plasmodium falciparum malaria",
+      "authors": [
+        "Robert W. Snow",
+        "Carlos A. Guerra",
+        "Abdisalan M. Noor",
+        "Simon I. Hay"
+      ],
+      "year": 2005,
+      "type": "article",
+      "venue": "Nature",
+      "doi": "10.1038/nature03342",
+      "peerReviewed": true
+    },
+    {
+      "title": "Ross, Macdonald, and a theory for the dynamics and control of mosquito-transmitted pathogens",
+      "authors": [
+        "David L. Smith",
+        "Katherine E. Battle",
+        "Simon I. Hay",
+        "F. Ellis McKenzie"
+      ],
+      "year": 2012,
+      "type": "review",
+      "venue": "PLoS Pathogens",
+      "doi": "10.1371/journal.ppat.1002588",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "Vectorial capacity",
+      "latex": "C = \\frac{m a^2 p^{n}}{-\\ln p}",
+      "description": "Expected number of infectious bites that would eventually arise from all the mosquitoes biting a single infectious person in one day.",
+      "variables": [
+        {
+          "symbol": "m",
+          "meaning": "mosquito density per person"
+        },
+        {
+          "symbol": "a",
+          "meaning": "daily biting rate on humans"
+        },
+        {
+          "symbol": "p",
+          "meaning": "daily mosquito survival probability"
+        },
+        {
+          "symbol": "n",
+          "meaning": "extrinsic incubation period in days"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-statistical",
+    "engine-propagation",
+    "engine-optimization",
+    "engine-uncertainty-quantification"
+  ],
+  "keywords": [
+    "global health",
+    "malaria",
+    "geostatistics",
+    "resource allocation",
+    "DALY",
+    "low-resource settings"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

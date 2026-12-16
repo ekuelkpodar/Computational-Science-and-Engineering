@@ -1,0 +1,280 @@
+{
+  "id": "discipline-computational-epidemiological-surveillance",
+  "slug": "computational-epidemiological-surveillance",
+  "name": "Computational epidemiological surveillance",
+  "aliases": [
+    "Digital disease surveillance",
+    "Biosurveillance",
+    "Outbreak detection"
+  ],
+  "primaryCategoryId": "category-17",
+  "categoryIds": [
+    "category-17"
+  ],
+  "summary": "Computational epidemiological surveillance applies statistical detection, nowcasting and novel data streams to spot unusual disease activity early and track it reliably over time.",
+  "beginnerExplanation": "Public health agencies watch for signs that something unusual is happening: more diarrhea cases than expected in a town, a cluster of pneumonia, a new pathogen appearing in sewage. Computational surveillance builds the alarm systems. Algorithms learn what a normal week looks like for each place and disease, allowing for seasons and holidays, and raise a flag when counts exceed what is expected. Because reports arrive late, other algorithms estimate what today’s true count probably is. Newer data sources — wastewater samples, pharmacy sales, emergency-department complaint text, genomic sequences — add earlier or broader signals.",
+  "technicalExplanation": "Aberration detection uses statistical process control (CUSUM, EWMA), regression-based expectation models such as the Farrington algorithm and its flexible successors that fit overdispersed Poisson or negative-binomial models with seasonality and trend while downweighting past outbreaks, and time-series methods (SARIMA, generalized additive models). Spatial and spatiotemporal clustering uses Kulldorff’s scan statistic with Monte Carlo inference over circular or elliptical windows and prospective space–time variants. Reporting delays require nowcasting of right-truncated counts via delay distributions estimated with Bayesian hierarchical or survival models. Syndromic surveillance applies natural-language processing and classification to chief-complaint text and over-the-counter sales. Wastewater-based epidemiology quantifies pathogen nucleic acids by digital PCR or sequencing, normalizing by flow and fecal-strength markers and correcting for catchment population. Genomic surveillance clusters sequences and estimates variant growth advantages. Key metrics are timeliness, sensitivity and specificity of detection and the false-alarm rate across many simultaneously monitored series, which demands multiple-testing control; all are affected by changes in testing behavior and laboratory capacity.",
+  "studies": "The detection, monitoring and interpretation of signals of disease activity in populations, including the statistical properties of alarm algorithms and the behavior of traditional and novel data streams.",
+  "uses": [
+    "Automated aberration detection across many diseases and districts",
+    "Space–time cluster detection for outbreak investigation",
+    "Nowcasting case counts affected by reporting delays",
+    "Wastewater monitoring of pathogen levels",
+    "Genomic surveillance of circulating variants"
+  ],
+  "problemsSolved": [
+    "Outbreaks recognized only after they are large",
+    "Reporting delays that make recent data look falsely reassuring",
+    "High false-alarm rates when hundreds of series are monitored at once",
+    "Under-ascertainment when testing policy changes"
+  ],
+  "buildIdeas": [
+    "A Farrington-style expectation model and alarm detector on a public weekly notifiable-disease series",
+    "A retrospective space–time scan statistic on simulated case locations with Monte Carlo significance",
+    "A nowcasting model that corrects a right-truncated reporting triangle"
+  ],
+  "inputs": [
+    "Notifiable disease case reports with onset and report dates",
+    "Emergency-department chief complaints and laboratory results",
+    "Wastewater sample measurements",
+    "Pathogen genomic sequences and metadata"
+  ],
+  "outputs": [
+    "Alarm signals with expected-count baselines",
+    "Detected spatial and temporal clusters",
+    "Nowcast estimates of recent incidence",
+    "Variant proportions and growth estimates"
+  ],
+  "howItWorks": {
+    "inputs": "Case reports, laboratory results, syndromic text, wastewater measurements and sequences arrive continuously with delays and gaps.",
+    "model": "Expectation models of baseline activity, scan statistics for clustering and delay models for reporting represent normal and aberrant behavior.",
+    "processing": "Baselines are fitted with seasonality and trend, observed counts compared against prediction intervals, clusters scanned and recent counts nowcast.",
+    "outputs": "Signals are triaged by epidemiologists, who investigate and either confirm an outbreak or document a data artifact."
+  },
+  "conceptIds": [
+    "concept-cusum-chart",
+    "concept-space-time-scan-statistic",
+    "concept-reporting-delay-nowcasting",
+    "concept-wastewater-based-epidemiology",
+    "concept-syndromic-surveillance",
+    "concept-effective-reproduction-number",
+    "concept-sensitivity-and-specificity"
+  ],
+  "mathematicalFoundationIds": [
+    "math-statistics",
+    "math-stochastic-processes",
+    "math-probability-theory",
+    "math-bayesian-statistics",
+    "math-combinatorics"
+  ],
+  "algorithms": [
+    "CUSUM and EWMA control charts",
+    "Farrington flexible outbreak detection",
+    "Kulldorff space–time scan statistic",
+    "SARIMA and generalized additive baseline models",
+    "Bayesian nowcasting of reporting triangles"
+  ],
+  "models": [
+    "Overdispersed Poisson and negative-binomial baseline models",
+    "Space–time cluster models",
+    "Delay-distribution models",
+    "Wastewater concentration-to-prevalence models"
+  ],
+  "methodIds": [
+    "method-time-series-modeling",
+    "method-spatial-modeling",
+    "method-statistical-inference",
+    "method-monte-carlo-simulation",
+    "method-signal-processing"
+  ],
+  "industries": [
+    {
+      "id": "industry-public-health",
+      "explanation": "Surveillance systems are the operational core of public health agencies’ early-warning function."
+    },
+    {
+      "id": "industry-government",
+      "explanation": "Governments require timely situational awareness for emergency response and international reporting obligations."
+    },
+    {
+      "id": "industry-water-and-wastewater",
+      "explanation": "Utilities partner with health agencies to collect and interpret wastewater samples."
+    },
+    {
+      "id": "industry-hospitals",
+      "explanation": "Emergency departments contribute syndromic data and receive alerts affecting their preparedness."
+    }
+  ],
+  "applications": [
+    "Notifiable disease aberration detection",
+    "Wastewater pathogen monitoring programs",
+    "Syndromic surveillance of emergency-department visits",
+    "SARS-CoV-2 and influenza variant tracking"
+  ],
+  "toolIds": [
+    "tool-r",
+    "tool-statsmodels",
+    "tool-prophet",
+    "tool-sktime",
+    "tool-geopandas",
+    "tool-pysal",
+    "tool-duckdb"
+  ],
+  "datasets": [
+    "WHO and national notifiable disease surveillance series",
+    "US National Syndromic Surveillance Program data (restricted)",
+    "Public wastewater surveillance dashboards",
+    "GISAID and Nextstrain sequence data (registration required)"
+  ],
+  "relatedDisciplines": [
+    {
+      "id": "discipline-computational-epidemiology",
+      "explanation": "Transmission models interpret surveillance signals and surveillance data calibrate those models."
+    },
+    {
+      "id": "discipline-public-health-informatics",
+      "explanation": "Informatics provides the reporting standards and data pipelines surveillance depends on."
+    },
+    {
+      "id": "discipline-computational-time-series-analysis",
+      "explanation": "Baseline modeling and anomaly detection are time-series problems."
+    },
+    {
+      "id": "discipline-computational-diagnostics",
+      "explanation": "Case definitions and test characteristics determine what the surveillance signal actually measures."
+    },
+    {
+      "id": "discipline-spatial-statistics",
+      "explanation": "Cluster detection and disease mapping use spatial statistical theory."
+    },
+    {
+      "id": "discipline-computational-global-health",
+      "explanation": "Surveillance in low-resource settings must work with sparse and delayed data."
+    }
+  ],
+  "prerequisites": [
+    "Statistics and time-series analysis",
+    "Epidemiological surveillance concepts",
+    "Spatial analysis basics",
+    "R or Python"
+  ],
+  "prerequisiteIds": [
+    "math-statistics",
+    "discipline-computational-time-series-analysis"
+  ],
+  "limitations": [
+    "Alarm thresholds trade timeliness against false alarms, and investigating false signals consumes scarce epidemiologist time.",
+    "Novel data streams such as search queries and wastewater lack stable relationships to case counts and need continual recalibration.",
+    "Changes in testing, coding or reporting systems generate artifactual signals indistinguishable from real events without local knowledge.",
+    "Surveillance of small areas and rare diseases is statistically underpowered."
+  ],
+  "difficulty": "intermediate",
+  "careers": [
+    "Surveillance epidemiologist",
+    "Public health data scientist",
+    "Biosurveillance analyst",
+    "Informatics specialist at a health agency"
+  ],
+  "computationalRequirements": "Routine detection across thousands of series runs on modest servers; scan statistics with many Monte Carlo replications and genomic analyses need more compute.",
+  "learningResources": [
+    {
+      "title": "Statistical Methods in Spatial Epidemiology",
+      "type": "book",
+      "authors": [
+        "Andrew B. Lawson"
+      ]
+    },
+    {
+      "title": "Principles of Epidemiology in Public Health Practice",
+      "type": "course",
+      "provider": "US Centers for Disease Control and Prevention"
+    },
+    {
+      "title": "surveillance R package documentation",
+      "type": "documentation",
+      "provider": "CRAN"
+    }
+  ],
+  "references": [
+    {
+      "title": "A statistical algorithm for the early detection of outbreaks of infectious disease",
+      "authors": [
+        "C. P. Farrington",
+        "N. J. Andrews",
+        "A. D. Beale",
+        "M. A. Catchpole"
+      ],
+      "year": 1996,
+      "type": "article",
+      "venue": "Journal of the Royal Statistical Society: Series A",
+      "doi": "10.2307/2983331",
+      "peerReviewed": true
+    },
+    {
+      "title": "A spatial scan statistic",
+      "authors": [
+        "Martin Kulldorff"
+      ],
+      "year": 1997,
+      "type": "article",
+      "venue": "Communications in Statistics - Theory and Methods",
+      "doi": "10.1080/03610929708831995",
+      "peerReviewed": true
+    },
+    {
+      "title": "Monitoring Count Time Series in R: Aberration Detection in Public Health Surveillance",
+      "authors": [
+        "Maëlle Salmon",
+        "Dirk Schumacher",
+        "Michael Höhle"
+      ],
+      "year": 2016,
+      "type": "article",
+      "venue": "Journal of Statistical Software",
+      "doi": "10.18637/jss.v070.i10",
+      "peerReviewed": true
+    }
+  ],
+  "equations": [
+    {
+      "name": "CUSUM statistic for count surveillance",
+      "latex": "C_t = \\max\\left(0,\\; C_{t-1} + \\frac{y_t - \\mu_0 - k}{\\sigma}\\right)",
+      "description": "Cumulative sum of standardized excesses above an allowance k; an alarm is raised when it crosses a control limit.",
+      "variables": [
+        {
+          "symbol": "y_t",
+          "meaning": "observed count at time t"
+        },
+        {
+          "symbol": "\\mu_0",
+          "meaning": "expected count under normal conditions"
+        },
+        {
+          "symbol": "k",
+          "meaning": "allowance (reference value)"
+        },
+        {
+          "symbol": "\\sigma",
+          "meaning": "standard deviation of the count"
+        }
+      ]
+    }
+  ],
+  "engineIds": [
+    "engine-statistical",
+    "engine-pattern-discovery",
+    "engine-probability",
+    "engine-propagation"
+  ],
+  "keywords": [
+    "outbreak detection",
+    "CUSUM",
+    "scan statistic",
+    "nowcasting",
+    "wastewater",
+    "syndromic surveillance"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

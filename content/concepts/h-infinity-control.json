@@ -1,0 +1,87 @@
+{
+  "id": "concept-h-infinity-control",
+  "slug": "h-infinity-control",
+  "name": "H-infinity control",
+  "aliases": [
+    "H∞ control",
+    "Robust control",
+    "Mixed-sensitivity design"
+  ],
+  "conceptType": "technique",
+  "parentDisciplineIds": [
+    "discipline-computational-control-engineering"
+  ],
+  "plainDefinition": "A controller design method that guarantees good performance even when the model of the system is imperfect, by minimizing the worst-case amplification of disturbances and errors.",
+  "scientificDefinition": "H∞ control synthesizes a controller K that internally stabilizes a generalized plant P and minimizes (or bounds below γ) the H∞ norm of the closed-loop transfer function from exogenous inputs w to performance outputs z, ‖F_l(P,K)‖∞ = sup_ω σ̄(T_zw(jω)); weighted mixed-sensitivity formulations shape sensitivity and complementary sensitivity, and the problem is solved via two algebraic Riccati equations (Doyle–Glover–Khargonekar–Francis) or linear matrix inequalities.",
+  "purpose": "It provides a systematic framework for robust multivariable control with guaranteed stability margins against model uncertainty, used in aerospace, automotive and precision mechatronics.",
+  "howItWorks": "Engineers build a generalized plant with frequency-dependent weights on sensitivity, control effort and complementary sensitivity, then use γ-iteration with Riccati solvers or LMI solvers to find a controller of the same order as the weighted plant. Structured uncertainty is handled by μ-analysis and D–K iteration, and fixed-structure H∞ synthesis uses nonsmooth optimization to tune PID or low-order controllers. Controller order reduction (balanced truncation) and discretization precede implementation.",
+  "whyItMatters": "Many flight-control, active vibration and hard-disk drive servo designs rely on H∞ methods.",
+  "example": "A mixed-sensitivity H∞ design for a flexible robot arm achieves a sensitivity peak below 6 dB while keeping the controller bandwidth below the first resonance mode.",
+  "industryIds": [
+    "industry-aerospace",
+    "industry-automotive",
+    "industry-robotics",
+    "industry-electronics"
+  ],
+  "relatedConceptIds": [
+    "concept-linear-quadratic-regulator",
+    "concept-gain-and-phase-margins",
+    "concept-state-space-representation",
+    "concept-transfer-function"
+  ],
+  "methodIds": [
+    "method-control-theory",
+    "method-mathematical-optimization",
+    "method-linear-algebra"
+  ],
+  "mathematicalRepresentation": {
+    "name": "H∞ synthesis problem",
+    "latex": "\\min_{K \\text{ stabilizing}} \\; \\| F_l(P, K) \\|_{\\infty}, \\qquad \\|T\\|_{\\infty} = \\sup_{\\omega} \\bar{\\sigma}\\big(T(j\\omega)\\big)",
+    "description": "Find a stabilizing controller minimizing the peak singular value of the closed-loop transfer from disturbances to performance outputs.",
+    "variables": [
+      {
+        "symbol": "K",
+        "meaning": "controller"
+      },
+      {
+        "symbol": "P",
+        "meaning": "generalized plant including weights"
+      },
+      {
+        "symbol": "F_l(P,K)",
+        "meaning": "lower linear fractional transformation (closed loop)"
+      },
+      {
+        "symbol": "\\bar{\\sigma}",
+        "meaning": "largest singular value"
+      }
+    ]
+  },
+  "limitations": "Results depend heavily on weight selection, full-order controllers can be high order, and conservatism arises when uncertainty structure is ignored.",
+  "references": [
+    {
+      "title": "State-space solutions to standard H2 and H∞ control problems",
+      "authors": [
+        "John C. Doyle",
+        "Keith Glover",
+        "Pramod P. Khargonekar",
+        "Bruce A. Francis"
+      ],
+      "year": 1989,
+      "type": "article",
+      "venue": "IEEE Transactions on Automatic Control",
+      "peerReviewed": true,
+      "doi": "10.1109/9.29425"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "robust control",
+    "Riccati equations",
+    "LMI",
+    "loop shaping"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

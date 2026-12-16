@@ -110,7 +110,7 @@ test.describe("bookmarks, progress and theme", () => {
   test("learning path progress is tracked", async ({ page }) => {
     await page.goto("/learning");
     await page.getByTestId("paths-grid").locator("a").first().click();
-    await page.getByTestId("path-progress").getByRole("checkbox").first().check();
+    await page.getByRole("button", { name: "Mark complete" }).first().click();
     await expect(page.getByTestId("progress-count")).toContainText("1");
   });
   test("dark mode toggles and persists", async ({ page }) => {

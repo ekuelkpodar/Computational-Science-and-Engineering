@@ -1,0 +1,58 @@
+{
+  "id": "concept-maze-routing",
+  "slug": "maze-routing",
+  "name": "Maze routing",
+  "aliases": [
+    "Lee algorithm",
+    "Grid routing",
+    "Wave propagation routing"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-electronic-design-automation"
+  ],
+  "plainDefinition": "A way of finding a path for a wire between two points on a chip or circuit board by searching through a grid like solving a maze, going around obstacles and other wires.",
+  "scientificDefinition": "Maze routing finds a minimum-cost path for a net connection on a routing grid graph using breadth-first wave expansion (Lee's algorithm) or heuristic search (A*), where grid edges carry costs for length, vias, congestion and design rules; it guarantees finding a path if one exists and is embedded in negotiated-congestion frameworks (PathFinder-style rip-up and reroute) for global and detailed routing.",
+  "purpose": "Routing must connect millions of nets without shorts or rule violations, and maze routing is the fundamental, complete path-search primitive used to do so.",
+  "howItWorks": "Lee's algorithm expands a wavefront from the source, labeling each cell with its distance until the target is reached, then backtraces the path. A* with a Manhattan-distance heuristic and bidirectional search reduce search effort. In global routing, the chip is divided into tiles (gcells) and nets are routed on a coarse 3D grid graph with congestion-aware costs; overflowing nets are ripped up and rerouted with history costs that increase on persistently congested edges. Detailed routers then route on tracks while respecting spacing, via and multiple-patterning rules.",
+  "whyItMatters": "It remains the workhorse of PCB autorouters and chip routers, typically combined with faster pattern routing for easy nets.",
+  "example": "Lee's algorithm on a grid with a blocked region finds the shortest detour around it, while A* explores far fewer grid cells to reach the same route.",
+  "industryIds": [
+    "industry-semiconductor-manufacturing",
+    "industry-electronics"
+  ],
+  "relatedConceptIds": [
+    "concept-analytical-placement",
+    "concept-design-rule-checking",
+    "concept-shortest-path"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-computational-geometry",
+    "method-network-modeling"
+  ],
+  "limitations": "Grid search is memory- and time-intensive for large designs and routes nets sequentially, so results depend on net ordering unless rip-up and reroute is used.",
+  "references": [
+    {
+      "title": "An algorithm for path connections and its applications",
+      "authors": [
+        "C. Y. Lee"
+      ],
+      "year": 1961,
+      "type": "article",
+      "venue": "IRE Transactions on Electronic Computers",
+      "peerReviewed": true,
+      "doi": "10.1109/TEC.1961.5219222"
+    }
+  ],
+  "difficulty": "intermediate",
+  "keywords": [
+    "VLSI routing",
+    "Lee algorithm",
+    "A* search",
+    "rip-up and reroute"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

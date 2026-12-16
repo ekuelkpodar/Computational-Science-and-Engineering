@@ -1,0 +1,75 @@
+{
+  "id": "concept-unit-commitment",
+  "slug": "unit-commitment",
+  "name": "Unit commitment",
+  "aliases": [
+    "UC",
+    "Security-constrained unit commitment"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-computational-energy-systems-optimization"
+  ],
+  "plainDefinition": "Deciding ahead of time which power plants to switch on or off for each hour of the next day, so there is enough power at the lowest cost.",
+  "scientificDefinition": "Unit commitment is a mixed-integer optimization problem that selects on/off statuses and output levels of generating units over a horizon to minimize total cost (fuel, no-load, start-up) subject to demand balance, reserve requirements, generator limits, ramp rates, minimum up/down times and often network and security constraints.",
+  "purpose": "It schedules generation in day-ahead markets and operational planning, accounting for the fact that many plants cannot start or stop instantly.",
+  "howItWorks": "Binary variables represent commitment and start-ups; continuous variables represent output. Tight MILP formulations (e.g. three-binary formulations with strengthened minimum up/down constraints) are solved by branch-and-cut; historically Lagrangian relaxation was used. Stochastic and robust UC add renewable forecast scenarios or uncertainty sets to ensure feasibility of recourse dispatch.",
+  "whyItMatters": "Large system operators solve UC daily, and modest improvements in formulation or solution quality can translate into substantial cost savings and reliability.",
+  "example": "A day-ahead UC keeps a slow coal unit on overnight at minimum output because shutting it down and restarting before the morning peak would cost more than running it.",
+  "industryIds": [
+    "industry-electricity",
+    "industry-energy"
+  ],
+  "relatedConceptIds": [
+    "concept-economic-dispatch",
+    "concept-optimal-power-flow",
+    "concept-n-1-security-criterion"
+  ],
+  "methodIds": [
+    "method-mathematical-optimization",
+    "method-stochastic-modeling"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Minimum up-time constraint",
+    "latex": "\\sum_{\\tau = t - UT_g + 1}^{t} v_{g,\\tau} \\le u_{g,t} \\quad \\forall g, t",
+    "description": "If a unit started in the last UT_g periods, it must still be on; a tight formulation of minimum up time.",
+    "variables": [
+      {
+        "symbol": "v_{g,\\tau}",
+        "meaning": "start-up indicator"
+      },
+      {
+        "symbol": "u_{g,t}",
+        "meaning": "commitment status"
+      },
+      {
+        "symbol": "UT_g",
+        "meaning": "minimum up time"
+      }
+    ]
+  },
+  "limitations": "Problem size grows quickly with units, time resolution, network detail and scenarios; uncertainty representations are approximate, and market-clearing with nonconvex costs complicates pricing.",
+  "references": [
+    {
+      "title": "Power Generation, Operation, and Control",
+      "authors": [
+        "Allen J. Wood",
+        "Bruce F. Wollenberg",
+        "Gerald B. Sheblé"
+      ],
+      "year": 2014,
+      "type": "book",
+      "publisher": "Wiley"
+    }
+  ],
+  "difficulty": "advanced",
+  "keywords": [
+    "MILP",
+    "day-ahead market",
+    "generator scheduling",
+    "start-up cost"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}

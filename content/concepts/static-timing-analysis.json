@@ -1,0 +1,73 @@
+{
+  "id": "concept-static-timing-analysis",
+  "slug": "static-timing-analysis",
+  "name": "Static timing analysis",
+  "aliases": [
+    "STA",
+    "Timing sign-off"
+  ],
+  "conceptType": "algorithm",
+  "parentDisciplineIds": [
+    "discipline-electronic-design-automation",
+    "discipline-computational-microelectronics"
+  ],
+  "plainDefinition": "A way of checking that every signal path on a chip is fast enough for the target clock speed, by adding up gate and wire delays along all paths without having to simulate any input patterns.",
+  "scientificDefinition": "Static timing analysis (STA) verifies the timing of synchronous digital circuits by propagating arrival times (latest and earliest) through a timing graph of cell and interconnect delay arcs from launch registers and inputs to capture registers and outputs, and comparing them with required times derived from clock definitions to compute setup and hold slack for every path, across process–voltage–temperature corners and with on-chip variation derates.",
+  "purpose": "STA is the sign-off method that guarantees a chip will run at its target frequency; it is exhaustive over paths yet fast enough to run on billions of gates.",
+  "howItWorks": "Cell delays and output slews come from characterized library tables (NLDM, CCS) indexed by input slew and output load; wire delays come from parasitic extraction and reduced-order models such as Elmore or moment-matching. Arrival times are propagated in topological order with max/min operations; required times propagate backward. Timing exceptions (false paths, multicycle paths), clock skew and uncertainty, crosstalk-induced delay, and statistical or advanced on-chip variation (AOCV/POCV) refine the analysis. Incremental STA guides placement, sizing and routing optimization.",
+  "whyItMatters": "No digital chip is taped out without STA sign-off; timing closure is often the longest phase of physical design.",
+  "example": "A path with 0.82 ns of logic and wire delay between flip-flops clocked at 1 GHz, with 0.05 ns setup time and 0.03 ns clock uncertainty, has positive setup slack of 0.10 ns and passes.",
+  "industryIds": [
+    "industry-semiconductor-manufacturing",
+    "industry-electronics"
+  ],
+  "relatedConceptIds": [
+    "concept-elmore-delay",
+    "concept-logic-synthesis",
+    "concept-analytical-placement",
+    "concept-compact-transistor-model"
+  ],
+  "methodIds": [
+    "method-network-modeling",
+    "method-verification-and-validation"
+  ],
+  "mathematicalRepresentation": {
+    "name": "Setup slack",
+    "latex": "\\text{slack}_{setup} = \\left(T_{clk} + t_{capture\\,clk} - t_{setup} - t_{unc}\\right) - \\left(t_{launch\\,clk} + t_{clk\\to q} + \\sum_{arcs} d_i\\right)",
+    "description": "Required time minus arrival time; negative slack is a timing violation.",
+    "variables": [
+      {
+        "symbol": "T_{clk}",
+        "meaning": "clock period"
+      },
+      {
+        "symbol": "t_{setup}",
+        "meaning": "register setup time"
+      },
+      {
+        "symbol": "t_{unc}",
+        "meaning": "clock uncertainty"
+      },
+      {
+        "symbol": "t_{clk\\to q}",
+        "meaning": "clock-to-output delay of launching register"
+      },
+      {
+        "symbol": "d_i",
+        "meaning": "delay of each cell or wire arc on the path"
+      }
+    ]
+  },
+  "limitations": "It assumes synchronous design and depends on library characterization and extraction accuracy; it can be pessimistic, and asynchronous or analog paths need other verification.",
+  "references": [],
+  "difficulty": "intermediate",
+  "keywords": [
+    "timing closure",
+    "slack",
+    "critical path",
+    "sign-off"
+  ],
+  "verificationStatus": "pending_review",
+  "lastReviewed": "2026-12-16",
+  "contentVersion": 1
+}
