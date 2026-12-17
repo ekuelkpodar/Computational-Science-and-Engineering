@@ -29,19 +29,20 @@ try {
   fs.renameSync(parked, api);
   fs.rmSync(path.dirname(parked), { recursive: true, force: true });
 }
-// GitHub Pages caps a site at 1 GB. Next writes each page's data twice: split into the
-// per-segment files the client router fetches (__next.*.txt), and whole (index.txt), which the
-// router only needs as a fallback. Drop the whole-page copies (about 230 MB).
+// GitHub Pages caps a site at 1 GB. Next writes each page's data twice: whole (index.txt) and
+// split into per-segment prefetch files (__next.*.txt). Same-page URL updates (search, filters,
+// problem finder) need index.txt, and navigation falls back to it when a segment file is missing,
+// so drop the segment copies (about 240 MB) but keep the small route trees (__next._tree.txt).
 let dropped = 0;
 const prune = (dir) => {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) prune(p);
-    else if (e.name === "index.txt") { dropped += fs.statSync(p).size; fs.unlinkSync(p); }
+    else if (e.name.startsWith("__next.") && e.name.endsWith(".txt") && e.name !== "__next._tree.txt") { dropped += fs.statSync(p).size; fs.unlinkSync(p); }
   }
 };
 prune(path.join(root, "out"));
-console.log(`Removed ${(dropped / 1e6).toFixed(0)} MB of duplicate page data files.`);
+console.log(`Removed ${(dropped / 1e6).toFixed(0)} MB of duplicate segment prefetch files.`);
 // Stop GitHub Pages' Jekyll step from hiding the _next/ folder.
 fs.writeFileSync(path.join(root, "out/.nojekyll"), "");
 console.log("Static site written to out/.");
