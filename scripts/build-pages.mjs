@@ -29,6 +29,19 @@ try {
   fs.renameSync(parked, api);
   fs.rmSync(path.dirname(parked), { recursive: true, force: true });
 }
+// GitHub Pages caps a site at 1 GB. Next writes each page's data twice: split into the
+// per-segment files the client router fetches (__next.*.txt), and whole (index.txt), which the
+// router only needs as a fallback. Drop the whole-page copies (about 230 MB).
+let dropped = 0;
+const prune = (dir) => {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) prune(p);
+    else if (e.name === "index.txt") { dropped += fs.statSync(p).size; fs.unlinkSync(p); }
+  }
+};
+prune(path.join(root, "out"));
+console.log(`Removed ${(dropped / 1e6).toFixed(0)} MB of duplicate page data files.`);
 // Stop GitHub Pages' Jekyll step from hiding the _next/ folder.
 fs.writeFileSync(path.join(root, "out/.nojekyll"), "");
 console.log("Static site written to out/.");

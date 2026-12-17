@@ -37,7 +37,9 @@ Live site: https://ekuelkpodar.github.io/Computational-Science-and-Engineering/
 1. builds the content and the export files (`public/data/exports/`);
 2. sets `app/api` aside, because GitHub Pages cannot run server code, and restores it afterwards;
 3. runs `next build` with `NEXT_OUTPUT=export`, `NEXT_PUBLIC_STATIC_SITE=1` and the repository
-   name as `NEXT_PUBLIC_BASE_PATH`, writing the site to `out/`.
+   name as `NEXT_PUBLIC_BASE_PATH`, writing the site to `out/`;
+4. removes the duplicate whole-page data files (`index.txt`, about 240 MB), keeping the site
+   (about 810 MB) under GitHub Pages' 1 GB limit. The router uses the per-segment files instead.
 
 On the static site, search, the problem finder, the knowledge graph, comparisons, the lab, bookmarks
 and progress all run in the browser. The `/api/v1` endpoints are not available; the About page and
