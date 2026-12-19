@@ -1,6 +1,8 @@
 # Computational Science & Engineering Atlas
 
-**Live site:** https://ekuelkpodar.github.io/Computational-Science-and-Engineering/ (static build on GitHub Pages; see [DEPLOYMENT](docs/DEPLOYMENT.md#github-pages-static-site))
+## 🌐 [View the live site →](https://ekuelkpodar.github.io/Computational-Science-and-Engineering/)
+
+**https://ekuelkpodar.github.io/Computational-Science-and-Engineering/**: the full atlas as a static site on GitHub Pages, updated automatically on every push to `main`. The read-only API needs the server or Docker version; see [DEPLOYMENT](docs/DEPLOYMENT.md#github-pages-static-site).
 
 **Explore the computational sciences.** The atlas is an open, structured and searchable map of the computational sciences. For each field it covers what the field studies, the mathematics and methods it relies on, the software it uses, where it is applied, and how it connects to other fields.
 
@@ -32,6 +34,8 @@ Founded by **Ekue Kpodar**. The atlas is the educational and knowledge layer of 
 | API | `/api/v1` | Read-only, paginated and filterable; OpenAPI at `/api/v1/openapi.json`; exports in CSV, JSON, JSON-LD, GraphML, Markdown and Turtle |
 
 ## Quick start
+
+To browse the atlas, open the [live site](https://ekuelkpodar.github.io/Computational-Science-and-Engineering/); nothing needs installing. To run it locally:
 
 ```bash
 npm install
