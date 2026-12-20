@@ -41,7 +41,7 @@ export default async function HomePage() {
       <section className="border-b border-border bg-grid">
         <Container className="py-12 sm:py-16">
           <div className="max-w-3xl">
-            <Badge tone="accent" className="mb-4">An interactive encyclopedia of computational science & engineering</Badge>
+            <span className="mb-4 inline-block rounded-md bg-accent-soft px-1.5 py-0.5 text-xs font-medium text-accent" data-testid="hero-eyebrow">An interactive encyclopedia of computational science &amp; engineering</span>
             <h1 className="font-serif text-4xl font-semibold tracking-tight text-fg sm:text-5xl">Explore the Computational Sciences</h1>
             <p className="mt-4 text-lg text-fg-muted">Discover how mathematics, algorithms, simulation and artificial intelligence are used to understand the world and solve problems across science, engineering and industry.</p>
             <div className="mt-6 max-w-2xl"><SearchTrigger variant="hero" /></div>

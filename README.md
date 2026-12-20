@@ -10,6 +10,19 @@ Founded by **Ekue Kpodar**. The atlas is the educational and knowledge layer of 
 
 > **Status of the content.** All records were written individually and validated automatically. Almost all of them are still **pending expert review**. References are real textbooks and papers, and DOIs are included only when known. An automated Crossref check confirms that cited works exist. It does not confirm that a work supports every claim it is cited for. The `/quality` page and [CONTENT_QUALITY_REPORT](docs/CONTENT_QUALITY_REPORT.md) give the current numbers.
 
+## Screenshots
+
+<p align="center"><a href="https://ekuelkpodar.github.io/Computational-Science-and-Engineering/"><img src="docs/screenshots/home.png" alt="Home page: 'Explore the Computational Sciences' with search and live counts of categories, disciplines, concepts, methods, industries, applications, tools and relationships" width="100%"></a></p>
+
+| | |
+|---|---|
+| **[Discipline page](https://ekuelkpodar.github.io/Computational-Science-and-Engineering/disciplines/computational-fluid-dynamics/)**<br><img src="docs/screenshots/discipline-cfd.png" alt="Computational fluid dynamics discipline page" width="100%"> | **[Knowledge graph](https://ekuelkpodar.github.io/Computational-Science-and-Engineering/graph/)** (dark theme)<br><img src="docs/screenshots/graph.png" alt="Interactive knowledge graph with view selector, node-type filters and legend" width="100%"> |
+| **[Problem finder](https://ekuelkpodar.github.io/Computational-Science-and-Engineering/problems/)**<br><img src="docs/screenshots/problem-finder.png" alt="Problem finder: 'What problem are you trying to solve?' with example problems grouped by theme" width="100%"> | **[Compare disciplines](https://ekuelkpodar.github.io/Computational-Science-and-Engineering/compare/?d=computational-finance,computational-economics)**<br><img src="docs/screenshots/compare.png" alt="Side-by-side comparison of computational finance and computational economics" width="100%"> |
+| **[Interactive lab](https://ekuelkpodar.github.io/Computational-Science-and-Engineering/lab/)**<br><img src="docs/screenshots/lab.png" alt="Interactive lab listing 12 browser simulations with their equations" width="100%"> | **[Apply-Anywhere explorer](https://ekuelkpodar.github.io/Computational-Science-and-Engineering/connections/)**<br><img src="docs/screenshots/apply-anywhere.png" alt="Apply-Anywhere explorer of universal computational principles" width="100%"> |
+| **[Quality dashboard](https://ekuelkpodar.github.io/Computational-Science-and-Engineering/quality/)**<br><img src="docs/screenshots/quality.png" alt="Content quality and verification dashboard" width="100%"> | **Dark theme**<br><img src="docs/screenshots/home-dark.png" alt="Home page in the dark navy theme" width="100%"> |
+
+<p align="center"><img src="docs/screenshots/home-mobile.png" alt="Home page on a phone" width="260"><br><em>On a phone</em></p>
+
 ## What's inside
 
 | Area | Route | Notes |

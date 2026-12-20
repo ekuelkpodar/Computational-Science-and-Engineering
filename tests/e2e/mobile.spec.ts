@@ -11,8 +11,17 @@ test("mobile navigation opens, links work and Escape closes it", async ({ page }
   await expect(page).toHaveURL(/\/industries/);
   await expect(page.getByRole("dialog")).toBeHidden();
 });
-test("discipline page has no horizontal overflow on mobile", async ({ page }) => {
-  await page.goto("/disciplines/computational-fluid-dynamics");
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  expect(overflow).toBeLessThanOrEqual(1);
+for (const path of ["/", "/disciplines/computational-fluid-dynamics", "/problems", "/compare?d=computational-finance,computational-economics", "/lab"]) {
+  test(`no horizontal overflow on mobile: ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
+  });
+}
+
+test("home hero text stays inside the viewport on mobile", async ({ page }) => {
+  await page.goto("/");
+  const box = await page.getByTestId("hero-eyebrow").boundingBox();
+  const width = page.viewportSize()!.width;
+  expect(box!.x + box!.width).toBeLessThanOrEqual(width);
 });
